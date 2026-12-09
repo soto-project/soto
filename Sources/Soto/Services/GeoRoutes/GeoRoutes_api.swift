@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS GeoRoutes service.
 ///
 /// With the Routes API you can calculate routes and estimate travel time based on up-to-date road network and live traffic information. Key features include:   Point-to-point routing with estimated travel time, distance, and turn-by-turn directions. See CalculateRoutes.   Multi-point route optimization to minimize travel time or distance. See OptimizeWaypoints.   Route matrices for efficient multi-destination planning. See CalculateRouteMatrix.   Isoline calculations to determine reachable areas within specified time or distance thresholds. See CalculateIsolines.   Map-matching to align GPS traces with the road network. See SnapToRoads.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GeoRoutes: AWSService {
     // MARK: Member variables
 
@@ -492,6 +493,7 @@ public struct GeoRoutes: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GeoRoutes {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

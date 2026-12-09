@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph {
     // MARK: Enums
 
@@ -2013,6 +2014,7 @@ extension IoTThingsGraph {
 // MARK: - Errors
 
 /// Error enum for IoTThingsGraph
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTThingsGraphErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

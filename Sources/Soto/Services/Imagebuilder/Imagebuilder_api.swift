@@ -35,6 +35,7 @@ import Foundation
 /// 			specific IT standards. For an introduction to the service concepts that these API operations work with,
 /// 			see How Image Builder
 /// 				works in the EC2 Image Builder User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Imagebuilder: AWSService {
     // MARK: Member variables
 
@@ -3420,6 +3421,7 @@ public struct Imagebuilder: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3431,7 +3433,7 @@ extension Imagebuilder {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder {
     /// Return PaginatorSequence for operation ``listComponentBuildVersions(_:logger:)``.
     ///
@@ -4241,6 +4243,7 @@ extension Imagebuilder {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListComponentBuildVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListComponentBuildVersionsRequest {
@@ -4252,6 +4255,7 @@ extension Imagebuilder.ListComponentBuildVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListComponentsRequest {
@@ -4265,6 +4269,7 @@ extension Imagebuilder.ListComponentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListContainerRecipesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListContainerRecipesRequest {
@@ -4277,6 +4282,7 @@ extension Imagebuilder.ListContainerRecipesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListDistributionConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListDistributionConfigurationsRequest {
@@ -4288,6 +4294,7 @@ extension Imagebuilder.ListDistributionConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImageBuildVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImageBuildVersionsRequest {
@@ -4300,6 +4307,7 @@ extension Imagebuilder.ListImageBuildVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImagePackagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImagePackagesRequest {
@@ -4311,6 +4319,7 @@ extension Imagebuilder.ListImagePackagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImagePipelineImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImagePipelineImagesRequest {
@@ -4323,6 +4332,7 @@ extension Imagebuilder.ListImagePipelineImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImagePipelinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImagePipelinesRequest {
@@ -4334,6 +4344,7 @@ extension Imagebuilder.ListImagePipelinesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImageRecipesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImageRecipesRequest {
@@ -4346,6 +4357,7 @@ extension Imagebuilder.ListImageRecipesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImageScanFindingAggregationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImageScanFindingAggregationsRequest {
@@ -4356,6 +4368,7 @@ extension Imagebuilder.ListImageScanFindingAggregationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImageScanFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImageScanFindingsRequest {
@@ -4367,6 +4380,7 @@ extension Imagebuilder.ListImageScanFindingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListImagesRequest {
@@ -4381,6 +4395,7 @@ extension Imagebuilder.ListImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListInfrastructureConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListInfrastructureConfigurationsRequest {
@@ -4392,6 +4407,7 @@ extension Imagebuilder.ListInfrastructureConfigurationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListLifecycleExecutionResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListLifecycleExecutionResourcesRequest {
@@ -4404,6 +4420,7 @@ extension Imagebuilder.ListLifecycleExecutionResourcesRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListLifecycleExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListLifecycleExecutionsRequest {
@@ -4415,6 +4432,7 @@ extension Imagebuilder.ListLifecycleExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListLifecyclePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListLifecyclePoliciesRequest {
@@ -4426,6 +4444,7 @@ extension Imagebuilder.ListLifecyclePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListWaitingWorkflowStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListWaitingWorkflowStepsRequest {
@@ -4436,6 +4455,7 @@ extension Imagebuilder.ListWaitingWorkflowStepsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListWorkflowBuildVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListWorkflowBuildVersionsRequest {
@@ -4447,6 +4467,7 @@ extension Imagebuilder.ListWorkflowBuildVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListWorkflowExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListWorkflowExecutionsRequest {
@@ -4458,6 +4479,7 @@ extension Imagebuilder.ListWorkflowExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListWorkflowStepExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListWorkflowStepExecutionsRequest {
@@ -4469,6 +4491,7 @@ extension Imagebuilder.ListWorkflowStepExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Imagebuilder.ListWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Imagebuilder.ListWorkflowsRequest {

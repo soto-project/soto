@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationDiscoveryService {
     // MARK: Enums
 
@@ -2253,6 +2254,7 @@ extension ApplicationDiscoveryService {
 // MARK: - Errors
 
 /// Error enum for ApplicationDiscoveryService
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApplicationDiscoveryServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

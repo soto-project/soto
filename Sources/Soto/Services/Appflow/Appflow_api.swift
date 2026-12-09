@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Appflow service.
 ///
 /// Welcome to the Amazon AppFlow API reference. This guide is for developers who need detailed information about the Amazon AppFlow API operations, data types, and errors.  Amazon AppFlow is a fully managed integration service that enables you to securely transfer data between software as a service (SaaS) applications like Salesforce, Marketo, Slack, and ServiceNow, and Amazon Web Services like Amazon S3 and Amazon Redshift.  Use the following links to get started on the Amazon AppFlow API:    Actions: An alphabetical list of all Amazon AppFlow API operations.    Data types: An alphabetical list of all Amazon AppFlow data types.    Common parameters: Parameters that all Query operations can use.    Common errors: Client and server errors that all operations can return.   If you're new to Amazon AppFlow, we recommend that you review the Amazon AppFlow User Guide. Amazon AppFlow API users can use vendor-specific mechanisms for OAuth, and include applicable OAuth attributes (such as auth-code and redirecturi) with the connector-specific ConnectorProfileProperties when creating a new connector profile using Amazon AppFlow API operations. For example, Salesforce users can refer to the  Authorize Apps with OAuth documentation.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Appflow: AWSService {
     // MARK: Member variables
 
@@ -1036,6 +1037,7 @@ public struct Appflow: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1047,7 +1049,7 @@ extension Appflow {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow {
     /// Return PaginatorSequence for operation ``describeConnectorProfiles(_:logger:)``.
     ///
@@ -1235,6 +1237,7 @@ extension Appflow {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow.DescribeConnectorProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Appflow.DescribeConnectorProfilesRequest {
@@ -1248,6 +1251,7 @@ extension Appflow.DescribeConnectorProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow.DescribeConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Appflow.DescribeConnectorsRequest {
@@ -1259,6 +1263,7 @@ extension Appflow.DescribeConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow.DescribeFlowExecutionRecordsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Appflow.DescribeFlowExecutionRecordsRequest {
@@ -1270,6 +1275,7 @@ extension Appflow.DescribeFlowExecutionRecordsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow.ListConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Appflow.ListConnectorsRequest {
@@ -1280,6 +1286,7 @@ extension Appflow.ListConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Appflow.ListFlowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Appflow.ListFlowsRequest {

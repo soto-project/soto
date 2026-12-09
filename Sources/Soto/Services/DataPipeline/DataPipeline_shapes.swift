@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataPipeline {
     // MARK: Enums
 
@@ -1266,6 +1267,7 @@ extension DataPipeline {
 // MARK: - Errors
 
 /// Error enum for DataPipeline
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DataPipelineErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

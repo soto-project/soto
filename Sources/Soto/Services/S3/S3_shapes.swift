@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3 {
     // MARK: Enums
 
@@ -12396,6 +12397,7 @@ extension S3 {
 // MARK: - Errors
 
 /// Error enum for S3
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

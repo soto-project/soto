@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AppFabric service.
 ///
 /// Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. This allows IT and security teams to easily manage and secure applications using a standard schema, and employees can complete everyday tasks faster using generative artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as setting up audit log ingestions or viewing user access. For more information about AppFabric, including the required permissions to use the service, see the Amazon Web Services AppFabric Administration Guide. For more information about using the Command Line Interface (CLI) to manage your AppFabric resources, see the AppFabric section of the CLI Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppFabric: AWSService {
     // MARK: Member variables
 
@@ -1014,6 +1015,7 @@ public struct AppFabric: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppFabric {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1025,7 +1027,7 @@ extension AppFabric {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppFabric {
     /// Return PaginatorSequence for operation ``listAppAuthorizations(_:logger:)``.
     ///
@@ -1176,6 +1178,7 @@ extension AppFabric {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppFabric.ListAppAuthorizationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppFabric.ListAppAuthorizationsRequest {
@@ -1187,6 +1190,7 @@ extension AppFabric.ListAppAuthorizationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppFabric.ListAppBundlesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppFabric.ListAppBundlesRequest {
@@ -1197,6 +1201,7 @@ extension AppFabric.ListAppBundlesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppFabric.ListIngestionDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppFabric.ListIngestionDestinationsRequest {
@@ -1209,6 +1214,7 @@ extension AppFabric.ListIngestionDestinationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppFabric.ListIngestionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppFabric.ListIngestionsRequest {

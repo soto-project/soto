@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS HealthLake service.
 ///
 /// This is the HealthLake API Reference. For an introduction to the service, see What is HealthLake? in the HealthLake Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct HealthLake: AWSService {
     // MARK: Member variables
 
@@ -1146,6 +1147,7 @@ public struct HealthLake: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1157,7 +1159,7 @@ extension HealthLake {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake {
     /// Return PaginatorSequence for operation ``listDataTransformationJobs(_:logger:)``.
     ///
@@ -1415,6 +1417,7 @@ extension HealthLake {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake.ListDataTransformationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> HealthLake.ListDataTransformationJobsRequest {
@@ -1429,6 +1432,7 @@ extension HealthLake.ListDataTransformationJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake.ListDataTransformationProfileVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> HealthLake.ListDataTransformationProfileVersionsRequest {
@@ -1440,6 +1444,7 @@ extension HealthLake.ListDataTransformationProfileVersionsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake.ListDataTransformationProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> HealthLake.ListDataTransformationProfilesRequest {
@@ -1451,6 +1456,7 @@ extension HealthLake.ListDataTransformationProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake.ListFHIRDatastoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> HealthLake.ListFHIRDatastoresRequest {
@@ -1462,6 +1468,7 @@ extension HealthLake.ListFHIRDatastoresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake.ListFHIRExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> HealthLake.ListFHIRExportJobsRequest {
@@ -1477,6 +1484,7 @@ extension HealthLake.ListFHIRExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake.ListFHIRImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> HealthLake.ListFHIRImportJobsRequest {
@@ -1494,7 +1502,7 @@ extension HealthLake.ListFHIRImportJobsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension HealthLake {
     /// Waiter for operation ``describeDataTransformationJob(_:logger:)``.
     ///

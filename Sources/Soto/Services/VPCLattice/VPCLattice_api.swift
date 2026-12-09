@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS VPCLattice service.
 ///
 /// Amazon VPC Lattice is a fully managed application networking service that you use to connect, secure, and monitor all of your services across multiple accounts and virtual private clouds (VPCs). Amazon VPC Lattice interconnects your microservices and legacy services within a logical boundary, so that you can discover and manage them more efficiently. For more information, see the Amazon VPC Lattice User Guide
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct VPCLattice: AWSService {
     // MARK: Member variables
 
@@ -2647,6 +2648,7 @@ public struct VPCLattice: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2658,7 +2660,7 @@ extension VPCLattice {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice {
     /// Return PaginatorSequence for operation ``listAccessLogSubscriptions(_:logger:)``.
     ///
@@ -3240,6 +3242,7 @@ extension VPCLattice {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListAccessLogSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListAccessLogSubscriptionsRequest {
@@ -3251,6 +3254,7 @@ extension VPCLattice.ListAccessLogSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListDomainVerificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListDomainVerificationsRequest {
@@ -3261,6 +3265,7 @@ extension VPCLattice.ListDomainVerificationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListListenersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListListenersRequest {
@@ -3272,6 +3277,7 @@ extension VPCLattice.ListListenersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListResourceConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListResourceConfigurationsRequest {
@@ -3285,6 +3291,7 @@ extension VPCLattice.ListResourceConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListResourceEndpointAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListResourceEndpointAssociationsRequest {
@@ -3299,6 +3306,7 @@ extension VPCLattice.ListResourceEndpointAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListResourceGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListResourceGatewaysRequest {
@@ -3309,6 +3317,7 @@ extension VPCLattice.ListResourceGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListRulesRequest {
@@ -3321,6 +3330,7 @@ extension VPCLattice.ListRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListServiceNetworkResourceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListServiceNetworkResourceAssociationsRequest {
@@ -3334,6 +3344,7 @@ extension VPCLattice.ListServiceNetworkResourceAssociationsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListServiceNetworkServiceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListServiceNetworkServiceAssociationsRequest {
@@ -3346,6 +3357,7 @@ extension VPCLattice.ListServiceNetworkServiceAssociationsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListServiceNetworkVpcAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListServiceNetworkVpcAssociationsRequest {
@@ -3358,6 +3370,7 @@ extension VPCLattice.ListServiceNetworkVpcAssociationsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListServiceNetworkVpcEndpointAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListServiceNetworkVpcEndpointAssociationsRequest {
@@ -3369,6 +3382,7 @@ extension VPCLattice.ListServiceNetworkVpcEndpointAssociationsRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListServiceNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListServiceNetworksRequest {
@@ -3379,6 +3393,7 @@ extension VPCLattice.ListServiceNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListServicesRequest {
@@ -3389,6 +3404,7 @@ extension VPCLattice.ListServicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListTargetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListTargetGroupsRequest {
@@ -3401,6 +3417,7 @@ extension VPCLattice.ListTargetGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice.ListTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VPCLattice.ListTargetsRequest {

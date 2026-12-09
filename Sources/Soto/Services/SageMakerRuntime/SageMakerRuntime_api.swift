@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SageMakerRuntime service.
 ///
 ///  The Amazon SageMaker AI runtime API.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerRuntime: AWSService {
     // MARK: Member variables
 
@@ -341,6 +342,7 @@ public struct SageMakerRuntime: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

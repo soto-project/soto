@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ComputeOptimizerAutomation service.
 ///
 ///  Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply optimization recommendations to your Amazon Web Services resources, reducing costs and improving performance. You can apply recommended actions directly or create automation rules that implement recommendations on a recurring schedule when they match your specified criteria. With automation rules, set criteria such as Amazon Web Services Region and Resource Tags to target specific geographies and workloads. Configure rules to run daily, weekly, or monthly, and Compute Optimizer continuously evaluates new recommendations against your criteria. Track automation events over time, examine detailed step history, estimate savings achieved, and reverse actions directly from Compute Optimizer when needed.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ComputeOptimizerAutomation: AWSService {
     // MARK: Member variables
 
@@ -951,6 +952,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -962,7 +964,7 @@ extension ComputeOptimizerAutomation {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation {
     /// Return PaginatorSequence for operation ``listAccounts(_:logger:)``.
     ///
@@ -1325,6 +1327,7 @@ extension ComputeOptimizerAutomation {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAccountsRequest {
@@ -1335,6 +1338,7 @@ extension ComputeOptimizerAutomation.ListAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAutomationEventStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAutomationEventStepsRequest {
@@ -1346,6 +1350,7 @@ extension ComputeOptimizerAutomation.ListAutomationEventStepsRequest: AWSPaginat
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAutomationEventSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAutomationEventSummariesRequest {
@@ -1359,6 +1364,7 @@ extension ComputeOptimizerAutomation.ListAutomationEventSummariesRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAutomationEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAutomationEventsRequest {
@@ -1372,6 +1378,7 @@ extension ComputeOptimizerAutomation.ListAutomationEventsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAutomationRulePreviewRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAutomationRulePreviewRequest {
@@ -1386,6 +1393,7 @@ extension ComputeOptimizerAutomation.ListAutomationRulePreviewRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAutomationRulePreviewSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAutomationRulePreviewSummariesRequest {
@@ -1400,6 +1408,7 @@ extension ComputeOptimizerAutomation.ListAutomationRulePreviewSummariesRequest: 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListAutomationRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListAutomationRulesRequest {
@@ -1411,6 +1420,7 @@ extension ComputeOptimizerAutomation.ListAutomationRulesRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListRecommendedActionSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListRecommendedActionSummariesRequest {
@@ -1422,6 +1432,7 @@ extension ComputeOptimizerAutomation.ListRecommendedActionSummariesRequest: AWSP
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizerAutomation.ListRecommendedActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizerAutomation.ListRecommendedActionsRequest {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoSync {
     // MARK: Enums
 
@@ -1189,6 +1190,7 @@ extension CognitoSync {
 // MARK: - Errors
 
 /// Error enum for CognitoSync
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CognitoSyncErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

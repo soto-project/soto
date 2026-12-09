@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Interconnect {
     // MARK: Enums
 
@@ -1007,6 +1008,7 @@ extension Interconnect {
 // MARK: - Errors
 
 /// Error enum for Interconnect
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct InterconnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

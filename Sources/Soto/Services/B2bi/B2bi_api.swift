@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS B2bi service.
 ///
 /// This is the Amazon Web Services B2B Data Interchange API Reference. It provides descriptions, API request parameters, and the XML response for each of the B2BI API actions. B2BI enables automated exchange of EDI (electronic data interchange) based business-critical transactions at cloud scale, with elasticity and pay-as-you-go pricing. Businesses use EDI documents to exchange transactional data with trading partners, such as suppliers and end customers, using standardized formats such as X12.  Rather than actually running a command, you can use the --generate-cli-skeleton parameter with any API call to generate and display a parameter template. You can then use the generated template to customize and use as input on a later command. For details, see Generate and use a parameter skeleton file.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct B2bi: AWSService {
     // MARK: Member variables
 
@@ -1170,6 +1171,7 @@ public struct B2bi: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1181,7 +1183,7 @@ extension B2bi {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi {
     /// Return PaginatorSequence for operation ``listCapabilities(_:logger:)``.
     ///
@@ -1323,6 +1325,7 @@ extension B2bi {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi.ListCapabilitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> B2bi.ListCapabilitiesRequest {
@@ -1333,6 +1336,7 @@ extension B2bi.ListCapabilitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi.ListPartnershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> B2bi.ListPartnershipsRequest {
@@ -1344,6 +1348,7 @@ extension B2bi.ListPartnershipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi.ListProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> B2bi.ListProfilesRequest {
@@ -1354,6 +1359,7 @@ extension B2bi.ListProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi.ListTransformersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> B2bi.ListTransformersRequest {
@@ -1366,7 +1372,7 @@ extension B2bi.ListTransformersRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension B2bi {
     /// Waiter for operation ``getTransformerJob(_:logger:)``.
     ///

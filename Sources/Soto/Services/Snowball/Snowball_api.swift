@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Snowball service.
 ///
 /// The Amazon Web Services Snow Family provides a petabyte-scale data transport solution that uses secure devices to transfer large amounts of data between your on-premises data centers and Amazon Simple Storage Service (Amazon S3). The Snow Family commands described here provide access to the same functionality that is available in the Amazon Web Services Snow Family Management Console, which enables you to create and manage jobs for a Snow Family device. To transfer data locally with a Snow Family device, you'll need to use the Snowball Edge client or the Amazon S3 API Interface for Snowball or OpsHub for Snow Family. For more information, see the User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Snowball: AWSService {
     // MARK: Member variables
 
@@ -1177,6 +1178,7 @@ public struct Snowball: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1188,7 +1190,7 @@ extension Snowball {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball {
     /// Return PaginatorSequence for operation ``describeAddresses(_:logger:)``.
     ///
@@ -1432,6 +1434,7 @@ extension Snowball {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.DescribeAddressesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.DescribeAddressesRequest {
@@ -1442,6 +1445,7 @@ extension Snowball.DescribeAddressesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.ListClusterJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.ListClusterJobsRequest {
@@ -1453,6 +1457,7 @@ extension Snowball.ListClusterJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.ListClustersRequest {
@@ -1463,6 +1468,7 @@ extension Snowball.ListClustersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.ListCompatibleImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.ListCompatibleImagesRequest {
@@ -1473,6 +1479,7 @@ extension Snowball.ListCompatibleImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.ListJobsRequest {
@@ -1483,6 +1490,7 @@ extension Snowball.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.ListLongTermPricingRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.ListLongTermPricingRequest {
@@ -1493,6 +1501,7 @@ extension Snowball.ListLongTermPricingRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball.ListPickupLocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Snowball.ListPickupLocationsRequest {

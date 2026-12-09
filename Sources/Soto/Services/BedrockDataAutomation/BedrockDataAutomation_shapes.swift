@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation {
     // MARK: Enums
 
@@ -3363,6 +3364,7 @@ extension BedrockDataAutomation {
 // MARK: - Errors
 
 /// Error enum for BedrockDataAutomation
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockDataAutomationErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

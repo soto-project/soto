@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MedicalImaging service.
 ///
 /// This is the AWS HealthImaging API Reference. For an introduction to the service, see What is AWS HealthImaging? in the AWS HealthImaging Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MedicalImaging: AWSService {
     // MARK: Member variables
 
@@ -772,6 +773,7 @@ public struct MedicalImaging: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -783,7 +785,7 @@ extension MedicalImaging {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging {
     /// Return PaginatorSequence for operation ``listDICOMImportJobs(_:logger:)``.
     ///
@@ -943,6 +945,7 @@ extension MedicalImaging {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging.ListDICOMImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MedicalImaging.ListDICOMImportJobsRequest {
@@ -955,6 +958,7 @@ extension MedicalImaging.ListDICOMImportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging.ListDatastoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MedicalImaging.ListDatastoresRequest {
@@ -966,6 +970,7 @@ extension MedicalImaging.ListDatastoresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging.ListImageSetVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MedicalImaging.ListImageSetVersionsRequest {
@@ -978,6 +983,7 @@ extension MedicalImaging.ListImageSetVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging.SearchImageSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MedicalImaging.SearchImageSetsRequest {

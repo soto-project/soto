@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS GameLiftStreams service.
 ///
 /// Amazon GameLift Streams Amazon GameLift Streams provides a global cloud solution for content streaming experiences. Use Amazon GameLift Streams tools to upload and configure content for streaming, deploy and scale computing resources to host streams, and manage stream session placement to meet customer demand. This Reference Guide describes the Amazon GameLift Streams service API. You can use the API through the Amazon Web Services SDK, the Command Line Interface (CLI), or by making direct REST calls through HTTPS. See the Amazon GameLift Streams Developer Guide for more information on how Amazon GameLift Streams works and how to work with it.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GameLiftStreams: AWSService {
     // MARK: Member variables
 
@@ -1205,6 +1206,7 @@ public struct GameLiftStreams: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1216,7 +1218,7 @@ extension GameLiftStreams {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams {
     /// Return PaginatorSequence for operation ``listApplications(_:logger:)``.
     ///
@@ -1410,6 +1412,7 @@ extension GameLiftStreams {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams.ListApplicationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLiftStreams.ListApplicationsInput {
@@ -1420,6 +1423,7 @@ extension GameLiftStreams.ListApplicationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams.ListStreamGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLiftStreams.ListStreamGroupsInput {
@@ -1430,6 +1434,7 @@ extension GameLiftStreams.ListStreamGroupsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams.ListStreamSessionsByAccountInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLiftStreams.ListStreamSessionsByAccountInput {
@@ -1442,6 +1447,7 @@ extension GameLiftStreams.ListStreamSessionsByAccountInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams.ListStreamSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLiftStreams.ListStreamSessionsInput {
@@ -1455,6 +1461,7 @@ extension GameLiftStreams.ListStreamSessionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams.ListStreamUrlsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLiftStreams.ListStreamUrlsInput {
@@ -1469,7 +1476,7 @@ extension GameLiftStreams.ListStreamUrlsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLiftStreams {
     /// Waiter for operation ``getApplication(_:logger:)``.
     ///

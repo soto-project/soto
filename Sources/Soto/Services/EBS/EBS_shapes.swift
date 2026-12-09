@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EBS {
     // MARK: Enums
 
@@ -735,6 +736,7 @@ extension EBS {
 // MARK: - Errors
 
 /// Error enum for EBS
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EBSErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

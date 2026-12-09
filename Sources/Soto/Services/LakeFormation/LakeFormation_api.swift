@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LakeFormation service.
 ///
 /// Lake Formation Defines the public endpoint for the Lake Formation service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LakeFormation: AWSService {
     // MARK: Member variables
 
@@ -2344,6 +2345,7 @@ public struct LakeFormation: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2355,7 +2357,7 @@ extension LakeFormation {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation {
     /// Return PaginatorSequence for operation ``getEffectivePermissionsForPath(_:logger:)``.
     ///
@@ -2893,6 +2895,7 @@ extension LakeFormation {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.GetEffectivePermissionsForPathRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.GetEffectivePermissionsForPathRequest {
@@ -2905,6 +2908,7 @@ extension LakeFormation.GetEffectivePermissionsForPathRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.GetTableObjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.GetTableObjectsRequest {
@@ -2921,6 +2925,7 @@ extension LakeFormation.GetTableObjectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.GetWorkUnitsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.GetWorkUnitsRequest {
@@ -2932,6 +2937,7 @@ extension LakeFormation.GetWorkUnitsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListDataCellsFilterRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListDataCellsFilterRequest {
@@ -2943,6 +2949,7 @@ extension LakeFormation.ListDataCellsFilterRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListLFTagExpressionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListLFTagExpressionsRequest {
@@ -2954,6 +2961,7 @@ extension LakeFormation.ListLFTagExpressionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListLFTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListLFTagsRequest {
@@ -2966,6 +2974,7 @@ extension LakeFormation.ListLFTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListLakeFormationOptInsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListLakeFormationOptInsRequest {
@@ -2978,6 +2987,7 @@ extension LakeFormation.ListLakeFormationOptInsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListPermissionsRequest {
@@ -2993,6 +3003,7 @@ extension LakeFormation.ListPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListResourcesRequest {
@@ -3004,6 +3015,7 @@ extension LakeFormation.ListResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListTableStorageOptimizersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListTableStorageOptimizersRequest {
@@ -3018,6 +3030,7 @@ extension LakeFormation.ListTableStorageOptimizersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.ListTransactionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.ListTransactionsRequest {
@@ -3030,6 +3043,7 @@ extension LakeFormation.ListTransactionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.SearchDatabasesByLFTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.SearchDatabasesByLFTagsRequest {
@@ -3042,6 +3056,7 @@ extension LakeFormation.SearchDatabasesByLFTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation.SearchTablesByLFTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LakeFormation.SearchTablesByLFTagsRequest {

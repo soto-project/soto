@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ARCZonalShift service.
 ///
 /// Welcome to the API Reference Guide for zonal shift and zonal autoshift in Amazon Application Recovery Controller (ARC). You can start a zonal shift to move traffic for a load balancer resource away from an Availability Zone to help your application recover quickly from an impairment in an Availability Zone. For example, you can recover your application from a developer's bad code deployment or from an Amazon Web Services infrastructure failure in a single Availability Zone. You can also configure zonal autoshift for supported load balancer resources. Zonal autoshift is a capability in ARC where you authorize Amazon Web Services to shift away application resource traffic from an Availability Zone during events, on your behalf, to help reduce your time to recovery. Amazon Web Services starts an autoshift when internal telemetry indicates that there is an Availability Zone impairment that could potentially impact customers. For more information about using zonal shift and zonal autoshift, see the Amazon Application Recovery Controller Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ARCZonalShift: AWSService {
     // MARK: Member variables
 
@@ -607,6 +608,7 @@ public struct ARCZonalShift: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCZonalShift {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -618,7 +620,7 @@ extension ARCZonalShift {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCZonalShift {
     /// Return PaginatorSequence for operation ``listAutoshifts(_:logger:)``.
     ///
@@ -732,6 +734,7 @@ extension ARCZonalShift {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCZonalShift.ListAutoshiftsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCZonalShift.ListAutoshiftsRequest {
@@ -743,6 +746,7 @@ extension ARCZonalShift.ListAutoshiftsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCZonalShift.ListManagedResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCZonalShift.ListManagedResourcesRequest {
@@ -753,6 +757,7 @@ extension ARCZonalShift.ListManagedResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCZonalShift.ListZonalShiftsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCZonalShift.ListZonalShiftsRequest {

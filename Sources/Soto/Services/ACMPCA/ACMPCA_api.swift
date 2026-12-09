@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ACMPCA service.
 ///
 /// This is the Amazon Web Services Private Certificate Authority API Reference. It provides descriptions, syntax, and usage examples for each of the actions and data types involved in creating and managing a private certificate authority (CA) for your organization. The documentation for each action shows the API request parameters and the JSON response. Alternatively, you can use one of the Amazon Web Services SDKs to access an API that is tailored to the programming language or platform that you prefer. For more information, see Amazon Web Services SDKs. Each Amazon Web Services Private CA API operation has a quota that determines the number of times the operation can be called per second. Amazon Web Services Private CA throttles API requests at different rates depending on the operation. Throttling means that Amazon Web Services Private CA rejects an otherwise valid request because the request exceeds the operation's quota for the number of requests per second. When a request is throttled, Amazon Web Services Private CA returns a ThrottlingException error. Amazon Web Services Private CA does not guarantee a minimum request rate for APIs.  To see an up-to-date list of your Amazon Web Services Private CA quotas, or to request a quota increase, log into your Amazon Web Services account and visit the Service Quotas console.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ACMPCA: AWSService {
     // MARK: Member variables
 
@@ -911,6 +912,7 @@ public struct ACMPCA: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -922,7 +924,7 @@ extension ACMPCA {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA {
     /// Return PaginatorSequence for operation ``listCertificateAuthorities(_:logger:)``.
     ///
@@ -1036,6 +1038,7 @@ extension ACMPCA {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA.ListCertificateAuthoritiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACMPCA.ListCertificateAuthoritiesRequest {
@@ -1047,6 +1050,7 @@ extension ACMPCA.ListCertificateAuthoritiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA.ListPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACMPCA.ListPermissionsRequest {
@@ -1058,6 +1062,7 @@ extension ACMPCA.ListPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA.ListTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACMPCA.ListTagsRequest {
@@ -1071,7 +1076,7 @@ extension ACMPCA.ListTagsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA {
     /// Waiter for operation ``describeCertificateAuthorityAuditReport(_:logger:)``.
     ///

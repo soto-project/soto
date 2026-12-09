@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AutoScaling service.
 ///
 /// Amazon EC2 Auto Scaling The DescribeAutoScalingGroups API operation might be throttled when retrieving details for an Auto Scaling group that contains many instances. By default, this operation returns details for all instances in the group.  To help prevent throttling, you can set the IncludeInstances parameter to false to exclude instance details from the response. Amazon EC2 Auto Scaling is designed to automatically launch and terminate EC2 instances based on user-defined scaling policies, scheduled actions, and health checks. For more information, see the Amazon EC2 Auto Scaling User Guide and the Amazon EC2 Auto Scaling API Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AutoScaling: AWSService {
     // MARK: Member variables
 
@@ -2574,6 +2575,7 @@ public struct AutoScaling: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2585,7 +2587,7 @@ extension AutoScaling {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling {
     /// Return PaginatorSequence for operation ``describeAutoScalingGroups(_:logger:)``.
     ///
@@ -3105,6 +3107,7 @@ extension AutoScaling {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.AutoScalingGroupNamesType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.AutoScalingGroupNamesType {
@@ -3118,6 +3121,7 @@ extension AutoScaling.AutoScalingGroupNamesType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeAutoScalingInstancesType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeAutoScalingInstancesType {
@@ -3129,6 +3133,7 @@ extension AutoScaling.DescribeAutoScalingInstancesType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeInstanceRefreshesType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeInstanceRefreshesType {
@@ -3141,6 +3146,7 @@ extension AutoScaling.DescribeInstanceRefreshesType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeLoadBalancerTargetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeLoadBalancerTargetGroupsRequest {
@@ -3152,6 +3158,7 @@ extension AutoScaling.DescribeLoadBalancerTargetGroupsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeLoadBalancersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeLoadBalancersRequest {
@@ -3163,6 +3170,7 @@ extension AutoScaling.DescribeLoadBalancersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeNotificationConfigurationsType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeNotificationConfigurationsType {
@@ -3174,6 +3182,7 @@ extension AutoScaling.DescribeNotificationConfigurationsType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribePoliciesType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribePoliciesType {
@@ -3187,6 +3196,7 @@ extension AutoScaling.DescribePoliciesType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeScalingActivitiesType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeScalingActivitiesType {
@@ -3201,6 +3211,7 @@ extension AutoScaling.DescribeScalingActivitiesType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeScheduledActionsType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeScheduledActionsType {
@@ -3215,6 +3226,7 @@ extension AutoScaling.DescribeScheduledActionsType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeTagsType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeTagsType {
@@ -3226,6 +3238,7 @@ extension AutoScaling.DescribeTagsType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeTrafficSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeTrafficSourcesRequest {
@@ -3238,6 +3251,7 @@ extension AutoScaling.DescribeTrafficSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.DescribeWarmPoolType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.DescribeWarmPoolType {
@@ -3249,6 +3263,7 @@ extension AutoScaling.DescribeWarmPoolType: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling.LaunchConfigurationNamesType: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AutoScaling.LaunchConfigurationNamesType {
@@ -3262,7 +3277,7 @@ extension AutoScaling.LaunchConfigurationNamesType: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AutoScaling {
     /// Waiter for operation ``describeAutoScalingGroups(_:logger:)``.
     ///

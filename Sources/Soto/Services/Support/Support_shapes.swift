@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Support {
     // MARK: Enums
 
@@ -1571,6 +1572,7 @@ extension Support {
 // MARK: - Errors
 
 /// Error enum for Support
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SupportErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

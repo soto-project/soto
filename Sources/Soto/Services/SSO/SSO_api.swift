@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SSO service.
 ///
 /// AWS IAM Identity Center (successor to AWS Single Sign-On) Portal is a web service that makes it easy for you to assign user access to IAM Identity Center resources such as the AWS access portal. Users can get AWS account applications and roles assigned to them and get federated into the application.  Although AWS Single Sign-On was renamed, the sso and identitystore API namespaces will continue to retain their original name for backward compatibility purposes. For more information, see IAM Identity Center rename.  This reference guide describes the IAM Identity Center Portal operations that you can call programatically and includes detailed information on data types and errors.  AWS provides SDKs that consist of libraries and sample code for various programming languages and platforms, such as Java, Ruby, .Net, iOS, or Android. The SDKs provide a convenient way to create programmatic access to IAM Identity Center and other AWS services. For more information about the AWS SDKs, including how to download and install them, see Tools for Amazon Web Services.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSO: AWSService {
     // MARK: Member variables
 
@@ -291,6 +292,7 @@ public struct SSO: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSO {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -302,7 +304,7 @@ extension SSO {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSO {
     /// Return PaginatorSequence for operation ``listAccountRoles(_:logger:)``.
     ///
@@ -382,6 +384,7 @@ extension SSO {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSO.ListAccountRolesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSO.ListAccountRolesRequest {
@@ -394,6 +397,7 @@ extension SSO.ListAccountRolesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSO.ListAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSO.ListAccountsRequest {

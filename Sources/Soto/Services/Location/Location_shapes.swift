@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location {
     // MARK: Enums
 
@@ -6294,6 +6295,7 @@ extension Location {
 // MARK: - Errors
 
 /// Error enum for Location
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LocationErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

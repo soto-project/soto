@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS PcaConnectorScep service.
 ///
 /// Connector for SCEP creates a connector between Amazon Web Services Private CA and your SCEP-enabled clients and devices. For more information, see Connector for SCEP in the Amazon Web Services Private CA User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PcaConnectorScep: AWSService {
     // MARK: Member variables
 
@@ -497,6 +498,7 @@ public struct PcaConnectorScep: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PcaConnectorScep {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -508,7 +510,7 @@ extension PcaConnectorScep {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PcaConnectorScep {
     /// Return PaginatorSequence for operation ``listChallengeMetadata(_:logger:)``.
     ///
@@ -582,6 +584,7 @@ extension PcaConnectorScep {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PcaConnectorScep.ListChallengeMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PcaConnectorScep.ListChallengeMetadataRequest {
@@ -593,6 +596,7 @@ extension PcaConnectorScep.ListChallengeMetadataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PcaConnectorScep.ListConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PcaConnectorScep.ListConnectorsRequest {

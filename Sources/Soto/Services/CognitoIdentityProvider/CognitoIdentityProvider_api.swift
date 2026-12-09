@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CognitoIdentityProvider service.
 ///
 /// With the Amazon Cognito user pools API, you can configure user pools and authenticate users. To authenticate users from third-party identity providers (IdPs) in this API, you can link IdP users to native user profiles. Learn more about the authentication and authorization of federated users at Adding user pool sign-in through a third party and in the User pool federation endpoints and managed login reference. This API reference provides detailed information about API operations and object types in Amazon Cognito. Along with resource management operations, the Amazon Cognito user pools API includes classes of operations and authorization models for client-side and server-side authentication of users. You can interact with operations in the Amazon Cognito user pools API as any of the following subjects.   An administrator who wants to configure user pools, app clients, users, groups, or other user pool functions.   A server-side app, like a web application, that wants to use its Amazon Web Services privileges to manage, authenticate, or authorize a user.   A client-side app, like a mobile app, that wants to make unauthenticated requests to manage, authenticate, or authorize a user.   For more information, see Understanding API, OIDC, and managed login pages authentication in the Amazon Cognito Developer Guide. With your Amazon Web Services SDK, you can build the logic to support operational flows in every use case for this API. You can also make direct REST API requests to Amazon Cognito user pools service endpoints. The following links can get you started with the CognitoIdentityProvider client in supported Amazon Web Services SDKs. To get started with an Amazon Web Services SDK, see Tools to Build on Amazon Web Services. For example actions and scenarios, see Code examples for Amazon Cognito Identity Provider using Amazon Web Services SDKs.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CognitoIdentityProvider: AWSService {
     // MARK: Member variables
 
@@ -5145,6 +5146,7 @@ public struct CognitoIdentityProvider: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -5156,7 +5158,7 @@ extension CognitoIdentityProvider {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider {
     /// Return PaginatorSequence for operation ``adminListGroupsForUser(_:logger:)``.
     ///
@@ -5504,6 +5506,7 @@ extension CognitoIdentityProvider {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.AdminListGroupsForUserRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.AdminListGroupsForUserRequest {
@@ -5516,6 +5519,7 @@ extension CognitoIdentityProvider.AdminListGroupsForUserRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.AdminListUserAuthEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.AdminListUserAuthEventsRequest {
@@ -5528,6 +5532,7 @@ extension CognitoIdentityProvider.AdminListUserAuthEventsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListGroupsRequest {
@@ -5539,6 +5544,7 @@ extension CognitoIdentityProvider.ListGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListIdentityProvidersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListIdentityProvidersRequest {
@@ -5550,6 +5556,7 @@ extension CognitoIdentityProvider.ListIdentityProvidersRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListResourceServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListResourceServersRequest {
@@ -5561,6 +5568,7 @@ extension CognitoIdentityProvider.ListResourceServersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListUserPoolClientsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListUserPoolClientsRequest {
@@ -5572,6 +5580,7 @@ extension CognitoIdentityProvider.ListUserPoolClientsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListUserPoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListUserPoolsRequest {
@@ -5582,6 +5591,7 @@ extension CognitoIdentityProvider.ListUserPoolsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListUsersInGroupRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListUsersInGroupRequest {
@@ -5594,6 +5604,7 @@ extension CognitoIdentityProvider.ListUsersInGroupRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentityProvider.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentityProvider.ListUsersRequest {

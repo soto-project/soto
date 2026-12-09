@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS PI service.
 ///
 /// Amazon RDS Performance Insights Amazon RDS Performance Insights enables you to monitor and explore different dimensions of database load based on data captured from a running DB instance. The guide provides detailed information about Performance Insights data types, parameters and errors. When Performance Insights is enabled, the Amazon RDS Performance Insights API provides visibility into the performance of your DB instance. Amazon CloudWatch provides the authoritative source for Amazon Web Services service-vended monitoring metrics. Performance Insights offers a domain-specific view of DB load. DB load is measured as average active sessions. Performance Insights provides the data to API consumers as a two-dimensional time-series dataset. The time dimension provides DB load data for each time point in the queried time range. Each time point decomposes overall load in relation to the requested dimensions, measured at that time point. Examples include SQL, Wait event, User, and Host.   To learn more about Performance Insights and Amazon Aurora DB instances, go to the  Amazon Aurora User Guide .    To learn more about Performance Insights and Amazon RDS DB instances, go to the  Amazon RDS User Guide .    To learn more about Performance Insights and Amazon DocumentDB clusters, go to the  Amazon DocumentDB Developer Guide .
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PI: AWSService {
     // MARK: Member variables
 
@@ -756,6 +757,7 @@ public struct PI: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -767,7 +769,7 @@ extension PI {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI {
     /// Return PaginatorSequence for operation ``describeDimensionKeys(_:logger:)``.
     ///
@@ -1067,6 +1069,7 @@ extension PI {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI.DescribeDimensionKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PI.DescribeDimensionKeysRequest {
@@ -1087,6 +1090,7 @@ extension PI.DescribeDimensionKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI.GetResourceMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PI.GetResourceMetricsRequest {
@@ -1104,6 +1108,7 @@ extension PI.GetResourceMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI.ListAvailableResourceDimensionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PI.ListAvailableResourceDimensionsRequest {
@@ -1118,6 +1123,7 @@ extension PI.ListAvailableResourceDimensionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI.ListAvailableResourceMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PI.ListAvailableResourceMetricsRequest {
@@ -1131,6 +1137,7 @@ extension PI.ListAvailableResourceMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI.ListPerformanceAnalysisReportRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PI.ListPerformanceAnalysisReportRecommendationsRequest {
@@ -1145,6 +1152,7 @@ extension PI.ListPerformanceAnalysisReportRecommendationsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI.ListPerformanceAnalysisReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PI.ListPerformanceAnalysisReportsRequest {

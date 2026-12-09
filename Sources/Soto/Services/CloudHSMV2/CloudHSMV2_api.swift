@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudHSMV2 service.
 ///
 /// For more information about CloudHSM, see CloudHSM and the  CloudHSM User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudHSMV2: AWSService {
     // MARK: Member variables
 
@@ -762,6 +763,7 @@ public struct CloudHSMV2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudHSMV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -773,7 +775,7 @@ extension CloudHSMV2 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudHSMV2 {
     /// Return PaginatorSequence for operation ``describeBackups(_:logger:)``.
     ///
@@ -893,6 +895,7 @@ extension CloudHSMV2 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudHSMV2.DescribeBackupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudHSMV2.DescribeBackupsRequest {
@@ -906,6 +909,7 @@ extension CloudHSMV2.DescribeBackupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudHSMV2.DescribeClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudHSMV2.DescribeClustersRequest {
@@ -917,6 +921,7 @@ extension CloudHSMV2.DescribeClustersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudHSMV2.ListTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudHSMV2.ListTagsRequest {

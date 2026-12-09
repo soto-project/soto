@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS PaymentCryptography service.
 ///
 /// Amazon Web Services Payment Cryptography Control Plane APIs manage encryption keys for use during payment-related cryptographic operations. You can create, import, export, share, manage, and delete keys. You can also manage Identity and Access Management (IAM) policies for keys. For more information, see Identity and access management in the Amazon Web Services Payment Cryptography User Guide.  To use encryption keys for payment-related transaction processing and associated cryptographic operations, you use the Amazon Web Services Payment Cryptography Data Plane. You can perform actions like encrypt, decrypt, generate, and verify payment-related data. All Amazon Web Services Payment Cryptography API calls must be signed and transmitted using Transport Layer Security (TLS). We recommend you always use the latest supported TLS version for logging API requests.  Amazon Web Services Payment Cryptography supports CloudTrail for control plane operations, a service that logs Amazon Web Services API calls and related events for your Amazon Web Services account and delivers them to an Amazon S3 bucket you specify. By using the information collected by CloudTrail, you can determine what requests were made to Amazon Web Services Payment Cryptography, who made the request, when it was made, and so on. If you don't conﬁgure a trail, you can still view the most recent events in the CloudTrail console. For more information, see the CloudTrail User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PaymentCryptography: AWSService {
     // MARK: Member variables
 
@@ -1138,6 +1139,7 @@ public struct PaymentCryptography: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PaymentCryptography {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1149,7 +1151,7 @@ extension PaymentCryptography {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PaymentCryptography {
     /// Return PaginatorSequence for operation ``listAliases(_:logger:)``.
     ///
@@ -1263,6 +1265,7 @@ extension PaymentCryptography {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PaymentCryptography.ListAliasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PaymentCryptography.ListAliasesInput {
@@ -1274,6 +1277,7 @@ extension PaymentCryptography.ListAliasesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PaymentCryptography.ListKeysInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PaymentCryptography.ListKeysInput {
@@ -1285,6 +1289,7 @@ extension PaymentCryptography.ListKeysInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PaymentCryptography.ListTagsForResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PaymentCryptography.ListTagsForResourceInput {

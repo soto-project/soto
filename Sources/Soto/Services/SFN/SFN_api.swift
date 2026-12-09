@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SFN service.
 ///
 /// Step Functions With Step Functions, you can create workflows, also called state machines, to build distributed applications, automate processes, orchestrate microservices, and create data and machine learning pipelines. Through the Step Functions API, you can create, list, update, and delete state machines, activities, and other data types. You can start, stop, and redrive your state machines. Your activity workers can send task success, heartbeat, and failure responses. With API calls, you can also manage other aspects of your workflow, such as tags, versions, and aliases. For more information about developing solutions with Step Functions, see the  Step Functions Developer Guide .  If you use the Step Functions API actions using Amazon Web Services SDK integrations, make sure the API actions are in camel case and parameter names are in Pascal case. For example, you might use Step Functions API action startSyncExecution and specify its parameter as StateMachineArn.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SFN: AWSService {
     // MARK: Member variables
 
@@ -1440,6 +1441,7 @@ public struct SFN: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1451,7 +1453,7 @@ extension SFN {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN {
     /// Return PaginatorSequence for operation ``getExecutionHistory(_:logger:)``.
     ///
@@ -1648,6 +1650,7 @@ extension SFN {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN.GetExecutionHistoryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SFN.GetExecutionHistoryInput {
@@ -1661,6 +1664,7 @@ extension SFN.GetExecutionHistoryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN.ListActivitiesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SFN.ListActivitiesInput {
@@ -1671,6 +1675,7 @@ extension SFN.ListActivitiesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN.ListExecutionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SFN.ListExecutionsInput {
@@ -1685,6 +1690,7 @@ extension SFN.ListExecutionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN.ListMapRunsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SFN.ListMapRunsInput {
@@ -1696,6 +1702,7 @@ extension SFN.ListMapRunsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SFN.ListStateMachinesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SFN.ListStateMachinesInput {

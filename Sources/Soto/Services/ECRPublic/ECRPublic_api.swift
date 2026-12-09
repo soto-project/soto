@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ECRPublic service.
 ///
 /// Amazon Elastic Container Registry Public Amazon Elastic Container Registry Public (Amazon ECR Public) is a managed container image registry service. Amazon ECR provides both public and private registries to host your container images. You can use the Docker CLI or your preferred client to push, pull, and manage images. Amazon ECR provides a secure, scalable, and reliable registry for your Docker or Open Container Initiative (OCI) images. Amazon ECR supports public repositories with this API. For information about the Amazon ECR API for private repositories, see Amazon Elastic Container Registry API Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ECRPublic: AWSService {
     // MARK: Member variables
 
@@ -893,6 +894,7 @@ public struct ECRPublic: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECRPublic {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -904,7 +906,7 @@ extension ECRPublic {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECRPublic {
     /// Return PaginatorSequence for operation ``describeImageTags(_:logger:)``.
     ///
@@ -1064,6 +1066,7 @@ extension ECRPublic {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECRPublic.DescribeImageTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeImageTagsRequest {
@@ -1076,6 +1079,7 @@ extension ECRPublic.DescribeImageTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECRPublic.DescribeImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeImagesRequest {
@@ -1089,6 +1093,7 @@ extension ECRPublic.DescribeImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECRPublic.DescribeRegistriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeRegistriesRequest {
@@ -1099,6 +1104,7 @@ extension ECRPublic.DescribeRegistriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECRPublic.DescribeRepositoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeRepositoriesRequest {

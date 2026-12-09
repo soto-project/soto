@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS IoT service.
 ///
 /// IoT IoT provides secure, bi-directional communication between Internet-connected devices (such as sensors, actuators, embedded devices, or smart appliances) and the Amazon Web Services cloud. You can discover your custom IoT-Data endpoint to communicate with, configure rules for data processing and integration with other services, organize resources associated with each device (Registry), configure logging, and create and manage policies and credentials to authenticate devices. The service endpoints that expose this API are listed in Amazon Web Services IoT Core Endpoints and Quotas. You must use the endpoint for the region that has the resources you want to access. The service name used by Amazon Web Services Signature Version 4 to sign the request is: execute-api. For more information about how IoT works, see the Developer Guide. For information about how to use the credentials provider for IoT, see Authorizing Direct Calls to Amazon Web Services Services.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoT: AWSService {
     // MARK: Member variables
 
@@ -9705,6 +9706,7 @@ public struct IoT: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -9716,7 +9718,7 @@ extension IoT {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT {
     /// Return PaginatorSequence for operation ``getBehaviorModelTrainingSummaries(_:logger:)``.
     ///
@@ -12276,6 +12278,7 @@ extension IoT {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.GetBehaviorModelTrainingSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.GetBehaviorModelTrainingSummariesRequest {
@@ -12287,6 +12290,7 @@ extension IoT.GetBehaviorModelTrainingSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListActiveViolationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListActiveViolationsRequest {
@@ -12302,6 +12306,7 @@ extension IoT.ListActiveViolationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAttachedPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAttachedPoliciesRequest {
@@ -12314,6 +12319,7 @@ extension IoT.ListAttachedPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAuditFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAuditFindingsRequest {
@@ -12330,6 +12336,7 @@ extension IoT.ListAuditFindingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAuditMitigationActionsExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAuditMitigationActionsExecutionsRequest {
@@ -12343,6 +12350,7 @@ extension IoT.ListAuditMitigationActionsExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAuditMitigationActionsTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAuditMitigationActionsTasksRequest {
@@ -12358,6 +12366,7 @@ extension IoT.ListAuditMitigationActionsTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAuditSuppressionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAuditSuppressionsRequest {
@@ -12371,6 +12380,7 @@ extension IoT.ListAuditSuppressionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAuditTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAuditTasksRequest {
@@ -12385,6 +12395,7 @@ extension IoT.ListAuditTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListAuthorizersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListAuthorizersRequest {
@@ -12397,6 +12408,7 @@ extension IoT.ListAuthorizersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListBillingGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListBillingGroupsRequest {
@@ -12408,6 +12420,7 @@ extension IoT.ListBillingGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListCACertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListCACertificatesRequest {
@@ -12420,6 +12433,7 @@ extension IoT.ListCACertificatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListCertificatesByCARequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListCertificatesByCARequest {
@@ -12432,6 +12446,7 @@ extension IoT.ListCertificatesByCARequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListCertificatesRequest {
@@ -12443,6 +12458,7 @@ extension IoT.ListCertificatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListCommandExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListCommandExecutionsRequest {
@@ -12460,6 +12476,7 @@ extension IoT.ListCommandExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListCommandsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListCommandsRequest {
@@ -12473,6 +12490,7 @@ extension IoT.ListCommandsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListCustomMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListCustomMetricsRequest {
@@ -12483,6 +12501,7 @@ extension IoT.ListCustomMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListDetectMitigationActionsExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListDetectMitigationActionsExecutionsRequest {
@@ -12498,6 +12517,7 @@ extension IoT.ListDetectMitigationActionsExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListDetectMitigationActionsTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListDetectMitigationActionsTasksRequest {
@@ -12510,6 +12530,7 @@ extension IoT.ListDetectMitigationActionsTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListDimensionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListDimensionsRequest {
@@ -12520,6 +12541,7 @@ extension IoT.ListDimensionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListDomainConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListDomainConfigurationsRequest {
@@ -12531,6 +12553,7 @@ extension IoT.ListDomainConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListFleetMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListFleetMetricsRequest {
@@ -12541,6 +12564,7 @@ extension IoT.ListFleetMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListIndicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListIndicesRequest {
@@ -12551,6 +12575,7 @@ extension IoT.ListIndicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListJobExecutionsForJobRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListJobExecutionsForJobRequest {
@@ -12563,6 +12588,7 @@ extension IoT.ListJobExecutionsForJobRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListJobExecutionsForThingRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListJobExecutionsForThingRequest {
@@ -12577,6 +12603,7 @@ extension IoT.ListJobExecutionsForThingRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListJobTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListJobTemplatesRequest {
@@ -12587,6 +12614,7 @@ extension IoT.ListJobTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListJobsRequest {
@@ -12602,6 +12630,7 @@ extension IoT.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListManagedJobTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListManagedJobTemplatesRequest {
@@ -12613,6 +12642,7 @@ extension IoT.ListManagedJobTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListMetricValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListMetricValuesRequest {
@@ -12629,6 +12659,7 @@ extension IoT.ListMetricValuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListMitigationActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListMitigationActionsRequest {
@@ -12640,6 +12671,7 @@ extension IoT.ListMitigationActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListOTAUpdatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListOTAUpdatesRequest {
@@ -12651,6 +12683,7 @@ extension IoT.ListOTAUpdatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListOutgoingCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListOutgoingCertificatesRequest {
@@ -12662,6 +12695,7 @@ extension IoT.ListOutgoingCertificatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPackageVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPackageVersionsRequest {
@@ -12674,6 +12708,7 @@ extension IoT.ListPackageVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPackagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPackagesRequest {
@@ -12684,6 +12719,7 @@ extension IoT.ListPackagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPoliciesRequest {
@@ -12695,6 +12731,7 @@ extension IoT.ListPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPolicyPrincipalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPolicyPrincipalsRequest {
@@ -12707,6 +12744,7 @@ extension IoT.ListPolicyPrincipalsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPrincipalPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPrincipalPoliciesRequest {
@@ -12719,6 +12757,7 @@ extension IoT.ListPrincipalPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPrincipalThingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPrincipalThingsRequest {
@@ -12730,6 +12769,7 @@ extension IoT.ListPrincipalThingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListPrincipalThingsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListPrincipalThingsV2Request {
@@ -12742,6 +12782,7 @@ extension IoT.ListPrincipalThingsV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListProvisioningTemplateVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListProvisioningTemplateVersionsRequest {
@@ -12753,6 +12794,7 @@ extension IoT.ListProvisioningTemplateVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListProvisioningTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListProvisioningTemplatesRequest {
@@ -12763,6 +12805,7 @@ extension IoT.ListProvisioningTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListRelatedResourcesForAuditFindingRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListRelatedResourcesForAuditFindingRequest {
@@ -12774,6 +12817,7 @@ extension IoT.ListRelatedResourcesForAuditFindingRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListRoleAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListRoleAliasesRequest {
@@ -12785,6 +12829,7 @@ extension IoT.ListRoleAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListSbomValidationResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListSbomValidationResultsRequest {
@@ -12798,6 +12843,7 @@ extension IoT.ListSbomValidationResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListScheduledAuditsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListScheduledAuditsRequest {
@@ -12808,6 +12854,7 @@ extension IoT.ListScheduledAuditsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListSecurityProfilesForTargetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListSecurityProfilesForTargetRequest {
@@ -12820,6 +12867,7 @@ extension IoT.ListSecurityProfilesForTargetRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListSecurityProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListSecurityProfilesRequest {
@@ -12832,6 +12880,7 @@ extension IoT.ListSecurityProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListStreamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListStreamsRequest {
@@ -12843,6 +12892,7 @@ extension IoT.ListStreamsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListTagsForResourceRequest {
@@ -12853,6 +12903,7 @@ extension IoT.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListTargetsForPolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListTargetsForPolicyRequest {
@@ -12864,6 +12915,7 @@ extension IoT.ListTargetsForPolicyRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListTargetsForSecurityProfileRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListTargetsForSecurityProfileRequest {
@@ -12875,6 +12927,7 @@ extension IoT.ListTargetsForSecurityProfileRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingGroupsForThingRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingGroupsForThingRequest {
@@ -12886,6 +12939,7 @@ extension IoT.ListThingGroupsForThingRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingGroupsRequest {
@@ -12899,6 +12953,7 @@ extension IoT.ListThingGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingPrincipalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingPrincipalsRequest {
@@ -12910,6 +12965,7 @@ extension IoT.ListThingPrincipalsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingPrincipalsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingPrincipalsV2Request {
@@ -12922,6 +12978,7 @@ extension IoT.ListThingPrincipalsV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingRegistrationTaskReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingRegistrationTaskReportsRequest {
@@ -12934,6 +12991,7 @@ extension IoT.ListThingRegistrationTaskReportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingRegistrationTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingRegistrationTasksRequest {
@@ -12945,6 +13003,7 @@ extension IoT.ListThingRegistrationTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingTypesRequest {
@@ -12956,6 +13015,7 @@ extension IoT.ListThingTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingsInBillingGroupRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingsInBillingGroupRequest {
@@ -12967,6 +13027,7 @@ extension IoT.ListThingsInBillingGroupRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingsInThingGroupRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingsInThingGroupRequest {
@@ -12979,6 +13040,7 @@ extension IoT.ListThingsInThingGroupRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListThingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListThingsRequest {
@@ -12993,6 +13055,7 @@ extension IoT.ListThingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListTopicRuleDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListTopicRuleDestinationsRequest {
@@ -13003,6 +13066,7 @@ extension IoT.ListTopicRuleDestinationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListTopicRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListTopicRulesRequest {
@@ -13015,6 +13079,7 @@ extension IoT.ListTopicRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListV2LoggingLevelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListV2LoggingLevelsRequest {
@@ -13026,6 +13091,7 @@ extension IoT.ListV2LoggingLevelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoT.ListViolationEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoT.ListViolationEventsRequest {

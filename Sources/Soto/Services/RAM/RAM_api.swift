@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS RAM service.
 ///
 /// This is the Resource Access Manager API Reference. This documentation provides descriptions and syntax for each of the actions and data types in RAM. RAM is a service that helps you securely share your Amazon Web Services resources to other Amazon Web Services accounts. If you use Organizations to manage your accounts, then you can share your resources with your entire organization or to organizational units (OUs). For supported resource types, you can also share resources with individual Identity and Access Management (IAM) roles and users.  To learn more about RAM, see the following resources:    Resource Access Manager product page     Resource Access Manager User Guide
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RAM: AWSService {
     // MARK: Member variables
 
@@ -1579,6 +1580,7 @@ public struct RAM: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1590,7 +1592,7 @@ extension RAM {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM {
     /// Return PaginatorSequence for operation ``getResourcePolicies(_:logger:)``.
     ///
@@ -2207,6 +2209,7 @@ extension RAM {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.GetResourcePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.GetResourcePoliciesRequest {
@@ -2219,6 +2222,7 @@ extension RAM.GetResourcePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.GetResourceShareAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.GetResourceShareAssociationsRequest {
@@ -2234,6 +2238,7 @@ extension RAM.GetResourceShareAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.GetResourceShareInvitationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.GetResourceShareInvitationsRequest {
@@ -2246,6 +2251,7 @@ extension RAM.GetResourceShareInvitationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.GetResourceSharesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.GetResourceSharesRequest {
@@ -2263,6 +2269,7 @@ extension RAM.GetResourceSharesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListPendingInvitationResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListPendingInvitationResourcesRequest {
@@ -2275,6 +2282,7 @@ extension RAM.ListPendingInvitationResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListPermissionAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListPermissionAssociationsRequest {
@@ -2291,6 +2299,7 @@ extension RAM.ListPermissionAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListPermissionVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListPermissionVersionsRequest {
@@ -2302,6 +2311,7 @@ extension RAM.ListPermissionVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListPermissionsRequest {
@@ -2314,6 +2324,7 @@ extension RAM.ListPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListPrincipalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListPrincipalsRequest {
@@ -2329,6 +2340,7 @@ extension RAM.ListPrincipalsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListReplacePermissionAssociationsWorkRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListReplacePermissionAssociationsWorkRequest {
@@ -2341,6 +2353,7 @@ extension RAM.ListReplacePermissionAssociationsWorkRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListResourceSharePermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListResourceSharePermissionsRequest {
@@ -2352,6 +2365,7 @@ extension RAM.ListResourceSharePermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListResourceTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListResourceTypesRequest {
@@ -2363,6 +2377,7 @@ extension RAM.ListResourceTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListResourcesRequest {
@@ -2379,6 +2394,7 @@ extension RAM.ListResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RAM.ListSourceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RAM.ListSourceAssociationsRequest {

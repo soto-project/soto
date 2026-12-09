@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Scheduler service.
 ///
 ///  Amazon EventBridge Scheduler is a serverless scheduler that allows you to create, run, and manage tasks from one central, managed service. EventBridge Scheduler delivers your tasks reliably, with built-in mechanisms that adjust your schedules based on the availability of downstream targets. The following reference lists the available API actions, and data types for EventBridge Scheduler.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Scheduler: AWSService {
     // MARK: Member variables
 
@@ -578,6 +579,7 @@ public struct Scheduler: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Scheduler {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -589,7 +591,7 @@ extension Scheduler {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Scheduler {
     /// Return PaginatorSequence for operation ``listScheduleGroups(_:logger:)``.
     ///
@@ -672,6 +674,7 @@ extension Scheduler {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Scheduler.ListScheduleGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Scheduler.ListScheduleGroupsInput {
@@ -683,6 +686,7 @@ extension Scheduler.ListScheduleGroupsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Scheduler.ListSchedulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Scheduler.ListSchedulesInput {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LexModelsV2 service.
 ///
 /// This document provides detailed information about the Amazon Lex V2 API actions and their parameters. For information about the IAM access control permissions you need to use this API, see Identity-based policies for Amazon Lex V2. Amazon Lex V2 Model Building V2 operations let you build and manage bots. If you use a custom HTTP client to call Amazon Lex Model Building V2 operations, you must set the "Content-Type" HTTP header to "application/x-amz-json-1.1". Otherwise, you receive an HTTP 404 - UnknownOperationException in the response. Amazon Lex Model Building V2 operations return the responses with the "application/x-amz-json-1.1" content type. You can use Amazon Web Services SDKs to access Amazon Lex V2 APIs using your favorite programming language. The SDKs automatically perform useful tasks for you, such as:   Cryptographically sign your service requests   Retry requests   Handle error responses   The following resources provide additional information about the Amazon Lex V2 Model Building API.    Amazon Web Services General Reference     Amazon Lex V2 Endpoints for each region.      Command Line Interface      Amazon Lex Model Building V2 CLI commands.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LexModelsV2: AWSService {
     // MARK: Member variables
 
@@ -4395,6 +4396,7 @@ public struct LexModelsV2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4406,7 +4408,7 @@ extension LexModelsV2 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2 {
     /// Return PaginatorSequence for operation ``describeBotAnalyzerRecommendation(_:logger:)``.
     ///
@@ -5771,6 +5773,7 @@ extension LexModelsV2 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.DescribeBotAnalyzerRecommendationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.DescribeBotAnalyzerRecommendationRequest {
@@ -5783,6 +5786,7 @@ extension LexModelsV2.DescribeBotAnalyzerRecommendationRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListAggregatedUtterancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListAggregatedUtterancesRequest {
@@ -5800,6 +5804,7 @@ extension LexModelsV2.ListAggregatedUtterancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotAliasReplicasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotAliasReplicasRequest {
@@ -5812,6 +5817,7 @@ extension LexModelsV2.ListBotAliasReplicasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotAliasesRequest {
@@ -5823,6 +5829,7 @@ extension LexModelsV2.ListBotAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotAnalyzerHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotAnalyzerHistoryRequest {
@@ -5836,6 +5843,7 @@ extension LexModelsV2.ListBotAnalyzerHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotLocalesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotLocalesRequest {
@@ -5850,6 +5858,7 @@ extension LexModelsV2.ListBotLocalesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotRecommendationsRequest {
@@ -5863,6 +5872,7 @@ extension LexModelsV2.ListBotRecommendationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotResourceGenerationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotResourceGenerationsRequest {
@@ -5877,6 +5887,7 @@ extension LexModelsV2.ListBotResourceGenerationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotVersionReplicasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotVersionReplicasRequest {
@@ -5890,6 +5901,7 @@ extension LexModelsV2.ListBotVersionReplicasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotVersionsRequest {
@@ -5902,6 +5914,7 @@ extension LexModelsV2.ListBotVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBotsRequest {
@@ -5914,6 +5927,7 @@ extension LexModelsV2.ListBotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBuiltInIntentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBuiltInIntentsRequest {
@@ -5926,6 +5940,7 @@ extension LexModelsV2.ListBuiltInIntentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListBuiltInSlotTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListBuiltInSlotTypesRequest {
@@ -5938,6 +5953,7 @@ extension LexModelsV2.ListBuiltInSlotTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListCustomVocabularyItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListCustomVocabularyItemsRequest {
@@ -5951,6 +5967,7 @@ extension LexModelsV2.ListCustomVocabularyItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListExportsRequest {
@@ -5966,6 +5983,7 @@ extension LexModelsV2.ListExportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListImportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListImportsRequest {
@@ -5981,6 +5999,7 @@ extension LexModelsV2.ListImportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListIntentMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListIntentMetricsRequest {
@@ -5998,6 +6017,7 @@ extension LexModelsV2.ListIntentMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListIntentStageMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListIntentStageMetricsRequest {
@@ -6015,6 +6035,7 @@ extension LexModelsV2.ListIntentStageMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListIntentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListIntentsRequest {
@@ -6030,6 +6051,7 @@ extension LexModelsV2.ListIntentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListRecommendedIntentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListRecommendedIntentsRequest {
@@ -6044,6 +6066,7 @@ extension LexModelsV2.ListRecommendedIntentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListSessionAnalyticsDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListSessionAnalyticsDataRequest {
@@ -6059,6 +6082,7 @@ extension LexModelsV2.ListSessionAnalyticsDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListSessionMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListSessionMetricsRequest {
@@ -6076,6 +6100,7 @@ extension LexModelsV2.ListSessionMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListSlotTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListSlotTypesRequest {
@@ -6091,6 +6116,7 @@ extension LexModelsV2.ListSlotTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListSlotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListSlotsRequest {
@@ -6107,6 +6133,7 @@ extension LexModelsV2.ListSlotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListTestExecutionResultItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListTestExecutionResultItemsRequest {
@@ -6119,6 +6146,7 @@ extension LexModelsV2.ListTestExecutionResultItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListTestExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListTestExecutionsRequest {
@@ -6130,6 +6158,7 @@ extension LexModelsV2.ListTestExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListTestSetRecordsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListTestSetRecordsRequest {
@@ -6141,6 +6170,7 @@ extension LexModelsV2.ListTestSetRecordsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListTestSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListTestSetsRequest {
@@ -6152,6 +6182,7 @@ extension LexModelsV2.ListTestSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListUtteranceAnalyticsDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListUtteranceAnalyticsDataRequest {
@@ -6167,6 +6198,7 @@ extension LexModelsV2.ListUtteranceAnalyticsDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2.ListUtteranceMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelsV2.ListUtteranceMetricsRequest {
@@ -6187,7 +6219,7 @@ extension LexModelsV2.ListUtteranceMetricsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelsV2 {
     /// Waiter for operation ``describeBotAlias(_:logger:)``.
     ///

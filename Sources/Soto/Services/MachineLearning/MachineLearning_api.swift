@@ -30,6 +30,7 @@ import Foundation
 ///
 /// Definition of the public APIs
 /// 		exposed by Amazon Machine Learning
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MachineLearning: AWSService {
     // MARK: Member variables
 
@@ -1191,6 +1192,7 @@ public struct MachineLearning: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1202,7 +1204,7 @@ extension MachineLearning {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning {
     /// Return PaginatorSequence for operation ``describeBatchPredictions(_:logger:)``.
     ///
@@ -1449,6 +1451,7 @@ extension MachineLearning {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning.DescribeBatchPredictionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MachineLearning.DescribeBatchPredictionsInput {
@@ -1468,6 +1471,7 @@ extension MachineLearning.DescribeBatchPredictionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning.DescribeDataSourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MachineLearning.DescribeDataSourcesInput {
@@ -1487,6 +1491,7 @@ extension MachineLearning.DescribeDataSourcesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning.DescribeEvaluationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MachineLearning.DescribeEvaluationsInput {
@@ -1506,6 +1511,7 @@ extension MachineLearning.DescribeEvaluationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning.DescribeMLModelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MachineLearning.DescribeMLModelsInput {
@@ -1527,7 +1533,7 @@ extension MachineLearning.DescribeMLModelsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning {
     /// Waiter for operation ``describeBatchPredictions(_:logger:)``.
     ///

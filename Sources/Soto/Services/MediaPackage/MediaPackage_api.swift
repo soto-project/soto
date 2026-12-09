@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MediaPackage service.
 ///
 /// AWS Elemental MediaPackage
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaPackage: AWSService {
     // MARK: Member variables
 
@@ -789,6 +790,7 @@ public struct MediaPackage: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaPackage {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -800,7 +802,7 @@ extension MediaPackage {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaPackage {
     /// Return PaginatorSequence for operation ``listChannels(_:logger:)``.
     ///
@@ -914,6 +916,7 @@ extension MediaPackage {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaPackage.ListChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaPackage.ListChannelsRequest {
@@ -924,6 +927,7 @@ extension MediaPackage.ListChannelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaPackage.ListHarvestJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaPackage.ListHarvestJobsRequest {
@@ -936,6 +940,7 @@ extension MediaPackage.ListHarvestJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaPackage.ListOriginEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaPackage.ListOriginEndpointsRequest {

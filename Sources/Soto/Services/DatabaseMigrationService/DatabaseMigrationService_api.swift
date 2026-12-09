@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DatabaseMigrationService service.
 ///
 /// Database Migration Service Database Migration Service (DMS) can migrate your data to and from the most widely used commercial and open-source databases such as Oracle, PostgreSQL, Microsoft SQL Server, Amazon Redshift, MariaDB, Amazon Aurora, MySQL, and SAP Adaptive Server Enterprise (ASE). The service supports homogeneous migrations such as Oracle to Oracle, as well as heterogeneous migrations between different database platforms, such as Oracle to MySQL or SQL Server to PostgreSQL. For more information about DMS, see What Is Database Migration Service? in the Database Migration Service User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DatabaseMigrationService: AWSService {
     // MARK: Member variables
 
@@ -4738,6 +4739,7 @@ public struct DatabaseMigrationService: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4749,7 +4751,7 @@ extension DatabaseMigrationService {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService {
     /// Return PaginatorSequence for operation ``describeApplicableIndividualAssessments(_:logger:)``.
     ///
@@ -6378,6 +6380,7 @@ extension DatabaseMigrationService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeApplicableIndividualAssessmentsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeApplicableIndividualAssessmentsMessage {
@@ -6394,6 +6397,7 @@ extension DatabaseMigrationService.DescribeApplicableIndividualAssessmentsMessag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeCertificatesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeCertificatesMessage {
@@ -6405,6 +6409,7 @@ extension DatabaseMigrationService.DescribeCertificatesMessage: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeConnectionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeConnectionsMessage {
@@ -6416,6 +6421,7 @@ extension DatabaseMigrationService.DescribeConnectionsMessage: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeDataMigrationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeDataMigrationsMessage {
@@ -6429,6 +6435,7 @@ extension DatabaseMigrationService.DescribeDataMigrationsMessage: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeDataProvidersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeDataProvidersMessage {
@@ -6440,6 +6447,7 @@ extension DatabaseMigrationService.DescribeDataProvidersMessage: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeEndpointSettingsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeEndpointSettingsMessage {
@@ -6451,6 +6459,7 @@ extension DatabaseMigrationService.DescribeEndpointSettingsMessage: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeEndpointTypesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeEndpointTypesMessage {
@@ -6462,6 +6471,7 @@ extension DatabaseMigrationService.DescribeEndpointTypesMessage: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeEndpointsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeEndpointsMessage {
@@ -6473,6 +6483,7 @@ extension DatabaseMigrationService.DescribeEndpointsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeEngineVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeEngineVersionsMessage {
@@ -6483,6 +6494,7 @@ extension DatabaseMigrationService.DescribeEngineVersionsMessage: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeEventSubscriptionsMessage {
@@ -6495,6 +6507,7 @@ extension DatabaseMigrationService.DescribeEventSubscriptionsMessage: AWSPaginat
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeEventsMessage {
@@ -6512,6 +6525,7 @@ extension DatabaseMigrationService.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeExtensionPackAssociationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeExtensionPackAssociationsMessage {
@@ -6524,6 +6538,7 @@ extension DatabaseMigrationService.DescribeExtensionPackAssociationsMessage: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeFleetAdvisorCollectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeFleetAdvisorCollectorsRequest {
@@ -6535,6 +6550,7 @@ extension DatabaseMigrationService.DescribeFleetAdvisorCollectorsRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeFleetAdvisorDatabasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeFleetAdvisorDatabasesRequest {
@@ -6546,6 +6562,7 @@ extension DatabaseMigrationService.DescribeFleetAdvisorDatabasesRequest: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeFleetAdvisorLsaAnalysisRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeFleetAdvisorLsaAnalysisRequest {
@@ -6556,6 +6573,7 @@ extension DatabaseMigrationService.DescribeFleetAdvisorLsaAnalysisRequest: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeFleetAdvisorSchemaObjectSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeFleetAdvisorSchemaObjectSummaryRequest {
@@ -6567,6 +6585,7 @@ extension DatabaseMigrationService.DescribeFleetAdvisorSchemaObjectSummaryReques
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeFleetAdvisorSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeFleetAdvisorSchemasRequest {
@@ -6578,6 +6597,7 @@ extension DatabaseMigrationService.DescribeFleetAdvisorSchemasRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeInstanceProfilesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeInstanceProfilesMessage {
@@ -6589,6 +6609,7 @@ extension DatabaseMigrationService.DescribeInstanceProfilesMessage: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelAssessmentsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelAssessmentsMessage {
@@ -6601,6 +6622,7 @@ extension DatabaseMigrationService.DescribeMetadataModelAssessmentsMessage: AWSP
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelChildrenMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelChildrenMessage {
@@ -6614,6 +6636,7 @@ extension DatabaseMigrationService.DescribeMetadataModelChildrenMessage: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelConversionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelConversionsMessage {
@@ -6626,6 +6649,7 @@ extension DatabaseMigrationService.DescribeMetadataModelConversionsMessage: AWSP
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelCreationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelCreationsMessage {
@@ -6638,6 +6662,7 @@ extension DatabaseMigrationService.DescribeMetadataModelCreationsMessage: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelExportsAsScriptMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelExportsAsScriptMessage {
@@ -6650,6 +6675,7 @@ extension DatabaseMigrationService.DescribeMetadataModelExportsAsScriptMessage: 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelExportsToTargetMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelExportsToTargetMessage {
@@ -6662,6 +6688,7 @@ extension DatabaseMigrationService.DescribeMetadataModelExportsToTargetMessage: 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMetadataModelImportsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMetadataModelImportsMessage {
@@ -6674,6 +6701,7 @@ extension DatabaseMigrationService.DescribeMetadataModelImportsMessage: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeMigrationProjectsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeMigrationProjectsMessage {
@@ -6685,6 +6713,7 @@ extension DatabaseMigrationService.DescribeMigrationProjectsMessage: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeOrderableReplicationInstancesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeOrderableReplicationInstancesMessage {
@@ -6695,6 +6724,7 @@ extension DatabaseMigrationService.DescribeOrderableReplicationInstancesMessage:
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribePendingMaintenanceActionsMessage {
@@ -6707,6 +6737,7 @@ extension DatabaseMigrationService.DescribePendingMaintenanceActionsMessage: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeRecommendationLimitationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeRecommendationLimitationsRequest {
@@ -6718,6 +6749,7 @@ extension DatabaseMigrationService.DescribeRecommendationLimitationsRequest: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeRecommendationsRequest {
@@ -6729,6 +6761,7 @@ extension DatabaseMigrationService.DescribeRecommendationsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationConfigsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationConfigsMessage {
@@ -6740,6 +6773,7 @@ extension DatabaseMigrationService.DescribeReplicationConfigsMessage: AWSPaginat
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationInstanceTaskLogsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationInstanceTaskLogsMessage {
@@ -6751,6 +6785,7 @@ extension DatabaseMigrationService.DescribeReplicationInstanceTaskLogsMessage: A
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationInstancesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationInstancesMessage {
@@ -6762,6 +6797,7 @@ extension DatabaseMigrationService.DescribeReplicationInstancesMessage: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationSubnetGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationSubnetGroupsMessage {
@@ -6773,6 +6809,7 @@ extension DatabaseMigrationService.DescribeReplicationSubnetGroupsMessage: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationTableStatisticsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationTableStatisticsMessage {
@@ -6785,6 +6822,7 @@ extension DatabaseMigrationService.DescribeReplicationTableStatisticsMessage: AW
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationTaskAssessmentResultsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationTaskAssessmentResultsMessage {
@@ -6796,6 +6834,7 @@ extension DatabaseMigrationService.DescribeReplicationTaskAssessmentResultsMessa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationTaskAssessmentRunsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationTaskAssessmentRunsMessage {
@@ -6807,6 +6846,7 @@ extension DatabaseMigrationService.DescribeReplicationTaskAssessmentRunsMessage:
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationTaskIndividualAssessmentsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationTaskIndividualAssessmentsMessage {
@@ -6818,6 +6858,7 @@ extension DatabaseMigrationService.DescribeReplicationTaskIndividualAssessmentsM
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationTasksMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationTasksMessage {
@@ -6830,6 +6871,7 @@ extension DatabaseMigrationService.DescribeReplicationTasksMessage: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeReplicationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeReplicationsMessage {
@@ -6841,6 +6883,7 @@ extension DatabaseMigrationService.DescribeReplicationsMessage: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeSchemasMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeSchemasMessage {
@@ -6852,6 +6895,7 @@ extension DatabaseMigrationService.DescribeSchemasMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService.DescribeTableStatisticsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DatabaseMigrationService.DescribeTableStatisticsMessage {
@@ -6866,7 +6910,7 @@ extension DatabaseMigrationService.DescribeTableStatisticsMessage: AWSPaginateTo
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService {
     /// Waiter for operation ``describeEndpoints(_:logger:)``.
     ///

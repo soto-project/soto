@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DynamoDBStreams service.
 ///
 /// Amazon DynamoDB Amazon DynamoDB Streams provides API actions for accessing streams and processing stream records. To learn more about application development with Streams, see Capturing Table Activity with DynamoDB Streams in the Amazon DynamoDB Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DynamoDBStreams: AWSService {
     // MARK: Member variables
 
@@ -272,6 +273,7 @@ public struct DynamoDBStreams: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDBStreams {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

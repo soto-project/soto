@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ManagedBlockchain service.
 ///
 ///  Amazon Managed Blockchain is a fully managed service for creating and managing blockchain networks using open-source frameworks. Blockchain allows you to build applications where multiple parties can securely and transparently run transactions and share data without the need for a trusted, central authority. Managed Blockchain supports the Hyperledger Fabric and Ethereum open-source frameworks. Because of fundamental differences between the frameworks, some API actions or data types may only apply in the context of one framework and not the other. For example, actions related to Hyperledger Fabric network members such as CreateMember and DeleteMember don't apply to Ethereum. The description for each action indicates the framework or frameworks to which it applies. Data types and properties that apply only in the context of a particular framework are similarly indicated.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ManagedBlockchain: AWSService {
     // MARK: Member variables
 
@@ -1082,6 +1083,7 @@ public struct ManagedBlockchain: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1093,7 +1095,7 @@ extension ManagedBlockchain {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain {
     /// Return PaginatorSequence for operation ``listAccessors(_:logger:)``.
     ///
@@ -1376,6 +1378,7 @@ extension ManagedBlockchain {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListAccessorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListAccessorsInput {
@@ -1387,6 +1390,7 @@ extension ManagedBlockchain.ListAccessorsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListInvitationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListInvitationsInput {
@@ -1397,6 +1401,7 @@ extension ManagedBlockchain.ListInvitationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListMembersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListMembersInput {
@@ -1411,6 +1416,7 @@ extension ManagedBlockchain.ListMembersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListNetworksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListNetworksInput {
@@ -1424,6 +1430,7 @@ extension ManagedBlockchain.ListNetworksInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListNodesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListNodesInput {
@@ -1437,6 +1444,7 @@ extension ManagedBlockchain.ListNodesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListProposalVotesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListProposalVotesInput {
@@ -1449,6 +1457,7 @@ extension ManagedBlockchain.ListProposalVotesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchain.ListProposalsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchain.ListProposalsInput {

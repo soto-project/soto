@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GeoPlaces {
     // MARK: Enums
 
@@ -3393,6 +3394,7 @@ extension GeoPlaces {
 // MARK: - Errors
 
 /// Error enum for GeoPlaces
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GeoPlacesErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

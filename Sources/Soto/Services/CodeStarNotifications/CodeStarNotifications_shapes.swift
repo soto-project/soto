@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeStarNotifications {
     // MARK: Enums
 
@@ -851,6 +852,7 @@ extension CodeStarNotifications {
 // MARK: - Errors
 
 /// Error enum for CodeStarNotifications
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeStarNotificationsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

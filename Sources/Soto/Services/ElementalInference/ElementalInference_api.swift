@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ElementalInference service.
 ///
 /// This is the AWS Elemental Inference REST API Reference. It provides information on the URL, request contents, and response contents of each AWS Elemental Inference REST operation.  We assume that you have the IAM permissions that you need to use AWS Elemental Inference via the REST API. We also assume that you are familiar with the features and operations of AWS Elemental Inference as described in AWS Elemental Inference User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElementalInference: AWSService {
     // MARK: Member variables
 
@@ -806,6 +807,7 @@ public struct ElementalInference: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -817,7 +819,7 @@ extension ElementalInference {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference {
     /// Return PaginatorSequence for operation ``listDictionaries(_:logger:)``.
     ///
@@ -934,6 +936,7 @@ extension ElementalInference {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference.ListDictionariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElementalInference.ListDictionariesRequest {
@@ -944,6 +947,7 @@ extension ElementalInference.ListDictionariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference.ListFeedsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElementalInference.ListFeedsRequest {
@@ -954,6 +958,7 @@ extension ElementalInference.ListFeedsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference.SearchFixturesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElementalInference.SearchFixturesRequest {
@@ -970,7 +975,7 @@ extension ElementalInference.SearchFixturesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference {
     /// Waiter for operation ``getFeed(_:logger:)``.
     ///

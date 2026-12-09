@@ -27,6 +27,7 @@ import Foundation
 #endif
 
 /// Service object for interacting with AWS KinesisVideo service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KinesisVideo: AWSService {
     // MARK: Member variables
 
@@ -1234,6 +1235,7 @@ public struct KinesisVideo: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideo {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1245,7 +1247,7 @@ extension KinesisVideo {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideo {
     /// Return PaginatorSequence for operation ``describeMappedResourceConfiguration(_:logger:)``.
     ///
@@ -1399,6 +1401,7 @@ extension KinesisVideo {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideo.DescribeMappedResourceConfigurationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KinesisVideo.DescribeMappedResourceConfigurationInput {
@@ -1411,6 +1414,7 @@ extension KinesisVideo.DescribeMappedResourceConfigurationInput: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideo.ListEdgeAgentConfigurationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KinesisVideo.ListEdgeAgentConfigurationsInput {
@@ -1422,6 +1426,7 @@ extension KinesisVideo.ListEdgeAgentConfigurationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideo.ListSignalingChannelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KinesisVideo.ListSignalingChannelsInput {
@@ -1433,6 +1438,7 @@ extension KinesisVideo.ListSignalingChannelsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideo.ListStreamsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KinesisVideo.ListStreamsInput {

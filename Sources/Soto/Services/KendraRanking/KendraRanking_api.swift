@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS KendraRanking service.
 ///
 /// Amazon Kendra Intelligent Ranking uses Amazon Kendra  semantic search capabilities to intelligently re-rank a search  service's results.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KendraRanking: AWSService {
     // MARK: Member variables
 
@@ -491,6 +492,7 @@ public struct KendraRanking: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KendraRanking {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -502,7 +504,7 @@ extension KendraRanking {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KendraRanking {
     /// Return PaginatorSequence for operation ``listRescoreExecutionPlans(_:logger:)``.
     ///
@@ -539,6 +541,7 @@ extension KendraRanking {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KendraRanking.ListRescoreExecutionPlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KendraRanking.ListRescoreExecutionPlansRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS PersonalizeEvents service.
 ///
 /// Amazon Personalize can consume real-time user event data, such as stream or click data, and use it for model training either alone or combined with historical data. For more information see  Recording item interaction events.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PersonalizeEvents: AWSService {
     // MARK: Member variables
 
@@ -283,6 +284,7 @@ public struct PersonalizeEvents: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PersonalizeEvents {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

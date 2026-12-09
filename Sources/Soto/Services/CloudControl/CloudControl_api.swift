@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudControl service.
 ///
 /// For more information about Amazon Web Services Cloud Control API, see the Amazon Web Services Cloud Control API User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudControl: AWSService {
     // MARK: Member variables
 
@@ -479,6 +480,7 @@ public struct CloudControl: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudControl {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -490,7 +492,7 @@ extension CloudControl {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudControl {
     /// Return PaginatorSequence for operation ``listResourceRequests(_:logger:)``.
     ///
@@ -576,6 +578,7 @@ extension CloudControl {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudControl.ListResourceRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudControl.ListResourceRequestsInput {
@@ -587,6 +590,7 @@ extension CloudControl.ListResourceRequestsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudControl.ListResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudControl.ListResourcesInput {
@@ -603,7 +607,7 @@ extension CloudControl.ListResourcesInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudControl {
     /// Waiter for operation ``getResourceRequestStatus(_:logger:)``.
     ///

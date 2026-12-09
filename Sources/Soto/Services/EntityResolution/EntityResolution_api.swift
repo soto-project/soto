@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS EntityResolution service.
 ///
 /// Welcome to the Entity Resolution API Reference. Entity Resolution is an Amazon Web Services service that provides pre-configured entity resolution capabilities that enable developers and analysts at advertising and marketing companies to build an accurate and complete view of their consumers.  With Entity Resolution, you can match source records containing consumer identifiers, such as name, email address, and phone number. This is true even when these records have incomplete or conflicting identifiers. For example, Entity Resolution can effectively match a source record from a customer relationship management (CRM) system with a source record from a marketing system containing campaign information. To learn more about Entity Resolution concepts, procedures, and best practices, see the Entity Resolution User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EntityResolution: AWSService {
     // MARK: Member variables
 
@@ -1434,6 +1435,7 @@ public struct EntityResolution: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1445,7 +1447,7 @@ extension EntityResolution {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution {
     /// Return PaginatorSequence for operation ``listIdMappingJobs(_:logger:)``.
     ///
@@ -1695,6 +1697,7 @@ extension EntityResolution {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListIdMappingJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListIdMappingJobsInput {
@@ -1706,6 +1709,7 @@ extension EntityResolution.ListIdMappingJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListIdMappingWorkflowsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListIdMappingWorkflowsInput {
@@ -1716,6 +1720,7 @@ extension EntityResolution.ListIdMappingWorkflowsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListIdNamespacesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListIdNamespacesInput {
@@ -1726,6 +1731,7 @@ extension EntityResolution.ListIdNamespacesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListMatchingJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListMatchingJobsInput {
@@ -1737,6 +1743,7 @@ extension EntityResolution.ListMatchingJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListMatchingWorkflowsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListMatchingWorkflowsInput {
@@ -1747,6 +1754,7 @@ extension EntityResolution.ListMatchingWorkflowsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListProviderServicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListProviderServicesInput {
@@ -1758,6 +1766,7 @@ extension EntityResolution.ListProviderServicesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EntityResolution.ListSchemaMappingsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EntityResolution.ListSchemaMappingsInput {

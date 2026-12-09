@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AppStream service.
 ///
 /// Amazon WorkSpaces Applications This is the Amazon WorkSpaces Applications API Reference. This documentation provides descriptions and syntax for each of the actions and data types in WorkSpaces Applications. WorkSpaces Applications is a fully managed, secure application streaming service that lets you stream desktop applications to users without rewriting applications. WorkSpaces Applications manages the AWS resources that are required to host and run your applications, scales automatically, and provides access to your users on demand.   You can call the WorkSpaces Applications API operations by using an interface VPC endpoint (interface endpoint). For more information, see Access WorkSpaces Applications API Operations and CLI Commands Through an Interface VPC Endpoint in the Amazon WorkSpaces Applications Administration Guide.  To learn more about WorkSpaces Applications, see the following resources:    Amazon WorkSpaces Applications product page     Amazon WorkSpaces Applications documentation
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppStream: AWSService {
     // MARK: Member variables
 
@@ -3474,6 +3475,7 @@ public struct AppStream: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3485,7 +3487,7 @@ extension AppStream {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream {
     /// Return PaginatorSequence for operation ``describeAppBlockBuilderAppBlockAssociations(_:logger:)``.
     ///
@@ -3648,6 +3650,7 @@ extension AppStream {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream.DescribeAppBlockBuilderAppBlockAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppStream.DescribeAppBlockBuilderAppBlockAssociationsRequest {
@@ -3660,6 +3663,7 @@ extension AppStream.DescribeAppBlockBuilderAppBlockAssociationsRequest: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream.DescribeAppBlockBuildersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppStream.DescribeAppBlockBuildersRequest {
@@ -3671,6 +3675,7 @@ extension AppStream.DescribeAppBlockBuildersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream.DescribeImagePermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppStream.DescribeImagePermissionsRequest {
@@ -3683,6 +3688,7 @@ extension AppStream.DescribeImagePermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream.DescribeImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppStream.DescribeImagesRequest {
@@ -3698,7 +3704,7 @@ extension AppStream.DescribeImagesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream {
     /// Waiter for operation ``describeFleets(_:logger:)``.
     ///

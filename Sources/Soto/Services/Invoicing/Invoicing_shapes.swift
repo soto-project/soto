@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Invoicing {
     // MARK: Enums
 
@@ -2537,6 +2538,7 @@ extension Invoicing {
 // MARK: - Errors
 
 /// Error enum for Invoicing
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct InvoicingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

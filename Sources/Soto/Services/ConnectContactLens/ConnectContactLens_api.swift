@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ConnectContactLens service.
 ///
 ///    Contact Lens actions     Contact Lens data types    Amazon Connect Contact Lens enables you to analyze conversations between customer and agents, by using speech transcription, natural language processing, and intelligent search capabilities. It performs sentiment analysis, detects issues, and enables you to automatically categorize contacts. Amazon Connect Contact Lens provides both real-time and post-call analytics of customer-agent conversations. For more information, see Analyze conversations using speech analytics in the Amazon Connect Administrator Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectContactLens: AWSService {
     // MARK: Member variables
 
@@ -155,6 +156,7 @@ public struct ConnectContactLens: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectContactLens {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -166,7 +168,7 @@ extension ConnectContactLens {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectContactLens {
     /// Return PaginatorSequence for operation ``listRealtimeContactAnalysisSegments(_:logger:)``.
     ///
@@ -209,6 +211,7 @@ extension ConnectContactLens {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectContactLens.ListRealtimeContactAnalysisSegmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectContactLens.ListRealtimeContactAnalysisSegmentsRequest {

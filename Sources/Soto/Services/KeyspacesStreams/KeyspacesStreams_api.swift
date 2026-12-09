@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS KeyspacesStreams service.
 ///
 /// Amazon Keyspaces (for Apache Cassandra) change data capture (CDC) records change events for Amazon Keyspaces tables. The change events captured in a stream are time-ordered and de-duplicated write operations. Using stream data you can build event driven applications that incorporate near-real time change events from Amazon Keyspaces tables.  Amazon Keyspaces CDC is serverless and scales the infrastructure for change events automatically based on the volume of changes on your table.   This API reference describes the Amazon Keyspaces CDC stream API in detail.  For more information about Amazon Keyspaces CDC, see Working with change data capture (CDC) streams in Amazon Keyspaces in the Amazon Keyspaces Developer Guide. To learn how Amazon Keyspaces CDC API actions are recorded with CloudTrail, see Amazon Keyspaces information in CloudTrail in the Amazon Keyspaces Developer Guide. To see the metrics Amazon Keyspaces CDC sends to Amazon CloudWatch, see Amazon Keyspaces change data capture (CDC) CloudWatch metrics in the Amazon Keyspaces Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KeyspacesStreams: AWSService {
     // MARK: Member variables
 
@@ -264,6 +265,7 @@ public struct KeyspacesStreams: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KeyspacesStreams {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -275,7 +277,7 @@ extension KeyspacesStreams {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KeyspacesStreams {
     /// Return PaginatorSequence for operation ``getStream(_:logger:)``.
     ///
@@ -358,6 +360,7 @@ extension KeyspacesStreams {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KeyspacesStreams.GetStreamInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KeyspacesStreams.GetStreamInput {
@@ -370,6 +373,7 @@ extension KeyspacesStreams.GetStreamInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KeyspacesStreams.ListStreamsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KeyspacesStreams.ListStreamsInput {

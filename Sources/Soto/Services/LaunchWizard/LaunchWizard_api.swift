@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LaunchWizard service.
 ///
 /// Launch Wizard offers a guided way of sizing, configuring, and deploying Amazon Web Services resources for third party applications, such as Microsoft SQL Server Always On and HANA based SAP systems, without the need to manually identify and provision individual Amazon Web Services resources.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LaunchWizard: AWSService {
     // MARK: Member variables
 
@@ -629,6 +630,7 @@ public struct LaunchWizard: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -640,7 +642,7 @@ extension LaunchWizard {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard {
     /// Return PaginatorSequence for operation ``listDeploymentEvents(_:logger:)``.
     ///
@@ -831,6 +833,7 @@ extension LaunchWizard {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard.ListDeploymentEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LaunchWizard.ListDeploymentEventsInput {
@@ -842,6 +845,7 @@ extension LaunchWizard.ListDeploymentEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard.ListDeploymentPatternVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LaunchWizard.ListDeploymentPatternVersionsInput {
@@ -855,6 +859,7 @@ extension LaunchWizard.ListDeploymentPatternVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard.ListDeploymentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LaunchWizard.ListDeploymentsInput {
@@ -866,6 +871,7 @@ extension LaunchWizard.ListDeploymentsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard.ListWorkloadDeploymentPatternsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LaunchWizard.ListWorkloadDeploymentPatternsInput {
@@ -877,6 +883,7 @@ extension LaunchWizard.ListWorkloadDeploymentPatternsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LaunchWizard.ListWorkloadsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LaunchWizard.ListWorkloadsInput {

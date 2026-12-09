@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb {
     // MARK: Enums
 
@@ -10704,6 +10705,7 @@ extension Odb {
 // MARK: - Errors
 
 /// Error enum for Odb
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OdbErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

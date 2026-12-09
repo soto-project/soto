@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS WorkspacesInstances service.
 ///
 /// Amazon WorkSpaces Instances provides an API framework for managing virtual workspace environments across multiple AWS regions, enabling programmatic creation and configuration of desktop infrastructure.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkspacesInstances: AWSService {
     // MARK: Member variables
 
@@ -566,6 +567,7 @@ public struct WorkspacesInstances: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkspacesInstances {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -577,7 +579,7 @@ extension WorkspacesInstances {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkspacesInstances {
     /// Return PaginatorSequence for operation ``listInstanceTypes(_:logger:)``.
     ///
@@ -688,6 +690,7 @@ extension WorkspacesInstances {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkspacesInstances.ListInstanceTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkspacesInstances.ListInstanceTypesRequest {
@@ -699,6 +702,7 @@ extension WorkspacesInstances.ListInstanceTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkspacesInstances.ListRegionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkspacesInstances.ListRegionsRequest {
@@ -709,6 +713,7 @@ extension WorkspacesInstances.ListRegionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkspacesInstances.ListWorkspaceInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkspacesInstances.ListWorkspaceInstancesRequest {

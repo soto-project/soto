@@ -33,6 +33,7 @@ import Foundation
 ///  Glacier is a great storage choice when low storage cost is paramount and your data is rarely retrieved. If your application requires fast or frequent access to your data, consider using Amazon S3. For more information, see Amazon Simple Storage Service (Amazon S3).
 ///  You can store any kind of data in any format. There is no maximum limit on the total amount of data you can store in Glacier.
 ///  If you are a first-time user of Glacier, we recommend that you begin by reading the following sections in the Amazon Glacier Developer Guide:    What is Amazon Glacier - This section of the Developer Guide describes the underlying data model, the operations it supports, and the AWS SDKs that you can use to interact with the service.    Getting Started with Amazon Glacier - The Getting Started section walks you through the process of creating a vault, uploading archives, creating jobs to download archives, retrieving the job output, and deleting archives.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Glacier: AWSService {
     // MARK: Member variables
 
@@ -1475,6 +1476,7 @@ public struct Glacier: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1486,7 +1488,7 @@ extension Glacier {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier {
     /// Return PaginatorSequence for operation ``listJobs(_:logger:)``.
     ///
@@ -1655,6 +1657,7 @@ extension Glacier {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier.ListJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glacier.ListJobsInput {
@@ -1669,6 +1672,7 @@ extension Glacier.ListJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier.ListMultipartUploadsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glacier.ListMultipartUploadsInput {
@@ -1681,6 +1685,7 @@ extension Glacier.ListMultipartUploadsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier.ListPartsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glacier.ListPartsInput {
@@ -1694,6 +1699,7 @@ extension Glacier.ListPartsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier.ListVaultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glacier.ListVaultsInput {
@@ -1707,7 +1713,7 @@ extension Glacier.ListVaultsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glacier {
     /// Waiter for operation ``describeVault(_:logger:)``.
     ///

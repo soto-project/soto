@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKSAuth {
     // MARK: Enums
 
@@ -190,6 +191,7 @@ extension EKSAuth {
 // MARK: - Errors
 
 /// Error enum for EKSAuth
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EKSAuthErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

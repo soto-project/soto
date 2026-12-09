@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Transcribe service.
 ///
 /// Amazon Transcribe offers three main types of batch transcription: Standard, Medical, and Call Analytics.    Standard transcriptions are the most common option. Refer to  for details.    Medical transcriptions are tailored to medical professionals and incorporate medical terms. A common use case for this service is transcribing doctor-patient dialogue into after-visit notes. Refer to for details.    Call Analytics transcriptions are designed for use with call center audio on two different channels; if you're looking for insight into customer service calls, use this option. Refer to  for details.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Transcribe: AWSService {
     // MARK: Member variables
 
@@ -1781,6 +1782,7 @@ public struct Transcribe: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1792,7 +1794,7 @@ extension Transcribe {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe {
     /// Return PaginatorSequence for operation ``listCallAnalyticsCategories(_:logger:)``.
     ///
@@ -2146,6 +2148,7 @@ extension Transcribe {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListCallAnalyticsCategoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListCallAnalyticsCategoriesRequest {
@@ -2156,6 +2159,7 @@ extension Transcribe.ListCallAnalyticsCategoriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListCallAnalyticsJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListCallAnalyticsJobsRequest {
@@ -2168,6 +2172,7 @@ extension Transcribe.ListCallAnalyticsJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListLanguageModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListLanguageModelsRequest {
@@ -2180,6 +2185,7 @@ extension Transcribe.ListLanguageModelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListMedicalScribeJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListMedicalScribeJobsRequest {
@@ -2192,6 +2198,7 @@ extension Transcribe.ListMedicalScribeJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListMedicalTranscriptionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListMedicalTranscriptionJobsRequest {
@@ -2204,6 +2211,7 @@ extension Transcribe.ListMedicalTranscriptionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListMedicalVocabulariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListMedicalVocabulariesRequest {
@@ -2216,6 +2224,7 @@ extension Transcribe.ListMedicalVocabulariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListTranscriptionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListTranscriptionJobsRequest {
@@ -2228,6 +2237,7 @@ extension Transcribe.ListTranscriptionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListVocabulariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListVocabulariesRequest {
@@ -2240,6 +2250,7 @@ extension Transcribe.ListVocabulariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe.ListVocabularyFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Transcribe.ListVocabularyFiltersRequest {
@@ -2253,7 +2264,7 @@ extension Transcribe.ListVocabularyFiltersRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe {
     /// Waiter for operation ``getCallAnalyticsJob(_:logger:)``.
     ///

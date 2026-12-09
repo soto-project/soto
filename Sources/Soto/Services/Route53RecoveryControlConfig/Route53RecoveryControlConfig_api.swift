@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Route53RecoveryControlConfig service.
 ///
 /// Recovery Control Configuration API Reference for Amazon Route 53 Application Recovery Controller
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53RecoveryControlConfig: AWSService {
     // MARK: Member variables
 
@@ -926,6 +927,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -937,7 +939,7 @@ extension Route53RecoveryControlConfig {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig {
     /// Return PaginatorSequence for operation ``listAssociatedRoute53HealthChecks(_:logger:)``.
     ///
@@ -1122,6 +1124,7 @@ extension Route53RecoveryControlConfig {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig.ListAssociatedRoute53HealthChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryControlConfig.ListAssociatedRoute53HealthChecksRequest {
@@ -1133,6 +1136,7 @@ extension Route53RecoveryControlConfig.ListAssociatedRoute53HealthChecksRequest:
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryControlConfig.ListClustersRequest {
@@ -1143,6 +1147,7 @@ extension Route53RecoveryControlConfig.ListClustersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig.ListControlPanelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryControlConfig.ListControlPanelsRequest {
@@ -1154,6 +1159,7 @@ extension Route53RecoveryControlConfig.ListControlPanelsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig.ListRoutingControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryControlConfig.ListRoutingControlsRequest {
@@ -1165,6 +1171,7 @@ extension Route53RecoveryControlConfig.ListRoutingControlsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig.ListSafetyRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryControlConfig.ListSafetyRulesRequest {
@@ -1178,7 +1185,7 @@ extension Route53RecoveryControlConfig.ListSafetyRulesRequest: AWSPaginateToken 
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryControlConfig {
     /// Waiter for operation ``describeCluster(_:logger:)``.
     ///

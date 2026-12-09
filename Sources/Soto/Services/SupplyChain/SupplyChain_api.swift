@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SupplyChain service.
 ///
 ///  AWS Supply Chain is a cloud-based application that works with your enterprise resource planning (ERP) and supply chain management systems. Using AWS Supply Chain, you can connect and extract your inventory, supply, and demand related data from existing ERP or supply chain systems into a single data model.  The AWS Supply Chain API supports configuration data import for Supply Planning.  All AWS Supply chain API operations are Amazon-authenticated and certificate-signed. They not only require the use of the AWS SDK, but also allow for the exclusive use of AWS Identity and Access Management users and roles to help facilitate access, trust, and permission policies.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SupplyChain: AWSService {
     // MARK: Member variables
 
@@ -1190,6 +1191,7 @@ public struct SupplyChain: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1201,7 +1203,7 @@ extension SupplyChain {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain {
     /// Return PaginatorSequence for operation ``listDataIntegrationEvents(_:logger:)``.
     ///
@@ -1438,6 +1440,7 @@ extension SupplyChain {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain.ListDataIntegrationEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupplyChain.ListDataIntegrationEventsRequest {
@@ -1450,6 +1453,7 @@ extension SupplyChain.ListDataIntegrationEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain.ListDataIntegrationFlowExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupplyChain.ListDataIntegrationFlowExecutionsRequest {
@@ -1462,6 +1466,7 @@ extension SupplyChain.ListDataIntegrationFlowExecutionsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain.ListDataIntegrationFlowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupplyChain.ListDataIntegrationFlowsRequest {
@@ -1473,6 +1478,7 @@ extension SupplyChain.ListDataIntegrationFlowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain.ListDataLakeDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupplyChain.ListDataLakeDatasetsRequest {
@@ -1485,6 +1491,7 @@ extension SupplyChain.ListDataLakeDatasetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain.ListDataLakeNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupplyChain.ListDataLakeNamespacesRequest {
@@ -1496,6 +1503,7 @@ extension SupplyChain.ListDataLakeNamespacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain.ListInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupplyChain.ListInstancesRequest {

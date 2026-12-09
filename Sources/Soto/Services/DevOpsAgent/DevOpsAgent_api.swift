@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DevOpsAgent service.
 ///
 /// AWS DevOps Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DevOpsAgent: AWSService {
     // MARK: Member variables
 
@@ -2445,6 +2446,7 @@ public struct DevOpsAgent: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2456,7 +2458,7 @@ extension DevOpsAgent {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent {
     /// Return PaginatorSequence for operation ``listAgentSpaces(_:logger:)``.
     ///
@@ -2948,6 +2950,7 @@ extension DevOpsAgent {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListAgentSpacesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAgentSpacesInput {
@@ -2958,6 +2961,7 @@ extension DevOpsAgent.ListAgentSpacesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListAssetFilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAssetFilesRequest {
@@ -2971,6 +2975,7 @@ extension DevOpsAgent.ListAssetFilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListAssetTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAssetTypesRequest {
@@ -2981,6 +2986,7 @@ extension DevOpsAgent.ListAssetTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListAssetVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAssetVersionsRequest {
@@ -2993,6 +2999,7 @@ extension DevOpsAgent.ListAssetVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListAssetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAssetsRequest {
@@ -3007,6 +3014,7 @@ extension DevOpsAgent.ListAssetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAssociationsInput {
@@ -3019,6 +3027,7 @@ extension DevOpsAgent.ListAssociationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListBacklogTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListBacklogTasksRequest {
@@ -3033,6 +3042,7 @@ extension DevOpsAgent.ListBacklogTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListExecutionsRequest {
@@ -3045,6 +3055,7 @@ extension DevOpsAgent.ListExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListGoalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListGoalsRequest {
@@ -3058,6 +3069,7 @@ extension DevOpsAgent.ListGoalsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListJournalRecordsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListJournalRecordsRequest {
@@ -3072,6 +3084,7 @@ extension DevOpsAgent.ListJournalRecordsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListServicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListServicesInput {
@@ -3083,6 +3096,7 @@ extension DevOpsAgent.ListServicesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsAgent.ListTriggersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListTriggersRequest {

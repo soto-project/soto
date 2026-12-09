@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize {
     // MARK: Enums
 
@@ -5650,6 +5651,7 @@ extension Personalize {
 // MARK: - Errors
 
 /// Error enum for Personalize
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PersonalizeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

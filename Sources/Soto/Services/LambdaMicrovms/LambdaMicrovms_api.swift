@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LambdaMicrovms service.
 ///
 /// Provides APIs to create, manage, and operate AWS Lambda MicroVMs and their associated MicroVM Image environments.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LambdaMicrovms: AWSService {
     // MARK: Member variables
 
@@ -1050,6 +1051,7 @@ public struct LambdaMicrovms: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1061,7 +1063,7 @@ extension LambdaMicrovms {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms {
     /// Return PaginatorSequence for operation ``listManagedMicrovmImageVersions(_:logger:)``.
     ///
@@ -1298,6 +1300,7 @@ extension LambdaMicrovms {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms.ListManagedMicrovmImageVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaMicrovms.ListManagedMicrovmImageVersionsInput {
@@ -1309,6 +1312,7 @@ extension LambdaMicrovms.ListManagedMicrovmImageVersionsInput: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms.ListManagedMicrovmImagesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaMicrovms.ListManagedMicrovmImagesInput {
@@ -1319,6 +1323,7 @@ extension LambdaMicrovms.ListManagedMicrovmImagesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms.ListMicrovmImageBuildsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaMicrovms.ListMicrovmImageBuildsInput {
@@ -1334,6 +1339,7 @@ extension LambdaMicrovms.ListMicrovmImageBuildsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms.ListMicrovmImageVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaMicrovms.ListMicrovmImageVersionsInput {
@@ -1345,6 +1351,7 @@ extension LambdaMicrovms.ListMicrovmImageVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms.ListMicrovmImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaMicrovms.ListMicrovmImagesRequest {
@@ -1356,6 +1363,7 @@ extension LambdaMicrovms.ListMicrovmImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaMicrovms.ListMicrovmsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaMicrovms.ListMicrovmsRequest {

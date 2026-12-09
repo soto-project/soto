@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockRuntime {
     // MARK: Enums
 
@@ -5472,6 +5473,7 @@ extension BedrockRuntime {
 // MARK: - Errors
 
 /// Error enum for BedrockRuntime
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

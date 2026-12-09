@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub {
     // MARK: Enums
 
@@ -34017,6 +34018,7 @@ extension SecurityHub {
 // MARK: - Errors
 
 /// Error enum for SecurityHub
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SecurityHubErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

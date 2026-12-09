@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BCMDashboards service.
 ///
 /// Amazon Web Services Billing and Cost Management Dashboards is a service that enables you to create, manage, and share dashboards that combine multiple visualizations of your Amazon Web Services cost and usage data. You can combine multiple data sources including Cost Explorer, Savings Plans, and Reserved Instance metrics into unified dashboards, helping you analyze spending patterns and share cost insights across your organization. You can use the Amazon Web Services Billing and Cost Management Dashboards API to programmatically create, manage, and share dashboards. This includes creating custom dashboards, configuring widgets, managing dashboard permissions, and sharing dashboards across accounts in your organization.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BCMDashboards: AWSService {
     // MARK: Member variables
 
@@ -621,6 +622,7 @@ public struct BCMDashboards: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDashboards {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -632,7 +634,7 @@ extension BCMDashboards {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDashboards {
     /// Return PaginatorSequence for operation ``listDashboards(_:logger:)``.
     ///
@@ -703,6 +705,7 @@ extension BCMDashboards {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDashboards.ListDashboardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMDashboards.ListDashboardsRequest {
@@ -713,6 +716,7 @@ extension BCMDashboards.ListDashboardsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDashboards.ListScheduledReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMDashboards.ListScheduledReportsRequest {

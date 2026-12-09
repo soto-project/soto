@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka {
     // MARK: Enums
 
@@ -6792,6 +6793,7 @@ extension Kafka {
 // MARK: - Errors
 
 /// Error enum for Kafka
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KafkaErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

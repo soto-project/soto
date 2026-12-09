@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DataZone service.
 ///
 /// Amazon DataZone is a data management service that enables you to catalog, discover, govern, share, and analyze your data. With Amazon DataZone, you can share and access your data across accounts and supported regions. Amazon DataZone simplifies your experience across Amazon Web Services services, including, but not limited to, Amazon Redshift, Amazon Athena, Amazon Web Services Glue, and Amazon Web Services Lake Formation.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DataZone: AWSService {
     // MARK: Member variables
 
@@ -7986,6 +7987,7 @@ public struct DataZone: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -7997,7 +7999,7 @@ extension DataZone {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone {
     /// Return PaginatorSequence for operation ``listAccountPools(_:logger:)``.
     ///
@@ -9902,6 +9904,7 @@ extension DataZone {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListAccountPoolsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListAccountPoolsInput {
@@ -9916,6 +9919,7 @@ extension DataZone.ListAccountPoolsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListAccountsInAccountPoolInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListAccountsInAccountPoolInput {
@@ -9928,6 +9932,7 @@ extension DataZone.ListAccountsInAccountPoolInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListAssetFiltersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListAssetFiltersInput {
@@ -9941,6 +9946,7 @@ extension DataZone.ListAssetFiltersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListConnectionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListConnectionsInput {
@@ -9959,6 +9965,7 @@ extension DataZone.ListConnectionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListDataProductRevisionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDataProductRevisionsInput {
@@ -9971,6 +9978,7 @@ extension DataZone.ListDataProductRevisionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListDataSourceRunActivitiesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDataSourceRunActivitiesInput {
@@ -9984,6 +9992,7 @@ extension DataZone.ListDataSourceRunActivitiesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListDataSourceRunsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDataSourceRunsInput {
@@ -9997,6 +10006,7 @@ extension DataZone.ListDataSourceRunsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListDataSourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDataSourcesInput {
@@ -10014,6 +10024,7 @@ extension DataZone.ListDataSourcesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListDomainUnitsForParentInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDomainUnitsForParentInput {
@@ -10026,6 +10037,7 @@ extension DataZone.ListDomainUnitsForParentInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListDomainsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListDomainsInput {
@@ -10037,6 +10049,7 @@ extension DataZone.ListDomainsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListEntityOwnersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListEntityOwnersInput {
@@ -10050,6 +10063,7 @@ extension DataZone.ListEntityOwnersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListEnvironmentActionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListEnvironmentActionsInput {
@@ -10062,6 +10076,7 @@ extension DataZone.ListEnvironmentActionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListEnvironmentBlueprintConfigurationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListEnvironmentBlueprintConfigurationsInput {
@@ -10073,6 +10088,7 @@ extension DataZone.ListEnvironmentBlueprintConfigurationsInput: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListEnvironmentBlueprintsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListEnvironmentBlueprintsInput {
@@ -10086,6 +10102,7 @@ extension DataZone.ListEnvironmentBlueprintsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListEnvironmentProfilesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListEnvironmentProfilesInput {
@@ -10102,6 +10119,7 @@ extension DataZone.ListEnvironmentProfilesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListEnvironmentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListEnvironmentsInput {
@@ -10121,6 +10139,7 @@ extension DataZone.ListEnvironmentsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListJobRunsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListJobRunsInput {
@@ -10135,6 +10154,7 @@ extension DataZone.ListJobRunsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListLineageEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListLineageEventsInput {
@@ -10150,6 +10170,7 @@ extension DataZone.ListLineageEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListLineageNodeHistoryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListLineageNodeHistoryInput {
@@ -10166,6 +10187,7 @@ extension DataZone.ListLineageNodeHistoryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListMetadataGenerationRunsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListMetadataGenerationRunsInput {
@@ -10180,6 +10202,7 @@ extension DataZone.ListMetadataGenerationRunsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListNotebookRunsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListNotebookRunsInput {
@@ -10196,6 +10219,7 @@ extension DataZone.ListNotebookRunsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListNotebooksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListNotebooksInput {
@@ -10212,6 +10236,7 @@ extension DataZone.ListNotebooksInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListNotificationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListNotificationsInput {
@@ -10228,6 +10253,7 @@ extension DataZone.ListNotificationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListPolicyGrantsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListPolicyGrantsInput {
@@ -10242,6 +10268,7 @@ extension DataZone.ListPolicyGrantsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListProjectMembershipsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListProjectMembershipsInput {
@@ -10256,6 +10283,7 @@ extension DataZone.ListProjectMembershipsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListProjectProfilesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListProjectProfilesInput {
@@ -10270,6 +10298,7 @@ extension DataZone.ListProjectProfilesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListProjectsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListProjectsInput {
@@ -10285,6 +10314,7 @@ extension DataZone.ListProjectsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListRulesInput {
@@ -10304,6 +10334,7 @@ extension DataZone.ListRulesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListSubscriptionGrantsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListSubscriptionGrantsInput {
@@ -10324,6 +10355,7 @@ extension DataZone.ListSubscriptionGrantsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListSubscriptionRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListSubscriptionRequestsInput {
@@ -10343,6 +10375,7 @@ extension DataZone.ListSubscriptionRequestsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListSubscriptionTargetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListSubscriptionTargetsInput {
@@ -10357,6 +10390,7 @@ extension DataZone.ListSubscriptionTargetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListSubscriptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListSubscriptionsInput {
@@ -10377,6 +10411,7 @@ extension DataZone.ListSubscriptionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.ListTimeSeriesDataPointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.ListTimeSeriesDataPointsInput {
@@ -10393,6 +10428,7 @@ extension DataZone.ListTimeSeriesDataPointsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.QueryGraphInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.QueryGraphInput {
@@ -10406,6 +10442,7 @@ extension DataZone.QueryGraphInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.SearchGroupProfilesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.SearchGroupProfilesInput {
@@ -10419,6 +10456,7 @@ extension DataZone.SearchGroupProfilesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.SearchInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.SearchInput {
@@ -10437,6 +10475,7 @@ extension DataZone.SearchInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.SearchListingsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.SearchListingsInput {
@@ -10454,6 +10493,7 @@ extension DataZone.SearchListingsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.SearchTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.SearchTypesInput {
@@ -10471,6 +10511,7 @@ extension DataZone.SearchTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataZone.SearchUserProfilesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataZone.SearchUserProfilesInput {

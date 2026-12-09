@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMRecommendedActions {
     // MARK: Enums
 
@@ -301,6 +302,7 @@ extension BCMRecommendedActions {
 // MARK: - Errors
 
 /// Error enum for BCMRecommendedActions
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BCMRecommendedActionsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

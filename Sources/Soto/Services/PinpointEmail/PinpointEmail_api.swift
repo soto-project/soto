@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS PinpointEmail service.
 ///
 /// Amazon Pinpoint Email Service Welcome to the Amazon Pinpoint Email API Reference. This guide provides information about the Amazon Pinpoint Email API (version 1.0), including supported operations, data types, parameters, and schemas.  Amazon Pinpoint is an AWS service that you can use to engage with your customers across multiple messaging channels. You can use Amazon Pinpoint to send email, SMS text messages, voice messages, and push notifications. The Amazon Pinpoint Email API provides programmatic access to options that are unique to the email channel and supplement the options provided by the Amazon Pinpoint API. If you're new to Amazon Pinpoint, you might find it helpful to also review the Amazon Pinpoint Developer Guide. The Amazon Pinpoint Developer Guide provides tutorials, code samples, and procedures that demonstrate how to use Amazon Pinpoint features programmatically and how to integrate Amazon Pinpoint functionality into mobile apps and other types of applications. The guide also provides information about key topics such as Amazon Pinpoint integration with other AWS services and the limits that apply to using the service. The Amazon Pinpoint Email API is available in several AWS Regions and it provides an endpoint for each of these Regions. For a list of all the Regions and endpoints where the API is currently available, see AWS Service Endpoints in the Amazon Web Services General Reference. To learn more about AWS Regions, see Managing AWS Regions in the Amazon Web Services General Reference. In each Region, AWS maintains multiple Availability Zones. These Availability Zones are physically isolated from each other, but are united by private, low-latency, high-throughput, and highly redundant network connections. These Availability Zones enable us to provide very high levels of availability and redundancy, while also minimizing latency. To learn more about the number of Availability Zones that are available in each Region, see AWS Global Infrastructure.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PinpointEmail: AWSService {
     // MARK: Member variables
 
@@ -1456,6 +1457,7 @@ public struct PinpointEmail: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1467,7 +1469,7 @@ extension PinpointEmail {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail {
     /// Return PaginatorSequence for operation ``getDedicatedIps(_:logger:)``.
     ///
@@ -1686,6 +1688,7 @@ extension PinpointEmail {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail.GetDedicatedIpsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PinpointEmail.GetDedicatedIpsRequest {
@@ -1697,6 +1700,7 @@ extension PinpointEmail.GetDedicatedIpsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail.ListConfigurationSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PinpointEmail.ListConfigurationSetsRequest {
@@ -1707,6 +1711,7 @@ extension PinpointEmail.ListConfigurationSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail.ListDedicatedIpPoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PinpointEmail.ListDedicatedIpPoolsRequest {
@@ -1717,6 +1722,7 @@ extension PinpointEmail.ListDedicatedIpPoolsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail.ListDeliverabilityTestReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PinpointEmail.ListDeliverabilityTestReportsRequest {
@@ -1727,6 +1733,7 @@ extension PinpointEmail.ListDeliverabilityTestReportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail.ListDomainDeliverabilityCampaignsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PinpointEmail.ListDomainDeliverabilityCampaignsRequest {
@@ -1740,6 +1747,7 @@ extension PinpointEmail.ListDomainDeliverabilityCampaignsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointEmail.ListEmailIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PinpointEmail.ListEmailIdentitiesRequest {

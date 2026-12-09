@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS IVSRealTime service.
 ///
 /// The Amazon Interactive Video Service (IVS) real-time API is REST compatible, using a standard HTTP API and an AWS EventBridge event stream for responses. JSON is used for both requests and responses, including errors.   Key Concepts     Stage — A virtual space where participants can exchange video in real time.    Participant token — A token that authenticates a participant when they join a stage.    Participant object — Represents participants (people) in the stage and contains information about them. When a token is created, it includes a participant ID; when a participant uses that token to join a stage, the participant is associated with that participant ID. There is a 1:1 mapping between participant tokens and participants.   For server-side composition:    Composition process — Composites participants of a stage into a single video and forwards it to a set of outputs (e.g., IVS channels). Composition operations support this process.    Composition — Controls the look of the outputs, including how participants are positioned in the video.   For participant replication:    Source stage — The stage where the participant originally joined, which is used as the source for replication.    Destination stage — The stage to which the participant is replicated.     Replicated participant — A participant in a stage that is replicated to one or more destination stages.     Replica participant — A participant in a destination stage that is replicated from another stage (the source stage).   For more information about your IVS live stream, also see Getting Started with Amazon IVS Real-Time Streaming.  Tagging  A tag is a metadata label that you assign to an AWS resource. A tag comprises a key and a value, both set by you. For example, you might set a tag as topic:nature to label a particular video category. See Best practices and strategies in Tagging AWS Resources and Tag Editor for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS stages has no service-specific constraints beyond what is documented there. Tags can help you identify and organize your AWS resources. For example, you can use the same tag for different resources to indicate that they are related. You can also use tags to manage access (see Access Tags). The Amazon IVS real-time API has these tag-related operations: TagResource, UntagResource, and ListTagsForResource. The following resource supports tagging: Stage. At most 50 tags can be applied to a resource.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IVSRealTime: AWSService {
     // MARK: Member variables
 
@@ -1452,6 +1453,7 @@ public struct IVSRealTime: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1463,7 +1465,7 @@ extension IVSRealTime {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime {
     /// Return PaginatorSequence for operation ``listCompositions(_:logger:)``.
     ///
@@ -1854,6 +1856,7 @@ extension IVSRealTime {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListCompositionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListCompositionsRequest {
@@ -1866,6 +1869,7 @@ extension IVSRealTime.ListCompositionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListEncoderConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListEncoderConfigurationsRequest {
@@ -1876,6 +1880,7 @@ extension IVSRealTime.ListEncoderConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListIngestConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListIngestConfigurationsRequest {
@@ -1888,6 +1893,7 @@ extension IVSRealTime.ListIngestConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListParticipantEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListParticipantEventsRequest {
@@ -1901,6 +1907,7 @@ extension IVSRealTime.ListParticipantEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListParticipantReplicasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListParticipantReplicasRequest {
@@ -1913,6 +1920,7 @@ extension IVSRealTime.ListParticipantReplicasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListParticipantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListParticipantsRequest {
@@ -1929,6 +1937,7 @@ extension IVSRealTime.ListParticipantsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListPublicKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListPublicKeysRequest {
@@ -1939,6 +1948,7 @@ extension IVSRealTime.ListPublicKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListStageSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListStageSessionsRequest {
@@ -1950,6 +1960,7 @@ extension IVSRealTime.ListStageSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListStagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListStagesRequest {
@@ -1960,6 +1971,7 @@ extension IVSRealTime.ListStagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime.ListStorageConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IVSRealTime.ListStorageConfigurationsRequest {

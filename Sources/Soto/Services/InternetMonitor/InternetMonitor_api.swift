@@ -41,6 +41,7 @@ import Foundation
 /// 			with it - VPCs, NLBs, CloudFront distributions, or WorkSpaces directories - so Internet Monitor can determine
 /// 			where your application's internet traffic is. Internet Monitor then provides internet measurements from Amazon Web Services that are specific to
 /// 			the locations and ASNs (typically, internet service providers or ISPs) that communicate with your application. For more information, see Using Amazon CloudWatch Internet Monitor in the Amazon CloudWatch User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct InternetMonitor: AWSService {
     // MARK: Member variables
 
@@ -879,6 +880,7 @@ public struct InternetMonitor: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -890,7 +892,7 @@ extension InternetMonitor {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor {
     /// Return PaginatorSequence for operation ``getQueryResults(_:logger:)``.
     ///
@@ -1068,6 +1070,7 @@ extension InternetMonitor {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor.GetQueryResultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> InternetMonitor.GetQueryResultsInput {
@@ -1080,6 +1083,7 @@ extension InternetMonitor.GetQueryResultsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor.ListHealthEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> InternetMonitor.ListHealthEventsInput {
@@ -1095,6 +1099,7 @@ extension InternetMonitor.ListHealthEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor.ListInternetEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> InternetMonitor.ListInternetEventsInput {
@@ -1109,6 +1114,7 @@ extension InternetMonitor.ListInternetEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor.ListMonitorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> InternetMonitor.ListMonitorsInput {

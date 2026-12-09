@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DynamoDB service.
 ///
 /// Amazon DynamoDB Amazon DynamoDB is a fully managed NoSQL database service that provides fast and predictable performance with seamless scalability. DynamoDB lets you offload the administrative burdens of operating and scaling a distributed database, so that you don't have to worry about hardware provisioning, setup and configuration, replication, software patching, or cluster scaling. With DynamoDB, you can create database tables that can store and retrieve any amount of data, and serve any level of request traffic. You can scale up or scale down your tables' throughput capacity without downtime or performance degradation, and use the Amazon Web Services Management Console to monitor resource utilization and performance metrics. DynamoDB automatically spreads the data and traffic for your tables over a sufficient number of servers to handle your throughput and storage requirements, while maintaining consistent and fast performance. All of your data is stored on solid state disks (SSDs) and automatically replicated across multiple Availability Zones in an Amazon Web Services Region, providing built-in high availability and data durability.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DynamoDB: AWSService {
     // MARK: Member variables
 
@@ -2490,6 +2491,7 @@ public struct DynamoDB: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2502,7 +2504,7 @@ extension DynamoDB {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB {
     /// Return PaginatorSequence for operation ``listContributorInsights(_:logger:)``.
     ///
@@ -2809,6 +2811,7 @@ extension DynamoDB {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.ListContributorInsightsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DynamoDB.ListContributorInsightsInput {
@@ -2820,6 +2823,7 @@ extension DynamoDB.ListContributorInsightsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.ListExportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DynamoDB.ListExportsInput {
@@ -2831,6 +2835,7 @@ extension DynamoDB.ListExportsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.ListImportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DynamoDB.ListImportsInput {
@@ -2842,6 +2847,7 @@ extension DynamoDB.ListImportsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.ListTablesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DynamoDB.ListTablesInput {
@@ -2852,6 +2858,7 @@ extension DynamoDB.ListTablesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.QueryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: [String: DynamoDB.AttributeValue]) -> DynamoDB.QueryInput {
@@ -2877,6 +2884,7 @@ extension DynamoDB.QueryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.ScanInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: [String: DynamoDB.AttributeValue]) -> DynamoDB.ScanInput {
@@ -2903,7 +2911,7 @@ extension DynamoDB.ScanInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB {
     /// Waiter for operation ``describeContributorInsights(_:logger:)``.
     ///

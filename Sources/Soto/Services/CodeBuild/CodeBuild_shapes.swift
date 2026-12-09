@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild {
     // MARK: Enums
 
@@ -6041,6 +6042,7 @@ extension CodeBuild {
 // MARK: - Errors
 
 /// Error enum for CodeBuild
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeBuildErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

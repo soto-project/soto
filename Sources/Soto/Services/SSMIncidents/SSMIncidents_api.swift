@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SSMIncidents service.
 ///
 /// Systems Manager Incident Manager is an incident management console designed to help users mitigate and recover from incidents affecting their Amazon Web Services-hosted applications. An incident is any unplanned interruption or reduction in quality of services.  Incident Manager increases incident resolution by notifying responders of impact, highlighting relevant troubleshooting data, and providing collaboration tools to get services back up and running. To achieve the primary goal of reducing the time-to-resolution of critical incidents, Incident Manager automates response plans and enables responder team escalation.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSMIncidents: AWSService {
     // MARK: Member variables
 
@@ -1269,6 +1270,7 @@ public struct SSMIncidents: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1280,7 +1282,7 @@ extension SSMIncidents {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents {
     /// Return PaginatorSequence for operation ``getResourcePolicies(_:logger:)``.
     ///
@@ -1545,6 +1547,7 @@ extension SSMIncidents {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.GetResourcePoliciesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.GetResourcePoliciesInput {
@@ -1556,6 +1559,7 @@ extension SSMIncidents.GetResourcePoliciesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.ListIncidentFindingsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.ListIncidentFindingsInput {
@@ -1567,6 +1571,7 @@ extension SSMIncidents.ListIncidentFindingsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.ListIncidentRecordsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.ListIncidentRecordsInput {
@@ -1578,6 +1583,7 @@ extension SSMIncidents.ListIncidentRecordsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.ListRelatedItemsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.ListRelatedItemsInput {
@@ -1589,6 +1595,7 @@ extension SSMIncidents.ListRelatedItemsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.ListReplicationSetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.ListReplicationSetsInput {
@@ -1599,6 +1606,7 @@ extension SSMIncidents.ListReplicationSetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.ListResponsePlansInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.ListResponsePlansInput {
@@ -1609,6 +1617,7 @@ extension SSMIncidents.ListResponsePlansInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents.ListTimelineEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMIncidents.ListTimelineEventsInput {
@@ -1625,7 +1634,7 @@ extension SSMIncidents.ListTimelineEventsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMIncidents {
     /// Waiter for operation ``getReplicationSet(_:logger:)``.
     ///

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SignerData service.
 ///
 /// AWS Signer Data Plane service provides APIs for checking revocation status of signed artifacts.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SignerData: AWSService {
     // MARK: Member variables
 
@@ -158,6 +159,7 @@ public struct SignerData: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SignerData {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

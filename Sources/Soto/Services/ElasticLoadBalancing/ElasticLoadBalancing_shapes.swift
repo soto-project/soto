@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancing {
     // MARK: Enums
 
@@ -1630,6 +1631,7 @@ extension ElasticLoadBalancing {
 // MARK: - Errors
 
 /// Error enum for ElasticLoadBalancing
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticLoadBalancingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

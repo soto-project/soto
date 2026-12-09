@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Notifications service.
 ///
 /// The User Notifications API Reference provides descriptions, API request parameters, and the JSON response for each of the User Notifications API actions. User Notification control plane APIs are currently available in US East (Virginia) - us-east-1.  GetNotificationEvent and ListNotificationEvents APIs are currently available in commercial partition Regions and only return notifications stored in the same Region in which they're called. The User Notifications console can only be used in US East (Virginia). Your data however, is stored in each Region chosen as a notification hub in addition to US East (Virginia).  For information about descriptions, API request parameters, and the JSON response for email contact related API actions, see the User Notifications Contacts API Reference Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Notifications: AWSService {
     // MARK: Member variables
 
@@ -1447,6 +1448,7 @@ public struct Notifications: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1458,7 +1460,7 @@ extension Notifications {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications {
     /// Return PaginatorSequence for operation ``listChannels(_:logger:)``.
     ///
@@ -1934,6 +1936,7 @@ extension Notifications {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListChannelsRequest {
@@ -1945,6 +1948,7 @@ extension Notifications.ListChannelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListEventRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListEventRulesRequest {
@@ -1956,6 +1960,7 @@ extension Notifications.ListEventRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListManagedNotificationChannelAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListManagedNotificationChannelAssociationsRequest {
@@ -1967,6 +1972,7 @@ extension Notifications.ListManagedNotificationChannelAssociationsRequest: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListManagedNotificationChildEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListManagedNotificationChildEventsRequest {
@@ -1983,6 +1989,7 @@ extension Notifications.ListManagedNotificationChildEventsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListManagedNotificationConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListManagedNotificationConfigurationsRequest {
@@ -1994,6 +2001,7 @@ extension Notifications.ListManagedNotificationConfigurationsRequest: AWSPaginat
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListManagedNotificationEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListManagedNotificationEventsRequest {
@@ -2011,6 +2019,7 @@ extension Notifications.ListManagedNotificationEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListMemberAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListMemberAccountsRequest {
@@ -2025,6 +2034,7 @@ extension Notifications.ListMemberAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListNotificationConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListNotificationConfigurationsRequest {
@@ -2039,6 +2049,7 @@ extension Notifications.ListNotificationConfigurationsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListNotificationEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListNotificationEventsRequest {
@@ -2056,6 +2067,7 @@ extension Notifications.ListNotificationEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListNotificationHubsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListNotificationHubsRequest {
@@ -2066,6 +2078,7 @@ extension Notifications.ListNotificationHubsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Notifications.ListOrganizationalUnitsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Notifications.ListOrganizationalUnitsRequest {

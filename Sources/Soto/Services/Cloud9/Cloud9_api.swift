@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Cloud9 service.
 ///
 /// Cloud9 Cloud9 is a collection of tools that you can use to code, build, run, test, debug, and release software in the cloud. For more information about Cloud9, see the Cloud9 User Guide.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"   Cloud9 supports these operations:    CreateEnvironmentEC2: Creates an Cloud9 development environment, launches an Amazon EC2 instance, and then connects from the instance to the environment.    CreateEnvironmentMembership: Adds an environment member to an environment.    DeleteEnvironment: Deletes an environment. If an Amazon EC2 instance is connected to the environment, also terminates the instance.    DeleteEnvironmentMembership: Deletes an environment member from an environment.    DescribeEnvironmentMemberships: Gets information about environment members for an environment.    DescribeEnvironments: Gets information about environments.    DescribeEnvironmentStatus: Gets status information for an environment.    ListEnvironments: Gets a list of environment identifiers.    ListTagsForResource: Gets the tags for an environment.    TagResource: Adds tags to an environment.    UntagResource: Removes tags from an environment.    UpdateEnvironment: Changes the settings of an existing environment.    UpdateEnvironmentMembership: Changes the settings of an existing environment member for an environment.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Cloud9: AWSService {
     // MARK: Member variables
 
@@ -610,6 +611,7 @@ public struct Cloud9: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Cloud9 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -621,7 +623,7 @@ extension Cloud9 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Cloud9 {
     /// Return PaginatorSequence for operation ``describeEnvironmentMemberships(_:logger:)``.
     ///
@@ -701,6 +703,7 @@ extension Cloud9 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Cloud9.DescribeEnvironmentMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Cloud9.DescribeEnvironmentMembershipsRequest {
@@ -714,6 +717,7 @@ extension Cloud9.DescribeEnvironmentMembershipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Cloud9.ListEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Cloud9.ListEnvironmentsRequest {

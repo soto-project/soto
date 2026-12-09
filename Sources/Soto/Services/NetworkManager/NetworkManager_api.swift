@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS NetworkManager service.
 ///
 /// Amazon Web Services enables you to centrally manage your Amazon Web Services Cloud WAN core network and your Transit Gateway network across Amazon Web Services accounts, Regions, and on-premises locations.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NetworkManager: AWSService {
     // MARK: Member variables
 
@@ -3641,6 +3642,7 @@ public struct NetworkManager: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3652,7 +3654,7 @@ extension NetworkManager {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager {
     /// Return PaginatorSequence for operation ``describeGlobalNetworks(_:logger:)``.
     ///
@@ -4696,6 +4698,7 @@ extension NetworkManager {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.DescribeGlobalNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.DescribeGlobalNetworksRequest {
@@ -4707,6 +4710,7 @@ extension NetworkManager.DescribeGlobalNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetConnectPeerAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetConnectPeerAssociationsRequest {
@@ -4719,6 +4723,7 @@ extension NetworkManager.GetConnectPeerAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetConnectionsRequest {
@@ -4732,6 +4737,7 @@ extension NetworkManager.GetConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetCoreNetworkChangeEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetCoreNetworkChangeEventsRequest {
@@ -4744,6 +4750,7 @@ extension NetworkManager.GetCoreNetworkChangeEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetCoreNetworkChangeSetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetCoreNetworkChangeSetRequest {
@@ -4756,6 +4763,7 @@ extension NetworkManager.GetCoreNetworkChangeSetRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetCustomerGatewayAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetCustomerGatewayAssociationsRequest {
@@ -4768,6 +4776,7 @@ extension NetworkManager.GetCustomerGatewayAssociationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetDevicesRequest {
@@ -4781,6 +4790,7 @@ extension NetworkManager.GetDevicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetLinkAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetLinkAssociationsRequest {
@@ -4794,6 +4804,7 @@ extension NetworkManager.GetLinkAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetLinksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetLinksRequest {
@@ -4809,6 +4820,7 @@ extension NetworkManager.GetLinksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetNetworkResourceCountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetNetworkResourceCountsRequest {
@@ -4821,6 +4833,7 @@ extension NetworkManager.GetNetworkResourceCountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetNetworkResourceRelationshipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetNetworkResourceRelationshipsRequest {
@@ -4838,6 +4851,7 @@ extension NetworkManager.GetNetworkResourceRelationshipsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetNetworkResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetNetworkResourcesRequest {
@@ -4855,6 +4869,7 @@ extension NetworkManager.GetNetworkResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetNetworkTelemetryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetNetworkTelemetryRequest {
@@ -4872,6 +4887,7 @@ extension NetworkManager.GetNetworkTelemetryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetSitesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetSitesRequest {
@@ -4884,6 +4900,7 @@ extension NetworkManager.GetSitesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetTransitGatewayConnectPeerAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetTransitGatewayConnectPeerAssociationsRequest {
@@ -4896,6 +4913,7 @@ extension NetworkManager.GetTransitGatewayConnectPeerAssociationsRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.GetTransitGatewayRegistrationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetTransitGatewayRegistrationsRequest {
@@ -4908,6 +4926,7 @@ extension NetworkManager.GetTransitGatewayRegistrationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListAttachmentRoutingPolicyAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListAttachmentRoutingPolicyAssociationsRequest {
@@ -4920,6 +4939,7 @@ extension NetworkManager.ListAttachmentRoutingPolicyAssociationsRequest: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListAttachmentsRequest {
@@ -4934,6 +4954,7 @@ extension NetworkManager.ListAttachmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListConnectPeersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListConnectPeersRequest {
@@ -4946,6 +4967,7 @@ extension NetworkManager.ListConnectPeersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListCoreNetworkPolicyVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworkPolicyVersionsRequest {
@@ -4957,6 +4979,7 @@ extension NetworkManager.ListCoreNetworkPolicyVersionsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListCoreNetworkPrefixListAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworkPrefixListAssociationsRequest {
@@ -4969,6 +4992,7 @@ extension NetworkManager.ListCoreNetworkPrefixListAssociationsRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListCoreNetworkRoutingInformationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworkRoutingInformationRequest {
@@ -4987,6 +5011,7 @@ extension NetworkManager.ListCoreNetworkRoutingInformationRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListCoreNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworksRequest {
@@ -4997,6 +5022,7 @@ extension NetworkManager.ListCoreNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkManager.ListPeeringsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListPeeringsRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SSOAdmin service.
 ///
 /// IAM Identity Center is the Amazon Web Services solution for connecting your workforce users to Amazon Web Services managed applications and other Amazon Web Services resources. You can connect your existing identity provider and synchronize users and groups from your directory, or create and manage your users directly in IAM Identity Center. You can then use IAM Identity Center for either or both of the following:   User access to applications   User access to Amazon Web Services accounts   This guide provides information about single sign-on operations that you can use for access to applications and Amazon Web Services accounts. For information about IAM Identity Center features, see the IAM Identity Center User Guide.  IAM Identity Center uses the sso and identitystore API namespaces.  Many API operations for IAM Identity Center rely on identifiers for users and groups, known as principals. For more information about how to work with principals and principal IDs in IAM Identity Center, see the Identity Store API Reference.  Amazon Web Services provides SDKs that consist of libraries and sample code for various programming languages and platforms (Java, Ruby, .Net, iOS, Android, and more). The SDKs provide a convenient way to create programmatic access to IAM Identity Center and other Amazon Web Services services. For more information about the Amazon Web Services SDKs, including how to download and install them, see Tools for Amazon Web Services.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSOAdmin: AWSService {
     // MARK: Member variables
 
@@ -2872,6 +2873,7 @@ public struct SSOAdmin: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2883,7 +2885,7 @@ extension SSOAdmin {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin {
     /// Return PaginatorSequence for operation ``listAccountAssignmentCreationStatus(_:logger:)``.
     ///
@@ -3705,6 +3707,7 @@ extension SSOAdmin {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListAccountAssignmentCreationStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListAccountAssignmentCreationStatusRequest {
@@ -3717,6 +3720,7 @@ extension SSOAdmin.ListAccountAssignmentCreationStatusRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListAccountAssignmentDeletionStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListAccountAssignmentDeletionStatusRequest {
@@ -3729,6 +3733,7 @@ extension SSOAdmin.ListAccountAssignmentDeletionStatusRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListAccountAssignmentsForPrincipalRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListAccountAssignmentsForPrincipalRequest {
@@ -3743,6 +3748,7 @@ extension SSOAdmin.ListAccountAssignmentsForPrincipalRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListAccountAssignmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListAccountAssignmentsRequest {
@@ -3756,6 +3762,7 @@ extension SSOAdmin.ListAccountAssignmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListAccountsForProvisionedPermissionSetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListAccountsForProvisionedPermissionSetRequest {
@@ -3769,6 +3776,7 @@ extension SSOAdmin.ListAccountsForProvisionedPermissionSetRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationAccessScopesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationAccessScopesRequest {
@@ -3780,6 +3788,7 @@ extension SSOAdmin.ListApplicationAccessScopesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationAssignmentsForPrincipalRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationAssignmentsForPrincipalRequest {
@@ -3794,6 +3803,7 @@ extension SSOAdmin.ListApplicationAssignmentsForPrincipalRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationAssignmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationAssignmentsRequest {
@@ -3805,6 +3815,7 @@ extension SSOAdmin.ListApplicationAssignmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationAuthenticationMethodsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationAuthenticationMethodsRequest {
@@ -3815,6 +3826,7 @@ extension SSOAdmin.ListApplicationAuthenticationMethodsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationGrantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationGrantsRequest {
@@ -3825,6 +3837,7 @@ extension SSOAdmin.ListApplicationGrantsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationProvidersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationProvidersRequest {
@@ -3835,6 +3848,7 @@ extension SSOAdmin.ListApplicationProvidersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListApplicationsRequest {
@@ -3847,6 +3861,7 @@ extension SSOAdmin.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListCustomerManagedPolicyReferencesInPermissionSetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListCustomerManagedPolicyReferencesInPermissionSetRequest {
@@ -3859,6 +3874,7 @@ extension SSOAdmin.ListCustomerManagedPolicyReferencesInPermissionSetRequest: AW
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListInstancesRequest {
@@ -3869,6 +3885,7 @@ extension SSOAdmin.ListInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListManagedPoliciesInPermissionSetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListManagedPoliciesInPermissionSetRequest {
@@ -3881,6 +3898,7 @@ extension SSOAdmin.ListManagedPoliciesInPermissionSetRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListPermissionSetProvisioningStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListPermissionSetProvisioningStatusRequest {
@@ -3893,6 +3911,7 @@ extension SSOAdmin.ListPermissionSetProvisioningStatusRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListPermissionSetsProvisionedToAccountRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListPermissionSetsProvisionedToAccountRequest {
@@ -3906,6 +3925,7 @@ extension SSOAdmin.ListPermissionSetsProvisionedToAccountRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListPermissionSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListPermissionSetsRequest {
@@ -3917,6 +3937,7 @@ extension SSOAdmin.ListPermissionSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListRegionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListRegionsRequest {
@@ -3928,6 +3949,7 @@ extension SSOAdmin.ListRegionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListTagsForResourceRequest {
@@ -3939,6 +3961,7 @@ extension SSOAdmin.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin.ListTrustedTokenIssuersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSOAdmin.ListTrustedTokenIssuersRequest {

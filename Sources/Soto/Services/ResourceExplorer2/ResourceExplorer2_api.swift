@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ResourceExplorer2 service.
 ///
 /// Amazon Web Services Resource Explorer is a resource search and discovery service. By using Resource Explorer, you can explore your resources using an internet search engine-like experience. Examples of resources include Amazon Relational Database Service (Amazon RDS) instances, Amazon Simple Storage Service (Amazon S3) buckets, or Amazon DynamoDB tables. You can search for your resources using resource metadata like names, tags, and IDs. Resource Explorer can search across all of the Amazon Web Services Regions in your account in which you turn the service on, to simplify your cross-Region workloads. Resource Explorer scans the resources in each of the Amazon Web Services Regions in your Amazon Web Services account in which you turn on Resource Explorer. Resource Explorer creates and maintains an index in each Region, with the details of that Region's resources. You can search across all of the indexed Regions in your account by designating one of your Amazon Web Services Regions to contain the aggregator index for the account. When you promote a local index in a Region to become the aggregator index for the account, Resource Explorer automatically replicates the index information from all local indexes in the other Regions to the aggregator index. Therefore, the Region with the aggregator index has a copy of all resource information for all Regions in the account where you turned on Resource Explorer. As a result, views in the aggregator index Region include resources from all of the indexed Regions in your account. For more information about Amazon Web Services Resource Explorer, including how to enable and configure the service, see the Amazon Web Services Resource Explorer User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ResourceExplorer2: AWSService {
     // MARK: Member variables
 
@@ -1088,6 +1089,7 @@ public struct ResourceExplorer2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1099,7 +1101,7 @@ extension ResourceExplorer2 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2 {
     /// Return PaginatorSequence for operation ``getResourceExplorerSetup(_:logger:)``.
     ///
@@ -1506,6 +1508,7 @@ extension ResourceExplorer2 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.GetResourceExplorerSetupInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.GetResourceExplorerSetupInput {
@@ -1517,6 +1520,7 @@ extension ResourceExplorer2.GetResourceExplorerSetupInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListIndexesForMembersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListIndexesForMembersInput {
@@ -1528,6 +1532,7 @@ extension ResourceExplorer2.ListIndexesForMembersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListIndexesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListIndexesInput {
@@ -1540,6 +1545,7 @@ extension ResourceExplorer2.ListIndexesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListManagedViewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListManagedViewsInput {
@@ -1551,6 +1557,7 @@ extension ResourceExplorer2.ListManagedViewsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListResourcesInput {
@@ -1563,6 +1570,7 @@ extension ResourceExplorer2.ListResourcesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListServiceIndexesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListServiceIndexesInput {
@@ -1574,6 +1582,7 @@ extension ResourceExplorer2.ListServiceIndexesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListServiceViewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListServiceViewsInput {
@@ -1584,6 +1593,7 @@ extension ResourceExplorer2.ListServiceViewsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListStreamingAccessForServicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListStreamingAccessForServicesInput {
@@ -1594,6 +1604,7 @@ extension ResourceExplorer2.ListStreamingAccessForServicesInput: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListSupportedResourceTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListSupportedResourceTypesInput {
@@ -1604,6 +1615,7 @@ extension ResourceExplorer2.ListSupportedResourceTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.ListViewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.ListViewsInput {
@@ -1614,6 +1626,7 @@ extension ResourceExplorer2.ListViewsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2.SearchInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceExplorer2.SearchInput {

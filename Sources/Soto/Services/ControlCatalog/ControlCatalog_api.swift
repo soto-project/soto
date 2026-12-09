@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ControlCatalog service.
 ///
 /// Welcome to the Control Catalog API reference. This guide is for developers who need detailed information about how to programmatically identify and filter the common controls and related metadata that are available to Amazon Web Services customers. This API reference provides descriptions, syntax, and usage examples for each of the actions and data types that are supported by Control Catalog.  Use the following links to get started with the Control Catalog API:    Actions: An alphabetical list of all Control Catalog API operations.    Data types: An alphabetical list of all Control Catalog data types.    Common parameters: Parameters that all operations can use.    Common errors: Client and server errors that all operations can return.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ControlCatalog: AWSService {
     // MARK: Member variables
 
@@ -317,6 +318,7 @@ public struct ControlCatalog: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -328,7 +330,7 @@ extension ControlCatalog {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog {
     /// Return PaginatorSequence for operation ``listCommonControls(_:logger:)``.
     ///
@@ -513,6 +515,7 @@ extension ControlCatalog {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog.ListCommonControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ControlCatalog.ListCommonControlsRequest {
@@ -524,6 +527,7 @@ extension ControlCatalog.ListCommonControlsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog.ListControlMappingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ControlCatalog.ListControlMappingsRequest {
@@ -535,6 +539,7 @@ extension ControlCatalog.ListControlMappingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog.ListControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ControlCatalog.ListControlsRequest {
@@ -546,6 +551,7 @@ extension ControlCatalog.ListControlsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog.ListDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ControlCatalog.ListDomainsRequest {
@@ -556,6 +562,7 @@ extension ControlCatalog.ListDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog.ListObjectivesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ControlCatalog.ListObjectivesRequest {

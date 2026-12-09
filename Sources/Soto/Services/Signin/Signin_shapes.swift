@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signin {
     // MARK: Enums
 
@@ -838,6 +839,7 @@ extension Signin {
 // MARK: - Errors
 
 /// Error enum for Signin
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SigninErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationCostProfiler {
     // MARK: Enums
 
@@ -459,6 +460,7 @@ extension ApplicationCostProfiler {
 // MARK: - Errors
 
 /// Error enum for ApplicationCostProfiler
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApplicationCostProfilerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

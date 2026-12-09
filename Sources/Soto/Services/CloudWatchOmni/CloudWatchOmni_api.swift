@@ -32,6 +32,7 @@ import Foundation
 /// CloudWatch. You work in a space, an isolated environment that holds your
 /// telemetry and controls who can access it, and your data is stored in the
 /// CloudWatch Dataset for correlated analysis of logs, metrics, and traces.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudWatchOmni: AWSService {
     // MARK: Member variables
 
@@ -2480,6 +2481,7 @@ public struct CloudWatchOmni: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2491,7 +2493,7 @@ extension CloudWatchOmni {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni {
     /// Return PaginatorSequence for operation ``getContextGraph(_:logger:)``.
     ///
@@ -3106,6 +3108,7 @@ extension CloudWatchOmni {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.GetContextGraphInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.GetContextGraphInput {
@@ -3123,6 +3126,7 @@ extension CloudWatchOmni.GetContextGraphInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.GetTelemetryQueryResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.GetTelemetryQueryResultsRequest {
@@ -3134,6 +3138,7 @@ extension CloudWatchOmni.GetTelemetryQueryResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListAccessGrantsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListAccessGrantsInput {
@@ -3149,6 +3154,7 @@ extension CloudWatchOmni.ListAccessGrantsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListAccessProfilesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListAccessProfilesInput {
@@ -3160,6 +3166,7 @@ extension CloudWatchOmni.ListAccessProfilesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListAlertsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListAlertsInput {
@@ -3174,6 +3181,7 @@ extension CloudWatchOmni.ListAlertsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListDomainAccessGrantsForOrganizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListDomainAccessGrantsForOrganizationInput {
@@ -3188,6 +3196,7 @@ extension CloudWatchOmni.ListDomainAccessGrantsForOrganizationInput: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListDomainsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListDomainsInput {
@@ -3198,6 +3207,7 @@ extension CloudWatchOmni.ListDomainsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListIntegrationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListIntegrationsInput {
@@ -3211,6 +3221,7 @@ extension CloudWatchOmni.ListIntegrationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListOmniDashboardsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListOmniDashboardsInput {
@@ -3223,6 +3234,7 @@ extension CloudWatchOmni.ListOmniDashboardsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListSpacesForOrganizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListSpacesForOrganizationInput {
@@ -3233,6 +3245,7 @@ extension CloudWatchOmni.ListSpacesForOrganizationInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListSpacesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListSpacesInput {
@@ -3244,6 +3257,7 @@ extension CloudWatchOmni.ListSpacesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListTelemetryFieldsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListTelemetryFieldsRequest {
@@ -3257,6 +3271,7 @@ extension CloudWatchOmni.ListTelemetryFieldsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListTelemetryQuerySessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListTelemetryQuerySessionsRequest {
@@ -3267,6 +3282,7 @@ extension CloudWatchOmni.ListTelemetryQuerySessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.ListViewsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.ListViewsRequest {
@@ -3278,6 +3294,7 @@ extension CloudWatchOmni.ListViewsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchOmni.SearchPrincipalsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchOmni.SearchPrincipalsInput {

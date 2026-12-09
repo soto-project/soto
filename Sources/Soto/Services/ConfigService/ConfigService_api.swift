@@ -47,6 +47,7 @@ import Foundation
 /// 			about Config features and their associated actions or commands,
 /// 			as well as how to work with Amazon Web Services Management Console, see What Is Config in the Config Developer
 /// 				Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConfigService: AWSService {
     // MARK: Member variables
 
@@ -4413,6 +4414,7 @@ public struct ConfigService: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4424,7 +4426,7 @@ extension ConfigService {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService {
     /// Return PaginatorSequence for operation ``describeAggregateComplianceByConfigRules(_:logger:)``.
     ///
@@ -6080,6 +6082,7 @@ extension ConfigService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeAggregateComplianceByConfigRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeAggregateComplianceByConfigRulesRequest {
@@ -6092,6 +6095,7 @@ extension ConfigService.DescribeAggregateComplianceByConfigRulesRequest: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeAggregateComplianceByConformancePacksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeAggregateComplianceByConformancePacksRequest {
@@ -6104,6 +6108,7 @@ extension ConfigService.DescribeAggregateComplianceByConformancePacksRequest: AW
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeAggregationAuthorizationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeAggregationAuthorizationsRequest {
@@ -6114,6 +6119,7 @@ extension ConfigService.DescribeAggregationAuthorizationsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeComplianceByConfigRuleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeComplianceByConfigRuleRequest {
@@ -6125,6 +6131,7 @@ extension ConfigService.DescribeComplianceByConfigRuleRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeComplianceByResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeComplianceByResourceRequest {
@@ -6138,6 +6145,7 @@ extension ConfigService.DescribeComplianceByResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConfigRuleEvaluationStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConfigRuleEvaluationStatusRequest {
@@ -6149,6 +6157,7 @@ extension ConfigService.DescribeConfigRuleEvaluationStatusRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConfigRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConfigRulesRequest {
@@ -6160,6 +6169,7 @@ extension ConfigService.DescribeConfigRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConfigurationAggregatorSourcesStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConfigurationAggregatorSourcesStatusRequest {
@@ -6172,6 +6182,7 @@ extension ConfigService.DescribeConfigurationAggregatorSourcesStatusRequest: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConfigurationAggregatorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConfigurationAggregatorsRequest {
@@ -6183,6 +6194,7 @@ extension ConfigService.DescribeConfigurationAggregatorsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConformancePackComplianceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConformancePackComplianceRequest {
@@ -6195,6 +6207,7 @@ extension ConfigService.DescribeConformancePackComplianceRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConformancePackStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConformancePackStatusRequest {
@@ -6206,6 +6219,7 @@ extension ConfigService.DescribeConformancePackStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeConformancePacksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConformancePacksRequest {
@@ -6217,6 +6231,7 @@ extension ConfigService.DescribeConformancePacksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeOrganizationConfigRuleStatusesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeOrganizationConfigRuleStatusesRequest {
@@ -6228,6 +6243,7 @@ extension ConfigService.DescribeOrganizationConfigRuleStatusesRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeOrganizationConfigRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeOrganizationConfigRulesRequest {
@@ -6239,6 +6255,7 @@ extension ConfigService.DescribeOrganizationConfigRulesRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeOrganizationConformancePackStatusesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeOrganizationConformancePackStatusesRequest {
@@ -6250,6 +6267,7 @@ extension ConfigService.DescribeOrganizationConformancePackStatusesRequest: AWSP
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeOrganizationConformancePacksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeOrganizationConformancePacksRequest {
@@ -6261,6 +6279,7 @@ extension ConfigService.DescribeOrganizationConformancePacksRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribePendingAggregationRequestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribePendingAggregationRequestsRequest {
@@ -6271,6 +6290,7 @@ extension ConfigService.DescribePendingAggregationRequestsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeRemediationExceptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeRemediationExceptionsRequest {
@@ -6283,6 +6303,7 @@ extension ConfigService.DescribeRemediationExceptionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeRemediationExecutionStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeRemediationExecutionStatusRequest {
@@ -6295,6 +6316,7 @@ extension ConfigService.DescribeRemediationExecutionStatusRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.DescribeRetentionConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeRetentionConfigurationsRequest {
@@ -6305,6 +6327,7 @@ extension ConfigService.DescribeRetentionConfigurationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetAggregateComplianceDetailsByConfigRuleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetAggregateComplianceDetailsByConfigRuleRequest {
@@ -6320,6 +6343,7 @@ extension ConfigService.GetAggregateComplianceDetailsByConfigRuleRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetAggregateConfigRuleComplianceSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetAggregateConfigRuleComplianceSummaryRequest {
@@ -6333,6 +6357,7 @@ extension ConfigService.GetAggregateConfigRuleComplianceSummaryRequest: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetAggregateConformancePackComplianceSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetAggregateConformancePackComplianceSummaryRequest {
@@ -6346,6 +6371,7 @@ extension ConfigService.GetAggregateConformancePackComplianceSummaryRequest: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetAggregateDiscoveredResourceCountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetAggregateDiscoveredResourceCountsRequest {
@@ -6359,6 +6385,7 @@ extension ConfigService.GetAggregateDiscoveredResourceCountsRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetComplianceDetailsByConfigRuleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetComplianceDetailsByConfigRuleRequest {
@@ -6371,6 +6398,7 @@ extension ConfigService.GetComplianceDetailsByConfigRuleRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetComplianceDetailsByResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetComplianceDetailsByResourceRequest {
@@ -6384,6 +6412,7 @@ extension ConfigService.GetComplianceDetailsByResourceRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetConformancePackComplianceDetailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetConformancePackComplianceDetailsRequest {
@@ -6396,6 +6425,7 @@ extension ConfigService.GetConformancePackComplianceDetailsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetConformancePackComplianceSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetConformancePackComplianceSummaryRequest {
@@ -6407,6 +6437,7 @@ extension ConfigService.GetConformancePackComplianceSummaryRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetDiscoveredResourceCountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetDiscoveredResourceCountsRequest {
@@ -6418,6 +6449,7 @@ extension ConfigService.GetDiscoveredResourceCountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetOrganizationConfigRuleDetailedStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetOrganizationConfigRuleDetailedStatusRequest {
@@ -6430,6 +6462,7 @@ extension ConfigService.GetOrganizationConfigRuleDetailedStatusRequest: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetOrganizationConformancePackDetailedStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetOrganizationConformancePackDetailedStatusRequest {
@@ -6442,6 +6475,7 @@ extension ConfigService.GetOrganizationConformancePackDetailedStatusRequest: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.GetResourceConfigHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.GetResourceConfigHistoryRequest {
@@ -6457,6 +6491,7 @@ extension ConfigService.GetResourceConfigHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListAggregateDiscoveredResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListAggregateDiscoveredResourcesRequest {
@@ -6470,6 +6505,7 @@ extension ConfigService.ListAggregateDiscoveredResourcesRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListConfigurationRecordersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListConfigurationRecordersRequest {
@@ -6481,6 +6517,7 @@ extension ConfigService.ListConfigurationRecordersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListConformancePackComplianceScoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListConformancePackComplianceScoresRequest {
@@ -6494,6 +6531,7 @@ extension ConfigService.ListConformancePackComplianceScoresRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListConnectorsRequest {
@@ -6505,6 +6543,7 @@ extension ConfigService.ListConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListDiscoveredResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListDiscoveredResourcesRequest {
@@ -6519,6 +6558,7 @@ extension ConfigService.ListDiscoveredResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListResourceEvaluationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListResourceEvaluationsRequest {
@@ -6530,6 +6570,7 @@ extension ConfigService.ListResourceEvaluationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListStoredQueriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListStoredQueriesRequest {
@@ -6540,6 +6581,7 @@ extension ConfigService.ListStoredQueriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.ListTagsForResourceRequest {
@@ -6551,6 +6593,7 @@ extension ConfigService.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.SelectAggregateResourceConfigRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.SelectAggregateResourceConfigRequest {
@@ -6564,6 +6607,7 @@ extension ConfigService.SelectAggregateResourceConfigRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConfigService.SelectResourceConfigRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConfigService.SelectResourceConfigRequest {

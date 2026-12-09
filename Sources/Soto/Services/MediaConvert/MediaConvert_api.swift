@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MediaConvert service.
 ///
 /// AWS Elemental MediaConvert
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaConvert: AWSService {
     // MARK: Member variables
 
@@ -1349,6 +1350,7 @@ public struct MediaConvert: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1360,7 +1362,7 @@ extension MediaConvert {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert {
     /// Return PaginatorSequence for operation ``describeEndpoints(_:logger:)``.
     ///
@@ -1651,6 +1653,7 @@ extension MediaConvert {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.DescribeEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.DescribeEndpointsRequest {
@@ -1662,6 +1665,7 @@ extension MediaConvert.DescribeEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.ListJobTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.ListJobTemplatesRequest {
@@ -1675,6 +1679,7 @@ extension MediaConvert.ListJobTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.ListJobsRequest {
@@ -1688,6 +1693,7 @@ extension MediaConvert.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.ListPresetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.ListPresetsRequest {
@@ -1701,6 +1707,7 @@ extension MediaConvert.ListPresetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.ListQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.ListQueuesRequest {
@@ -1713,6 +1720,7 @@ extension MediaConvert.ListQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.ListVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.ListVersionsRequest {
@@ -1723,6 +1731,7 @@ extension MediaConvert.ListVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConvert.SearchJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConvert.SearchJobsRequest {

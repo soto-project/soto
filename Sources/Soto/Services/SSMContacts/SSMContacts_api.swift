@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SSMContacts service.
 ///
 /// Systems Manager Incident Manager is an incident management console designed to help users mitigate and recover from incidents affecting their Amazon Web Services-hosted applications. An incident is any unplanned interruption or reduction in quality of services. Incident Manager increases incident resolution by notifying responders of impact, highlighting relevant troubleshooting data, and providing collaboration tools to get services back up and running. To achieve the primary goal of reducing the time-to-resolution of critical incidents, Incident Manager automates response plans and enables responder team escalation.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSMContacts: AWSService {
     // MARK: Member variables
 
@@ -1497,6 +1498,7 @@ public struct SSMContacts: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1508,7 +1510,7 @@ extension SSMContacts {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts {
     /// Return PaginatorSequence for operation ``listContactChannels(_:logger:)``.
     ///
@@ -1951,6 +1953,7 @@ extension SSMContacts {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListContactChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListContactChannelsRequest {
@@ -1962,6 +1965,7 @@ extension SSMContacts.ListContactChannelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListContactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListContactsRequest {
@@ -1974,6 +1978,7 @@ extension SSMContacts.ListContactsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListEngagementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListEngagementsRequest {
@@ -1986,6 +1991,7 @@ extension SSMContacts.ListEngagementsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListPageReceiptsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListPageReceiptsRequest {
@@ -1997,6 +2003,7 @@ extension SSMContacts.ListPageReceiptsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListPageResolutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListPageResolutionsRequest {
@@ -2007,6 +2014,7 @@ extension SSMContacts.ListPageResolutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListPagesByContactRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListPagesByContactRequest {
@@ -2018,6 +2026,7 @@ extension SSMContacts.ListPagesByContactRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListPagesByEngagementRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListPagesByEngagementRequest {
@@ -2029,6 +2038,7 @@ extension SSMContacts.ListPagesByEngagementRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListPreviewRotationShiftsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListPreviewRotationShiftsRequest {
@@ -2046,6 +2056,7 @@ extension SSMContacts.ListPreviewRotationShiftsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListRotationOverridesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListRotationOverridesRequest {
@@ -2059,6 +2070,7 @@ extension SSMContacts.ListRotationOverridesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListRotationShiftsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListRotationShiftsRequest {
@@ -2072,6 +2084,7 @@ extension SSMContacts.ListRotationShiftsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMContacts.ListRotationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMContacts.ListRotationsRequest {

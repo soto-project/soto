@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS QApps service.
 ///
 /// The Amazon Q Apps feature capability within Amazon Q Business allows web experience users to create lightweight, purpose-built AI apps to fulfill specific tasks from within their web experience. For example, users can create a Q App that exclusively generates marketing-related content to improve your marketing team's productivity or a Q App for writing customer emails and creating promotional content using a certain style of voice, tone, and branding. For more information on the capabilities, see Amazon Q Apps capabilities in the Amazon Q Business User Guide.  For an overview of the Amazon Q App APIs, see Overview of Amazon Q Apps API operations. For information about the IAM access control permissions you need to use the Amazon Q Apps API, see  IAM role for the Amazon Q Business web experience including Amazon Q Apps in the Amazon Q Business User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QApps: AWSService {
     // MARK: Member variables
 
@@ -1336,6 +1337,7 @@ public struct QApps: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QApps {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1347,7 +1349,7 @@ extension QApps {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QApps {
     /// Return PaginatorSequence for operation ``listLibraryItems(_:logger:)``.
     ///
@@ -1427,6 +1429,7 @@ extension QApps {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QApps.ListLibraryItemsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QApps.ListLibraryItemsInput {
@@ -1439,6 +1442,7 @@ extension QApps.ListLibraryItemsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QApps.ListQAppsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QApps.ListQAppsInput {

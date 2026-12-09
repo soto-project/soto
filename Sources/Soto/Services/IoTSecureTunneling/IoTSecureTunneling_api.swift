@@ -31,6 +31,7 @@ import Foundation
 /// IoT Secure Tunneling IoT Secure Tunneling creates remote connections to devices deployed in the
 /// 			field. For more information about how IoT Secure Tunneling works, see IoT
 /// 				Secure Tunneling.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTSecureTunneling: AWSService {
     // MARK: Member variables
 
@@ -456,6 +457,7 @@ public struct IoTSecureTunneling: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSecureTunneling {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -467,7 +469,7 @@ extension IoTSecureTunneling {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSecureTunneling {
     /// Return PaginatorSequence for operation ``listTunnels(_:logger:)``.
     ///
@@ -507,6 +509,7 @@ extension IoTSecureTunneling {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSecureTunneling.ListTunnelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSecureTunneling.ListTunnelsRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BackupSearch service.
 ///
 /// Backup Search Backup Search is the recovery point and item level search for Backup. For additional information, see:    Backup API Reference     Backup Developer Guide
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BackupSearch: AWSService {
     // MARK: Member variables
 
@@ -524,6 +525,7 @@ public struct BackupSearch: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BackupSearch {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -535,7 +537,7 @@ extension BackupSearch {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BackupSearch {
     /// Return PaginatorSequence for operation ``listSearchJobBackups(_:logger:)``.
     ///
@@ -575,6 +577,7 @@ extension BackupSearch {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BackupSearch.ListSearchJobBackupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BackupSearch.ListSearchJobBackupsInput {

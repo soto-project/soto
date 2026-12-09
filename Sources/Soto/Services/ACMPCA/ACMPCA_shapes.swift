@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACMPCA {
     // MARK: Enums
 
@@ -1969,6 +1970,7 @@ extension ACMPCA {
 // MARK: - Errors
 
 /// Error enum for ACMPCA
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ACMPCAErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

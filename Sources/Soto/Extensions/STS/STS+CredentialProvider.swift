@@ -26,10 +26,12 @@ import Foundation
 #endif
 
 /// Credential Provider that holds an AWSClient
+@available(Soto 8.0, *)
 protocol CredentialProviderWithClient: CredentialProvider {
     var client: AWSClient { get }
 }
 
+@available(Soto 8.0, *)
 extension CredentialProviderWithClient {
     /// shutdown credential provider and client
     func shutdown() async throws {
@@ -37,6 +39,7 @@ extension CredentialProviderWithClient {
     }
 }
 
+@available(Soto 8.0, *)
 extension STS {
     /// Enumeration for provided a Request structure to a credential provider
     enum RequestProvider<Request: Sendable>: Sendable {
@@ -259,6 +262,7 @@ extension STS {
     }
 }
 
+@available(Soto 8.0, *)
 extension CredentialProviderFactory {
     /// Use AssumeRole to provide credentials
     ///

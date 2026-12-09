@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ConnectHealth service.
 ///
 /// Amazon Connect Health is an AI-powered healthcare service built on Amazon Connect. It provides pre-built agents that automate patient engagement workflows and support clinical documentation at the point of care. You can use the Amazon Connect Health API to programmatically manage domains, configure patient engagement agents, run patient insights jobs, and stream ambient documentation sessions. This API reference describes the available API operations and data types for Amazon Connect Health. We recommend that you use the AWS SDKs to make programmatic API calls to Amazon Connect Health.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectHealth: AWSService {
     // MARK: Member variables
 
@@ -668,6 +669,7 @@ public struct ConnectHealth: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectHealth {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -679,7 +681,7 @@ extension ConnectHealth {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectHealth {
     /// Return PaginatorSequence for operation ``listDomains(_:logger:)``.
     ///
@@ -756,6 +758,7 @@ extension ConnectHealth {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectHealth.ListDomainsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectHealth.ListDomainsInput {
@@ -767,6 +770,7 @@ extension ConnectHealth.ListDomainsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectHealth.ListSubscriptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectHealth.ListSubscriptionsInput {

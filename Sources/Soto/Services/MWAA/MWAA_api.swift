@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MWAA service.
 ///
 /// Amazon Managed Workflows for Apache Airflow This section contains the Amazon Managed Workflows for Apache Airflow (MWAA) API reference documentation. For more information, see What is Amazon MWAA?.  Endpoints     api.airflow.{region}.amazonaws.com (use api.airflow.{region}.api.aws for IPv6) - This endpoint is used for environment management.    CreateEnvironment     DeleteEnvironment     GetEnvironment     ListEnvironments     ListTagsForResource     TagResource     UntagResource     UpdateEnvironment       env.airflow.{region}.amazonaws.com (use env.airflow.{region}.api.aws for IPv6) - This endpoint is used to operate the Airflow environment.    CreateCliToken     CreateWebLoginToken     InvokeRestApi       Regions  For a list of supported regions, see Amazon MWAA endpoints and quotas in the Amazon Web Services General Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MWAA: AWSService {
     // MARK: Member variables
 
@@ -640,6 +641,7 @@ public struct MWAA: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAA {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -651,7 +653,7 @@ extension MWAA {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAA {
     /// Return PaginatorSequence for operation ``listEnvironments(_:logger:)``.
     ///
@@ -688,6 +690,7 @@ extension MWAA {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAA.ListEnvironmentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MWAA.ListEnvironmentsInput {

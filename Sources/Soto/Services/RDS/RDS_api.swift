@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS RDS service.
 ///
 /// Amazon Relational Database Service  Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the cloud. It provides cost-efficient, resizeable capacity for an industry-standard relational database and manages common database administration tasks, freeing up developers to focus on what makes their applications and businesses unique. Amazon RDS gives you access to the capabilities of a MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, Oracle, Db2, or Amazon Aurora database server. These capabilities mean that the code, applications, and tools you already use today with your existing databases work with Amazon RDS without modification. Amazon RDS automatically backs up your database and maintains the database software that powers your DB instance. Amazon RDS is flexible: you can scale your DB instance's compute resources and storage capacity to meet your application's demand. As with all Amazon Web Services, there are no up-front investments, and you pay only for the resources you use. This interface reference for Amazon RDS contains documentation for a programming or command line interface you can use to manage Amazon RDS. Amazon RDS is asynchronous, which means that some interfaces might require techniques such as polling or callback functions to determine when a command has been applied. In this reference, the parameter descriptions indicate whether a command is applied immediately, on the next instance reboot, or during the maintenance window. The reference structure is as follows, and we list following some related topics from the user guide.  Amazon RDS API Reference    For the alphabetical list of API actions, see API Actions.   For the alphabetical list of data types, see Data Types.   For a list of common query parameters, see Common Parameters.   For descriptions of the error codes, see Common Errors.    Amazon RDS User Guide    For a summary of the Amazon RDS interfaces, see Available RDS Interfaces.   For more information about how to use the Query API, see Using the Query API.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RDS: AWSService {
     // MARK: Member variables
 
@@ -7909,6 +7910,7 @@ public struct RDS: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -7920,7 +7922,7 @@ extension RDS {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS {
     /// Return PaginatorSequence for operation ``describeBlueGreenDeployments(_:logger:)``.
     ///
@@ -9801,6 +9803,7 @@ extension RDS {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeBlueGreenDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeBlueGreenDeploymentsRequest {
@@ -9813,6 +9816,7 @@ extension RDS.DescribeBlueGreenDeploymentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeCertificatesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeCertificatesMessage {
@@ -9825,6 +9829,7 @@ extension RDS.DescribeCertificatesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClusterAutomatedBackupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterAutomatedBackupsMessage {
@@ -9838,6 +9843,7 @@ extension RDS.DescribeDBClusterAutomatedBackupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClusterBacktracksMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterBacktracksMessage {
@@ -9851,6 +9857,7 @@ extension RDS.DescribeDBClusterBacktracksMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClusterEndpointsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterEndpointsMessage {
@@ -9864,6 +9871,7 @@ extension RDS.DescribeDBClusterEndpointsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterParameterGroupsMessage {
@@ -9876,6 +9884,7 @@ extension RDS.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClusterParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterParametersMessage {
@@ -9889,6 +9898,7 @@ extension RDS.DescribeDBClusterParametersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClusterSnapshotsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterSnapshotsMessage {
@@ -9906,6 +9916,7 @@ extension RDS.DescribeDBClusterSnapshotsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClustersMessage {
@@ -9919,6 +9930,7 @@ extension RDS.DescribeDBClustersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBEngineVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBEngineVersionsMessage {
@@ -9937,6 +9949,7 @@ extension RDS.DescribeDBEngineVersionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBInstanceAutomatedBackupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBInstanceAutomatedBackupsMessage {
@@ -9951,6 +9964,7 @@ extension RDS.DescribeDBInstanceAutomatedBackupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBInstancesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBInstancesMessage {
@@ -9963,6 +9977,7 @@ extension RDS.DescribeDBInstancesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBLogFilesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBLogFilesMessage {
@@ -9978,6 +9993,7 @@ extension RDS.DescribeDBLogFilesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBMajorEngineVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBMajorEngineVersionsRequest {
@@ -9990,6 +10006,7 @@ extension RDS.DescribeDBMajorEngineVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBParameterGroupsMessage {
@@ -10002,6 +10019,7 @@ extension RDS.DescribeDBParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBParametersMessage {
@@ -10015,6 +10033,7 @@ extension RDS.DescribeDBParametersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBProxiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBProxiesRequest {
@@ -10027,6 +10046,7 @@ extension RDS.DescribeDBProxiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBProxyEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBProxyEndpointsRequest {
@@ -10040,6 +10060,7 @@ extension RDS.DescribeDBProxyEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBProxyTargetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBProxyTargetGroupsRequest {
@@ -10053,6 +10074,7 @@ extension RDS.DescribeDBProxyTargetGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBProxyTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBProxyTargetsRequest {
@@ -10066,6 +10088,7 @@ extension RDS.DescribeDBProxyTargetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBRecommendationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBRecommendationsMessage {
@@ -10080,6 +10103,7 @@ extension RDS.DescribeDBRecommendationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBSecurityGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBSecurityGroupsMessage {
@@ -10092,6 +10116,7 @@ extension RDS.DescribeDBSecurityGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBSnapshotTenantDatabasesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBSnapshotTenantDatabasesMessage {
@@ -10107,6 +10132,7 @@ extension RDS.DescribeDBSnapshotTenantDatabasesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBSnapshotsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBSnapshotsMessage {
@@ -10124,6 +10150,7 @@ extension RDS.DescribeDBSnapshotsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBSubnetGroupsMessage {
@@ -10136,6 +10163,7 @@ extension RDS.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeEngineDefaultClusterParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeEngineDefaultClusterParametersMessage {
@@ -10148,6 +10176,7 @@ extension RDS.DescribeEngineDefaultClusterParametersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeEngineDefaultParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeEngineDefaultParametersMessage {
@@ -10160,6 +10189,7 @@ extension RDS.DescribeEngineDefaultParametersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeEventSubscriptionsMessage {
@@ -10172,6 +10202,7 @@ extension RDS.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeEventsMessage {
@@ -10189,6 +10220,7 @@ extension RDS.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeExportTasksMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeExportTasksMessage {
@@ -10203,6 +10235,7 @@ extension RDS.DescribeExportTasksMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeGlobalClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeGlobalClustersMessage {
@@ -10215,6 +10248,7 @@ extension RDS.DescribeGlobalClustersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeIntegrationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeIntegrationsMessage {
@@ -10227,6 +10261,7 @@ extension RDS.DescribeIntegrationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeOptionGroupOptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeOptionGroupOptionsMessage {
@@ -10240,6 +10275,7 @@ extension RDS.DescribeOptionGroupOptionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeOptionGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeOptionGroupsMessage {
@@ -10254,6 +10290,7 @@ extension RDS.DescribeOptionGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeOrderableDBInstanceOptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeOrderableDBInstanceOptionsMessage {
@@ -10271,6 +10308,7 @@ extension RDS.DescribeOrderableDBInstanceOptionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribePendingMaintenanceActionsMessage {
@@ -10283,6 +10321,7 @@ extension RDS.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeReservedDBInstancesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeReservedDBInstancesMessage {
@@ -10302,6 +10341,7 @@ extension RDS.DescribeReservedDBInstancesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeReservedDBInstancesOfferingsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeReservedDBInstancesOfferingsMessage {
@@ -10319,6 +10359,7 @@ extension RDS.DescribeReservedDBInstancesOfferingsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeServerlessV2PlatformVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeServerlessV2PlatformVersionsMessage {
@@ -10334,6 +10375,7 @@ extension RDS.DescribeServerlessV2PlatformVersionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeSourceRegionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeSourceRegionsMessage {
@@ -10346,6 +10388,7 @@ extension RDS.DescribeSourceRegionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DescribeTenantDatabasesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeTenantDatabasesMessage {
@@ -10359,6 +10402,7 @@ extension RDS.DescribeTenantDatabasesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS.DownloadDBLogFilePortionMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DownloadDBLogFilePortionMessage {
@@ -10373,7 +10417,7 @@ extension RDS.DownloadDBLogFilePortionMessage: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS {
     /// Waiter for operation ``describeDBClusters(_:logger:)``.
     ///

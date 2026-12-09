@@ -30,6 +30,7 @@ import Foundation
 ///
 /// Agentic RFT Runtime Service - manages trajectory and transition data
 /// for reinforcement fine-tuning jobs.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SagemakerJobRuntime: AWSService {
     // MARK: Member variables
 
@@ -292,6 +293,7 @@ public struct SagemakerJobRuntime: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SagemakerJobRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

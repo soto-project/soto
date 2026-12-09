@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS EKSAuth service.
 ///
 /// The Amazon EKS Auth API and the AssumeRoleForPodIdentity action are only used by the EKS Pod Identity Agent.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EKSAuth: AWSService {
     // MARK: Member variables
 
@@ -238,6 +239,7 @@ public struct EKSAuth: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKSAuth {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

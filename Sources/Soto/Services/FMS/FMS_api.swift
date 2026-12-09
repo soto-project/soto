@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS FMS service.
 ///
 /// This is the Firewall Manager API Reference. This guide is for developers who need detailed information about the Firewall Manager API actions, data types, and errors. For detailed information about Firewall Manager features, see the Firewall Manager Developer Guide. Some API actions require explicit resource permissions. For information, see the developer guide topic Service roles for Firewall Manager.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FMS: AWSService {
     // MARK: Member variables
 
@@ -1444,6 +1445,7 @@ public struct FMS: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1455,7 +1457,7 @@ extension FMS {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS {
     /// Return PaginatorSequence for operation ``listAdminAccountsForOrganization(_:logger:)``.
     ///
@@ -1742,6 +1744,7 @@ extension FMS {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListAdminAccountsForOrganizationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListAdminAccountsForOrganizationRequest {
@@ -1752,6 +1755,7 @@ extension FMS.ListAdminAccountsForOrganizationRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListAdminsManagingAccountRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListAdminsManagingAccountRequest {
@@ -1762,6 +1766,7 @@ extension FMS.ListAdminsManagingAccountRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListAppsListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListAppsListsRequest {
@@ -1773,6 +1778,7 @@ extension FMS.ListAppsListsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListComplianceStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListComplianceStatusRequest {
@@ -1784,6 +1790,7 @@ extension FMS.ListComplianceStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListMemberAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListMemberAccountsRequest {
@@ -1794,6 +1801,7 @@ extension FMS.ListMemberAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListPoliciesRequest {
@@ -1804,6 +1812,7 @@ extension FMS.ListPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListProtocolsListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListProtocolsListsRequest {
@@ -1815,6 +1824,7 @@ extension FMS.ListProtocolsListsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FMS.ListThirdPartyFirewallFirewallPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FMS.ListThirdPartyFirewallFirewallPoliciesRequest {

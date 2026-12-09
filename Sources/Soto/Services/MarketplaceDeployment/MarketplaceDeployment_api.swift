@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MarketplaceDeployment service.
 ///
 /// The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service (SaaS) products.  Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a products.  The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as  API keys and external IDs, to buyers during the Quick Launch experience.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MarketplaceDeployment: AWSService {
     // MARK: Member variables
 
@@ -257,6 +258,7 @@ public struct MarketplaceDeployment: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDeployment {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

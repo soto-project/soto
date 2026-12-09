@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect {
     // MARK: Enums
 
@@ -40864,6 +40865,7 @@ extension Connect {
 // MARK: - Errors
 
 /// Error enum for Connect
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

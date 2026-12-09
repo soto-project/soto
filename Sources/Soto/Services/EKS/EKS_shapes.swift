@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS {
     // MARK: Enums
 
@@ -8396,6 +8397,7 @@ extension EKS {
 // MARK: - Errors
 
 /// Error enum for EKS
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EKSErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

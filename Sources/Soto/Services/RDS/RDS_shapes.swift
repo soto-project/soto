@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDS {
     // MARK: Enums
 
@@ -15454,6 +15455,7 @@ extension RDS {
 // MARK: - Errors
 
 /// Error enum for RDS
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RDSErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

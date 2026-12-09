@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ApplicationSignals service.
 ///
 /// Use CloudWatch Application Signals for comprehensive observability of your cloud-based applications. It enables real-time service health dashboards and helps you track long-term performance trends against your business goals. The application-centric view provides you with unified visibility across your applications, services, and dependencies, so you can proactively monitor and efficiently triage any issues that may arise, ensuring optimal customer experience. Application Signals provides the following benefits:   Automatically collect metrics and traces from your applications, and display key metrics such as call volume, availability, latency, faults, and errors.    Create and monitor service level objectives (SLOs).    See a map of your application topology that Application Signals automatically discovers, that gives you a visual representation of your applications, dependencies, and their connectivity.   Application Signals works with CloudWatch RUM, CloudWatch Synthetics canaries, and Amazon Web Services Service Catalog AppRegistry, to display your client pages, Synthetics canaries, and application names within dashboards and maps.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApplicationSignals: AWSService {
     // MARK: Member variables
 
@@ -1257,6 +1258,7 @@ public struct ApplicationSignals: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1268,7 +1270,7 @@ extension ApplicationSignals {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals {
     /// Return PaginatorSequence for operation ``getInstrumentationConfigurationStatus(_:logger:)``.
     ///
@@ -1734,6 +1736,7 @@ extension ApplicationSignals {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.GetInstrumentationConfigurationStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.GetInstrumentationConfigurationStatusRequest {
@@ -1752,6 +1755,7 @@ extension ApplicationSignals.GetInstrumentationConfigurationStatusRequest: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListEntityEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListEntityEventsInput {
@@ -1765,6 +1769,7 @@ extension ApplicationSignals.ListEntityEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListInstrumentationConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListInstrumentationConfigurationsRequest {
@@ -1779,6 +1784,7 @@ extension ApplicationSignals.ListInstrumentationConfigurationsRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServiceDependenciesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServiceDependenciesInput {
@@ -1792,6 +1798,7 @@ extension ApplicationSignals.ListServiceDependenciesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServiceDependentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServiceDependentsInput {
@@ -1805,6 +1812,7 @@ extension ApplicationSignals.ListServiceDependentsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServiceLevelObjectiveExclusionWindowsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServiceLevelObjectiveExclusionWindowsInput {
@@ -1816,6 +1824,7 @@ extension ApplicationSignals.ListServiceLevelObjectiveExclusionWindowsInput: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServiceLevelObjectivesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServiceLevelObjectivesInput {
@@ -1833,6 +1842,7 @@ extension ApplicationSignals.ListServiceLevelObjectivesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServiceOperationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServiceOperationsInput {
@@ -1846,6 +1856,7 @@ extension ApplicationSignals.ListServiceOperationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServiceStatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServiceStatesInput {
@@ -1861,6 +1872,7 @@ extension ApplicationSignals.ListServiceStatesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationSignals.ListServicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationSignals.ListServicesInput {

@@ -30,6 +30,7 @@ import Foundation
 ///
 /// AWS IoT Wireless provides bi-directional communication between internet-connected wireless devices and the AWS Cloud. To onboard both LoRaWAN and Sidewalk devices to AWS IoT, use the IoT Wireless API. These wireless devices use the Low Power Wide Area Networking (LPWAN) communication protocol to communicate with AWS IoT.  Using the API, you can perform create, read, update, and delete operations for your wireless devices, gateways, destinations, and profiles. After onboarding your devices, you can use the API operations to set log levels and monitor your devices with CloudWatch. You can also use the API operations to create multicast groups and schedule a multicast session for sending a downlink message to devices in the group. By using Firmware Updates Over-The-Air (FUOTA) API operations, you can create a FUOTA task and schedule a session to update the firmware of individual devices or an entire group of devices in a multicast group. To connect to the AWS IoT Wireless Service, use the Service endpoints as described in IoT Wireless Service endpoints. You can use both IPv4 and IPv6 protocols to connect to the endpoints and send requests to the AWS IoT Wireless service. For more information, see Using
 /// 			IPv6 with AWS IoT Wireless.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTWireless: AWSService {
     // MARK: Member variables
 
@@ -3910,6 +3911,7 @@ public struct IoTWireless: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3921,7 +3923,7 @@ extension IoTWireless {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless {
     /// Return PaginatorSequence for operation ``listDestinations(_:logger:)``.
     ///
@@ -4333,6 +4335,7 @@ extension IoTWireless {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListDestinationsRequest {
@@ -4343,6 +4346,7 @@ extension IoTWireless.ListDestinationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListDeviceProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListDeviceProfilesRequest {
@@ -4354,6 +4358,7 @@ extension IoTWireless.ListDeviceProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListFuotaTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListFuotaTasksRequest {
@@ -4364,6 +4369,7 @@ extension IoTWireless.ListFuotaTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListMulticastGroupsByFuotaTaskRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListMulticastGroupsByFuotaTaskRequest {
@@ -4375,6 +4381,7 @@ extension IoTWireless.ListMulticastGroupsByFuotaTaskRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListMulticastGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListMulticastGroupsRequest {
@@ -4385,6 +4392,7 @@ extension IoTWireless.ListMulticastGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListNetworkAnalyzerConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListNetworkAnalyzerConfigurationsRequest {
@@ -4395,6 +4403,7 @@ extension IoTWireless.ListNetworkAnalyzerConfigurationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListPositionConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListPositionConfigurationsRequest {
@@ -4406,6 +4415,7 @@ extension IoTWireless.ListPositionConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListQueuedMessagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListQueuedMessagesRequest {
@@ -4418,6 +4428,7 @@ extension IoTWireless.ListQueuedMessagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListServiceProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListServiceProfilesRequest {
@@ -4428,6 +4439,7 @@ extension IoTWireless.ListServiceProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListWirelessDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListWirelessDevicesRequest {
@@ -4444,6 +4456,7 @@ extension IoTWireless.ListWirelessDevicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTWireless.ListWirelessGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTWireless.ListWirelessGatewaysRequest {

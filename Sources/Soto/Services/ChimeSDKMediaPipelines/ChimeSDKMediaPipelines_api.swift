@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ChimeSDKMediaPipelines service.
 ///
 /// The Amazon Chime SDK media pipeline APIs in this section allow software developers to create Amazon Chime SDK media pipelines that capture, concatenate, or stream your Amazon Chime SDK meetings. For more information about media pipelines, see Amazon Chime SDK media pipelines.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChimeSDKMediaPipelines: AWSService {
     // MARK: Member variables
 
@@ -1179,6 +1180,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMediaPipelines {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1190,7 +1192,7 @@ extension ChimeSDKMediaPipelines {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMediaPipelines {
     /// Return PaginatorSequence for operation ``listMediaCapturePipelines(_:logger:)``.
     ///
@@ -1329,6 +1331,7 @@ extension ChimeSDKMediaPipelines {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMediaPipelines.ListMediaCapturePipelinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMediaPipelines.ListMediaCapturePipelinesRequest {
@@ -1339,6 +1342,7 @@ extension ChimeSDKMediaPipelines.ListMediaCapturePipelinesRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMediaPipelines.ListMediaInsightsPipelineConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMediaPipelines.ListMediaInsightsPipelineConfigurationsRequest {
@@ -1349,6 +1353,7 @@ extension ChimeSDKMediaPipelines.ListMediaInsightsPipelineConfigurationsRequest:
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMediaPipelines.ListMediaPipelineKinesisVideoStreamPoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMediaPipelines.ListMediaPipelineKinesisVideoStreamPoolsRequest {
@@ -1359,6 +1364,7 @@ extension ChimeSDKMediaPipelines.ListMediaPipelineKinesisVideoStreamPoolsRequest
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMediaPipelines.ListMediaPipelinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMediaPipelines.ListMediaPipelinesRequest {

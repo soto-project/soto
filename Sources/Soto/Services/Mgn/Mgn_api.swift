@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Mgn service.
 ///
 /// Application Migration Service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Mgn: AWSService {
     // MARK: Member variables
 
@@ -3790,6 +3791,7 @@ public struct Mgn: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3801,7 +3803,7 @@ extension Mgn {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn {
     /// Return PaginatorSequence for operation ``describeJobLogItems(_:logger:)``.
     ///
@@ -4958,6 +4960,7 @@ extension Mgn {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.DescribeJobLogItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.DescribeJobLogItemsRequest {
@@ -4970,6 +4973,7 @@ extension Mgn.DescribeJobLogItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.DescribeJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.DescribeJobsRequest {
@@ -4982,6 +4986,7 @@ extension Mgn.DescribeJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.DescribeLaunchConfigurationTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.DescribeLaunchConfigurationTemplatesRequest {
@@ -4993,6 +4998,7 @@ extension Mgn.DescribeLaunchConfigurationTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.DescribeReplicationConfigurationTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.DescribeReplicationConfigurationTemplatesRequest {
@@ -5004,6 +5010,7 @@ extension Mgn.DescribeReplicationConfigurationTemplatesRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.DescribeSourceServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.DescribeSourceServersRequest {
@@ -5016,6 +5023,7 @@ extension Mgn.DescribeSourceServersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.DescribeVcenterClientsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.DescribeVcenterClientsRequest {
@@ -5026,6 +5034,7 @@ extension Mgn.DescribeVcenterClientsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListApplicationsRequest {
@@ -5038,6 +5047,7 @@ extension Mgn.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListConnectorsRequest {
@@ -5049,6 +5059,7 @@ extension Mgn.ListConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListExportErrorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListExportErrorsRequest {
@@ -5060,6 +5071,7 @@ extension Mgn.ListExportErrorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListExportsRequest {
@@ -5071,6 +5083,7 @@ extension Mgn.ListExportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListImportErrorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListImportErrorsRequest {
@@ -5082,6 +5095,7 @@ extension Mgn.ListImportErrorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListImportFileEnrichmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListImportFileEnrichmentsRequest {
@@ -5093,6 +5107,7 @@ extension Mgn.ListImportFileEnrichmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListImportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListImportsRequest {
@@ -5104,6 +5119,7 @@ extension Mgn.ListImportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListManagedAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListManagedAccountsRequest {
@@ -5114,6 +5130,7 @@ extension Mgn.ListManagedAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationAnalysesRequest {
@@ -5127,6 +5144,7 @@ extension Mgn.ListNetworkMigrationAnalysesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationAnalysisResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationAnalysisResultsRequest {
@@ -5140,6 +5158,7 @@ extension Mgn.ListNetworkMigrationAnalysisResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationCodeGenerationSegmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationCodeGenerationSegmentsRequest {
@@ -5153,6 +5172,7 @@ extension Mgn.ListNetworkMigrationCodeGenerationSegmentsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationCodeGenerationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationCodeGenerationsRequest {
@@ -5166,6 +5186,7 @@ extension Mgn.ListNetworkMigrationCodeGenerationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationDefinitionsRequest {
@@ -5177,6 +5198,7 @@ extension Mgn.ListNetworkMigrationDefinitionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationDeployedStacksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationDeployedStacksRequest {
@@ -5189,6 +5211,7 @@ extension Mgn.ListNetworkMigrationDeployedStacksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationDeploymentsRequest {
@@ -5202,6 +5225,7 @@ extension Mgn.ListNetworkMigrationDeploymentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationExecutionsRequest {
@@ -5214,6 +5238,7 @@ extension Mgn.ListNetworkMigrationExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationMapperSegmentConstructsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationMapperSegmentConstructsRequest {
@@ -5228,6 +5253,7 @@ extension Mgn.ListNetworkMigrationMapperSegmentConstructsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationMapperSegmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationMapperSegmentsRequest {
@@ -5241,6 +5267,7 @@ extension Mgn.ListNetworkMigrationMapperSegmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationMappingUpdatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationMappingUpdatesRequest {
@@ -5254,6 +5281,7 @@ extension Mgn.ListNetworkMigrationMappingUpdatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListNetworkMigrationMappingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationMappingsRequest {
@@ -5267,6 +5295,7 @@ extension Mgn.ListNetworkMigrationMappingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListSourceServerActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListSourceServerActionsRequest {
@@ -5280,6 +5309,7 @@ extension Mgn.ListSourceServerActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListTemplateActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListTemplateActionsRequest {
@@ -5292,6 +5322,7 @@ extension Mgn.ListTemplateActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Mgn.ListWavesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListWavesRequest {

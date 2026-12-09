@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations {
     // MARK: Enums
 
@@ -3466,6 +3467,7 @@ extension Organizations {
 // MARK: - Errors
 
 /// Error enum for Organizations
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OrganizationsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

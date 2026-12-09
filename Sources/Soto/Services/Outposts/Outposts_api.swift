@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Outposts service.
 ///
 /// Amazon Web Services Outposts is a fully managed service that extends Amazon Web Services infrastructure, APIs, and tools to customer premises. By providing local access to Amazon Web Services managed infrastructure, Amazon Web Services Outposts enables customers to build and run applications on premises using the same programming interfaces as in Amazon Web Services Regions, while using local compute and storage resources for lower latency and local data processing needs. You can use certain Amazon EC2 API actions for Amazon Web Services Outposts. For more information on these API actions, see Amazon Web Services Outposts actions in the Amazon EC2 API Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Outposts: AWSService {
     // MARK: Member variables
 
@@ -1757,6 +1758,7 @@ public struct Outposts: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1768,7 +1770,7 @@ extension Outposts {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts {
     /// Return PaginatorSequence for operation ``getOutpostBillingInformation(_:logger:)``.
     ///
@@ -2300,6 +2302,7 @@ extension Outposts {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.GetOutpostBillingInformationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.GetOutpostBillingInformationInput {
@@ -2311,6 +2314,7 @@ extension Outposts.GetOutpostBillingInformationInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.GetOutpostInstanceTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.GetOutpostInstanceTypesInput {
@@ -2322,6 +2326,7 @@ extension Outposts.GetOutpostInstanceTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.GetOutpostSupportedInstanceTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.GetOutpostSupportedInstanceTypesInput {
@@ -2335,6 +2340,7 @@ extension Outposts.GetOutpostSupportedInstanceTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListAssetInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListAssetInstancesInput {
@@ -2350,6 +2356,7 @@ extension Outposts.ListAssetInstancesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListAssetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListAssetsInput {
@@ -2364,6 +2371,7 @@ extension Outposts.ListAssetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListBlockingInstancesForCapacityTaskInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListBlockingInstancesForCapacityTaskInput {
@@ -2376,6 +2384,7 @@ extension Outposts.ListBlockingInstancesForCapacityTaskInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListCapacityTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListCapacityTasksInput {
@@ -2388,6 +2397,7 @@ extension Outposts.ListCapacityTasksInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListCatalogItemsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListCatalogItemsInput {
@@ -2401,6 +2411,7 @@ extension Outposts.ListCatalogItemsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListOrderableInstanceTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListOrderableInstanceTypesInput {
@@ -2412,6 +2423,7 @@ extension Outposts.ListOrderableInstanceTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListOrdersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListOrdersInput {
@@ -2423,6 +2435,7 @@ extension Outposts.ListOrdersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListOutpostsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListOutpostsInput {
@@ -2436,6 +2449,7 @@ extension Outposts.ListOutpostsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListQuotesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListQuotesInput {
@@ -2446,6 +2460,7 @@ extension Outposts.ListQuotesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Outposts.ListSitesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Outposts.ListSitesInput {

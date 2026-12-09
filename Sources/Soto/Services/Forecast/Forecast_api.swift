@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Forecast service.
 ///
 /// Provides APIs for creating and managing Amazon Forecast resources.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Forecast: AWSService {
     // MARK: Member variables
 
@@ -2285,6 +2286,7 @@ public struct Forecast: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2296,7 +2298,7 @@ extension Forecast {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast {
     /// Return PaginatorSequence for operation ``listDatasetGroups(_:logger:)``.
     ///
@@ -2814,6 +2816,7 @@ extension Forecast {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListDatasetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListDatasetGroupsRequest {
@@ -2824,6 +2827,7 @@ extension Forecast.ListDatasetGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListDatasetImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListDatasetImportJobsRequest {
@@ -2835,6 +2839,7 @@ extension Forecast.ListDatasetImportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListDatasetsRequest {
@@ -2845,6 +2850,7 @@ extension Forecast.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListExplainabilitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListExplainabilitiesRequest {
@@ -2856,6 +2862,7 @@ extension Forecast.ListExplainabilitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListExplainabilityExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListExplainabilityExportsRequest {
@@ -2867,6 +2874,7 @@ extension Forecast.ListExplainabilityExportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListForecastExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListForecastExportJobsRequest {
@@ -2878,6 +2886,7 @@ extension Forecast.ListForecastExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListForecastsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListForecastsRequest {
@@ -2889,6 +2898,7 @@ extension Forecast.ListForecastsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListMonitorEvaluationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListMonitorEvaluationsRequest {
@@ -2901,6 +2911,7 @@ extension Forecast.ListMonitorEvaluationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListMonitorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListMonitorsRequest {
@@ -2912,6 +2923,7 @@ extension Forecast.ListMonitorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListPredictorBacktestExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListPredictorBacktestExportJobsRequest {
@@ -2923,6 +2935,7 @@ extension Forecast.ListPredictorBacktestExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListPredictorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListPredictorsRequest {
@@ -2934,6 +2947,7 @@ extension Forecast.ListPredictorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListWhatIfAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListWhatIfAnalysesRequest {
@@ -2945,6 +2959,7 @@ extension Forecast.ListWhatIfAnalysesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListWhatIfForecastExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListWhatIfForecastExportsRequest {
@@ -2956,6 +2971,7 @@ extension Forecast.ListWhatIfForecastExportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecast.ListWhatIfForecastsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Forecast.ListWhatIfForecastsRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS KinesisAnalytics service.
 ///
 /// Amazon Kinesis Analytics  Overview   This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  This is the Amazon Kinesis Analytics v1 API Reference.  The Amazon Kinesis Analytics Developer Guide provides additional information.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KinesisAnalytics: AWSService {
     // MARK: Member variables
 
@@ -819,6 +820,7 @@ public struct KinesisAnalytics: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisAnalytics {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

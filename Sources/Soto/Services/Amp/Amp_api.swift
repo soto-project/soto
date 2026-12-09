@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Amp service.
 ///
 /// Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible monitoring service for container metrics that makes it easier to securely monitor container environments at scale. With Amazon Managed Service for Prometheus, you can use the same open-source Prometheus data model and query language that you use today to monitor the performance of your containerized workloads, and also enjoy improved scalability, availability, and security without having to manage the underlying infrastructure. For more information about Amazon Managed Service for Prometheus, see the Amazon Managed Service for Prometheus User Guide. Amazon Managed Service for Prometheus includes two APIs.   Use the Amazon Web Services API described in this guide to manage Amazon Managed Service for Prometheus resources, such as workspaces, rule groups, and alert managers.   Use the Prometheus-compatible API to work within your Prometheus workspace.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Amp: AWSService {
     // MARK: Member variables
 
@@ -1663,6 +1664,7 @@ public struct Amp: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1674,7 +1676,7 @@ extension Amp {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp {
     /// Return PaginatorSequence for operation ``listAnomalyDetectors(_:logger:)``.
     ///
@@ -1831,6 +1833,7 @@ extension Amp {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp.ListAnomalyDetectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amp.ListAnomalyDetectorsRequest {
@@ -1843,6 +1846,7 @@ extension Amp.ListAnomalyDetectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp.ListRuleGroupsNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amp.ListRuleGroupsNamespacesRequest {
@@ -1855,6 +1859,7 @@ extension Amp.ListRuleGroupsNamespacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp.ListScrapersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amp.ListScrapersRequest {
@@ -1866,6 +1871,7 @@ extension Amp.ListScrapersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp.ListWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amp.ListWorkspacesRequest {
@@ -1879,7 +1885,7 @@ extension Amp.ListWorkspacesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp {
     /// Waiter for operation ``describeAnomalyDetector(_:logger:)``.
     ///

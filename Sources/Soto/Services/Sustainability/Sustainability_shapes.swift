@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Sustainability {
     // MARK: Enums
 
@@ -509,6 +510,7 @@ extension Sustainability {
 // MARK: - Errors
 
 /// Error enum for Sustainability
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SustainabilityErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

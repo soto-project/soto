@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS TimestreamInfluxDB service.
 ///
 /// Amazon Timestream for InfluxDB is a managed time-series database engine that makes it easy for application developers and DevOps teams to run InfluxDB databases on Amazon Web Services for near real-time time-series applications using open-source APIs. With Amazon Timestream for InfluxDB, it is easy to set up, operate, and scale time-series workloads that can answer queries with single-digit millisecond query response time.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TimestreamInfluxDB: AWSService {
     // MARK: Member variables
 
@@ -1074,6 +1075,7 @@ public struct TimestreamInfluxDB: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1085,7 +1087,7 @@ extension TimestreamInfluxDB {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB {
     /// Return PaginatorSequence for operation ``listDbBackups(_:logger:)``.
     ///
@@ -1264,6 +1266,7 @@ extension TimestreamInfluxDB {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB.ListDbBackupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamInfluxDB.ListDbBackupsInput {
@@ -1275,6 +1278,7 @@ extension TimestreamInfluxDB.ListDbBackupsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB.ListDbClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamInfluxDB.ListDbClustersInput {
@@ -1285,6 +1289,7 @@ extension TimestreamInfluxDB.ListDbClustersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB.ListDbInstancesForClusterInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamInfluxDB.ListDbInstancesForClusterInput {
@@ -1296,6 +1301,7 @@ extension TimestreamInfluxDB.ListDbInstancesForClusterInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB.ListDbInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamInfluxDB.ListDbInstancesInput {
@@ -1306,6 +1312,7 @@ extension TimestreamInfluxDB.ListDbInstancesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB.ListDbParameterGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamInfluxDB.ListDbParameterGroupsInput {

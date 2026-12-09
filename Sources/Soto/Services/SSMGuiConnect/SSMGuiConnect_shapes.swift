@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMGuiConnect {
     // MARK: Enums
 
@@ -193,6 +194,7 @@ extension SSMGuiConnect {
 // MARK: - Errors
 
 /// Error enum for SSMGuiConnect
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSMGuiConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

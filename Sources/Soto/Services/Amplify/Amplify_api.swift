@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Amplify service.
 ///
 /// Amplify enables developers to develop and deploy cloud-powered mobile and web apps. Amplify Hosting provides a continuous delivery and hosting service for web applications. For more information, see the Amplify Hosting User Guide. The Amplify Framework is a comprehensive set of SDKs, libraries, tools, and documentation for client app development. For more information, see the Amplify Framework.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Amplify: AWSService {
     // MARK: Member variables
 
@@ -1631,6 +1632,7 @@ public struct Amplify: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amplify {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1642,7 +1644,7 @@ extension Amplify {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amplify {
     /// Return PaginatorSequence for operation ``listApps(_:logger:)``.
     ///
@@ -1793,6 +1795,7 @@ extension Amplify {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amplify.ListAppsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amplify.ListAppsRequest {
@@ -1803,6 +1806,7 @@ extension Amplify.ListAppsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amplify.ListBranchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amplify.ListBranchesRequest {
@@ -1814,6 +1818,7 @@ extension Amplify.ListBranchesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amplify.ListDomainAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amplify.ListDomainAssociationsRequest {
@@ -1825,6 +1830,7 @@ extension Amplify.ListDomainAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amplify.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Amplify.ListJobsRequest {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MedicalImaging {
     // MARK: Enums
 
@@ -2014,6 +2015,7 @@ extension MedicalImaging {
 // MARK: - Errors
 
 /// Error enum for MedicalImaging
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MedicalImagingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

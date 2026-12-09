@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS FSx service.
 ///
 /// Amazon FSx is a fully managed service that makes it easy for storage and application administrators to launch and use shared file storage.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FSx: AWSService {
     // MARK: Member variables
 
@@ -1999,6 +2000,7 @@ public struct FSx: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2010,7 +2012,7 @@ extension FSx {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx {
     /// Return PaginatorSequence for operation ``describeBackups(_:logger:)``.
     ///
@@ -2447,6 +2449,7 @@ extension FSx {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeBackupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeBackupsRequest {
@@ -2459,6 +2462,7 @@ extension FSx.DescribeBackupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeDataRepositoryAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeDataRepositoryAssociationsRequest {
@@ -2471,6 +2475,7 @@ extension FSx.DescribeDataRepositoryAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeDataRepositoryTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeDataRepositoryTasksRequest {
@@ -2483,6 +2488,7 @@ extension FSx.DescribeDataRepositoryTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeFileCachesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeFileCachesRequest {
@@ -2494,6 +2500,7 @@ extension FSx.DescribeFileCachesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeFileSystemAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeFileSystemAliasesRequest {
@@ -2506,6 +2513,7 @@ extension FSx.DescribeFileSystemAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeFileSystemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeFileSystemsRequest {
@@ -2517,6 +2525,7 @@ extension FSx.DescribeFileSystemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeS3AccessPointAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeS3AccessPointAttachmentsRequest {
@@ -2529,6 +2538,7 @@ extension FSx.DescribeS3AccessPointAttachmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeSnapshotsRequest {
@@ -2542,6 +2552,7 @@ extension FSx.DescribeSnapshotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeStorageVirtualMachinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeStorageVirtualMachinesRequest {
@@ -2554,6 +2565,7 @@ extension FSx.DescribeStorageVirtualMachinesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.DescribeVolumesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeVolumesRequest {
@@ -2566,6 +2578,7 @@ extension FSx.DescribeVolumesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FSx.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.ListTagsForResourceRequest {

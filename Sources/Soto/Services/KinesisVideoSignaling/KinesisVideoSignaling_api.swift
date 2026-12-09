@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS KinesisVideoSignaling service.
 ///
 /// Kinesis Video Streams Signaling Service is a intermediate service that establishes a communication channel for discovering peers, transmitting offers and answers in order to establish peer-to-peer connection in webRTC technology.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KinesisVideoSignaling: AWSService {
     // MARK: Member variables
 
@@ -200,6 +201,7 @@ public struct KinesisVideoSignaling: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideoSignaling {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

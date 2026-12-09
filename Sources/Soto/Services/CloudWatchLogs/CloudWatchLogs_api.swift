@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudWatchLogs service.
 ///
 /// You can use Amazon CloudWatch Logs to monitor, store, and access your log files from EC2 instances, CloudTrail, and other sources. You can then retrieve the associated log data from CloudWatch Logs using the CloudWatch console. Alternatively, you can use CloudWatch Logs commands in the Amazon Web Services CLI, CloudWatch Logs API, or CloudWatch Logs SDK. For more information about CloudWatch Logs features, see the Amazon CloudWatch Logs User Guide. You can use CloudWatch Logs to:    Monitor logs from EC2 instances in real time: You can use CloudWatch Logs to monitor applications and systems using log data. For example, CloudWatch Logs can track the number of errors that occur in your application logs. Then, it can send you a notification whenever the rate of errors exceeds a threshold that you specify. CloudWatch Logs uses your log data for monitoring so no code changes are required. For example, you can monitor application logs for specific literal terms (such as "NullReferenceException"). You can also count the number of occurrences of a literal term at a particular position in log data (such as "404" status codes in an Apache access log). When the term you are searching for is found, CloudWatch Logs reports the data to a CloudWatch metric that you specify.    Monitor CloudTrail logged events: You can create alarms in CloudWatch and receive notifications of particular API activity as captured by CloudTrail. You can use the notification to perform troubleshooting.    Archive log data: You can use CloudWatch Logs to store your log data in highly durable storage. You can change the log retention setting so that any log events earlier than this setting are automatically deleted. The CloudWatch Logs agent helps to quickly send both rotated and non-rotated log data off of a host and into the log service. You can then access the raw log data when you need it.    CloudWatch Logs might log request contents for fields that aren't considered sensitive, such as API request parameters for CloudWatch Logs actions. This provides debugging information for failed API requests.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudWatchLogs: AWSService {
     // MARK: Member variables
 
@@ -4405,6 +4406,7 @@ public struct CloudWatchLogs: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4416,7 +4418,7 @@ extension CloudWatchLogs {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs {
     /// Return PaginatorSequence for operation ``describeConfigurationTemplates(_:logger:)``.
     ///
@@ -5196,6 +5198,7 @@ extension CloudWatchLogs {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeConfigurationTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeConfigurationTemplatesRequest {
@@ -5210,6 +5213,7 @@ extension CloudWatchLogs.DescribeConfigurationTemplatesRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeDeliveriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeDeliveriesRequest {
@@ -5220,6 +5224,7 @@ extension CloudWatchLogs.DescribeDeliveriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeDeliveryDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeDeliveryDestinationsRequest {
@@ -5230,6 +5235,7 @@ extension CloudWatchLogs.DescribeDeliveryDestinationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeDeliverySourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeDeliverySourcesRequest {
@@ -5240,6 +5246,7 @@ extension CloudWatchLogs.DescribeDeliverySourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeDestinationsRequest {
@@ -5251,6 +5258,7 @@ extension CloudWatchLogs.DescribeDestinationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeLogGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeLogGroupsRequest {
@@ -5267,6 +5275,7 @@ extension CloudWatchLogs.DescribeLogGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeLogStreamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeLogStreamsRequest {
@@ -5282,6 +5291,7 @@ extension CloudWatchLogs.DescribeLogStreamsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeMetricFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeMetricFiltersRequest {
@@ -5296,6 +5306,7 @@ extension CloudWatchLogs.DescribeMetricFiltersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.DescribeSubscriptionFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.DescribeSubscriptionFiltersRequest {
@@ -5308,6 +5319,7 @@ extension CloudWatchLogs.DescribeSubscriptionFiltersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.FilterLogEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.FilterLogEventsRequest {
@@ -5327,6 +5339,7 @@ extension CloudWatchLogs.FilterLogEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.GetLogEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.GetLogEventsRequest {
@@ -5344,6 +5357,7 @@ extension CloudWatchLogs.GetLogEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.GetScheduledQueryHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.GetScheduledQueryHistoryRequest {
@@ -5358,6 +5372,7 @@ extension CloudWatchLogs.GetScheduledQueryHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.ListAggregateLogGroupSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.ListAggregateLogGroupSummariesRequest {
@@ -5374,6 +5389,7 @@ extension CloudWatchLogs.ListAggregateLogGroupSummariesRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.ListAnomaliesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.ListAnomaliesRequest {
@@ -5386,6 +5402,7 @@ extension CloudWatchLogs.ListAnomaliesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.ListLogAnomalyDetectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.ListLogAnomalyDetectorsRequest {
@@ -5397,6 +5414,7 @@ extension CloudWatchLogs.ListLogAnomalyDetectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.ListLogGroupsForQueryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.ListLogGroupsForQueryRequest {
@@ -5408,6 +5426,7 @@ extension CloudWatchLogs.ListLogGroupsForQueryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.ListScheduledQueriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.ListScheduledQueriesRequest {
@@ -5420,6 +5439,7 @@ extension CloudWatchLogs.ListScheduledQueriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs.ListSourcesForS3TableIntegrationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatchLogs.ListSourcesForS3TableIntegrationRequest {

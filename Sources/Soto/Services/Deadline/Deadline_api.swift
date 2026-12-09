@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Deadline service.
 ///
 /// The Amazon Web Services Deadline Cloud API provides infrastructure and centralized management for your projects. Use the Deadline Cloud API to onboard users, assign projects, and attach permissions specific to their job function. With Deadline Cloud, content production teams can deploy resources for their workforce securely in the cloud, reducing the costs of added physical infrastructure. Keep your content production operations secure, while allowing your contributors to access the tools they need, such as scalable high-speed storage, licenses, and cost management services.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Deadline: AWSService {
     // MARK: Member variables
 
@@ -5108,6 +5109,7 @@ public struct Deadline: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -5119,7 +5121,7 @@ extension Deadline {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline {
     /// Return PaginatorSequence for operation ``getSessionsStatisticsAggregation(_:logger:)``.
     ///
@@ -6349,6 +6351,7 @@ extension Deadline {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.GetSessionsStatisticsAggregationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.GetSessionsStatisticsAggregationRequest {
@@ -6361,6 +6364,7 @@ extension Deadline.GetSessionsStatisticsAggregationRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListAvailableMeteredProductsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListAvailableMeteredProductsRequest {
@@ -6371,6 +6375,7 @@ extension Deadline.ListAvailableMeteredProductsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListBudgetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListBudgetsRequest {
@@ -6383,6 +6388,7 @@ extension Deadline.ListBudgetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListFarmMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListFarmMembersRequest {
@@ -6394,6 +6400,7 @@ extension Deadline.ListFarmMembersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListFarmsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListFarmsRequest {
@@ -6405,6 +6412,7 @@ extension Deadline.ListFarmsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListFleetMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListFleetMembersRequest {
@@ -6417,6 +6425,7 @@ extension Deadline.ListFleetMembersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListFleetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListFleetsRequest {
@@ -6431,6 +6440,7 @@ extension Deadline.ListFleetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListJobMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListJobMembersRequest {
@@ -6444,6 +6454,7 @@ extension Deadline.ListJobMembersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListJobParameterDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListJobParameterDefinitionsRequest {
@@ -6457,6 +6468,7 @@ extension Deadline.ListJobParameterDefinitionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListJobsRequest {
@@ -6470,6 +6482,7 @@ extension Deadline.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListLicenseEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListLicenseEndpointsRequest {
@@ -6480,6 +6493,7 @@ extension Deadline.ListLicenseEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListLimitsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListLimitsRequest {
@@ -6491,6 +6505,7 @@ extension Deadline.ListLimitsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListMeteredProductsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListMeteredProductsRequest {
@@ -6502,6 +6517,7 @@ extension Deadline.ListMeteredProductsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListMonitorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListMonitorsRequest {
@@ -6512,6 +6528,7 @@ extension Deadline.ListMonitorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListQueueEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListQueueEnvironmentsRequest {
@@ -6524,6 +6541,7 @@ extension Deadline.ListQueueEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListQueueFleetAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListQueueFleetAssociationsRequest {
@@ -6537,6 +6555,7 @@ extension Deadline.ListQueueFleetAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListQueueLimitAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListQueueLimitAssociationsRequest {
@@ -6550,6 +6569,7 @@ extension Deadline.ListQueueLimitAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListQueueMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListQueueMembersRequest {
@@ -6562,6 +6582,7 @@ extension Deadline.ListQueueMembersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListQueuesRequest {
@@ -6575,6 +6596,7 @@ extension Deadline.ListQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListSessionActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListSessionActionsRequest {
@@ -6590,6 +6612,7 @@ extension Deadline.ListSessionActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListSessionsForWorkerRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListSessionsForWorkerRequest {
@@ -6603,6 +6626,7 @@ extension Deadline.ListSessionsForWorkerRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListSessionsRequest {
@@ -6616,6 +6640,7 @@ extension Deadline.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListStepConsumersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListStepConsumersRequest {
@@ -6630,6 +6655,7 @@ extension Deadline.ListStepConsumersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListStepDependenciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListStepDependenciesRequest {
@@ -6644,6 +6670,7 @@ extension Deadline.ListStepDependenciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListStepsRequest {
@@ -6657,6 +6684,7 @@ extension Deadline.ListStepsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListStorageProfilesForQueueRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListStorageProfilesForQueueRequest {
@@ -6669,6 +6697,7 @@ extension Deadline.ListStorageProfilesForQueueRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListStorageProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListStorageProfilesRequest {
@@ -6680,6 +6709,7 @@ extension Deadline.ListStorageProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListTasksRequest {
@@ -6694,6 +6724,7 @@ extension Deadline.ListTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListVolumesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListVolumesRequest {
@@ -6706,6 +6737,7 @@ extension Deadline.ListVolumesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline.ListWorkersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Deadline.ListWorkersRequest {
@@ -6720,7 +6752,7 @@ extension Deadline.ListWorkersRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline {
     /// Waiter for operation ``getFleet(_:logger:)``.
     ///

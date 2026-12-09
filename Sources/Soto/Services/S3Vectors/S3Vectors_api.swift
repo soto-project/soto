@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS S3Vectors service.
 ///
 /// Amazon S3 vector buckets are a bucket type to store and search vectors with sub-second search times. They are designed to provide dedicated API operations for you to interact with vectors to do similarity search. Within a vector bucket, you use a vector index to organize and logically group your vector data. When you make a write or read request, you direct it to a single vector index. You store your vector data as vectors. A vector contains a key (a name that you assign), a multi-dimensional vector, and, optionally, metadata that describes a vector. The key uniquely identifies the vector in a vector index.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3Vectors: AWSService {
     // MARK: Member variables
 
@@ -832,6 +833,7 @@ public struct S3Vectors: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Vectors {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -843,7 +845,7 @@ extension S3Vectors {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Vectors {
     /// Return PaginatorSequence for operation ``listIndexes(_:logger:)``.
     ///
@@ -1036,6 +1038,7 @@ extension S3Vectors {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Vectors.ListIndexesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Vectors.ListIndexesInput {
@@ -1049,6 +1052,7 @@ extension S3Vectors.ListIndexesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Vectors.ListVectorBucketsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Vectors.ListVectorBucketsInput {
@@ -1060,6 +1064,7 @@ extension S3Vectors.ListVectorBucketsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Vectors.ListVectorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Vectors.ListVectorsInput {
@@ -1077,6 +1082,7 @@ extension S3Vectors.ListVectorsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Vectors.QueryVectorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Vectors.QueryVectorsInput {

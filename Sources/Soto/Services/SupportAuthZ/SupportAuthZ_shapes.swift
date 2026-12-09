@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupportAuthZ {
     // MARK: Enums
 
@@ -1088,6 +1089,7 @@ extension SupportAuthZ {
 // MARK: - Errors
 
 /// Error enum for SupportAuthZ
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SupportAuthZErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

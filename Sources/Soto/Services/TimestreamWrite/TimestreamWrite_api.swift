@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS TimestreamWrite service.
 ///
 /// Amazon Timestream Write Amazon Timestream is a fast, scalable, fully managed time-series database service that makes it easy to store and analyze trillions of time-series data points per day. With Timestream, you can easily store and analyze IoT sensor data to derive insights from your IoT applications. You can analyze industrial telemetry to streamline equipment management and maintenance. You can also store and analyze log data and metrics to improve the performance and availability of your applications.  Timestream is built from the ground up to effectively ingest, process, and store time-series data. It organizes data to optimize query processing. It automatically scales based on the volume of data ingested and on the query volume to ensure you receive optimal performance while inserting and querying data. As your data grows over time, Timestream’s adaptive query processing engine spans across storage tiers to provide fast analysis while reducing costs.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TimestreamWrite: AWSService {
     // MARK: Member variables
 
@@ -798,6 +799,7 @@ public struct TimestreamWrite: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamWrite {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -810,7 +812,7 @@ extension TimestreamWrite {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamWrite {
     /// Return PaginatorSequence for operation ``listBatchLoadTasks(_:logger:)``.
     ///
@@ -921,6 +923,7 @@ extension TimestreamWrite {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamWrite.ListBatchLoadTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamWrite.ListBatchLoadTasksRequest {
@@ -932,6 +935,7 @@ extension TimestreamWrite.ListBatchLoadTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamWrite.ListDatabasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamWrite.ListDatabasesRequest {
@@ -942,6 +946,7 @@ extension TimestreamWrite.ListDatabasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamWrite.ListTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TimestreamWrite.ListTablesRequest {

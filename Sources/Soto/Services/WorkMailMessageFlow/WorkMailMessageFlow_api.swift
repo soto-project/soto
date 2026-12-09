@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS WorkMailMessageFlow service.
 ///
 /// The WorkMail Message Flow API provides access to email messages as they are being sent and received by a WorkMail organization.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkMailMessageFlow: AWSService {
     // MARK: Member variables
 
@@ -177,6 +178,7 @@ public struct WorkMailMessageFlow: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMailMessageFlow {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ConnectCases service.
 ///
 ///    Cases actions     Cases data types    With Amazon Connect Cases, your agents can track and manage customer issues that require multiple interactions, follow-up tasks, and teams in your contact center. A case represents a customer issue. It records the issue, the steps and interactions taken to resolve the issue, and the outcome. For more information, see Amazon Connect Cases in the Amazon Connect Administrator Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectCases: AWSService {
     // MARK: Member variables
 
@@ -1682,6 +1683,7 @@ public struct ConnectCases: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1693,7 +1695,7 @@ extension ConnectCases {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases {
     /// Return PaginatorSequence for operation ``getCase(_:logger:)``.
     ///
@@ -2179,6 +2181,7 @@ extension ConnectCases {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.GetCaseAuditEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.GetCaseAuditEventsRequest {
@@ -2191,6 +2194,7 @@ extension ConnectCases.GetCaseAuditEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.GetCaseRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.GetCaseRequest {
@@ -2203,6 +2207,7 @@ extension ConnectCases.GetCaseRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListCaseRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListCaseRulesRequest {
@@ -2214,6 +2219,7 @@ extension ConnectCases.ListCaseRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListCasesForContactRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListCasesForContactRequest {
@@ -2226,6 +2232,7 @@ extension ConnectCases.ListCasesForContactRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListDomainsRequest {
@@ -2236,6 +2243,7 @@ extension ConnectCases.ListDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListFieldOptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListFieldOptionsRequest {
@@ -2249,6 +2257,7 @@ extension ConnectCases.ListFieldOptionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListFieldsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListFieldsRequest {
@@ -2260,6 +2269,7 @@ extension ConnectCases.ListFieldsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListLayoutsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListLayoutsRequest {
@@ -2271,6 +2281,7 @@ extension ConnectCases.ListLayoutsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.ListTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.ListTemplatesRequest {
@@ -2283,6 +2294,7 @@ extension ConnectCases.ListTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.SearchAllRelatedItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.SearchAllRelatedItemsRequest {
@@ -2296,6 +2308,7 @@ extension ConnectCases.SearchAllRelatedItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.SearchCasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.SearchCasesRequest {
@@ -2311,6 +2324,7 @@ extension ConnectCases.SearchCasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCases.SearchRelatedItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCases.SearchRelatedItemsRequest {

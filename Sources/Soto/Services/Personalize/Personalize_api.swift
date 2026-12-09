@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Personalize service.
 ///
 /// Amazon Personalize is a machine learning service that makes it easy to add individualized recommendations to customers.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Personalize: AWSService {
     // MARK: Member variables
 
@@ -2524,6 +2525,7 @@ public struct Personalize: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2535,7 +2537,7 @@ extension Personalize {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize {
     /// Return PaginatorSequence for operation ``listBatchInferenceJobs(_:logger:)``.
     ///
@@ -3127,6 +3129,7 @@ extension Personalize {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListBatchInferenceJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListBatchInferenceJobsRequest {
@@ -3138,6 +3141,7 @@ extension Personalize.ListBatchInferenceJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListBatchSegmentJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListBatchSegmentJobsRequest {
@@ -3149,6 +3153,7 @@ extension Personalize.ListBatchSegmentJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListCampaignsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListCampaignsRequest {
@@ -3160,6 +3165,7 @@ extension Personalize.ListCampaignsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListDatasetExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListDatasetExportJobsRequest {
@@ -3171,6 +3177,7 @@ extension Personalize.ListDatasetExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListDatasetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListDatasetGroupsRequest {
@@ -3181,6 +3188,7 @@ extension Personalize.ListDatasetGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListDatasetImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListDatasetImportJobsRequest {
@@ -3192,6 +3200,7 @@ extension Personalize.ListDatasetImportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListDatasetsRequest {
@@ -3203,6 +3212,7 @@ extension Personalize.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListEventTrackersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListEventTrackersRequest {
@@ -3214,6 +3224,7 @@ extension Personalize.ListEventTrackersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListFiltersRequest {
@@ -3225,6 +3236,7 @@ extension Personalize.ListFiltersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListMetricAttributionMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListMetricAttributionMetricsRequest {
@@ -3236,6 +3248,7 @@ extension Personalize.ListMetricAttributionMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListMetricAttributionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListMetricAttributionsRequest {
@@ -3247,6 +3260,7 @@ extension Personalize.ListMetricAttributionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListRecipesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListRecipesRequest {
@@ -3259,6 +3273,7 @@ extension Personalize.ListRecipesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListRecommendersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListRecommendersRequest {
@@ -3270,6 +3285,7 @@ extension Personalize.ListRecommendersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListSchemasRequest {
@@ -3280,6 +3296,7 @@ extension Personalize.ListSchemasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListSolutionVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListSolutionVersionsRequest {
@@ -3291,6 +3308,7 @@ extension Personalize.ListSolutionVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Personalize.ListSolutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Personalize.ListSolutionsRequest {

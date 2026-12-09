@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServerlessApplicationRepository {
     // MARK: Enums
 
@@ -1250,6 +1251,7 @@ extension ServerlessApplicationRepository {
 // MARK: - Errors
 
 /// Error enum for ServerlessApplicationRepository
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ServerlessApplicationRepositoryErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

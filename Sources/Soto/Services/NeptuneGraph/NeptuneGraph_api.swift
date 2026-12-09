@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS NeptuneGraph service.
 ///
 /// Neptune Analytics is a new analytics database engine for Amazon Neptune that helps customers get to insights faster by quickly processing large amounts of graph data, invoking popular graph analytic algorithms in low-latency queries, and getting analytics results in seconds.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NeptuneGraph: AWSService {
     // MARK: Member variables
 
@@ -1335,6 +1336,7 @@ public struct NeptuneGraph: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1346,7 +1348,7 @@ extension NeptuneGraph {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph {
     /// Return PaginatorSequence for operation ``listExportTasks(_:logger:)``.
     ///
@@ -1531,6 +1533,7 @@ extension NeptuneGraph {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph.ListExportTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NeptuneGraph.ListExportTasksInput {
@@ -1542,6 +1545,7 @@ extension NeptuneGraph.ListExportTasksInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph.ListGraphSnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NeptuneGraph.ListGraphSnapshotsInput {
@@ -1553,6 +1557,7 @@ extension NeptuneGraph.ListGraphSnapshotsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph.ListGraphsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NeptuneGraph.ListGraphsInput {
@@ -1563,6 +1568,7 @@ extension NeptuneGraph.ListGraphsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph.ListImportTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NeptuneGraph.ListImportTasksInput {
@@ -1574,6 +1580,7 @@ extension NeptuneGraph.ListImportTasksInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph.ListPrivateGraphEndpointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NeptuneGraph.ListPrivateGraphEndpointsInput {
@@ -1587,7 +1594,7 @@ extension NeptuneGraph.ListPrivateGraphEndpointsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph {
     /// Waiter for operation ``getExportTask(_:logger:)``.
     ///

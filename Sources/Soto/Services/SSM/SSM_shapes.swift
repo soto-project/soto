@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM {
     // MARK: Enums
 
@@ -17011,6 +17012,7 @@ extension SSM {
 // MARK: - Errors
 
 /// Error enum for SSM
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSMErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

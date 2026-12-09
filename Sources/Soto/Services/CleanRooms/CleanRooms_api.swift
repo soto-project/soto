@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CleanRooms service.
 ///
 /// Welcome to the Clean Rooms API Reference. Clean Rooms is an Amazon Web Services service that helps multiple parties to join their data together in a secure collaboration workspace. In the collaboration, members who can run queries and jobs and receive results can get insights into the collective datasets without either party getting access to the other party's raw data. To learn more about Clean Rooms concepts, procedures, and best practices, see the Clean Rooms User Guide. To learn more about SQL commands, functions, and conditions supported in Clean Rooms, see the Clean Rooms SQL Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CleanRooms: AWSService {
     // MARK: Member variables
 
@@ -3861,6 +3862,7 @@ public struct CleanRooms: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3872,7 +3874,7 @@ extension CleanRooms {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms {
     /// Return PaginatorSequence for operation ``listAnalysisLogExports(_:logger:)``.
     ///
@@ -4460,6 +4462,7 @@ extension CleanRooms {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListAnalysisLogExportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListAnalysisLogExportsInput {
@@ -4473,6 +4476,7 @@ extension CleanRooms.ListAnalysisLogExportsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListCollaborationChangeRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListCollaborationChangeRequestsInput {
@@ -4485,6 +4489,7 @@ extension CleanRooms.ListCollaborationChangeRequestsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListCollaborationConfiguredAudienceModelAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListCollaborationConfiguredAudienceModelAssociationsInput {
@@ -4496,6 +4501,7 @@ extension CleanRooms.ListCollaborationConfiguredAudienceModelAssociationsInput: 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListCollaborationIdNamespaceAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListCollaborationIdNamespaceAssociationsInput {
@@ -4507,6 +4513,7 @@ extension CleanRooms.ListCollaborationIdNamespaceAssociationsInput: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListCollaborationPrivacyBudgetTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListCollaborationPrivacyBudgetTemplatesInput {
@@ -4518,6 +4525,7 @@ extension CleanRooms.ListCollaborationPrivacyBudgetTemplatesInput: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListCollaborationPrivacyBudgetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListCollaborationPrivacyBudgetsInput {
@@ -4531,6 +4539,7 @@ extension CleanRooms.ListCollaborationPrivacyBudgetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListConfiguredAudienceModelAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListConfiguredAudienceModelAssociationsInput {
@@ -4542,6 +4551,7 @@ extension CleanRooms.ListConfiguredAudienceModelAssociationsInput: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListIdMappingTablesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListIdMappingTablesInput {
@@ -4553,6 +4563,7 @@ extension CleanRooms.ListIdMappingTablesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListIdNamespaceAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListIdNamespaceAssociationsInput {
@@ -4564,6 +4575,7 @@ extension CleanRooms.ListIdNamespaceAssociationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListIntermediateTableVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListIntermediateTableVersionsInput {
@@ -4576,6 +4588,7 @@ extension CleanRooms.ListIntermediateTableVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListIntermediateTablesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListIntermediateTablesInput {
@@ -4587,6 +4600,7 @@ extension CleanRooms.ListIntermediateTablesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListPrivacyBudgetTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListPrivacyBudgetTemplatesInput {
@@ -4598,6 +4612,7 @@ extension CleanRooms.ListPrivacyBudgetTemplatesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListPrivacyBudgetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListPrivacyBudgetsInput {
@@ -4611,6 +4626,7 @@ extension CleanRooms.ListPrivacyBudgetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListProtectedJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListProtectedJobsInput {
@@ -4623,6 +4639,7 @@ extension CleanRooms.ListProtectedJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRooms.ListProtectedQueriesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRooms.ListProtectedQueriesInput {

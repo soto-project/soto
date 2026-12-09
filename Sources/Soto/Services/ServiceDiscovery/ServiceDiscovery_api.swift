@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ServiceDiscovery service.
 ///
 /// Cloud Map With Cloud Map, you can configure public DNS, private DNS, or HTTP namespaces that your microservice applications run in. When an instance becomes available, you can call the Cloud Map API to register the instance with Cloud Map. For public or private DNS namespaces, Cloud Map automatically creates DNS records and an optional health check. Clients that submit public or private DNS queries, or HTTP requests, for the service receive an answer that contains up to eight healthy records.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ServiceDiscovery: AWSService {
     // MARK: Member variables
 
@@ -1224,6 +1225,7 @@ public struct ServiceDiscovery: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1235,7 +1237,7 @@ extension ServiceDiscovery {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery {
     /// Return PaginatorSequence for operation ``getInstancesHealthStatus(_:logger:)``.
     ///
@@ -1426,6 +1428,7 @@ extension ServiceDiscovery {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery.GetInstancesHealthStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceDiscovery.GetInstancesHealthStatusRequest {
@@ -1438,6 +1441,7 @@ extension ServiceDiscovery.GetInstancesHealthStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery.ListInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceDiscovery.ListInstancesRequest {
@@ -1449,6 +1453,7 @@ extension ServiceDiscovery.ListInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery.ListNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceDiscovery.ListNamespacesRequest {
@@ -1460,6 +1465,7 @@ extension ServiceDiscovery.ListNamespacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery.ListOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceDiscovery.ListOperationsRequest {
@@ -1471,6 +1477,7 @@ extension ServiceDiscovery.ListOperationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceDiscovery.ListServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceDiscovery.ListServicesRequest {

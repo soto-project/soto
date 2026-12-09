@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Connect service.
 ///
 ///  Amazon Connect now refers to a portfolio of agentic solutions for business functions. The legacy product is now called Amazon Connect Customer, or simply Customer. The legacy name is used interchangeably in this documentation.     Connect Customer Customer actions     Connect Customer Customer data types    Connect Customer Customer engages customers at every touchpoint and creates deeper relationships with AI powered capabilities. Build and manage customer communication experiences. Connect customers to agents, enable intelligent routing, and track performance in real-time. There are limits to the number of Connect Customer resources that you can create. There are also limits to the number of requests that you can make per second. For more information, see Connect Customer Service Quotas in the Connect Customer Administrator Guide. You can use an endpoint to connect programmatically to an Amazon Web Services service. For a list of Connect Customer endpoints, see Connect Customer Endpoints.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Connect: AWSService {
     // MARK: Member variables
 
@@ -15530,6 +15531,7 @@ public struct Connect: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -15541,7 +15543,7 @@ extension Connect {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect {
     /// Return PaginatorSequence for operation ``evaluateDataTableValues(_:logger:)``.
     ///
@@ -19320,6 +19322,7 @@ extension Connect {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.EvaluateDataTableValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.EvaluateDataTableValuesRequest {
@@ -19334,6 +19337,7 @@ extension Connect.EvaluateDataTableValuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.GetCurrentMetricDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.GetCurrentMetricDataRequest {
@@ -19349,6 +19353,7 @@ extension Connect.GetCurrentMetricDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.GetCurrentUserDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.GetCurrentUserDataRequest {
@@ -19361,6 +19366,7 @@ extension Connect.GetCurrentUserDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.GetMetricDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.GetMetricDataRequest {
@@ -19377,6 +19383,7 @@ extension Connect.GetMetricDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.GetMetricDataV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.GetMetricDataV2Request {
@@ -19394,6 +19401,7 @@ extension Connect.GetMetricDataV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListAgentStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListAgentStatusRequest {
@@ -19406,6 +19414,7 @@ extension Connect.ListAgentStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListApprovedOriginsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListApprovedOriginsRequest {
@@ -19417,6 +19426,7 @@ extension Connect.ListApprovedOriginsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListAttachedFilesConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListAttachedFilesConfigurationsRequest {
@@ -19428,6 +19438,7 @@ extension Connect.ListAttachedFilesConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListAuthenticationProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListAuthenticationProfilesRequest {
@@ -19439,6 +19450,7 @@ extension Connect.ListAuthenticationProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListBotsRequest {
@@ -19451,6 +19463,7 @@ extension Connect.ListBotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListChildHoursOfOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListChildHoursOfOperationsRequest {
@@ -19463,6 +19476,7 @@ extension Connect.ListChildHoursOfOperationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactEvaluationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactEvaluationsRequest {
@@ -19474,6 +19488,7 @@ extension Connect.ListContactEvaluationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactFlowModuleAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactFlowModuleAliasesRequest {
@@ -19486,6 +19501,7 @@ extension Connect.ListContactFlowModuleAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactFlowModuleVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactFlowModuleVersionsRequest {
@@ -19498,6 +19514,7 @@ extension Connect.ListContactFlowModuleVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactFlowModulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactFlowModulesRequest {
@@ -19510,6 +19527,7 @@ extension Connect.ListContactFlowModulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactFlowVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactFlowVersionsRequest {
@@ -19522,6 +19540,7 @@ extension Connect.ListContactFlowVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactFlowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactFlowsRequest {
@@ -19534,6 +19553,7 @@ extension Connect.ListContactFlowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListContactReferencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListContactReferencesRequest {
@@ -19546,6 +19566,7 @@ extension Connect.ListContactReferencesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListDataTableAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListDataTableAttributesRequest {
@@ -19559,6 +19580,7 @@ extension Connect.ListDataTableAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListDataTablePrimaryValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListDataTablePrimaryValuesRequest {
@@ -19573,6 +19595,7 @@ extension Connect.ListDataTablePrimaryValuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListDataTableValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListDataTableValuesRequest {
@@ -19587,6 +19610,7 @@ extension Connect.ListDataTableValuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListDataTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListDataTablesRequest {
@@ -19598,6 +19622,7 @@ extension Connect.ListDataTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListDefaultVocabulariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListDefaultVocabulariesRequest {
@@ -19610,6 +19635,7 @@ extension Connect.ListDefaultVocabulariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListEntitySecurityProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListEntitySecurityProfilesRequest {
@@ -19623,6 +19649,7 @@ extension Connect.ListEntitySecurityProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListEvaluationFormAIVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListEvaluationFormAIVersionsRequest {
@@ -19635,6 +19662,7 @@ extension Connect.ListEvaluationFormAIVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListEvaluationFormVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListEvaluationFormVersionsRequest {
@@ -19647,6 +19675,7 @@ extension Connect.ListEvaluationFormVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListEvaluationFormsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListEvaluationFormsRequest {
@@ -19658,6 +19687,7 @@ extension Connect.ListEvaluationFormsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListExtractionDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListExtractionDefinitionsRequest {
@@ -19669,6 +19699,7 @@ extension Connect.ListExtractionDefinitionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListFlowAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListFlowAssociationsRequest {
@@ -19681,6 +19712,7 @@ extension Connect.ListFlowAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListHoursOfOperationOverridesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListHoursOfOperationOverridesRequest {
@@ -19693,6 +19725,7 @@ extension Connect.ListHoursOfOperationOverridesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListHoursOfOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListHoursOfOperationsRequest {
@@ -19704,6 +19737,7 @@ extension Connect.ListHoursOfOperationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListInstanceAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListInstanceAttributesRequest {
@@ -19715,6 +19749,7 @@ extension Connect.ListInstanceAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListInstanceStorageConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListInstanceStorageConfigsRequest {
@@ -19727,6 +19762,7 @@ extension Connect.ListInstanceStorageConfigsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListInstancesRequest {
@@ -19737,6 +19773,7 @@ extension Connect.ListInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListIntegrationAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListIntegrationAssociationsRequest {
@@ -19750,6 +19787,7 @@ extension Connect.ListIntegrationAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListLambdaFunctionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListLambdaFunctionsRequest {
@@ -19761,6 +19799,7 @@ extension Connect.ListLambdaFunctionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListLexBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListLexBotsRequest {
@@ -19772,6 +19811,7 @@ extension Connect.ListLexBotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListMetricsRequest {
@@ -19784,6 +19824,7 @@ extension Connect.ListMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListPhoneNumbersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListPhoneNumbersRequest {
@@ -19797,6 +19838,7 @@ extension Connect.ListPhoneNumbersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListPhoneNumbersV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListPhoneNumbersV2Request {
@@ -19812,6 +19854,7 @@ extension Connect.ListPhoneNumbersV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListPredefinedAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListPredefinedAttributesRequest {
@@ -19823,6 +19866,7 @@ extension Connect.ListPredefinedAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListPromptsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListPromptsRequest {
@@ -19834,6 +19878,7 @@ extension Connect.ListPromptsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListQueueQuickConnectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListQueueQuickConnectsRequest {
@@ -19846,6 +19891,7 @@ extension Connect.ListQueueQuickConnectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListQueuesRequest {
@@ -19858,6 +19904,7 @@ extension Connect.ListQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListQuickConnectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListQuickConnectsRequest {
@@ -19870,6 +19917,7 @@ extension Connect.ListQuickConnectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListRealtimeContactAnalysisSegmentsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListRealtimeContactAnalysisSegmentsV2Request {
@@ -19884,6 +19932,7 @@ extension Connect.ListRealtimeContactAnalysisSegmentsV2Request: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListRoutingProfileManualAssignmentQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListRoutingProfileManualAssignmentQueuesRequest {
@@ -19896,6 +19945,7 @@ extension Connect.ListRoutingProfileManualAssignmentQueuesRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListRoutingProfileQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListRoutingProfileQueuesRequest {
@@ -19908,6 +19958,7 @@ extension Connect.ListRoutingProfileQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListRoutingProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListRoutingProfilesRequest {
@@ -19919,6 +19970,7 @@ extension Connect.ListRoutingProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListRulesRequest {
@@ -19932,6 +19984,7 @@ extension Connect.ListRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListSecurityKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListSecurityKeysRequest {
@@ -19943,6 +19996,7 @@ extension Connect.ListSecurityKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListSecurityProfileAIAgentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListSecurityProfileAIAgentsRequest {
@@ -19955,6 +20009,7 @@ extension Connect.ListSecurityProfileAIAgentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListSecurityProfileApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListSecurityProfileApplicationsRequest {
@@ -19967,6 +20022,7 @@ extension Connect.ListSecurityProfileApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListSecurityProfileFlowModulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListSecurityProfileFlowModulesRequest {
@@ -19979,6 +20035,7 @@ extension Connect.ListSecurityProfileFlowModulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListSecurityProfilePermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListSecurityProfilePermissionsRequest {
@@ -19991,6 +20048,7 @@ extension Connect.ListSecurityProfilePermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListSecurityProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListSecurityProfilesRequest {
@@ -20002,6 +20060,7 @@ extension Connect.ListSecurityProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListTaskTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListTaskTemplatesRequest {
@@ -20015,6 +20074,7 @@ extension Connect.ListTaskTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListTestCasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListTestCasesRequest {
@@ -20026,6 +20086,7 @@ extension Connect.ListTestCasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListTrafficDistributionGroupUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListTrafficDistributionGroupUsersRequest {
@@ -20037,6 +20098,7 @@ extension Connect.ListTrafficDistributionGroupUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListTrafficDistributionGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListTrafficDistributionGroupsRequest {
@@ -20048,6 +20110,7 @@ extension Connect.ListTrafficDistributionGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListUseCasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListUseCasesRequest {
@@ -20060,6 +20123,7 @@ extension Connect.ListUseCasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListUserHierarchyGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListUserHierarchyGroupsRequest {
@@ -20071,6 +20135,7 @@ extension Connect.ListUserHierarchyGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListUserProficienciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListUserProficienciesRequest {
@@ -20083,6 +20148,7 @@ extension Connect.ListUserProficienciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListUsersRequest {
@@ -20094,6 +20160,7 @@ extension Connect.ListUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListViewVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListViewVersionsRequest {
@@ -20106,6 +20173,7 @@ extension Connect.ListViewVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListViewsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListViewsRequest {
@@ -20118,6 +20186,7 @@ extension Connect.ListViewsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListWorkspacePagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListWorkspacePagesRequest {
@@ -20130,6 +20199,7 @@ extension Connect.ListWorkspacePagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.ListWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.ListWorkspacesRequest {
@@ -20141,6 +20211,7 @@ extension Connect.ListWorkspacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchAgentStatusesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchAgentStatusesRequest {
@@ -20154,6 +20225,7 @@ extension Connect.SearchAgentStatusesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchAvailablePhoneNumbersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchAvailablePhoneNumbersRequest {
@@ -20169,6 +20241,7 @@ extension Connect.SearchAvailablePhoneNumbersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchContactFlowModulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchContactFlowModulesRequest {
@@ -20182,6 +20255,7 @@ extension Connect.SearchContactFlowModulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchContactFlowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchContactFlowsRequest {
@@ -20195,6 +20269,7 @@ extension Connect.SearchContactFlowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchContactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchContactsRequest {
@@ -20209,6 +20284,7 @@ extension Connect.SearchContactsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchDataTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchDataTablesRequest {
@@ -20222,6 +20298,7 @@ extension Connect.SearchDataTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchHoursOfOperationOverridesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchHoursOfOperationOverridesRequest {
@@ -20235,6 +20312,7 @@ extension Connect.SearchHoursOfOperationOverridesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchHoursOfOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchHoursOfOperationsRequest {
@@ -20248,6 +20326,7 @@ extension Connect.SearchHoursOfOperationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchMetricsRequest {
@@ -20261,6 +20340,7 @@ extension Connect.SearchMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchPredefinedAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchPredefinedAttributesRequest {
@@ -20273,6 +20353,7 @@ extension Connect.SearchPredefinedAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchPromptsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchPromptsRequest {
@@ -20286,6 +20367,7 @@ extension Connect.SearchPromptsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchQueuesRequest {
@@ -20299,6 +20381,7 @@ extension Connect.SearchQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchQuickConnectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchQuickConnectsRequest {
@@ -20312,6 +20395,7 @@ extension Connect.SearchQuickConnectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchResourceTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchResourceTagsRequest {
@@ -20325,6 +20409,7 @@ extension Connect.SearchResourceTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchRoutingProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchRoutingProfilesRequest {
@@ -20338,6 +20423,7 @@ extension Connect.SearchRoutingProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchRulesRequest {
@@ -20351,6 +20437,7 @@ extension Connect.SearchRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchSecurityProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchSecurityProfilesRequest {
@@ -20364,6 +20451,7 @@ extension Connect.SearchSecurityProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchTestCasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchTestCasesRequest {
@@ -20377,6 +20465,7 @@ extension Connect.SearchTestCasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchUserHierarchyGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchUserHierarchyGroupsRequest {
@@ -20390,6 +20479,7 @@ extension Connect.SearchUserHierarchyGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchUsersRequest {
@@ -20403,6 +20493,7 @@ extension Connect.SearchUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchViewsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchViewsRequest {
@@ -20416,6 +20507,7 @@ extension Connect.SearchViewsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchVocabulariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchVocabulariesRequest {
@@ -20430,6 +20522,7 @@ extension Connect.SearchVocabulariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchWorkspaceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchWorkspaceAssociationsRequest {
@@ -20443,6 +20536,7 @@ extension Connect.SearchWorkspaceAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Connect.SearchWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Connect.SearchWorkspacesRequest {

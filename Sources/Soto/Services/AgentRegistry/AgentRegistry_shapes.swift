@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AgentRegistry {
     // MARK: Enums
 
@@ -731,6 +732,7 @@ extension AgentRegistry {
 // MARK: - Errors
 
 /// Error enum for AgentRegistry
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AgentRegistryErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

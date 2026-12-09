@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS StorageGateway service.
 ///
 /// Storage Gateway Service  Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit this blog post.  Storage Gateway is the service that connects an on-premises software appliance with cloud-based storage to provide seamless and secure integration between an organization's on-premises IT environment and the Amazon Web Services storage infrastructure. The service enables you to securely upload data to the Amazon Web Services Cloud for cost effective backup and rapid disaster recovery. Use the following links to get started using the Storage Gateway Service API Reference:    Storage Gateway required request headers: Describes the required headers that you must send with every POST request to Storage Gateway.    Signing requests: Storage Gateway requires that you authenticate every request you send; this topic describes how sign such a request.    Error responses: Provides reference information about Storage Gateway errors.    Operations in Storage Gateway: Contains detailed descriptions of all Storage Gateway operations, their request parameters, response elements, possible errors, and examples of requests and responses.    Storage Gateway endpoints and quotas: Provides a list of each Amazon Web Services Region and the endpoints available for use with Storage Gateway.    Storage Gateway resource IDs are in uppercase. When you use these resource IDs with the Amazon EC2 API, EC2 expects resource IDs in lowercase. You must change your resource ID to lowercase to use it with the EC2 API. For example, in Storage Gateway the ID for a volume might be vol-AA22BB012345DAF670. When you use this ID with the EC2 API, you must change it to vol-aa22bb012345daf670. Otherwise, the EC2 API might not behave as expected.   IDs for Storage Gateway volumes and Amazon EBS snapshots created from gateway volumes are changing to a longer format. Starting in December 2016, all new volumes and snapshots will be created with a 17-character string. Starting in April 2016, you will be able to use these longer IDs so you can test your systems with the new format. For more information, see Longer EC2 and EBS resource IDs. For example, a volume Amazon Resource Name (ARN) with the longer volume ID format looks like the following:  arn:aws:storagegateway:us-west-2:111122223333:gateway/sgw-12A3456B/volume/vol-1122AABBCCDDEEFFG. A snapshot ID with the longer ID format looks like the following: snap-78e226633445566ee. For more information, see Announcement: Heads-up – Longer Storage Gateway volume and snapshot IDs coming in 2016.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct StorageGateway: AWSService {
     // MARK: Member variables
 
@@ -3594,6 +3595,7 @@ public struct StorageGateway: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3605,7 +3607,7 @@ extension StorageGateway {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway {
     /// Return PaginatorSequence for operation ``describeTapeArchives(_:logger:)``.
     ///
@@ -4049,6 +4051,7 @@ extension StorageGateway {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.DescribeTapeArchivesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.DescribeTapeArchivesInput {
@@ -4060,6 +4063,7 @@ extension StorageGateway.DescribeTapeArchivesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.DescribeTapeRecoveryPointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.DescribeTapeRecoveryPointsInput {
@@ -4071,6 +4075,7 @@ extension StorageGateway.DescribeTapeRecoveryPointsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.DescribeTapesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.DescribeTapesInput {
@@ -4083,6 +4088,7 @@ extension StorageGateway.DescribeTapesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.DescribeVTLDevicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.DescribeVTLDevicesInput {
@@ -4095,6 +4101,7 @@ extension StorageGateway.DescribeVTLDevicesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListCacheReportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListCacheReportsInput {
@@ -4104,6 +4111,7 @@ extension StorageGateway.ListCacheReportsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListFileSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListFileSharesInput {
@@ -4115,6 +4123,7 @@ extension StorageGateway.ListFileSharesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListFileSystemAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListFileSystemAssociationsInput {
@@ -4126,6 +4135,7 @@ extension StorageGateway.ListFileSystemAssociationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListGatewaysInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListGatewaysInput {
@@ -4136,6 +4146,7 @@ extension StorageGateway.ListGatewaysInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListTagsForResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListTagsForResourceInput {
@@ -4147,6 +4158,7 @@ extension StorageGateway.ListTagsForResourceInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListTapePoolsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListTapePoolsInput {
@@ -4158,6 +4170,7 @@ extension StorageGateway.ListTapePoolsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListTapesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListTapesInput {
@@ -4169,6 +4182,7 @@ extension StorageGateway.ListTapesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension StorageGateway.ListVolumesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> StorageGateway.ListVolumesInput {

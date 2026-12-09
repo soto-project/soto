@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension InternetMonitor {
     // MARK: Enums
 
@@ -1726,6 +1727,7 @@ extension InternetMonitor {
 // MARK: - Errors
 
 /// Error enum for InternetMonitor
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct InternetMonitorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

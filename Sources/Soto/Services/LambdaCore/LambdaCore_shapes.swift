@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaCore {
     // MARK: Enums
 
@@ -691,6 +692,7 @@ extension LambdaCore {
 // MARK: - Errors
 
 /// Error enum for LambdaCore
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LambdaCoreErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

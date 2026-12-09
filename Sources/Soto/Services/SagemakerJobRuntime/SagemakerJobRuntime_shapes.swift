@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SagemakerJobRuntime {
     // MARK: Enums
 
@@ -260,6 +261,7 @@ extension SagemakerJobRuntime {
 // MARK: - Errors
 
 /// Error enum for SagemakerJobRuntime
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SagemakerJobRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

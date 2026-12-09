@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IVSRealTime {
     // MARK: Enums
 
@@ -3786,6 +3787,7 @@ extension IVSRealTime {
 // MARK: - Errors
 
 /// Error enum for IVSRealTime
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IVSRealTimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Artifact service.
 ///
 /// This reference provides descriptions of the low-level AWS Artifact Service API.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Artifact: AWSService {
     // MARK: Member variables
 
@@ -668,6 +669,7 @@ public struct Artifact: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -679,7 +681,7 @@ extension Artifact {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact {
     /// Return PaginatorSequence for operation ``listComplianceInquiries(_:logger:)``.
     ///
@@ -858,6 +860,7 @@ extension Artifact {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact.ListComplianceInquiriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Artifact.ListComplianceInquiriesRequest {
@@ -868,6 +871,7 @@ extension Artifact.ListComplianceInquiriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact.ListComplianceInquiryQueriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Artifact.ListComplianceInquiryQueriesRequest {
@@ -879,6 +883,7 @@ extension Artifact.ListComplianceInquiryQueriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact.ListCustomerAgreementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Artifact.ListCustomerAgreementsRequest {
@@ -889,6 +894,7 @@ extension Artifact.ListCustomerAgreementsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact.ListReportVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Artifact.ListReportVersionsRequest {
@@ -900,6 +906,7 @@ extension Artifact.ListReportVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Artifact.ListReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Artifact.ListReportsRequest {

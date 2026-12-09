@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SagemakerEdge service.
 ///
 /// SageMaker Edge Manager dataplane service for communicating with active agents.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SagemakerEdge: AWSService {
     // MARK: Member variables
 
@@ -225,6 +226,7 @@ public struct SagemakerEdge: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SagemakerEdge {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

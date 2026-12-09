@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Redshift service.
 ///
 /// Amazon Redshift  Overview  This is an interface reference for Amazon Redshift. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Redshift clusters. Note that Amazon Redshift is asynchronous, which means that some interfaces may require techniques, such as polling or asynchronous callback handlers, to determine when a command has been applied. In this reference, the parameter descriptions indicate whether a change is applied immediately, on the next instance reboot, or during the next maintenance window. For a summary of the Amazon Redshift cluster management interfaces, go to Using the Amazon Redshift Management Interfaces. Amazon Redshift manages all the work of setting up, operating, and scaling a data warehouse: provisioning capacity, monitoring and backing up the cluster, and applying patches and upgrades to the Amazon Redshift engine. You can focus on using your data to acquire new insights for your business and customers. If you are a first-time user of Amazon Redshift, we recommend that you begin by reading the Amazon Redshift Getting Started Guide. If you are a database developer, the Amazon Redshift Database Developer Guide explains how to design, build, query, and maintain the databases that make up your data warehouse.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Redshift: AWSService {
     // MARK: Member variables
 
@@ -5890,6 +5891,7 @@ public struct Redshift: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -5901,7 +5903,7 @@ extension Redshift {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift {
     /// Return PaginatorSequence for operation ``describeClusterDbRevisions(_:logger:)``.
     ///
@@ -7514,6 +7516,7 @@ extension Redshift {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterDbRevisionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterDbRevisionsMessage {
@@ -7525,6 +7528,7 @@ extension Redshift.DescribeClusterDbRevisionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterParameterGroupsMessage {
@@ -7538,6 +7542,7 @@ extension Redshift.DescribeClusterParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterParametersMessage {
@@ -7550,6 +7555,7 @@ extension Redshift.DescribeClusterParametersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterSecurityGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterSecurityGroupsMessage {
@@ -7563,6 +7569,7 @@ extension Redshift.DescribeClusterSecurityGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterSnapshotsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterSnapshotsMessage {
@@ -7584,6 +7591,7 @@ extension Redshift.DescribeClusterSnapshotsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterSubnetGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterSubnetGroupsMessage {
@@ -7597,6 +7605,7 @@ extension Redshift.DescribeClusterSubnetGroupsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterTracksMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterTracksMessage {
@@ -7608,6 +7617,7 @@ extension Redshift.DescribeClusterTracksMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClusterVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClusterVersionsMessage {
@@ -7620,6 +7630,7 @@ extension Redshift.DescribeClusterVersionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeClustersMessage {
@@ -7633,6 +7644,7 @@ extension Redshift.DescribeClustersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeCustomDomainAssociationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeCustomDomainAssociationsMessage {
@@ -7645,6 +7657,7 @@ extension Redshift.DescribeCustomDomainAssociationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeDataSharesForConsumerMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeDataSharesForConsumerMessage {
@@ -7657,6 +7670,7 @@ extension Redshift.DescribeDataSharesForConsumerMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeDataSharesForProducerMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeDataSharesForProducerMessage {
@@ -7669,6 +7683,7 @@ extension Redshift.DescribeDataSharesForProducerMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeDataSharesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeDataSharesMessage {
@@ -7680,6 +7695,7 @@ extension Redshift.DescribeDataSharesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeDefaultClusterParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeDefaultClusterParametersMessage {
@@ -7691,6 +7707,7 @@ extension Redshift.DescribeDefaultClusterParametersMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeEndpointAccessMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeEndpointAccessMessage {
@@ -7705,6 +7722,7 @@ extension Redshift.DescribeEndpointAccessMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeEndpointAuthorizationMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeEndpointAuthorizationMessage {
@@ -7718,6 +7736,7 @@ extension Redshift.DescribeEndpointAuthorizationMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeEventSubscriptionsMessage {
@@ -7731,6 +7750,7 @@ extension Redshift.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeEventsMessage {
@@ -7746,6 +7766,7 @@ extension Redshift.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeHsmClientCertificatesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeHsmClientCertificatesMessage {
@@ -7759,6 +7780,7 @@ extension Redshift.DescribeHsmClientCertificatesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeHsmConfigurationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeHsmConfigurationsMessage {
@@ -7772,6 +7794,7 @@ extension Redshift.DescribeHsmConfigurationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeInboundIntegrationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeInboundIntegrationsMessage {
@@ -7784,6 +7807,7 @@ extension Redshift.DescribeInboundIntegrationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeIntegrationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeIntegrationsMessage {
@@ -7796,6 +7820,7 @@ extension Redshift.DescribeIntegrationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeNodeConfigurationOptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeNodeConfigurationOptionsMessage {
@@ -7812,6 +7837,7 @@ extension Redshift.DescribeNodeConfigurationOptionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeOrderableClusterOptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeOrderableClusterOptionsMessage {
@@ -7824,6 +7850,7 @@ extension Redshift.DescribeOrderableClusterOptionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeQev2IdcApplicationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeQev2IdcApplicationsMessage {
@@ -7835,6 +7862,7 @@ extension Redshift.DescribeQev2IdcApplicationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeRedshiftIdcApplicationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeRedshiftIdcApplicationsMessage {
@@ -7846,6 +7874,7 @@ extension Redshift.DescribeRedshiftIdcApplicationsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeReservedNodeExchangeStatusInputMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeReservedNodeExchangeStatusInputMessage {
@@ -7858,6 +7887,7 @@ extension Redshift.DescribeReservedNodeExchangeStatusInputMessage: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeReservedNodeOfferingsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeReservedNodeOfferingsMessage {
@@ -7869,6 +7899,7 @@ extension Redshift.DescribeReservedNodeOfferingsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeReservedNodesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeReservedNodesMessage {
@@ -7880,6 +7911,7 @@ extension Redshift.DescribeReservedNodesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeScheduledActionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeScheduledActionsMessage {
@@ -7896,6 +7928,7 @@ extension Redshift.DescribeScheduledActionsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeSnapshotCopyGrantsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeSnapshotCopyGrantsMessage {
@@ -7909,6 +7942,7 @@ extension Redshift.DescribeSnapshotCopyGrantsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeSnapshotSchedulesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeSnapshotSchedulesMessage {
@@ -7923,6 +7957,7 @@ extension Redshift.DescribeSnapshotSchedulesMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeTableRestoreStatusMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeTableRestoreStatusMessage {
@@ -7935,6 +7970,7 @@ extension Redshift.DescribeTableRestoreStatusMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeTagsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeTagsMessage {
@@ -7949,6 +7985,7 @@ extension Redshift.DescribeTagsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.DescribeUsageLimitsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.DescribeUsageLimitsMessage {
@@ -7964,6 +8001,7 @@ extension Redshift.DescribeUsageLimitsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.GetReservedNodeExchangeConfigurationOptionsInputMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.GetReservedNodeExchangeConfigurationOptionsInputMessage {
@@ -7977,6 +8015,7 @@ extension Redshift.GetReservedNodeExchangeConfigurationOptionsInputMessage: AWSP
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.GetReservedNodeExchangeOfferingsInputMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.GetReservedNodeExchangeOfferingsInputMessage {
@@ -7988,6 +8027,7 @@ extension Redshift.GetReservedNodeExchangeOfferingsInputMessage: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift.ListRecommendationsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Redshift.ListRecommendationsMessage {
@@ -8002,7 +8042,7 @@ extension Redshift.ListRecommendationsMessage: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Redshift {
     /// Waiter for operation ``describeClusters(_:logger:)``.
     ///

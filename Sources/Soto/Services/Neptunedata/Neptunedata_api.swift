@@ -30,6 +30,7 @@ import Foundation
 ///
 /// Neptune Data API The Amazon Neptune data API provides SDK support for more than 40 of Neptune's data operations, including data loading, query execution, data inquiry, and machine learning. It supports the Gremlin and openCypher query languages, and is available in all SDK languages. It automatically signs API requests and greatly simplifies integrating Neptune into your applications.
 /// API Reference: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Neptunedata: AWSService {
     // MARK: Member variables
 
@@ -1593,6 +1594,7 @@ public struct Neptunedata: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptunedata {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

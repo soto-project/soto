@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ServiceQuotas service.
 ///
 /// With Service Quotas, you can view and manage your quotas easily as your Amazon Web Services workloads grow. Quotas, also referred to as limits, are the maximum number of resources that you can create in your Amazon Web Services account. For more information, see the Service Quotas User Guide. You need Amazon Web Services CLI version 2.13.20 or higher to view and manage resource-level quotas such as Instances per domain for Amazon OpenSearch Service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ServiceQuotas: AWSService {
     // MARK: Member variables
 
@@ -908,6 +909,7 @@ public struct ServiceQuotas: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -919,7 +921,7 @@ extension ServiceQuotas {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas {
     /// Return PaginatorSequence for operation ``listAWSDefaultServiceQuotas(_:logger:)``.
     ///
@@ -1165,6 +1167,7 @@ extension ServiceQuotas {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas.ListAWSDefaultServiceQuotasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceQuotas.ListAWSDefaultServiceQuotasRequest {
@@ -1176,6 +1179,7 @@ extension ServiceQuotas.ListAWSDefaultServiceQuotasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas.ListRequestedServiceQuotaChangeHistoryByQuotaRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceQuotas.ListRequestedServiceQuotaChangeHistoryByQuotaRequest {
@@ -1190,6 +1194,7 @@ extension ServiceQuotas.ListRequestedServiceQuotaChangeHistoryByQuotaRequest: AW
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas.ListRequestedServiceQuotaChangeHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceQuotas.ListRequestedServiceQuotaChangeHistoryRequest {
@@ -1203,6 +1208,7 @@ extension ServiceQuotas.ListRequestedServiceQuotaChangeHistoryRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas.ListServiceQuotaIncreaseRequestsInTemplateRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceQuotas.ListServiceQuotaIncreaseRequestsInTemplateRequest {
@@ -1215,6 +1221,7 @@ extension ServiceQuotas.ListServiceQuotaIncreaseRequestsInTemplateRequest: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas.ListServiceQuotasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceQuotas.ListServiceQuotasRequest {
@@ -1228,6 +1235,7 @@ extension ServiceQuotas.ListServiceQuotasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceQuotas.ListServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceQuotas.ListServicesRequest {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupplyChain {
     // MARK: Enums
 
@@ -2733,6 +2734,7 @@ extension SupplyChain {
 // MARK: - Errors
 
 /// Error enum for SupplyChain
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SupplyChainErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

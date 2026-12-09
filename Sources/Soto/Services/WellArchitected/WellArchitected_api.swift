@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS WellArchitected service.
 ///
 /// Amazon Web Services Well-Architected Amazon Web Services Well-Architected helps you evaluate your architectures against Amazon Web Services best practices across operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. The service includes the Amazon Web Services Well-Architected Agent for AI-powered recommendations tailored to your specific environment, and the Well-Architected Tool for conducting reviews and tracking improvements. This is the Amazon Web Services Well-Architected API Reference. Through this API, you can programmatically access personalized recommendations and automation scripts from the Amazon Web Services Well-Architected Agent, and create and manage workloads, conduct lens reviews, track milestones, manage custom lenses, share workloads across accounts, and manage profiles with the Well-Architected Tool. For more information about the service, see the Amazon Web Services Well-Architected User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WellArchitected: AWSService {
     // MARK: Member variables
 
@@ -3670,6 +3671,7 @@ public struct WellArchitected: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3681,7 +3683,7 @@ extension WellArchitected {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected {
     /// Return PaginatorSequence for operation ``getConsolidatedReport(_:logger:)``.
     ///
@@ -4723,6 +4725,7 @@ extension WellArchitected {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.GetConsolidatedReportInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.GetConsolidatedReportInput {
@@ -4735,6 +4738,7 @@ extension WellArchitected.GetConsolidatedReportInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAgentContextsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentContextsRequest {
@@ -4746,6 +4750,7 @@ extension WellArchitected.ListAgentContextsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAgentGoalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentGoalsRequest {
@@ -4757,6 +4762,7 @@ extension WellArchitected.ListAgentGoalsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAgentProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentProfilesRequest {
@@ -4767,6 +4773,7 @@ extension WellArchitected.ListAgentProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAgentRecommendationGenerationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentRecommendationGenerationsRequest {
@@ -4779,6 +4786,7 @@ extension WellArchitected.ListAgentRecommendationGenerationsRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAgentRecommendationItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentRecommendationItemsRequest {
@@ -4791,6 +4799,7 @@ extension WellArchitected.ListAgentRecommendationItemsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAgentRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentRecommendationsRequest {
@@ -4804,6 +4813,7 @@ extension WellArchitected.ListAgentRecommendationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListAnswersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAnswersInput {
@@ -4819,6 +4829,7 @@ extension WellArchitected.ListAnswersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListCheckDetailsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListCheckDetailsInput {
@@ -4834,6 +4845,7 @@ extension WellArchitected.ListCheckDetailsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListCheckSummariesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListCheckSummariesInput {
@@ -4849,6 +4861,7 @@ extension WellArchitected.ListCheckSummariesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListLensReviewImprovementsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListLensReviewImprovementsInput {
@@ -4864,6 +4877,7 @@ extension WellArchitected.ListLensReviewImprovementsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListLensReviewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListLensReviewsInput {
@@ -4876,6 +4890,7 @@ extension WellArchitected.ListLensReviewsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListLensSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListLensSharesInput {
@@ -4889,6 +4904,7 @@ extension WellArchitected.ListLensSharesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListLensesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListLensesInput {
@@ -4902,6 +4918,7 @@ extension WellArchitected.ListLensesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListMilestonesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListMilestonesInput {
@@ -4913,6 +4930,7 @@ extension WellArchitected.ListMilestonesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListNotificationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListNotificationsInput {
@@ -4925,6 +4943,7 @@ extension WellArchitected.ListNotificationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListProfileNotificationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListProfileNotificationsInput {
@@ -4936,6 +4955,7 @@ extension WellArchitected.ListProfileNotificationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListProfileSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListProfileSharesInput {
@@ -4949,6 +4969,7 @@ extension WellArchitected.ListProfileSharesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListProfilesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListProfilesInput {
@@ -4961,6 +4982,7 @@ extension WellArchitected.ListProfilesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListReviewTemplateAnswersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListReviewTemplateAnswersInput {
@@ -4974,6 +4996,7 @@ extension WellArchitected.ListReviewTemplateAnswersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListReviewTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListReviewTemplatesInput {
@@ -4984,6 +5007,7 @@ extension WellArchitected.ListReviewTemplatesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListShareInvitationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListShareInvitationsInput {
@@ -4999,6 +5023,7 @@ extension WellArchitected.ListShareInvitationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListTemplateSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListTemplateSharesInput {
@@ -5012,6 +5037,7 @@ extension WellArchitected.ListTemplateSharesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListWorkloadSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListWorkloadSharesInput {
@@ -5025,6 +5051,7 @@ extension WellArchitected.ListWorkloadSharesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WellArchitected.ListWorkloadsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListWorkloadsInput {

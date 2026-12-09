@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS FIS service.
 ///
 /// Amazon Web Services Fault Injection Service is a managed service that enables you to perform fault injection  experiments on your Amazon Web Services workloads. For more information, see the Fault Injection Service User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FIS: AWSService {
     // MARK: Member variables
 
@@ -1002,6 +1003,7 @@ public struct FIS: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1013,7 +1015,7 @@ extension FIS {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS {
     /// Return PaginatorSequence for operation ``listActions(_:logger:)``.
     ///
@@ -1232,6 +1234,7 @@ extension FIS {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS.ListActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FIS.ListActionsRequest {
@@ -1242,6 +1245,7 @@ extension FIS.ListActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS.ListExperimentResolvedTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FIS.ListExperimentResolvedTargetsRequest {
@@ -1254,6 +1258,7 @@ extension FIS.ListExperimentResolvedTargetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS.ListExperimentTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FIS.ListExperimentTemplatesRequest {
@@ -1264,6 +1269,7 @@ extension FIS.ListExperimentTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS.ListExperimentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FIS.ListExperimentsRequest {
@@ -1275,6 +1281,7 @@ extension FIS.ListExperimentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS.ListTargetAccountConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FIS.ListTargetAccountConfigurationsRequest {
@@ -1286,6 +1293,7 @@ extension FIS.ListTargetAccountConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FIS.ListTargetResourceTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FIS.ListTargetResourceTypesRequest {

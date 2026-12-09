@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Chatbot service.
 ///
 /// The AWS Chatbot API Reference provides descriptions, API request parameters, and the XML response for each of the AWS Chatbot API actions. AWS Chatbot APIs are currently available in the following Regions:   US East (Ohio) - us-east-2    US West (Oregon) - us-west-2    Asia Pacific (Singapore) - ap-southeast-1    Europe (Ireland) - eu-west-1    The AWS Chatbot console can only be used in US East (Ohio). Your configuration data however, is stored in each of the relevant available Regions.  Your AWS CloudTrail events are logged in whatever Region you call from, not US East (N. Virginia) by default.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Chatbot: AWSService {
     // MARK: Member variables
 
@@ -1315,6 +1316,7 @@ public struct Chatbot: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1326,7 +1328,7 @@ extension Chatbot {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot {
     /// Return PaginatorSequence for operation ``describeChimeWebhookConfigurations(_:logger:)``.
     ///
@@ -1653,6 +1655,7 @@ extension Chatbot {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.DescribeChimeWebhookConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.DescribeChimeWebhookConfigurationsRequest {
@@ -1664,6 +1667,7 @@ extension Chatbot.DescribeChimeWebhookConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.DescribeSlackChannelConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.DescribeSlackChannelConfigurationsRequest {
@@ -1675,6 +1679,7 @@ extension Chatbot.DescribeSlackChannelConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.DescribeSlackUserIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.DescribeSlackUserIdentitiesRequest {
@@ -1686,6 +1691,7 @@ extension Chatbot.DescribeSlackUserIdentitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.DescribeSlackWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.DescribeSlackWorkspacesRequest {
@@ -1696,6 +1702,7 @@ extension Chatbot.DescribeSlackWorkspacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.ListAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.ListAssociationsRequest {
@@ -1707,6 +1714,7 @@ extension Chatbot.ListAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.ListCustomActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.ListCustomActionsRequest {
@@ -1717,6 +1725,7 @@ extension Chatbot.ListCustomActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.ListMicrosoftTeamsConfiguredTeamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.ListMicrosoftTeamsConfiguredTeamsRequest {
@@ -1727,6 +1736,7 @@ extension Chatbot.ListMicrosoftTeamsConfiguredTeamsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.ListMicrosoftTeamsUserIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.ListMicrosoftTeamsUserIdentitiesRequest {
@@ -1738,6 +1748,7 @@ extension Chatbot.ListMicrosoftTeamsUserIdentitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot.ListTeamsChannelConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chatbot.ListTeamsChannelConfigurationsRequest {

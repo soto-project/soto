@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync {
     // MARK: Enums
 
@@ -4928,6 +4929,7 @@ extension DataSync {
 // MARK: - Errors
 
 /// Error enum for DataSync
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DataSyncErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

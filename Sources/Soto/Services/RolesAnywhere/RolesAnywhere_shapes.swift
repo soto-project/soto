@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RolesAnywhere {
     // MARK: Enums
 
@@ -1361,6 +1362,7 @@ extension RolesAnywhere {
 // MARK: - Errors
 
 /// Error enum for RolesAnywhere
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RolesAnywhereErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

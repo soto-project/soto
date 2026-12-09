@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS IoTSiteWise service.
 ///
 /// Welcome to the IoT SiteWise API Reference. IoT SiteWise is an Amazon Web Services service that connects Industrial Internet of Things (IIoT) devices to the power of the Amazon Web Services Cloud. For more information, see the IoT SiteWise User Guide. For information about IoT SiteWise quotas, see Quotas in the IoT SiteWise User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTSiteWise: AWSService {
     // MARK: Member variables
 
@@ -6223,6 +6224,7 @@ public struct IoTSiteWise: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -6234,7 +6236,7 @@ extension IoTSiteWise {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise {
     /// Return PaginatorSequence for operation ``batchGetAssetPropertyAggregates(_:logger:)``.
     ///
@@ -8072,6 +8074,7 @@ extension IoTSiteWise {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.BatchGetAssetPropertyAggregatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.BatchGetAssetPropertyAggregatesRequest {
@@ -8083,6 +8086,7 @@ extension IoTSiteWise.BatchGetAssetPropertyAggregatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.BatchGetAssetPropertyValueHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.BatchGetAssetPropertyValueHistoryRequest {
@@ -8094,6 +8098,7 @@ extension IoTSiteWise.BatchGetAssetPropertyValueHistoryRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.BatchGetAssetPropertyValueRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.BatchGetAssetPropertyValueRequest {
@@ -8104,6 +8109,7 @@ extension IoTSiteWise.BatchGetAssetPropertyValueRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.DescribePipelineExecutionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.DescribePipelineExecutionRequest {
@@ -8117,6 +8123,7 @@ extension IoTSiteWise.DescribePipelineExecutionRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ExecuteQueryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ExecuteQueryRequest {
@@ -8129,6 +8136,7 @@ extension IoTSiteWise.ExecuteQueryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.GetAssetPropertyAggregatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.GetAssetPropertyAggregatesRequest {
@@ -8148,6 +8156,7 @@ extension IoTSiteWise.GetAssetPropertyAggregatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.GetAssetPropertyValueHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.GetAssetPropertyValueHistoryRequest {
@@ -8165,6 +8174,7 @@ extension IoTSiteWise.GetAssetPropertyValueHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.GetInterpolatedAssetPropertyValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.GetInterpolatedAssetPropertyValuesRequest {
@@ -8186,6 +8196,7 @@ extension IoTSiteWise.GetInterpolatedAssetPropertyValuesRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.GetQueryResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.GetQueryResultsRequest {
@@ -8198,6 +8209,7 @@ extension IoTSiteWise.GetQueryResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.GetSearchResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.GetSearchResultsRequest {
@@ -8210,6 +8222,7 @@ extension IoTSiteWise.GetSearchResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAccessPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAccessPoliciesRequest {
@@ -8225,6 +8238,7 @@ extension IoTSiteWise.ListAccessPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListActionsRequest {
@@ -8239,6 +8253,7 @@ extension IoTSiteWise.ListActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListApplicationsRequest {
@@ -8249,6 +8264,7 @@ extension IoTSiteWise.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssetModelCompositeModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssetModelCompositeModelsRequest {
@@ -8261,6 +8277,7 @@ extension IoTSiteWise.ListAssetModelCompositeModelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssetModelPropertiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssetModelPropertiesRequest {
@@ -8274,6 +8291,7 @@ extension IoTSiteWise.ListAssetModelPropertiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssetModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssetModelsRequest {
@@ -8286,6 +8304,7 @@ extension IoTSiteWise.ListAssetModelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssetPropertiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssetPropertiesRequest {
@@ -8298,6 +8317,7 @@ extension IoTSiteWise.ListAssetPropertiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssetRelationshipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssetRelationshipsRequest {
@@ -8310,6 +8330,7 @@ extension IoTSiteWise.ListAssetRelationshipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssetsRequest {
@@ -8322,6 +8343,7 @@ extension IoTSiteWise.ListAssetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListAssociatedAssetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListAssociatedAssetsRequest {
@@ -8335,6 +8357,7 @@ extension IoTSiteWise.ListAssociatedAssetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListBulkImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListBulkImportJobsRequest {
@@ -8347,6 +8370,7 @@ extension IoTSiteWise.ListBulkImportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListCompositionRelationshipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListCompositionRelationshipsRequest {
@@ -8358,6 +8382,7 @@ extension IoTSiteWise.ListCompositionRelationshipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListComputationModelDataBindingUsagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListComputationModelDataBindingUsagesRequest {
@@ -8369,6 +8394,7 @@ extension IoTSiteWise.ListComputationModelDataBindingUsagesRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListComputationModelResolveToResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListComputationModelResolveToResourcesRequest {
@@ -8380,6 +8406,7 @@ extension IoTSiteWise.ListComputationModelResolveToResourcesRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListComputationModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListComputationModelsRequest {
@@ -8391,6 +8418,7 @@ extension IoTSiteWise.ListComputationModelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListDashboardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListDashboardsRequest {
@@ -8402,6 +8430,7 @@ extension IoTSiteWise.ListDashboardsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListDatasetDataSegmentRelationshipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListDatasetDataSegmentRelationshipsRequest {
@@ -8414,6 +8443,7 @@ extension IoTSiteWise.ListDatasetDataSegmentRelationshipsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListDatasetDataSegmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListDatasetDataSegmentsRequest {
@@ -8427,6 +8457,7 @@ extension IoTSiteWise.ListDatasetDataSegmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListDatasetExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListDatasetExportJobsRequest {
@@ -8439,6 +8470,7 @@ extension IoTSiteWise.ListDatasetExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListDatasetsRequest {
@@ -8452,6 +8484,7 @@ extension IoTSiteWise.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListEnrichmentJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListEnrichmentJobsRequest {
@@ -8470,6 +8503,7 @@ extension IoTSiteWise.ListEnrichmentJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListExecutionsRequest {
@@ -8485,6 +8519,7 @@ extension IoTSiteWise.ListExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListGatewaysRequest {
@@ -8495,6 +8530,7 @@ extension IoTSiteWise.ListGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListInterfaceRelationshipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListInterfaceRelationshipsRequest {
@@ -8506,6 +8542,7 @@ extension IoTSiteWise.ListInterfaceRelationshipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListPipelineExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListPipelineExecutionsRequest {
@@ -8523,6 +8560,7 @@ extension IoTSiteWise.ListPipelineExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListPipelinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListPipelinesRequest {
@@ -8534,6 +8572,7 @@ extension IoTSiteWise.ListPipelinesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListPortalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListPortalsRequest {
@@ -8544,6 +8583,7 @@ extension IoTSiteWise.ListPortalsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListProjectAssetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListProjectAssetsRequest {
@@ -8555,6 +8595,7 @@ extension IoTSiteWise.ListProjectAssetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListProjectsRequest {
@@ -8566,6 +8607,7 @@ extension IoTSiteWise.ListProjectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListQueriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListQueriesRequest {
@@ -8578,6 +8620,7 @@ extension IoTSiteWise.ListQueriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListSearchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListSearchesRequest {
@@ -8590,6 +8633,7 @@ extension IoTSiteWise.ListSearchesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListTasksRequest {
@@ -8601,6 +8645,7 @@ extension IoTSiteWise.ListTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListTimeSeriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListTimeSeriesRequest {
@@ -8615,6 +8660,7 @@ extension IoTSiteWise.ListTimeSeriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise.ListWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTSiteWise.ListWorkspacesRequest {
@@ -8627,7 +8673,7 @@ extension IoTSiteWise.ListWorkspacesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTSiteWise {
     /// Waiter for operation ``describeAsset(_:logger:)``.
     ///

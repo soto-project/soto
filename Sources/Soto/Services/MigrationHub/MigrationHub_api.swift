@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MigrationHub service.
 ///
 /// The AWS Migration Hub API methods help to obtain server and application migration status and integrate your resource-specific migration tool by providing a programmatic interface to Migration Hub. Remember that you must set your AWS Migration Hub home region before you call any of these APIs, or a HomeRegionNotSetException error will be returned. Also, you must make the API calls while in your home region.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MigrationHub: AWSService {
     // MARK: Member variables
 
@@ -879,6 +880,7 @@ public struct MigrationHub: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -890,7 +892,7 @@ extension MigrationHub {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub {
     /// Return PaginatorSequence for operation ``listApplicationStates(_:logger:)``.
     ///
@@ -1161,6 +1163,7 @@ extension MigrationHub {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListApplicationStatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListApplicationStatesRequest {
@@ -1172,6 +1175,7 @@ extension MigrationHub.ListApplicationStatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListCreatedArtifactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListCreatedArtifactsRequest {
@@ -1184,6 +1188,7 @@ extension MigrationHub.ListCreatedArtifactsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListDiscoveredResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListDiscoveredResourcesRequest {
@@ -1196,6 +1201,7 @@ extension MigrationHub.ListDiscoveredResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListMigrationTaskUpdatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListMigrationTaskUpdatesRequest {
@@ -1208,6 +1214,7 @@ extension MigrationHub.ListMigrationTaskUpdatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListMigrationTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListMigrationTasksRequest {
@@ -1219,6 +1226,7 @@ extension MigrationHub.ListMigrationTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListProgressUpdateStreamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListProgressUpdateStreamsRequest {
@@ -1229,6 +1237,7 @@ extension MigrationHub.ListProgressUpdateStreamsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHub.ListSourceResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHub.ListSourceResourcesRequest {

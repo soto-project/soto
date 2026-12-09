@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ElasticBeanstalk service.
 ///
 /// Elastic Beanstalk Elastic Beanstalk makes it easy for you to create, deploy, and manage scalable, fault-tolerant applications running on the Amazon Web Services Cloud. For more information about this product, go to the Elastic Beanstalk details page. The location of the latest Elastic Beanstalk WSDL is https://elasticbeanstalk.s3.amazonaws.com/doc/2010-12-01/AWSElasticBeanstalk.wsdl. To install the Software Development Kits (SDKs), Integrated Development Environment (IDE) Toolkits, and command line tools that enable you to access the API, go to Tools for Amazon Web Services.  Endpoints  For a list of region-specific endpoints that Elastic Beanstalk supports, go to Regions and Endpoints in the Amazon Web Services Glossary.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticBeanstalk: AWSService {
     // MARK: Member variables
 
@@ -1866,6 +1867,7 @@ public struct ElasticBeanstalk: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1877,7 +1879,7 @@ extension ElasticBeanstalk {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk {
     /// Return PaginatorSequence for operation ``describeEnvironmentManagedActionHistory(_:logger:)``.
     ///
@@ -2058,6 +2060,7 @@ extension ElasticBeanstalk {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk.DescribeEnvironmentManagedActionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticBeanstalk.DescribeEnvironmentManagedActionHistoryRequest {
@@ -2070,6 +2073,7 @@ extension ElasticBeanstalk.DescribeEnvironmentManagedActionHistoryRequest: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticBeanstalk.DescribeEventsMessage {
@@ -2090,6 +2094,7 @@ extension ElasticBeanstalk.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk.ListPlatformBranchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticBeanstalk.ListPlatformBranchesRequest {
@@ -2101,6 +2106,7 @@ extension ElasticBeanstalk.ListPlatformBranchesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk.ListPlatformVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticBeanstalk.ListPlatformVersionsRequest {
@@ -2114,7 +2120,7 @@ extension ElasticBeanstalk.ListPlatformVersionsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk {
     /// Waiter for operation ``describeEnvironments(_:logger:)``.
     ///

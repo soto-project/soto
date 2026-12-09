@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Wickr service.
 ///
 /// Welcome to the Amazon Web Services Wickr API Reference. The Amazon Web Services Wickr application programming interface (API) is designed for administrators to perform key tasks, such as creating and managing Amazon Web Services Wickr, networks, users, security groups, bots and more. This guide provides detailed information about the Amazon Web Services Wickr API, including operations, types, inputs and outputs, and error codes. You can use an Amazon Web Services SDK, the Amazon Web Services Command Line Interface (Amazon Web Services CLI, or the REST API to make API calls for Amazon Web Services Wickr.   Using Amazon Web Services SDK  The SDK clients authenticate your requests by using access keys that you provide. For more information, see Authentication and access using Amazon Web Services SDKs and tools in the Amazon Web Services SDKs and Tools Reference Guide.   Using Amazon Web Services CLI  Use your access keys with the Amazon Web Services CLI to make API calls. For more information about setting up the Amazon Web Services CLI, see Getting started with the Amazon Web Services CLI in the Amazon Web Services Command Line Interface User Guide for Version 2.   Using REST APIs  If you use REST to make API calls, you must authenticate your request by providing a signature. Amazon Web Services Wickr supports Signature Version 4. For more information, see Amazon Web Services Signature Version 4 for API requests in the Amazon Web Services Identity and Access Management User Guide.  Access and permissions to the APIs can be controlled by Amazon Web Services Identity and Access Management. The managed policy Amazon Web ServicesWickrFullAccess grants full administrative permission to the Amazon Web Services Wickr service APIs. For more information on restricting access to specific operations, see Identity and access management for Amazon Web Services Wickr  in the Amazon Web Services Wickr Administration Guide.   Types of Errors: The Amazon Web Services Wickr APIs provide an HTTP interface. HTTP defines ranges of HTTP Status Codes for different types of error responses.   Client errors are indicated by HTTP Status Code class of 4xx   Service errors are indicated by HTTP Status Code class of 5xx   In this reference guide, the documentation for each API has an Errors section that includes a brief discussion about HTTP status codes. We recommend looking there as part of your investigation when you get an error.  Regional availability  The Amazon Web Services Wickr API is available in several Amazon Web Services Regions and it provides an endpoint for each of these Regions. For a list of all the Regions and endpoints where the API is currently available, see Amazon Web Services Wickr endpoints and quotas in the Amazon Web Services General Reference Guide.  Wickr API endpoints are region-specific and include a region code in the format: https://admin.wickr.[regioncode].amazonaws.com. For example, for the US East (N.Virginia) us-east-1, the API endpoint is https://admin.wickr.us-east-1.amazonaws.com.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Wickr: AWSService {
     // MARK: Member variables
 
@@ -1753,6 +1754,7 @@ public struct Wickr: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1764,7 +1766,7 @@ extension Wickr {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr {
     /// Return PaginatorSequence for operation ``listBlockedGuestUsers(_:logger:)``.
     ///
@@ -2153,6 +2155,7 @@ extension Wickr {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListBlockedGuestUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListBlockedGuestUsersRequest {
@@ -2168,6 +2171,7 @@ extension Wickr.ListBlockedGuestUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListBotsRequest {
@@ -2185,6 +2189,7 @@ extension Wickr.ListBotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListDevicesForUserRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListDevicesForUserRequest {
@@ -2199,6 +2204,7 @@ extension Wickr.ListDevicesForUserRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListGuestUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListGuestUsersRequest {
@@ -2214,6 +2220,7 @@ extension Wickr.ListGuestUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListNetworksRequest {
@@ -2226,6 +2233,7 @@ extension Wickr.ListNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListSecurityGroupUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListSecurityGroupUsersRequest {
@@ -2240,6 +2248,7 @@ extension Wickr.ListSecurityGroupUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListSecurityGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListSecurityGroupsRequest {
@@ -2253,6 +2262,7 @@ extension Wickr.ListSecurityGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wickr.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wickr.ListUsersRequest {

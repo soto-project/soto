@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS EC2 service.
 ///
 /// Amazon Elastic Compute Cloud This is the Amazon EC2 API Reference. It provides descriptions, API request parameters, and the XML response for each of the Amazon EC2 Query API actions. Note that the Amazon EC2 API includes actions for Amazon EC2 plus additional services, such as Amazon EBS and Amazon VPC.  Learn more    To learn about using the Query API, see  Using the API for Amazon EC2.   To learn about the permissions required to call an Amazon EC2 API action, see  Actions, resources, and condition keys for Amazon EC2.   To get the list of API actions by service and resource, see  Actions by service.   To get the alphabetical list of API actions, see  .   To get descriptions of the API error codes, see  Error codes for the Amazon EC2 API.   Alternatively, use one of the following methods to access the Amazon EC2 API, instead of using the Query API directly:    Amazon Web Services CLI Command Reference - ec2 commands     CloudFormation - Amazon EC2 resource type reference     Amazon Web Services Tools for PowerShell Cmdlet Reference - Amazon EC2 cmdlets     Amazon Web Services SDKs
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EC2: AWSService {
     // MARK: Member variables
 
@@ -33026,6 +33027,7 @@ public struct EC2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -33037,7 +33039,7 @@ extension EC2 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2 {
     /// Return PaginatorSequence for operation ``describeAddressTransfers(_:logger:)``.
     ///
@@ -40579,6 +40581,7 @@ extension EC2 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeAddressTransfersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeAddressTransfersRequest {
@@ -40591,6 +40594,7 @@ extension EC2.DescribeAddressTransfersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeAddressesAttributeRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeAddressesAttributeRequest {
@@ -40604,6 +40608,7 @@ extension EC2.DescribeAddressesAttributeRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeAwsNetworkPerformanceMetricSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeAwsNetworkPerformanceMetricSubscriptionsRequest {
@@ -40616,6 +40621,7 @@ extension EC2.DescribeAwsNetworkPerformanceMetricSubscriptionsRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeByoipCidrsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeByoipCidrsRequest {
@@ -40627,6 +40633,7 @@ extension EC2.DescribeByoipCidrsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityBlockExtensionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityBlockExtensionHistoryRequest {
@@ -40640,6 +40647,7 @@ extension EC2.DescribeCapacityBlockExtensionHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityBlockExtensionOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityBlockExtensionOfferingsRequest {
@@ -40653,6 +40661,7 @@ extension EC2.DescribeCapacityBlockExtensionOfferingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityBlockOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityBlockOfferingsRequest {
@@ -40672,6 +40681,7 @@ extension EC2.DescribeCapacityBlockOfferingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityBlockStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityBlockStatusRequest {
@@ -40685,6 +40695,7 @@ extension EC2.DescribeCapacityBlockStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityBlocksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityBlocksRequest {
@@ -40698,6 +40709,7 @@ extension EC2.DescribeCapacityBlocksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityManagerDataExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityManagerDataExportsRequest {
@@ -40711,6 +40723,7 @@ extension EC2.DescribeCapacityManagerDataExportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityReservationBillingRequestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityReservationBillingRequestsRequest {
@@ -40725,6 +40738,7 @@ extension EC2.DescribeCapacityReservationBillingRequestsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityReservationDateChangeQuotesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityReservationDateChangeQuotesRequest {
@@ -40738,6 +40752,7 @@ extension EC2.DescribeCapacityReservationDateChangeQuotesRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityReservationFleetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityReservationFleetsRequest {
@@ -40751,6 +40766,7 @@ extension EC2.DescribeCapacityReservationFleetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCapacityReservationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCapacityReservationsRequest {
@@ -40764,6 +40780,7 @@ extension EC2.DescribeCapacityReservationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCarrierGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCarrierGatewaysRequest {
@@ -40777,6 +40794,7 @@ extension EC2.DescribeCarrierGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeClassicLinkInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeClassicLinkInstancesRequest {
@@ -40790,6 +40808,7 @@ extension EC2.DescribeClassicLinkInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeClientVpnAuthorizationRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeClientVpnAuthorizationRulesRequest {
@@ -40803,6 +40822,7 @@ extension EC2.DescribeClientVpnAuthorizationRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeClientVpnConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeClientVpnConnectionsRequest {
@@ -40816,6 +40836,7 @@ extension EC2.DescribeClientVpnConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeClientVpnEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeClientVpnEndpointsRequest {
@@ -40829,6 +40850,7 @@ extension EC2.DescribeClientVpnEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeClientVpnRoutesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeClientVpnRoutesRequest {
@@ -40842,6 +40864,7 @@ extension EC2.DescribeClientVpnRoutesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeClientVpnTargetNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeClientVpnTargetNetworksRequest {
@@ -40856,6 +40879,7 @@ extension EC2.DescribeClientVpnTargetNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeCoipPoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeCoipPoolsRequest {
@@ -40869,6 +40893,7 @@ extension EC2.DescribeCoipPoolsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeDhcpOptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeDhcpOptionsRequest {
@@ -40882,6 +40907,7 @@ extension EC2.DescribeDhcpOptionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeEgressOnlyInternetGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeEgressOnlyInternetGatewaysRequest {
@@ -40895,6 +40921,7 @@ extension EC2.DescribeEgressOnlyInternetGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeExportImageTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeExportImageTasksRequest {
@@ -40908,6 +40935,7 @@ extension EC2.DescribeExportImageTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeFastLaunchImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeFastLaunchImagesRequest {
@@ -40921,6 +40949,7 @@ extension EC2.DescribeFastLaunchImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeFastSnapshotRestoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeFastSnapshotRestoresRequest {
@@ -40933,6 +40962,7 @@ extension EC2.DescribeFastSnapshotRestoresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeFleetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeFleetsRequest {
@@ -40946,6 +40976,7 @@ extension EC2.DescribeFleetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeFlowLogsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeFlowLogsRequest {
@@ -40959,6 +40990,7 @@ extension EC2.DescribeFlowLogsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeFpgaImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeFpgaImagesRequest {
@@ -40973,6 +41005,7 @@ extension EC2.DescribeFpgaImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeHostReservationOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeHostReservationOfferingsRequest {
@@ -40987,6 +41020,7 @@ extension EC2.DescribeHostReservationOfferingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeHostReservationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeHostReservationsRequest {
@@ -40999,6 +41033,7 @@ extension EC2.DescribeHostReservationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeHostsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeHostsRequest {
@@ -41011,6 +41046,7 @@ extension EC2.DescribeHostsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIamInstanceProfileAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIamInstanceProfileAssociationsRequest {
@@ -41023,6 +41059,7 @@ extension EC2.DescribeIamInstanceProfileAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeImageReferencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeImageReferencesRequest {
@@ -41037,6 +41074,7 @@ extension EC2.DescribeImageReferencesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeImageUsageReportEntriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeImageUsageReportEntriesRequest {
@@ -41051,6 +41089,7 @@ extension EC2.DescribeImageUsageReportEntriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeImageUsageReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeImageUsageReportsRequest {
@@ -41065,6 +41104,7 @@ extension EC2.DescribeImageUsageReportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeImagesRequest {
@@ -41082,6 +41122,7 @@ extension EC2.DescribeImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeImportImageTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeImportImageTasksRequest {
@@ -41095,6 +41136,7 @@ extension EC2.DescribeImportImageTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeImportSnapshotTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeImportSnapshotTasksRequest {
@@ -41108,6 +41150,7 @@ extension EC2.DescribeImportSnapshotTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceConnectEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceConnectEndpointsRequest {
@@ -41121,6 +41164,7 @@ extension EC2.DescribeInstanceConnectEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceCreditSpecificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceCreditSpecificationsRequest {
@@ -41134,6 +41178,7 @@ extension EC2.DescribeInstanceCreditSpecificationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceEventWindowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceEventWindowsRequest {
@@ -41147,6 +41192,7 @@ extension EC2.DescribeInstanceEventWindowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceImageMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceImageMetadataRequest {
@@ -41160,6 +41206,7 @@ extension EC2.DescribeInstanceImageMetadataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceStatusRequest {
@@ -41175,6 +41222,7 @@ extension EC2.DescribeInstanceStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceTopologyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceTopologyRequest {
@@ -41189,6 +41237,7 @@ extension EC2.DescribeInstanceTopologyRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceTypeOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceTypeOfferingsRequest {
@@ -41202,6 +41251,7 @@ extension EC2.DescribeInstanceTypeOfferingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstanceTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstanceTypesRequest {
@@ -41216,6 +41266,7 @@ extension EC2.DescribeInstanceTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInstancesRequest {
@@ -41230,6 +41281,7 @@ extension EC2.DescribeInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeInternetGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeInternetGatewaysRequest {
@@ -41243,6 +41295,7 @@ extension EC2.DescribeInternetGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamPoolAllocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamPoolAllocationsRequest {
@@ -41256,6 +41309,7 @@ extension EC2.DescribeIpamPoolAllocationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamPoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamPoolsRequest {
@@ -41269,6 +41323,7 @@ extension EC2.DescribeIpamPoolsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamPrefixListResolverTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamPrefixListResolverTargetsRequest {
@@ -41283,6 +41338,7 @@ extension EC2.DescribeIpamPrefixListResolverTargetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamPrefixListResolversRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamPrefixListResolversRequest {
@@ -41296,6 +41352,7 @@ extension EC2.DescribeIpamPrefixListResolversRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamResourceDiscoveriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamResourceDiscoveriesRequest {
@@ -41309,6 +41366,7 @@ extension EC2.DescribeIpamResourceDiscoveriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamResourceDiscoveryAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamResourceDiscoveryAssociationsRequest {
@@ -41322,6 +41380,7 @@ extension EC2.DescribeIpamResourceDiscoveryAssociationsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamScopesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamScopesRequest {
@@ -41335,6 +41394,7 @@ extension EC2.DescribeIpamScopesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpamsRequest {
@@ -41348,6 +41408,7 @@ extension EC2.DescribeIpamsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeIpv6PoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeIpv6PoolsRequest {
@@ -41361,6 +41422,7 @@ extension EC2.DescribeIpv6PoolsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLaunchTemplateVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLaunchTemplateVersionsRequest {
@@ -41380,6 +41442,7 @@ extension EC2.DescribeLaunchTemplateVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLaunchTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLaunchTemplatesRequest {
@@ -41395,6 +41458,7 @@ extension EC2.DescribeLaunchTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest {
@@ -41408,6 +41472,7 @@ extension EC2.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsReq
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLocalGatewayRouteTableVpcAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLocalGatewayRouteTableVpcAssociationsRequest {
@@ -41421,6 +41486,7 @@ extension EC2.DescribeLocalGatewayRouteTableVpcAssociationsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLocalGatewayRouteTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLocalGatewayRouteTablesRequest {
@@ -41434,6 +41500,7 @@ extension EC2.DescribeLocalGatewayRouteTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLocalGatewayVirtualInterfaceGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLocalGatewayVirtualInterfaceGroupsRequest {
@@ -41447,6 +41514,7 @@ extension EC2.DescribeLocalGatewayVirtualInterfaceGroupsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLocalGatewayVirtualInterfacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLocalGatewayVirtualInterfacesRequest {
@@ -41460,6 +41528,7 @@ extension EC2.DescribeLocalGatewayVirtualInterfacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeLocalGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeLocalGatewaysRequest {
@@ -41473,6 +41542,7 @@ extension EC2.DescribeLocalGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeMacHostsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeMacHostsRequest {
@@ -41485,6 +41555,7 @@ extension EC2.DescribeMacHostsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeMacModificationTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeMacModificationTasksRequest {
@@ -41498,6 +41569,7 @@ extension EC2.DescribeMacModificationTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeManagedPrefixListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeManagedPrefixListsRequest {
@@ -41511,6 +41583,7 @@ extension EC2.DescribeManagedPrefixListsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeMovingAddressesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeMovingAddressesRequest {
@@ -41524,6 +41597,7 @@ extension EC2.DescribeMovingAddressesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNatGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNatGatewaysRequest {
@@ -41537,6 +41611,7 @@ extension EC2.DescribeNatGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkAclsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkAclsRequest {
@@ -41550,6 +41625,7 @@ extension EC2.DescribeNetworkAclsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkInsightsAccessScopeAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkInsightsAccessScopeAnalysesRequest {
@@ -41566,6 +41642,7 @@ extension EC2.DescribeNetworkInsightsAccessScopeAnalysesRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkInsightsAccessScopesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkInsightsAccessScopesRequest {
@@ -41579,6 +41656,7 @@ extension EC2.DescribeNetworkInsightsAccessScopesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkInsightsAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkInsightsAnalysesRequest {
@@ -41595,6 +41673,7 @@ extension EC2.DescribeNetworkInsightsAnalysesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkInsightsPathsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkInsightsPathsRequest {
@@ -41608,6 +41687,7 @@ extension EC2.DescribeNetworkInsightsPathsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkInterfacePermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkInterfacePermissionsRequest {
@@ -41620,6 +41700,7 @@ extension EC2.DescribeNetworkInterfacePermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeNetworkInterfacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkInterfacesRequest {
@@ -41634,6 +41715,7 @@ extension EC2.DescribeNetworkInterfacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribePrefixListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribePrefixListsRequest {
@@ -41647,6 +41729,7 @@ extension EC2.DescribePrefixListsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribePrincipalIdFormatRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribePrincipalIdFormatRequest {
@@ -41659,6 +41742,7 @@ extension EC2.DescribePrincipalIdFormatRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribePublicIpv4PoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribePublicIpv4PoolsRequest {
@@ -41671,6 +41755,7 @@ extension EC2.DescribePublicIpv4PoolsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeReplaceRootVolumeTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeReplaceRootVolumeTasksRequest {
@@ -41684,6 +41769,7 @@ extension EC2.DescribeReplaceRootVolumeTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeReservedInstancesModificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeReservedInstancesModificationsRequest {
@@ -41695,6 +41781,7 @@ extension EC2.DescribeReservedInstancesModificationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeReservedInstancesOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeReservedInstancesOfferingsRequest {
@@ -41719,6 +41806,7 @@ extension EC2.DescribeReservedInstancesOfferingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeRouteServerEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeRouteServerEndpointsRequest {
@@ -41732,6 +41820,7 @@ extension EC2.DescribeRouteServerEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeRouteServerPeersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeRouteServerPeersRequest {
@@ -41745,6 +41834,7 @@ extension EC2.DescribeRouteServerPeersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeRouteServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeRouteServersRequest {
@@ -41758,6 +41848,7 @@ extension EC2.DescribeRouteServersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeRouteTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeRouteTablesRequest {
@@ -41771,6 +41862,7 @@ extension EC2.DescribeRouteTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeScheduledInstanceAvailabilityRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeScheduledInstanceAvailabilityRequest {
@@ -41787,6 +41879,7 @@ extension EC2.DescribeScheduledInstanceAvailabilityRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeScheduledInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeScheduledInstancesRequest {
@@ -41801,6 +41894,7 @@ extension EC2.DescribeScheduledInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSecondaryInterfacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSecondaryInterfacesRequest {
@@ -41814,6 +41908,7 @@ extension EC2.DescribeSecondaryInterfacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSecondaryNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSecondaryNetworksRequest {
@@ -41827,6 +41922,7 @@ extension EC2.DescribeSecondaryNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSecondarySubnetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSecondarySubnetsRequest {
@@ -41840,6 +41936,7 @@ extension EC2.DescribeSecondarySubnetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSecurityGroupRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSecurityGroupRulesRequest {
@@ -41853,6 +41950,7 @@ extension EC2.DescribeSecurityGroupRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSecurityGroupVpcAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSecurityGroupVpcAssociationsRequest {
@@ -41865,6 +41963,7 @@ extension EC2.DescribeSecurityGroupVpcAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSecurityGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSecurityGroupsRequest {
@@ -41879,6 +41978,7 @@ extension EC2.DescribeSecurityGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSnapshotTierStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSnapshotTierStatusRequest {
@@ -41891,6 +41991,7 @@ extension EC2.DescribeSnapshotTierStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSnapshotsRequest {
@@ -41906,6 +42007,7 @@ extension EC2.DescribeSnapshotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSpotFleetRequestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSpotFleetRequestsRequest {
@@ -41918,6 +42020,7 @@ extension EC2.DescribeSpotFleetRequestsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSpotInstanceRequestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSpotInstanceRequestsRequest {
@@ -41931,6 +42034,7 @@ extension EC2.DescribeSpotInstanceRequestsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSpotPriceHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSpotPriceHistoryRequest {
@@ -41949,6 +42053,7 @@ extension EC2.DescribeSpotPriceHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeStaleSecurityGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeStaleSecurityGroupsRequest {
@@ -41961,6 +42066,7 @@ extension EC2.DescribeStaleSecurityGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeStoreImageTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeStoreImageTasksRequest {
@@ -41974,6 +42080,7 @@ extension EC2.DescribeStoreImageTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeSubnetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeSubnetsRequest {
@@ -41987,6 +42094,7 @@ extension EC2.DescribeSubnetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTagsRequest {
@@ -41999,6 +42107,7 @@ extension EC2.DescribeTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTrafficMirrorFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTrafficMirrorFiltersRequest {
@@ -42012,6 +42121,7 @@ extension EC2.DescribeTrafficMirrorFiltersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTrafficMirrorSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTrafficMirrorSessionsRequest {
@@ -42025,6 +42135,7 @@ extension EC2.DescribeTrafficMirrorSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTrafficMirrorTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTrafficMirrorTargetsRequest {
@@ -42038,6 +42149,7 @@ extension EC2.DescribeTrafficMirrorTargetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayAttachmentsRequest {
@@ -42051,6 +42163,7 @@ extension EC2.DescribeTransitGatewayAttachmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayConnectPeersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayConnectPeersRequest {
@@ -42064,6 +42177,7 @@ extension EC2.DescribeTransitGatewayConnectPeersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayConnectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayConnectsRequest {
@@ -42077,6 +42191,7 @@ extension EC2.DescribeTransitGatewayConnectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayMulticastDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayMulticastDomainsRequest {
@@ -42090,6 +42205,7 @@ extension EC2.DescribeTransitGatewayMulticastDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayPeeringAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayPeeringAttachmentsRequest {
@@ -42103,6 +42219,7 @@ extension EC2.DescribeTransitGatewayPeeringAttachmentsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayPolicyTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayPolicyTablesRequest {
@@ -42116,6 +42233,7 @@ extension EC2.DescribeTransitGatewayPolicyTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayRouteTableAnnouncementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayRouteTableAnnouncementsRequest {
@@ -42129,6 +42247,7 @@ extension EC2.DescribeTransitGatewayRouteTableAnnouncementsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayRouteTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayRouteTablesRequest {
@@ -42142,6 +42261,7 @@ extension EC2.DescribeTransitGatewayRouteTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewayVpcAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewayVpcAttachmentsRequest {
@@ -42155,6 +42275,7 @@ extension EC2.DescribeTransitGatewayVpcAttachmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTransitGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTransitGatewaysRequest {
@@ -42168,6 +42289,7 @@ extension EC2.DescribeTransitGatewaysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeTrunkInterfaceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeTrunkInterfaceAssociationsRequest {
@@ -42181,6 +42303,7 @@ extension EC2.DescribeTrunkInterfaceAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVerifiedAccessEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVerifiedAccessEndpointsRequest {
@@ -42196,6 +42319,7 @@ extension EC2.DescribeVerifiedAccessEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVerifiedAccessGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVerifiedAccessGroupsRequest {
@@ -42210,6 +42334,7 @@ extension EC2.DescribeVerifiedAccessGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVerifiedAccessInstanceLoggingConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVerifiedAccessInstanceLoggingConfigurationsRequest {
@@ -42223,6 +42348,7 @@ extension EC2.DescribeVerifiedAccessInstanceLoggingConfigurationsRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVerifiedAccessInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVerifiedAccessInstancesRequest {
@@ -42236,6 +42362,7 @@ extension EC2.DescribeVerifiedAccessInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVerifiedAccessTrustProvidersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVerifiedAccessTrustProvidersRequest {
@@ -42249,6 +42376,7 @@ extension EC2.DescribeVerifiedAccessTrustProvidersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVolumeStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVolumeStatusRequest {
@@ -42263,6 +42391,7 @@ extension EC2.DescribeVolumeStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVolumesModificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVolumesModificationsRequest {
@@ -42277,6 +42406,7 @@ extension EC2.DescribeVolumesModificationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVolumesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVolumesRequest {
@@ -42291,6 +42421,7 @@ extension EC2.DescribeVolumesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcClassicLinkDnsSupportRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcClassicLinkDnsSupportRequest {
@@ -42302,6 +42433,7 @@ extension EC2.DescribeVpcClassicLinkDnsSupportRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcEndpointConnectionNotificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcEndpointConnectionNotificationsRequest {
@@ -42315,6 +42447,7 @@ extension EC2.DescribeVpcEndpointConnectionNotificationsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcEndpointConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcEndpointConnectionsRequest {
@@ -42327,6 +42460,7 @@ extension EC2.DescribeVpcEndpointConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcEndpointServiceConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcEndpointServiceConfigurationsRequest {
@@ -42340,6 +42474,7 @@ extension EC2.DescribeVpcEndpointServiceConfigurationsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcEndpointServicePermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcEndpointServicePermissionsRequest {
@@ -42353,6 +42488,7 @@ extension EC2.DescribeVpcEndpointServicePermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcEndpointsRequest {
@@ -42366,6 +42502,7 @@ extension EC2.DescribeVpcEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcPeeringConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcPeeringConnectionsRequest {
@@ -42379,6 +42516,7 @@ extension EC2.DescribeVpcPeeringConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpcsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpcsRequest {
@@ -42392,6 +42530,7 @@ extension EC2.DescribeVpcsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.DescribeVpnConcentratorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVpnConcentratorsRequest {
@@ -42405,6 +42544,7 @@ extension EC2.DescribeVpnConcentratorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetAssociatedIpv6PoolCidrsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetAssociatedIpv6PoolCidrsRequest {
@@ -42417,6 +42557,7 @@ extension EC2.GetAssociatedIpv6PoolCidrsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetAwsNetworkPerformanceDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetAwsNetworkPerformanceDataRequest {
@@ -42431,6 +42572,7 @@ extension EC2.GetAwsNetworkPerformanceDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetCapacityManagerMetricDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetCapacityManagerMetricDataRequest {
@@ -42448,6 +42590,7 @@ extension EC2.GetCapacityManagerMetricDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetCapacityManagerMetricDimensionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetCapacityManagerMetricDimensionsRequest {
@@ -42464,6 +42607,7 @@ extension EC2.GetCapacityManagerMetricDimensionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetCapacityManagerMonitoredTagKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetCapacityManagerMonitoredTagKeysRequest {
@@ -42475,6 +42619,7 @@ extension EC2.GetCapacityManagerMonitoredTagKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetGroupsForCapacityReservationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetGroupsForCapacityReservationRequest {
@@ -42487,6 +42632,7 @@ extension EC2.GetGroupsForCapacityReservationRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetInstanceTypesFromInstanceRequirementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetInstanceTypesFromInstanceRequirementsRequest {
@@ -42502,6 +42648,7 @@ extension EC2.GetInstanceTypesFromInstanceRequirementsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamAddressHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamAddressHistoryRequest {
@@ -42518,6 +42665,7 @@ extension EC2.GetIpamAddressHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamDiscoveredAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamDiscoveredAccountsRequest {
@@ -42532,6 +42680,7 @@ extension EC2.GetIpamDiscoveredAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamDiscoveredResourceCidrsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamDiscoveredResourceCidrsRequest {
@@ -42546,6 +42695,7 @@ extension EC2.GetIpamDiscoveredResourceCidrsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamPoolAllocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamPoolAllocationsRequest {
@@ -42560,6 +42710,7 @@ extension EC2.GetIpamPoolAllocationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamPoolCidrsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamPoolCidrsRequest {
@@ -42573,6 +42724,7 @@ extension EC2.GetIpamPoolCidrsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamPrefixListResolverRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamPrefixListResolverRulesRequest {
@@ -42586,6 +42738,7 @@ extension EC2.GetIpamPrefixListResolverRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamPrefixListResolverVersionEntriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamPrefixListResolverVersionEntriesRequest {
@@ -42599,6 +42752,7 @@ extension EC2.GetIpamPrefixListResolverVersionEntriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamPrefixListResolverVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamPrefixListResolverVersionsRequest {
@@ -42613,6 +42767,7 @@ extension EC2.GetIpamPrefixListResolverVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetIpamResourceCidrsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetIpamResourceCidrsRequest {
@@ -42631,6 +42786,7 @@ extension EC2.GetIpamResourceCidrsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetManagedPrefixListAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetManagedPrefixListAssociationsRequest {
@@ -42643,6 +42799,7 @@ extension EC2.GetManagedPrefixListAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetManagedPrefixListEntriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetManagedPrefixListEntriesRequest {
@@ -42656,6 +42813,7 @@ extension EC2.GetManagedPrefixListEntriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetNetworkInsightsAccessScopeAnalysisFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetNetworkInsightsAccessScopeAnalysisFindingsRequest {
@@ -42668,6 +42826,7 @@ extension EC2.GetNetworkInsightsAccessScopeAnalysisFindingsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetSecurityGroupsForVpcRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetSecurityGroupsForVpcRequest {
@@ -42681,6 +42840,7 @@ extension EC2.GetSecurityGroupsForVpcRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetSpotPlacementScoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetSpotPlacementScoresRequest {
@@ -42699,6 +42859,7 @@ extension EC2.GetSpotPlacementScoresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayAttachmentPropagationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayAttachmentPropagationsRequest {
@@ -42712,6 +42873,7 @@ extension EC2.GetTransitGatewayAttachmentPropagationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayMulticastDomainAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayMulticastDomainAssociationsRequest {
@@ -42725,6 +42887,7 @@ extension EC2.GetTransitGatewayMulticastDomainAssociationsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayPolicyTableAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayPolicyTableAssociationsRequest {
@@ -42738,6 +42901,7 @@ extension EC2.GetTransitGatewayPolicyTableAssociationsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayPolicyTableEntriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayPolicyTableEntriesRequest {
@@ -42751,6 +42915,7 @@ extension EC2.GetTransitGatewayPolicyTableEntriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayPrefixListReferencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayPrefixListReferencesRequest {
@@ -42764,6 +42929,7 @@ extension EC2.GetTransitGatewayPrefixListReferencesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayRouteTableAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayRouteTableAssociationsRequest {
@@ -42777,6 +42943,7 @@ extension EC2.GetTransitGatewayRouteTableAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetTransitGatewayRouteTablePropagationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetTransitGatewayRouteTablePropagationsRequest {
@@ -42790,6 +42957,7 @@ extension EC2.GetTransitGatewayRouteTablePropagationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.GetVpnConnectionDeviceTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.GetVpnConnectionDeviceTypesRequest {
@@ -42801,6 +42969,7 @@ extension EC2.GetVpnConnectionDeviceTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.ListImagesInRecycleBinRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.ListImagesInRecycleBinRequest {
@@ -42813,6 +42982,7 @@ extension EC2.ListImagesInRecycleBinRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.ListSnapshotsInRecycleBinRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.ListSnapshotsInRecycleBinRequest {
@@ -42825,6 +42995,7 @@ extension EC2.ListSnapshotsInRecycleBinRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.SearchLocalGatewayRoutesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.SearchLocalGatewayRoutesRequest {
@@ -42838,6 +43009,7 @@ extension EC2.SearchLocalGatewayRoutesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.SearchTransitGatewayMulticastGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.SearchTransitGatewayMulticastGroupsRequest {
@@ -42851,6 +43023,7 @@ extension EC2.SearchTransitGatewayMulticastGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2.SearchTransitGatewayRoutesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.SearchTransitGatewayRoutesRequest {
@@ -42866,7 +43039,7 @@ extension EC2.SearchTransitGatewayRoutesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2 {
     /// Waiter for operation ``describeBundleTasks(_:logger:)``.
     ///

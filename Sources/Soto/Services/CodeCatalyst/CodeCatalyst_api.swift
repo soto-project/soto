@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CodeCatalyst service.
 ///
 /// Welcome to the Amazon CodeCatalyst API reference. This reference provides descriptions of operations and data types for Amazon CodeCatalyst. You can use the Amazon CodeCatalyst  API to work with the following objects.  Spaces, by calling the following:    DeleteSpace, which deletes a space.    GetSpace, which returns information about a space.    GetSubscription, which returns information about the Amazon Web Services account used for billing purposes  and the billing plan for the space.    ListSpaces, which retrieves a list of spaces.    UpdateSpace, which changes one or more values for a space.   Projects, by calling the following:    CreateProject which creates a project in a specified space.    GetProject, which returns information about a project.    ListProjects, which retrieves a list of projects in a space.   Users, by calling the following:    GetUserDetails, which returns information about a user in Amazon CodeCatalyst.   Source repositories, by calling the following:    CreateSourceRepository, which creates an empty Git-based source repository in a specified project.    CreateSourceRepositoryBranch, which creates a branch in a specified repository where you can work on code.    DeleteSourceRepository, which deletes a source repository.    GetSourceRepository, which returns information about a source repository.    GetSourceRepositoryCloneUrls, which returns information about the URLs that can be used with a Git client to clone a source repository.    ListSourceRepositories, which retrieves a list of source repositories in a project.    ListSourceRepositoryBranches, which retrieves a list of branches in a source repository.   Dev Environments and the Amazon Web Services Toolkits, by calling the following:    CreateDevEnvironment, which creates a Dev Environment,  where you can quickly work on the code stored in the source repositories of your project.    DeleteDevEnvironment, which deletes a Dev Environment.    GetDevEnvironment, which returns information about a Dev Environment.    ListDevEnvironments, which retrieves a list of Dev Environments in a project.    ListDevEnvironmentSessions, which retrieves a list of active Dev Environment sessions in a project.    StartDevEnvironment, which starts a specified Dev Environment and puts it into an active state.    StartDevEnvironmentSession, which starts a session to a specified Dev Environment.    StopDevEnvironment, which stops a specified Dev Environment and puts it into an stopped state.    StopDevEnvironmentSession, which stops a session for a specified Dev Environment.    UpdateDevEnvironment, which changes one or more values for a Dev Environment.   Workflows, by calling the following:    GetWorkflow, which returns information about a workflow.    GetWorkflowRun, which returns information about a specified run of a workflow.    ListWorkflowRuns, which retrieves a list of runs of a specified workflow.    ListWorkflows, which retrieves a list of workflows in a specified project.    StartWorkflowRun, which starts a run of a specified workflow.   Security, activity, and resource management in Amazon CodeCatalyst, by calling the following:    CreateAccessToken, which creates a personal access token (PAT) for the current user.    DeleteAccessToken, which deletes a specified personal access token (PAT).    ListAccessTokens, which lists all personal access tokens (PATs) associated with a user.    ListEventLogs, which retrieves a list of events that occurred during a specified time period in a space.    VerifySession, which verifies whether the calling user has a valid Amazon CodeCatalyst login and session.    If you are using the Amazon CodeCatalyst APIs with an SDK or the CLI, you must configure your computer to work with Amazon CodeCatalyst and single sign-on (SSO). For more information, see Setting up to use the CLI with Amazon CodeCatalyst and the SSO documentation for your SDK.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeCatalyst: AWSService {
     // MARK: Member variables
 
@@ -1491,6 +1492,7 @@ public struct CodeCatalyst: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1502,7 +1504,7 @@ extension CodeCatalyst {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst {
     /// Return PaginatorSequence for operation ``listAccessTokens(_:logger:)``.
     ///
@@ -1914,6 +1916,7 @@ extension CodeCatalyst {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListAccessTokensRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListAccessTokensRequest {
@@ -1924,6 +1927,7 @@ extension CodeCatalyst.ListAccessTokensRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListDevEnvironmentSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListDevEnvironmentSessionsRequest {
@@ -1937,6 +1941,7 @@ extension CodeCatalyst.ListDevEnvironmentSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListDevEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListDevEnvironmentsRequest {
@@ -1950,6 +1955,7 @@ extension CodeCatalyst.ListDevEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListEventLogsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListEventLogsRequest {
@@ -1964,6 +1970,7 @@ extension CodeCatalyst.ListEventLogsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListProjectsRequest {
@@ -1976,6 +1983,7 @@ extension CodeCatalyst.ListProjectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListSourceRepositoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListSourceRepositoriesRequest {
@@ -1988,6 +1996,7 @@ extension CodeCatalyst.ListSourceRepositoriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListSourceRepositoryBranchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListSourceRepositoryBranchesRequest {
@@ -2001,6 +2010,7 @@ extension CodeCatalyst.ListSourceRepositoryBranchesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListSpacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListSpacesRequest {
@@ -2010,6 +2020,7 @@ extension CodeCatalyst.ListSpacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListWorkflowRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListWorkflowRunsRequest {
@@ -2024,6 +2035,7 @@ extension CodeCatalyst.ListWorkflowRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeCatalyst.ListWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeCatalyst.ListWorkflowsRequest {

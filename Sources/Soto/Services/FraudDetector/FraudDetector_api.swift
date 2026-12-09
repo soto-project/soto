@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS FraudDetector service.
 ///
 /// This is the Amazon Fraud Detector API Reference. This guide is for developers who need detailed information about Amazon Fraud Detector API actions, data types, and errors. For more information about Amazon Fraud Detector features, see the Amazon Fraud Detector User Guide. We provide the Query API as well as AWS software development kits (SDK) for Amazon Fraud Detector in Java and Python programming languages. The Amazon Fraud Detector Query API provides HTTPS requests that use the HTTP verb GET or POST and a Query parameter Action. AWS SDK provides libraries,  sample code, tutorials, and other resources for software developers who prefer to build applications using language-specific APIs instead of submitting a request over  HTTP or HTTPS. These libraries provide basic functions that automatically take care of tasks such as cryptographically signing your requests, retrying requests, and  handling error responses, so that it is easier for you to get started. For more information about the AWS SDKs, go to Tools to build on AWS page,  scroll down to the SDK section, and choose plus (+) sign to expand the section.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FraudDetector: AWSService {
     // MARK: Member variables
 
@@ -2746,6 +2747,7 @@ public struct FraudDetector: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2757,7 +2759,7 @@ extension FraudDetector {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector {
     /// Return PaginatorSequence for operation ``describeModelVersions(_:logger:)``.
     ///
@@ -3379,6 +3381,7 @@ extension FraudDetector {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.DescribeModelVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.DescribeModelVersionsRequest {
@@ -3392,6 +3395,7 @@ extension FraudDetector.DescribeModelVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetBatchImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetBatchImportJobsRequest {
@@ -3403,6 +3407,7 @@ extension FraudDetector.GetBatchImportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetBatchPredictionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetBatchPredictionJobsRequest {
@@ -3414,6 +3419,7 @@ extension FraudDetector.GetBatchPredictionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetDetectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetDetectorsRequest {
@@ -3425,6 +3431,7 @@ extension FraudDetector.GetDetectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetEntityTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetEntityTypesRequest {
@@ -3436,6 +3443,7 @@ extension FraudDetector.GetEntityTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetEventTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetEventTypesRequest {
@@ -3447,6 +3455,7 @@ extension FraudDetector.GetEventTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetExternalModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetExternalModelsRequest {
@@ -3458,6 +3467,7 @@ extension FraudDetector.GetExternalModelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetLabelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetLabelsRequest {
@@ -3469,6 +3479,7 @@ extension FraudDetector.GetLabelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetListElementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetListElementsRequest {
@@ -3480,6 +3491,7 @@ extension FraudDetector.GetListElementsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetListsMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetListsMetadataRequest {
@@ -3491,6 +3503,7 @@ extension FraudDetector.GetListsMetadataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetModelsRequest {
@@ -3503,6 +3516,7 @@ extension FraudDetector.GetModelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetOutcomesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetOutcomesRequest {
@@ -3514,6 +3528,7 @@ extension FraudDetector.GetOutcomesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetRulesRequest {
@@ -3527,6 +3542,7 @@ extension FraudDetector.GetRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.GetVariablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.GetVariablesRequest {
@@ -3538,6 +3554,7 @@ extension FraudDetector.GetVariablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.ListEventPredictionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.ListEventPredictionsRequest {
@@ -3553,6 +3570,7 @@ extension FraudDetector.ListEventPredictionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FraudDetector.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FraudDetector.ListTagsForResourceRequest {

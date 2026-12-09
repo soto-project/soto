@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCommerceAnalytics {
     // MARK: Enums
 
@@ -214,6 +215,7 @@ extension MarketplaceCommerceAnalytics {
 // MARK: - Errors
 
 /// Error enum for MarketplaceCommerceAnalytics
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MarketplaceCommerceAnalyticsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

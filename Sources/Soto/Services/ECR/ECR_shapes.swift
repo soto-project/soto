@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR {
     // MARK: Enums
 
@@ -4770,6 +4771,7 @@ extension ECR {
 // MARK: - Errors
 
 /// Error enum for ECR
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ECRErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

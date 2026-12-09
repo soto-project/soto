@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AppMesh service.
 ///
 /// App Mesh is a service mesh based on the Envoy proxy that makes it easy to monitor and control microservices. App Mesh standardizes how your microservices communicate, giving you end-to-end visibility and helping to ensure high availability for your applications. App Mesh gives you consistent visibility and network traffic controls for every microservice in an application. You can use App Mesh with Amazon Web Services Fargate, Amazon ECS, Amazon EKS, Kubernetes on Amazon Web Services, and Amazon EC2.  App Mesh supports microservice applications that use service discovery naming for their components. For more information about service discovery on Amazon ECS, see Service Discovery in the Amazon Elastic Container Service Developer Guide. Kubernetes kube-dns and coredns are supported. For more information, see DNS for Services and Pods in the Kubernetes documentation.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppMesh: AWSService {
     // MARK: Member variables
 
@@ -1615,6 +1616,7 @@ public struct AppMesh: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1626,7 +1628,7 @@ extension AppMesh {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh {
     /// Return PaginatorSequence for operation ``listGatewayRoutes(_:logger:)``.
     ///
@@ -1946,6 +1948,7 @@ extension AppMesh {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListGatewayRoutesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListGatewayRoutesInput {
@@ -1959,6 +1962,7 @@ extension AppMesh.ListGatewayRoutesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListMeshesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListMeshesInput {
@@ -1969,6 +1973,7 @@ extension AppMesh.ListMeshesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListRoutesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListRoutesInput {
@@ -1982,6 +1987,7 @@ extension AppMesh.ListRoutesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListTagsForResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListTagsForResourceInput {
@@ -1993,6 +1999,7 @@ extension AppMesh.ListTagsForResourceInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListVirtualGatewaysInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListVirtualGatewaysInput {
@@ -2005,6 +2012,7 @@ extension AppMesh.ListVirtualGatewaysInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListVirtualNodesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListVirtualNodesInput {
@@ -2017,6 +2025,7 @@ extension AppMesh.ListVirtualNodesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListVirtualRoutersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListVirtualRoutersInput {
@@ -2029,6 +2038,7 @@ extension AppMesh.ListVirtualRoutersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppMesh.ListVirtualServicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppMesh.ListVirtualServicesInput {

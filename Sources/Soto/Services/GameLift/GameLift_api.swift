@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS GameLift service.
 ///
 /// Amazon GameLift Servers provides solutions for hosting session-based multiplayer game servers in the cloud, including tools for deploying, operating, and scaling game servers. Built on Amazon Web Services global computing infrastructure, GameLift helps you deliver high-performance, high-reliability, low-cost game servers while dynamically scaling your resource usage to meet player demand.   About Amazon GameLift Servers solutions  Get more information on these Amazon GameLift Servers solutions in the Amazon GameLift Servers Developer Guide.   Amazon GameLift Servers managed hosting -- Amazon GameLift Servers offers a fully managed service to set up and maintain computing machines for hosting, manage game session and player session life cycle, and handle security, storage, and performance tracking. You can use automatic scaling tools to balance player demand and hosting costs, configure your game session management to minimize player latency, and add FlexMatch for matchmaking.   Managed hosting with Amazon GameLift Servers Realtime -- With Amazon GameLift Servers Amazon GameLift Servers Realtime, you can quickly configure and set up ready-to-go game servers for your game. Amazon GameLift Servers Realtime provides a game server framework with core Amazon GameLift Servers infrastructure already built in. Then use the full range of Amazon GameLift Servers managed hosting features, including FlexMatch, for your game.   Amazon GameLift Servers FleetIQ -- Use Amazon GameLift Servers FleetIQ as a standalone service while hosting your games using EC2 instances and Auto Scaling groups. Amazon GameLift Servers FleetIQ provides optimizations for game hosting, including boosting the viability of low-cost Spot Instances gaming. For a complete solution, pair the Amazon GameLift Servers FleetIQ and FlexMatch standalone services.   Amazon GameLift Servers FlexMatch -- Add matchmaking to your game hosting solution. FlexMatch is a customizable matchmaking service for multiplayer games. Use FlexMatch as integrated with Amazon GameLift Servers managed hosting or incorporate FlexMatch as a standalone service into your own hosting solution.    About this API Reference  This reference guide describes the low-level service API for Amazon GameLift Servers. With each topic in this guide, you can find links to language-specific SDK guides and the Amazon Web Services CLI reference. Useful links:    Amazon GameLift Servers API operations listed by tasks     Amazon GameLift Servers tools and resources
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GameLift: AWSService {
     // MARK: Member variables
 
@@ -4604,6 +4605,7 @@ public struct GameLift: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4615,7 +4617,7 @@ extension GameLift {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift {
     /// Return PaginatorSequence for operation ``describeFleetAttributes(_:logger:)``.
     ///
@@ -5701,6 +5703,7 @@ extension GameLift {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeFleetAttributesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeFleetAttributesInput {
@@ -5712,6 +5715,7 @@ extension GameLift.DescribeFleetAttributesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeFleetCapacityInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeFleetCapacityInput {
@@ -5723,6 +5727,7 @@ extension GameLift.DescribeFleetCapacityInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeFleetEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeFleetEventsInput {
@@ -5736,6 +5741,7 @@ extension GameLift.DescribeFleetEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeFleetLocationAttributesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeFleetLocationAttributesInput {
@@ -5748,6 +5754,7 @@ extension GameLift.DescribeFleetLocationAttributesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeFleetUtilizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeFleetUtilizationInput {
@@ -5759,6 +5766,7 @@ extension GameLift.DescribeFleetUtilizationInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeGameServerInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeGameServerInstancesInput {
@@ -5771,6 +5779,7 @@ extension GameLift.DescribeGameServerInstancesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeGameSessionDetailsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeGameSessionDetailsInput {
@@ -5786,6 +5795,7 @@ extension GameLift.DescribeGameSessionDetailsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeGameSessionQueuesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeGameSessionQueuesInput {
@@ -5797,6 +5807,7 @@ extension GameLift.DescribeGameSessionQueuesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeGameSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeGameSessionsInput {
@@ -5812,6 +5823,7 @@ extension GameLift.DescribeGameSessionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeInstancesInput {
@@ -5825,6 +5837,7 @@ extension GameLift.DescribeInstancesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeMatchmakingConfigurationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeMatchmakingConfigurationsInput {
@@ -5837,6 +5850,7 @@ extension GameLift.DescribeMatchmakingConfigurationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeMatchmakingRuleSetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeMatchmakingRuleSetsInput {
@@ -5848,6 +5862,7 @@ extension GameLift.DescribeMatchmakingRuleSetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribePlayerSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribePlayerSessionsInput {
@@ -5862,6 +5877,7 @@ extension GameLift.DescribePlayerSessionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.DescribeScalingPoliciesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.DescribeScalingPoliciesInput {
@@ -5875,6 +5891,7 @@ extension GameLift.DescribeScalingPoliciesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListAliasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListAliasesInput {
@@ -5887,6 +5904,7 @@ extension GameLift.ListAliasesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListBuildsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListBuildsInput {
@@ -5898,6 +5916,7 @@ extension GameLift.ListBuildsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListComputeInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListComputeInput {
@@ -5912,6 +5931,7 @@ extension GameLift.ListComputeInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListContainerFleetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListContainerFleetsInput {
@@ -5923,6 +5943,7 @@ extension GameLift.ListContainerFleetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListContainerGroupDefinitionVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListContainerGroupDefinitionVersionsInput {
@@ -5934,6 +5955,7 @@ extension GameLift.ListContainerGroupDefinitionVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListContainerGroupDefinitionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListContainerGroupDefinitionsInput {
@@ -5945,6 +5967,7 @@ extension GameLift.ListContainerGroupDefinitionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListFleetDeploymentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListFleetDeploymentsInput {
@@ -5956,6 +5979,7 @@ extension GameLift.ListFleetDeploymentsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListFleetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListFleetsInput {
@@ -5968,6 +5992,7 @@ extension GameLift.ListFleetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListGameServerGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListGameServerGroupsInput {
@@ -5978,6 +6003,7 @@ extension GameLift.ListGameServerGroupsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListGameServersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListGameServersInput {
@@ -5990,6 +6016,7 @@ extension GameLift.ListGameServersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListLocationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListLocationsInput {
@@ -6001,6 +6028,7 @@ extension GameLift.ListLocationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.ListScriptsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.ListScriptsInput {
@@ -6011,6 +6039,7 @@ extension GameLift.ListScriptsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GameLift.SearchGameSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GameLift.SearchGameSessionsInput {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker {
     // MARK: Enums
 
@@ -5352,6 +5353,7 @@ extension IoTTwinMaker {
 // MARK: - Errors
 
 /// Error enum for IoTTwinMaker
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTTwinMakerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

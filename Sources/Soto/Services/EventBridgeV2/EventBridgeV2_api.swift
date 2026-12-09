@@ -35,6 +35,7 @@ import Foundation
 /// Kinesis, Step Functions, or an HTTP endpoint. The API manages event buses,
 /// subscribers, event sources, resource policies, and tags, and publishes
 /// events through PutEvents and PutRawEvents.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EventBridgeV2: AWSService {
     // MARK: Member variables
 
@@ -1104,6 +1105,7 @@ public struct EventBridgeV2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1115,7 +1117,7 @@ extension EventBridgeV2 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2 {
     /// Return PaginatorSequence for operation ``listEventBuses(_:logger:)``.
     ///
@@ -1275,6 +1277,7 @@ extension EventBridgeV2 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2.ListEventBusesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EventBridgeV2.ListEventBusesRequest {
@@ -1287,6 +1290,7 @@ extension EventBridgeV2.ListEventBusesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2.ListEventSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EventBridgeV2.ListEventSourcesRequest {
@@ -1299,6 +1303,7 @@ extension EventBridgeV2.ListEventSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2.ListResourcePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EventBridgeV2.ListResourcePoliciesRequest {
@@ -1310,6 +1315,7 @@ extension EventBridgeV2.ListResourcePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2.ListSubscribersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EventBridgeV2.ListSubscribersRequest {
@@ -1324,7 +1330,7 @@ extension EventBridgeV2.ListSubscribersRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridgeV2 {
     /// Waiter for operation ``describeEventBus(_:logger:)``.
     ///

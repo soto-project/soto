@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Greengrass {
     // MARK: Enums
 
@@ -5281,6 +5282,7 @@ extension Greengrass {
 // MARK: - Errors
 
 /// Error enum for Greengrass
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GreengrassErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

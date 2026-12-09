@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2 {
     // MARK: Enums
 
@@ -8035,6 +8036,7 @@ extension SESv2 {
 // MARK: - Errors
 
 /// Error enum for SESv2
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SESv2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

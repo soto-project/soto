@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PaymentCryptography {
     // MARK: Enums
 
@@ -2672,6 +2673,7 @@ extension PaymentCryptography {
 // MARK: - Errors
 
 /// Error enum for PaymentCryptography
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PaymentCryptographyErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

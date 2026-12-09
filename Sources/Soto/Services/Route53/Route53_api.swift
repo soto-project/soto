@@ -30,6 +30,7 @@ import Foundation
 ///
 /// Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web
 /// 			service. You can use Route 53 to:   Register domain names. For more information, see How domain registration works.   Route internet traffic to the resources for your domain For more information, see How internet traffic is routed to your website or web application.   Check the health of your resources. For more information, see How Route 53 checks the health of your resources.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53: AWSService {
     // MARK: Member variables
 
@@ -3370,6 +3371,7 @@ public struct Route53: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3381,7 +3383,7 @@ extension Route53 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53 {
     /// Return PaginatorSequence for operation ``listCidrBlocks(_:logger:)``.
     ///
@@ -3606,6 +3608,7 @@ extension Route53 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53.ListCidrBlocksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListCidrBlocksRequest {
@@ -3618,6 +3621,7 @@ extension Route53.ListCidrBlocksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53.ListCidrCollectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListCidrCollectionsRequest {
@@ -3628,6 +3632,7 @@ extension Route53.ListCidrCollectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53.ListCidrLocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListCidrLocationsRequest {
@@ -3639,6 +3644,7 @@ extension Route53.ListCidrLocationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53.ListHealthChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListHealthChecksRequest {
@@ -3649,6 +3655,7 @@ extension Route53.ListHealthChecksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53.ListHostedZonesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListHostedZonesRequest {
@@ -3661,6 +3668,7 @@ extension Route53.ListHostedZonesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53.ListQueryLoggingConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListQueryLoggingConfigsRequest {
@@ -3674,7 +3682,7 @@ extension Route53.ListQueryLoggingConfigsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53 {
     /// Waiter for operation ``getChange(_:logger:)``.
     ///

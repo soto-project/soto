@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SupportAuthZ service.
 ///
 /// AWS Support Authorization AWS SupportAuthZ enables you to control and authorize the actions that AWS support operators can perform on your resources. You create cryptographically signed support permits specifying which actions operators can perform, on which resources, and under what time-window conditions. Permits are signed using a customer-managed AWS KMS key (ECC_NIST_P384, SIGN_VERIFY) to ensure non-repudiation.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SupportAuthZ: AWSService {
     // MARK: Member variables
 
@@ -477,6 +478,7 @@ public struct SupportAuthZ: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupportAuthZ {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -488,7 +490,7 @@ extension SupportAuthZ {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupportAuthZ {
     /// Return PaginatorSequence for operation ``listActions(_:logger:)``.
     ///
@@ -602,6 +604,7 @@ extension SupportAuthZ {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupportAuthZ.ListActionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupportAuthZ.ListActionsInput {
@@ -613,6 +616,7 @@ extension SupportAuthZ.ListActionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupportAuthZ.ListSupportPermitRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupportAuthZ.ListSupportPermitRequestsInput {
@@ -624,6 +628,7 @@ extension SupportAuthZ.ListSupportPermitRequestsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SupportAuthZ.ListSupportPermitsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SupportAuthZ.ListSupportPermitsInput {

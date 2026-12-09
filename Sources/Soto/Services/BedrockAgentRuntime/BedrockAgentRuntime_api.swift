@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BedrockAgentRuntime service.
 ///
 ///  Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see Amazon Bedrock Agents Classic availability change.  Contains APIs related to model invocation and querying of knowledge bases.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockAgentRuntime: AWSService {
     // MARK: Member variables
 
@@ -1480,6 +1481,7 @@ public struct BedrockAgentRuntime: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1491,7 +1493,7 @@ extension BedrockAgentRuntime {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime {
     /// Return PaginatorSequence for operation ``getAgentMemory(_:logger:)``.
     ///
@@ -1823,6 +1825,7 @@ extension BedrockAgentRuntime {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.GetAgentMemoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.GetAgentMemoryRequest {
@@ -1837,6 +1840,7 @@ extension BedrockAgentRuntime.GetAgentMemoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListFlowExecutionEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListFlowExecutionEventsRequest {
@@ -1851,6 +1855,7 @@ extension BedrockAgentRuntime.ListFlowExecutionEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListFlowExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListFlowExecutionsRequest {
@@ -1863,6 +1868,7 @@ extension BedrockAgentRuntime.ListFlowExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListInvocationStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListInvocationStepsRequest {
@@ -1875,6 +1881,7 @@ extension BedrockAgentRuntime.ListInvocationStepsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListInvocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListInvocationsRequest {
@@ -1886,6 +1893,7 @@ extension BedrockAgentRuntime.ListInvocationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListSessionsRequest {
@@ -1896,6 +1904,7 @@ extension BedrockAgentRuntime.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.RerankRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.RerankRequest {
@@ -1908,6 +1917,7 @@ extension BedrockAgentRuntime.RerankRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.RetrieveRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.RetrieveRequest {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SagemakerEdge {
     // MARK: Enums
 
@@ -467,6 +468,7 @@ extension SagemakerEdge {
 // MARK: - Errors
 
 /// Error enum for SagemakerEdge
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SagemakerEdgeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

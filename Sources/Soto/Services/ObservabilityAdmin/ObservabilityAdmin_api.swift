@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ObservabilityAdmin service.
 ///
 ///  You can use Amazon CloudWatch Observability Admin to discover and understand the state of telemetry configuration in CloudWatch for your Amazon Web Services Organization or account. This simplifies the process of auditing your telemetry collection configurations across multiple resource types within your Amazon Web Services Organization or account. By providing a consolidated view, it allows you to easily review and manage telemetry settings, helping you ensure proper monitoring and data collection across your Amazon Web Services environment. For more information, see Auditing CloudWatch telemetry conﬁgurations in the CloudWatch User Guide. For information on the permissions you need to use this API, see Identity and access management for Amazon CloudWatch in the CloudWatch User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ObservabilityAdmin: AWSService {
     // MARK: Member variables
 
@@ -1444,6 +1445,7 @@ public struct ObservabilityAdmin: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1455,7 +1457,7 @@ extension ObservabilityAdmin {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin {
     /// Return PaginatorSequence for operation ``listCentralizationRulesForOrganization(_:logger:)``.
     ///
@@ -1775,6 +1777,7 @@ extension ObservabilityAdmin {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListCentralizationRulesForOrganizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListCentralizationRulesForOrganizationInput {
@@ -1787,6 +1790,7 @@ extension ObservabilityAdmin.ListCentralizationRulesForOrganizationInput: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListDatasetIntegrationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListDatasetIntegrationsInput {
@@ -1797,6 +1801,7 @@ extension ObservabilityAdmin.ListDatasetIntegrationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListResourceTelemetryForOrganizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListResourceTelemetryForOrganizationInput {
@@ -1812,6 +1817,7 @@ extension ObservabilityAdmin.ListResourceTelemetryForOrganizationInput: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListResourceTelemetryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListResourceTelemetryInput {
@@ -1826,6 +1832,7 @@ extension ObservabilityAdmin.ListResourceTelemetryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListS3TableIntegrationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListS3TableIntegrationsInput {
@@ -1836,6 +1843,7 @@ extension ObservabilityAdmin.ListS3TableIntegrationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListTelemetryPipelinesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListTelemetryPipelinesInput {
@@ -1846,6 +1854,7 @@ extension ObservabilityAdmin.ListTelemetryPipelinesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListTelemetryRulesForOrganizationInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListTelemetryRulesForOrganizationInput {
@@ -1859,6 +1868,7 @@ extension ObservabilityAdmin.ListTelemetryRulesForOrganizationInput: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ObservabilityAdmin.ListTelemetryRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListTelemetryRulesInput {

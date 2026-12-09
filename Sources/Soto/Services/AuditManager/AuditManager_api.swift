@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AuditManager service.
 ///
 /// Welcome to the Audit Manager API reference. This guide is for developers who need detailed information about the Audit Manager API operations, data types, and errors.  Audit Manager is a service that provides automated evidence collection so that you can continually audit your Amazon Web Services usage. You can use it to assess the effectiveness of your controls, manage risk, and simplify compliance. Audit Manager provides prebuilt frameworks that structure and automate assessments for a given compliance standard. Frameworks include a prebuilt collection of controls with descriptions and testing procedures. These controls are grouped according to the requirements of the specified compliance standard or regulation. You can also customize frameworks and controls to support internal audits with specific requirements.  Use the following links to get started with the Audit Manager API:    Actions: An alphabetical list of all Audit Manager API operations.    Data types: An alphabetical list of all Audit Manager data types.    Common parameters: Parameters that all operations can use.    Common errors: Client and server errors that all operations can return.   If you're new to Audit Manager, we recommend that you review the  Audit Manager User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AuditManager: AWSService {
     // MARK: Member variables
 
@@ -2176,6 +2177,7 @@ public struct AuditManager: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2187,7 +2189,7 @@ extension AuditManager {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager {
     /// Return PaginatorSequence for operation ``getChangeLogs(_:logger:)``.
     ///
@@ -2794,6 +2796,7 @@ extension AuditManager {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.GetChangeLogsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.GetChangeLogsRequest {
@@ -2807,6 +2810,7 @@ extension AuditManager.GetChangeLogsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.GetDelegationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.GetDelegationsRequest {
@@ -2817,6 +2821,7 @@ extension AuditManager.GetDelegationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.GetEvidenceByEvidenceFolderRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.GetEvidenceByEvidenceFolderRequest {
@@ -2830,6 +2835,7 @@ extension AuditManager.GetEvidenceByEvidenceFolderRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.GetEvidenceFoldersByAssessmentControlRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.GetEvidenceFoldersByAssessmentControlRequest {
@@ -2843,6 +2849,7 @@ extension AuditManager.GetEvidenceFoldersByAssessmentControlRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.GetEvidenceFoldersByAssessmentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.GetEvidenceFoldersByAssessmentRequest {
@@ -2854,6 +2861,7 @@ extension AuditManager.GetEvidenceFoldersByAssessmentRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListAssessmentControlInsightsByControlDomainRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListAssessmentControlInsightsByControlDomainRequest {
@@ -2866,6 +2874,7 @@ extension AuditManager.ListAssessmentControlInsightsByControlDomainRequest: AWSP
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListAssessmentFrameworkShareRequestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListAssessmentFrameworkShareRequestsRequest {
@@ -2877,6 +2886,7 @@ extension AuditManager.ListAssessmentFrameworkShareRequestsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListAssessmentFrameworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListAssessmentFrameworksRequest {
@@ -2888,6 +2898,7 @@ extension AuditManager.ListAssessmentFrameworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListAssessmentReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListAssessmentReportsRequest {
@@ -2898,6 +2909,7 @@ extension AuditManager.ListAssessmentReportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListAssessmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListAssessmentsRequest {
@@ -2909,6 +2921,7 @@ extension AuditManager.ListAssessmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListControlDomainInsightsByAssessmentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListControlDomainInsightsByAssessmentRequest {
@@ -2920,6 +2933,7 @@ extension AuditManager.ListControlDomainInsightsByAssessmentRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListControlDomainInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListControlDomainInsightsRequest {
@@ -2930,6 +2944,7 @@ extension AuditManager.ListControlDomainInsightsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListControlInsightsByControlDomainRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListControlInsightsByControlDomainRequest {
@@ -2941,6 +2956,7 @@ extension AuditManager.ListControlInsightsByControlDomainRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListControlsRequest {
@@ -2953,6 +2969,7 @@ extension AuditManager.ListControlsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListKeywordsForDataSourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListKeywordsForDataSourceRequest {
@@ -2964,6 +2981,7 @@ extension AuditManager.ListKeywordsForDataSourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AuditManager.ListNotificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AuditManager.ListNotificationsRequest {

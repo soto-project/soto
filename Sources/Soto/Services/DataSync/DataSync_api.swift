@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DataSync service.
 ///
 /// DataSync In addition to the Amazon Web Services Management Console and Amazon Web Services Command Line Interface, you can use the DataSync API to configure and manage DataSync with the Amazon Web Services SDKs. DataSync is an online data movement service that simplifies data migration and helps you quickly, easily, and securely transfer your file or object data to, from, and between Amazon Web Services storage services. This API interface reference includes documentation for using DataSync programmatically. For complete information, see the  DataSync User Guide .
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DataSync: AWSService {
     // MARK: Member variables
 
@@ -2296,6 +2297,7 @@ public struct DataSync: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2307,7 +2309,7 @@ extension DataSync {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync {
     /// Return PaginatorSequence for operation ``listAgents(_:logger:)``.
     ///
@@ -2492,6 +2494,7 @@ extension DataSync {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync.ListAgentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataSync.ListAgentsRequest {
@@ -2502,6 +2505,7 @@ extension DataSync.ListAgentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync.ListLocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataSync.ListLocationsRequest {
@@ -2513,6 +2517,7 @@ extension DataSync.ListLocationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataSync.ListTagsForResourceRequest {
@@ -2524,6 +2529,7 @@ extension DataSync.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync.ListTaskExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataSync.ListTaskExecutionsRequest {
@@ -2535,6 +2541,7 @@ extension DataSync.ListTaskExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataSync.ListTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataSync.ListTasksRequest {

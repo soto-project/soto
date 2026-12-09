@@ -16,16 +16,19 @@
 import PackageDescription
 
 let swiftSettings: [SwiftSetting] = [
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault")
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    // Minimum OS versions for the Soto API. Use `@available(Soto 8.0, *)` instead of
+    // repeating the version list.
+    .enableExperimentalFeature("AvailabilityMacro=Soto 8.0:macOS 15, iOS 18, tvOS 18, watchOS 11"),
 ]
 
 let package = Package(
     name: "soto",
     platforms: [
-        .macOS(.v15),
-        .iOS(.v18),
-        .tvOS(.v18),
-        .watchOS(.v11),
+        .macOS(.v13),
+        .iOS(.v16),
+        .tvOS(.v16),
+        .watchOS(.v9),
     ],
     products: [
         .library(name: "SotoACM", targets: ["SotoACM"]),
@@ -3103,32 +3106,6 @@ let package = Package(
                 .product(name: "SotoCore", package: "soto-core"), .product(name: "_NIOFileSystem", package: "swift-nio"), "_SotoSTSGenerated",
             ],
             path: "./Sources/Soto/Extensions/STS",
-            swiftSettings: swiftSettings
-        ),
-
-        .testTarget(
-            name: "IntegrationTests",
-            dependencies: [
-                "SotoACM",
-                "SotoAPIGateway",
-                "SotoApiGatewayV2",
-                "SotoCloudFront",
-                "SotoCloudTrail",
-                "SotoDynamoDB",
-                "SotoEC2",
-                "SotoIAM",
-                "SotoLambda",
-                "SotoRoute53",
-                "SotoS3",
-                "SotoS3Control",
-                "SotoSES",
-                "SotoSNS",
-                "SotoSQS",
-                "SotoSSM",
-                "SotoSTS",
-                "SotoTimestreamWrite",
-            ],
-            path: "IntegrationTests/Tests/IntegrationTests",
             swiftSettings: swiftSettings
         ),
     ]

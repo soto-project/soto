@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent {
     // MARK: Enums
 
@@ -9075,6 +9076,7 @@ extension SecurityAgent {
 // MARK: - Errors
 
 /// Error enum for SecurityAgent
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SecurityAgentErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

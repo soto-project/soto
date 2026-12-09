@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Kafka service.
 ///
 /// The operations for managing an Amazon MSK cluster.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Kafka: AWSService {
     // MARK: Member variables
 
@@ -2376,6 +2377,7 @@ public struct Kafka: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2387,7 +2389,7 @@ extension Kafka {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka {
     /// Return PaginatorSequence for operation ``describeTopicPartitions(_:logger:)``.
     ///
@@ -2908,6 +2910,7 @@ extension Kafka {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.DescribeTopicPartitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.DescribeTopicPartitionsRequest {
@@ -2920,6 +2923,7 @@ extension Kafka.DescribeTopicPartitionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListClientVpcConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListClientVpcConnectionsRequest {
@@ -2931,6 +2935,7 @@ extension Kafka.ListClientVpcConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListClusterOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListClusterOperationsRequest {
@@ -2942,6 +2947,7 @@ extension Kafka.ListClusterOperationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListClusterOperationsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListClusterOperationsV2Request {
@@ -2953,6 +2959,7 @@ extension Kafka.ListClusterOperationsV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListClustersRequest {
@@ -2964,6 +2971,7 @@ extension Kafka.ListClustersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListClustersV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListClustersV2Request {
@@ -2976,6 +2984,7 @@ extension Kafka.ListClustersV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListConfigurationRevisionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListConfigurationRevisionsRequest {
@@ -2987,6 +2996,7 @@ extension Kafka.ListConfigurationRevisionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListConfigurationsRequest {
@@ -2997,6 +3007,7 @@ extension Kafka.ListConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListKafkaVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListKafkaVersionsRequest {
@@ -3007,6 +3018,7 @@ extension Kafka.ListKafkaVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListNodesRequest {
@@ -3018,6 +3030,7 @@ extension Kafka.ListNodesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListReplicatorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListReplicatorsRequest {
@@ -3029,6 +3042,7 @@ extension Kafka.ListReplicatorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListScramSecretsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListScramSecretsRequest {
@@ -3040,6 +3054,7 @@ extension Kafka.ListScramSecretsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListTopicsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListTopicsRequest {
@@ -3052,6 +3067,7 @@ extension Kafka.ListTopicsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kafka.ListVpcConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kafka.ListVpcConnectionsRequest {

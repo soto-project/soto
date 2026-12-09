@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SageMakerGeospatial service.
 ///
 /// Provides APIs for creating and managing SageMaker geospatial resources.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerGeospatial: AWSService {
     // MARK: Member variables
 
@@ -796,6 +797,7 @@ public struct SageMakerGeospatial: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerGeospatial {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -807,7 +809,7 @@ extension SageMakerGeospatial {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerGeospatial {
     /// Return PaginatorSequence for operation ``listEarthObservationJobs(_:logger:)``.
     ///
@@ -967,6 +969,7 @@ extension SageMakerGeospatial {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerGeospatial.ListEarthObservationJobInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMakerGeospatial.ListEarthObservationJobInput {
@@ -980,6 +983,7 @@ extension SageMakerGeospatial.ListEarthObservationJobInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerGeospatial.ListRasterDataCollectionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMakerGeospatial.ListRasterDataCollectionsInput {
@@ -990,6 +994,7 @@ extension SageMakerGeospatial.ListRasterDataCollectionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerGeospatial.ListVectorEnrichmentJobInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMakerGeospatial.ListVectorEnrichmentJobInput {
@@ -1003,6 +1008,7 @@ extension SageMakerGeospatial.ListVectorEnrichmentJobInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerGeospatial.SearchRasterDataCollectionInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMakerGeospatial.SearchRasterDataCollectionInput {

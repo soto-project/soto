@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Billingconductor service.
 ///
 /// Billing Conductor is a fully managed service that you can use to customize a pro forma version of your billing data each month, to accurately show or chargeback your end customers. Billing Conductor doesn't change the way you're billed by Amazon Web Services each month by design. Instead, it provides you with a mechanism to configure, generate, and display rates to certain customers over a given billing period. You can also analyze the difference between the rates you apply to your accounting groupings relative to your actual rates from Amazon Web Services. As a result of your Billing Conductor configuration, the payer account can also see the custom rate applied on the billing details page of the Billing console, or configure a cost and usage report per billing group. This documentation shows how you can configure Billing Conductor by using its API. For more information about using the Billing Conductor user interface, see the  Billing Conductor User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Billingconductor: AWSService {
     // MARK: Member variables
 
@@ -1388,6 +1389,7 @@ public struct Billingconductor: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1399,7 +1401,7 @@ extension Billingconductor {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor {
     /// Return PaginatorSequence for operation ``getBillingGroupCostReport(_:logger:)``.
     ///
@@ -1845,6 +1847,7 @@ extension Billingconductor {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.GetBillingGroupCostReportInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.GetBillingGroupCostReportInput {
@@ -1858,6 +1861,7 @@ extension Billingconductor.GetBillingGroupCostReportInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListAccountAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListAccountAssociationsInput {
@@ -1869,6 +1873,7 @@ extension Billingconductor.ListAccountAssociationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListBillingGroupCostReportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListBillingGroupCostReportsInput {
@@ -1881,6 +1886,7 @@ extension Billingconductor.ListBillingGroupCostReportsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListBillingGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListBillingGroupsInput {
@@ -1893,6 +1899,7 @@ extension Billingconductor.ListBillingGroupsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListCustomLineItemVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListCustomLineItemVersionsInput {
@@ -1905,6 +1912,7 @@ extension Billingconductor.ListCustomLineItemVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListCustomLineItemsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListCustomLineItemsInput {
@@ -1917,6 +1925,7 @@ extension Billingconductor.ListCustomLineItemsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListPricingPlansAssociatedWithPricingRuleInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListPricingPlansAssociatedWithPricingRuleInput {
@@ -1929,6 +1938,7 @@ extension Billingconductor.ListPricingPlansAssociatedWithPricingRuleInput: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListPricingPlansInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListPricingPlansInput {
@@ -1941,6 +1951,7 @@ extension Billingconductor.ListPricingPlansInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListPricingRulesAssociatedToPricingPlanInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListPricingRulesAssociatedToPricingPlanInput {
@@ -1953,6 +1964,7 @@ extension Billingconductor.ListPricingRulesAssociatedToPricingPlanInput: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListPricingRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListPricingRulesInput {
@@ -1965,6 +1977,7 @@ extension Billingconductor.ListPricingRulesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billingconductor.ListResourcesAssociatedToCustomLineItemInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billingconductor.ListResourcesAssociatedToCustomLineItemInput {

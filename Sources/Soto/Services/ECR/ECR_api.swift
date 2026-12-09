@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ECR service.
 ///
 /// Amazon Elastic Container Registry Amazon Elastic Container Registry (Amazon ECR) is a managed container image registry service. Customers can use the familiar Docker CLI, or their preferred client, to push, pull, and manage images. Amazon ECR provides a secure, scalable, and reliable registry for your Docker or Open Container Initiative (OCI) images. Amazon ECR supports private repositories with resource-based permissions using IAM so that specific users or Amazon EC2 instances can access repositories and images. Amazon ECR has service endpoints in each supported Region. For more information, see Amazon ECR endpoints in the Amazon Web Services General Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ECR: AWSService {
     // MARK: Member variables
 
@@ -2168,6 +2169,7 @@ public struct ECR: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2179,7 +2181,7 @@ extension ECR {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR {
     /// Return PaginatorSequence for operation ``describeImageScanFindings(_:logger:)``.
     ///
@@ -2477,6 +2479,7 @@ extension ECR {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.DescribeImageScanFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.DescribeImageScanFindingsRequest {
@@ -2490,6 +2493,7 @@ extension ECR.DescribeImageScanFindingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.DescribeImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.DescribeImagesRequest {
@@ -2504,6 +2508,7 @@ extension ECR.DescribeImagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.DescribePullThroughCacheRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.DescribePullThroughCacheRulesRequest {
@@ -2516,6 +2521,7 @@ extension ECR.DescribePullThroughCacheRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.DescribeRepositoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.DescribeRepositoriesRequest {
@@ -2528,6 +2534,7 @@ extension ECR.DescribeRepositoriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.DescribeRepositoryCreationTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.DescribeRepositoryCreationTemplatesRequest {
@@ -2539,6 +2546,7 @@ extension ECR.DescribeRepositoryCreationTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.GetLifecyclePolicyPreviewRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.GetLifecyclePolicyPreviewRequest {
@@ -2553,6 +2561,7 @@ extension ECR.GetLifecyclePolicyPreviewRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR.ListImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECR.ListImagesRequest {
@@ -2568,7 +2577,7 @@ extension ECR.ListImagesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECR {
     /// Waiter for operation ``describeImageScanFindings(_:logger:)``.
     ///

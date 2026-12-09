@@ -45,6 +45,7 @@ import Foundation
 /// 			Forwards DNS Queries from Your VPCs to Your Network in the Amazon Route 53 Developer Guide. Like Amazon VPC, Resolver is Regional. In each Region where you have VPCs, you can choose
 /// 			whether to forward queries from your VPCs to your network (outbound queries), from your
 /// 			network to your VPCs (inbound queries), or both.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53Resolver: AWSService {
     // MARK: Member variables
 
@@ -2826,6 +2827,7 @@ public struct Route53Resolver: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2837,7 +2839,7 @@ extension Route53Resolver {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver {
     /// Return PaginatorSequence for operation ``listFirewallConfigs(_:logger:)``.
     ///
@@ -3484,6 +3486,7 @@ extension Route53Resolver {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallConfigsRequest {
@@ -3494,6 +3497,7 @@ extension Route53Resolver.ListFirewallConfigsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallDomainListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallDomainListsRequest {
@@ -3504,6 +3508,7 @@ extension Route53Resolver.ListFirewallDomainListsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallDomainsRequest {
@@ -3515,6 +3520,7 @@ extension Route53Resolver.ListFirewallDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallRuleGroupAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallRuleGroupAssociationsRequest {
@@ -3529,6 +3535,7 @@ extension Route53Resolver.ListFirewallRuleGroupAssociationsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallRuleGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallRuleGroupsRequest {
@@ -3539,6 +3546,7 @@ extension Route53Resolver.ListFirewallRuleGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallRuleTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallRuleTypesRequest {
@@ -3550,6 +3558,7 @@ extension Route53Resolver.ListFirewallRuleTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListFirewallRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallRulesRequest {
@@ -3563,6 +3572,7 @@ extension Route53Resolver.ListFirewallRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListOutpostResolversRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListOutpostResolversRequest {
@@ -3574,6 +3584,7 @@ extension Route53Resolver.ListOutpostResolversRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverConfigsRequest {
@@ -3584,6 +3595,7 @@ extension Route53Resolver.ListResolverConfigsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverDnssecConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverDnssecConfigsRequest {
@@ -3595,6 +3607,7 @@ extension Route53Resolver.ListResolverDnssecConfigsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverEndpointIpAddressesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverEndpointIpAddressesRequest {
@@ -3606,6 +3619,7 @@ extension Route53Resolver.ListResolverEndpointIpAddressesRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverEndpointsRequest {
@@ -3617,6 +3631,7 @@ extension Route53Resolver.ListResolverEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverQueryLogConfigAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverQueryLogConfigAssociationsRequest {
@@ -3630,6 +3645,7 @@ extension Route53Resolver.ListResolverQueryLogConfigAssociationsRequest: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverQueryLogConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverQueryLogConfigsRequest {
@@ -3643,6 +3659,7 @@ extension Route53Resolver.ListResolverQueryLogConfigsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverRuleAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverRuleAssociationsRequest {
@@ -3654,6 +3671,7 @@ extension Route53Resolver.ListResolverRuleAssociationsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListResolverRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListResolverRulesRequest {
@@ -3665,6 +3683,7 @@ extension Route53Resolver.ListResolverRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Resolver.ListTagsForResourceRequest {

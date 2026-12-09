@@ -22,6 +22,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
+@available(Soto 8.0, *)
 extension CognitoIdentity {
     struct IdentityCredentialProvider: CredentialProvider {
         let client: AWSClient
@@ -71,6 +72,7 @@ extension CognitoIdentity {
     }
 }
 
+@available(Soto 8.0, *)
 extension CredentialProviderFactory {
     /// Use CognitoIdentity GetId and GetCredentialsForIdentity to provide credentials
     /// - Parameters:

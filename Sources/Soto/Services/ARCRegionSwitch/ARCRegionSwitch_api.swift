@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ARCRegionSwitch service.
 ///
 /// Amazon Application Recovery Controller (ARC) Region switch helps you to quickly and reliably shift traffic away from an impaired Amazon Web Services Region to a healthy Region. With Region switch, you can create plans that define the steps to shift traffic for your application from one Amazon Web Services Region to another. Region switch provides a structured approach to multi-Region failover, helping you to meet your recovery time objectives (RTOs) and maintain business continuity during regional disruptions. For more information, see Region switch in ARC in the Amazon Application Recovery Controller User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ARCRegionSwitch: AWSService {
     // MARK: Member variables
 
@@ -953,6 +954,7 @@ public struct ARCRegionSwitch: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -964,7 +966,7 @@ extension ARCRegionSwitch {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch {
     /// Return PaginatorSequence for operation ``getPlanEvaluationStatus(_:logger:)``.
     ///
@@ -1318,6 +1320,7 @@ extension ARCRegionSwitch {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.GetPlanEvaluationStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.GetPlanEvaluationStatusRequest {
@@ -1329,6 +1332,7 @@ extension ARCRegionSwitch.GetPlanEvaluationStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.GetPlanExecutionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.GetPlanExecutionRequest {
@@ -1341,6 +1345,7 @@ extension ARCRegionSwitch.GetPlanExecutionRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListPlanExecutionEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListPlanExecutionEventsRequest {
@@ -1354,6 +1359,7 @@ extension ARCRegionSwitch.ListPlanExecutionEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListPlanExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListPlanExecutionsRequest {
@@ -1366,6 +1372,7 @@ extension ARCRegionSwitch.ListPlanExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListPlansInRegionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListPlansInRegionRequest {
@@ -1376,6 +1383,7 @@ extension ARCRegionSwitch.ListPlansInRegionRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListPlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListPlansRequest {
@@ -1386,6 +1394,7 @@ extension ARCRegionSwitch.ListPlansRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListRoute53HealthChecksInRegionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListRoute53HealthChecksInRegionRequest {
@@ -1399,6 +1408,7 @@ extension ARCRegionSwitch.ListRoute53HealthChecksInRegionRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListRoute53HealthChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListRoute53HealthChecksRequest {
@@ -1412,6 +1422,7 @@ extension ARCRegionSwitch.ListRoute53HealthChecksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch.ListServiceQuotaWarningsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ARCRegionSwitch.ListServiceQuotaWarningsRequest {
@@ -1425,7 +1436,7 @@ extension ARCRegionSwitch.ListServiceQuotaWarningsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ARCRegionSwitch {
     /// Waiter for operation ``getPlanEvaluationStatus(_:logger:)``.
     ///

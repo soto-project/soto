@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SageMakerRuntimeHTTP2 service.
 ///
 ///  The Amazon SageMaker AI runtime HTTP/2 API.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerRuntimeHTTP2: AWSService {
     // MARK: Member variables
 
@@ -203,6 +204,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerRuntimeHTTP2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

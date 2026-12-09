@@ -30,6 +30,7 @@ import Foundation
 ///
 /// AWS Data Pipeline configures and manages a data-driven workflow called a pipeline. AWS Data Pipeline  handles the details of scheduling and ensuring that data dependencies are met so that your application  can focus on processing the data.
 ///  AWS Data Pipeline provides a JAR implementation of a task runner called AWS Data Pipeline Task Runner.  AWS Data Pipeline Task Runner provides logic for common data management scenarios, such as performing  database queries and running data analysis using Amazon Elastic MapReduce (Amazon EMR). You can use  AWS Data Pipeline Task Runner as your task runner, or you can write your own task runner to provide  custom data management.  AWS Data Pipeline implements two main sets of functionality. Use the first set to create a pipeline  and define data sources, schedules, dependencies, and the transforms to be performed on the data.  Use the second set in your task runner application to receive the next task ready for processing.  The logic for performing the task, such as querying the data, running data analysis, or converting  the data from one format to another, is contained within the task runner. The task runner performs  the task assigned to it by the web service, reporting progress to the web service as it does so.  When the task is done, the task runner reports the final success or failure of the task to the web service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DataPipeline: AWSService {
     // MARK: Member variables
 
@@ -1327,6 +1328,7 @@ public struct DataPipeline: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataPipeline {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1338,7 +1340,7 @@ extension DataPipeline {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataPipeline {
     /// Return PaginatorSequence for operation ``describeObjects(_:logger:)``.
     ///
@@ -1455,6 +1457,7 @@ extension DataPipeline {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataPipeline.DescribeObjectsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataPipeline.DescribeObjectsInput {
@@ -1467,6 +1470,7 @@ extension DataPipeline.DescribeObjectsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataPipeline.ListPipelinesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataPipeline.ListPipelinesInput {
@@ -1476,6 +1480,7 @@ extension DataPipeline.ListPipelinesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataPipeline.QueryObjectsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataPipeline.QueryObjectsInput {

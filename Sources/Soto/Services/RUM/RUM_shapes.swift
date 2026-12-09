@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RUM {
     // MARK: Enums
 
@@ -1716,6 +1717,7 @@ extension RUM {
 // MARK: - Errors
 
 /// Error enum for RUM
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RUMErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

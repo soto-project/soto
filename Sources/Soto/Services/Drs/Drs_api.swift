@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Drs service.
 ///
 /// AWS Elastic Disaster Recovery Service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Drs: AWSService {
     // MARK: Member variables
 
@@ -2605,6 +2606,7 @@ public struct Drs: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2616,7 +2618,7 @@ extension Drs {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs {
     /// Return PaginatorSequence for operation ``describeJobLogItems(_:logger:)``.
     ///
@@ -3183,6 +3185,7 @@ extension Drs {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeJobLogItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeJobLogItemsRequest {
@@ -3194,6 +3197,7 @@ extension Drs.DescribeJobLogItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeJobsRequest {
@@ -3205,6 +3209,7 @@ extension Drs.DescribeJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeLaunchConfigurationTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeLaunchConfigurationTemplatesRequest {
@@ -3216,6 +3221,7 @@ extension Drs.DescribeLaunchConfigurationTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeRecoveryInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeRecoveryInstancesRequest {
@@ -3227,6 +3233,7 @@ extension Drs.DescribeRecoveryInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeRecoverySnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeRecoverySnapshotsRequest {
@@ -3240,6 +3247,7 @@ extension Drs.DescribeRecoverySnapshotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeReplicationConfigurationTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeReplicationConfigurationTemplatesRequest {
@@ -3251,6 +3259,7 @@ extension Drs.DescribeReplicationConfigurationTemplatesRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeSourceNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeSourceNetworksRequest {
@@ -3262,6 +3271,7 @@ extension Drs.DescribeSourceNetworksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.DescribeSourceServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.DescribeSourceServersRequest {
@@ -3273,6 +3283,7 @@ extension Drs.DescribeSourceServersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListExtensibleSourceServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListExtensibleSourceServersRequest {
@@ -3284,6 +3295,7 @@ extension Drs.ListExtensibleSourceServersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListLaunchActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListLaunchActionsRequest {
@@ -3296,6 +3308,7 @@ extension Drs.ListLaunchActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListRecoveryPlanExecutionStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListRecoveryPlanExecutionStepsRequest {
@@ -3308,6 +3321,7 @@ extension Drs.ListRecoveryPlanExecutionStepsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListRecoveryPlanExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListRecoveryPlanExecutionsRequest {
@@ -3320,6 +3334,7 @@ extension Drs.ListRecoveryPlanExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListRecoveryPlanStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListRecoveryPlanStepsRequest {
@@ -3331,6 +3346,7 @@ extension Drs.ListRecoveryPlanStepsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListRecoveryPlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListRecoveryPlansRequest {
@@ -3341,6 +3357,7 @@ extension Drs.ListRecoveryPlansRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Drs.ListStagingAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Drs.ListStagingAccountsRequest {

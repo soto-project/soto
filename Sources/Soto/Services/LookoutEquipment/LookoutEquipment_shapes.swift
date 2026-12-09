@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment {
     // MARK: Enums
 
@@ -4275,6 +4276,7 @@ extension LookoutEquipment {
 // MARK: - Errors
 
 /// Error enum for LookoutEquipment
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LookoutEquipmentErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

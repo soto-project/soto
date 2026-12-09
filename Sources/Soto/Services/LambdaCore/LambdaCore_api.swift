@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LambdaCore service.
 ///
 /// AWS Lambda Core is a set of APIs for managing shared infrastructure resources used by AWS Lambda. The Lambda Core API provides operations for creating and managing network connectors that enable Lambda MicroVMs to access resources in your Amazon Virtual Private Cloud (Amazon VPC). Network connectors provision elastic network interfaces (ENIs) in your VPC subnets, providing a managed network path from Lambda compute environments to private resources such as Amazon RDS databases, Amazon ElastiCache clusters, and internal APIs. You create a network connector once and attach it to one or more Lambda MicroVMs at run time.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LambdaCore: AWSService {
     // MARK: Member variables
 
@@ -337,6 +338,7 @@ public struct LambdaCore: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaCore {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -348,7 +350,7 @@ extension LambdaCore {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaCore {
     /// Return PaginatorSequence for operation ``listNetworkConnectors(_:logger:)``.
     ///
@@ -388,6 +390,7 @@ extension LambdaCore {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LambdaCore.ListNetworkConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LambdaCore.ListNetworkConnectorsRequest {

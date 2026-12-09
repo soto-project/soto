@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Synthetics service.
 ///
 /// Amazon CloudWatch Synthetics You can use Amazon CloudWatch Synthetics to continually monitor your services. You can create and manage canaries, which are modular, lightweight scripts  that monitor your endpoints and APIs from the outside-in. You can set up your canaries to run 24 hours a day, once per minute. The canaries help you check the availability and latency of your web services and troubleshoot anomalies by investigating load time data, screenshots of the UI, logs, and metrics. The canaries seamlessly integrate with CloudWatch ServiceLens to help you trace the causes of impacted nodes in your applications. For more information, see Using ServiceLens to Monitor the Health of Your Applications in the Amazon CloudWatch User Guide. Before you create and manage canaries, be aware of the security considerations. For more information, see Security Considerations for Synthetics Canaries.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Synthetics: AWSService {
     // MARK: Member variables
 
@@ -1022,6 +1023,7 @@ public struct Synthetics: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1033,7 +1035,7 @@ extension Synthetics {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics {
     /// Return PaginatorSequence for operation ``describeCanaries(_:logger:)``.
     ///
@@ -1298,6 +1300,7 @@ extension Synthetics {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.DescribeCanariesLastRunRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.DescribeCanariesLastRunRequest {
@@ -1310,6 +1313,7 @@ extension Synthetics.DescribeCanariesLastRunRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.DescribeCanariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.DescribeCanariesRequest {
@@ -1321,6 +1325,7 @@ extension Synthetics.DescribeCanariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.DescribeRuntimeVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.DescribeRuntimeVersionsRequest {
@@ -1331,6 +1336,7 @@ extension Synthetics.DescribeRuntimeVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.GetCanaryRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.GetCanaryRunsRequest {
@@ -1344,6 +1350,7 @@ extension Synthetics.GetCanaryRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.ListAssociatedGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.ListAssociatedGroupsRequest {
@@ -1355,6 +1362,7 @@ extension Synthetics.ListAssociatedGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.ListGroupResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.ListGroupResourcesRequest {
@@ -1366,6 +1374,7 @@ extension Synthetics.ListGroupResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Synthetics.ListGroupsRequest {

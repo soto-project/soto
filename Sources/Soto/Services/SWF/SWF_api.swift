@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SWF service.
 ///
 /// Amazon Simple Workflow Service The Amazon Simple Workflow Service (Amazon SWF) makes it easy to build applications that use Amazon's cloud to coordinate work across distributed components. In Amazon SWF, a task represents a logical unit of work that is performed by a component of your workflow. Coordinating tasks in a workflow involves managing intertask dependencies, scheduling, and  concurrency in accordance with the logical flow of the application. Amazon SWF gives you full control over implementing tasks and coordinating them without worrying about underlying complexities such as tracking their progress and maintaining their state. This documentation serves as reference only. For a broader overview of the Amazon SWF programming model, see the  Amazon SWF Developer Guide .
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SWF: AWSService {
     // MARK: Member variables
 
@@ -1614,6 +1615,7 @@ public struct SWF: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1625,7 +1627,7 @@ extension SWF {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF {
     /// Return PaginatorSequence for operation ``getWorkflowExecutionHistory(_:logger:)``.
     ///
@@ -1962,6 +1964,7 @@ extension SWF {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.GetWorkflowExecutionHistoryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.GetWorkflowExecutionHistoryInput {
@@ -1975,6 +1978,7 @@ extension SWF.GetWorkflowExecutionHistoryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.ListActivityTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.ListActivityTypesInput {
@@ -1989,6 +1993,7 @@ extension SWF.ListActivityTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.ListClosedWorkflowExecutionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.ListClosedWorkflowExecutionsInput {
@@ -2007,6 +2012,7 @@ extension SWF.ListClosedWorkflowExecutionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.ListDomainsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.ListDomainsInput {
@@ -2019,6 +2025,7 @@ extension SWF.ListDomainsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.ListOpenWorkflowExecutionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.ListOpenWorkflowExecutionsInput {
@@ -2035,6 +2042,7 @@ extension SWF.ListOpenWorkflowExecutionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.ListWorkflowTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.ListWorkflowTypesInput {
@@ -2049,6 +2057,7 @@ extension SWF.ListWorkflowTypesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SWF.PollForDecisionTaskInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SWF.PollForDecisionTaskInput {

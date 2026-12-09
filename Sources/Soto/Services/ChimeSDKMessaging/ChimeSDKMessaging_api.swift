@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ChimeSDKMessaging service.
 ///
 /// The Amazon Chime SDK messaging APIs in this section allow software developers to send and receive messages in custom messaging applications. These APIs depend on the frameworks provided by the Amazon Chime SDK identity APIs. For more information about the messaging APIs, see Amazon Chime SDK messaging.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChimeSDKMessaging: AWSService {
     // MARK: Member variables
 
@@ -2019,6 +2020,7 @@ public struct ChimeSDKMessaging: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2030,7 +2032,7 @@ extension ChimeSDKMessaging {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging {
     /// Return PaginatorSequence for operation ``listChannelBans(_:logger:)``.
     ///
@@ -2488,6 +2490,7 @@ extension ChimeSDKMessaging {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelBansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelBansRequest {
@@ -2500,6 +2503,7 @@ extension ChimeSDKMessaging.ListChannelBansRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelFlowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelFlowsRequest {
@@ -2511,6 +2515,7 @@ extension ChimeSDKMessaging.ListChannelFlowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelMembershipsForAppInstanceUserRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelMembershipsForAppInstanceUserRequest {
@@ -2523,6 +2528,7 @@ extension ChimeSDKMessaging.ListChannelMembershipsForAppInstanceUserRequest: AWS
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelMembershipsRequest {
@@ -2537,6 +2543,7 @@ extension ChimeSDKMessaging.ListChannelMembershipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelMessagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelMessagesRequest {
@@ -2553,6 +2560,7 @@ extension ChimeSDKMessaging.ListChannelMessagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelModeratorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelModeratorsRequest {
@@ -2565,6 +2573,7 @@ extension ChimeSDKMessaging.ListChannelModeratorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelsAssociatedWithChannelFlowRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelsAssociatedWithChannelFlowRequest {
@@ -2576,6 +2585,7 @@ extension ChimeSDKMessaging.ListChannelsAssociatedWithChannelFlowRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelsModeratedByAppInstanceUserRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelsModeratedByAppInstanceUserRequest {
@@ -2588,6 +2598,7 @@ extension ChimeSDKMessaging.ListChannelsModeratedByAppInstanceUserRequest: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListChannelsRequest {
@@ -2601,6 +2612,7 @@ extension ChimeSDKMessaging.ListChannelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.ListSubChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.ListSubChannelsRequest {
@@ -2613,6 +2625,7 @@ extension ChimeSDKMessaging.ListSubChannelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMessaging.SearchChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMessaging.SearchChannelsRequest {

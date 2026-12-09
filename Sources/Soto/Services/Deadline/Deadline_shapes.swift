@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Deadline {
     // MARK: Enums
 
@@ -14196,6 +14197,7 @@ extension Deadline {
 // MARK: - Errors
 
 /// Error enum for Deadline
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DeadlineErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

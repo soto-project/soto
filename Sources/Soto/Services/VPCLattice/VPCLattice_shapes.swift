@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VPCLattice {
     // MARK: Enums
 
@@ -7048,6 +7049,7 @@ extension VPCLattice {
 // MARK: - Errors
 
 /// Error enum for VPCLattice
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct VPCLatticeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -30,6 +30,7 @@ import Foundation
 ///
 /// AWS Sign-In manages authentication for AWS services. This service provides
 /// secure authentication flows for accessing AWS resources from the console and developer tools.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Signin: AWSService {
     // MARK: Member variables
 
@@ -531,6 +532,7 @@ public struct Signin: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signin {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -542,7 +544,7 @@ extension Signin {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signin {
     /// Return PaginatorSequence for operation ``listResourcePermissionStatements(_:logger:)``.
     ///
@@ -579,6 +581,7 @@ extension Signin {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signin.ListResourcePermissionStatementsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Signin.ListResourcePermissionStatementsInput {

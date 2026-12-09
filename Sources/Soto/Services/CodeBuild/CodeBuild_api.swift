@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CodeBuild service.
 ///
 /// CodeBuild CodeBuild is a fully managed build service in the cloud. CodeBuild compiles your source code, runs unit tests, and produces artifacts that are ready to deploy. CodeBuild eliminates the need to provision, manage, and scale your own build servers. It provides prepackaged build environments for the most popular programming languages and build tools, such as Apache Maven, Gradle, and more. You can also fully customize build environments in CodeBuild to use your own build tools. CodeBuild scales automatically to meet peak build requests. You pay only for the build time you consume. For more information about CodeBuild, see the  CodeBuild User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeBuild: AWSService {
     // MARK: Member variables
 
@@ -2431,6 +2432,7 @@ public struct CodeBuild: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2442,7 +2444,7 @@ extension CodeBuild {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild {
     /// Return PaginatorSequence for operation ``describeCodeCoverages(_:logger:)``.
     ///
@@ -3085,6 +3087,7 @@ extension CodeBuild {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.DescribeCodeCoveragesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.DescribeCodeCoveragesInput {
@@ -3100,6 +3103,7 @@ extension CodeBuild.DescribeCodeCoveragesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.DescribeTestCasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.DescribeTestCasesInput {
@@ -3112,6 +3116,7 @@ extension CodeBuild.DescribeTestCasesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListBuildBatchesForProjectInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListBuildBatchesForProjectInput {
@@ -3125,6 +3130,7 @@ extension CodeBuild.ListBuildBatchesForProjectInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListBuildBatchesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListBuildBatchesInput {
@@ -3137,6 +3143,7 @@ extension CodeBuild.ListBuildBatchesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListBuildsForProjectInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListBuildsForProjectInput {
@@ -3148,6 +3155,7 @@ extension CodeBuild.ListBuildsForProjectInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListBuildsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListBuildsInput {
@@ -3158,6 +3166,7 @@ extension CodeBuild.ListBuildsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListCommandExecutionsForSandboxInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListCommandExecutionsForSandboxInput {
@@ -3170,6 +3179,7 @@ extension CodeBuild.ListCommandExecutionsForSandboxInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListFleetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListFleetsInput {
@@ -3182,6 +3192,7 @@ extension CodeBuild.ListFleetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListProjectsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListProjectsInput {
@@ -3193,6 +3204,7 @@ extension CodeBuild.ListProjectsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListReportGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListReportGroupsInput {
@@ -3205,6 +3217,7 @@ extension CodeBuild.ListReportGroupsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListReportsForReportGroupInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListReportsForReportGroupInput {
@@ -3218,6 +3231,7 @@ extension CodeBuild.ListReportsForReportGroupInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListReportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListReportsInput {
@@ -3230,6 +3244,7 @@ extension CodeBuild.ListReportsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListSandboxesForProjectInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListSandboxesForProjectInput {
@@ -3242,6 +3257,7 @@ extension CodeBuild.ListSandboxesForProjectInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListSandboxesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListSandboxesInput {
@@ -3253,6 +3269,7 @@ extension CodeBuild.ListSandboxesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListSharedProjectsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListSharedProjectsInput {
@@ -3265,6 +3282,7 @@ extension CodeBuild.ListSharedProjectsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeBuild.ListSharedReportGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeBuild.ListSharedReportGroupsInput {

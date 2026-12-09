@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Resiliencehubv2 service.
 ///
 /// The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of your critical applications. It helps Site Reliability Engineers (SREs) and development teams proactively reason about resilience at scale — identifying failure modes, discovering hidden dependencies, and report on progress across the enterprise.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Resiliencehubv2: AWSService {
     // MARK: Member variables
 
@@ -2873,6 +2874,7 @@ public struct Resiliencehubv2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2884,7 +2886,7 @@ extension Resiliencehubv2 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2 {
     /// Return PaginatorSequence for operation ``listAssertions(_:logger:)``.
     ///
@@ -3910,6 +3912,7 @@ extension Resiliencehubv2 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListAssertionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListAssertionsRequest {
@@ -3922,6 +3925,7 @@ extension Resiliencehubv2.ListAssertionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListDependenciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListDependenciesRequest {
@@ -3936,6 +3940,7 @@ extension Resiliencehubv2.ListDependenciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListFailureModeAssessmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListFailureModeAssessmentsRequest {
@@ -3952,6 +3957,7 @@ extension Resiliencehubv2.ListFailureModeAssessmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListFailureModeFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListFailureModeFindingsRequest {
@@ -3966,6 +3972,7 @@ extension Resiliencehubv2.ListFailureModeFindingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListInputSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListInputSourcesRequest {
@@ -3978,6 +3985,7 @@ extension Resiliencehubv2.ListInputSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListPoliciesRequest {
@@ -3989,6 +3997,7 @@ extension Resiliencehubv2.ListPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListPolicyEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListPolicyEventsRequest {
@@ -4003,6 +4012,7 @@ extension Resiliencehubv2.ListPolicyEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListReportsRequest {
@@ -4016,6 +4026,7 @@ extension Resiliencehubv2.ListReportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListResolvedTestRunTargetResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListResolvedTestRunTargetResourcesRequest {
@@ -4028,6 +4039,7 @@ extension Resiliencehubv2.ListResolvedTestRunTargetResourcesRequest: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListResourcesRequest {
@@ -4043,6 +4055,7 @@ extension Resiliencehubv2.ListResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListServiceEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceEventsRequest {
@@ -4057,6 +4070,7 @@ extension Resiliencehubv2.ListServiceEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListServiceFunctionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceFunctionsRequest {
@@ -4068,6 +4082,7 @@ extension Resiliencehubv2.ListServiceFunctionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListServiceTopologyEdgesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceTopologyEdgesRequest {
@@ -4079,6 +4094,7 @@ extension Resiliencehubv2.ListServiceTopologyEdgesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServicesRequest {
@@ -4095,6 +4111,7 @@ extension Resiliencehubv2.ListServicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListSystemEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListSystemEventsRequest {
@@ -4109,6 +4126,7 @@ extension Resiliencehubv2.ListSystemEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListSystemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListSystemsRequest {
@@ -4120,6 +4138,7 @@ extension Resiliencehubv2.ListSystemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestRunDependenciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestRunDependenciesRequest {
@@ -4132,6 +4151,7 @@ extension Resiliencehubv2.ListTestRunDependenciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestRunEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestRunEventsRequest {
@@ -4146,6 +4166,7 @@ extension Resiliencehubv2.ListTestRunEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestRunSourceEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestRunSourceEventsRequest {
@@ -4159,6 +4180,7 @@ extension Resiliencehubv2.ListTestRunSourceEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestRunSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestRunSourcesRequest {
@@ -4172,6 +4194,7 @@ extension Resiliencehubv2.ListTestRunSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestRunsRequest {
@@ -4184,6 +4207,7 @@ extension Resiliencehubv2.ListTestRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestSourcesRequest {
@@ -4197,6 +4221,7 @@ extension Resiliencehubv2.ListTestSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListTestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestsRequest {
@@ -4208,6 +4233,7 @@ extension Resiliencehubv2.ListTestsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2.ListUserJourneysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListUserJourneysRequest {
@@ -4221,7 +4247,7 @@ extension Resiliencehubv2.ListUserJourneysRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Resiliencehubv2 {
     /// Waiter for operation ``listFailureModeAssessments(_:logger:)``.
     ///

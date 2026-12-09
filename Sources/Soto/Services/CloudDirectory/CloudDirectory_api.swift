@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudDirectory service.
 ///
 /// Amazon Cloud Directory Amazon Cloud Directory is a component of the AWS Directory Service that simplifies the development and management of cloud-scale web, mobile, and IoT applications. This guide describes the Cloud Directory operations that you can call programmatically and includes detailed information on data types and errors. For information about Cloud Directory features, see AWS Directory Service and the Amazon Cloud Directory Developer Guide. Amazon Cloud Directory is no longer open to new customers and will reach end of support on July 24, 2027. For alternatives to Amazon Cloud Directory, explore Amazon DynamoDB and Amazon Neptune. If you need help choosing the right alternative for your use case, or for any other questions, contact AWS Support.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudDirectory: AWSService {
     // MARK: Member variables
 
@@ -2480,6 +2481,7 @@ public struct CloudDirectory: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2491,7 +2493,7 @@ extension CloudDirectory {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory {
     /// Return PaginatorSequence for operation ``listAppliedSchemaArns(_:logger:)``.
     ///
@@ -3260,6 +3262,7 @@ extension CloudDirectory {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListAppliedSchemaArnsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListAppliedSchemaArnsRequest {
@@ -3272,6 +3275,7 @@ extension CloudDirectory.ListAppliedSchemaArnsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListAttachedIndicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListAttachedIndicesRequest {
@@ -3285,6 +3289,7 @@ extension CloudDirectory.ListAttachedIndicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListDevelopmentSchemaArnsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListDevelopmentSchemaArnsRequest {
@@ -3295,6 +3300,7 @@ extension CloudDirectory.ListDevelopmentSchemaArnsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListDirectoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListDirectoriesRequest {
@@ -3306,6 +3312,7 @@ extension CloudDirectory.ListDirectoriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListFacetAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListFacetAttributesRequest {
@@ -3318,6 +3325,7 @@ extension CloudDirectory.ListFacetAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListFacetNamesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListFacetNamesRequest {
@@ -3329,6 +3337,7 @@ extension CloudDirectory.ListFacetNamesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListIndexRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListIndexRequest {
@@ -3343,6 +3352,7 @@ extension CloudDirectory.ListIndexRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListManagedSchemaArnsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListManagedSchemaArnsRequest {
@@ -3354,6 +3364,7 @@ extension CloudDirectory.ListManagedSchemaArnsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListObjectAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListObjectAttributesRequest {
@@ -3368,6 +3379,7 @@ extension CloudDirectory.ListObjectAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListObjectChildrenRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListObjectChildrenRequest {
@@ -3381,6 +3393,7 @@ extension CloudDirectory.ListObjectChildrenRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListObjectParentPathsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListObjectParentPathsRequest {
@@ -3393,6 +3406,7 @@ extension CloudDirectory.ListObjectParentPathsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListObjectParentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListObjectParentsRequest {
@@ -3407,6 +3421,7 @@ extension CloudDirectory.ListObjectParentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListObjectPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListObjectPoliciesRequest {
@@ -3420,6 +3435,7 @@ extension CloudDirectory.ListObjectPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListPolicyAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListPolicyAttachmentsRequest {
@@ -3433,6 +3449,7 @@ extension CloudDirectory.ListPolicyAttachmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListPublishedSchemaArnsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListPublishedSchemaArnsRequest {
@@ -3444,6 +3461,7 @@ extension CloudDirectory.ListPublishedSchemaArnsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListTagsForResourceRequest {
@@ -3455,6 +3473,7 @@ extension CloudDirectory.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListTypedLinkFacetAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListTypedLinkFacetAttributesRequest {
@@ -3467,6 +3486,7 @@ extension CloudDirectory.ListTypedLinkFacetAttributesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.ListTypedLinkFacetNamesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.ListTypedLinkFacetNamesRequest {
@@ -3478,6 +3498,7 @@ extension CloudDirectory.ListTypedLinkFacetNamesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudDirectory.LookupPolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudDirectory.LookupPolicyRequest {

@@ -15,7 +15,7 @@
 import NIOCore
 
 /// An AsyncSequence that reports the amount of ByteBuffer provided via its iterator
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(Soto 8.0, *)
 struct ReportProgressByteBufferAsyncSequence<Base: AsyncSequence>: AsyncSequence where Base.Element == ByteBuffer {
     typealias Element = ByteBuffer
 
@@ -50,10 +50,10 @@ struct ReportProgressByteBufferAsyncSequence<Base: AsyncSequence>: AsyncSequence
     }
 }
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(Soto 8.0, *)
 extension ReportProgressByteBufferAsyncSequence: Sendable where Base: Sendable {}
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(Soto 8.0, *)
 extension AsyncSequence where Element == ByteBuffer {
     /// Return an AsyncSequence that returns ByteBuffers of a fixed size
     /// - Parameter chunkSize: Size of each chunk

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ManagedBlockchainQuery service.
 ///
 /// Amazon Managed Blockchain (AMB) Query provides you with convenient access to multi-blockchain network data, which makes  it easier for you to extract contextual data related to blockchain activity. You can use AMB Query to  read data from public blockchain networks, such as Bitcoin Mainnet and Ethereum Mainnet. You can  also get information such as the current and historical balances of addresses, or you can get a  list of blockchain transactions for a given time period. Additionally, you can get details of a  given transaction, such as transaction events, which you can further analyze or use in business  logic for your applications.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ManagedBlockchainQuery: AWSService {
     // MARK: Member variables
 
@@ -458,6 +459,7 @@ public struct ManagedBlockchainQuery: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -469,7 +471,7 @@ extension ManagedBlockchainQuery {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery {
     /// Return PaginatorSequence for operation ``listAssetContracts(_:logger:)``.
     ///
@@ -696,6 +698,7 @@ extension ManagedBlockchainQuery {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery.ListAssetContractsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchainQuery.ListAssetContractsInput {
@@ -707,6 +710,7 @@ extension ManagedBlockchainQuery.ListAssetContractsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery.ListFilteredTransactionEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchainQuery.ListFilteredTransactionEventsInput {
@@ -723,6 +727,7 @@ extension ManagedBlockchainQuery.ListFilteredTransactionEventsInput: AWSPaginate
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery.ListTokenBalancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchainQuery.ListTokenBalancesInput {
@@ -735,6 +740,7 @@ extension ManagedBlockchainQuery.ListTokenBalancesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery.ListTransactionEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchainQuery.ListTransactionEventsInput {
@@ -748,6 +754,7 @@ extension ManagedBlockchainQuery.ListTransactionEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ManagedBlockchainQuery.ListTransactionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ManagedBlockchainQuery.ListTransactionsInput {

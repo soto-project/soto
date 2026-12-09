@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MediaStore service.
 ///
 /// An AWS Elemental MediaStore container is a namespace that holds folders and objects. You use a container endpoint to create, read, and delete objects.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaStore: AWSService {
     // MARK: Member variables
 
@@ -751,6 +752,7 @@ public struct MediaStore: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaStore {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -762,7 +764,7 @@ extension MediaStore {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaStore {
     /// Return PaginatorSequence for operation ``listContainers(_:logger:)``.
     ///
@@ -799,6 +801,7 @@ extension MediaStore {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaStore.ListContainersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaStore.ListContainersInput {

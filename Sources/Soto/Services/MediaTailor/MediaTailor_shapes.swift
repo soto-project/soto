@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor {
     // MARK: Enums
 
@@ -5304,6 +5305,7 @@ extension MediaTailor {
 // MARK: - Errors
 
 /// Error enum for MediaTailor
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaTailorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

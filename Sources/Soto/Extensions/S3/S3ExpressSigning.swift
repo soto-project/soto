@@ -17,6 +17,7 @@ import Logging
 import SotoCore
 
 /// S3 express credential provider
+@available(Soto 8.0, *)
 struct S3ExpressCredentialProvider: CredentialProvider {
     let s3: S3
     let bucket: String
@@ -63,6 +64,7 @@ struct S3ExpressCredentialProvider: CredentialProvider {
 }
 
 /// Middleware for fixing up request to be in a form S3 express understands
+@available(Soto 8.0, *)
 public struct S3ExpressSigningFixupMiddleware: AWSMiddlewareProtocol {
     public init() {}
 
@@ -83,6 +85,7 @@ public struct S3ExpressSigningFixupMiddleware: AWSMiddlewareProtocol {
     }
 }
 
+@available(Soto 8.0, *)
 extension CredentialProviderFactory {
     /// S3 express credential provider. Use this in conjunction with the S3ExpressSigningFixupMiddleware middleware
     /// to setup S3 express access
@@ -137,6 +140,7 @@ extension CredentialProviderFactory {
     }
 }
 
+@available(Soto 8.0, *)
 extension S3 {
     /// Create AWSClient and S3 service for accessing S3 express one directory bucket
     /// - Parameter bucket: bucket name

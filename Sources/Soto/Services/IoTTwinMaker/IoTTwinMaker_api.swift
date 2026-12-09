@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS IoTTwinMaker service.
 ///
 /// IoT TwinMaker is a service with which you can build operational digital twins of physical systems. IoT TwinMaker overlays measurements and analysis from real-world sensors, cameras, and enterprise applications so you can create data visualizations to monitor your physical factory, building, or industrial plant. You can use this real-world data to monitor operations and diagnose and repair errors.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTTwinMaker: AWSService {
     // MARK: Member variables
 
@@ -1707,6 +1708,7 @@ public struct IoTTwinMaker: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1718,7 +1720,7 @@ extension IoTTwinMaker {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker {
     /// Return PaginatorSequence for operation ``executeQuery(_:logger:)``.
     ///
@@ -2249,6 +2251,7 @@ extension IoTTwinMaker {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ExecuteQueryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ExecuteQueryRequest {
@@ -2261,6 +2264,7 @@ extension IoTTwinMaker.ExecuteQueryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.GetPropertyValueHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.GetPropertyValueHistoryRequest {
@@ -2282,6 +2286,7 @@ extension IoTTwinMaker.GetPropertyValueHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.GetPropertyValueRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.GetPropertyValueRequest {
@@ -2300,6 +2305,7 @@ extension IoTTwinMaker.GetPropertyValueRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListComponentTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListComponentTypesRequest {
@@ -2312,6 +2318,7 @@ extension IoTTwinMaker.ListComponentTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListComponentsRequest {
@@ -2325,6 +2332,7 @@ extension IoTTwinMaker.ListComponentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListEntitiesRequest {
@@ -2337,6 +2345,7 @@ extension IoTTwinMaker.ListEntitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListMetadataTransferJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListMetadataTransferJobsRequest {
@@ -2350,6 +2359,7 @@ extension IoTTwinMaker.ListMetadataTransferJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListPropertiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListPropertiesRequest {
@@ -2364,6 +2374,7 @@ extension IoTTwinMaker.ListPropertiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListScenesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListScenesRequest {
@@ -2375,6 +2386,7 @@ extension IoTTwinMaker.ListScenesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListSyncJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListSyncJobsRequest {
@@ -2386,6 +2398,7 @@ extension IoTTwinMaker.ListSyncJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListSyncResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListSyncResourcesRequest {
@@ -2399,6 +2412,7 @@ extension IoTTwinMaker.ListSyncResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTTwinMaker.ListWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTTwinMaker.ListWorkspacesRequest {

@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TranscribeStreaming {
     // MARK: Enums
 
@@ -2504,6 +2505,7 @@ extension TranscribeStreaming {
 // MARK: - Errors
 
 /// Error enum for TranscribeStreaming
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TranscribeStreamingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

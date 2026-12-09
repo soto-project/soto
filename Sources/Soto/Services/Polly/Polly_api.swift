@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Polly service.
 ///
 /// Amazon Polly is a web service that makes it easy to synthesize speech from text. The Amazon Polly service provides API operations for synthesizing high-quality speech from plain text and Speech Synthesis Markup Language (SSML), along with managing pronunciations lexicons that enable you to get the best results for your application domain.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Polly: AWSService {
     // MARK: Member variables
 
@@ -545,6 +546,7 @@ public struct Polly: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Polly {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -556,7 +558,7 @@ extension Polly {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Polly {
     /// Return PaginatorSequence for operation ``listSpeechSynthesisTasks(_:logger:)``.
     ///
@@ -596,6 +598,7 @@ extension Polly {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Polly.ListSpeechSynthesisTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Polly.ListSpeechSynthesisTasksInput {

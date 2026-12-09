@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Glue service.
 ///
 /// Glue Defines the public endpoint for the Glue service.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Glue: AWSService {
     // MARK: Member variables
 
@@ -11061,6 +11062,7 @@ public struct Glue: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -11072,7 +11074,7 @@ extension Glue {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue {
     /// Return PaginatorSequence for operation ``describeEntity(_:logger:)``.
     ///
@@ -13146,6 +13148,7 @@ extension Glue {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.DescribeEntityRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.DescribeEntityRequest {
@@ -13159,6 +13162,7 @@ extension Glue.DescribeEntityRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetBlueprintRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetBlueprintRunsRequest {
@@ -13170,6 +13174,7 @@ extension Glue.GetBlueprintRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetClassifiersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetClassifiersRequest {
@@ -13180,6 +13185,7 @@ extension Glue.GetClassifiersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetColumnStatisticsTaskRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetColumnStatisticsTaskRunsRequest {
@@ -13192,6 +13198,7 @@ extension Glue.GetColumnStatisticsTaskRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetConnectionsRequest {
@@ -13205,6 +13212,7 @@ extension Glue.GetConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetCrawlerMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetCrawlerMetricsRequest {
@@ -13216,6 +13224,7 @@ extension Glue.GetCrawlerMetricsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetCrawlersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetCrawlersRequest {
@@ -13226,6 +13235,7 @@ extension Glue.GetCrawlersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetDatabasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetDatabasesRequest {
@@ -13239,6 +13249,7 @@ extension Glue.GetDatabasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetDevEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetDevEndpointsRequest {
@@ -13249,6 +13260,7 @@ extension Glue.GetDevEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetJobRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetJobRunsRequest {
@@ -13260,6 +13272,7 @@ extension Glue.GetJobRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetJobsRequest {
@@ -13270,6 +13283,7 @@ extension Glue.GetJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetMLTaskRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetMLTaskRunsRequest {
@@ -13283,6 +13297,7 @@ extension Glue.GetMLTaskRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetMLTransformsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetMLTransformsRequest {
@@ -13295,6 +13310,7 @@ extension Glue.GetMLTransformsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetPartitionIndexesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetPartitionIndexesRequest {
@@ -13307,6 +13323,7 @@ extension Glue.GetPartitionIndexesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetPartitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetPartitionsRequest {
@@ -13326,6 +13343,7 @@ extension Glue.GetPartitionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetResourcePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetResourcePoliciesRequest {
@@ -13336,6 +13354,7 @@ extension Glue.GetResourcePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetSecurityConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetSecurityConfigurationsRequest {
@@ -13346,6 +13365,7 @@ extension Glue.GetSecurityConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetTableVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetTableVersionsRequest {
@@ -13360,6 +13380,7 @@ extension Glue.GetTableVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetTablesRequest {
@@ -13379,6 +13400,7 @@ extension Glue.GetTablesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetTriggersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetTriggersRequest {
@@ -13390,6 +13412,7 @@ extension Glue.GetTriggersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetUnfilteredPartitionsMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetUnfilteredPartitionsMetadataRequest {
@@ -13409,6 +13432,7 @@ extension Glue.GetUnfilteredPartitionsMetadataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetUserDefinedFunctionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetUserDefinedFunctionsRequest {
@@ -13423,6 +13447,7 @@ extension Glue.GetUserDefinedFunctionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.GetWorkflowRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.GetWorkflowRunsRequest {
@@ -13435,6 +13460,7 @@ extension Glue.GetWorkflowRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListAssetTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListAssetTypesRequest {
@@ -13445,6 +13471,7 @@ extension Glue.ListAssetTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListBlueprintsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListBlueprintsRequest {
@@ -13456,6 +13483,7 @@ extension Glue.ListBlueprintsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListColumnStatisticsTaskRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListColumnStatisticsTaskRunsRequest {
@@ -13466,6 +13494,7 @@ extension Glue.ListColumnStatisticsTaskRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListConnectionTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListConnectionTypesRequest {
@@ -13476,6 +13505,7 @@ extension Glue.ListConnectionTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListCrawlersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListCrawlersRequest {
@@ -13487,6 +13517,7 @@ extension Glue.ListCrawlersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListCustomEntityTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListCustomEntityTypesRequest {
@@ -13498,6 +13529,7 @@ extension Glue.ListCustomEntityTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListDataQualityResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListDataQualityResultsRequest {
@@ -13509,6 +13541,7 @@ extension Glue.ListDataQualityResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListDataQualityRuleRecommendationRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListDataQualityRuleRecommendationRunsRequest {
@@ -13521,6 +13554,7 @@ extension Glue.ListDataQualityRuleRecommendationRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListDataQualityRulesetEvaluationRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListDataQualityRulesetEvaluationRunsRequest {
@@ -13532,6 +13566,7 @@ extension Glue.ListDataQualityRulesetEvaluationRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListDataQualityRulesetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListDataQualityRulesetsRequest {
@@ -13544,6 +13579,7 @@ extension Glue.ListDataQualityRulesetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListDevEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListDevEndpointsRequest {
@@ -13555,6 +13591,7 @@ extension Glue.ListDevEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListEntitiesRequest {
@@ -13568,6 +13605,7 @@ extension Glue.ListEntitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListFormTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListFormTypesRequest {
@@ -13578,6 +13616,7 @@ extension Glue.ListFormTypesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListGlossariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListGlossariesRequest {
@@ -13588,6 +13627,7 @@ extension Glue.ListGlossariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListGlossaryTermsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListGlossaryTermsRequest {
@@ -13599,6 +13639,7 @@ extension Glue.ListGlossaryTermsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListIterableFormsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListIterableFormsRequest {
@@ -13611,6 +13652,7 @@ extension Glue.ListIterableFormsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListJobsRequest {
@@ -13622,6 +13664,7 @@ extension Glue.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListMLTransformsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListMLTransformsRequest {
@@ -13635,6 +13678,7 @@ extension Glue.ListMLTransformsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListMaterializedViewRefreshTaskRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListMaterializedViewRefreshTaskRunsRequest {
@@ -13648,6 +13692,7 @@ extension Glue.ListMaterializedViewRefreshTaskRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListRegistriesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListRegistriesInput {
@@ -13658,6 +13703,7 @@ extension Glue.ListRegistriesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListSchemaVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListSchemaVersionsInput {
@@ -13669,6 +13715,7 @@ extension Glue.ListSchemaVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListSchemasInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListSchemasInput {
@@ -13680,6 +13727,7 @@ extension Glue.ListSchemasInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListSessionsRequest {
@@ -13692,6 +13740,7 @@ extension Glue.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListTableOptimizerRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListTableOptimizerRunsRequest {
@@ -13706,6 +13755,7 @@ extension Glue.ListTableOptimizerRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListTriggersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListTriggersRequest {
@@ -13718,6 +13768,7 @@ extension Glue.ListTriggersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListUsageProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListUsageProfilesRequest {
@@ -13728,6 +13779,7 @@ extension Glue.ListUsageProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.ListWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.ListWorkflowsRequest {
@@ -13738,6 +13790,7 @@ extension Glue.ListWorkflowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.SearchAssetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.SearchAssetsInput {
@@ -13751,6 +13804,7 @@ extension Glue.SearchAssetsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Glue.SearchTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Glue.SearchTablesRequest {

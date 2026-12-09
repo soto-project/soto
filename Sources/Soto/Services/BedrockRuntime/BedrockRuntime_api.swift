@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BedrockRuntime service.
 ///
 /// Describes the API operations for running inference using Amazon Bedrock models.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockRuntime: AWSService {
     // MARK: Member variables
 
@@ -613,6 +614,7 @@ public struct BedrockRuntime: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -624,7 +626,7 @@ extension BedrockRuntime {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockRuntime {
     /// Return PaginatorSequence for operation ``listAsyncInvokes(_:logger:)``.
     ///
@@ -676,6 +678,7 @@ extension BedrockRuntime {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockRuntime.ListAsyncInvokesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockRuntime.ListAsyncInvokesRequest {

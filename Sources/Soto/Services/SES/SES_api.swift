@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SES service.
 ///
 /// Amazon Simple Email Service This document contains reference information for the Amazon Simple Email Service (Amazon SES) API, version 2010-12-01. This document is best used in conjunction with the Amazon SES Developer Guide.   For a list of Amazon SES endpoints to use in service requests, see Regions and Amazon SES in the Amazon SES Developer Guide.  This documentation contains reference information related to the following:    Amazon SES API Actions     Amazon SES API Data Types     Common Parameters     Common Errors
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SES: AWSService {
     // MARK: Member variables
 
@@ -2357,6 +2358,7 @@ public struct SES: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SES {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2368,7 +2370,7 @@ extension SES {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SES {
     /// Return PaginatorSequence for operation ``listCustomVerificationEmailTemplates(_:logger:)``.
     ///
@@ -2442,6 +2444,7 @@ extension SES {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SES.ListCustomVerificationEmailTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SES.ListCustomVerificationEmailTemplatesRequest {
@@ -2452,6 +2455,7 @@ extension SES.ListCustomVerificationEmailTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SES.ListIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SES.ListIdentitiesRequest {
@@ -2465,7 +2469,7 @@ extension SES.ListIdentitiesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SES {
     /// Waiter for operation ``getIdentityVerificationAttributes(_:logger:)``.
     ///

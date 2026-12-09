@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BedrockAgentCore service.
 ///
 /// Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane actions process and handle data or workloads within Amazon Web Services services.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockAgentCore: AWSService {
     // MARK: Member variables
 
@@ -2836,6 +2837,7 @@ public struct BedrockAgentCore: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2847,7 +2849,7 @@ extension BedrockAgentCore {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore {
     /// Return PaginatorSequence for operation ``listABTests(_:logger:)``.
     ///
@@ -3308,6 +3310,7 @@ extension BedrockAgentCore {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListABTestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListABTestsRequest {
@@ -3318,6 +3321,7 @@ extension BedrockAgentCore.ListABTestsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListActorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListActorsInput {
@@ -3329,6 +3333,7 @@ extension BedrockAgentCore.ListActorsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListBatchEvaluationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListBatchEvaluationsRequest {
@@ -3339,6 +3344,7 @@ extension BedrockAgentCore.ListBatchEvaluationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListEventsInput {
@@ -3354,6 +3360,7 @@ extension BedrockAgentCore.ListEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListMemoryExtractionJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListMemoryExtractionJobsInput {
@@ -3366,6 +3373,7 @@ extension BedrockAgentCore.ListMemoryExtractionJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListMemoryRecordsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListMemoryRecordsInput {
@@ -3381,6 +3389,7 @@ extension BedrockAgentCore.ListMemoryRecordsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListPaymentInstrumentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListPaymentInstrumentsRequest {
@@ -3395,6 +3404,7 @@ extension BedrockAgentCore.ListPaymentInstrumentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListPaymentSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListPaymentSessionsRequest {
@@ -3408,6 +3418,7 @@ extension BedrockAgentCore.ListPaymentSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListRecommendationsRequest {
@@ -3419,6 +3430,7 @@ extension BedrockAgentCore.ListRecommendationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListSessionsInput {
@@ -3432,6 +3444,7 @@ extension BedrockAgentCore.ListSessionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.RetrieveMemoryRecordsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.RetrieveMemoryRecordsInput {

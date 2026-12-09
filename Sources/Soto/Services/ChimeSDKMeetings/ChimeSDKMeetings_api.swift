@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ChimeSDKMeetings service.
 ///
 /// The Amazon Chime SDK meetings APIs in this section allow software developers to create Amazon Chime SDK meetings, set the Amazon Web Services Regions for meetings, create and manage users, and send and  receive meeting notifications. For more information about the meeting APIs, see  Amazon Chime SDK meetings.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChimeSDKMeetings: AWSService {
     // MARK: Member variables
 
@@ -690,6 +691,7 @@ public struct ChimeSDKMeetings: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMeetings {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -701,7 +703,7 @@ extension ChimeSDKMeetings {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMeetings {
     /// Return PaginatorSequence for operation ``listAttendees(_:logger:)``.
     ///
@@ -741,6 +743,7 @@ extension ChimeSDKMeetings {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKMeetings.ListAttendeesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKMeetings.ListAttendeesRequest {

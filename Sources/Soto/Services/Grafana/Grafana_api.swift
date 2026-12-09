@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Grafana service.
 ///
 /// Amazon Managed Grafana is a fully managed and secure data visualization service that you can use to instantly query, correlate, and visualize operational metrics, logs, and traces from multiple sources. Amazon Managed Grafana makes it easy to deploy, operate, and scale Grafana, a widely deployed data visualization tool that is popular for its extensible data support. With Amazon Managed Grafana, you create logically isolated Grafana servers called workspaces. In a workspace, you can create Grafana dashboards and visualizations to analyze your metrics, logs, and traces without having to build, package, or deploy any hardware to run Grafana servers.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Grafana: AWSService {
     // MARK: Member variables
 
@@ -1058,6 +1059,7 @@ public struct Grafana: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1069,7 +1071,7 @@ extension Grafana {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana {
     /// Return PaginatorSequence for operation ``listPermissions(_:logger:)``.
     ///
@@ -1266,6 +1268,7 @@ extension Grafana {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana.ListPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Grafana.ListPermissionsRequest {
@@ -1280,6 +1283,7 @@ extension Grafana.ListPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana.ListVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Grafana.ListVersionsRequest {
@@ -1291,6 +1295,7 @@ extension Grafana.ListVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana.ListWorkspaceServiceAccountTokensRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Grafana.ListWorkspaceServiceAccountTokensRequest {
@@ -1303,6 +1308,7 @@ extension Grafana.ListWorkspaceServiceAccountTokensRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana.ListWorkspaceServiceAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Grafana.ListWorkspaceServiceAccountsRequest {
@@ -1314,6 +1320,7 @@ extension Grafana.ListWorkspaceServiceAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Grafana.ListWorkspacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Grafana.ListWorkspacesRequest {

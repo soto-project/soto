@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS NetworkFlowMonitor service.
 ///
 /// Network Flow Monitor is a feature of Amazon CloudWatch Network Monitoring that provides visibility into the performance of network flows for your Amazon Web Services workloads, between instances in subnets, as well as to and from Amazon Web Services. Lightweight agents that you install on the instances capture performance metrics for your network flows, such as packet loss and latency, and send them to the Network Flow Monitor backend. Then, you can view and analyze metrics from the top contributors for each metric type, to help troubleshoot issues. In addition, when you create a monitor, Network Flow Monitor provides a network health indicator (NHI) that informs you whether there were Amazon Web Services network issues for one or more of the network flows tracked by a monitor, during a time period that you choose. By using this value, you can independently determine if the Amazon Web Services network is impacting your workload during a specific time frame, to help you focus troubleshooting efforts. To learn more about Network Flow Monitor, see the Network Flow Monitor User Guide in the Amazon CloudWatch User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NetworkFlowMonitor: AWSService {
     // MARK: Member variables
 
@@ -985,6 +986,7 @@ public struct NetworkFlowMonitor: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -996,7 +998,7 @@ extension NetworkFlowMonitor {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor {
     /// Return PaginatorSequence for operation ``getQueryResultsMonitorTopContributors(_:logger:)``.
     ///
@@ -1190,6 +1192,7 @@ extension NetworkFlowMonitor {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor.GetQueryResultsMonitorTopContributorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.GetQueryResultsMonitorTopContributorsInput {
@@ -1202,6 +1205,7 @@ extension NetworkFlowMonitor.GetQueryResultsMonitorTopContributorsInput: AWSPagi
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsDataInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsDataInput {
@@ -1214,6 +1218,7 @@ extension NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsDataI
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsInput {
@@ -1226,6 +1231,7 @@ extension NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsInput
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor.ListMonitorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.ListMonitorsInput {
@@ -1237,6 +1243,7 @@ extension NetworkFlowMonitor.ListMonitorsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFlowMonitor.ListScopesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFlowMonitor.ListScopesInput {

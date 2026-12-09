@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudTrail service.
 ///
 /// CloudTrail This is the CloudTrail API Reference. It provides descriptions of actions, data types, common parameters, and common errors for CloudTrail. CloudTrail is a web service that records Amazon Web Services API calls for your Amazon Web Services account and delivers log files to an Amazon S3 bucket. The recorded information includes the identity of the user, the start time of the Amazon Web Services API call, the source IP address, the request parameters, and the response elements returned by the service.  As an alternative to the API, you can use one of the Amazon Web Services SDKs, which consist of libraries and sample code for various programming languages and platforms (Java, Ruby, .NET, iOS, Android, etc.). The SDKs provide programmatic access to CloudTrail. For example, the SDKs handle cryptographically signing requests, managing errors, and retrying requests automatically. For more information about the Amazon Web Services SDKs, including how to download and install them, see Tools to Build on Amazon Web Services.  See the CloudTrail User Guide for information about the data that is included with each Amazon Web Services API call listed in the log files.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudTrail: AWSService {
     // MARK: Member variables
 
@@ -2266,6 +2267,7 @@ public struct CloudTrail: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2277,7 +2279,7 @@ extension CloudTrail {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail {
     /// Return PaginatorSequence for operation ``getQueryResults(_:logger:)``.
     ///
@@ -2769,6 +2771,7 @@ extension CloudTrail {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.GetQueryResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.GetQueryResultsRequest {
@@ -2781,6 +2784,7 @@ extension CloudTrail.GetQueryResultsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListChannelsRequest {
@@ -2791,6 +2795,7 @@ extension CloudTrail.ListChannelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListEventDataStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListEventDataStoresRequest {
@@ -2801,6 +2806,7 @@ extension CloudTrail.ListEventDataStoresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListImportFailuresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListImportFailuresRequest {
@@ -2812,6 +2818,7 @@ extension CloudTrail.ListImportFailuresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListImportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListImportsRequest {
@@ -2824,6 +2831,7 @@ extension CloudTrail.ListImportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListInsightsDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListInsightsDataRequest {
@@ -2839,6 +2847,7 @@ extension CloudTrail.ListInsightsDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListInsightsMetricDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListInsightsMetricDataRequest {
@@ -2858,6 +2867,7 @@ extension CloudTrail.ListInsightsMetricDataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListPublicKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListPublicKeysRequest {
@@ -2869,6 +2879,7 @@ extension CloudTrail.ListPublicKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListQueriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListQueriesRequest {
@@ -2883,6 +2894,7 @@ extension CloudTrail.ListQueriesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListTagsRequest {
@@ -2893,6 +2905,7 @@ extension CloudTrail.ListTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.ListTrailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.ListTrailsRequest {
@@ -2902,6 +2915,7 @@ extension CloudTrail.ListTrailsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrail.LookupEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudTrail.LookupEventsRequest {

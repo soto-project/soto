@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MigrationHubOrchestrator service.
 ///
 /// This API reference provides descriptions, syntax, and other details about each of the actions and data types for AWS Migration Hub Orchestrator. The topic for each action shows the API request parameters and responses. Alternatively, you can use one of the AWS SDKs to access an API that is tailored to the programming language or platform that you're using.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MigrationHubOrchestrator: AWSService {
     // MARK: Member variables
 
@@ -1246,6 +1247,7 @@ public struct MigrationHubOrchestrator: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1257,7 +1259,7 @@ extension MigrationHubOrchestrator {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator {
     /// Return PaginatorSequence for operation ``listPlugins(_:logger:)``.
     ///
@@ -1531,6 +1533,7 @@ extension MigrationHubOrchestrator {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListMigrationWorkflowTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListMigrationWorkflowTemplatesRequest {
@@ -1542,6 +1545,7 @@ extension MigrationHubOrchestrator.ListMigrationWorkflowTemplatesRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListMigrationWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListMigrationWorkflowsRequest {
@@ -1556,6 +1560,7 @@ extension MigrationHubOrchestrator.ListMigrationWorkflowsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListPluginsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListPluginsRequest {
@@ -1566,6 +1571,7 @@ extension MigrationHubOrchestrator.ListPluginsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListTemplateStepGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListTemplateStepGroupsRequest {
@@ -1577,6 +1583,7 @@ extension MigrationHubOrchestrator.ListTemplateStepGroupsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListTemplateStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListTemplateStepsRequest {
@@ -1589,6 +1596,7 @@ extension MigrationHubOrchestrator.ListTemplateStepsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListWorkflowStepGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListWorkflowStepGroupsRequest {
@@ -1600,6 +1608,7 @@ extension MigrationHubOrchestrator.ListWorkflowStepGroupsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubOrchestrator.ListWorkflowStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubOrchestrator.ListWorkflowStepsRequest {

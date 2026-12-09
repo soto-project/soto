@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Lightsail {
     // MARK: Enums
 
@@ -12030,6 +12031,7 @@ extension Lightsail {
 // MARK: - Errors
 
 /// Error enum for Lightsail
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LightsailErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

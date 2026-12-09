@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SageMakerMetrics service.
 ///
 /// Contains all data plane API operations and data types for Amazon SageMaker Metrics.  Use these APIs to put and retrieve (get) features related to your training run.    BatchPutMetrics
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerMetrics: AWSService {
     // MARK: Member variables
 
@@ -188,6 +189,7 @@ public struct SageMakerMetrics: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerMetrics {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS WorkMail service.
 ///
 /// WorkMail is a secure, managed business email and calendaring service with support for existing desktop and mobile email clients. You can access your email, contacts, and calendars using Microsoft Outlook, your browser, or other native iOS and Android email applications. You can integrate WorkMail with your existing corporate directory and control both the keys that encrypt your data and the location in which your data is stored. The WorkMail API is designed for the following scenarios:   Listing and describing organizations     Managing users     Managing groups     Managing resources   All WorkMail API operations are Amazon-authenticated and certificate-signed. They not only require the use of the AWS SDK, but also allow for the exclusive use of AWS Identity and Access Management users and roles to help facilitate access, trust, and permission policies. By creating a role and allowing an IAM user to access the WorkMail site, the IAM user gains full administrative visibility into the entire WorkMail organization (or as set in the IAM policy). This includes, but is not limited to, the ability to create, update, and delete users, groups, and resources. This allows developers to perform the scenarios listed above, as well as give users the ability to grant access on a selective basis using the IAM model.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkMail: AWSService {
     // MARK: Member variables
 
@@ -3487,6 +3488,7 @@ public struct WorkMail: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3498,7 +3500,7 @@ extension WorkMail {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail {
     /// Return PaginatorSequence for operation ``listAliases(_:logger:)``.
     ///
@@ -4089,6 +4091,7 @@ extension WorkMail {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListAliasesRequest {
@@ -4101,6 +4104,7 @@ extension WorkMail.ListAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListAvailabilityConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListAvailabilityConfigurationsRequest {
@@ -4112,6 +4116,7 @@ extension WorkMail.ListAvailabilityConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListGroupMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListGroupMembersRequest {
@@ -4124,6 +4129,7 @@ extension WorkMail.ListGroupMembersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListGroupsForEntityRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListGroupsForEntityRequest {
@@ -4137,6 +4143,7 @@ extension WorkMail.ListGroupsForEntityRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListGroupsRequest {
@@ -4149,6 +4156,7 @@ extension WorkMail.ListGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListImpersonationRolesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListImpersonationRolesRequest {
@@ -4160,6 +4168,7 @@ extension WorkMail.ListImpersonationRolesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListMailDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListMailDomainsRequest {
@@ -4171,6 +4180,7 @@ extension WorkMail.ListMailDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListMailboxExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListMailboxExportJobsRequest {
@@ -4182,6 +4192,7 @@ extension WorkMail.ListMailboxExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListMailboxPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListMailboxPermissionsRequest {
@@ -4194,6 +4205,7 @@ extension WorkMail.ListMailboxPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListMobileDeviceAccessOverridesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListMobileDeviceAccessOverridesRequest {
@@ -4207,6 +4219,7 @@ extension WorkMail.ListMobileDeviceAccessOverridesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListOrganizationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListOrganizationsRequest {
@@ -4217,6 +4230,7 @@ extension WorkMail.ListOrganizationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListPersonalAccessTokensRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListPersonalAccessTokensRequest {
@@ -4229,6 +4243,7 @@ extension WorkMail.ListPersonalAccessTokensRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListResourceDelegatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListResourceDelegatesRequest {
@@ -4241,6 +4256,7 @@ extension WorkMail.ListResourceDelegatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListResourcesRequest {
@@ -4253,6 +4269,7 @@ extension WorkMail.ListResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMail.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkMail.ListUsersRequest {

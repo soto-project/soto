@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudHSM service.
 ///
 /// AWS CloudHSM Service This is documentation for AWS CloudHSM Classic. For more information, see AWS CloudHSM Classic FAQs, the AWS CloudHSM Classic User Guide, and the AWS CloudHSM Classic API Reference.  For information about the current version of AWS CloudHSM, see AWS CloudHSM, the AWS CloudHSM User Guide, and the AWS CloudHSM API Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudHSM: AWSService {
     // MARK: Member variables
 
@@ -786,6 +787,7 @@ public struct CloudHSM: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudHSM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

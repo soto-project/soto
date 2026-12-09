@@ -18,6 +18,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
+@available(Soto 8.0, *)
 public class DynamoDBEncoder {
     /// The strategy to use for encoding `Date` values.
     public enum DateEncodingStrategy: Sendable {
@@ -31,7 +32,6 @@ public class DynamoDBEncoder {
         case millisecondsSince1970
 
         /// Decode the `Date` as an ISO-8601-formatted string (in RFC 3339 format).
-        @available(macOS 10.12, iOS 10.0, watchOS 3.0, tvOS 10.0, *)
         case iso8601
 
         /// Decode the `Date` as a custom value decoded by the given closure.
@@ -73,12 +73,14 @@ public class DynamoDBEncoder {
     }
 }
 
+@available(Soto 8.0, *)
 private protocol _EncoderContainer {
     var attribute: DynamoDB.AttributeValue { get }
 }
 
 /// class for holding a keyed container (dictionary). Need to encapsulate dictionary in class so we can be sure we are
 /// editing the dictionary we push onto the stack
+@available(Soto 8.0, *)
 private class _EncoderKeyedContainer: _EncoderContainer {
     private(set) var values: [String: DynamoDB.AttributeValue] = [:]
     private(set) var nestedContainers: [String: _EncoderContainer] = [:]
@@ -105,6 +107,7 @@ private class _EncoderKeyedContainer: _EncoderContainer {
 
 /// class for holding unkeyed container (array). Need to encapsulate array in class so we can be sure we are
 /// editing the array we push onto the stack
+@available(Soto 8.0, *)
 private class _EncoderUnkeyedContainer: _EncoderContainer {
     private(set) var values: [DynamoDB.AttributeValue] = []
     private(set) var nestedContainers: [_EncoderContainer] = []
@@ -125,11 +128,13 @@ private class _EncoderUnkeyedContainer: _EncoderContainer {
 }
 
 /// struct for holding a single attribute value.
+@available(Soto 8.0, *)
 private struct _EncoderSingleValueContainer: _EncoderContainer {
     let attribute: DynamoDB.AttributeValue
 }
 
 /// storage for DynamoDB Encoder. Stores a stack of encoder containers
+@available(Soto 8.0, *)
 private struct _EncoderStorage {
     /// the container stack
     private var containers: [_EncoderContainer] = []
@@ -173,6 +178,7 @@ private struct _EncoderStorage {
     }
 }
 
+@available(Soto 8.0, *)
 private class _DynamoDBEncoder: Encoder {
     var codingPath: [CodingKey]
     fileprivate var storage: _EncoderStorage
@@ -437,6 +443,7 @@ private class _DynamoDBEncoder: Encoder {
     }
 }
 
+@available(Soto 8.0, *)
 extension _DynamoDBEncoder: SingleValueEncodingContainer {
     func encode(attribute: DynamoDB.AttributeValue) {
         self.storage.pushSingleValueContainer(attribute)
@@ -508,6 +515,7 @@ extension _DynamoDBEncoder: SingleValueEncodingContainer {
     }
 }
 
+@available(Soto 8.0, *)
 extension _DynamoDBEncoder {
     func box(_ data: AWSBase64Data) throws -> DynamoDB.AttributeValue {
         .b(data)
@@ -558,6 +566,7 @@ public enum DynamoDBEncoderError: Error {
 
 // MARK: Referencing Encoder
 
+@available(Soto 8.0, *)
 private class _DynamoDBReferencingEncoder: _DynamoDBEncoder {
     let container: _EncoderKeyedContainer
 

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BCMPricingCalculator service.
 ///
 ///  You can use the Pricing Calculator API to programmatically create estimates for your planned cloud use. You can model usage and commitments such as Savings Plans and Reserved Instances, and generate estimated costs using your discounts and benefit sharing preferences.  The Pricing Calculator API provides the following endpoint:    https://bcm-pricing-calculator.us-east-1.api.aws
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BCMPricingCalculator: AWSService {
     // MARK: Member variables
 
@@ -1337,6 +1338,7 @@ public struct BCMPricingCalculator: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1348,7 +1350,7 @@ extension BCMPricingCalculator {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator {
     /// Return PaginatorSequence for operation ``listBillEstimateCommitments(_:logger:)``.
     ///
@@ -1751,6 +1753,7 @@ extension BCMPricingCalculator {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillEstimateCommitmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillEstimateCommitmentsRequest {
@@ -1762,6 +1765,7 @@ extension BCMPricingCalculator.ListBillEstimateCommitmentsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillEstimateInputCommitmentModificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillEstimateInputCommitmentModificationsRequest {
@@ -1773,6 +1777,7 @@ extension BCMPricingCalculator.ListBillEstimateInputCommitmentModificationsReque
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillEstimateInputUsageModificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillEstimateInputUsageModificationsRequest {
@@ -1785,6 +1790,7 @@ extension BCMPricingCalculator.ListBillEstimateInputUsageModificationsRequest: A
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillEstimateLineItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillEstimateLineItemsRequest {
@@ -1797,6 +1803,7 @@ extension BCMPricingCalculator.ListBillEstimateLineItemsRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillEstimatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillEstimatesRequest {
@@ -1810,6 +1817,7 @@ extension BCMPricingCalculator.ListBillEstimatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillScenarioCommitmentModificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillScenarioCommitmentModificationsRequest {
@@ -1821,6 +1829,7 @@ extension BCMPricingCalculator.ListBillScenarioCommitmentModificationsRequest: A
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillScenarioUsageModificationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillScenarioUsageModificationsRequest {
@@ -1833,6 +1842,7 @@ extension BCMPricingCalculator.ListBillScenarioUsageModificationsRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListBillScenariosRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListBillScenariosRequest {
@@ -1846,6 +1856,7 @@ extension BCMPricingCalculator.ListBillScenariosRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListWorkloadEstimateUsageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListWorkloadEstimateUsageRequest {
@@ -1858,6 +1869,7 @@ extension BCMPricingCalculator.ListWorkloadEstimateUsageRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator.ListWorkloadEstimatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMPricingCalculator.ListWorkloadEstimatesRequest {

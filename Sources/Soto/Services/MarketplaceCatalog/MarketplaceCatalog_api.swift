@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS MarketplaceCatalog service.
 ///
 /// Catalog API actions allow you to manage your entities through list, describe, and update capabilities. An entity can be a product or an offer on AWS Marketplace.  You can automate your entity update process by integrating the AWS Marketplace Catalog API with your AWS Marketplace product build or deployment pipelines. You can also create your own applications on top of the Catalog API to manage your products on AWS Marketplace.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MarketplaceCatalog: AWSService {
     // MARK: Member variables
 
@@ -645,6 +646,7 @@ public struct MarketplaceCatalog: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCatalog {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -656,7 +658,7 @@ extension MarketplaceCatalog {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCatalog {
     /// Return PaginatorSequence for operation ``describeAssessment(_:logger:)``.
     ///
@@ -843,6 +845,7 @@ extension MarketplaceCatalog {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCatalog.DescribeAssessmentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceCatalog.DescribeAssessmentRequest {
@@ -855,6 +858,7 @@ extension MarketplaceCatalog.DescribeAssessmentRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCatalog.ListAssessmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceCatalog.ListAssessmentsRequest {
@@ -869,6 +873,7 @@ extension MarketplaceCatalog.ListAssessmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCatalog.ListChangeSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceCatalog.ListChangeSetsRequest {
@@ -882,6 +887,7 @@ extension MarketplaceCatalog.ListChangeSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCatalog.ListEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceCatalog.ListEntitiesRequest {

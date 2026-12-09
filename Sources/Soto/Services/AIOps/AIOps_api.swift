@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AIOps service.
 ///
 /// The CloudWatch investigations feature is a generative AI-powered assistant that can help you respond to incidents in your system. It uses generative AI to scan your system's telemetry and quickly surface suggestions that might be related to your issue. These suggestions include metrics, logs, deployment events, and root-cause hypotheses.  You can use API actions to create, manage, and delete investigation groups and investigation group policies. To start and manage investigations, you must use the CloudWatch console.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AIOps: AWSService {
     // MARK: Member variables
 
@@ -489,6 +490,7 @@ public struct AIOps: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AIOps {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -500,7 +502,7 @@ extension AIOps {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AIOps {
     /// Return PaginatorSequence for operation ``listInvestigationGroups(_:logger:)``.
     ///
@@ -537,6 +539,7 @@ extension AIOps {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AIOps.ListInvestigationGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AIOps.ListInvestigationGroupsInput {

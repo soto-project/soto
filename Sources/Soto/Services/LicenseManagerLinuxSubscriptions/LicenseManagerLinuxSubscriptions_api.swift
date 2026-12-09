@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LicenseManagerLinuxSubscriptions service.
 ///
 /// With License Manager, you can discover and track your commercial Linux subscriptions on running Amazon EC2 instances.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LicenseManagerLinuxSubscriptions: AWSService {
     // MARK: Member variables
 
@@ -468,6 +469,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LicenseManagerLinuxSubscriptions {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -479,7 +481,7 @@ extension LicenseManagerLinuxSubscriptions {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LicenseManagerLinuxSubscriptions {
     /// Return PaginatorSequence for operation ``listLinuxSubscriptionInstances(_:logger:)``.
     ///
@@ -593,6 +595,7 @@ extension LicenseManagerLinuxSubscriptions {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LicenseManagerLinuxSubscriptions.ListLinuxSubscriptionInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LicenseManagerLinuxSubscriptions.ListLinuxSubscriptionInstancesRequest {
@@ -604,6 +607,7 @@ extension LicenseManagerLinuxSubscriptions.ListLinuxSubscriptionInstancesRequest
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LicenseManagerLinuxSubscriptions.ListLinuxSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LicenseManagerLinuxSubscriptions.ListLinuxSubscriptionsRequest {
@@ -615,6 +619,7 @@ extension LicenseManagerLinuxSubscriptions.ListLinuxSubscriptionsRequest: AWSPag
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LicenseManagerLinuxSubscriptions.ListRegisteredSubscriptionProvidersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LicenseManagerLinuxSubscriptions.ListRegisteredSubscriptionProvidersRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SsmSap service.
 ///
 /// This API reference provides descriptions, syntax, and other details about each of the actions and data types for AWS Systems Manager for SAP. The topic for each action shows the API request parameters and responses.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SsmSap: AWSService {
     // MARK: Member variables
 
@@ -1096,6 +1097,7 @@ public struct SsmSap: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1107,7 +1109,7 @@ extension SsmSap {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap {
     /// Return PaginatorSequence for operation ``listApplications(_:logger:)``.
     ///
@@ -1455,6 +1457,7 @@ extension SsmSap {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListApplicationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListApplicationsInput {
@@ -1466,6 +1469,7 @@ extension SsmSap.ListApplicationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListComponentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListComponentsInput {
@@ -1477,6 +1481,7 @@ extension SsmSap.ListComponentsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListConfigurationCheckDefinitionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListConfigurationCheckDefinitionsInput {
@@ -1487,6 +1492,7 @@ extension SsmSap.ListConfigurationCheckDefinitionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListConfigurationCheckOperationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListConfigurationCheckOperationsInput {
@@ -1500,6 +1506,7 @@ extension SsmSap.ListConfigurationCheckOperationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListDatabasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListDatabasesInput {
@@ -1512,6 +1519,7 @@ extension SsmSap.ListDatabasesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListOperationEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListOperationEventsInput {
@@ -1524,6 +1532,7 @@ extension SsmSap.ListOperationEventsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListOperationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListOperationsInput {
@@ -1536,6 +1545,7 @@ extension SsmSap.ListOperationsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListSubCheckResultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListSubCheckResultsInput {
@@ -1547,6 +1557,7 @@ extension SsmSap.ListSubCheckResultsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SsmSap.ListSubCheckRuleResultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SsmSap.ListSubCheckRuleResultsInput {

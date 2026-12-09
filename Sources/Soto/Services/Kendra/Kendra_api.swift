@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Kendra service.
 ///
 /// Amazon Kendra is a service for indexing large document sets.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Kendra: AWSService {
     // MARK: Member variables
 
@@ -2668,6 +2669,7 @@ public struct Kendra: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2679,7 +2681,7 @@ extension Kendra {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra {
     /// Return PaginatorSequence for operation ``getSnapshots(_:logger:)``.
     ///
@@ -3147,6 +3149,7 @@ extension Kendra {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.GetSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.GetSnapshotsRequest {
@@ -3160,6 +3163,7 @@ extension Kendra.GetSnapshotsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListAccessControlConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListAccessControlConfigurationsRequest {
@@ -3171,6 +3175,7 @@ extension Kendra.ListAccessControlConfigurationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListDataSourceSyncJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListDataSourceSyncJobsRequest {
@@ -3185,6 +3190,7 @@ extension Kendra.ListDataSourceSyncJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListDataSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListDataSourcesRequest {
@@ -3196,6 +3202,7 @@ extension Kendra.ListDataSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListEntityPersonasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListEntityPersonasRequest {
@@ -3208,6 +3215,7 @@ extension Kendra.ListEntityPersonasRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListExperienceEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListExperienceEntitiesRequest {
@@ -3219,6 +3227,7 @@ extension Kendra.ListExperienceEntitiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListExperiencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListExperiencesRequest {
@@ -3230,6 +3239,7 @@ extension Kendra.ListExperiencesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListFaqsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListFaqsRequest {
@@ -3241,6 +3251,7 @@ extension Kendra.ListFaqsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListGroupsOlderThanOrderingIdRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListGroupsOlderThanOrderingIdRequest {
@@ -3254,6 +3265,7 @@ extension Kendra.ListGroupsOlderThanOrderingIdRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListIndicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListIndicesRequest {
@@ -3264,6 +3276,7 @@ extension Kendra.ListIndicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListQuerySuggestionsBlockListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListQuerySuggestionsBlockListsRequest {
@@ -3275,6 +3288,7 @@ extension Kendra.ListQuerySuggestionsBlockListsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kendra.ListThesauriRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kendra.ListThesauriRequest {

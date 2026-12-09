@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS IAM service.
 ///
 /// Identity and Access Management Identity and Access Management (IAM) is a web service for securely controlling  access to Amazon Web Services services. With IAM, you can centrally manage users, security credentials such as access keys, and permissions that control which Amazon Web Services resources users and  applications can access. For more information about IAM, see Identity and Access Management (IAM) and the Identity and Access Management User Guide.  Programmatic access to IAM  We recommend that you use the Amazon Web Services SDKs to make programmatic API calls to IAM. The Amazon Web Services SDKs consist of libraries and sample code for various programming languages and platforms (for example, Java, Ruby, .NET, iOS, and Android). The SDKs provide a convenient way to create programmatic access to IAM and Amazon Web Services. For example, the SDKs take care of tasks such as cryptographically signing requests, managing errors, and retrying requests automatically. For more information, see Tools to build on Amazon Web Services. Alternatively, you can also use the IAM Query API to make direct calls to the IAM service. For more information about calling the IAM Query API, see Making query requests in the Identity and Access Management User Guide. IAM supports GET and POST requests for all actions. That is, the API does not require you to use GET for some actions and POST for others. However, GET requests are subject to the limitation size of a URL. Therefore, for operations that require larger sizes, use a POST request.  Signing requests  Requests must be signed using an access key ID and a secret access key. We strongly recommend that you do not use your Amazon Web Services account access key ID and secret access key for everyday work with IAM. You can use the access key ID and secret access key for an IAM user or you can use the Security Token Service to generate temporary security credentials and use those to sign requests. To sign requests, we recommend that you use Signature Version 4. If you have an existing application that uses Signature Version 2, you do not have to update it to use Signature Version 4. However, some operations now require Signature Version 4. The documentation for operations that require version 4 indicate this requirement.  Additional resources     Amazon Web Services security credentials. This topic provides general information about the types of credentials used for accessing Amazon Web Services.    IAM best practices. This topic presents a list of suggestions for using the IAM service to help secure your Amazon Web Services resources.    Signing Amazon Web Services API requests. This set of topics walk you through the process of signing a request using an access key ID and secret access key.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IAM: AWSService {
     // MARK: Member variables
 
@@ -5896,6 +5897,7 @@ public struct IAM: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -5907,7 +5909,7 @@ extension IAM {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM {
     /// Return PaginatorSequence for operation ``getAccountAuthorizationDetails(_:logger:)``.
     ///
@@ -7249,6 +7251,7 @@ extension IAM {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.GetAccountAuthorizationDetailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.GetAccountAuthorizationDetailsRequest {
@@ -7260,6 +7263,7 @@ extension IAM.GetAccountAuthorizationDetailsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.GetGroupRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.GetGroupRequest {
@@ -7271,6 +7275,7 @@ extension IAM.GetGroupRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListAccessKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListAccessKeysRequest {
@@ -7282,6 +7287,7 @@ extension IAM.ListAccessKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListAccountAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListAccountAliasesRequest {
@@ -7292,6 +7298,7 @@ extension IAM.ListAccountAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListAttachedGroupPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListAttachedGroupPoliciesRequest {
@@ -7304,6 +7311,7 @@ extension IAM.ListAttachedGroupPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListAttachedRolePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListAttachedRolePoliciesRequest {
@@ -7316,6 +7324,7 @@ extension IAM.ListAttachedRolePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListAttachedUserPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListAttachedUserPoliciesRequest {
@@ -7328,6 +7337,7 @@ extension IAM.ListAttachedUserPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListEntitiesForPolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListEntitiesForPolicyRequest {
@@ -7342,6 +7352,7 @@ extension IAM.ListEntitiesForPolicyRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListGroupPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListGroupPoliciesRequest {
@@ -7353,6 +7364,7 @@ extension IAM.ListGroupPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListGroupsForUserRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListGroupsForUserRequest {
@@ -7364,6 +7376,7 @@ extension IAM.ListGroupsForUserRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListGroupsRequest {
@@ -7375,6 +7388,7 @@ extension IAM.ListGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListInstanceProfileTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListInstanceProfileTagsRequest {
@@ -7386,6 +7400,7 @@ extension IAM.ListInstanceProfileTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListInstanceProfilesForRoleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListInstanceProfilesForRoleRequest {
@@ -7397,6 +7412,7 @@ extension IAM.ListInstanceProfilesForRoleRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListInstanceProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListInstanceProfilesRequest {
@@ -7408,6 +7424,7 @@ extension IAM.ListInstanceProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListMFADeviceTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListMFADeviceTagsRequest {
@@ -7419,6 +7436,7 @@ extension IAM.ListMFADeviceTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListMFADevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListMFADevicesRequest {
@@ -7430,6 +7448,7 @@ extension IAM.ListMFADevicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListOpenIDConnectProviderTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListOpenIDConnectProviderTagsRequest {
@@ -7441,6 +7460,7 @@ extension IAM.ListOpenIDConnectProviderTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListPoliciesRequest {
@@ -7455,6 +7475,7 @@ extension IAM.ListPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListPolicyTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListPolicyTagsRequest {
@@ -7466,6 +7487,7 @@ extension IAM.ListPolicyTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListPolicyVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListPolicyVersionsRequest {
@@ -7477,6 +7499,7 @@ extension IAM.ListPolicyVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListRolePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListRolePoliciesRequest {
@@ -7488,6 +7511,7 @@ extension IAM.ListRolePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListRoleTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListRoleTagsRequest {
@@ -7499,6 +7523,7 @@ extension IAM.ListRoleTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListRolesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListRolesRequest {
@@ -7510,6 +7535,7 @@ extension IAM.ListRolesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListSAMLProviderTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListSAMLProviderTagsRequest {
@@ -7521,6 +7547,7 @@ extension IAM.ListSAMLProviderTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListSSHPublicKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListSSHPublicKeysRequest {
@@ -7532,6 +7559,7 @@ extension IAM.ListSSHPublicKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListServerCertificateTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListServerCertificateTagsRequest {
@@ -7543,6 +7571,7 @@ extension IAM.ListServerCertificateTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListServerCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListServerCertificatesRequest {
@@ -7554,6 +7583,7 @@ extension IAM.ListServerCertificatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListSigningCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListSigningCertificatesRequest {
@@ -7565,6 +7595,7 @@ extension IAM.ListSigningCertificatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListUserPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListUserPoliciesRequest {
@@ -7576,6 +7607,7 @@ extension IAM.ListUserPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListUserTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListUserTagsRequest {
@@ -7587,6 +7619,7 @@ extension IAM.ListUserTagsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListUsersRequest {
@@ -7598,6 +7631,7 @@ extension IAM.ListUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.ListVirtualMFADevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.ListVirtualMFADevicesRequest {
@@ -7609,6 +7643,7 @@ extension IAM.ListVirtualMFADevicesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.SimulateCustomPolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.SimulateCustomPolicyRequest {
@@ -7629,6 +7664,7 @@ extension IAM.SimulateCustomPolicyRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM.SimulatePrincipalPolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IAM.SimulatePrincipalPolicyRequest {
@@ -7652,7 +7688,7 @@ extension IAM.SimulatePrincipalPolicyRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAM {
     /// Waiter for operation ``getInstanceProfile(_:logger:)``.
     ///

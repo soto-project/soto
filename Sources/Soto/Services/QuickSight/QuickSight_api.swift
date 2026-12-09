@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS QuickSight service.
 ///
 /// Amazon Quick API Reference Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that makes it easy to extend data and insights to every user in your organization. This API reference contains documentation for a programming interface that you can use to manage Amazon Quick Sight.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QuickSight: AWSService {
     // MARK: Member variables
 
@@ -11502,6 +11503,7 @@ public struct QuickSight: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -11513,7 +11515,7 @@ extension QuickSight {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight {
     /// Return PaginatorSequence for operation ``describeFolderPermissions(_:logger:)``.
     ///
@@ -13517,6 +13519,7 @@ extension QuickSight {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.DescribeFolderPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.DescribeFolderPermissionsRequest {
@@ -13530,6 +13533,7 @@ extension QuickSight.DescribeFolderPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.DescribeFolderResolvedPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.DescribeFolderResolvedPermissionsRequest {
@@ -13543,6 +13547,7 @@ extension QuickSight.DescribeFolderResolvedPermissionsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListActionConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListActionConnectorsRequest {
@@ -13554,6 +13559,7 @@ extension QuickSight.ListActionConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListAnalysesRequest {
@@ -13565,6 +13571,7 @@ extension QuickSight.ListAnalysesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListApprovalPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListApprovalPoliciesRequest {
@@ -13575,6 +13582,7 @@ extension QuickSight.ListApprovalPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListAppsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListAppsRequest {
@@ -13586,6 +13594,7 @@ extension QuickSight.ListAppsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListAssetBundleExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListAssetBundleExportJobsRequest {
@@ -13597,6 +13606,7 @@ extension QuickSight.ListAssetBundleExportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListAssetBundleImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListAssetBundleImportJobsRequest {
@@ -13608,6 +13618,7 @@ extension QuickSight.ListAssetBundleImportJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListBrandsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListBrandsRequest {
@@ -13619,6 +13630,7 @@ extension QuickSight.ListBrandsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListCustomPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListCustomPermissionsRequest {
@@ -13630,6 +13642,7 @@ extension QuickSight.ListCustomPermissionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListDashboardVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListDashboardVersionsRequest {
@@ -13642,6 +13655,7 @@ extension QuickSight.ListDashboardVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListDashboardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListDashboardsRequest {
@@ -13653,6 +13667,7 @@ extension QuickSight.ListDashboardsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListDataSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListDataSetsRequest {
@@ -13664,6 +13679,7 @@ extension QuickSight.ListDataSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListDataSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListDataSourcesRequest {
@@ -13675,6 +13691,7 @@ extension QuickSight.ListDataSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListDlpSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListDlpSettingsRequest {
@@ -13686,6 +13703,7 @@ extension QuickSight.ListDlpSettingsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListFlowsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListFlowsInput {
@@ -13697,6 +13715,7 @@ extension QuickSight.ListFlowsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListFolderMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListFolderMembersRequest {
@@ -13709,6 +13728,7 @@ extension QuickSight.ListFolderMembersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListFoldersForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListFoldersForResourceRequest {
@@ -13721,6 +13741,7 @@ extension QuickSight.ListFoldersForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListFoldersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListFoldersRequest {
@@ -13732,6 +13753,7 @@ extension QuickSight.ListFoldersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListGroupMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListGroupMembershipsRequest {
@@ -13745,6 +13767,7 @@ extension QuickSight.ListGroupMembershipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListGroupsRequest {
@@ -13757,6 +13780,7 @@ extension QuickSight.ListGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListIAMPolicyAssignmentsForUserRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListIAMPolicyAssignmentsForUserRequest {
@@ -13770,6 +13794,7 @@ extension QuickSight.ListIAMPolicyAssignmentsForUserRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListIAMPolicyAssignmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListIAMPolicyAssignmentsRequest {
@@ -13783,6 +13808,7 @@ extension QuickSight.ListIAMPolicyAssignmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListIngestionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListIngestionsRequest {
@@ -13795,6 +13821,7 @@ extension QuickSight.ListIngestionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListKnowledgeBasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListKnowledgeBasesRequest {
@@ -13806,6 +13833,7 @@ extension QuickSight.ListKnowledgeBasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListLimitsProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListLimitsProfilesRequest {
@@ -13818,6 +13846,7 @@ extension QuickSight.ListLimitsProfilesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListNamespacesRequest {
@@ -13829,6 +13858,7 @@ extension QuickSight.ListNamespacesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListOAuthClientApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListOAuthClientApplicationsRequest {
@@ -13840,6 +13870,7 @@ extension QuickSight.ListOAuthClientApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListRoleMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListRoleMembershipsRequest {
@@ -13853,6 +13884,7 @@ extension QuickSight.ListRoleMembershipsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListTemplateAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListTemplateAliasesRequest {
@@ -13865,6 +13897,7 @@ extension QuickSight.ListTemplateAliasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListTemplateVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListTemplateVersionsRequest {
@@ -13877,6 +13910,7 @@ extension QuickSight.ListTemplateVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListTemplatesRequest {
@@ -13888,6 +13922,7 @@ extension QuickSight.ListTemplatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListThemeVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListThemeVersionsRequest {
@@ -13900,6 +13935,7 @@ extension QuickSight.ListThemeVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListThemesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListThemesRequest {
@@ -13912,6 +13948,7 @@ extension QuickSight.ListThemesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListTopicsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListTopicsRequest {
@@ -13923,6 +13960,7 @@ extension QuickSight.ListTopicsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListTopicsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListTopicsV2Request {
@@ -13934,6 +13972,7 @@ extension QuickSight.ListTopicsV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListUserGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListUserGroupsRequest {
@@ -13947,6 +13986,7 @@ extension QuickSight.ListUserGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListUsersRequest {
@@ -13959,6 +13999,7 @@ extension QuickSight.ListUsersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.ListVPCConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListVPCConnectionsRequest {
@@ -13970,6 +14011,7 @@ extension QuickSight.ListVPCConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchActionConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchActionConnectorsRequest {
@@ -13982,6 +14024,7 @@ extension QuickSight.SearchActionConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchAnalysesRequest {
@@ -13994,6 +14037,7 @@ extension QuickSight.SearchAnalysesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchAppsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchAppsRequest {
@@ -14006,6 +14050,7 @@ extension QuickSight.SearchAppsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchDashboardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchDashboardsRequest {
@@ -14018,6 +14063,7 @@ extension QuickSight.SearchDashboardsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchDataSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchDataSetsRequest {
@@ -14030,6 +14076,7 @@ extension QuickSight.SearchDataSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchDataSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchDataSourcesRequest {
@@ -14042,6 +14089,7 @@ extension QuickSight.SearchDataSourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchFlowsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchFlowsInput {
@@ -14054,6 +14102,7 @@ extension QuickSight.SearchFlowsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchFoldersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchFoldersRequest {
@@ -14066,6 +14115,7 @@ extension QuickSight.SearchFoldersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchGroupsRequest {
@@ -14079,6 +14129,7 @@ extension QuickSight.SearchGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchKnowledgeBasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchKnowledgeBasesRequest {
@@ -14092,6 +14143,7 @@ extension QuickSight.SearchKnowledgeBasesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchTopicsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchTopicsRequest {
@@ -14104,6 +14156,7 @@ extension QuickSight.SearchTopicsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight.SearchTopicsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.SearchTopicsV2Request {

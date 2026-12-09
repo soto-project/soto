@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS S3 service.
 ///
 ///  For information about using the Amazon S3 API—including authentication, signing requests, code examples, and error handling—see the Amazon S3 Developer Guide.  Welcome to the Amazon S3 API Reference. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API). Welcome to the Amazon S3 API Reference. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API). You can use any toolkit that supports HTTP to use the REST API. You can even use a browser to fetch objects, as long as they are anonymously readable. The REST API uses the standard HTTP headers and status codes, so that standard browsers and toolkits work as expected. In some areas, we have added functionality to HTTP (for example, we added headers to support access control). In these cases, we have done our best to add the new functionality in a way that matched the style of standard HTTP usage. The current version of the Amazon S3 API is 2006-03-01. Amazon S3 supports the REST API.  Support for SOAP over HTTP is deprecated, but it is still available over HTTPS. However, new Amazon S3 features will not be supported for SOAP. We recommend that you use either this REST API or the Amazon Web Services SDKs.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3: AWSService {
     // MARK: Member variables
 
@@ -5908,6 +5909,7 @@ public struct S3: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -5919,7 +5921,7 @@ extension S3 {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3 {
     /// Return PaginatorSequence for operation ``listBuckets(_:logger:)``.
     ///
@@ -6170,6 +6172,7 @@ extension S3 {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3.ListBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3.ListBucketsRequest {
@@ -6182,6 +6185,7 @@ extension S3.ListBucketsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3.ListDirectoryBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3.ListDirectoryBucketsRequest {
@@ -6192,6 +6196,7 @@ extension S3.ListDirectoryBucketsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3.ListObjectAnnotationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3.ListObjectAnnotationsRequest {
@@ -6208,6 +6213,7 @@ extension S3.ListObjectAnnotationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3.ListObjectsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3.ListObjectsV2Request {
@@ -6227,6 +6233,7 @@ extension S3.ListObjectsV2Request: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3.ListPartsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3.ListPartsRequest {
@@ -6247,7 +6254,7 @@ extension S3.ListPartsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3 {
     /// Waiter for operation ``headBucket(_:logger:)``.
     ///

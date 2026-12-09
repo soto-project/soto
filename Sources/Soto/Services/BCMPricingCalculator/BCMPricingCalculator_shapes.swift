@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMPricingCalculator {
     // MARK: Enums
 
@@ -4061,6 +4062,7 @@ extension BCMPricingCalculator {
 // MARK: - Errors
 
 /// Error enum for BCMPricingCalculator
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BCMPricingCalculatorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

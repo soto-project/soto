@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS NetworkSecurityManager service.
 ///
 /// AWS Network Security Manager helps you centrally configure and deploy network security protections across your organization. Supported protections include AWS WAF and AWS Shield Advanced. This centralized approach reduces the overhead of managing protections individually across accounts and ensures consistent security at scale. You define reusable rules and templates, then combine them into policies. Next, you select the accounts and resources to protect with scopes and roll the protections out with deployments. For example, you can define a set of AWS WAF rules and group them into a policy. Then deploy that policy across all accounts in your organization with a single deployment. This API reference describes the operations and data types for AWS Network Security Manager. For conceptual information, tutorials, and guidance on writing rule configurations, see the AWS Network Security Manager Developer Guide. For the default quotas that apply to your account, see Quotas. For the service endpoints available in each Region, see AWS Network Security Manager endpoints and quotas in the AWS General Reference.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NetworkSecurityManager: AWSService {
     // MARK: Member variables
 
@@ -1780,6 +1781,7 @@ public struct NetworkSecurityManager: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1791,7 +1793,7 @@ extension NetworkSecurityManager {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager {
     /// Return PaginatorSequence for operation ``listAdminAccounts(_:logger:)``.
     ///
@@ -2312,6 +2314,7 @@ extension NetworkSecurityManager {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListAdminAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListAdminAccountsRequest {
@@ -2322,6 +2325,7 @@ extension NetworkSecurityManager.ListAdminAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListAggregateResourceSynchronizationStatusesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListAggregateResourceSynchronizationStatusesInput {
@@ -2333,6 +2337,7 @@ extension NetworkSecurityManager.ListAggregateResourceSynchronizationStatusesInp
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListDeploymentSnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListDeploymentSnapshotsInput {
@@ -2344,6 +2349,7 @@ extension NetworkSecurityManager.ListDeploymentSnapshotsInput: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListDeploymentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListDeploymentsInput {
@@ -2355,6 +2361,7 @@ extension NetworkSecurityManager.ListDeploymentsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListPoliciesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListPoliciesInput {
@@ -2366,6 +2373,7 @@ extension NetworkSecurityManager.ListPoliciesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListPolicySnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListPolicySnapshotsInput {
@@ -2377,6 +2385,7 @@ extension NetworkSecurityManager.ListPolicySnapshotsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListResourceAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListResourceAssociationsInput {
@@ -2388,6 +2397,7 @@ extension NetworkSecurityManager.ListResourceAssociationsInput: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListResourceSynchronizationStatusesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListResourceSynchronizationStatusesInput {
@@ -2400,6 +2410,7 @@ extension NetworkSecurityManager.ListResourceSynchronizationStatusesInput: AWSPa
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListRuleSnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListRuleSnapshotsInput {
@@ -2411,6 +2422,7 @@ extension NetworkSecurityManager.ListRuleSnapshotsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListRulesInput {
@@ -2422,6 +2434,7 @@ extension NetworkSecurityManager.ListRulesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListScopeSnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListScopeSnapshotsInput {
@@ -2433,6 +2446,7 @@ extension NetworkSecurityManager.ListScopeSnapshotsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListScopesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListScopesInput {
@@ -2444,6 +2458,7 @@ extension NetworkSecurityManager.ListScopesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListTemplateSnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListTemplateSnapshotsInput {
@@ -2455,6 +2470,7 @@ extension NetworkSecurityManager.ListTemplateSnapshotsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager.ListTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListTemplatesInput {

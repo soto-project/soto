@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Backup service.
 ///
 /// Backup Backup is a unified backup service designed to protect Amazon Web Services services and their associated data. Backup simplifies the creation, migration, restoration, and deletion of backups, while also providing reporting and auditing.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Backup: AWSService {
     // MARK: Member variables
 
@@ -4162,6 +4163,7 @@ public struct Backup: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4173,7 +4175,7 @@ extension Backup {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup {
     /// Return PaginatorSequence for operation ``listBackupAccessPoints(_:logger:)``.
     ///
@@ -5558,6 +5560,7 @@ extension Backup {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupAccessPointsByRecoveryPointRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupAccessPointsByRecoveryPointRequest {
@@ -5569,6 +5572,7 @@ extension Backup.ListBackupAccessPointsByRecoveryPointRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupAccessPointsByResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupAccessPointsByResourceRequest {
@@ -5580,6 +5584,7 @@ extension Backup.ListBackupAccessPointsByResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupAccessPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupAccessPointsRequest {
@@ -5590,6 +5595,7 @@ extension Backup.ListBackupAccessPointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupJobSummariesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupJobSummariesInput {
@@ -5605,6 +5611,7 @@ extension Backup.ListBackupJobSummariesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupJobsInput {
@@ -5626,6 +5633,7 @@ extension Backup.ListBackupJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupPlanTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupPlanTemplatesInput {
@@ -5636,6 +5644,7 @@ extension Backup.ListBackupPlanTemplatesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupPlanVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupPlanVersionsInput {
@@ -5647,6 +5656,7 @@ extension Backup.ListBackupPlanVersionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupPlansInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupPlansInput {
@@ -5658,6 +5668,7 @@ extension Backup.ListBackupPlansInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupSelectionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupSelectionsInput {
@@ -5669,6 +5680,7 @@ extension Backup.ListBackupSelectionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListBackupVaultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListBackupVaultsInput {
@@ -5681,6 +5693,7 @@ extension Backup.ListBackupVaultsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListCopyJobSummariesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListCopyJobSummariesInput {
@@ -5696,6 +5709,7 @@ extension Backup.ListCopyJobSummariesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListCopyJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListCopyJobsInput {
@@ -5718,6 +5732,7 @@ extension Backup.ListCopyJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListFrameworksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListFrameworksInput {
@@ -5728,6 +5743,7 @@ extension Backup.ListFrameworksInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListIndexedRecoveryPointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListIndexedRecoveryPointsInput {
@@ -5743,6 +5759,7 @@ extension Backup.ListIndexedRecoveryPointsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListLegalHoldsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListLegalHoldsInput {
@@ -5753,6 +5770,7 @@ extension Backup.ListLegalHoldsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListProtectedResourcesByBackupVaultInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListProtectedResourcesByBackupVaultInput {
@@ -5765,6 +5783,7 @@ extension Backup.ListProtectedResourcesByBackupVaultInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListProtectedResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListProtectedResourcesInput {
@@ -5775,6 +5794,7 @@ extension Backup.ListProtectedResourcesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRecoveryPointsByBackupVaultInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRecoveryPointsByBackupVaultInput {
@@ -5793,6 +5813,7 @@ extension Backup.ListRecoveryPointsByBackupVaultInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRecoveryPointsByLegalHoldInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRecoveryPointsByLegalHoldInput {
@@ -5804,6 +5825,7 @@ extension Backup.ListRecoveryPointsByLegalHoldInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRecoveryPointsByResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRecoveryPointsByResourceInput {
@@ -5816,6 +5838,7 @@ extension Backup.ListRecoveryPointsByResourceInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListReportJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListReportJobsInput {
@@ -5830,6 +5853,7 @@ extension Backup.ListReportJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListReportPlansInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListReportPlansInput {
@@ -5840,6 +5864,7 @@ extension Backup.ListReportPlansInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRestoreAccessBackupVaultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRestoreAccessBackupVaultsInput {
@@ -5851,6 +5876,7 @@ extension Backup.ListRestoreAccessBackupVaultsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRestoreJobSummariesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRestoreJobSummariesInput {
@@ -5865,6 +5891,7 @@ extension Backup.ListRestoreJobSummariesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRestoreJobsByProtectedResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRestoreJobsByProtectedResourceInput {
@@ -5879,6 +5906,7 @@ extension Backup.ListRestoreJobsByProtectedResourceInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRestoreJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRestoreJobsInput {
@@ -5898,6 +5926,7 @@ extension Backup.ListRestoreJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRestoreTestingPlansInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRestoreTestingPlansInput {
@@ -5908,6 +5937,7 @@ extension Backup.ListRestoreTestingPlansInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListRestoreTestingSelectionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListRestoreTestingSelectionsInput {
@@ -5919,6 +5949,7 @@ extension Backup.ListRestoreTestingSelectionsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListScanJobSummariesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListScanJobSummariesInput {
@@ -5935,6 +5966,7 @@ extension Backup.ListScanJobSummariesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListScanJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListScanJobsInput {
@@ -5955,6 +5987,7 @@ extension Backup.ListScanJobsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListTagsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListTagsInput {
@@ -5966,6 +5999,7 @@ extension Backup.ListTagsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Backup.ListTieringConfigurationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Backup.ListTieringConfigurationsInput {

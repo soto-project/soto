@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager {
     // MARK: Enums
 
@@ -5789,6 +5790,7 @@ extension MailManager {
 // MARK: - Errors
 
 /// Error enum for MailManager
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MailManagerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

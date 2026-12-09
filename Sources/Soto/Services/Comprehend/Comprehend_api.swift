@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Comprehend service.
 ///
 /// Amazon Comprehend is an Amazon Web Services service for gaining insight into the content of documents. Use these actions to determine the topics contained in your documents, the topics they discuss, the predominant sentiment expressed in them, the predominant language used, and more.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Comprehend: AWSService {
     // MARK: Member variables
 
@@ -3176,6 +3177,7 @@ public struct Comprehend: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3187,7 +3189,7 @@ extension Comprehend {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend {
     /// Return PaginatorSequence for operation ``listDatasets(_:logger:)``.
     ///
@@ -3819,6 +3821,7 @@ extension Comprehend {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListDatasetsRequest {
@@ -3831,6 +3834,7 @@ extension Comprehend.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListDocumentClassificationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListDocumentClassificationJobsRequest {
@@ -3842,6 +3846,7 @@ extension Comprehend.ListDocumentClassificationJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListDocumentClassifierSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListDocumentClassifierSummariesRequest {
@@ -3852,6 +3857,7 @@ extension Comprehend.ListDocumentClassifierSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListDocumentClassifiersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListDocumentClassifiersRequest {
@@ -3863,6 +3869,7 @@ extension Comprehend.ListDocumentClassifiersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListDominantLanguageDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListDominantLanguageDetectionJobsRequest {
@@ -3874,6 +3881,7 @@ extension Comprehend.ListDominantLanguageDetectionJobsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListEndpointsRequest {
@@ -3885,6 +3893,7 @@ extension Comprehend.ListEndpointsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListEntitiesDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListEntitiesDetectionJobsRequest {
@@ -3896,6 +3905,7 @@ extension Comprehend.ListEntitiesDetectionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListEntityRecognizerSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListEntityRecognizerSummariesRequest {
@@ -3906,6 +3916,7 @@ extension Comprehend.ListEntityRecognizerSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListEntityRecognizersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListEntityRecognizersRequest {
@@ -3917,6 +3928,7 @@ extension Comprehend.ListEntityRecognizersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListEventsDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListEventsDetectionJobsRequest {
@@ -3928,6 +3940,7 @@ extension Comprehend.ListEventsDetectionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListFlywheelIterationHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListFlywheelIterationHistoryRequest {
@@ -3940,6 +3953,7 @@ extension Comprehend.ListFlywheelIterationHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListFlywheelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListFlywheelsRequest {
@@ -3951,6 +3965,7 @@ extension Comprehend.ListFlywheelsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListKeyPhrasesDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListKeyPhrasesDetectionJobsRequest {
@@ -3962,6 +3977,7 @@ extension Comprehend.ListKeyPhrasesDetectionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListPiiEntitiesDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListPiiEntitiesDetectionJobsRequest {
@@ -3973,6 +3989,7 @@ extension Comprehend.ListPiiEntitiesDetectionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListSentimentDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListSentimentDetectionJobsRequest {
@@ -3984,6 +4001,7 @@ extension Comprehend.ListSentimentDetectionJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListTargetedSentimentDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListTargetedSentimentDetectionJobsRequest {
@@ -3995,6 +4013,7 @@ extension Comprehend.ListTargetedSentimentDetectionJobsRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Comprehend.ListTopicsDetectionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Comprehend.ListTopicsDetectionJobsRequest {

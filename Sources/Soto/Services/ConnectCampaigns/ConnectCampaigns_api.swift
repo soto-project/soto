@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ConnectCampaigns service.
 ///
 /// Provide APIs to create and manage Amazon Connect Campaigns.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectCampaigns: AWSService {
     // MARK: Member variables
 
@@ -806,6 +807,7 @@ public struct ConnectCampaigns: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCampaigns {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -817,7 +819,7 @@ extension ConnectCampaigns {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCampaigns {
     /// Return PaginatorSequence for operation ``listCampaigns(_:logger:)``.
     ///
@@ -857,6 +859,7 @@ extension ConnectCampaigns {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCampaigns.ListCampaignsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectCampaigns.ListCampaignsRequest {

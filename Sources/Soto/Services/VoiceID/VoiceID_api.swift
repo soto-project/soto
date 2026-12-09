@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS VoiceID service.
 ///
 /// Amazon Connect Voice ID provides real-time caller authentication and fraud risk detection, which make voice interactions in contact centers more secure and efficient.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct VoiceID: AWSService {
     // MARK: Member variables
 
@@ -1131,6 +1132,7 @@ public struct VoiceID: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1142,7 +1144,7 @@ extension VoiceID {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID {
     /// Return PaginatorSequence for operation ``listDomains(_:logger:)``.
     ///
@@ -1373,6 +1375,7 @@ extension VoiceID {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID.ListDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VoiceID.ListDomainsRequest {
@@ -1383,6 +1386,7 @@ extension VoiceID.ListDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID.ListFraudsterRegistrationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VoiceID.ListFraudsterRegistrationJobsRequest {
@@ -1395,6 +1399,7 @@ extension VoiceID.ListFraudsterRegistrationJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID.ListFraudstersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VoiceID.ListFraudstersRequest {
@@ -1407,6 +1412,7 @@ extension VoiceID.ListFraudstersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID.ListSpeakerEnrollmentJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VoiceID.ListSpeakerEnrollmentJobsRequest {
@@ -1419,6 +1425,7 @@ extension VoiceID.ListSpeakerEnrollmentJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID.ListSpeakersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VoiceID.ListSpeakersRequest {
@@ -1430,6 +1437,7 @@ extension VoiceID.ListSpeakersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VoiceID.ListWatchlistsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VoiceID.ListWatchlistsRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SSMGuiConnect service.
 ///
 /// AWS Systems Manager GUI Connect Systems Manager GUI Connect, a component of Fleet Manager, lets you connect to your Window Server-type Amazon Elastic Compute Cloud (Amazon EC2) instances using the Remote Desktop Protocol (RDP). GUI Connect, which is powered by Amazon DCV, provides you with secure connectivity to your Windows Server instances directly from the Systems Manager console. You can have up to four simultaneous connections in a single browser window. In the console, GUI Connect is also referred to as Fleet Manager Remote Desktop. This reference is intended to be used with the  Amazon Web Services Systems Manager User Guide . To get started, see the following user guide topics:    Setting up Amazon Web Services Systems Manager     Connect to a Windows Server managed instance using Remote Desktop
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSMGuiConnect: AWSService {
     // MARK: Member variables
 
@@ -190,6 +191,7 @@ public struct SSMGuiConnect: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMGuiConnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

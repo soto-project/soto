@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics {
     // MARK: Enums
 
@@ -10968,6 +10969,7 @@ extension Omics {
 // MARK: - Errors
 
 /// Error enum for Omics
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OmicsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

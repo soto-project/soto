@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SQS service.
 ///
 /// Welcome to the Amazon SQS API Reference. Amazon SQS is a reliable, highly-scalable hosted queue for storing messages as they travel between applications or microservices. Amazon SQS moves data between distributed application components and helps you decouple these components. For information on the permissions you need to use this API, see Identity and access management in the Amazon SQS Developer Guide.  You can use Amazon Web Services SDKs to access Amazon SQS using your favorite programming language. The SDKs perform tasks such as the following automatically:   Cryptographically sign your service requests   Retry requests   Handle error responses    Additional information     Amazon SQS Product Page     Amazon SQS Developer Guide     Making API Requests     Amazon SQS Message Attributes     Amazon SQS Dead-Letter Queues       Amazon SQS in the Command Line Interface     Amazon Web Services General Reference     Regions and Endpoints
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SQS: AWSService {
     // MARK: Member variables
 
@@ -992,6 +993,7 @@ public struct SQS: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SQS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1003,7 +1005,7 @@ extension SQS {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SQS {
     /// Return PaginatorSequence for operation ``listDeadLetterSourceQueues(_:logger:)``.
     ///
@@ -1080,6 +1082,7 @@ extension SQS {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SQS.ListDeadLetterSourceQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SQS.ListDeadLetterSourceQueuesRequest {
@@ -1091,6 +1094,7 @@ extension SQS.ListDeadLetterSourceQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SQS.ListQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SQS.ListQueuesRequest {

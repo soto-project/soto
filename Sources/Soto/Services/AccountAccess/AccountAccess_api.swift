@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AccountAccess service.
 ///
 /// Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals access to IAM roles across accounts.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AccountAccess: AWSService {
     // MARK: Member variables
 
@@ -465,6 +466,7 @@ public struct AccountAccess: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AccountAccess {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -476,7 +478,7 @@ extension AccountAccess {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AccountAccess {
     /// Return PaginatorSequence for operation ``listApplications(_:logger:)``.
     ///
@@ -553,6 +555,7 @@ extension AccountAccess {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AccountAccess.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AccountAccess.ListApplicationsRequest {
@@ -563,6 +566,7 @@ extension AccountAccess.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AccountAccess.ListEntitlementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AccountAccess.ListEntitlementsRequest {
@@ -577,7 +581,7 @@ extension AccountAccess.ListEntitlementsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AccountAccess {
     /// Waiter for operation ``getApplication(_:logger:)``.
     ///

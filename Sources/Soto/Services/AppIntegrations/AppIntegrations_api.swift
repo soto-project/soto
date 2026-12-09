@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AppIntegrations service.
 ///
 ///    Amazon AppIntegrations actions     Amazon AppIntegrations data types    The Amazon AppIntegrations service enables you to configure and reuse connections to external applications. For information about how you can use external applications with Connect Customer, see the following topics in the Connect Customer Administrator Guide:    Third-party applications (3p apps) in the agent workspace     Use Amazon Q in Connect for generative AI–powered agent assistance in real-time
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppIntegrations: AWSService {
     // MARK: Member variables
 
@@ -974,6 +975,7 @@ public struct AppIntegrations: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -985,7 +987,7 @@ extension AppIntegrations {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations {
     /// Return PaginatorSequence for operation ``listApplicationAssociations(_:logger:)``.
     ///
@@ -1204,6 +1206,7 @@ extension AppIntegrations {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations.ListApplicationAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppIntegrations.ListApplicationAssociationsRequest {
@@ -1215,6 +1218,7 @@ extension AppIntegrations.ListApplicationAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppIntegrations.ListApplicationsRequest {
@@ -1226,6 +1230,7 @@ extension AppIntegrations.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations.ListDataIntegrationAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppIntegrations.ListDataIntegrationAssociationsRequest {
@@ -1237,6 +1242,7 @@ extension AppIntegrations.ListDataIntegrationAssociationsRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations.ListDataIntegrationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppIntegrations.ListDataIntegrationsRequest {
@@ -1247,6 +1253,7 @@ extension AppIntegrations.ListDataIntegrationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations.ListEventIntegrationAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppIntegrations.ListEventIntegrationAssociationsRequest {
@@ -1258,6 +1265,7 @@ extension AppIntegrations.ListEventIntegrationAssociationsRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations.ListEventIntegrationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppIntegrations.ListEventIntegrationsRequest {

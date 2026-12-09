@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticBeanstalk {
     // MARK: Enums
 
@@ -4043,6 +4044,7 @@ extension ElasticBeanstalk {
 // MARK: - Errors
 
 /// Error enum for ElasticBeanstalk
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticBeanstalkErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

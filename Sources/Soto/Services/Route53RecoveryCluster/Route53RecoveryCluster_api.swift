@@ -49,6 +49,7 @@ import Foundation
 /// 					applications are scaled and ready to handle failover traffic. For more information about
 /// 					the related API operations, see the Recovery Readiness API Reference Guide for Amazon Route 53 Application Recovery Controller.   For more information about creating resilient applications and preparing for
 /// 					recovery readiness with Route 53 ARC, see the Amazon Route 53 Application Recovery Controller Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53RecoveryCluster: AWSService {
     // MARK: Member variables
 
@@ -378,6 +379,7 @@ public struct Route53RecoveryCluster: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryCluster {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -389,7 +391,7 @@ extension Route53RecoveryCluster {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryCluster {
     /// Return PaginatorSequence for operation ``listRoutingControls(_:logger:)``.
     ///
@@ -429,6 +431,7 @@ extension Route53RecoveryCluster {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryCluster.ListRoutingControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryCluster.ListRoutingControlsRequest {

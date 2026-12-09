@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS XRay service.
 ///
 /// Amazon Web Services X-Ray provides APIs for managing debug traces and retrieving service maps and other data created by processing those traces.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct XRay: AWSService {
     // MARK: Member variables
 
@@ -1379,6 +1380,7 @@ public struct XRay: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1390,7 +1392,7 @@ extension XRay {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay {
     /// Return PaginatorSequence for operation ``batchGetTraces(_:logger:)``.
     ///
@@ -1849,6 +1851,7 @@ extension XRay {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.BatchGetTracesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.BatchGetTracesRequest {
@@ -1859,6 +1862,7 @@ extension XRay.BatchGetTracesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetGroupsRequest {
@@ -1868,6 +1872,7 @@ extension XRay.GetGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetInsightEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetInsightEventsRequest {
@@ -1879,6 +1884,7 @@ extension XRay.GetInsightEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetInsightSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetInsightSummariesRequest {
@@ -1894,6 +1900,7 @@ extension XRay.GetInsightSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetSamplingRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetSamplingRulesRequest {
@@ -1903,6 +1910,7 @@ extension XRay.GetSamplingRulesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetSamplingStatisticSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetSamplingStatisticSummariesRequest {
@@ -1912,6 +1920,7 @@ extension XRay.GetSamplingStatisticSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetServiceGraphRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetServiceGraphRequest {
@@ -1925,6 +1934,7 @@ extension XRay.GetServiceGraphRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetTimeSeriesServiceStatisticsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetTimeSeriesServiceStatisticsRequest {
@@ -1941,6 +1951,7 @@ extension XRay.GetTimeSeriesServiceStatisticsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetTraceGraphRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetTraceGraphRequest {
@@ -1951,6 +1962,7 @@ extension XRay.GetTraceGraphRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.GetTraceSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.GetTraceSummariesRequest {
@@ -1966,6 +1978,7 @@ extension XRay.GetTraceSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.ListResourcePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.ListResourcePoliciesRequest {
@@ -1975,6 +1988,7 @@ extension XRay.ListResourcePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> XRay.ListTagsForResourceRequest {

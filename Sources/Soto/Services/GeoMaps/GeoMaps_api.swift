@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS GeoMaps service.
 ///
 ///  Integrate high-quality base map data into your applications using MapLibre. Capabilities include:    Access to comprehensive base map data, allowing you to tailor the map display to your specific needs. See GetTile.   Multiple pre-designed map styles suited for various application types, such as navigation, logistics, or data visualization. See GetStyleDescriptor.   Generation of static map images for scenarios where interactive maps aren't suitable. See GetStaticMap. Use cases include:   Embedding in emails or documents   Displaying in low-bandwidth environments   Creating printable maps   Enhancing application performance by reducing client-side rendering
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GeoMaps: AWSService {
     // MARK: Member variables
 
@@ -390,6 +391,7 @@ public struct GeoMaps: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GeoMaps {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

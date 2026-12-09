@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BCMRecommendedActions service.
 ///
 /// You can use the Billing and Cost Management Recommended Actions API to programmatically query your best practices and recommendations to optimize your costs. The Billing and Cost Management Recommended Actions API provides the following endpoint:    https://bcm-recommended-actions.us-east-1.api.aws
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BCMRecommendedActions: AWSService {
     // MARK: Member variables
 
@@ -152,6 +153,7 @@ public struct BCMRecommendedActions: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMRecommendedActions {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -163,7 +165,7 @@ extension BCMRecommendedActions {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMRecommendedActions {
     /// Return PaginatorSequence for operation ``listRecommendedActions(_:logger:)``.
     ///
@@ -203,6 +205,7 @@ extension BCMRecommendedActions {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMRecommendedActions.ListRecommendedActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMRecommendedActions.ListRecommendedActionsRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS DataBrew service.
 ///
 /// Glue DataBrew is a visual, cloud-scale data-preparation service. DataBrew simplifies data preparation tasks, targeting data issues that are hard to spot and time-consuming to fix. DataBrew empowers users of all technical levels to visualize the data and perform one-click data transformations, with no coding required.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DataBrew: AWSService {
     // MARK: Member variables
 
@@ -1729,6 +1730,7 @@ public struct DataBrew: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1740,7 +1742,7 @@ extension DataBrew {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew {
     /// Return PaginatorSequence for operation ``listDatasets(_:logger:)``.
     ///
@@ -2036,6 +2038,7 @@ extension DataBrew {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListDatasetsRequest {
@@ -2046,6 +2049,7 @@ extension DataBrew.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListJobRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListJobRunsRequest {
@@ -2057,6 +2061,7 @@ extension DataBrew.ListJobRunsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListJobsRequest {
@@ -2069,6 +2074,7 @@ extension DataBrew.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListProjectsRequest {
@@ -2079,6 +2085,7 @@ extension DataBrew.ListProjectsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListRecipeVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListRecipeVersionsRequest {
@@ -2090,6 +2097,7 @@ extension DataBrew.ListRecipeVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListRecipesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListRecipesRequest {
@@ -2101,6 +2109,7 @@ extension DataBrew.ListRecipesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListRulesetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListRulesetsRequest {
@@ -2112,6 +2121,7 @@ extension DataBrew.ListRulesetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DataBrew.ListSchedulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DataBrew.ListSchedulesRequest {

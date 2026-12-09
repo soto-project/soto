@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudFront service.
 ///
 /// Amazon CloudFront This is the Amazon CloudFront API Reference. This guide is for developers who need detailed information about CloudFront API actions, data types, and errors. For detailed information about CloudFront features, see the Amazon CloudFront Developer Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudFront: AWSService {
     // MARK: Member variables
 
@@ -5611,6 +5612,7 @@ public struct CloudFront: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -5622,7 +5624,7 @@ extension CloudFront {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront {
     /// Return PaginatorSequence for operation ``listCloudFrontOriginAccessIdentities(_:logger:)``.
     ///
@@ -6242,6 +6244,7 @@ extension CloudFront {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListCloudFrontOriginAccessIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListCloudFrontOriginAccessIdentitiesRequest {
@@ -6252,6 +6255,7 @@ extension CloudFront.ListCloudFrontOriginAccessIdentitiesRequest: AWSPaginateTok
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListConnectionFunctionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListConnectionFunctionsRequest {
@@ -6263,6 +6267,7 @@ extension CloudFront.ListConnectionFunctionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListConnectionGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListConnectionGroupsRequest {
@@ -6274,6 +6279,7 @@ extension CloudFront.ListConnectionGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDistributionTenantsByCustomizationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDistributionTenantsByCustomizationRequest {
@@ -6286,6 +6292,7 @@ extension CloudFront.ListDistributionTenantsByCustomizationRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDistributionTenantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDistributionTenantsRequest {
@@ -6297,6 +6304,7 @@ extension CloudFront.ListDistributionTenantsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDistributionsByConnectionFunctionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDistributionsByConnectionFunctionRequest {
@@ -6308,6 +6316,7 @@ extension CloudFront.ListDistributionsByConnectionFunctionRequest: AWSPaginateTo
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDistributionsByConnectionModeRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDistributionsByConnectionModeRequest {
@@ -6319,6 +6328,7 @@ extension CloudFront.ListDistributionsByConnectionModeRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDistributionsByTrustStoreRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDistributionsByTrustStoreRequest {
@@ -6330,6 +6340,7 @@ extension CloudFront.ListDistributionsByTrustStoreRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDistributionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDistributionsRequest {
@@ -6340,6 +6351,7 @@ extension CloudFront.ListDistributionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListDomainConflictsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListDomainConflictsRequest {
@@ -6352,6 +6364,7 @@ extension CloudFront.ListDomainConflictsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListInvalidationsForDistributionTenantRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListInvalidationsForDistributionTenantRequest {
@@ -6363,6 +6376,7 @@ extension CloudFront.ListInvalidationsForDistributionTenantRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListInvalidationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListInvalidationsRequest {
@@ -6374,6 +6388,7 @@ extension CloudFront.ListInvalidationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListKeyValueStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListKeyValueStoresRequest {
@@ -6385,6 +6400,7 @@ extension CloudFront.ListKeyValueStoresRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListOriginAccessControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListOriginAccessControlsRequest {
@@ -6395,6 +6411,7 @@ extension CloudFront.ListOriginAccessControlsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListPublicKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListPublicKeysRequest {
@@ -6405,6 +6422,7 @@ extension CloudFront.ListPublicKeysRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListStreamingDistributionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListStreamingDistributionsRequest {
@@ -6415,6 +6433,7 @@ extension CloudFront.ListStreamingDistributionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront.ListTrustStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFront.ListTrustStoresRequest {
@@ -6427,7 +6446,7 @@ extension CloudFront.ListTrustStoresRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFront {
     /// Waiter for operation ``getDistribution(_:logger:)``.
     ///

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ResourceGroupsTaggingAPI service.
 ///
 /// Resource Groups Tagging API
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ResourceGroupsTaggingAPI: AWSService {
     // MARK: Member variables
 
@@ -413,6 +414,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -424,7 +426,7 @@ extension ResourceGroupsTaggingAPI {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI {
     /// Return PaginatorSequence for operation ``getComplianceSummary(_:logger:)``.
     ///
@@ -627,6 +629,7 @@ extension ResourceGroupsTaggingAPI {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI.GetComplianceSummaryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceGroupsTaggingAPI.GetComplianceSummaryInput {
@@ -642,6 +645,7 @@ extension ResourceGroupsTaggingAPI.GetComplianceSummaryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI.GetResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceGroupsTaggingAPI.GetResourcesInput {
@@ -658,6 +662,7 @@ extension ResourceGroupsTaggingAPI.GetResourcesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI.GetTagKeysInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceGroupsTaggingAPI.GetTagKeysInput {
@@ -667,6 +672,7 @@ extension ResourceGroupsTaggingAPI.GetTagKeysInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI.GetTagValuesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceGroupsTaggingAPI.GetTagValuesInput {
@@ -677,6 +683,7 @@ extension ResourceGroupsTaggingAPI.GetTagValuesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceGroupsTaggingAPI.ListRequiredTagsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ResourceGroupsTaggingAPI.ListRequiredTagsInput {

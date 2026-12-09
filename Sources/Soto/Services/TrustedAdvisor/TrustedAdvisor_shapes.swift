@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor {
     // MARK: Enums
 
@@ -1536,6 +1537,7 @@ extension TrustedAdvisor {
 // MARK: - Errors
 
 /// Error enum for TrustedAdvisor
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TrustedAdvisorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

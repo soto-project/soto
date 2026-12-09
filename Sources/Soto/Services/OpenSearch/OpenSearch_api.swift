@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS OpenSearch service.
 ///
 /// Use the Amazon OpenSearch Service configuration API to create, configure, and manage OpenSearch Service domains. The endpoint for configuration service requests is Region specific: es.region.amazonaws.com. For example, es.us-east-1.amazonaws.com. For a current list of supported Regions and endpoints, see Amazon Web Services service endpoints.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OpenSearch: AWSService {
     // MARK: Member variables
 
@@ -3531,6 +3532,7 @@ public struct OpenSearch: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3542,7 +3544,7 @@ extension OpenSearch {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch {
     /// Return PaginatorSequence for operation ``describeDomainAutoTunes(_:logger:)``.
     ///
@@ -4112,6 +4114,7 @@ extension OpenSearch {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.DescribeDomainAutoTunesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.DescribeDomainAutoTunesRequest {
@@ -4123,6 +4126,7 @@ extension OpenSearch.DescribeDomainAutoTunesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.DescribeInboundConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.DescribeInboundConnectionsRequest {
@@ -4134,6 +4138,7 @@ extension OpenSearch.DescribeInboundConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.DescribeOutboundConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.DescribeOutboundConnectionsRequest {
@@ -4145,6 +4150,7 @@ extension OpenSearch.DescribeOutboundConnectionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.DescribePackagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.DescribePackagesRequest {
@@ -4156,6 +4162,7 @@ extension OpenSearch.DescribePackagesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.DescribeReservedInstanceOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.DescribeReservedInstanceOfferingsRequest {
@@ -4167,6 +4174,7 @@ extension OpenSearch.DescribeReservedInstanceOfferingsRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.DescribeReservedInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.DescribeReservedInstancesRequest {
@@ -4178,6 +4186,7 @@ extension OpenSearch.DescribeReservedInstancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.GetPackageVersionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.GetPackageVersionHistoryRequest {
@@ -4189,6 +4198,7 @@ extension OpenSearch.GetPackageVersionHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.GetUpgradeHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.GetUpgradeHistoryRequest {
@@ -4200,6 +4210,7 @@ extension OpenSearch.GetUpgradeHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListApplicationsRequest {
@@ -4211,6 +4222,7 @@ extension OpenSearch.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListDomainMaintenancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListDomainMaintenancesRequest {
@@ -4224,6 +4236,7 @@ extension OpenSearch.ListDomainMaintenancesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListDomainsForPackageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListDomainsForPackageRequest {
@@ -4235,6 +4248,7 @@ extension OpenSearch.ListDomainsForPackageRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListInstanceTypeDetailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListInstanceTypeDetailsRequest {
@@ -4249,6 +4263,7 @@ extension OpenSearch.ListInstanceTypeDetailsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListPackagesForDomainRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListPackagesForDomainRequest {
@@ -4260,6 +4275,7 @@ extension OpenSearch.ListPackagesForDomainRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListScheduledActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListScheduledActionsRequest {
@@ -4271,6 +4287,7 @@ extension OpenSearch.ListScheduledActionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearch.ListVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearch.ListVersionsRequest {

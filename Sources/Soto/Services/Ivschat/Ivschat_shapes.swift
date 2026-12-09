@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Ivschat {
     // MARK: Enums
 
@@ -1393,6 +1394,7 @@ extension Ivschat {
 // MARK: - Errors
 
 /// Error enum for Ivschat
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IvschatErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

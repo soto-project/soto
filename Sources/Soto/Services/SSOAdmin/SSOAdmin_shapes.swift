@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSOAdmin {
     // MARK: Enums
 
@@ -4993,6 +4994,7 @@ extension SSOAdmin {
 // MARK: - Errors
 
 /// Error enum for SSOAdmin
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSOAdminErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

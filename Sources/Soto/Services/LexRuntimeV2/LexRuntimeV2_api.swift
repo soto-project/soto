@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS LexRuntimeV2 service.
 ///
 /// This section contains documentation for the Amazon Lex V2 Runtime V2 API operations.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LexRuntimeV2: AWSService {
     // MARK: Member variables
 
@@ -387,6 +388,7 @@ public struct LexRuntimeV2: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexRuntimeV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

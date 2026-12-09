@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS ApplicationInsights service.
 ///
 /// Amazon CloudWatch Application Insights Amazon CloudWatch Application Insights is a service that helps you detect common problems with your applications. It enables you to pinpoint the source of issues in your applications (built with technologies such as Microsoft IIS, .NET, and Microsoft SQL Server), by providing key insights into detected problems. After you onboard your application, CloudWatch Application Insights identifies, recommends, and sets up metrics and logs. It continuously analyzes and correlates your metrics and logs for unusual behavior to surface actionable problems with your application. For example, if your application is slow and unresponsive and leading to HTTP 500 errors in your Application Load Balancer (ALB), Application Insights informs you that a memory pressure problem with your SQL Server database is occurring. It bases this analysis on impactful metrics and log errors.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApplicationInsights: AWSService {
     // MARK: Member variables
 
@@ -1417,6 +1418,7 @@ public struct ApplicationInsights: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1428,7 +1430,7 @@ extension ApplicationInsights {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights {
     /// Return PaginatorSequence for operation ``listApplications(_:logger:)``.
     ///
@@ -1735,6 +1737,7 @@ extension ApplicationInsights {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListApplicationsRequest {
@@ -1746,6 +1749,7 @@ extension ApplicationInsights.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListComponentsRequest {
@@ -1758,6 +1762,7 @@ extension ApplicationInsights.ListComponentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListConfigurationHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListConfigurationHistoryRequest {
@@ -1773,6 +1778,7 @@ extension ApplicationInsights.ListConfigurationHistoryRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListLogPatternSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListLogPatternSetsRequest {
@@ -1785,6 +1791,7 @@ extension ApplicationInsights.ListLogPatternSetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListLogPatternsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListLogPatternsRequest {
@@ -1798,6 +1805,7 @@ extension ApplicationInsights.ListLogPatternsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListProblemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListProblemsRequest {
@@ -1814,6 +1822,7 @@ extension ApplicationInsights.ListProblemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationInsights.ListWorkloadsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationInsights.ListWorkloadsRequest {

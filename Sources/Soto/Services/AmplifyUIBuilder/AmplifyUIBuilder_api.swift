@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS AmplifyUIBuilder service.
 ///
 /// The Amplify UI Builder API provides a programmatic interface for creating and configuring user interface (UI) component libraries and themes for use in your Amplify applications. You can then connect these UI components to an application's backend Amazon Web Services resources. You can also use the Amplify Studio visual designer to create UI components and model data for an app. For more information, see Introduction in the Amplify Docs. The Amplify Framework is a comprehensive set of SDKs, libraries, tools, and documentation for client app development. For more information, see the Amplify Framework. For more information about deploying an Amplify application to Amazon Web Services, see the Amplify User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AmplifyUIBuilder: AWSService {
     // MARK: Member variables
 
@@ -1120,6 +1121,7 @@ public struct AmplifyUIBuilder: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1131,7 +1133,7 @@ extension AmplifyUIBuilder {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder {
     /// Return PaginatorSequence for operation ``exportComponents(_:logger:)``.
     ///
@@ -1405,6 +1407,7 @@ extension AmplifyUIBuilder {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ExportComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ExportComponentsRequest {
@@ -1416,6 +1419,7 @@ extension AmplifyUIBuilder.ExportComponentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ExportFormsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ExportFormsRequest {
@@ -1427,6 +1431,7 @@ extension AmplifyUIBuilder.ExportFormsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ExportThemesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ExportThemesRequest {
@@ -1438,6 +1443,7 @@ extension AmplifyUIBuilder.ExportThemesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ListCodegenJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ListCodegenJobsRequest {
@@ -1450,6 +1456,7 @@ extension AmplifyUIBuilder.ListCodegenJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ListComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ListComponentsRequest {
@@ -1462,6 +1469,7 @@ extension AmplifyUIBuilder.ListComponentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ListFormsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ListFormsRequest {
@@ -1474,6 +1482,7 @@ extension AmplifyUIBuilder.ListFormsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AmplifyUIBuilder.ListThemesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AmplifyUIBuilder.ListThemesRequest {

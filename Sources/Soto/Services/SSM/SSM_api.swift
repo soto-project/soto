@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS SSM service.
 ///
 /// Amazon Web Services Systems Manager is the operations hub for your Amazon Web Services applications and resources and a secure end-to-end management solution for hybrid cloud environments that enables safe and secure operations at scale. This reference is intended to be used with the Amazon Web Services Systems Manager User Guide. To get started, see Setting up Amazon Web Services Systems Manager.  Related resources    For information about each of the tools that comprise Systems Manager, see Using Systems Manager tools in the Amazon Web Services Systems Manager User Guide.   For details about predefined runbooks for Automation, a tool in Amazon Web Services Systems Manager, see the  Systems Manager Automation Runbook Reference .   For information about AppConfig, a tool in Systems Manager, see the  AppConfig User Guide  and the  AppConfig API Reference .   For information about Incident Manager, a tool in Systems Manager, see the  Systems Manager Incident Manager User Guide and the  Systems Manager Incident Manager API Reference .
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSM: AWSService {
     // MARK: Member variables
 
@@ -6045,6 +6046,7 @@ public struct SSM: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -6056,7 +6058,7 @@ extension SSM {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM {
     /// Return PaginatorSequence for operation ``describeActivations(_:logger:)``.
     ///
@@ -8124,6 +8126,7 @@ extension SSM {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeActivationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeActivationsRequest {
@@ -8135,6 +8138,7 @@ extension SSM.DescribeActivationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeAssociationExecutionTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeAssociationExecutionTargetsRequest {
@@ -8148,6 +8152,7 @@ extension SSM.DescribeAssociationExecutionTargetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeAssociationExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeAssociationExecutionsRequest {
@@ -8160,6 +8165,7 @@ extension SSM.DescribeAssociationExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeAutomationExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeAutomationExecutionsRequest {
@@ -8171,6 +8177,7 @@ extension SSM.DescribeAutomationExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeAutomationStepExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeAutomationStepExecutionsRequest {
@@ -8184,6 +8191,7 @@ extension SSM.DescribeAutomationStepExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeAvailablePatchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeAvailablePatchesRequest {
@@ -8195,6 +8203,7 @@ extension SSM.DescribeAvailablePatchesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeEffectiveInstanceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeEffectiveInstanceAssociationsRequest {
@@ -8206,6 +8215,7 @@ extension SSM.DescribeEffectiveInstanceAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeEffectivePatchesForPatchBaselineRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeEffectivePatchesForPatchBaselineRequest {
@@ -8217,6 +8227,7 @@ extension SSM.DescribeEffectivePatchesForPatchBaselineRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInstanceAssociationsStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInstanceAssociationsStatusRequest {
@@ -8228,6 +8239,7 @@ extension SSM.DescribeInstanceAssociationsStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInstanceInformationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInstanceInformationRequest {
@@ -8240,6 +8252,7 @@ extension SSM.DescribeInstanceInformationRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInstancePatchStatesForPatchGroupRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInstancePatchStatesForPatchGroupRequest {
@@ -8252,6 +8265,7 @@ extension SSM.DescribeInstancePatchStatesForPatchGroupRequest: AWSPaginateToken 
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInstancePatchStatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInstancePatchStatesRequest {
@@ -8263,6 +8277,7 @@ extension SSM.DescribeInstancePatchStatesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInstancePatchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInstancePatchesRequest {
@@ -8275,6 +8290,7 @@ extension SSM.DescribeInstancePatchesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInstancePropertiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInstancePropertiesRequest {
@@ -8287,6 +8303,7 @@ extension SSM.DescribeInstancePropertiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeInventoryDeletionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeInventoryDeletionsRequest {
@@ -8298,6 +8315,7 @@ extension SSM.DescribeInventoryDeletionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowExecutionTaskInvocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowExecutionTaskInvocationsRequest {
@@ -8311,6 +8329,7 @@ extension SSM.DescribeMaintenanceWindowExecutionTaskInvocationsRequest: AWSPagin
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowExecutionTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowExecutionTasksRequest {
@@ -8323,6 +8342,7 @@ extension SSM.DescribeMaintenanceWindowExecutionTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowExecutionsRequest {
@@ -8335,6 +8355,7 @@ extension SSM.DescribeMaintenanceWindowExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowScheduleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowScheduleRequest {
@@ -8349,6 +8370,7 @@ extension SSM.DescribeMaintenanceWindowScheduleRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowTargetsRequest {
@@ -8361,6 +8383,7 @@ extension SSM.DescribeMaintenanceWindowTargetsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowTasksRequest {
@@ -8373,6 +8396,7 @@ extension SSM.DescribeMaintenanceWindowTasksRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowsForTargetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowsForTargetRequest {
@@ -8385,6 +8409,7 @@ extension SSM.DescribeMaintenanceWindowsForTargetRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeMaintenanceWindowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeMaintenanceWindowsRequest {
@@ -8396,6 +8421,7 @@ extension SSM.DescribeMaintenanceWindowsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeOpsItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeOpsItemsRequest {
@@ -8407,6 +8433,7 @@ extension SSM.DescribeOpsItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeParametersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeParametersRequest {
@@ -8420,6 +8447,7 @@ extension SSM.DescribeParametersRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribePatchBaselinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribePatchBaselinesRequest {
@@ -8431,6 +8459,7 @@ extension SSM.DescribePatchBaselinesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribePatchGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribePatchGroupsRequest {
@@ -8442,6 +8471,7 @@ extension SSM.DescribePatchGroupsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribePatchPropertiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribePatchPropertiesRequest {
@@ -8455,6 +8485,7 @@ extension SSM.DescribePatchPropertiesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.DescribeSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.DescribeSessionsRequest {
@@ -8467,6 +8498,7 @@ extension SSM.DescribeSessionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.GetInventoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.GetInventoryRequest {
@@ -8480,6 +8512,7 @@ extension SSM.GetInventoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.GetInventorySchemaRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.GetInventorySchemaRequest {
@@ -8493,6 +8526,7 @@ extension SSM.GetInventorySchemaRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.GetOpsSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.GetOpsSummaryRequest {
@@ -8507,6 +8541,7 @@ extension SSM.GetOpsSummaryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.GetParameterHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.GetParameterHistoryRequest {
@@ -8519,6 +8554,7 @@ extension SSM.GetParameterHistoryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.GetParametersByPathRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.GetParametersByPathRequest {
@@ -8533,6 +8569,7 @@ extension SSM.GetParametersByPathRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.GetResourcePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.GetResourcePoliciesRequest {
@@ -8544,6 +8581,7 @@ extension SSM.GetResourcePoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListAssociationVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListAssociationVersionsRequest {
@@ -8555,6 +8593,7 @@ extension SSM.ListAssociationVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListAssociationsRequest {
@@ -8566,6 +8605,7 @@ extension SSM.ListAssociationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListCloudConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListCloudConnectorsRequest {
@@ -8577,6 +8617,7 @@ extension SSM.ListCloudConnectorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListCommandInvocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListCommandInvocationsRequest {
@@ -8591,6 +8632,7 @@ extension SSM.ListCommandInvocationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListCommandsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListCommandsRequest {
@@ -8604,6 +8646,7 @@ extension SSM.ListCommandsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListComplianceItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListComplianceItemsRequest {
@@ -8617,6 +8660,7 @@ extension SSM.ListComplianceItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListComplianceSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListComplianceSummariesRequest {
@@ -8628,6 +8672,7 @@ extension SSM.ListComplianceSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListDocumentVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListDocumentVersionsRequest {
@@ -8639,6 +8684,7 @@ extension SSM.ListDocumentVersionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListDocumentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListDocumentsRequest {
@@ -8651,6 +8697,7 @@ extension SSM.ListDocumentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListNodesRequest {
@@ -8663,6 +8710,7 @@ extension SSM.ListNodesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListNodesSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListNodesSummaryRequest {
@@ -8676,6 +8724,7 @@ extension SSM.ListNodesSummaryRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListOpsItemEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListOpsItemEventsRequest {
@@ -8687,6 +8736,7 @@ extension SSM.ListOpsItemEventsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListOpsItemRelatedItemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListOpsItemRelatedItemsRequest {
@@ -8699,6 +8749,7 @@ extension SSM.ListOpsItemRelatedItemsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListOpsMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListOpsMetadataRequest {
@@ -8710,6 +8761,7 @@ extension SSM.ListOpsMetadataRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListResourceComplianceSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListResourceComplianceSummariesRequest {
@@ -8721,6 +8773,7 @@ extension SSM.ListResourceComplianceSummariesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ListResourceDataSyncRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ListResourceDataSyncRequest {
@@ -8732,6 +8785,7 @@ extension SSM.ListResourceDataSyncRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM.ValidateCloudConnectorRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSM.ValidateCloudConnectorRequest {
@@ -8745,7 +8799,7 @@ extension SSM.ValidateCloudConnectorRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSM {
     /// Waiter for operation ``getCommandInvocation(_:logger:)``.
     ///

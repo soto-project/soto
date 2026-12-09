@@ -24,6 +24,7 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SignerData {
     // MARK: Enums
 
@@ -145,6 +146,7 @@ extension SignerData {
 // MARK: - Errors
 
 /// Error enum for SignerData
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SignerDataErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

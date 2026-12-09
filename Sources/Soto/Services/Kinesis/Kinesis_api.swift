@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Kinesis service.
 ///
 /// Amazon Kinesis Data Streams Service API Reference Amazon Kinesis Data Streams is a managed service that scales elastically for real-time processing of streaming big data.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Kinesis: AWSService {
     // MARK: Member variables
 
@@ -1814,6 +1815,7 @@ public struct Kinesis: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kinesis {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1825,7 +1827,7 @@ extension Kinesis {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kinesis {
     /// Return PaginatorSequence for operation ``listChannels(_:logger:)``.
     ///
@@ -1945,6 +1947,7 @@ extension Kinesis {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kinesis.ListChannelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kinesis.ListChannelsInput {
@@ -1956,6 +1959,7 @@ extension Kinesis.ListChannelsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kinesis.ListStreamConsumersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kinesis.ListStreamConsumersInput {
@@ -1969,6 +1973,7 @@ extension Kinesis.ListStreamConsumersInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kinesis.ListStreamsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kinesis.ListStreamsInput {
@@ -1982,7 +1987,7 @@ extension Kinesis.ListStreamsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Kinesis {
     /// Waiter for operation ``describeChannel(_:logger:)``.
     ///

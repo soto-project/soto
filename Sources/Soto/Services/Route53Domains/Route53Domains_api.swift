@@ -30,6 +30,7 @@ import Foundation
 ///
 /// Amazon Route 53 API actions let you register domain names and perform related
 /// 			operations.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53Domains: AWSService {
     // MARK: Member variables
 
@@ -1542,6 +1543,7 @@ public struct Route53Domains: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Domains {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1553,7 +1555,7 @@ extension Route53Domains {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Domains {
     /// Return PaginatorSequence for operation ``listDomains(_:logger:)``.
     ///
@@ -1722,6 +1724,7 @@ extension Route53Domains {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Domains.ListDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Domains.ListDomainsRequest {
@@ -1734,6 +1737,7 @@ extension Route53Domains.ListDomainsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Domains.ListOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Domains.ListOperationsRequest {
@@ -1749,6 +1753,7 @@ extension Route53Domains.ListOperationsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Domains.ListPricesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Domains.ListPricesRequest {
@@ -1760,6 +1765,7 @@ extension Route53Domains.ListPricesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Domains.ViewBillingRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Domains.ViewBillingRequest {

@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS CloudWatch service.
 ///
 /// Amazon CloudWatch enables you to publish, monitor, and manage various metrics, as well as configure alarm actions based on data from metrics. This guide provides detailed information about CloudWatch actions, data types, parameters, and errors. For more information about CloudWatch features, see Amazon CloudWatch and the Amazon CloudWatch User Guide. For information about the metrics that other Amazon Web Services products send to CloudWatch, see the Amazon CloudWatch Metrics and Dimensions Reference in the Amazon CloudWatch User Guide. Use the following links to get started using the CloudWatch Query API: : An alphabetical list of all CloudWatch actions. : An alphabetical list of all CloudWatch data types.  CommonParameters: Parameters that all Query actions can use.  CommonErrors: Client and server errors that all actions can return.  Regions and Endpoints: Supported regions and endpoints for all Amazon Web Services products. Alternatively, you can use one of the Amazon Web Services SDKs to access CloudWatch using an API tailored to your programming language or platform. Developers in the Amazon Web Services developer community also provide their own libraries, which you can find at the following Amazon Web Services developer centers:  Java Developer Center   JavaScript Developer Center   Amazon Web Services Mobile Services   PHP Developer Center   Python Developer Center   Ruby Developer Center   Windows and .NET Developer Center
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudWatch: AWSService {
     // MARK: Member variables
 
@@ -2148,6 +2149,7 @@ public struct CloudWatch: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2159,7 +2161,7 @@ extension CloudWatch {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch {
     /// Return PaginatorSequence for operation ``describeAlarmHistory(_:logger:)``.
     ///
@@ -2598,6 +2600,7 @@ extension CloudWatch {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.DescribeAlarmHistoryInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.DescribeAlarmHistoryInput {
@@ -2615,6 +2618,7 @@ extension CloudWatch.DescribeAlarmHistoryInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.DescribeAlarmsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.DescribeAlarmsInput {
@@ -2632,6 +2636,7 @@ extension CloudWatch.DescribeAlarmsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.DescribeAnomalyDetectorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.DescribeAnomalyDetectorsInput {
@@ -2647,6 +2652,7 @@ extension CloudWatch.DescribeAnomalyDetectorsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.DescribeInsightRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.DescribeInsightRulesInput {
@@ -2657,6 +2663,7 @@ extension CloudWatch.DescribeInsightRulesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.GetMetricDataInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.GetMetricDataInput {
@@ -2672,6 +2679,7 @@ extension CloudWatch.GetMetricDataInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.ListAlarmMuteRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.ListAlarmMuteRulesInput {
@@ -2684,6 +2692,7 @@ extension CloudWatch.ListAlarmMuteRulesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.ListDashboardsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.ListDashboardsInput {
@@ -2694,6 +2703,7 @@ extension CloudWatch.ListDashboardsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.ListManagedInsightRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.ListManagedInsightRulesInput {
@@ -2705,6 +2715,7 @@ extension CloudWatch.ListManagedInsightRulesInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.ListMetricStreamsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.ListMetricStreamsInput {
@@ -2715,6 +2726,7 @@ extension CloudWatch.ListMetricStreamsInput: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch.ListMetricsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudWatch.ListMetricsInput {
@@ -2732,7 +2744,7 @@ extension CloudWatch.ListMetricsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatch {
     /// Waiter for operation ``describeAlarms(_:logger:)``.
     ///

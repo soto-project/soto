@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Batch service.
 ///
 /// Batch Using Batch, you can run batch computing workloads on the Amazon Web Services Cloud. Batch computing is a common means for developers, scientists, and engineers to access large amounts of compute resources. Batch uses the advantages of the batch computing to remove the undifferentiated heavy lifting of configuring and managing required infrastructure. At the same time, it also adopts a familiar batch computing software approach. You can use Batch to efficiently provision resources, and work toward eliminating capacity constraints, reducing your overall compute costs, and delivering results more quickly. As a fully managed service, Batch can run batch computing workloads of any scale. Batch automatically provisions compute resources and optimizes workload distribution based on the quantity and scale of your specific workloads. With Batch, there's no need to install or manage batch computing software. This means that you can focus on analyzing results and solving your specific problems instead.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Batch: AWSService {
     // MARK: Member variables
 
@@ -1952,6 +1953,7 @@ public struct Batch: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1963,7 +1965,7 @@ extension Batch {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch {
     /// Return PaginatorSequence for operation ``describeComputeEnvironments(_:logger:)``.
     ///
@@ -2360,6 +2362,7 @@ extension Batch {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.DescribeComputeEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.DescribeComputeEnvironmentsRequest {
@@ -2371,6 +2374,7 @@ extension Batch.DescribeComputeEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.DescribeJobDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.DescribeJobDefinitionsRequest {
@@ -2384,6 +2388,7 @@ extension Batch.DescribeJobDefinitionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.DescribeJobQueuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.DescribeJobQueuesRequest {
@@ -2395,6 +2400,7 @@ extension Batch.DescribeJobQueuesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.DescribeServiceEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.DescribeServiceEnvironmentsRequest {
@@ -2406,6 +2412,7 @@ extension Batch.DescribeServiceEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.ListConsumableResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.ListConsumableResourcesRequest {
@@ -2417,6 +2424,7 @@ extension Batch.ListConsumableResourcesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.ListJobsByConsumableResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.ListJobsByConsumableResourceRequest {
@@ -2429,6 +2437,7 @@ extension Batch.ListJobsByConsumableResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.ListJobsRequest {
@@ -2444,6 +2453,7 @@ extension Batch.ListJobsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.ListQuotaSharesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.ListQuotaSharesRequest {
@@ -2455,6 +2465,7 @@ extension Batch.ListQuotaSharesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.ListSchedulingPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.ListSchedulingPoliciesRequest {
@@ -2465,6 +2476,7 @@ extension Batch.ListSchedulingPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Batch.ListServiceJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Batch.ListServiceJobsRequest {

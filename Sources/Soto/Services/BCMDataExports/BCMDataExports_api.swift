@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS BCMDataExports service.
 ///
 /// You can use the Data Exports API to create customized exports from multiple Amazon Web Services cost management and billing datasets, such as cost and usage data and cost optimization recommendations. The Data Exports API provides the following endpoint:   https://bcm-data-exports.us-east-1.api.aws
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BCMDataExports: AWSService {
     // MARK: Member variables
 
@@ -517,6 +518,7 @@ public struct BCMDataExports: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDataExports {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -528,7 +530,7 @@ extension BCMDataExports {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDataExports {
     /// Return PaginatorSequence for operation ``listExecutions(_:logger:)``.
     ///
@@ -636,6 +638,7 @@ extension BCMDataExports {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDataExports.ListExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMDataExports.ListExecutionsRequest {
@@ -647,6 +650,7 @@ extension BCMDataExports.ListExecutionsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDataExports.ListExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMDataExports.ListExportsRequest {
@@ -657,6 +661,7 @@ extension BCMDataExports.ListExportsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BCMDataExports.ListTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BCMDataExports.ListTablesRequest {

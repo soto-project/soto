@@ -29,6 +29,7 @@ import Foundation
 /// Service object for interacting with AWS Organizations service.
 ///
 /// Organizations is a web service that enables you to consolidate your multiple Amazon Web Services accounts into an organization and centrally manage your accounts and their resources. This guide provides descriptions of the Organizations API. For more information about using this service, see the Organizations User Guide.  API version  This version of the Organizations API Reference documents the Organizations API version 2016-11-28.  As an alternative to using the API directly, you can use one of the Amazon Web Services SDKs, which consist of libraries and sample code for various programming languages and platforms (Java, Ruby, .NET, iOS, Android, and more). The SDKs provide a convenient way to create programmatic access to Organizations. For example, the SDKs take care of cryptographically signing requests, managing errors, and retrying requests automatically. For more information about the Amazon Web Services SDKs, including how to download and install them, see Tools for Amazon Web Services.  We recommend that you use the Amazon Web Services SDKs to make programmatic API calls to Organizations. However, you also can use the Organizations Query API to make direct calls to the Organizations web service. To learn more about the Organizations Query API, see Calling the API by making HTTP Query requests in the Organizations User Guide. Organizations supports GET and POST requests for all actions. That is, the API doesn't require you to use GET for some actions and POST for others. However, GET requests are subject to the limitation size of a URL. Therefore, for operations that require larger sizes, use a POST request.  Signing requests  When you send HTTP requests to Amazon Web Services, sign the requests so that Amazon Web Services can identify who sent them. You sign requests with your Amazon Web Services access key, which consists of an access key ID and a secret access key. We strongly recommend that you don't create an access key for your root account. Anyone who has the access key for your root account has unrestricted access to all the resources in your account. Instead, create an access key for an IAM user that has administrative permissions. As another option, use Amazon Web Services Security Token Service (Amazon Web Services STS) to generate temporary security credentials, and use those credentials to sign requests. To sign requests, we recommend that you use Signature Version 4. If you have an existing application that uses Signature Version 2, you don't have to update it to use Signature Version 4. However, some operations now require Signature Version 4. The documentation for operations that require version 4 indicate this requirement. When you use the Command Line Interface (CLI) or one of the Amazon Web Services SDKs to make requests to Amazon Web Services, these tools automatically sign the requests for you with the access key that you specify when you configure the tools. In this release, each organization can have only one root.  Support and feedback for Organizations  We welcome your feedback. You can post your feedback and questions in the Organizations support forum. For more information about the Amazon Web Services Support forums, see Forums Help.  Endpoint to call When using the CLI or the Amazon Web Services SDK  For the current release of Organizations, specify the us-east-1 region for all Amazon Web Services API and CLI calls made from the commercial Amazon Web Services Regions outside of China. If calling from one of the Amazon Web Services Regions in China, then specify cn-northwest-1. You can do this in the CLI by using these parameters and commands:   Use the following parameter with each command to specify both the endpoint and its region:  --endpoint-url https://organizations.us-east-1.amazonaws.com (from commercial Amazon Web Services Regions outside of China)  or  --endpoint-url https://organizations.cn-northwest-1.amazonaws.com.cn (from Amazon Web Services Regions in China)    Use the default endpoint, but configure your default region with this command:  aws configure set default.region us-east-1 (from commercial Amazon Web Services Regions outside of China)  or  aws configure set default.region cn-northwest-1 (from Amazon Web Services Regions in China)    Use the following parameter with each command to specify the endpoint:  --region us-east-1 (from commercial Amazon Web Services Regions outside of China)  or  --region cn-northwest-1 (from Amazon Web Services Regions in China)     How examples are presented  The JSON returned by the Organizations service as response to your requests arrives as a single long string without line breaks or formatting whitespace. The examples in this guide include both line breaks and whitespace to improve readability. When example input parameters also would result in long strings that would extend beyond the screen, we insert line breaks to enhance readability. Always submit the input as a single JSON text string.  Recording API Requests  Organizations supports CloudTrail, a service that records Amazon Web Services API calls for your Amazon Web Services account and delivers log files to an Amazon S3 bucket. By using information collected by CloudTrail, you can determine which requests the Organizations service received, who made the request and when, and so on. For more about Organizations and its support for CloudTrail, see Logging Organizations API calls with CloudTrail in the Organizations User Guide. To learn more about CloudTrail, including how to turn it on and find your log files, see the CloudTrail User Guide.
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Organizations: AWSService {
     // MARK: Member variables
 
@@ -2167,6 +2168,7 @@ public struct Organizations: AWSService {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2178,7 +2180,7 @@ extension Organizations {
 
 // MARK: Paginators
 
-@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations {
     /// Return PaginatorSequence for operation ``listAWSServiceAccessForOrganization(_:logger:)``.
     ///
@@ -2844,6 +2846,7 @@ extension Organizations {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListAWSServiceAccessForOrganizationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListAWSServiceAccessForOrganizationRequest {
@@ -2854,6 +2857,7 @@ extension Organizations.ListAWSServiceAccessForOrganizationRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListAccountsForParentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListAccountsForParentRequest {
@@ -2865,6 +2869,7 @@ extension Organizations.ListAccountsForParentRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListAccountsRequest {
@@ -2875,6 +2880,7 @@ extension Organizations.ListAccountsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListAccountsWithInvalidEffectivePolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListAccountsWithInvalidEffectivePolicyRequest {
@@ -2886,6 +2892,7 @@ extension Organizations.ListAccountsWithInvalidEffectivePolicyRequest: AWSPagina
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListChildrenRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListChildrenRequest {
@@ -2898,6 +2905,7 @@ extension Organizations.ListChildrenRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListCreateAccountStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListCreateAccountStatusRequest {
@@ -2909,6 +2917,7 @@ extension Organizations.ListCreateAccountStatusRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListDelegatedAdministratorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListDelegatedAdministratorsRequest {
@@ -2920,6 +2929,7 @@ extension Organizations.ListDelegatedAdministratorsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListDelegatedServicesForAccountRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListDelegatedServicesForAccountRequest {
@@ -2931,6 +2941,7 @@ extension Organizations.ListDelegatedServicesForAccountRequest: AWSPaginateToken
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListEffectivePolicyValidationErrorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListEffectivePolicyValidationErrorsRequest {
@@ -2943,6 +2954,7 @@ extension Organizations.ListEffectivePolicyValidationErrorsRequest: AWSPaginateT
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListHandshakesForAccountRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListHandshakesForAccountRequest {
@@ -2954,6 +2966,7 @@ extension Organizations.ListHandshakesForAccountRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListHandshakesForOrganizationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListHandshakesForOrganizationRequest {
@@ -2965,6 +2978,7 @@ extension Organizations.ListHandshakesForOrganizationRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListOrganizationalUnitsForParentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListOrganizationalUnitsForParentRequest {
@@ -2976,6 +2990,7 @@ extension Organizations.ListOrganizationalUnitsForParentRequest: AWSPaginateToke
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListParentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListParentsRequest {
@@ -2987,6 +3002,7 @@ extension Organizations.ListParentsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListPoliciesForTargetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListPoliciesForTargetRequest {
@@ -2999,6 +3015,7 @@ extension Organizations.ListPoliciesForTargetRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListPoliciesRequest {
@@ -3010,6 +3027,7 @@ extension Organizations.ListPoliciesRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListRootsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListRootsRequest {
@@ -3020,6 +3038,7 @@ extension Organizations.ListRootsRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListTagsForResourceRequest {
@@ -3030,6 +3049,7 @@ extension Organizations.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
+@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Organizations.ListTargetsForPolicyRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Organizations.ListTargetsForPolicyRequest {
