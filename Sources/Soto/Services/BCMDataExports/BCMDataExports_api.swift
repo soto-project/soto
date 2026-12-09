@@ -76,17 +76,17 @@ public struct BCMDataExports: AWSService {
                     DualStackOnlyEndpointProvider(StandardPartitionEndpointProvider(
                         endpointPatternType: .serviceRegionDNSSuffix,
                             partitionEndpointSpecialCases: [
-                                .awsisof: [
-                                    .init(endpoint: "https://bcm-data-exports.us-isof-south-1.csp.hci.ic.gov", region: .usisofsouth1, dualStack: false),
-                                ],
-                                .awsisoe: [
-                                    .init(endpoint: "https://bcm-data-exports.eu-isoe-west-1.cloud.adc-e.uk", region: .euisoewest1, dualStack: false),
-                                ],
                                 .awsiso: [
-                                    .init(endpoint: "https://bcm-data-exports.us-iso-east-1.c2s.ic.gov", region: .usisoeast1, dualStack: false),
+                                    .init(endpoint: "https://bcm-data-exports.us-iso-east-1.c2s.ic.gov", region: .usisoeast1, dualStack: true),
                                 ],
                                 .awsisob: [
-                                    .init(endpoint: "https://bcm-data-exports.us-isob-east-1.sc2s.sgov.gov", region: .usisobeast1, dualStack: false),
+                                    .init(endpoint: "https://bcm-data-exports.us-isob-east-1.sc2s.sgov.gov", region: .usisobeast1, dualStack: true),
+                                ],
+                                .awsisoe: [
+                                    .init(endpoint: "https://bcm-data-exports.eu-isoe-west-1.cloud.adc-e.uk", region: .euisoewest1, dualStack: true),
+                                ],
+                                .awsisof: [
+                                    .init(endpoint: "https://bcm-data-exports.us-isof-south-1.csp.hci.ic.gov", region: .usisofsouth1, dualStack: true),
                                 ],
                         ]
                     ))
