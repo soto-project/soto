@@ -12,24 +12,55 @@
 //
 //===----------------------------------------------------------------------===//
 
+import AsyncHTTPClient
 import Dispatch
 import Foundation
 import Logging
 import NIOCore
+import NIOSSL
 import Testing
 
 @testable import SotoCore
 
 /// Provide various test environment variables
 enum TestEnvironment {
-    /// are we using Localstack to test. Also return use localstack if we are running a github action and don't have an access key if
-    static var isUsingLocalstack: Bool {
-        Environment["AWS_ENDPOINT_URL"] == "http://localhost:4566" || Environment["AWS_ENDPOINT_URL"] == "http://localstack:4566"
+    /// Are we testing against AWS Emulator. SotoCore sends every request to `AWS_ENDPOINT_URL`, so the tests use
+    /// the emulator when it is set, and AWS when it is not.
+    static var isUsingEmulator: Bool {
+        Environment["AWS_ENDPOINT_URL"] != nil
     }
 
-    static var credentialProvider: CredentialProviderFactory {
-        isUsingLocalstack ? .static(accessKeyId: "foo", secretAccessKey: "bar") : .default
+    /// Folder where AWS Emulator writes its credentials and certificate for its default port
+    private static var emulatorDirectory: String {
+        "\(NSHomeDirectory())/.aws/emulator/9297"
     }
+
+    /// Credentials for the service under test. The emulator checks request signatures. It writes the keys it
+    /// accepts to `AWS_SHARED_CREDENTIALS_FILE`, or to `~/.aws/emulator/9297/emulator_credentials` by default.
+    static var credentialProvider: CredentialProviderFactory {
+        guard self.isUsingEmulator else { return .default }
+        return .configFile(
+            credentialsFilePath: Environment["AWS_SHARED_CREDENTIALS_FILE"] ?? "\(emulatorDirectory)/emulator_credentials",
+            configFilePath: Environment["AWS_CONFIG_FILE"] ?? "\(emulatorDirectory)/config",
+            profile: "default"
+        )
+    }
+
+    /// Create an HTTP client for the tests. The emulator uses a self-signed certificate, so the client
+    /// trusts the certificates in `AWS_CA_BUNDLE`, or in `~/.aws/emulator/9297/ca.pem` by default.
+    static func makeHTTPClient() -> HTTPClient {
+        var tlsConfiguration = TLSConfiguration.makeClientConfiguration()
+        if self.isUsingEmulator {
+            tlsConfiguration.trustRoots = .file(Environment["AWS_CA_BUNDLE"] ?? "\(emulatorDirectory)/ca.pem")
+        }
+        return HTTPClient(
+            eventLoopGroupProvider: .singleton,
+            configuration: HTTPClient.Configuration(tlsConfiguration: tlsConfiguration)
+        )
+    }
+
+    /// HTTP client shared by all the tests
+    static let httpClient: HTTPClient = makeHTTPClient()
 
     /// current list of middleware
     static var middlewares: AWSMiddlewareProtocol {
@@ -90,7 +121,12 @@ struct AWSClientTrait: TestScoping, SuiteTrait, TestTrait {
         self.createClient = {
             var logger = Logger(label: $0)
             logger.logLevel = TestEnvironment.logLevel
-            return AWSClient(credentialProvider: credentialProvider, middleware: TestEnvironment.middlewares, logger: logger)
+            return AWSClient(
+                credentialProvider: credentialProvider,
+                middleware: TestEnvironment.middlewares,
+                httpClient: TestEnvironment.httpClient,
+                logger: logger
+            )
         }
     }
 
@@ -110,8 +146,8 @@ struct AWSClientTrait: TestScoping, SuiteTrait, TestTrait {
 
 extension SuiteTrait where Self == AWSClientTrait {
     static func awsClient(credentialProvider: CredentialProviderFactory = TestEnvironment.credentialProvider) -> AWSClientTrait {
-        if TestEnvironment.isUsingLocalstack {
-            print("Connecting to Localstack")
+        if TestEnvironment.isUsingEmulator {
+            print("Connecting to AWS Emulator")
         } else {
             print("Connecting to AWS")
         }
@@ -120,7 +156,7 @@ extension SuiteTrait where Self == AWSClientTrait {
 }
 
 extension TestTrait where Self == AWSClientTrait {
-    static func awsClient(credentialProvider: CredentialProviderFactory = .default) -> AWSClientTrait {
+    static func awsClient(credentialProvider: CredentialProviderFactory = TestEnvironment.credentialProvider) -> AWSClientTrait {
         AWSClientTrait(credentialProvider: credentialProvider)
     }
 }

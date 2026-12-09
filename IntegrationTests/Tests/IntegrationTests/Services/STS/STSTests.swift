@@ -31,7 +31,7 @@ struct STSTests {
     @Test func testSTSCredentialProviderShutdown() async throws {
         let request = STS.AssumeRoleRequest(roleArn: "arn:aws:iam::000000000000:role/Admin", roleSessionName: "test-session")
         let credentialProvider = CredentialProviderFactory.stsAssumeRole(request: request, region: .euwest2)
-        let client = AWSClient(credentialProvider: credentialProvider, logger: TestEnvironment.logger)
+        let client = AWSClient(credentialProvider: credentialProvider, httpClient: TestEnvironment.httpClient, logger: TestEnvironment.logger)
         try await client.shutdown()
     }
 
@@ -45,7 +45,7 @@ struct STSTests {
             }
             return request
         }
-        let client = AWSClient(credentialProvider: credentialProvider, logger: TestEnvironment.logger)
+        let client = AWSClient(credentialProvider: credentialProvider, httpClient: TestEnvironment.httpClient, logger: TestEnvironment.logger)
         _ = try? await client.credentialProvider.getCredential(logger: TestEnvironment.logger)
         try await client.shutdown()
         returnedRequest.withLockedValue { value in
@@ -53,7 +53,7 @@ struct STSTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Cannot verify federation tokens with Localstack"))
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not support federation tokens"))
     func testFederationToken() async throws {
         // create a role with this policy
         let policyDocument = """
@@ -80,6 +80,7 @@ struct STSTests {
                     credentialProvider: TestEnvironment.credentialProvider,
                     region: .useast1
                 ),
+                httpClient: TestEnvironment.httpClient,
                 logger: Logger(label: "Soto")
             )
         } test: { client in
@@ -100,7 +101,7 @@ struct STSTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack error is inconsistent with AWS"))
+    @Test
     func testError() async throws {
         let sts = STS(client: AWSClientTrait.client, region: .useast1)
         let error = await #expect(throws: STSErrorType.self) {

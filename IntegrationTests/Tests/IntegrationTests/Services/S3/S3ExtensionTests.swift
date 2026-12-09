@@ -282,9 +282,7 @@ struct S3ExtensionTests {
         #expect(values3?.versionId == "5")
     }
 
-    @Test(
-        .disabled(if: TestEnvironment.isUsingLocalstack, "Localstack does not support S3 select")
-    )
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not support SelectObjectContent"))
     func testSelectObjectContent() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1, timeout: .seconds(120))
         let filename = "testSelectObjectContent.csv"

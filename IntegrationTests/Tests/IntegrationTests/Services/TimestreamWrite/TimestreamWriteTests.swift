@@ -20,7 +20,7 @@ import Testing
 // testing query service
 @Suite(
     .awsClient(),
-    .disabled(if: TestEnvironment.isUsingLocalstack, "TimestreamWrite is not available while using Localstack")
+    .disabled(if: TestEnvironment.isUsingEmulator, "The emulator answers AmbiguousService for timestream")
 )
 struct TimestreamWriteTests {
     /// create Timestream database with supplied name and run supplied closure

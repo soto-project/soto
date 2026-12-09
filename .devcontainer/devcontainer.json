@@ -1,8 +1,8 @@
 {
   "name": "Soto Swift",
-  "dockerComposeFile": "docker-compose.yml",
+  "dockerComposeFile": ["../docker/docker-compose.yml", "docker-compose.yml"],
   "service": "app",
-  "workspaceFolder": "/workspace",
+  "workspaceFolder": "/workspace/soto",
   // Configure tool-specific properties.
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
@@ -24,10 +24,7 @@
           "sswg.swift-lang"
       ],
       "settings": {
-        "lldb.library": "/usr/lib/liblldb.so",
-        "terminal.integrated.env.linux": {
-          "LOCALSTACK_ENDPOINT": "http://localstack:4566"
-        }
+        "lldb.library": "/usr/lib/liblldb.so"
       }
     }
   }

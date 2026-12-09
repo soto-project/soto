@@ -17,8 +17,7 @@ import SotoSES
 import Testing
 
 @Suite(
-    .awsClient(),
-    .disabled(if: TestEnvironment.isUsingLocalstack, "SES tests don't work with localstack")
+    .awsClient()
 )
 struct SESTests {
     // Tests query protocol requests with no body
@@ -29,7 +28,7 @@ struct SESTests {
     }
 
     // test fips region
-    @Test
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"))
     func testFipsRegion() async throws {
         struct TestError: Error {}
         struct TestRequestMiddleware: AWSMiddlewareProtocol {

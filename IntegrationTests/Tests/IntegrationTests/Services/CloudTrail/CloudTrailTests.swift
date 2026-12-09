@@ -17,11 +17,10 @@ import SotoCloudTrail
 import Testing
 
 @Suite(
-    .disabled(if: TestEnvironment.isUsingLocalstack, "Cloud trail tests don't work with localstack"),
     .awsClient(),
 )
 struct CloudTrailTests {
-    @Test func testLookupEvents() async throws {
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not record CloudTrail events")) func testLookupEvents() async throws {
         let cloudTrail = CloudTrail(client: AWSClientTrait.client, region: .euwest1)
         let from = Date(timeIntervalSinceNow: -1 * 24 * 60 * 60)
         let to = Date()

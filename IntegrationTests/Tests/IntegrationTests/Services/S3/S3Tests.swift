@@ -63,12 +63,7 @@ struct S3Tests {
     @Test
     func testPutGetObjectWithSpecialName() async throws {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
-        let filename =
-            if TestEnvironment.isUsingLocalstack {
-                "test $filé+!@£$%^&*()_=-[]{}\\|';:\",./?><~`.txt"
-            } else {
-                "test $filé+!@£$%2F%^&*()_=-[]{}\\|';:\",./?><~`.txt"
-            }
+        let filename = "test $filé+!@£$%2F%^&*()_=-[]{}\\|';:\",./?><~`.txt"
         try await self.testPutGetObject(
             filename: filename,
             contents: .init(string: "testing S3.PutObject and S3.GetObject"),
@@ -167,7 +162,7 @@ struct S3Tests {
     }
 
     /// test 100-Complete header forces failed request to quit before uploading everything
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test 100 reponses with localstack"))
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not reject the request before the body is sent"))
     func testPut100Complete() async throws {
         struct Verify100CompleteMiddleware: AWSMiddlewareProtocol {
             func handle(
@@ -370,7 +365,7 @@ struct S3Tests {
     }
 
     @Test(
-        .disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test signing using localstack"),
+        .disabled(if: TestEnvironment.isUsingEmulator, "The emulator answers 403 to presigned URLs"),
         .s3Bucket
     )
     func testSignedURL() async throws {
@@ -410,7 +405,7 @@ struct S3Tests {
         #expect(byteBuffer == getBuffer)
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test dual stack endoints using localstack"))
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"))
     func testDualStack() async throws {
         struct VerifyDualStackMiddleware: AWSMiddlewareProtocol {
             func handle(
@@ -437,7 +432,7 @@ struct S3Tests {
         )
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test fips endoints using localstack"))
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"))
     func testFIPSEndpoints() async throws {
         struct VerifyFipsEndpointMiddleware: AWSMiddlewareProtocol {
             func handle(
@@ -465,7 +460,7 @@ struct S3Tests {
     }
 
     @Test(
-        .disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test transfer accelerated endoints using localstack"),
+        .disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"),
         .s3Bucket
     )
     func testTransferAccelerated() async throws {
@@ -522,7 +517,7 @@ struct S3Tests {
         try await s3.waitUntilObjectNotExists(.init(bucket: S3BucketTrait.name, key: filename))
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack returns the wrong error"))
+    @Test
     func testError() async {
         let s3 = S3(client: AWSClientTrait.client, region: .useast1)
         let error = await #expect(throws: S3ErrorType.self) {
@@ -559,7 +554,7 @@ struct S3Tests {
     }
 
     @Test(
-        .disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test s3 express with localstack"),
+        .disabled(if: TestEnvironment.isUsingEmulator, "The emulator has no S3 Express directory buckets"),
         S3BucketTrait(
             name: "soto-test-directory-bucket--use1-az6--x-s3",
             createBucketConfiguration: .init(
@@ -598,9 +593,7 @@ struct S3Tests {
     }
 
     /// test S3 control host is prefixed with account id
-    @Test(
-        .disabled(if: TestEnvironment.isUsingLocalstack, "Cannot test s3 access points with localstack")
-    )
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "S3 Control puts the account ID in the hostname"))
     func testS3AccessPoints() async throws {
         let sts = STS(client: AWSClientTrait.client, region: .useast1)
         let identity = try await sts.getCallerIdentity()

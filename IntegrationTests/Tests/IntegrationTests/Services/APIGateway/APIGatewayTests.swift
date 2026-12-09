@@ -92,10 +92,8 @@ struct APIGatewayTests {
         }
         switch error?.error {
         case .notFoundException:
-            if !TestEnvironment.isUsingLocalstack {
-                #expect(error?.message?.hasPrefix("Invalid API identifier specified") == true)
-                #expect(error?.message?.hasSuffix(":Test+%/*%25") == true)
-            }
+            #expect(error?.message?.hasPrefix("Invalid API identifier specified") == true)
+            #expect(error?.message?.hasSuffix(":Test+%/*%25") == true)
         default:
             Issue.record("Expected notFoundException, got \(String(describing: error?.error))")
         }

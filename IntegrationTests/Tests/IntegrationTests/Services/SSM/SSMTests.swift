@@ -62,7 +62,7 @@ struct SSMTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Doesn't work with localstack"))
+    @Test
     func testError() async throws {
         let ssm = SSM(client: AWSClientTrait.client, region: .useast1)
         let error = await #expect(throws: SSMErrorType.self) {
