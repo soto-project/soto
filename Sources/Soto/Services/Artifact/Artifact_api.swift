@@ -73,7 +73,7 @@ public struct Artifact: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Artifact"),
-                    StandardEndpointProvider()
+                    StandardPartitionEndpointProvider(endpointPatternType: .serviceRegionDNSSuffix)
                 ),
                 middleware: middleware,
                 timeout: timeout,

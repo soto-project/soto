@@ -73,7 +73,7 @@ public struct BCMDashboards: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "BCM Dashboards"),
-                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
+                    DualStackOnlyEndpointProvider(StandardPartitionEndpointProvider(endpointPatternType: .serviceRegionDNSSuffix))
                 ),
                 middleware: middleware,
                 timeout: timeout,
