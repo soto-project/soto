@@ -131,7 +131,7 @@ public struct RedshiftServerless: AWSService {
     /// Converts a recovery point to a snapshot. For more information about recovery points and snapshots, see Working with snapshots and recovery points.
     @Sendable
     @inlinable
-    public func convertRecoveryPointToSnapshot(_ input: ConvertRecoveryPointToSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConvertRecoveryPointToSnapshotResponse {
+    public func convertRecoveryPointToSnapshot(_ input: ConvertRecoveryPointToSnapshotRequest, logger: Logger = .current) async throws -> ConvertRecoveryPointToSnapshotResponse {
         try await self.client.execute(
             operation: "ConvertRecoveryPointToSnapshot", 
             path: "/", 
@@ -155,7 +155,7 @@ public struct RedshiftServerless: AWSService {
         retentionPeriod: Int? = nil,
         snapshotName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConvertRecoveryPointToSnapshotResponse {
         let input = ConvertRecoveryPointToSnapshotRequest(
             recoveryPointId: recoveryPointId, 
@@ -169,7 +169,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates a custom domain association for Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func createCustomDomainAssociation(_ input: CreateCustomDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomDomainAssociationResponse {
+    public func createCustomDomainAssociation(_ input: CreateCustomDomainAssociationRequest, logger: Logger = .current) async throws -> CreateCustomDomainAssociationResponse {
         try await self.client.execute(
             operation: "CreateCustomDomainAssociation", 
             path: "/", 
@@ -191,7 +191,7 @@ public struct RedshiftServerless: AWSService {
         customDomainCertificateArn: String,
         customDomainName: String,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomDomainAssociationResponse {
         let input = CreateCustomDomainAssociationRequest(
             customDomainCertificateArn: customDomainCertificateArn, 
@@ -204,7 +204,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates an Amazon Redshift Serverless managed VPC endpoint.
     @Sendable
     @inlinable
-    public func createEndpointAccess(_ input: CreateEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointAccessResponse {
+    public func createEndpointAccess(_ input: CreateEndpointAccessRequest, logger: Logger = .current) async throws -> CreateEndpointAccessResponse {
         try await self.client.execute(
             operation: "CreateEndpointAccess", 
             path: "/", 
@@ -230,7 +230,7 @@ public struct RedshiftServerless: AWSService {
         subnetIds: [String],
         vpcSecurityGroupIds: [String]? = nil,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointAccessResponse {
         let input = CreateEndpointAccessRequest(
             endpointName: endpointName, 
@@ -245,7 +245,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates a namespace in Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func createNamespace(_ input: CreateNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNamespaceResponse {
+    public func createNamespace(_ input: CreateNamespaceRequest, logger: Logger = .current) async throws -> CreateNamespaceResponse {
         try await self.client.execute(
             operation: "CreateNamespace", 
             path: "/", 
@@ -285,7 +285,7 @@ public struct RedshiftServerless: AWSService {
         namespaceName: String,
         redshiftIdcApplicationArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNamespaceResponse {
         let input = CreateNamespaceRequest(
             adminPasswordSecretKmsKeyId: adminPasswordSecretKmsKeyId, 
@@ -307,7 +307,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.
     @Sendable
     @inlinable
-    public func createReservation(_ input: CreateReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReservationResponse {
+    public func createReservation(_ input: CreateReservationRequest, logger: Logger = .current) async throws -> CreateReservationResponse {
         try await self.client.execute(
             operation: "CreateReservation", 
             path: "/", 
@@ -329,7 +329,7 @@ public struct RedshiftServerless: AWSService {
         capacity: Int = 0,
         clientToken: String? = CreateReservationRequest.idempotencyToken(),
         offeringId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReservationResponse {
         let input = CreateReservationRequest(
             capacity: capacity, 
@@ -342,7 +342,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the CreateSnapshot API operation.
     @Sendable
     @inlinable
-    public func createScheduledAction(_ input: CreateScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduledActionResponse {
+    public func createScheduledAction(_ input: CreateScheduledActionRequest, logger: Logger = .current) async throws -> CreateScheduledActionResponse {
         try await self.client.execute(
             operation: "CreateScheduledAction", 
             path: "/", 
@@ -376,7 +376,7 @@ public struct RedshiftServerless: AWSService {
         scheduledActionName: String,
         startTime: Date? = nil,
         targetAction: TargetAction,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduledActionResponse {
         let input = CreateScheduledActionRequest(
             enabled: enabled, 
@@ -395,7 +395,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates a snapshot of all databases in a namespace. For more information about snapshots, see  Working with snapshots and recovery points.
     @Sendable
     @inlinable
-    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotResponse {
+    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = .current) async throws -> CreateSnapshotResponse {
         try await self.client.execute(
             operation: "CreateSnapshot", 
             path: "/", 
@@ -419,7 +419,7 @@ public struct RedshiftServerless: AWSService {
         retentionPeriod: Int? = nil,
         snapshotName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotResponse {
         let input = CreateSnapshotRequest(
             namespaceName: namespaceName, 
@@ -433,7 +433,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func createSnapshotCopyConfiguration(_ input: CreateSnapshotCopyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotCopyConfigurationResponse {
+    public func createSnapshotCopyConfiguration(_ input: CreateSnapshotCopyConfigurationRequest, logger: Logger = .current) async throws -> CreateSnapshotCopyConfigurationResponse {
         try await self.client.execute(
             operation: "CreateSnapshotCopyConfiguration", 
             path: "/", 
@@ -457,7 +457,7 @@ public struct RedshiftServerless: AWSService {
         destinationRegion: String,
         namespaceName: String,
         snapshotRetentionPeriod: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotCopyConfigurationResponse {
         let input = CreateSnapshotCopyConfigurationRequest(
             destinationKmsKeyId: destinationKmsKeyId, 
@@ -471,7 +471,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is identified by the returned usage limit identifier.
     @Sendable
     @inlinable
-    public func createUsageLimit(_ input: CreateUsageLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUsageLimitResponse {
+    public func createUsageLimit(_ input: CreateUsageLimitRequest, logger: Logger = .current) async throws -> CreateUsageLimitResponse {
         try await self.client.execute(
             operation: "CreateUsageLimit", 
             path: "/", 
@@ -497,7 +497,7 @@ public struct RedshiftServerless: AWSService {
         period: UsageLimitPeriod? = nil,
         resourceArn: String,
         usageType: UsageLimitUsageType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUsageLimitResponse {
         let input = CreateUsageLimitRequest(
             amount: amount, 
@@ -512,7 +512,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates an workgroup in Amazon Redshift Serverless. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the following capabilities are blocked:    Creating a public access workgroup   Modifying a private workgroup to public   Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide.
     @Sendable
     @inlinable
-    public func createWorkgroup(_ input: CreateWorkgroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkgroupResponse {
+    public func createWorkgroup(_ input: CreateWorkgroupRequest, logger: Logger = .current) async throws -> CreateWorkgroupResponse {
         try await self.client.execute(
             operation: "CreateWorkgroup", 
             path: "/", 
@@ -558,7 +558,7 @@ public struct RedshiftServerless: AWSService {
         tags: [Tag]? = nil,
         trackName: String? = nil,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkgroupResponse {
         let input = CreateWorkgroupRequest(
             baseCapacity: baseCapacity, 
@@ -583,7 +583,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a custom domain association for Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func deleteCustomDomainAssociation(_ input: DeleteCustomDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomDomainAssociationResponse {
+    public func deleteCustomDomainAssociation(_ input: DeleteCustomDomainAssociationRequest, logger: Logger = .current) async throws -> DeleteCustomDomainAssociationResponse {
         try await self.client.execute(
             operation: "DeleteCustomDomainAssociation", 
             path: "/", 
@@ -603,7 +603,7 @@ public struct RedshiftServerless: AWSService {
     public func deleteCustomDomainAssociation(
         customDomainName: String,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomDomainAssociationResponse {
         let input = DeleteCustomDomainAssociationRequest(
             customDomainName: customDomainName, 
@@ -615,7 +615,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes an Amazon Redshift Serverless managed VPC endpoint.
     @Sendable
     @inlinable
-    public func deleteEndpointAccess(_ input: DeleteEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEndpointAccessResponse {
+    public func deleteEndpointAccess(_ input: DeleteEndpointAccessRequest, logger: Logger = .current) async throws -> DeleteEndpointAccessResponse {
         try await self.client.execute(
             operation: "DeleteEndpointAccess", 
             path: "/", 
@@ -633,7 +633,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteEndpointAccess(
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEndpointAccessResponse {
         let input = DeleteEndpointAccessRequest(
             endpointName: endpointName
@@ -644,7 +644,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can create a final snapshot that has all of the data within the namespace.
     @Sendable
     @inlinable
-    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNamespaceResponse {
+    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = .current) async throws -> DeleteNamespaceResponse {
         try await self.client.execute(
             operation: "DeleteNamespace", 
             path: "/", 
@@ -666,7 +666,7 @@ public struct RedshiftServerless: AWSService {
         finalSnapshotName: String? = nil,
         finalSnapshotRetentionPeriod: Int? = nil,
         namespaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNamespaceResponse {
         let input = DeleteNamespaceRequest(
             finalSnapshotName: finalSnapshotName, 
@@ -679,7 +679,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes the specified resource policy.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -697,7 +697,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -708,7 +708,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a scheduled action.
     @Sendable
     @inlinable
-    public func deleteScheduledAction(_ input: DeleteScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduledActionResponse {
+    public func deleteScheduledAction(_ input: DeleteScheduledActionRequest, logger: Logger = .current) async throws -> DeleteScheduledActionResponse {
         try await self.client.execute(
             operation: "DeleteScheduledAction", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteScheduledAction(
         scheduledActionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduledActionResponse {
         let input = DeleteScheduledActionRequest(
             scheduledActionName: scheduledActionName
@@ -737,7 +737,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a snapshot from Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotResponse {
+    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = .current) async throws -> DeleteSnapshotResponse {
         try await self.client.execute(
             operation: "DeleteSnapshot", 
             path: "/", 
@@ -755,7 +755,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteSnapshot(
         snapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotResponse {
         let input = DeleteSnapshotRequest(
             snapshotName: snapshotName
@@ -766,7 +766,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a snapshot copy configuration
     @Sendable
     @inlinable
-    public func deleteSnapshotCopyConfiguration(_ input: DeleteSnapshotCopyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotCopyConfigurationResponse {
+    public func deleteSnapshotCopyConfiguration(_ input: DeleteSnapshotCopyConfigurationRequest, logger: Logger = .current) async throws -> DeleteSnapshotCopyConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteSnapshotCopyConfiguration", 
             path: "/", 
@@ -784,7 +784,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteSnapshotCopyConfiguration(
         snapshotCopyConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotCopyConfigurationResponse {
         let input = DeleteSnapshotCopyConfigurationRequest(
             snapshotCopyConfigurationId: snapshotCopyConfigurationId
@@ -795,7 +795,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a usage limit from Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func deleteUsageLimit(_ input: DeleteUsageLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUsageLimitResponse {
+    public func deleteUsageLimit(_ input: DeleteUsageLimitRequest, logger: Logger = .current) async throws -> DeleteUsageLimitResponse {
         try await self.client.execute(
             operation: "DeleteUsageLimit", 
             path: "/", 
@@ -813,7 +813,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteUsageLimit(
         usageLimitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUsageLimitResponse {
         let input = DeleteUsageLimitRequest(
             usageLimitId: usageLimitId
@@ -824,7 +824,7 @@ public struct RedshiftServerless: AWSService {
     /// Deletes a workgroup.
     @Sendable
     @inlinable
-    public func deleteWorkgroup(_ input: DeleteWorkgroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkgroupResponse {
+    public func deleteWorkgroup(_ input: DeleteWorkgroupRequest, logger: Logger = .current) async throws -> DeleteWorkgroupResponse {
         try await self.client.execute(
             operation: "DeleteWorkgroup", 
             path: "/", 
@@ -842,7 +842,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func deleteWorkgroup(
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkgroupResponse {
         let input = DeleteWorkgroupRequest(
             workgroupName: workgroupName
@@ -853,7 +853,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns a database user name and temporary password with temporary authorization to log in to Amazon Redshift Serverless. By default, the temporary credentials expire in 900 seconds. You can optionally specify a duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes). The Identity and Access Management (IAM) user or role that runs GetCredentials must have an IAM policy attached that allows access to all necessary actions and resources. If the DbName parameter is specified, the IAM policy must allow access to the resource dbname for the specified database name.
     @Sendable
     @inlinable
-    public func getCredentials(_ input: GetCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCredentialsResponse {
+    public func getCredentials(_ input: GetCredentialsRequest, logger: Logger = .current) async throws -> GetCredentialsResponse {
         try await self.client.execute(
             operation: "GetCredentials", 
             path: "/", 
@@ -877,7 +877,7 @@ public struct RedshiftServerless: AWSService {
         dbName: String? = nil,
         durationSeconds: Int? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCredentialsResponse {
         let input = GetCredentialsRequest(
             customDomainName: customDomainName, 
@@ -891,7 +891,7 @@ public struct RedshiftServerless: AWSService {
     /// Gets information about a specific custom domain association.
     @Sendable
     @inlinable
-    public func getCustomDomainAssociation(_ input: GetCustomDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomDomainAssociationResponse {
+    public func getCustomDomainAssociation(_ input: GetCustomDomainAssociationRequest, logger: Logger = .current) async throws -> GetCustomDomainAssociationResponse {
         try await self.client.execute(
             operation: "GetCustomDomainAssociation", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct RedshiftServerless: AWSService {
     public func getCustomDomainAssociation(
         customDomainName: String,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomDomainAssociationResponse {
         let input = GetCustomDomainAssociationRequest(
             customDomainName: customDomainName, 
@@ -923,7 +923,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information, such as the name, about a VPC endpoint.
     @Sendable
     @inlinable
-    public func getEndpointAccess(_ input: GetEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEndpointAccessResponse {
+    public func getEndpointAccess(_ input: GetEndpointAccessRequest, logger: Logger = .current) async throws -> GetEndpointAccessResponse {
         try await self.client.execute(
             operation: "GetEndpointAccess", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getEndpointAccess(
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEndpointAccessResponse {
         let input = GetEndpointAccessRequest(
             endpointName: endpointName
@@ -952,7 +952,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups. The token provides secure access to data within the specified workgroups using Identity Center identity propagation. The token expires after a specified duration and must be refreshed for continued access. The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken must have appropriate permissions to access the specified workgroups and Identity Center integration must be configured for the workgroups.
     @Sendable
     @inlinable
-    public func getIdentityCenterAuthToken(_ input: GetIdentityCenterAuthTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityCenterAuthTokenResponse {
+    public func getIdentityCenterAuthToken(_ input: GetIdentityCenterAuthTokenRequest, logger: Logger = .current) async throws -> GetIdentityCenterAuthTokenResponse {
         try await self.client.execute(
             operation: "GetIdentityCenterAuthToken", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getIdentityCenterAuthToken(
         workgroupNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityCenterAuthTokenResponse {
         let input = GetIdentityCenterAuthTokenRequest(
             workgroupNames: workgroupNames
@@ -981,7 +981,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a namespace in Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func getNamespace(_ input: GetNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNamespaceResponse {
+    public func getNamespace(_ input: GetNamespaceRequest, logger: Logger = .current) async throws -> GetNamespaceResponse {
         try await self.client.execute(
             operation: "GetNamespace", 
             path: "/", 
@@ -999,7 +999,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getNamespace(
         namespaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNamespaceResponse {
         let input = GetNamespaceRequest(
             namespaceName: namespaceName
@@ -1010,7 +1010,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a recovery point.
     @Sendable
     @inlinable
-    public func getRecoveryPoint(_ input: GetRecoveryPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryPointResponse {
+    public func getRecoveryPoint(_ input: GetRecoveryPointRequest, logger: Logger = .current) async throws -> GetRecoveryPointResponse {
         try await self.client.execute(
             operation: "GetRecoveryPoint", 
             path: "/", 
@@ -1028,7 +1028,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getRecoveryPoint(
         recoveryPointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryPointResponse {
         let input = GetRecoveryPointRequest(
             recoveryPointId: recoveryPointId
@@ -1039,7 +1039,7 @@ public struct RedshiftServerless: AWSService {
     /// Gets an Amazon Redshift Serverless reservation. A reservation gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.
     @Sendable
     @inlinable
-    public func getReservation(_ input: GetReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservationResponse {
+    public func getReservation(_ input: GetReservationRequest, logger: Logger = .current) async throws -> GetReservationResponse {
         try await self.client.execute(
             operation: "GetReservation", 
             path: "/", 
@@ -1057,7 +1057,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getReservation(
         reservationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservationResponse {
         let input = GetReservationRequest(
             reservationId: reservationId
@@ -1068,7 +1068,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns the reservation offering. The offering determines the payment schedule for the reservation.
     @Sendable
     @inlinable
-    public func getReservationOffering(_ input: GetReservationOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservationOfferingResponse {
+    public func getReservationOffering(_ input: GetReservationOfferingRequest, logger: Logger = .current) async throws -> GetReservationOfferingResponse {
         try await self.client.execute(
             operation: "GetReservationOffering", 
             path: "/", 
@@ -1086,7 +1086,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getReservationOffering(
         offeringId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservationOfferingResponse {
         let input = GetReservationOfferingRequest(
             offeringId: offeringId
@@ -1097,7 +1097,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns a resource policy.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -1115,7 +1115,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1126,7 +1126,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a scheduled action.
     @Sendable
     @inlinable
-    public func getScheduledAction(_ input: GetScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScheduledActionResponse {
+    public func getScheduledAction(_ input: GetScheduledActionRequest, logger: Logger = .current) async throws -> GetScheduledActionResponse {
         try await self.client.execute(
             operation: "GetScheduledAction", 
             path: "/", 
@@ -1144,7 +1144,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getScheduledAction(
         scheduledActionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScheduledActionResponse {
         let input = GetScheduledActionRequest(
             scheduledActionName: scheduledActionName
@@ -1155,7 +1155,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a specific snapshot.
     @Sendable
     @inlinable
-    public func getSnapshot(_ input: GetSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSnapshotResponse {
+    public func getSnapshot(_ input: GetSnapshotRequest, logger: Logger = .current) async throws -> GetSnapshotResponse {
         try await self.client.execute(
             operation: "GetSnapshot", 
             path: "/", 
@@ -1177,7 +1177,7 @@ public struct RedshiftServerless: AWSService {
         ownerAccount: String? = nil,
         snapshotArn: String? = nil,
         snapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSnapshotResponse {
         let input = GetSnapshotRequest(
             ownerAccount: ownerAccount, 
@@ -1190,7 +1190,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a TableRestoreStatus object.
     @Sendable
     @inlinable
-    public func getTableRestoreStatus(_ input: GetTableRestoreStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableRestoreStatusResponse {
+    public func getTableRestoreStatus(_ input: GetTableRestoreStatusRequest, logger: Logger = .current) async throws -> GetTableRestoreStatusResponse {
         try await self.client.execute(
             operation: "GetTableRestoreStatus", 
             path: "/", 
@@ -1208,7 +1208,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getTableRestoreStatus(
         tableRestoreRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableRestoreStatusResponse {
         let input = GetTableRestoreStatusRequest(
             tableRestoreRequestId: tableRestoreRequestId
@@ -1219,7 +1219,7 @@ public struct RedshiftServerless: AWSService {
     /// Get the Redshift Serverless version for a specified track.
     @Sendable
     @inlinable
-    public func getTrack(_ input: GetTrackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrackResponse {
+    public func getTrack(_ input: GetTrackRequest, logger: Logger = .current) async throws -> GetTrackResponse {
         try await self.client.execute(
             operation: "GetTrack", 
             path: "/", 
@@ -1237,7 +1237,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getTrack(
         trackName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrackResponse {
         let input = GetTrackRequest(
             trackName: trackName
@@ -1248,7 +1248,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a usage limit.
     @Sendable
     @inlinable
-    public func getUsageLimit(_ input: GetUsageLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageLimitResponse {
+    public func getUsageLimit(_ input: GetUsageLimitRequest, logger: Logger = .current) async throws -> GetUsageLimitResponse {
         try await self.client.execute(
             operation: "GetUsageLimit", 
             path: "/", 
@@ -1266,7 +1266,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getUsageLimit(
         usageLimitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsageLimitResponse {
         let input = GetUsageLimitRequest(
             usageLimitId: usageLimitId
@@ -1277,7 +1277,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a specific workgroup.
     @Sendable
     @inlinable
-    public func getWorkgroup(_ input: GetWorkgroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkgroupResponse {
+    public func getWorkgroup(_ input: GetWorkgroupRequest, logger: Logger = .current) async throws -> GetWorkgroupResponse {
         try await self.client.execute(
             operation: "GetWorkgroup", 
             path: "/", 
@@ -1295,7 +1295,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func getWorkgroup(
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkgroupResponse {
         let input = GetWorkgroupRequest(
             workgroupName: workgroupName
@@ -1306,7 +1306,7 @@ public struct RedshiftServerless: AWSService {
     ///  Lists custom domain associations for Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func listCustomDomainAssociations(_ input: ListCustomDomainAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomDomainAssociationsResponse {
+    public func listCustomDomainAssociations(_ input: ListCustomDomainAssociationsRequest, logger: Logger = .current) async throws -> ListCustomDomainAssociationsResponse {
         try await self.client.execute(
             operation: "ListCustomDomainAssociations", 
             path: "/", 
@@ -1330,7 +1330,7 @@ public struct RedshiftServerless: AWSService {
         customDomainName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomDomainAssociationsResponse {
         let input = ListCustomDomainAssociationsRequest(
             customDomainCertificateArn: customDomainCertificateArn, 
@@ -1344,7 +1344,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns an array of EndpointAccess objects and relevant information.
     @Sendable
     @inlinable
-    public func listEndpointAccess(_ input: ListEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEndpointAccessResponse {
+    public func listEndpointAccess(_ input: ListEndpointAccessRequest, logger: Logger = .current) async throws -> ListEndpointAccessResponse {
         try await self.client.execute(
             operation: "ListEndpointAccess", 
             path: "/", 
@@ -1370,7 +1370,7 @@ public struct RedshiftServerless: AWSService {
         ownerAccount: String? = nil,
         vpcId: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEndpointAccessResponse {
         let input = ListEndpointAccessRequest(
             maxResults: maxResults, 
@@ -1385,7 +1385,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a list of specified managed workgroups in your account.
     @Sendable
     @inlinable
-    public func listManagedWorkgroups(_ input: ListManagedWorkgroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedWorkgroupsResponse {
+    public func listManagedWorkgroups(_ input: ListManagedWorkgroupsRequest, logger: Logger = .current) async throws -> ListManagedWorkgroupsResponse {
         try await self.client.execute(
             operation: "ListManagedWorkgroups", 
             path: "/", 
@@ -1407,7 +1407,7 @@ public struct RedshiftServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedWorkgroupsResponse {
         let input = ListManagedWorkgroupsRequest(
             maxResults: maxResults, 
@@ -1420,7 +1420,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a list of specified namespaces.
     @Sendable
     @inlinable
-    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNamespacesResponse {
+    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = .current) async throws -> ListNamespacesResponse {
         try await self.client.execute(
             operation: "ListNamespaces", 
             path: "/", 
@@ -1440,7 +1440,7 @@ public struct RedshiftServerless: AWSService {
     public func listNamespaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNamespacesResponse {
         let input = ListNamespacesRequest(
             maxResults: maxResults, 
@@ -1452,7 +1452,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns an array of recovery points.
     @Sendable
     @inlinable
-    public func listRecoveryPoints(_ input: ListRecoveryPointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecoveryPointsResponse {
+    public func listRecoveryPoints(_ input: ListRecoveryPointsRequest, logger: Logger = .current) async throws -> ListRecoveryPointsResponse {
         try await self.client.execute(
             operation: "ListRecoveryPoints", 
             path: "/", 
@@ -1480,7 +1480,7 @@ public struct RedshiftServerless: AWSService {
         namespaceName: String? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecoveryPointsResponse {
         let input = ListRecoveryPointsRequest(
             endTime: endTime, 
@@ -1496,7 +1496,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns the current reservation offerings in your account.
     @Sendable
     @inlinable
-    public func listReservationOfferings(_ input: ListReservationOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReservationOfferingsResponse {
+    public func listReservationOfferings(_ input: ListReservationOfferingsRequest, logger: Logger = .current) async throws -> ListReservationOfferingsResponse {
         try await self.client.execute(
             operation: "ListReservationOfferings", 
             path: "/", 
@@ -1516,7 +1516,7 @@ public struct RedshiftServerless: AWSService {
     public func listReservationOfferings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReservationOfferingsResponse {
         let input = ListReservationOfferingsRequest(
             maxResults: maxResults, 
@@ -1528,7 +1528,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns a list of Reservation objects.
     @Sendable
     @inlinable
-    public func listReservations(_ input: ListReservationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReservationsResponse {
+    public func listReservations(_ input: ListReservationsRequest, logger: Logger = .current) async throws -> ListReservationsResponse {
         try await self.client.execute(
             operation: "ListReservations", 
             path: "/", 
@@ -1548,7 +1548,7 @@ public struct RedshiftServerless: AWSService {
     public func listReservations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReservationsResponse {
         let input = ListReservationsRequest(
             maxResults: maxResults, 
@@ -1560,7 +1560,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions.
     @Sendable
     @inlinable
-    public func listScheduledActions(_ input: ListScheduledActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduledActionsResponse {
+    public func listScheduledActions(_ input: ListScheduledActionsRequest, logger: Logger = .current) async throws -> ListScheduledActionsResponse {
         try await self.client.execute(
             operation: "ListScheduledActions", 
             path: "/", 
@@ -1582,7 +1582,7 @@ public struct RedshiftServerless: AWSService {
         maxResults: Int? = nil,
         namespaceName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduledActionsResponse {
         let input = ListScheduledActionsRequest(
             maxResults: maxResults, 
@@ -1595,7 +1595,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns a list of snapshot copy configurations.
     @Sendable
     @inlinable
-    public func listSnapshotCopyConfigurations(_ input: ListSnapshotCopyConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSnapshotCopyConfigurationsResponse {
+    public func listSnapshotCopyConfigurations(_ input: ListSnapshotCopyConfigurationsRequest, logger: Logger = .current) async throws -> ListSnapshotCopyConfigurationsResponse {
         try await self.client.execute(
             operation: "ListSnapshotCopyConfigurations", 
             path: "/", 
@@ -1617,7 +1617,7 @@ public struct RedshiftServerless: AWSService {
         maxResults: Int? = nil,
         namespaceName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSnapshotCopyConfigurationsResponse {
         let input = ListSnapshotCopyConfigurationsRequest(
             maxResults: maxResults, 
@@ -1630,7 +1630,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns a list of snapshots.
     @Sendable
     @inlinable
-    public func listSnapshots(_ input: ListSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSnapshotsResponse {
+    public func listSnapshots(_ input: ListSnapshotsRequest, logger: Logger = .current) async throws -> ListSnapshotsResponse {
         try await self.client.execute(
             operation: "ListSnapshots", 
             path: "/", 
@@ -1660,7 +1660,7 @@ public struct RedshiftServerless: AWSService {
         nextToken: String? = nil,
         ownerAccount: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSnapshotsResponse {
         let input = ListSnapshotsRequest(
             endTime: endTime, 
@@ -1677,7 +1677,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about an array of TableRestoreStatus objects.
     @Sendable
     @inlinable
-    public func listTableRestoreStatus(_ input: ListTableRestoreStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTableRestoreStatusResponse {
+    public func listTableRestoreStatus(_ input: ListTableRestoreStatusRequest, logger: Logger = .current) async throws -> ListTableRestoreStatusResponse {
         try await self.client.execute(
             operation: "ListTableRestoreStatus", 
             path: "/", 
@@ -1701,7 +1701,7 @@ public struct RedshiftServerless: AWSService {
         namespaceName: String? = nil,
         nextToken: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTableRestoreStatusResponse {
         let input = ListTableRestoreStatusRequest(
             maxResults: maxResults, 
@@ -1715,7 +1715,7 @@ public struct RedshiftServerless: AWSService {
     /// Lists the tags assigned to a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1733,7 +1733,7 @@ public struct RedshiftServerless: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1744,7 +1744,7 @@ public struct RedshiftServerless: AWSService {
     /// List the Amazon Redshift Serverless versions.
     @Sendable
     @inlinable
-    public func listTracks(_ input: ListTracksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTracksResponse {
+    public func listTracks(_ input: ListTracksRequest, logger: Logger = .current) async throws -> ListTracksResponse {
         try await self.client.execute(
             operation: "ListTracks", 
             path: "/", 
@@ -1764,7 +1764,7 @@ public struct RedshiftServerless: AWSService {
     public func listTracks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTracksResponse {
         let input = ListTracksRequest(
             maxResults: maxResults, 
@@ -1776,7 +1776,7 @@ public struct RedshiftServerless: AWSService {
     /// Lists all usage limits within Amazon Redshift Serverless.
     @Sendable
     @inlinable
-    public func listUsageLimits(_ input: ListUsageLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsageLimitsResponse {
+    public func listUsageLimits(_ input: ListUsageLimitsRequest, logger: Logger = .current) async throws -> ListUsageLimitsResponse {
         try await self.client.execute(
             operation: "ListUsageLimits", 
             path: "/", 
@@ -1800,7 +1800,7 @@ public struct RedshiftServerless: AWSService {
         nextToken: String? = nil,
         resourceArn: String? = nil,
         usageType: UsageLimitUsageType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsageLimitsResponse {
         let input = ListUsageLimitsRequest(
             maxResults: maxResults, 
@@ -1814,7 +1814,7 @@ public struct RedshiftServerless: AWSService {
     /// Returns information about a list of specified workgroups.
     @Sendable
     @inlinable
-    public func listWorkgroups(_ input: ListWorkgroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkgroupsResponse {
+    public func listWorkgroups(_ input: ListWorkgroupsRequest, logger: Logger = .current) async throws -> ListWorkgroupsResponse {
         try await self.client.execute(
             operation: "ListWorkgroups", 
             path: "/", 
@@ -1836,7 +1836,7 @@ public struct RedshiftServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         ownerAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkgroupsResponse {
         let input = ListWorkgroupsRequest(
             maxResults: maxResults, 
@@ -1849,7 +1849,7 @@ public struct RedshiftServerless: AWSService {
     /// Creates or updates a resource policy. Currently, you can use policies to share snapshots across Amazon Web Services accounts.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -1869,7 +1869,7 @@ public struct RedshiftServerless: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -1881,7 +1881,7 @@ public struct RedshiftServerless: AWSService {
     /// Restore the data from a recovery point.
     @Sendable
     @inlinable
-    public func restoreFromRecoveryPoint(_ input: RestoreFromRecoveryPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreFromRecoveryPointResponse {
+    public func restoreFromRecoveryPoint(_ input: RestoreFromRecoveryPointRequest, logger: Logger = .current) async throws -> RestoreFromRecoveryPointResponse {
         try await self.client.execute(
             operation: "RestoreFromRecoveryPoint", 
             path: "/", 
@@ -1905,7 +1905,7 @@ public struct RedshiftServerless: AWSService {
         namespaceName: String,
         recoveryPointId: String,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreFromRecoveryPointResponse {
         let input = RestoreFromRecoveryPointRequest(
             maintainIntegration: maintainIntegration, 
@@ -1919,7 +1919,7 @@ public struct RedshiftServerless: AWSService {
     /// Restores a namespace from a snapshot.
     @Sendable
     @inlinable
-    public func restoreFromSnapshot(_ input: RestoreFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreFromSnapshotResponse {
+    public func restoreFromSnapshot(_ input: RestoreFromSnapshotRequest, logger: Logger = .current) async throws -> RestoreFromSnapshotResponse {
         try await self.client.execute(
             operation: "RestoreFromSnapshot", 
             path: "/", 
@@ -1951,7 +1951,7 @@ public struct RedshiftServerless: AWSService {
         snapshotArn: String? = nil,
         snapshotName: String? = nil,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreFromSnapshotResponse {
         let input = RestoreFromSnapshotRequest(
             adminPasswordSecretKmsKeyId: adminPasswordSecretKmsKeyId, 
@@ -1969,7 +1969,7 @@ public struct RedshiftServerless: AWSService {
     /// Restores a table from a recovery point to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys.
     @Sendable
     @inlinable
-    public func restoreTableFromRecoveryPoint(_ input: RestoreTableFromRecoveryPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreTableFromRecoveryPointResponse {
+    public func restoreTableFromRecoveryPoint(_ input: RestoreTableFromRecoveryPointRequest, logger: Logger = .current) async throws -> RestoreTableFromRecoveryPointResponse {
         try await self.client.execute(
             operation: "RestoreTableFromRecoveryPoint", 
             path: "/", 
@@ -2005,7 +2005,7 @@ public struct RedshiftServerless: AWSService {
         targetDatabaseName: String? = nil,
         targetSchemaName: String? = nil,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreTableFromRecoveryPointResponse {
         let input = RestoreTableFromRecoveryPointRequest(
             activateCaseSensitiveIdentifier: activateCaseSensitiveIdentifier, 
@@ -2025,7 +2025,7 @@ public struct RedshiftServerless: AWSService {
     /// Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys.
     @Sendable
     @inlinable
-    public func restoreTableFromSnapshot(_ input: RestoreTableFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreTableFromSnapshotResponse {
+    public func restoreTableFromSnapshot(_ input: RestoreTableFromSnapshotRequest, logger: Logger = .current) async throws -> RestoreTableFromSnapshotResponse {
         try await self.client.execute(
             operation: "RestoreTableFromSnapshot", 
             path: "/", 
@@ -2061,7 +2061,7 @@ public struct RedshiftServerless: AWSService {
         targetDatabaseName: String? = nil,
         targetSchemaName: String? = nil,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreTableFromSnapshotResponse {
         let input = RestoreTableFromSnapshotRequest(
             activateCaseSensitiveIdentifier: activateCaseSensitiveIdentifier, 
@@ -2081,7 +2081,7 @@ public struct RedshiftServerless: AWSService {
     /// Assigns one or more tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2101,7 +2101,7 @@ public struct RedshiftServerless: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2113,7 +2113,7 @@ public struct RedshiftServerless: AWSService {
     /// Removes a tag or set of tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2133,7 +2133,7 @@ public struct RedshiftServerless: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2145,7 +2145,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates an Amazon Redshift Serverless certificate associated with a custom domain.
     @Sendable
     @inlinable
-    public func updateCustomDomainAssociation(_ input: UpdateCustomDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomDomainAssociationResponse {
+    public func updateCustomDomainAssociation(_ input: UpdateCustomDomainAssociationRequest, logger: Logger = .current) async throws -> UpdateCustomDomainAssociationResponse {
         try await self.client.execute(
             operation: "UpdateCustomDomainAssociation", 
             path: "/", 
@@ -2167,7 +2167,7 @@ public struct RedshiftServerless: AWSService {
         customDomainCertificateArn: String,
         customDomainName: String,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomDomainAssociationResponse {
         let input = UpdateCustomDomainAssociationRequest(
             customDomainCertificateArn: customDomainCertificateArn, 
@@ -2180,7 +2180,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates an Amazon Redshift Serverless managed endpoint.
     @Sendable
     @inlinable
-    public func updateEndpointAccess(_ input: UpdateEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointAccessResponse {
+    public func updateEndpointAccess(_ input: UpdateEndpointAccessRequest, logger: Logger = .current) async throws -> UpdateEndpointAccessResponse {
         try await self.client.execute(
             operation: "UpdateEndpointAccess", 
             path: "/", 
@@ -2200,7 +2200,7 @@ public struct RedshiftServerless: AWSService {
     public func updateEndpointAccess(
         endpointName: String,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointAccessResponse {
         let input = UpdateEndpointAccessRequest(
             endpointName: endpointName, 
@@ -2212,7 +2212,7 @@ public struct RedshiftServerless: AWSService {
     /// Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation.
     @Sendable
     @inlinable
-    public func updateLakehouseConfiguration(_ input: UpdateLakehouseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLakehouseConfigurationResponse {
+    public func updateLakehouseConfiguration(_ input: UpdateLakehouseConfigurationRequest, logger: Logger = .current) async throws -> UpdateLakehouseConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateLakehouseConfiguration", 
             path: "/", 
@@ -2240,7 +2240,7 @@ public struct RedshiftServerless: AWSService {
         lakehouseIdcRegistration: LakehouseIdcRegistration? = nil,
         lakehouseRegistration: LakehouseRegistration? = nil,
         namespaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLakehouseConfigurationResponse {
         let input = UpdateLakehouseConfigurationRequest(
             catalogName: catalogName, 
@@ -2256,7 +2256,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both adminUsername and adminUserPassword to update either field, but you can't update both kmsKeyId and logExports in a single request. Similarly, an S3 Tables log-publishing update (a request where logDestinationType is s3table) cannot be combined with any other namespace configuration change and must be submitted as its own request.
     @Sendable
     @inlinable
-    public func updateNamespace(_ input: UpdateNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNamespaceResponse {
+    public func updateNamespace(_ input: UpdateNamespaceRequest, logger: Logger = .current) async throws -> UpdateNamespaceResponse {
         try await self.client.execute(
             operation: "UpdateNamespace", 
             path: "/", 
@@ -2300,7 +2300,7 @@ public struct RedshiftServerless: AWSService {
         s3TableGranularity: S3TableGranularity? = nil,
         s3TableKmsKeyId: String? = nil,
         s3TableNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNamespaceResponse {
         let input = UpdateNamespaceRequest(
             adminPasswordSecretKmsKeyId: adminPasswordSecretKmsKeyId, 
@@ -2324,7 +2324,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates a scheduled action.
     @Sendable
     @inlinable
-    public func updateScheduledAction(_ input: UpdateScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduledActionResponse {
+    public func updateScheduledAction(_ input: UpdateScheduledActionRequest, logger: Logger = .current) async throws -> UpdateScheduledActionResponse {
         try await self.client.execute(
             operation: "UpdateScheduledAction", 
             path: "/", 
@@ -2356,7 +2356,7 @@ public struct RedshiftServerless: AWSService {
         scheduledActionName: String,
         startTime: Date? = nil,
         targetAction: TargetAction? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduledActionResponse {
         let input = UpdateScheduledActionRequest(
             enabled: enabled, 
@@ -2374,7 +2374,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates a snapshot.
     @Sendable
     @inlinable
-    public func updateSnapshot(_ input: UpdateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapshotResponse {
+    public func updateSnapshot(_ input: UpdateSnapshotRequest, logger: Logger = .current) async throws -> UpdateSnapshotResponse {
         try await self.client.execute(
             operation: "UpdateSnapshot", 
             path: "/", 
@@ -2394,7 +2394,7 @@ public struct RedshiftServerless: AWSService {
     public func updateSnapshot(
         retentionPeriod: Int? = nil,
         snapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSnapshotResponse {
         let input = UpdateSnapshotRequest(
             retentionPeriod: retentionPeriod, 
@@ -2406,7 +2406,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates a snapshot copy configuration.
     @Sendable
     @inlinable
-    public func updateSnapshotCopyConfiguration(_ input: UpdateSnapshotCopyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapshotCopyConfigurationResponse {
+    public func updateSnapshotCopyConfiguration(_ input: UpdateSnapshotCopyConfigurationRequest, logger: Logger = .current) async throws -> UpdateSnapshotCopyConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateSnapshotCopyConfiguration", 
             path: "/", 
@@ -2426,7 +2426,7 @@ public struct RedshiftServerless: AWSService {
     public func updateSnapshotCopyConfiguration(
         snapshotCopyConfigurationId: String,
         snapshotRetentionPeriod: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSnapshotCopyConfigurationResponse {
         let input = UpdateSnapshotCopyConfigurationRequest(
             snapshotCopyConfigurationId: snapshotCopyConfigurationId, 
@@ -2438,7 +2438,7 @@ public struct RedshiftServerless: AWSService {
     /// Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period of a usage limit.
     @Sendable
     @inlinable
-    public func updateUsageLimit(_ input: UpdateUsageLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUsageLimitResponse {
+    public func updateUsageLimit(_ input: UpdateUsageLimitRequest, logger: Logger = .current) async throws -> UpdateUsageLimitResponse {
         try await self.client.execute(
             operation: "UpdateUsageLimit", 
             path: "/", 
@@ -2460,7 +2460,7 @@ public struct RedshiftServerless: AWSService {
         amount: Int64? = nil,
         breachAction: UsageLimitBreachAction? = nil,
         usageLimitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUsageLimitResponse {
         let input = UpdateUsageLimitRequest(
             amount: amount, 
@@ -2473,7 +2473,7 @@ public struct RedshiftServerless: AWSService {
     /// Updates a workgroup with the specified configuration settings. You can't update multiple parameters in one request. For example, you can update baseCapacity or port in a single request, but you can't update both in the same request. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the following capabilities are blocked:    Creating a public access workgroup   Modifying a private workgroup to public   Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide.
     @Sendable
     @inlinable
-    public func updateWorkgroup(_ input: UpdateWorkgroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkgroupResponse {
+    public func updateWorkgroup(_ input: UpdateWorkgroupRequest, logger: Logger = .current) async throws -> UpdateWorkgroupResponse {
         try await self.client.execute(
             operation: "UpdateWorkgroup", 
             path: "/", 
@@ -2515,7 +2515,7 @@ public struct RedshiftServerless: AWSService {
         subnetIds: [String]? = nil,
         trackName: String? = nil,
         workgroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkgroupResponse {
         let input = UpdateWorkgroupRequest(
             baseCapacity: baseCapacity, 
@@ -2557,7 +2557,7 @@ extension RedshiftServerless {
     @inlinable
     public func listCustomDomainAssociationsPaginator(
         _ input: ListCustomDomainAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomDomainAssociationsRequest, ListCustomDomainAssociationsResponse> {
         return .init(
             input: input,
@@ -2579,7 +2579,7 @@ extension RedshiftServerless {
         customDomainCertificateArn: String? = nil,
         customDomainName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomDomainAssociationsRequest, ListCustomDomainAssociationsResponse> {
         let input = ListCustomDomainAssociationsRequest(
             customDomainCertificateArn: customDomainCertificateArn, 
@@ -2597,7 +2597,7 @@ extension RedshiftServerless {
     @inlinable
     public func listEndpointAccessPaginator(
         _ input: ListEndpointAccessRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEndpointAccessRequest, ListEndpointAccessResponse> {
         return .init(
             input: input,
@@ -2621,7 +2621,7 @@ extension RedshiftServerless {
         ownerAccount: String? = nil,
         vpcId: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEndpointAccessRequest, ListEndpointAccessResponse> {
         let input = ListEndpointAccessRequest(
             maxResults: maxResults, 
@@ -2640,7 +2640,7 @@ extension RedshiftServerless {
     @inlinable
     public func listManagedWorkgroupsPaginator(
         _ input: ListManagedWorkgroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedWorkgroupsRequest, ListManagedWorkgroupsResponse> {
         return .init(
             input: input,
@@ -2660,7 +2660,7 @@ extension RedshiftServerless {
     public func listManagedWorkgroupsPaginator(
         maxResults: Int? = nil,
         sourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedWorkgroupsRequest, ListManagedWorkgroupsResponse> {
         let input = ListManagedWorkgroupsRequest(
             maxResults: maxResults, 
@@ -2677,7 +2677,7 @@ extension RedshiftServerless {
     @inlinable
     public func listNamespacesPaginator(
         _ input: ListNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         return .init(
             input: input,
@@ -2695,7 +2695,7 @@ extension RedshiftServerless {
     @inlinable
     public func listNamespacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         let input = ListNamespacesRequest(
             maxResults: maxResults
@@ -2711,7 +2711,7 @@ extension RedshiftServerless {
     @inlinable
     public func listRecoveryPointsPaginator(
         _ input: ListRecoveryPointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecoveryPointsRequest, ListRecoveryPointsResponse> {
         return .init(
             input: input,
@@ -2737,7 +2737,7 @@ extension RedshiftServerless {
         namespaceArn: String? = nil,
         namespaceName: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecoveryPointsRequest, ListRecoveryPointsResponse> {
         let input = ListRecoveryPointsRequest(
             endTime: endTime, 
@@ -2757,7 +2757,7 @@ extension RedshiftServerless {
     @inlinable
     public func listReservationOfferingsPaginator(
         _ input: ListReservationOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReservationOfferingsRequest, ListReservationOfferingsResponse> {
         return .init(
             input: input,
@@ -2775,7 +2775,7 @@ extension RedshiftServerless {
     @inlinable
     public func listReservationOfferingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReservationOfferingsRequest, ListReservationOfferingsResponse> {
         let input = ListReservationOfferingsRequest(
             maxResults: maxResults
@@ -2791,7 +2791,7 @@ extension RedshiftServerless {
     @inlinable
     public func listReservationsPaginator(
         _ input: ListReservationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReservationsRequest, ListReservationsResponse> {
         return .init(
             input: input,
@@ -2809,7 +2809,7 @@ extension RedshiftServerless {
     @inlinable
     public func listReservationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReservationsRequest, ListReservationsResponse> {
         let input = ListReservationsRequest(
             maxResults: maxResults
@@ -2825,7 +2825,7 @@ extension RedshiftServerless {
     @inlinable
     public func listScheduledActionsPaginator(
         _ input: ListScheduledActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduledActionsRequest, ListScheduledActionsResponse> {
         return .init(
             input: input,
@@ -2845,7 +2845,7 @@ extension RedshiftServerless {
     public func listScheduledActionsPaginator(
         maxResults: Int? = nil,
         namespaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduledActionsRequest, ListScheduledActionsResponse> {
         let input = ListScheduledActionsRequest(
             maxResults: maxResults, 
@@ -2862,7 +2862,7 @@ extension RedshiftServerless {
     @inlinable
     public func listSnapshotCopyConfigurationsPaginator(
         _ input: ListSnapshotCopyConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSnapshotCopyConfigurationsRequest, ListSnapshotCopyConfigurationsResponse> {
         return .init(
             input: input,
@@ -2882,7 +2882,7 @@ extension RedshiftServerless {
     public func listSnapshotCopyConfigurationsPaginator(
         maxResults: Int? = nil,
         namespaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSnapshotCopyConfigurationsRequest, ListSnapshotCopyConfigurationsResponse> {
         let input = ListSnapshotCopyConfigurationsRequest(
             maxResults: maxResults, 
@@ -2899,7 +2899,7 @@ extension RedshiftServerless {
     @inlinable
     public func listSnapshotsPaginator(
         _ input: ListSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSnapshotsRequest, ListSnapshotsResponse> {
         return .init(
             input: input,
@@ -2927,7 +2927,7 @@ extension RedshiftServerless {
         namespaceName: String? = nil,
         ownerAccount: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSnapshotsRequest, ListSnapshotsResponse> {
         let input = ListSnapshotsRequest(
             endTime: endTime, 
@@ -2948,7 +2948,7 @@ extension RedshiftServerless {
     @inlinable
     public func listTableRestoreStatusPaginator(
         _ input: ListTableRestoreStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTableRestoreStatusRequest, ListTableRestoreStatusResponse> {
         return .init(
             input: input,
@@ -2970,7 +2970,7 @@ extension RedshiftServerless {
         maxResults: Int? = nil,
         namespaceName: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTableRestoreStatusRequest, ListTableRestoreStatusResponse> {
         let input = ListTableRestoreStatusRequest(
             maxResults: maxResults, 
@@ -2988,7 +2988,7 @@ extension RedshiftServerless {
     @inlinable
     public func listTracksPaginator(
         _ input: ListTracksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTracksRequest, ListTracksResponse> {
         return .init(
             input: input,
@@ -3006,7 +3006,7 @@ extension RedshiftServerless {
     @inlinable
     public func listTracksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTracksRequest, ListTracksResponse> {
         let input = ListTracksRequest(
             maxResults: maxResults
@@ -3022,7 +3022,7 @@ extension RedshiftServerless {
     @inlinable
     public func listUsageLimitsPaginator(
         _ input: ListUsageLimitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsageLimitsRequest, ListUsageLimitsResponse> {
         return .init(
             input: input,
@@ -3044,7 +3044,7 @@ extension RedshiftServerless {
         maxResults: Int? = nil,
         resourceArn: String? = nil,
         usageType: UsageLimitUsageType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsageLimitsRequest, ListUsageLimitsResponse> {
         let input = ListUsageLimitsRequest(
             maxResults: maxResults, 
@@ -3062,7 +3062,7 @@ extension RedshiftServerless {
     @inlinable
     public func listWorkgroupsPaginator(
         _ input: ListWorkgroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkgroupsRequest, ListWorkgroupsResponse> {
         return .init(
             input: input,
@@ -3082,7 +3082,7 @@ extension RedshiftServerless {
     public func listWorkgroupsPaginator(
         maxResults: Int? = nil,
         ownerAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkgroupsRequest, ListWorkgroupsResponse> {
         let input = ListWorkgroupsRequest(
             maxResults: maxResults, 

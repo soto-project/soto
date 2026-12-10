@@ -130,7 +130,7 @@ public struct M2: AWSService {
     /// Cancels the running of a specific batch job execution.
     @Sendable
     @inlinable
-    public func cancelBatchJobExecution(_ input: CancelBatchJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelBatchJobExecutionResponse {
+    public func cancelBatchJobExecution(_ input: CancelBatchJobExecutionRequest, logger: Logger = .current) async throws -> CancelBatchJobExecutionResponse {
         try await self.client.execute(
             operation: "CancelBatchJobExecution", 
             path: "/applications/{applicationId}/batch-job-executions/{executionId}/cancel", 
@@ -152,7 +152,7 @@ public struct M2: AWSService {
         applicationId: String,
         authSecretsManagerArn: String? = nil,
         executionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelBatchJobExecutionResponse {
         let input = CancelBatchJobExecutionRequest(
             applicationId: applicationId, 
@@ -165,7 +165,7 @@ public struct M2: AWSService {
     /// Creates a new application with given parameters. Requires an existing runtime environment and application definition file.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -197,7 +197,7 @@ public struct M2: AWSService {
         name: String,
         roleArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             clientToken: clientToken, 
@@ -215,7 +215,7 @@ public struct M2: AWSService {
     /// Starts a data set export task for a specific application.
     @Sendable
     @inlinable
-    public func createDataSetExportTask(_ input: CreateDataSetExportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSetExportTaskResponse {
+    public func createDataSetExportTask(_ input: CreateDataSetExportTaskRequest, logger: Logger = .current) async throws -> CreateDataSetExportTaskResponse {
         try await self.client.execute(
             operation: "CreateDataSetExportTask", 
             path: "/applications/{applicationId}/dataset-export-task", 
@@ -239,7 +239,7 @@ public struct M2: AWSService {
         clientToken: String? = CreateDataSetExportTaskRequest.idempotencyToken(),
         exportConfig: DataSetExportConfig,
         kmsKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSetExportTaskResponse {
         let input = CreateDataSetExportTaskRequest(
             applicationId: applicationId, 
@@ -253,7 +253,7 @@ public struct M2: AWSService {
     /// Starts a data set import task for a specific application.
     @Sendable
     @inlinable
-    public func createDataSetImportTask(_ input: CreateDataSetImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSetImportTaskResponse {
+    public func createDataSetImportTask(_ input: CreateDataSetImportTaskRequest, logger: Logger = .current) async throws -> CreateDataSetImportTaskResponse {
         try await self.client.execute(
             operation: "CreateDataSetImportTask", 
             path: "/applications/{applicationId}/dataset-import-task", 
@@ -275,7 +275,7 @@ public struct M2: AWSService {
         applicationId: String,
         clientToken: String? = CreateDataSetImportTaskRequest.idempotencyToken(),
         importConfig: DataSetImportConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSetImportTaskResponse {
         let input = CreateDataSetImportTaskRequest(
             applicationId: applicationId, 
@@ -288,7 +288,7 @@ public struct M2: AWSService {
     /// Creates and starts a deployment to deploy an application into a runtime environment.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentResponse {
+    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = .current) async throws -> CreateDeploymentResponse {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/applications/{applicationId}/deployments", 
@@ -312,7 +312,7 @@ public struct M2: AWSService {
         applicationVersion: Int,
         clientToken: String? = CreateDeploymentRequest.idempotencyToken(),
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentResponse {
         let input = CreateDeploymentRequest(
             applicationId: applicationId, 
@@ -326,7 +326,7 @@ public struct M2: AWSService {
     /// Creates a runtime environment for a given runtime engine.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentResponse {
+    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = .current) async throws -> CreateEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/environments", 
@@ -372,7 +372,7 @@ public struct M2: AWSService {
         storageConfigurations: [StorageConfiguration]? = nil,
         subnetIds: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentResponse {
         let input = CreateEnvironmentRequest(
             clientToken: clientToken, 
@@ -397,7 +397,7 @@ public struct M2: AWSService {
     /// Deletes a specific application. You cannot delete a running application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{applicationId}", 
@@ -415,7 +415,7 @@ public struct M2: AWSService {
     @inlinable
     public func deleteApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationId: applicationId
@@ -426,7 +426,7 @@ public struct M2: AWSService {
     /// Deletes a specific application from the specific runtime environment where it was previously deployed. You cannot delete a runtime environment using DeleteEnvironment if any application has ever been deployed to it. This API removes the association of the application with the runtime environment so you can delete the environment smoothly.
     @Sendable
     @inlinable
-    public func deleteApplicationFromEnvironment(_ input: DeleteApplicationFromEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationFromEnvironmentResponse {
+    public func deleteApplicationFromEnvironment(_ input: DeleteApplicationFromEnvironmentRequest, logger: Logger = .current) async throws -> DeleteApplicationFromEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteApplicationFromEnvironment", 
             path: "/applications/{applicationId}/environment/{environmentId}", 
@@ -446,7 +446,7 @@ public struct M2: AWSService {
     public func deleteApplicationFromEnvironment(
         applicationId: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationFromEnvironmentResponse {
         let input = DeleteApplicationFromEnvironmentRequest(
             applicationId: applicationId, 
@@ -458,7 +458,7 @@ public struct M2: AWSService {
     /// Deletes a specific runtime environment. The environment cannot contain deployed applications. If it does, you must delete those applications before you delete the environment.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentResponse {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws -> DeleteEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/environments/{environmentId}", 
@@ -476,7 +476,7 @@ public struct M2: AWSService {
     @inlinable
     public func deleteEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentResponse {
         let input = DeleteEnvironmentRequest(
             environmentId: environmentId
@@ -487,7 +487,7 @@ public struct M2: AWSService {
     /// Describes the details of a specific application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{applicationId}", 
@@ -505,7 +505,7 @@ public struct M2: AWSService {
     @inlinable
     public func getApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationId: applicationId
@@ -516,7 +516,7 @@ public struct M2: AWSService {
     /// Returns details about a specific version of a specific application.
     @Sendable
     @inlinable
-    public func getApplicationVersion(_ input: GetApplicationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationVersionResponse {
+    public func getApplicationVersion(_ input: GetApplicationVersionRequest, logger: Logger = .current) async throws -> GetApplicationVersionResponse {
         try await self.client.execute(
             operation: "GetApplicationVersion", 
             path: "/applications/{applicationId}/versions/{applicationVersion}", 
@@ -536,7 +536,7 @@ public struct M2: AWSService {
     public func getApplicationVersion(
         applicationId: String,
         applicationVersion: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationVersionResponse {
         let input = GetApplicationVersionRequest(
             applicationId: applicationId, 
@@ -548,7 +548,7 @@ public struct M2: AWSService {
     /// Gets the details of a specific batch job execution for a specific application.
     @Sendable
     @inlinable
-    public func getBatchJobExecution(_ input: GetBatchJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBatchJobExecutionResponse {
+    public func getBatchJobExecution(_ input: GetBatchJobExecutionRequest, logger: Logger = .current) async throws -> GetBatchJobExecutionResponse {
         try await self.client.execute(
             operation: "GetBatchJobExecution", 
             path: "/applications/{applicationId}/batch-job-executions/{executionId}", 
@@ -568,7 +568,7 @@ public struct M2: AWSService {
     public func getBatchJobExecution(
         applicationId: String,
         executionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBatchJobExecutionResponse {
         let input = GetBatchJobExecutionRequest(
             applicationId: applicationId, 
@@ -580,7 +580,7 @@ public struct M2: AWSService {
     /// Gets the details of a specific data set.
     @Sendable
     @inlinable
-    public func getDataSetDetails(_ input: GetDataSetDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSetDetailsResponse {
+    public func getDataSetDetails(_ input: GetDataSetDetailsRequest, logger: Logger = .current) async throws -> GetDataSetDetailsResponse {
         try await self.client.execute(
             operation: "GetDataSetDetails", 
             path: "/applications/{applicationId}/datasets/{dataSetName}", 
@@ -600,7 +600,7 @@ public struct M2: AWSService {
     public func getDataSetDetails(
         applicationId: String,
         dataSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSetDetailsResponse {
         let input = GetDataSetDetailsRequest(
             applicationId: applicationId, 
@@ -612,7 +612,7 @@ public struct M2: AWSService {
     /// Gets the status of a data set import task initiated with the CreateDataSetExportTask operation.
     @Sendable
     @inlinable
-    public func getDataSetExportTask(_ input: GetDataSetExportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSetExportTaskResponse {
+    public func getDataSetExportTask(_ input: GetDataSetExportTaskRequest, logger: Logger = .current) async throws -> GetDataSetExportTaskResponse {
         try await self.client.execute(
             operation: "GetDataSetExportTask", 
             path: "/applications/{applicationId}/dataset-export-tasks/{taskId}", 
@@ -632,7 +632,7 @@ public struct M2: AWSService {
     public func getDataSetExportTask(
         applicationId: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSetExportTaskResponse {
         let input = GetDataSetExportTaskRequest(
             applicationId: applicationId, 
@@ -644,7 +644,7 @@ public struct M2: AWSService {
     /// Gets the status of a data set import task initiated with the CreateDataSetImportTask operation.
     @Sendable
     @inlinable
-    public func getDataSetImportTask(_ input: GetDataSetImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSetImportTaskResponse {
+    public func getDataSetImportTask(_ input: GetDataSetImportTaskRequest, logger: Logger = .current) async throws -> GetDataSetImportTaskResponse {
         try await self.client.execute(
             operation: "GetDataSetImportTask", 
             path: "/applications/{applicationId}/dataset-import-tasks/{taskId}", 
@@ -664,7 +664,7 @@ public struct M2: AWSService {
     public func getDataSetImportTask(
         applicationId: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSetImportTaskResponse {
         let input = GetDataSetImportTaskRequest(
             applicationId: applicationId, 
@@ -676,7 +676,7 @@ public struct M2: AWSService {
     /// Gets details of a specific deployment with a given deployment identifier.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentResponse {
+    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = .current) async throws -> GetDeploymentResponse {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/applications/{applicationId}/deployments/{deploymentId}", 
@@ -696,7 +696,7 @@ public struct M2: AWSService {
     public func getDeployment(
         applicationId: String,
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentResponse {
         let input = GetDeploymentRequest(
             applicationId: applicationId, 
@@ -708,7 +708,7 @@ public struct M2: AWSService {
     /// Describes a specific runtime environment.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentResponse {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> GetEnvironmentResponse {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/environments/{environmentId}", 
@@ -726,7 +726,7 @@ public struct M2: AWSService {
     @inlinable
     public func getEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentResponse {
         let input = GetEnvironmentRequest(
             environmentId: environmentId
@@ -737,7 +737,7 @@ public struct M2: AWSService {
     /// Gets a single sign-on URL that can be used to connect to AWS Blu Insights.
     @Sendable
     @inlinable
-    public func getSignedBluinsightsUrl(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSignedBluinsightsUrlResponse {
+    public func getSignedBluinsightsUrl(logger: Logger = .current) async throws -> GetSignedBluinsightsUrlResponse {
         try await self.client.execute(
             operation: "GetSignedBluinsightsUrl", 
             path: "/signed-bi-url", 
@@ -750,7 +750,7 @@ public struct M2: AWSService {
     /// Returns a list of the application versions for a specific application.
     @Sendable
     @inlinable
-    public func listApplicationVersions(_ input: ListApplicationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationVersionsResponse {
+    public func listApplicationVersions(_ input: ListApplicationVersionsRequest, logger: Logger = .current) async throws -> ListApplicationVersionsResponse {
         try await self.client.execute(
             operation: "ListApplicationVersions", 
             path: "/applications/{applicationId}/versions", 
@@ -772,7 +772,7 @@ public struct M2: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationVersionsResponse {
         let input = ListApplicationVersionsRequest(
             applicationId: applicationId, 
@@ -785,7 +785,7 @@ public struct M2: AWSService {
     /// Lists the applications associated with a specific Amazon Web Services account. You can provide the unique identifier of a specific runtime environment in a query parameter to see all applications associated with that environment.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -809,7 +809,7 @@ public struct M2: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             environmentId: environmentId, 
@@ -823,7 +823,7 @@ public struct M2: AWSService {
     /// Lists all the available batch job definitions based on the batch job resources uploaded during the application creation. You can use the batch job definitions in the list to start a batch job.
     @Sendable
     @inlinable
-    public func listBatchJobDefinitions(_ input: ListBatchJobDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBatchJobDefinitionsResponse {
+    public func listBatchJobDefinitions(_ input: ListBatchJobDefinitionsRequest, logger: Logger = .current) async throws -> ListBatchJobDefinitionsResponse {
         try await self.client.execute(
             operation: "ListBatchJobDefinitions", 
             path: "/applications/{applicationId}/batch-job-definitions", 
@@ -847,7 +847,7 @@ public struct M2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBatchJobDefinitionsResponse {
         let input = ListBatchJobDefinitionsRequest(
             applicationId: applicationId, 
@@ -861,7 +861,7 @@ public struct M2: AWSService {
     /// Lists historical, current, and scheduled batch job executions for a specific application.
     @Sendable
     @inlinable
-    public func listBatchJobExecutions(_ input: ListBatchJobExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBatchJobExecutionsResponse {
+    public func listBatchJobExecutions(_ input: ListBatchJobExecutionsRequest, logger: Logger = .current) async throws -> ListBatchJobExecutionsResponse {
         try await self.client.execute(
             operation: "ListBatchJobExecutions", 
             path: "/applications/{applicationId}/batch-job-executions", 
@@ -893,7 +893,7 @@ public struct M2: AWSService {
         startedAfter: Date? = nil,
         startedBefore: Date? = nil,
         status: BatchJobExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBatchJobExecutionsResponse {
         let input = ListBatchJobExecutionsRequest(
             applicationId: applicationId, 
@@ -911,7 +911,7 @@ public struct M2: AWSService {
     /// Lists all the job steps for a JCL file to restart a batch job. This is only applicable for Micro Focus engine with versions 8.0.6 and above.
     @Sendable
     @inlinable
-    public func listBatchJobRestartPoints(_ input: ListBatchJobRestartPointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBatchJobRestartPointsResponse {
+    public func listBatchJobRestartPoints(_ input: ListBatchJobRestartPointsRequest, logger: Logger = .current) async throws -> ListBatchJobRestartPointsResponse {
         try await self.client.execute(
             operation: "ListBatchJobRestartPoints", 
             path: "/applications/{applicationId}/batch-job-executions/{executionId}/steps", 
@@ -933,7 +933,7 @@ public struct M2: AWSService {
         applicationId: String,
         authSecretsManagerArn: String? = nil,
         executionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBatchJobRestartPointsResponse {
         let input = ListBatchJobRestartPointsRequest(
             applicationId: applicationId, 
@@ -946,7 +946,7 @@ public struct M2: AWSService {
     /// Lists the data set exports for the specified application.
     @Sendable
     @inlinable
-    public func listDataSetExportHistory(_ input: ListDataSetExportHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSetExportHistoryResponse {
+    public func listDataSetExportHistory(_ input: ListDataSetExportHistoryRequest, logger: Logger = .current) async throws -> ListDataSetExportHistoryResponse {
         try await self.client.execute(
             operation: "ListDataSetExportHistory", 
             path: "/applications/{applicationId}/dataset-export-tasks", 
@@ -968,7 +968,7 @@ public struct M2: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSetExportHistoryResponse {
         let input = ListDataSetExportHistoryRequest(
             applicationId: applicationId, 
@@ -981,7 +981,7 @@ public struct M2: AWSService {
     /// Lists the data set imports for the specified application.
     @Sendable
     @inlinable
-    public func listDataSetImportHistory(_ input: ListDataSetImportHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSetImportHistoryResponse {
+    public func listDataSetImportHistory(_ input: ListDataSetImportHistoryRequest, logger: Logger = .current) async throws -> ListDataSetImportHistoryResponse {
         try await self.client.execute(
             operation: "ListDataSetImportHistory", 
             path: "/applications/{applicationId}/dataset-import-tasks", 
@@ -1003,7 +1003,7 @@ public struct M2: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSetImportHistoryResponse {
         let input = ListDataSetImportHistoryRequest(
             applicationId: applicationId, 
@@ -1016,7 +1016,7 @@ public struct M2: AWSService {
     /// Lists the data sets imported for a specific application. In Amazon Web Services Mainframe Modernization, data sets are associated with applications deployed on runtime environments. This is known as importing data sets. Currently, Amazon Web Services Mainframe Modernization can import data sets into catalogs using CreateDataSetImportTask.
     @Sendable
     @inlinable
-    public func listDataSets(_ input: ListDataSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSetsResponse {
+    public func listDataSets(_ input: ListDataSetsRequest, logger: Logger = .current) async throws -> ListDataSetsResponse {
         try await self.client.execute(
             operation: "ListDataSets", 
             path: "/applications/{applicationId}/datasets", 
@@ -1042,7 +1042,7 @@ public struct M2: AWSService {
         nameFilter: String? = nil,
         nextToken: String? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSetsResponse {
         let input = ListDataSetsRequest(
             applicationId: applicationId, 
@@ -1057,7 +1057,7 @@ public struct M2: AWSService {
     /// Returns a list of all deployments of a specific application. A deployment is a combination of a specific application and a specific version of that application. Each deployment is mapped to a particular application version.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsResponse {
+    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logger = .current) async throws -> ListDeploymentsResponse {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/applications/{applicationId}/deployments", 
@@ -1079,7 +1079,7 @@ public struct M2: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentsResponse {
         let input = ListDeploymentsRequest(
             applicationId: applicationId, 
@@ -1092,7 +1092,7 @@ public struct M2: AWSService {
     /// Lists the available engine versions.
     @Sendable
     @inlinable
-    public func listEngineVersions(_ input: ListEngineVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEngineVersionsResponse {
+    public func listEngineVersions(_ input: ListEngineVersionsRequest, logger: Logger = .current) async throws -> ListEngineVersionsResponse {
         try await self.client.execute(
             operation: "ListEngineVersions", 
             path: "/engine-versions", 
@@ -1114,7 +1114,7 @@ public struct M2: AWSService {
         engineType: EngineType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEngineVersionsResponse {
         let input = ListEngineVersionsRequest(
             engineType: engineType, 
@@ -1127,7 +1127,7 @@ public struct M2: AWSService {
     /// Lists the runtime environments.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/environments", 
@@ -1151,7 +1151,7 @@ public struct M2: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResponse {
         let input = ListEnvironmentsRequest(
             engineType: engineType, 
@@ -1165,7 +1165,7 @@ public struct M2: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1183,7 +1183,7 @@ public struct M2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1194,7 +1194,7 @@ public struct M2: AWSService {
     /// Starts an application that is currently stopped.
     @Sendable
     @inlinable
-    public func startApplication(_ input: StartApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApplicationResponse {
+    public func startApplication(_ input: StartApplicationRequest, logger: Logger = .current) async throws -> StartApplicationResponse {
         try await self.client.execute(
             operation: "StartApplication", 
             path: "/applications/{applicationId}/start", 
@@ -1212,7 +1212,7 @@ public struct M2: AWSService {
     @inlinable
     public func startApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApplicationResponse {
         let input = StartApplicationRequest(
             applicationId: applicationId
@@ -1223,7 +1223,7 @@ public struct M2: AWSService {
     /// Starts a batch job and returns the unique identifier of this execution of the batch job. The associated application must be running in order to start the batch job.
     @Sendable
     @inlinable
-    public func startBatchJob(_ input: StartBatchJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBatchJobResponse {
+    public func startBatchJob(_ input: StartBatchJobRequest, logger: Logger = .current) async throws -> StartBatchJobResponse {
         try await self.client.execute(
             operation: "StartBatchJob", 
             path: "/applications/{applicationId}/batch-job", 
@@ -1247,7 +1247,7 @@ public struct M2: AWSService {
         authSecretsManagerArn: String? = nil,
         batchJobIdentifier: BatchJobIdentifier,
         jobParams: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBatchJobResponse {
         let input = StartBatchJobRequest(
             applicationId: applicationId, 
@@ -1261,7 +1261,7 @@ public struct M2: AWSService {
     /// Stops a running application.
     @Sendable
     @inlinable
-    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopApplicationResponse {
+    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = .current) async throws -> StopApplicationResponse {
         try await self.client.execute(
             operation: "StopApplication", 
             path: "/applications/{applicationId}/stop", 
@@ -1281,7 +1281,7 @@ public struct M2: AWSService {
     public func stopApplication(
         applicationId: String,
         forceStop: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopApplicationResponse {
         let input = StopApplicationRequest(
             applicationId: applicationId, 
@@ -1293,7 +1293,7 @@ public struct M2: AWSService {
     /// Adds one or more tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1313,7 +1313,7 @@ public struct M2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1325,7 +1325,7 @@ public struct M2: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1345,7 +1345,7 @@ public struct M2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1357,7 +1357,7 @@ public struct M2: AWSService {
     /// Updates an application and creates a new version.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{applicationId}", 
@@ -1381,7 +1381,7 @@ public struct M2: AWSService {
         currentApplicationVersion: Int,
         definition: Definition? = nil,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationId: applicationId, 
@@ -1395,7 +1395,7 @@ public struct M2: AWSService {
     /// Updates the configuration details for a specific runtime environment.
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentResponse {
+    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = .current) async throws -> UpdateEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/environments/{environmentId}", 
@@ -1425,7 +1425,7 @@ public struct M2: AWSService {
         forceUpdate: Bool? = nil,
         instanceType: String? = nil,
         preferredMaintenanceWindow: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentResponse {
         let input = UpdateEnvironmentRequest(
             applyDuringMaintenanceWindow: applyDuringMaintenanceWindow, 
@@ -1461,7 +1461,7 @@ extension M2 {
     @inlinable
     public func listApplicationVersionsPaginator(
         _ input: ListApplicationVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationVersionsRequest, ListApplicationVersionsResponse> {
         return .init(
             input: input,
@@ -1481,7 +1481,7 @@ extension M2 {
     public func listApplicationVersionsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationVersionsRequest, ListApplicationVersionsResponse> {
         let input = ListApplicationVersionsRequest(
             applicationId: applicationId, 
@@ -1498,7 +1498,7 @@ extension M2 {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -1520,7 +1520,7 @@ extension M2 {
         environmentId: String? = nil,
         maxResults: Int? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             environmentId: environmentId, 
@@ -1538,7 +1538,7 @@ extension M2 {
     @inlinable
     public func listBatchJobDefinitionsPaginator(
         _ input: ListBatchJobDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBatchJobDefinitionsRequest, ListBatchJobDefinitionsResponse> {
         return .init(
             input: input,
@@ -1560,7 +1560,7 @@ extension M2 {
         applicationId: String,
         maxResults: Int? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBatchJobDefinitionsRequest, ListBatchJobDefinitionsResponse> {
         let input = ListBatchJobDefinitionsRequest(
             applicationId: applicationId, 
@@ -1578,7 +1578,7 @@ extension M2 {
     @inlinable
     public func listBatchJobExecutionsPaginator(
         _ input: ListBatchJobExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBatchJobExecutionsRequest, ListBatchJobExecutionsResponse> {
         return .init(
             input: input,
@@ -1608,7 +1608,7 @@ extension M2 {
         startedAfter: Date? = nil,
         startedBefore: Date? = nil,
         status: BatchJobExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBatchJobExecutionsRequest, ListBatchJobExecutionsResponse> {
         let input = ListBatchJobExecutionsRequest(
             applicationId: applicationId, 
@@ -1630,7 +1630,7 @@ extension M2 {
     @inlinable
     public func listDataSetExportHistoryPaginator(
         _ input: ListDataSetExportHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSetExportHistoryRequest, ListDataSetExportHistoryResponse> {
         return .init(
             input: input,
@@ -1650,7 +1650,7 @@ extension M2 {
     public func listDataSetExportHistoryPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSetExportHistoryRequest, ListDataSetExportHistoryResponse> {
         let input = ListDataSetExportHistoryRequest(
             applicationId: applicationId, 
@@ -1667,7 +1667,7 @@ extension M2 {
     @inlinable
     public func listDataSetImportHistoryPaginator(
         _ input: ListDataSetImportHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSetImportHistoryRequest, ListDataSetImportHistoryResponse> {
         return .init(
             input: input,
@@ -1687,7 +1687,7 @@ extension M2 {
     public func listDataSetImportHistoryPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSetImportHistoryRequest, ListDataSetImportHistoryResponse> {
         let input = ListDataSetImportHistoryRequest(
             applicationId: applicationId, 
@@ -1704,7 +1704,7 @@ extension M2 {
     @inlinable
     public func listDataSetsPaginator(
         _ input: ListDataSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSetsRequest, ListDataSetsResponse> {
         return .init(
             input: input,
@@ -1728,7 +1728,7 @@ extension M2 {
         maxResults: Int? = nil,
         nameFilter: String? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSetsRequest, ListDataSetsResponse> {
         let input = ListDataSetsRequest(
             applicationId: applicationId, 
@@ -1747,7 +1747,7 @@ extension M2 {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsRequest, ListDeploymentsResponse> {
         return .init(
             input: input,
@@ -1767,7 +1767,7 @@ extension M2 {
     public func listDeploymentsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsRequest, ListDeploymentsResponse> {
         let input = ListDeploymentsRequest(
             applicationId: applicationId, 
@@ -1784,7 +1784,7 @@ extension M2 {
     @inlinable
     public func listEngineVersionsPaginator(
         _ input: ListEngineVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEngineVersionsRequest, ListEngineVersionsResponse> {
         return .init(
             input: input,
@@ -1804,7 +1804,7 @@ extension M2 {
     public func listEngineVersionsPaginator(
         engineType: EngineType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEngineVersionsRequest, ListEngineVersionsResponse> {
         let input = ListEngineVersionsRequest(
             engineType: engineType, 
@@ -1821,7 +1821,7 @@ extension M2 {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         return .init(
             input: input,
@@ -1843,7 +1843,7 @@ extension M2 {
         engineType: EngineType? = nil,
         maxResults: Int? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         let input = ListEnvironmentsRequest(
             engineType: engineType, 

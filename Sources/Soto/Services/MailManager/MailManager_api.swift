@@ -121,7 +121,7 @@ public struct MailManager: AWSService {
     /// Creates an Add On instance for the subscription indicated in the request. The resulting Amazon Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy.
     @Sendable
     @inlinable
-    public func createAddonInstance(_ input: CreateAddonInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAddonInstanceResponse {
+    public func createAddonInstance(_ input: CreateAddonInstanceRequest, logger: Logger = .current) async throws -> CreateAddonInstanceResponse {
         try await self.client.execute(
             operation: "CreateAddonInstance", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct MailManager: AWSService {
         addonSubscriptionId: String,
         clientToken: String? = CreateAddonInstanceRequest.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAddonInstanceResponse {
         let input = CreateAddonInstanceRequest(
             addonSubscriptionId: addonSubscriptionId, 
@@ -156,7 +156,7 @@ public struct MailManager: AWSService {
     /// Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies.
     @Sendable
     @inlinable
-    public func createAddonSubscription(_ input: CreateAddonSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAddonSubscriptionResponse {
+    public func createAddonSubscription(_ input: CreateAddonSubscriptionRequest, logger: Logger = .current) async throws -> CreateAddonSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateAddonSubscription", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct MailManager: AWSService {
         addonName: String,
         clientToken: String? = CreateAddonSubscriptionRequest.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAddonSubscriptionResponse {
         let input = CreateAddonSubscriptionRequest(
             addonName: addonName, 
@@ -191,7 +191,7 @@ public struct MailManager: AWSService {
     /// Creates a new address list.
     @Sendable
     @inlinable
-    public func createAddressList(_ input: CreateAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAddressListResponse {
+    public func createAddressList(_ input: CreateAddressListRequest, logger: Logger = .current) async throws -> CreateAddressListResponse {
         try await self.client.execute(
             operation: "CreateAddressList", 
             path: "/", 
@@ -213,7 +213,7 @@ public struct MailManager: AWSService {
         addressListName: String,
         clientToken: String? = CreateAddressListRequest.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAddressListResponse {
         let input = CreateAddressListRequest(
             addressListName: addressListName, 
@@ -226,7 +226,7 @@ public struct MailManager: AWSService {
     /// Creates an import job for an address list.
     @Sendable
     @inlinable
-    public func createAddressListImportJob(_ input: CreateAddressListImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAddressListImportJobResponse {
+    public func createAddressListImportJob(_ input: CreateAddressListImportJobRequest, logger: Logger = .current) async throws -> CreateAddressListImportJobResponse {
         try await self.client.execute(
             operation: "CreateAddressListImportJob", 
             path: "/", 
@@ -250,7 +250,7 @@ public struct MailManager: AWSService {
         clientToken: String? = CreateAddressListImportJobRequest.idempotencyToken(),
         importDataFormat: ImportDataFormat,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAddressListImportJobResponse {
         let input = CreateAddressListImportJobRequest(
             addressListId: addressListId, 
@@ -264,7 +264,7 @@ public struct MailManager: AWSService {
     /// Creates a new email archive resource for storing and retaining emails.
     @Sendable
     @inlinable
-    public func createArchive(_ input: CreateArchiveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateArchiveResponse {
+    public func createArchive(_ input: CreateArchiveRequest, logger: Logger = .current) async throws -> CreateArchiveResponse {
         try await self.client.execute(
             operation: "CreateArchive", 
             path: "/", 
@@ -290,7 +290,7 @@ public struct MailManager: AWSService {
         kmsKeyArn: String? = nil,
         retention: ArchiveRetention? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateArchiveResponse {
         let input = CreateArchiveRequest(
             archiveName: archiveName, 
@@ -305,7 +305,7 @@ public struct MailManager: AWSService {
     /// Provision a new ingress endpoint resource.
     @Sendable
     @inlinable
-    public func createIngressPoint(_ input: CreateIngressPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIngressPointResponse {
+    public func createIngressPoint(_ input: CreateIngressPointRequest, logger: Logger = .current) async throws -> CreateIngressPointResponse {
         try await self.client.execute(
             operation: "CreateIngressPoint", 
             path: "/", 
@@ -339,7 +339,7 @@ public struct MailManager: AWSService {
         tlsPolicy: TlsPolicy? = nil,
         trafficPolicyId: String,
         type: IngressPointType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIngressPointResponse {
         let input = CreateIngressPointRequest(
             clientToken: clientToken, 
@@ -358,7 +358,7 @@ public struct MailManager: AWSService {
     /// Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations.
     @Sendable
     @inlinable
-    public func createRelay(_ input: CreateRelayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelayResponse {
+    public func createRelay(_ input: CreateRelayRequest, logger: Logger = .current) async throws -> CreateRelayResponse {
         try await self.client.execute(
             operation: "CreateRelay", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct MailManager: AWSService {
         serverName: String,
         serverPort: Int,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRelayResponse {
         let input = CreateRelayRequest(
             authentication: authentication, 
@@ -402,7 +402,7 @@ public struct MailManager: AWSService {
     /// Provision a new rule set.
     @Sendable
     @inlinable
-    public func createRuleSet(_ input: CreateRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleSetResponse {
+    public func createRuleSet(_ input: CreateRuleSetRequest, logger: Logger = .current) async throws -> CreateRuleSetResponse {
         try await self.client.execute(
             operation: "CreateRuleSet", 
             path: "/", 
@@ -426,7 +426,7 @@ public struct MailManager: AWSService {
         rules: [Rule],
         ruleSetName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleSetResponse {
         let input = CreateRuleSetRequest(
             clientToken: clientToken, 
@@ -440,7 +440,7 @@ public struct MailManager: AWSService {
     /// Provision a new traffic policy resource.
     @Sendable
     @inlinable
-    public func createTrafficPolicy(_ input: CreateTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrafficPolicyResponse {
+    public func createTrafficPolicy(_ input: CreateTrafficPolicyRequest, logger: Logger = .current) async throws -> CreateTrafficPolicyResponse {
         try await self.client.execute(
             operation: "CreateTrafficPolicy", 
             path: "/", 
@@ -468,7 +468,7 @@ public struct MailManager: AWSService {
         policyStatements: [PolicyStatement],
         tags: [Tag]? = nil,
         trafficPolicyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrafficPolicyResponse {
         let input = CreateTrafficPolicyRequest(
             clientToken: clientToken, 
@@ -484,7 +484,7 @@ public struct MailManager: AWSService {
     /// Deletes an Add On instance.
     @Sendable
     @inlinable
-    public func deleteAddonInstance(_ input: DeleteAddonInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAddonInstanceResponse {
+    public func deleteAddonInstance(_ input: DeleteAddonInstanceRequest, logger: Logger = .current) async throws -> DeleteAddonInstanceResponse {
         try await self.client.execute(
             operation: "DeleteAddonInstance", 
             path: "/", 
@@ -502,7 +502,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteAddonInstance(
         addonInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAddonInstanceResponse {
         let input = DeleteAddonInstanceRequest(
             addonInstanceId: addonInstanceId
@@ -513,7 +513,7 @@ public struct MailManager: AWSService {
     /// Deletes an Add On subscription.
     @Sendable
     @inlinable
-    public func deleteAddonSubscription(_ input: DeleteAddonSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAddonSubscriptionResponse {
+    public func deleteAddonSubscription(_ input: DeleteAddonSubscriptionRequest, logger: Logger = .current) async throws -> DeleteAddonSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteAddonSubscription", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteAddonSubscription(
         addonSubscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAddonSubscriptionResponse {
         let input = DeleteAddonSubscriptionRequest(
             addonSubscriptionId: addonSubscriptionId
@@ -542,7 +542,7 @@ public struct MailManager: AWSService {
     /// Deletes an address list.
     @Sendable
     @inlinable
-    public func deleteAddressList(_ input: DeleteAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAddressListResponse {
+    public func deleteAddressList(_ input: DeleteAddressListRequest, logger: Logger = .current) async throws -> DeleteAddressListResponse {
         try await self.client.execute(
             operation: "DeleteAddressList", 
             path: "/", 
@@ -560,7 +560,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteAddressList(
         addressListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAddressListResponse {
         let input = DeleteAddressListRequest(
             addressListId: addressListId
@@ -571,7 +571,7 @@ public struct MailManager: AWSService {
     /// Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period.
     @Sendable
     @inlinable
-    public func deleteArchive(_ input: DeleteArchiveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteArchiveResponse {
+    public func deleteArchive(_ input: DeleteArchiveRequest, logger: Logger = .current) async throws -> DeleteArchiveResponse {
         try await self.client.execute(
             operation: "DeleteArchive", 
             path: "/", 
@@ -589,7 +589,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteArchive(
         archiveId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteArchiveResponse {
         let input = DeleteArchiveRequest(
             archiveId: archiveId
@@ -600,7 +600,7 @@ public struct MailManager: AWSService {
     /// Delete an ingress endpoint resource.
     @Sendable
     @inlinable
-    public func deleteIngressPoint(_ input: DeleteIngressPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIngressPointResponse {
+    public func deleteIngressPoint(_ input: DeleteIngressPointRequest, logger: Logger = .current) async throws -> DeleteIngressPointResponse {
         try await self.client.execute(
             operation: "DeleteIngressPoint", 
             path: "/", 
@@ -618,7 +618,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteIngressPoint(
         ingressPointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIngressPointResponse {
         let input = DeleteIngressPointRequest(
             ingressPointId: ingressPointId
@@ -629,7 +629,7 @@ public struct MailManager: AWSService {
     /// Deletes an existing relay resource.
     @Sendable
     @inlinable
-    public func deleteRelay(_ input: DeleteRelayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRelayResponse {
+    public func deleteRelay(_ input: DeleteRelayRequest, logger: Logger = .current) async throws -> DeleteRelayResponse {
         try await self.client.execute(
             operation: "DeleteRelay", 
             path: "/", 
@@ -647,7 +647,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteRelay(
         relayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRelayResponse {
         let input = DeleteRelayRequest(
             relayId: relayId
@@ -658,7 +658,7 @@ public struct MailManager: AWSService {
     /// Delete a rule set.
     @Sendable
     @inlinable
-    public func deleteRuleSet(_ input: DeleteRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleSetResponse {
+    public func deleteRuleSet(_ input: DeleteRuleSetRequest, logger: Logger = .current) async throws -> DeleteRuleSetResponse {
         try await self.client.execute(
             operation: "DeleteRuleSet", 
             path: "/", 
@@ -676,7 +676,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteRuleSet(
         ruleSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleSetResponse {
         let input = DeleteRuleSetRequest(
             ruleSetId: ruleSetId
@@ -687,7 +687,7 @@ public struct MailManager: AWSService {
     /// Delete a traffic policy resource.
     @Sendable
     @inlinable
-    public func deleteTrafficPolicy(_ input: DeleteTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrafficPolicyResponse {
+    public func deleteTrafficPolicy(_ input: DeleteTrafficPolicyRequest, logger: Logger = .current) async throws -> DeleteTrafficPolicyResponse {
         try await self.client.execute(
             operation: "DeleteTrafficPolicy", 
             path: "/", 
@@ -705,7 +705,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func deleteTrafficPolicy(
         trafficPolicyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrafficPolicyResponse {
         let input = DeleteTrafficPolicyRequest(
             trafficPolicyId: trafficPolicyId
@@ -716,7 +716,7 @@ public struct MailManager: AWSService {
     /// Removes a member from an address list.
     @Sendable
     @inlinable
-    public func deregisterMemberFromAddressList(_ input: DeregisterMemberFromAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterMemberFromAddressListResponse {
+    public func deregisterMemberFromAddressList(_ input: DeregisterMemberFromAddressListRequest, logger: Logger = .current) async throws -> DeregisterMemberFromAddressListResponse {
         try await self.client.execute(
             operation: "DeregisterMemberFromAddressList", 
             path: "/", 
@@ -736,7 +736,7 @@ public struct MailManager: AWSService {
     public func deregisterMemberFromAddressList(
         address: String,
         addressListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterMemberFromAddressListResponse {
         let input = DeregisterMemberFromAddressListRequest(
             address: address, 
@@ -748,7 +748,7 @@ public struct MailManager: AWSService {
     /// Gets detailed information about an Add On instance.
     @Sendable
     @inlinable
-    public func getAddonInstance(_ input: GetAddonInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAddonInstanceResponse {
+    public func getAddonInstance(_ input: GetAddonInstanceRequest, logger: Logger = .current) async throws -> GetAddonInstanceResponse {
         try await self.client.execute(
             operation: "GetAddonInstance", 
             path: "/", 
@@ -766,7 +766,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getAddonInstance(
         addonInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAddonInstanceResponse {
         let input = GetAddonInstanceRequest(
             addonInstanceId: addonInstanceId
@@ -777,7 +777,7 @@ public struct MailManager: AWSService {
     /// Gets detailed information about an Add On subscription.
     @Sendable
     @inlinable
-    public func getAddonSubscription(_ input: GetAddonSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAddonSubscriptionResponse {
+    public func getAddonSubscription(_ input: GetAddonSubscriptionRequest, logger: Logger = .current) async throws -> GetAddonSubscriptionResponse {
         try await self.client.execute(
             operation: "GetAddonSubscription", 
             path: "/", 
@@ -795,7 +795,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getAddonSubscription(
         addonSubscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAddonSubscriptionResponse {
         let input = GetAddonSubscriptionRequest(
             addonSubscriptionId: addonSubscriptionId
@@ -806,7 +806,7 @@ public struct MailManager: AWSService {
     /// Fetch attributes of an address list.
     @Sendable
     @inlinable
-    public func getAddressList(_ input: GetAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAddressListResponse {
+    public func getAddressList(_ input: GetAddressListRequest, logger: Logger = .current) async throws -> GetAddressListResponse {
         try await self.client.execute(
             operation: "GetAddressList", 
             path: "/", 
@@ -824,7 +824,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getAddressList(
         addressListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAddressListResponse {
         let input = GetAddressListRequest(
             addressListId: addressListId
@@ -835,7 +835,7 @@ public struct MailManager: AWSService {
     /// Fetch attributes of an import job.
     @Sendable
     @inlinable
-    public func getAddressListImportJob(_ input: GetAddressListImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAddressListImportJobResponse {
+    public func getAddressListImportJob(_ input: GetAddressListImportJobRequest, logger: Logger = .current) async throws -> GetAddressListImportJobResponse {
         try await self.client.execute(
             operation: "GetAddressListImportJob", 
             path: "/", 
@@ -853,7 +853,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getAddressListImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAddressListImportJobResponse {
         let input = GetAddressListImportJobRequest(
             jobId: jobId
@@ -864,7 +864,7 @@ public struct MailManager: AWSService {
     /// Retrieves the full details and current state of a specified email archive.
     @Sendable
     @inlinable
-    public func getArchive(_ input: GetArchiveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveResponse {
+    public func getArchive(_ input: GetArchiveRequest, logger: Logger = .current) async throws -> GetArchiveResponse {
         try await self.client.execute(
             operation: "GetArchive", 
             path: "/", 
@@ -882,7 +882,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getArchive(
         archiveId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveResponse {
         let input = GetArchiveRequest(
             archiveId: archiveId
@@ -893,7 +893,7 @@ public struct MailManager: AWSService {
     /// Retrieves the details and current status of a specific email archive export job.
     @Sendable
     @inlinable
-    public func getArchiveExport(_ input: GetArchiveExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveExportResponse {
+    public func getArchiveExport(_ input: GetArchiveExportRequest, logger: Logger = .current) async throws -> GetArchiveExportResponse {
         try await self.client.execute(
             operation: "GetArchiveExport", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getArchiveExport(
         exportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveExportResponse {
         let input = GetArchiveExportRequest(
             exportId: exportId
@@ -922,7 +922,7 @@ public struct MailManager: AWSService {
     /// Returns a pre-signed URL that provides temporary download access to the specific email message stored in the archive.
     @Sendable
     @inlinable
-    public func getArchiveMessage(_ input: GetArchiveMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveMessageResponse {
+    public func getArchiveMessage(_ input: GetArchiveMessageRequest, logger: Logger = .current) async throws -> GetArchiveMessageResponse {
         try await self.client.execute(
             operation: "GetArchiveMessage", 
             path: "/", 
@@ -940,7 +940,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getArchiveMessage(
         archivedMessageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveMessageResponse {
         let input = GetArchiveMessageRequest(
             archivedMessageId: archivedMessageId
@@ -951,7 +951,7 @@ public struct MailManager: AWSService {
     /// Returns the textual content of a specific email message stored in the archive. Attachments are not included.
     @Sendable
     @inlinable
-    public func getArchiveMessageContent(_ input: GetArchiveMessageContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveMessageContentResponse {
+    public func getArchiveMessageContent(_ input: GetArchiveMessageContentRequest, logger: Logger = .current) async throws -> GetArchiveMessageContentResponse {
         try await self.client.execute(
             operation: "GetArchiveMessageContent", 
             path: "/", 
@@ -969,7 +969,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getArchiveMessageContent(
         archivedMessageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveMessageContentResponse {
         let input = GetArchiveMessageContentRequest(
             archivedMessageId: archivedMessageId
@@ -980,7 +980,7 @@ public struct MailManager: AWSService {
     /// Retrieves the details and current status of a specific email archive search job.
     @Sendable
     @inlinable
-    public func getArchiveSearch(_ input: GetArchiveSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveSearchResponse {
+    public func getArchiveSearch(_ input: GetArchiveSearchRequest, logger: Logger = .current) async throws -> GetArchiveSearchResponse {
         try await self.client.execute(
             operation: "GetArchiveSearch", 
             path: "/", 
@@ -998,7 +998,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getArchiveSearch(
         searchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveSearchResponse {
         let input = GetArchiveSearchRequest(
             searchId: searchId
@@ -1009,7 +1009,7 @@ public struct MailManager: AWSService {
     /// Returns the results of a completed email archive search job.
     @Sendable
     @inlinable
-    public func getArchiveSearchResults(_ input: GetArchiveSearchResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveSearchResultsResponse {
+    public func getArchiveSearchResults(_ input: GetArchiveSearchResultsRequest, logger: Logger = .current) async throws -> GetArchiveSearchResultsResponse {
         try await self.client.execute(
             operation: "GetArchiveSearchResults", 
             path: "/", 
@@ -1027,7 +1027,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getArchiveSearchResults(
         searchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveSearchResultsResponse {
         let input = GetArchiveSearchResultsRequest(
             searchId: searchId
@@ -1038,7 +1038,7 @@ public struct MailManager: AWSService {
     /// Fetch ingress endpoint resource attributes.
     @Sendable
     @inlinable
-    public func getIngressPoint(_ input: GetIngressPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIngressPointResponse {
+    public func getIngressPoint(_ input: GetIngressPointRequest, logger: Logger = .current) async throws -> GetIngressPointResponse {
         try await self.client.execute(
             operation: "GetIngressPoint", 
             path: "/", 
@@ -1058,7 +1058,7 @@ public struct MailManager: AWSService {
     public func getIngressPoint(
         includeTrustStoreContents: TrustStoreResponseOption? = nil,
         ingressPointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIngressPointResponse {
         let input = GetIngressPointRequest(
             includeTrustStoreContents: includeTrustStoreContents, 
@@ -1070,7 +1070,7 @@ public struct MailManager: AWSService {
     /// Fetch attributes of a member in an address list.
     @Sendable
     @inlinable
-    public func getMemberOfAddressList(_ input: GetMemberOfAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMemberOfAddressListResponse {
+    public func getMemberOfAddressList(_ input: GetMemberOfAddressListRequest, logger: Logger = .current) async throws -> GetMemberOfAddressListResponse {
         try await self.client.execute(
             operation: "GetMemberOfAddressList", 
             path: "/", 
@@ -1090,7 +1090,7 @@ public struct MailManager: AWSService {
     public func getMemberOfAddressList(
         address: String,
         addressListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMemberOfAddressListResponse {
         let input = GetMemberOfAddressListRequest(
             address: address, 
@@ -1102,7 +1102,7 @@ public struct MailManager: AWSService {
     /// Fetch the relay resource and it's attributes.
     @Sendable
     @inlinable
-    public func getRelay(_ input: GetRelayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelayResponse {
+    public func getRelay(_ input: GetRelayRequest, logger: Logger = .current) async throws -> GetRelayResponse {
         try await self.client.execute(
             operation: "GetRelay", 
             path: "/", 
@@ -1120,7 +1120,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getRelay(
         relayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelayResponse {
         let input = GetRelayRequest(
             relayId: relayId
@@ -1131,7 +1131,7 @@ public struct MailManager: AWSService {
     /// Fetch attributes of a rule set.
     @Sendable
     @inlinable
-    public func getRuleSet(_ input: GetRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleSetResponse {
+    public func getRuleSet(_ input: GetRuleSetRequest, logger: Logger = .current) async throws -> GetRuleSetResponse {
         try await self.client.execute(
             operation: "GetRuleSet", 
             path: "/", 
@@ -1149,7 +1149,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getRuleSet(
         ruleSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleSetResponse {
         let input = GetRuleSetRequest(
             ruleSetId: ruleSetId
@@ -1160,7 +1160,7 @@ public struct MailManager: AWSService {
     /// Fetch attributes of a traffic policy resource.
     @Sendable
     @inlinable
-    public func getTrafficPolicy(_ input: GetTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrafficPolicyResponse {
+    public func getTrafficPolicy(_ input: GetTrafficPolicyRequest, logger: Logger = .current) async throws -> GetTrafficPolicyResponse {
         try await self.client.execute(
             operation: "GetTrafficPolicy", 
             path: "/", 
@@ -1178,7 +1178,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func getTrafficPolicy(
         trafficPolicyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrafficPolicyResponse {
         let input = GetTrafficPolicyRequest(
             trafficPolicyId: trafficPolicyId
@@ -1189,7 +1189,7 @@ public struct MailManager: AWSService {
     /// Lists all Add On instances in your account.
     @Sendable
     @inlinable
-    public func listAddonInstances(_ input: ListAddonInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAddonInstancesResponse {
+    public func listAddonInstances(_ input: ListAddonInstancesRequest, logger: Logger = .current) async throws -> ListAddonInstancesResponse {
         try await self.client.execute(
             operation: "ListAddonInstances", 
             path: "/", 
@@ -1209,7 +1209,7 @@ public struct MailManager: AWSService {
     public func listAddonInstances(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAddonInstancesResponse {
         let input = ListAddonInstancesRequest(
             nextToken: nextToken, 
@@ -1221,7 +1221,7 @@ public struct MailManager: AWSService {
     /// Lists all Add On subscriptions in your account.
     @Sendable
     @inlinable
-    public func listAddonSubscriptions(_ input: ListAddonSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAddonSubscriptionsResponse {
+    public func listAddonSubscriptions(_ input: ListAddonSubscriptionsRequest, logger: Logger = .current) async throws -> ListAddonSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListAddonSubscriptions", 
             path: "/", 
@@ -1241,7 +1241,7 @@ public struct MailManager: AWSService {
     public func listAddonSubscriptions(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAddonSubscriptionsResponse {
         let input = ListAddonSubscriptionsRequest(
             nextToken: nextToken, 
@@ -1253,7 +1253,7 @@ public struct MailManager: AWSService {
     /// Lists jobs for an address list.
     @Sendable
     @inlinable
-    public func listAddressListImportJobs(_ input: ListAddressListImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAddressListImportJobsResponse {
+    public func listAddressListImportJobs(_ input: ListAddressListImportJobsRequest, logger: Logger = .current) async throws -> ListAddressListImportJobsResponse {
         try await self.client.execute(
             operation: "ListAddressListImportJobs", 
             path: "/", 
@@ -1275,7 +1275,7 @@ public struct MailManager: AWSService {
         addressListId: String,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAddressListImportJobsResponse {
         let input = ListAddressListImportJobsRequest(
             addressListId: addressListId, 
@@ -1288,7 +1288,7 @@ public struct MailManager: AWSService {
     /// Lists address lists for this account.
     @Sendable
     @inlinable
-    public func listAddressLists(_ input: ListAddressListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAddressListsResponse {
+    public func listAddressLists(_ input: ListAddressListsRequest, logger: Logger = .current) async throws -> ListAddressListsResponse {
         try await self.client.execute(
             operation: "ListAddressLists", 
             path: "/", 
@@ -1308,7 +1308,7 @@ public struct MailManager: AWSService {
     public func listAddressLists(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAddressListsResponse {
         let input = ListAddressListsRequest(
             nextToken: nextToken, 
@@ -1320,7 +1320,7 @@ public struct MailManager: AWSService {
     /// Returns a list of email archive export jobs.
     @Sendable
     @inlinable
-    public func listArchiveExports(_ input: ListArchiveExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArchiveExportsResponse {
+    public func listArchiveExports(_ input: ListArchiveExportsRequest, logger: Logger = .current) async throws -> ListArchiveExportsResponse {
         try await self.client.execute(
             operation: "ListArchiveExports", 
             path: "/", 
@@ -1342,7 +1342,7 @@ public struct MailManager: AWSService {
         archiveId: String,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArchiveExportsResponse {
         let input = ListArchiveExportsRequest(
             archiveId: archiveId, 
@@ -1355,7 +1355,7 @@ public struct MailManager: AWSService {
     /// Returns a list of email archive search jobs.
     @Sendable
     @inlinable
-    public func listArchiveSearches(_ input: ListArchiveSearchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArchiveSearchesResponse {
+    public func listArchiveSearches(_ input: ListArchiveSearchesRequest, logger: Logger = .current) async throws -> ListArchiveSearchesResponse {
         try await self.client.execute(
             operation: "ListArchiveSearches", 
             path: "/", 
@@ -1377,7 +1377,7 @@ public struct MailManager: AWSService {
         archiveId: String,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArchiveSearchesResponse {
         let input = ListArchiveSearchesRequest(
             archiveId: archiveId, 
@@ -1390,7 +1390,7 @@ public struct MailManager: AWSService {
     /// Returns a list of all email archives in your account.
     @Sendable
     @inlinable
-    public func listArchives(_ input: ListArchivesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArchivesResponse {
+    public func listArchives(_ input: ListArchivesRequest, logger: Logger = .current) async throws -> ListArchivesResponse {
         try await self.client.execute(
             operation: "ListArchives", 
             path: "/", 
@@ -1410,7 +1410,7 @@ public struct MailManager: AWSService {
     public func listArchives(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArchivesResponse {
         let input = ListArchivesRequest(
             nextToken: nextToken, 
@@ -1422,7 +1422,7 @@ public struct MailManager: AWSService {
     /// List all ingress endpoint resources.
     @Sendable
     @inlinable
-    public func listIngressPoints(_ input: ListIngressPointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIngressPointsResponse {
+    public func listIngressPoints(_ input: ListIngressPointsRequest, logger: Logger = .current) async throws -> ListIngressPointsResponse {
         try await self.client.execute(
             operation: "ListIngressPoints", 
             path: "/", 
@@ -1442,7 +1442,7 @@ public struct MailManager: AWSService {
     public func listIngressPoints(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIngressPointsResponse {
         let input = ListIngressPointsRequest(
             nextToken: nextToken, 
@@ -1454,7 +1454,7 @@ public struct MailManager: AWSService {
     /// Lists members of an address list.
     @Sendable
     @inlinable
-    public func listMembersOfAddressList(_ input: ListMembersOfAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersOfAddressListResponse {
+    public func listMembersOfAddressList(_ input: ListMembersOfAddressListRequest, logger: Logger = .current) async throws -> ListMembersOfAddressListResponse {
         try await self.client.execute(
             operation: "ListMembersOfAddressList", 
             path: "/", 
@@ -1478,7 +1478,7 @@ public struct MailManager: AWSService {
         filter: AddressFilter? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersOfAddressListResponse {
         let input = ListMembersOfAddressListRequest(
             addressListId: addressListId, 
@@ -1492,7 +1492,7 @@ public struct MailManager: AWSService {
     /// Lists all the existing relay resources.
     @Sendable
     @inlinable
-    public func listRelays(_ input: ListRelaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRelaysResponse {
+    public func listRelays(_ input: ListRelaysRequest, logger: Logger = .current) async throws -> ListRelaysResponse {
         try await self.client.execute(
             operation: "ListRelays", 
             path: "/", 
@@ -1512,7 +1512,7 @@ public struct MailManager: AWSService {
     public func listRelays(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRelaysResponse {
         let input = ListRelaysRequest(
             nextToken: nextToken, 
@@ -1524,7 +1524,7 @@ public struct MailManager: AWSService {
     /// List rule sets for this account.
     @Sendable
     @inlinable
-    public func listRuleSets(_ input: ListRuleSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleSetsResponse {
+    public func listRuleSets(_ input: ListRuleSetsRequest, logger: Logger = .current) async throws -> ListRuleSetsResponse {
         try await self.client.execute(
             operation: "ListRuleSets", 
             path: "/", 
@@ -1544,7 +1544,7 @@ public struct MailManager: AWSService {
     public func listRuleSets(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleSetsResponse {
         let input = ListRuleSetsRequest(
             nextToken: nextToken, 
@@ -1556,7 +1556,7 @@ public struct MailManager: AWSService {
     ///  Retrieves the list of tags (keys and values) assigned to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1574,7 +1574,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1585,7 +1585,7 @@ public struct MailManager: AWSService {
     /// List traffic policy resources.
     @Sendable
     @inlinable
-    public func listTrafficPolicies(_ input: ListTrafficPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficPoliciesResponse {
+    public func listTrafficPolicies(_ input: ListTrafficPoliciesRequest, logger: Logger = .current) async throws -> ListTrafficPoliciesResponse {
         try await self.client.execute(
             operation: "ListTrafficPolicies", 
             path: "/", 
@@ -1605,7 +1605,7 @@ public struct MailManager: AWSService {
     public func listTrafficPolicies(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficPoliciesResponse {
         let input = ListTrafficPoliciesRequest(
             nextToken: nextToken, 
@@ -1617,7 +1617,7 @@ public struct MailManager: AWSService {
     /// Adds a member to an address list.
     @Sendable
     @inlinable
-    public func registerMemberToAddressList(_ input: RegisterMemberToAddressListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterMemberToAddressListResponse {
+    public func registerMemberToAddressList(_ input: RegisterMemberToAddressListRequest, logger: Logger = .current) async throws -> RegisterMemberToAddressListResponse {
         try await self.client.execute(
             operation: "RegisterMemberToAddressList", 
             path: "/", 
@@ -1637,7 +1637,7 @@ public struct MailManager: AWSService {
     public func registerMemberToAddressList(
         address: String,
         addressListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterMemberToAddressListResponse {
         let input = RegisterMemberToAddressListRequest(
             address: address, 
@@ -1649,7 +1649,7 @@ public struct MailManager: AWSService {
     /// Starts an import job for an address list.
     @Sendable
     @inlinable
-    public func startAddressListImportJob(_ input: StartAddressListImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAddressListImportJobResponse {
+    public func startAddressListImportJob(_ input: StartAddressListImportJobRequest, logger: Logger = .current) async throws -> StartAddressListImportJobResponse {
         try await self.client.execute(
             operation: "StartAddressListImportJob", 
             path: "/", 
@@ -1667,7 +1667,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func startAddressListImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAddressListImportJobResponse {
         let input = StartAddressListImportJobRequest(
             jobId: jobId
@@ -1678,7 +1678,7 @@ public struct MailManager: AWSService {
     /// Initiates an export of emails from the specified archive.
     @Sendable
     @inlinable
-    public func startArchiveExport(_ input: StartArchiveExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartArchiveExportResponse {
+    public func startArchiveExport(_ input: StartArchiveExportRequest, logger: Logger = .current) async throws -> StartArchiveExportResponse {
         try await self.client.execute(
             operation: "StartArchiveExport", 
             path: "/", 
@@ -1708,7 +1708,7 @@ public struct MailManager: AWSService {
         includeMetadata: Bool? = nil,
         maxResults: Int? = nil,
         toTimestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartArchiveExportResponse {
         let input = StartArchiveExportRequest(
             archiveId: archiveId, 
@@ -1725,7 +1725,7 @@ public struct MailManager: AWSService {
     /// Initiates a search across emails in the specified archive.
     @Sendable
     @inlinable
-    public func startArchiveSearch(_ input: StartArchiveSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartArchiveSearchResponse {
+    public func startArchiveSearch(_ input: StartArchiveSearchRequest, logger: Logger = .current) async throws -> StartArchiveSearchResponse {
         try await self.client.execute(
             operation: "StartArchiveSearch", 
             path: "/", 
@@ -1751,7 +1751,7 @@ public struct MailManager: AWSService {
         fromTimestamp: Date,
         maxResults: Int,
         toTimestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartArchiveSearchResponse {
         let input = StartArchiveSearchRequest(
             archiveId: archiveId, 
@@ -1766,7 +1766,7 @@ public struct MailManager: AWSService {
     /// Stops an ongoing import job for an address list.
     @Sendable
     @inlinable
-    public func stopAddressListImportJob(_ input: StopAddressListImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAddressListImportJobResponse {
+    public func stopAddressListImportJob(_ input: StopAddressListImportJobRequest, logger: Logger = .current) async throws -> StopAddressListImportJobResponse {
         try await self.client.execute(
             operation: "StopAddressListImportJob", 
             path: "/", 
@@ -1784,7 +1784,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func stopAddressListImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAddressListImportJobResponse {
         let input = StopAddressListImportJobRequest(
             jobId: jobId
@@ -1795,7 +1795,7 @@ public struct MailManager: AWSService {
     /// Stops an in-progress export of emails from an archive.
     @Sendable
     @inlinable
-    public func stopArchiveExport(_ input: StopArchiveExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopArchiveExportResponse {
+    public func stopArchiveExport(_ input: StopArchiveExportRequest, logger: Logger = .current) async throws -> StopArchiveExportResponse {
         try await self.client.execute(
             operation: "StopArchiveExport", 
             path: "/", 
@@ -1813,7 +1813,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func stopArchiveExport(
         exportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopArchiveExportResponse {
         let input = StopArchiveExportRequest(
             exportId: exportId
@@ -1824,7 +1824,7 @@ public struct MailManager: AWSService {
     /// Stops an in-progress archive search job.
     @Sendable
     @inlinable
-    public func stopArchiveSearch(_ input: StopArchiveSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopArchiveSearchResponse {
+    public func stopArchiveSearch(_ input: StopArchiveSearchRequest, logger: Logger = .current) async throws -> StopArchiveSearchResponse {
         try await self.client.execute(
             operation: "StopArchiveSearch", 
             path: "/", 
@@ -1842,7 +1842,7 @@ public struct MailManager: AWSService {
     @inlinable
     public func stopArchiveSearch(
         searchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopArchiveSearchResponse {
         let input = StopArchiveSearchRequest(
             searchId: searchId
@@ -1853,7 +1853,7 @@ public struct MailManager: AWSService {
     ///  Adds one or more tags (keys and values) to a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1873,7 +1873,7 @@ public struct MailManager: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1885,7 +1885,7 @@ public struct MailManager: AWSService {
     ///  Remove one or more tags (keys and values) from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1905,7 +1905,7 @@ public struct MailManager: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1917,7 +1917,7 @@ public struct MailManager: AWSService {
     /// Updates the attributes of an existing email archive.
     @Sendable
     @inlinable
-    public func updateArchive(_ input: UpdateArchiveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateArchiveResponse {
+    public func updateArchive(_ input: UpdateArchiveRequest, logger: Logger = .current) async throws -> UpdateArchiveResponse {
         try await self.client.execute(
             operation: "UpdateArchive", 
             path: "/", 
@@ -1939,7 +1939,7 @@ public struct MailManager: AWSService {
         archiveId: String,
         archiveName: String? = nil,
         retention: ArchiveRetention? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateArchiveResponse {
         let input = UpdateArchiveRequest(
             archiveId: archiveId, 
@@ -1952,7 +1952,7 @@ public struct MailManager: AWSService {
     /// Update attributes of a provisioned ingress endpoint resource.
     @Sendable
     @inlinable
-    public func updateIngressPoint(_ input: UpdateIngressPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIngressPointResponse {
+    public func updateIngressPoint(_ input: UpdateIngressPointRequest, logger: Logger = .current) async throws -> UpdateIngressPointResponse {
         try await self.client.execute(
             operation: "UpdateIngressPoint", 
             path: "/", 
@@ -1982,7 +1982,7 @@ public struct MailManager: AWSService {
         statusToUpdate: IngressPointStatusToUpdate? = nil,
         tlsPolicy: TlsPolicy? = nil,
         trafficPolicyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIngressPointResponse {
         let input = UpdateIngressPointRequest(
             ingressPointConfiguration: ingressPointConfiguration, 
@@ -1999,7 +1999,7 @@ public struct MailManager: AWSService {
     /// Updates the attributes of an existing relay resource.
     @Sendable
     @inlinable
-    public func updateRelay(_ input: UpdateRelayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelayResponse {
+    public func updateRelay(_ input: UpdateRelayRequest, logger: Logger = .current) async throws -> UpdateRelayResponse {
         try await self.client.execute(
             operation: "UpdateRelay", 
             path: "/", 
@@ -2025,7 +2025,7 @@ public struct MailManager: AWSService {
         relayName: String? = nil,
         serverName: String? = nil,
         serverPort: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRelayResponse {
         let input = UpdateRelayRequest(
             authentication: authentication, 
@@ -2040,7 +2040,7 @@ public struct MailManager: AWSService {
     /// Update attributes of an already provisioned rule set.
     @Sendable
     @inlinable
-    public func updateRuleSet(_ input: UpdateRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleSetResponse {
+    public func updateRuleSet(_ input: UpdateRuleSetRequest, logger: Logger = .current) async throws -> UpdateRuleSetResponse {
         try await self.client.execute(
             operation: "UpdateRuleSet", 
             path: "/", 
@@ -2062,7 +2062,7 @@ public struct MailManager: AWSService {
         rules: [Rule]? = nil,
         ruleSetId: String,
         ruleSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleSetResponse {
         let input = UpdateRuleSetRequest(
             rules: rules, 
@@ -2075,7 +2075,7 @@ public struct MailManager: AWSService {
     /// Update attributes of an already provisioned traffic policy resource.
     @Sendable
     @inlinable
-    public func updateTrafficPolicy(_ input: UpdateTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrafficPolicyResponse {
+    public func updateTrafficPolicy(_ input: UpdateTrafficPolicyRequest, logger: Logger = .current) async throws -> UpdateTrafficPolicyResponse {
         try await self.client.execute(
             operation: "UpdateTrafficPolicy", 
             path: "/", 
@@ -2101,7 +2101,7 @@ public struct MailManager: AWSService {
         policyStatements: [PolicyStatement]? = nil,
         trafficPolicyId: String,
         trafficPolicyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrafficPolicyResponse {
         let input = UpdateTrafficPolicyRequest(
             defaultAction: defaultAction, 
@@ -2135,7 +2135,7 @@ extension MailManager {
     @inlinable
     public func listAddonInstancesPaginator(
         _ input: ListAddonInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAddonInstancesRequest, ListAddonInstancesResponse> {
         return .init(
             input: input,
@@ -2153,7 +2153,7 @@ extension MailManager {
     @inlinable
     public func listAddonInstancesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAddonInstancesRequest, ListAddonInstancesResponse> {
         let input = ListAddonInstancesRequest(
             pageSize: pageSize
@@ -2169,7 +2169,7 @@ extension MailManager {
     @inlinable
     public func listAddonSubscriptionsPaginator(
         _ input: ListAddonSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAddonSubscriptionsRequest, ListAddonSubscriptionsResponse> {
         return .init(
             input: input,
@@ -2187,7 +2187,7 @@ extension MailManager {
     @inlinable
     public func listAddonSubscriptionsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAddonSubscriptionsRequest, ListAddonSubscriptionsResponse> {
         let input = ListAddonSubscriptionsRequest(
             pageSize: pageSize
@@ -2203,7 +2203,7 @@ extension MailManager {
     @inlinable
     public func listAddressListImportJobsPaginator(
         _ input: ListAddressListImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAddressListImportJobsRequest, ListAddressListImportJobsResponse> {
         return .init(
             input: input,
@@ -2223,7 +2223,7 @@ extension MailManager {
     public func listAddressListImportJobsPaginator(
         addressListId: String,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAddressListImportJobsRequest, ListAddressListImportJobsResponse> {
         let input = ListAddressListImportJobsRequest(
             addressListId: addressListId, 
@@ -2240,7 +2240,7 @@ extension MailManager {
     @inlinable
     public func listAddressListsPaginator(
         _ input: ListAddressListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAddressListsRequest, ListAddressListsResponse> {
         return .init(
             input: input,
@@ -2258,7 +2258,7 @@ extension MailManager {
     @inlinable
     public func listAddressListsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAddressListsRequest, ListAddressListsResponse> {
         let input = ListAddressListsRequest(
             pageSize: pageSize
@@ -2274,7 +2274,7 @@ extension MailManager {
     @inlinable
     public func listArchiveExportsPaginator(
         _ input: ListArchiveExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListArchiveExportsRequest, ListArchiveExportsResponse> {
         return .init(
             input: input,
@@ -2294,7 +2294,7 @@ extension MailManager {
     public func listArchiveExportsPaginator(
         archiveId: String,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListArchiveExportsRequest, ListArchiveExportsResponse> {
         let input = ListArchiveExportsRequest(
             archiveId: archiveId, 
@@ -2311,7 +2311,7 @@ extension MailManager {
     @inlinable
     public func listArchiveSearchesPaginator(
         _ input: ListArchiveSearchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListArchiveSearchesRequest, ListArchiveSearchesResponse> {
         return .init(
             input: input,
@@ -2331,7 +2331,7 @@ extension MailManager {
     public func listArchiveSearchesPaginator(
         archiveId: String,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListArchiveSearchesRequest, ListArchiveSearchesResponse> {
         let input = ListArchiveSearchesRequest(
             archiveId: archiveId, 
@@ -2348,7 +2348,7 @@ extension MailManager {
     @inlinable
     public func listArchivesPaginator(
         _ input: ListArchivesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListArchivesRequest, ListArchivesResponse> {
         return .init(
             input: input,
@@ -2366,7 +2366,7 @@ extension MailManager {
     @inlinable
     public func listArchivesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListArchivesRequest, ListArchivesResponse> {
         let input = ListArchivesRequest(
             pageSize: pageSize
@@ -2382,7 +2382,7 @@ extension MailManager {
     @inlinable
     public func listIngressPointsPaginator(
         _ input: ListIngressPointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIngressPointsRequest, ListIngressPointsResponse> {
         return .init(
             input: input,
@@ -2400,7 +2400,7 @@ extension MailManager {
     @inlinable
     public func listIngressPointsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIngressPointsRequest, ListIngressPointsResponse> {
         let input = ListIngressPointsRequest(
             pageSize: pageSize
@@ -2416,7 +2416,7 @@ extension MailManager {
     @inlinable
     public func listMembersOfAddressListPaginator(
         _ input: ListMembersOfAddressListRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersOfAddressListRequest, ListMembersOfAddressListResponse> {
         return .init(
             input: input,
@@ -2438,7 +2438,7 @@ extension MailManager {
         addressListId: String,
         filter: AddressFilter? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersOfAddressListRequest, ListMembersOfAddressListResponse> {
         let input = ListMembersOfAddressListRequest(
             addressListId: addressListId, 
@@ -2456,7 +2456,7 @@ extension MailManager {
     @inlinable
     public func listRelaysPaginator(
         _ input: ListRelaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRelaysRequest, ListRelaysResponse> {
         return .init(
             input: input,
@@ -2474,7 +2474,7 @@ extension MailManager {
     @inlinable
     public func listRelaysPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRelaysRequest, ListRelaysResponse> {
         let input = ListRelaysRequest(
             pageSize: pageSize
@@ -2490,7 +2490,7 @@ extension MailManager {
     @inlinable
     public func listRuleSetsPaginator(
         _ input: ListRuleSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRuleSetsRequest, ListRuleSetsResponse> {
         return .init(
             input: input,
@@ -2508,7 +2508,7 @@ extension MailManager {
     @inlinable
     public func listRuleSetsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRuleSetsRequest, ListRuleSetsResponse> {
         let input = ListRuleSetsRequest(
             pageSize: pageSize
@@ -2524,7 +2524,7 @@ extension MailManager {
     @inlinable
     public func listTrafficPoliciesPaginator(
         _ input: ListTrafficPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrafficPoliciesRequest, ListTrafficPoliciesResponse> {
         return .init(
             input: input,
@@ -2542,7 +2542,7 @@ extension MailManager {
     @inlinable
     public func listTrafficPoliciesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrafficPoliciesRequest, ListTrafficPoliciesResponse> {
         let input = ListTrafficPoliciesRequest(
             pageSize: pageSize

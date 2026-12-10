@@ -136,7 +136,7 @@ public struct Pinpoint: AWSService {
     /// Creates an application.
     @Sendable
     @inlinable
-    public func createApp(_ input: CreateAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppResponse {
+    public func createApp(_ input: CreateAppRequest, logger: Logger = .current) async throws -> CreateAppResponse {
         try await self.client.execute(
             operation: "CreateApp", 
             path: "/v1/apps", 
@@ -154,7 +154,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func createApp(
         createApplicationRequest: CreateApplicationRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppResponse {
         let input = CreateAppRequest(
             createApplicationRequest: createApplicationRequest
@@ -165,7 +165,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new campaign for an application or updates the settings of an existing campaign for an application.
     @Sendable
     @inlinable
-    public func createCampaign(_ input: CreateCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCampaignResponse {
+    public func createCampaign(_ input: CreateCampaignRequest, logger: Logger = .current) async throws -> CreateCampaignResponse {
         try await self.client.execute(
             operation: "CreateCampaign", 
             path: "/v1/apps/{ApplicationId}/campaigns", 
@@ -185,7 +185,7 @@ public struct Pinpoint: AWSService {
     public func createCampaign(
         applicationId: String,
         writeCampaignRequest: WriteCampaignRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCampaignResponse {
         let input = CreateCampaignRequest(
             applicationId: applicationId, 
@@ -197,7 +197,7 @@ public struct Pinpoint: AWSService {
     /// Creates a message template for messages that are sent through the email channel.
     @Sendable
     @inlinable
-    public func createEmailTemplate(_ input: CreateEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEmailTemplateResponse {
+    public func createEmailTemplate(_ input: CreateEmailTemplateRequest, logger: Logger = .current) async throws -> CreateEmailTemplateResponse {
         try await self.client.execute(
             operation: "CreateEmailTemplate", 
             path: "/v1/templates/{TemplateName}/email", 
@@ -217,7 +217,7 @@ public struct Pinpoint: AWSService {
     public func createEmailTemplate(
         emailTemplateRequest: EmailTemplateRequest? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEmailTemplateResponse {
         let input = CreateEmailTemplateRequest(
             emailTemplateRequest: emailTemplateRequest, 
@@ -229,7 +229,7 @@ public struct Pinpoint: AWSService {
     /// Creates an export job for an application.
     @Sendable
     @inlinable
-    public func createExportJob(_ input: CreateExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportJobResponse {
+    public func createExportJob(_ input: CreateExportJobRequest, logger: Logger = .current) async throws -> CreateExportJobResponse {
         try await self.client.execute(
             operation: "CreateExportJob", 
             path: "/v1/apps/{ApplicationId}/jobs/export", 
@@ -249,7 +249,7 @@ public struct Pinpoint: AWSService {
     public func createExportJob(
         applicationId: String,
         exportJobRequest: ExportJobRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExportJobResponse {
         let input = CreateExportJobRequest(
             applicationId: applicationId, 
@@ -261,7 +261,7 @@ public struct Pinpoint: AWSService {
     /// Creates an import job for an application.
     @Sendable
     @inlinable
-    public func createImportJob(_ input: CreateImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImportJobResponse {
+    public func createImportJob(_ input: CreateImportJobRequest, logger: Logger = .current) async throws -> CreateImportJobResponse {
         try await self.client.execute(
             operation: "CreateImportJob", 
             path: "/v1/apps/{ApplicationId}/jobs/import", 
@@ -281,7 +281,7 @@ public struct Pinpoint: AWSService {
     public func createImportJob(
         applicationId: String,
         importJobRequest: ImportJobRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImportJobResponse {
         let input = CreateImportJobRequest(
             applicationId: applicationId, 
@@ -293,7 +293,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new message template for messages using the in-app message channel.
     @Sendable
     @inlinable
-    public func createInAppTemplate(_ input: CreateInAppTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInAppTemplateResponse {
+    public func createInAppTemplate(_ input: CreateInAppTemplateRequest, logger: Logger = .current) async throws -> CreateInAppTemplateResponse {
         try await self.client.execute(
             operation: "CreateInAppTemplate", 
             path: "/v1/templates/{TemplateName}/inapp", 
@@ -313,7 +313,7 @@ public struct Pinpoint: AWSService {
     public func createInAppTemplate(
         inAppTemplateRequest: InAppTemplateRequest? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInAppTemplateResponse {
         let input = CreateInAppTemplateRequest(
             inAppTemplateRequest: inAppTemplateRequest, 
@@ -325,7 +325,7 @@ public struct Pinpoint: AWSService {
     /// Creates a journey for an application.
     @Sendable
     @inlinable
-    public func createJourney(_ input: CreateJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJourneyResponse {
+    public func createJourney(_ input: CreateJourneyRequest, logger: Logger = .current) async throws -> CreateJourneyResponse {
         try await self.client.execute(
             operation: "CreateJourney", 
             path: "/v1/apps/{ApplicationId}/journeys", 
@@ -345,7 +345,7 @@ public struct Pinpoint: AWSService {
     public func createJourney(
         applicationId: String,
         writeJourneyRequest: WriteJourneyRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJourneyResponse {
         let input = CreateJourneyRequest(
             applicationId: applicationId, 
@@ -357,7 +357,7 @@ public struct Pinpoint: AWSService {
     /// Creates a message template for messages that are sent through a push notification channel.
     @Sendable
     @inlinable
-    public func createPushTemplate(_ input: CreatePushTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePushTemplateResponse {
+    public func createPushTemplate(_ input: CreatePushTemplateRequest, logger: Logger = .current) async throws -> CreatePushTemplateResponse {
         try await self.client.execute(
             operation: "CreatePushTemplate", 
             path: "/v1/templates/{TemplateName}/push", 
@@ -377,7 +377,7 @@ public struct Pinpoint: AWSService {
     public func createPushTemplate(
         pushNotificationTemplateRequest: PushNotificationTemplateRequest? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePushTemplateResponse {
         let input = CreatePushTemplateRequest(
             pushNotificationTemplateRequest: pushNotificationTemplateRequest, 
@@ -389,7 +389,7 @@ public struct Pinpoint: AWSService {
     /// Creates an Amazon Pinpoint configuration for a recommender model.
     @Sendable
     @inlinable
-    public func createRecommenderConfiguration(_ input: CreateRecommenderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecommenderConfigurationResponse {
+    public func createRecommenderConfiguration(_ input: CreateRecommenderConfigurationRequest, logger: Logger = .current) async throws -> CreateRecommenderConfigurationResponse {
         try await self.client.execute(
             operation: "CreateRecommenderConfiguration", 
             path: "/v1/recommenders", 
@@ -407,7 +407,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func createRecommenderConfiguration(
         createRecommenderConfiguration: CreateRecommenderConfigurationShape? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecommenderConfigurationResponse {
         let input = CreateRecommenderConfigurationRequest(
             createRecommenderConfiguration: createRecommenderConfiguration
@@ -418,7 +418,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new segment for an application or updates the configuration, dimension, and other settings for an existing segment that's associated with an application.
     @Sendable
     @inlinable
-    public func createSegment(_ input: CreateSegmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSegmentResponse {
+    public func createSegment(_ input: CreateSegmentRequest, logger: Logger = .current) async throws -> CreateSegmentResponse {
         try await self.client.execute(
             operation: "CreateSegment", 
             path: "/v1/apps/{ApplicationId}/segments", 
@@ -438,7 +438,7 @@ public struct Pinpoint: AWSService {
     public func createSegment(
         applicationId: String,
         writeSegmentRequest: WriteSegmentRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSegmentResponse {
         let input = CreateSegmentRequest(
             applicationId: applicationId, 
@@ -450,7 +450,7 @@ public struct Pinpoint: AWSService {
     /// Creates a message template for messages that are sent through the SMS channel.
     @Sendable
     @inlinable
-    public func createSmsTemplate(_ input: CreateSmsTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSmsTemplateResponse {
+    public func createSmsTemplate(_ input: CreateSmsTemplateRequest, logger: Logger = .current) async throws -> CreateSmsTemplateResponse {
         try await self.client.execute(
             operation: "CreateSmsTemplate", 
             path: "/v1/templates/{TemplateName}/sms", 
@@ -470,7 +470,7 @@ public struct Pinpoint: AWSService {
     public func createSmsTemplate(
         smsTemplateRequest: SMSTemplateRequest? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSmsTemplateResponse {
         let input = CreateSmsTemplateRequest(
             smsTemplateRequest: smsTemplateRequest, 
@@ -482,7 +482,7 @@ public struct Pinpoint: AWSService {
     /// Creates a message template for messages that are sent through the voice channel.
     @Sendable
     @inlinable
-    public func createVoiceTemplate(_ input: CreateVoiceTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVoiceTemplateResponse {
+    public func createVoiceTemplate(_ input: CreateVoiceTemplateRequest, logger: Logger = .current) async throws -> CreateVoiceTemplateResponse {
         try await self.client.execute(
             operation: "CreateVoiceTemplate", 
             path: "/v1/templates/{TemplateName}/voice", 
@@ -502,7 +502,7 @@ public struct Pinpoint: AWSService {
     public func createVoiceTemplate(
         templateName: String,
         voiceTemplateRequest: VoiceTemplateRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVoiceTemplateResponse {
         let input = CreateVoiceTemplateRequest(
             templateName: templateName, 
@@ -514,7 +514,7 @@ public struct Pinpoint: AWSService {
     /// Disables the ADM channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteAdmChannel(_ input: DeleteAdmChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAdmChannelResponse {
+    public func deleteAdmChannel(_ input: DeleteAdmChannelRequest, logger: Logger = .current) async throws -> DeleteAdmChannelResponse {
         try await self.client.execute(
             operation: "DeleteAdmChannel", 
             path: "/v1/apps/{ApplicationId}/channels/adm", 
@@ -532,7 +532,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteAdmChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAdmChannelResponse {
         let input = DeleteAdmChannelRequest(
             applicationId: applicationId
@@ -543,7 +543,7 @@ public struct Pinpoint: AWSService {
     /// Disables the APNs channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteApnsChannel(_ input: DeleteApnsChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApnsChannelResponse {
+    public func deleteApnsChannel(_ input: DeleteApnsChannelRequest, logger: Logger = .current) async throws -> DeleteApnsChannelResponse {
         try await self.client.execute(
             operation: "DeleteApnsChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns", 
@@ -561,7 +561,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteApnsChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApnsChannelResponse {
         let input = DeleteApnsChannelRequest(
             applicationId: applicationId
@@ -572,7 +572,7 @@ public struct Pinpoint: AWSService {
     /// Disables the APNs sandbox channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteApnsSandboxChannel(_ input: DeleteApnsSandboxChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApnsSandboxChannelResponse {
+    public func deleteApnsSandboxChannel(_ input: DeleteApnsSandboxChannelRequest, logger: Logger = .current) async throws -> DeleteApnsSandboxChannelResponse {
         try await self.client.execute(
             operation: "DeleteApnsSandboxChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_sandbox", 
@@ -590,7 +590,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteApnsSandboxChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApnsSandboxChannelResponse {
         let input = DeleteApnsSandboxChannelRequest(
             applicationId: applicationId
@@ -601,7 +601,7 @@ public struct Pinpoint: AWSService {
     /// Disables the APNs VoIP channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteApnsVoipChannel(_ input: DeleteApnsVoipChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApnsVoipChannelResponse {
+    public func deleteApnsVoipChannel(_ input: DeleteApnsVoipChannelRequest, logger: Logger = .current) async throws -> DeleteApnsVoipChannelResponse {
         try await self.client.execute(
             operation: "DeleteApnsVoipChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_voip", 
@@ -619,7 +619,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteApnsVoipChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApnsVoipChannelResponse {
         let input = DeleteApnsVoipChannelRequest(
             applicationId: applicationId
@@ -630,7 +630,7 @@ public struct Pinpoint: AWSService {
     /// Disables the APNs VoIP sandbox channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteApnsVoipSandboxChannel(_ input: DeleteApnsVoipSandboxChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApnsVoipSandboxChannelResponse {
+    public func deleteApnsVoipSandboxChannel(_ input: DeleteApnsVoipSandboxChannelRequest, logger: Logger = .current) async throws -> DeleteApnsVoipSandboxChannelResponse {
         try await self.client.execute(
             operation: "DeleteApnsVoipSandboxChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_voip_sandbox", 
@@ -648,7 +648,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteApnsVoipSandboxChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApnsVoipSandboxChannelResponse {
         let input = DeleteApnsVoipSandboxChannelRequest(
             applicationId: applicationId
@@ -659,7 +659,7 @@ public struct Pinpoint: AWSService {
     /// Deletes an application.
     @Sendable
     @inlinable
-    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppResponse {
+    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = .current) async throws -> DeleteAppResponse {
         try await self.client.execute(
             operation: "DeleteApp", 
             path: "/v1/apps/{ApplicationId}", 
@@ -677,7 +677,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteApp(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppResponse {
         let input = DeleteAppRequest(
             applicationId: applicationId
@@ -688,7 +688,7 @@ public struct Pinpoint: AWSService {
     /// Disables the Baidu channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteBaiduChannel(_ input: DeleteBaiduChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBaiduChannelResponse {
+    public func deleteBaiduChannel(_ input: DeleteBaiduChannelRequest, logger: Logger = .current) async throws -> DeleteBaiduChannelResponse {
         try await self.client.execute(
             operation: "DeleteBaiduChannel", 
             path: "/v1/apps/{ApplicationId}/channels/baidu", 
@@ -706,7 +706,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteBaiduChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBaiduChannelResponse {
         let input = DeleteBaiduChannelRequest(
             applicationId: applicationId
@@ -717,7 +717,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a campaign from an application.
     @Sendable
     @inlinable
-    public func deleteCampaign(_ input: DeleteCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCampaignResponse {
+    public func deleteCampaign(_ input: DeleteCampaignRequest, logger: Logger = .current) async throws -> DeleteCampaignResponse {
         try await self.client.execute(
             operation: "DeleteCampaign", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}", 
@@ -737,7 +737,7 @@ public struct Pinpoint: AWSService {
     public func deleteCampaign(
         applicationId: String,
         campaignId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCampaignResponse {
         let input = DeleteCampaignRequest(
             applicationId: applicationId, 
@@ -749,7 +749,7 @@ public struct Pinpoint: AWSService {
     /// Disables the email channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteEmailChannel(_ input: DeleteEmailChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailChannelResponse {
+    public func deleteEmailChannel(_ input: DeleteEmailChannelRequest, logger: Logger = .current) async throws -> DeleteEmailChannelResponse {
         try await self.client.execute(
             operation: "DeleteEmailChannel", 
             path: "/v1/apps/{ApplicationId}/channels/email", 
@@ -767,7 +767,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteEmailChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailChannelResponse {
         let input = DeleteEmailChannelRequest(
             applicationId: applicationId
@@ -778,7 +778,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a message template for messages that were sent through the email channel.
     @Sendable
     @inlinable
-    public func deleteEmailTemplate(_ input: DeleteEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailTemplateResponse {
+    public func deleteEmailTemplate(_ input: DeleteEmailTemplateRequest, logger: Logger = .current) async throws -> DeleteEmailTemplateResponse {
         try await self.client.execute(
             operation: "DeleteEmailTemplate", 
             path: "/v1/templates/{TemplateName}/email", 
@@ -798,7 +798,7 @@ public struct Pinpoint: AWSService {
     public func deleteEmailTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailTemplateResponse {
         let input = DeleteEmailTemplateRequest(
             templateName: templateName, 
@@ -810,7 +810,7 @@ public struct Pinpoint: AWSService {
     /// Deletes an endpoint from an application.
     @Sendable
     @inlinable
-    public func deleteEndpoint(_ input: DeleteEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEndpointResponse {
+    public func deleteEndpoint(_ input: DeleteEndpointRequest, logger: Logger = .current) async throws -> DeleteEndpointResponse {
         try await self.client.execute(
             operation: "DeleteEndpoint", 
             path: "/v1/apps/{ApplicationId}/endpoints/{EndpointId}", 
@@ -830,7 +830,7 @@ public struct Pinpoint: AWSService {
     public func deleteEndpoint(
         applicationId: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEndpointResponse {
         let input = DeleteEndpointRequest(
             applicationId: applicationId, 
@@ -842,7 +842,7 @@ public struct Pinpoint: AWSService {
     /// Deletes the event stream for an application.
     @Sendable
     @inlinable
-    public func deleteEventStream(_ input: DeleteEventStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventStreamResponse {
+    public func deleteEventStream(_ input: DeleteEventStreamRequest, logger: Logger = .current) async throws -> DeleteEventStreamResponse {
         try await self.client.execute(
             operation: "DeleteEventStream", 
             path: "/v1/apps/{ApplicationId}/eventstream", 
@@ -860,7 +860,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteEventStream(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventStreamResponse {
         let input = DeleteEventStreamRequest(
             applicationId: applicationId
@@ -871,7 +871,7 @@ public struct Pinpoint: AWSService {
     /// Disables the GCM channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteGcmChannel(_ input: DeleteGcmChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGcmChannelResponse {
+    public func deleteGcmChannel(_ input: DeleteGcmChannelRequest, logger: Logger = .current) async throws -> DeleteGcmChannelResponse {
         try await self.client.execute(
             operation: "DeleteGcmChannel", 
             path: "/v1/apps/{ApplicationId}/channels/gcm", 
@@ -889,7 +889,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteGcmChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGcmChannelResponse {
         let input = DeleteGcmChannelRequest(
             applicationId: applicationId
@@ -900,7 +900,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a message template for messages sent using the in-app message channel.
     @Sendable
     @inlinable
-    public func deleteInAppTemplate(_ input: DeleteInAppTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInAppTemplateResponse {
+    public func deleteInAppTemplate(_ input: DeleteInAppTemplateRequest, logger: Logger = .current) async throws -> DeleteInAppTemplateResponse {
         try await self.client.execute(
             operation: "DeleteInAppTemplate", 
             path: "/v1/templates/{TemplateName}/inapp", 
@@ -920,7 +920,7 @@ public struct Pinpoint: AWSService {
     public func deleteInAppTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInAppTemplateResponse {
         let input = DeleteInAppTemplateRequest(
             templateName: templateName, 
@@ -932,7 +932,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a journey from an application.
     @Sendable
     @inlinable
-    public func deleteJourney(_ input: DeleteJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJourneyResponse {
+    public func deleteJourney(_ input: DeleteJourneyRequest, logger: Logger = .current) async throws -> DeleteJourneyResponse {
         try await self.client.execute(
             operation: "DeleteJourney", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}", 
@@ -952,7 +952,7 @@ public struct Pinpoint: AWSService {
     public func deleteJourney(
         applicationId: String,
         journeyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJourneyResponse {
         let input = DeleteJourneyRequest(
             applicationId: applicationId, 
@@ -964,7 +964,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a message template for messages that were sent through a push notification channel.
     @Sendable
     @inlinable
-    public func deletePushTemplate(_ input: DeletePushTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePushTemplateResponse {
+    public func deletePushTemplate(_ input: DeletePushTemplateRequest, logger: Logger = .current) async throws -> DeletePushTemplateResponse {
         try await self.client.execute(
             operation: "DeletePushTemplate", 
             path: "/v1/templates/{TemplateName}/push", 
@@ -984,7 +984,7 @@ public struct Pinpoint: AWSService {
     public func deletePushTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePushTemplateResponse {
         let input = DeletePushTemplateRequest(
             templateName: templateName, 
@@ -996,7 +996,7 @@ public struct Pinpoint: AWSService {
     /// Deletes an Amazon Pinpoint configuration for a recommender model.
     @Sendable
     @inlinable
-    public func deleteRecommenderConfiguration(_ input: DeleteRecommenderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecommenderConfigurationResponse {
+    public func deleteRecommenderConfiguration(_ input: DeleteRecommenderConfigurationRequest, logger: Logger = .current) async throws -> DeleteRecommenderConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteRecommenderConfiguration", 
             path: "/v1/recommenders/{RecommenderId}", 
@@ -1014,7 +1014,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteRecommenderConfiguration(
         recommenderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecommenderConfigurationResponse {
         let input = DeleteRecommenderConfigurationRequest(
             recommenderId: recommenderId
@@ -1025,7 +1025,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a segment from an application.
     @Sendable
     @inlinable
-    public func deleteSegment(_ input: DeleteSegmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSegmentResponse {
+    public func deleteSegment(_ input: DeleteSegmentRequest, logger: Logger = .current) async throws -> DeleteSegmentResponse {
         try await self.client.execute(
             operation: "DeleteSegment", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}", 
@@ -1045,7 +1045,7 @@ public struct Pinpoint: AWSService {
     public func deleteSegment(
         applicationId: String,
         segmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSegmentResponse {
         let input = DeleteSegmentRequest(
             applicationId: applicationId, 
@@ -1057,7 +1057,7 @@ public struct Pinpoint: AWSService {
     /// Disables the SMS channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteSmsChannel(_ input: DeleteSmsChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSmsChannelResponse {
+    public func deleteSmsChannel(_ input: DeleteSmsChannelRequest, logger: Logger = .current) async throws -> DeleteSmsChannelResponse {
         try await self.client.execute(
             operation: "DeleteSmsChannel", 
             path: "/v1/apps/{ApplicationId}/channels/sms", 
@@ -1075,7 +1075,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteSmsChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSmsChannelResponse {
         let input = DeleteSmsChannelRequest(
             applicationId: applicationId
@@ -1086,7 +1086,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a message template for messages that were sent through the SMS channel.
     @Sendable
     @inlinable
-    public func deleteSmsTemplate(_ input: DeleteSmsTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSmsTemplateResponse {
+    public func deleteSmsTemplate(_ input: DeleteSmsTemplateRequest, logger: Logger = .current) async throws -> DeleteSmsTemplateResponse {
         try await self.client.execute(
             operation: "DeleteSmsTemplate", 
             path: "/v1/templates/{TemplateName}/sms", 
@@ -1106,7 +1106,7 @@ public struct Pinpoint: AWSService {
     public func deleteSmsTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSmsTemplateResponse {
         let input = DeleteSmsTemplateRequest(
             templateName: templateName, 
@@ -1118,7 +1118,7 @@ public struct Pinpoint: AWSService {
     /// Deletes all the endpoints that are associated with a specific user ID.
     @Sendable
     @inlinable
-    public func deleteUserEndpoints(_ input: DeleteUserEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserEndpointsResponse {
+    public func deleteUserEndpoints(_ input: DeleteUserEndpointsRequest, logger: Logger = .current) async throws -> DeleteUserEndpointsResponse {
         try await self.client.execute(
             operation: "DeleteUserEndpoints", 
             path: "/v1/apps/{ApplicationId}/users/{UserId}", 
@@ -1138,7 +1138,7 @@ public struct Pinpoint: AWSService {
     public func deleteUserEndpoints(
         applicationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserEndpointsResponse {
         let input = DeleteUserEndpointsRequest(
             applicationId: applicationId, 
@@ -1150,7 +1150,7 @@ public struct Pinpoint: AWSService {
     /// Disables the voice channel for an application and deletes any existing settings for the channel.
     @Sendable
     @inlinable
-    public func deleteVoiceChannel(_ input: DeleteVoiceChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVoiceChannelResponse {
+    public func deleteVoiceChannel(_ input: DeleteVoiceChannelRequest, logger: Logger = .current) async throws -> DeleteVoiceChannelResponse {
         try await self.client.execute(
             operation: "DeleteVoiceChannel", 
             path: "/v1/apps/{ApplicationId}/channels/voice", 
@@ -1168,7 +1168,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func deleteVoiceChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVoiceChannelResponse {
         let input = DeleteVoiceChannelRequest(
             applicationId: applicationId
@@ -1179,7 +1179,7 @@ public struct Pinpoint: AWSService {
     /// Deletes a message template for messages that were sent through the voice channel.
     @Sendable
     @inlinable
-    public func deleteVoiceTemplate(_ input: DeleteVoiceTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVoiceTemplateResponse {
+    public func deleteVoiceTemplate(_ input: DeleteVoiceTemplateRequest, logger: Logger = .current) async throws -> DeleteVoiceTemplateResponse {
         try await self.client.execute(
             operation: "DeleteVoiceTemplate", 
             path: "/v1/templates/{TemplateName}/voice", 
@@ -1199,7 +1199,7 @@ public struct Pinpoint: AWSService {
     public func deleteVoiceTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVoiceTemplateResponse {
         let input = DeleteVoiceTemplateRequest(
             templateName: templateName, 
@@ -1211,7 +1211,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the ADM channel for an application.
     @Sendable
     @inlinable
-    public func getAdmChannel(_ input: GetAdmChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdmChannelResponse {
+    public func getAdmChannel(_ input: GetAdmChannelRequest, logger: Logger = .current) async throws -> GetAdmChannelResponse {
         try await self.client.execute(
             operation: "GetAdmChannel", 
             path: "/v1/apps/{ApplicationId}/channels/adm", 
@@ -1229,7 +1229,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getAdmChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAdmChannelResponse {
         let input = GetAdmChannelRequest(
             applicationId: applicationId
@@ -1240,7 +1240,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the APNs channel for an application.
     @Sendable
     @inlinable
-    public func getApnsChannel(_ input: GetApnsChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApnsChannelResponse {
+    public func getApnsChannel(_ input: GetApnsChannelRequest, logger: Logger = .current) async throws -> GetApnsChannelResponse {
         try await self.client.execute(
             operation: "GetApnsChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns", 
@@ -1258,7 +1258,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getApnsChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApnsChannelResponse {
         let input = GetApnsChannelRequest(
             applicationId: applicationId
@@ -1269,7 +1269,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the APNs sandbox channel for an application.
     @Sendable
     @inlinable
-    public func getApnsSandboxChannel(_ input: GetApnsSandboxChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApnsSandboxChannelResponse {
+    public func getApnsSandboxChannel(_ input: GetApnsSandboxChannelRequest, logger: Logger = .current) async throws -> GetApnsSandboxChannelResponse {
         try await self.client.execute(
             operation: "GetApnsSandboxChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_sandbox", 
@@ -1287,7 +1287,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getApnsSandboxChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApnsSandboxChannelResponse {
         let input = GetApnsSandboxChannelRequest(
             applicationId: applicationId
@@ -1298,7 +1298,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the APNs VoIP channel for an application.
     @Sendable
     @inlinable
-    public func getApnsVoipChannel(_ input: GetApnsVoipChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApnsVoipChannelResponse {
+    public func getApnsVoipChannel(_ input: GetApnsVoipChannelRequest, logger: Logger = .current) async throws -> GetApnsVoipChannelResponse {
         try await self.client.execute(
             operation: "GetApnsVoipChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_voip", 
@@ -1316,7 +1316,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getApnsVoipChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApnsVoipChannelResponse {
         let input = GetApnsVoipChannelRequest(
             applicationId: applicationId
@@ -1327,7 +1327,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the APNs VoIP sandbox channel for an application.
     @Sendable
     @inlinable
-    public func getApnsVoipSandboxChannel(_ input: GetApnsVoipSandboxChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApnsVoipSandboxChannelResponse {
+    public func getApnsVoipSandboxChannel(_ input: GetApnsVoipSandboxChannelRequest, logger: Logger = .current) async throws -> GetApnsVoipSandboxChannelResponse {
         try await self.client.execute(
             operation: "GetApnsVoipSandboxChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_voip_sandbox", 
@@ -1345,7 +1345,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getApnsVoipSandboxChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApnsVoipSandboxChannelResponse {
         let input = GetApnsVoipSandboxChannelRequest(
             applicationId: applicationId
@@ -1356,7 +1356,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about an application.
     @Sendable
     @inlinable
-    public func getApp(_ input: GetAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppResponse {
+    public func getApp(_ input: GetAppRequest, logger: Logger = .current) async throws -> GetAppResponse {
         try await self.client.execute(
             operation: "GetApp", 
             path: "/v1/apps/{ApplicationId}", 
@@ -1374,7 +1374,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getApp(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppResponse {
         let input = GetAppRequest(
             applicationId: applicationId
@@ -1385,7 +1385,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard metric that applies to an application.
     @Sendable
     @inlinable
-    public func getApplicationDateRangeKpi(_ input: GetApplicationDateRangeKpiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationDateRangeKpiResponse {
+    public func getApplicationDateRangeKpi(_ input: GetApplicationDateRangeKpiRequest, logger: Logger = .current) async throws -> GetApplicationDateRangeKpiResponse {
         try await self.client.execute(
             operation: "GetApplicationDateRangeKpi", 
             path: "/v1/apps/{ApplicationId}/kpis/daterange/{KpiName}", 
@@ -1413,7 +1413,7 @@ public struct Pinpoint: AWSService {
         nextToken: String? = nil,
         pageSize: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationDateRangeKpiResponse {
         let input = GetApplicationDateRangeKpiRequest(
             applicationId: applicationId, 
@@ -1429,7 +1429,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the settings for an application.
     @Sendable
     @inlinable
-    public func getApplicationSettings(_ input: GetApplicationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationSettingsResponse {
+    public func getApplicationSettings(_ input: GetApplicationSettingsRequest, logger: Logger = .current) async throws -> GetApplicationSettingsResponse {
         try await self.client.execute(
             operation: "GetApplicationSettings", 
             path: "/v1/apps/{ApplicationId}/settings", 
@@ -1447,7 +1447,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getApplicationSettings(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationSettingsResponse {
         let input = GetApplicationSettingsRequest(
             applicationId: applicationId
@@ -1458,7 +1458,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about all the applications that are associated with your Amazon Pinpoint account.
     @Sendable
     @inlinable
-    public func getApps(_ input: GetAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppsResponse {
+    public func getApps(_ input: GetAppsRequest, logger: Logger = .current) async throws -> GetAppsResponse {
         try await self.client.execute(
             operation: "GetApps", 
             path: "/v1/apps", 
@@ -1478,7 +1478,7 @@ public struct Pinpoint: AWSService {
     public func getApps(
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppsResponse {
         let input = GetAppsRequest(
             pageSize: pageSize, 
@@ -1490,7 +1490,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the Baidu channel for an application.
     @Sendable
     @inlinable
-    public func getBaiduChannel(_ input: GetBaiduChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBaiduChannelResponse {
+    public func getBaiduChannel(_ input: GetBaiduChannelRequest, logger: Logger = .current) async throws -> GetBaiduChannelResponse {
         try await self.client.execute(
             operation: "GetBaiduChannel", 
             path: "/v1/apps/{ApplicationId}/channels/baidu", 
@@ -1508,7 +1508,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getBaiduChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBaiduChannelResponse {
         let input = GetBaiduChannelRequest(
             applicationId: applicationId
@@ -1519,7 +1519,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status, configuration, and other settings for a campaign.
     @Sendable
     @inlinable
-    public func getCampaign(_ input: GetCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignResponse {
+    public func getCampaign(_ input: GetCampaignRequest, logger: Logger = .current) async throws -> GetCampaignResponse {
         try await self.client.execute(
             operation: "GetCampaign", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}", 
@@ -1539,7 +1539,7 @@ public struct Pinpoint: AWSService {
     public func getCampaign(
         applicationId: String,
         campaignId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignResponse {
         let input = GetCampaignRequest(
             applicationId: applicationId, 
@@ -1551,7 +1551,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about all the activities for a campaign.
     @Sendable
     @inlinable
-    public func getCampaignActivities(_ input: GetCampaignActivitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignActivitiesResponse {
+    public func getCampaignActivities(_ input: GetCampaignActivitiesRequest, logger: Logger = .current) async throws -> GetCampaignActivitiesResponse {
         try await self.client.execute(
             operation: "GetCampaignActivities", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}/activities", 
@@ -1575,7 +1575,7 @@ public struct Pinpoint: AWSService {
         campaignId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignActivitiesResponse {
         let input = GetCampaignActivitiesRequest(
             applicationId: applicationId, 
@@ -1589,7 +1589,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard metric that applies to a campaign.
     @Sendable
     @inlinable
-    public func getCampaignDateRangeKpi(_ input: GetCampaignDateRangeKpiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignDateRangeKpiResponse {
+    public func getCampaignDateRangeKpi(_ input: GetCampaignDateRangeKpiRequest, logger: Logger = .current) async throws -> GetCampaignDateRangeKpiResponse {
         try await self.client.execute(
             operation: "GetCampaignDateRangeKpi", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}/kpis/daterange/{KpiName}", 
@@ -1619,7 +1619,7 @@ public struct Pinpoint: AWSService {
         nextToken: String? = nil,
         pageSize: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignDateRangeKpiResponse {
         let input = GetCampaignDateRangeKpiRequest(
             applicationId: applicationId, 
@@ -1636,7 +1636,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status, configuration, and other settings for a specific version of a campaign.
     @Sendable
     @inlinable
-    public func getCampaignVersion(_ input: GetCampaignVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignVersionResponse {
+    public func getCampaignVersion(_ input: GetCampaignVersionRequest, logger: Logger = .current) async throws -> GetCampaignVersionResponse {
         try await self.client.execute(
             operation: "GetCampaignVersion", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}/versions/{Version}", 
@@ -1658,7 +1658,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         campaignId: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignVersionResponse {
         let input = GetCampaignVersionRequest(
             applicationId: applicationId, 
@@ -1671,7 +1671,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status, configuration, and other settings for all versions of a campaign.
     @Sendable
     @inlinable
-    public func getCampaignVersions(_ input: GetCampaignVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignVersionsResponse {
+    public func getCampaignVersions(_ input: GetCampaignVersionsRequest, logger: Logger = .current) async throws -> GetCampaignVersionsResponse {
         try await self.client.execute(
             operation: "GetCampaignVersions", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}/versions", 
@@ -1695,7 +1695,7 @@ public struct Pinpoint: AWSService {
         campaignId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignVersionsResponse {
         let input = GetCampaignVersionsRequest(
             applicationId: applicationId, 
@@ -1709,7 +1709,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status, configuration, and other settings for all the campaigns that are associated with an application.
     @Sendable
     @inlinable
-    public func getCampaigns(_ input: GetCampaignsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignsResponse {
+    public func getCampaigns(_ input: GetCampaignsRequest, logger: Logger = .current) async throws -> GetCampaignsResponse {
         try await self.client.execute(
             operation: "GetCampaigns", 
             path: "/v1/apps/{ApplicationId}/campaigns", 
@@ -1731,7 +1731,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignsResponse {
         let input = GetCampaignsRequest(
             applicationId: applicationId, 
@@ -1744,7 +1744,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the history and status of each channel for an application.
     @Sendable
     @inlinable
-    public func getChannels(_ input: GetChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelsResponse {
+    public func getChannels(_ input: GetChannelsRequest, logger: Logger = .current) async throws -> GetChannelsResponse {
         try await self.client.execute(
             operation: "GetChannels", 
             path: "/v1/apps/{ApplicationId}/channels", 
@@ -1762,7 +1762,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getChannels(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelsResponse {
         let input = GetChannelsRequest(
             applicationId: applicationId
@@ -1773,7 +1773,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the email channel for an application.
     @Sendable
     @inlinable
-    public func getEmailChannel(_ input: GetEmailChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailChannelResponse {
+    public func getEmailChannel(_ input: GetEmailChannelRequest, logger: Logger = .current) async throws -> GetEmailChannelResponse {
         try await self.client.execute(
             operation: "GetEmailChannel", 
             path: "/v1/apps/{ApplicationId}/channels/email", 
@@ -1791,7 +1791,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getEmailChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailChannelResponse {
         let input = GetEmailChannelRequest(
             applicationId: applicationId
@@ -1802,7 +1802,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves the content and settings of a message template for messages that are sent through the email channel.
     @Sendable
     @inlinable
-    public func getEmailTemplate(_ input: GetEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailTemplateResponse {
+    public func getEmailTemplate(_ input: GetEmailTemplateRequest, logger: Logger = .current) async throws -> GetEmailTemplateResponse {
         try await self.client.execute(
             operation: "GetEmailTemplate", 
             path: "/v1/templates/{TemplateName}/email", 
@@ -1822,7 +1822,7 @@ public struct Pinpoint: AWSService {
     public func getEmailTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailTemplateResponse {
         let input = GetEmailTemplateRequest(
             templateName: templateName, 
@@ -1834,7 +1834,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the settings and attributes of a specific endpoint for an application.
     @Sendable
     @inlinable
-    public func getEndpoint(_ input: GetEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEndpointResponse {
+    public func getEndpoint(_ input: GetEndpointRequest, logger: Logger = .current) async throws -> GetEndpointResponse {
         try await self.client.execute(
             operation: "GetEndpoint", 
             path: "/v1/apps/{ApplicationId}/endpoints/{EndpointId}", 
@@ -1854,7 +1854,7 @@ public struct Pinpoint: AWSService {
     public func getEndpoint(
         applicationId: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEndpointResponse {
         let input = GetEndpointRequest(
             applicationId: applicationId, 
@@ -1866,7 +1866,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the event stream settings for an application.
     @Sendable
     @inlinable
-    public func getEventStream(_ input: GetEventStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventStreamResponse {
+    public func getEventStream(_ input: GetEventStreamRequest, logger: Logger = .current) async throws -> GetEventStreamResponse {
         try await self.client.execute(
             operation: "GetEventStream", 
             path: "/v1/apps/{ApplicationId}/eventstream", 
@@ -1884,7 +1884,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getEventStream(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventStreamResponse {
         let input = GetEventStreamRequest(
             applicationId: applicationId
@@ -1895,7 +1895,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of a specific export job for an application.
     @Sendable
     @inlinable
-    public func getExportJob(_ input: GetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportJobResponse {
+    public func getExportJob(_ input: GetExportJobRequest, logger: Logger = .current) async throws -> GetExportJobResponse {
         try await self.client.execute(
             operation: "GetExportJob", 
             path: "/v1/apps/{ApplicationId}/jobs/export/{JobId}", 
@@ -1915,7 +1915,7 @@ public struct Pinpoint: AWSService {
     public func getExportJob(
         applicationId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportJobResponse {
         let input = GetExportJobRequest(
             applicationId: applicationId, 
@@ -1927,7 +1927,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of all the export jobs for an application.
     @Sendable
     @inlinable
-    public func getExportJobs(_ input: GetExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportJobsResponse {
+    public func getExportJobs(_ input: GetExportJobsRequest, logger: Logger = .current) async throws -> GetExportJobsResponse {
         try await self.client.execute(
             operation: "GetExportJobs", 
             path: "/v1/apps/{ApplicationId}/jobs/export", 
@@ -1949,7 +1949,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportJobsResponse {
         let input = GetExportJobsRequest(
             applicationId: applicationId, 
@@ -1962,7 +1962,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the GCM channel for an application.
     @Sendable
     @inlinable
-    public func getGcmChannel(_ input: GetGcmChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGcmChannelResponse {
+    public func getGcmChannel(_ input: GetGcmChannelRequest, logger: Logger = .current) async throws -> GetGcmChannelResponse {
         try await self.client.execute(
             operation: "GetGcmChannel", 
             path: "/v1/apps/{ApplicationId}/channels/gcm", 
@@ -1980,7 +1980,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getGcmChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGcmChannelResponse {
         let input = GetGcmChannelRequest(
             applicationId: applicationId
@@ -1991,7 +1991,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of a specific import job for an application.
     @Sendable
     @inlinable
-    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportJobResponse {
+    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = .current) async throws -> GetImportJobResponse {
         try await self.client.execute(
             operation: "GetImportJob", 
             path: "/v1/apps/{ApplicationId}/jobs/import/{JobId}", 
@@ -2011,7 +2011,7 @@ public struct Pinpoint: AWSService {
     public func getImportJob(
         applicationId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportJobResponse {
         let input = GetImportJobRequest(
             applicationId: applicationId, 
@@ -2023,7 +2023,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of all the import jobs for an application.
     @Sendable
     @inlinable
-    public func getImportJobs(_ input: GetImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportJobsResponse {
+    public func getImportJobs(_ input: GetImportJobsRequest, logger: Logger = .current) async throws -> GetImportJobsResponse {
         try await self.client.execute(
             operation: "GetImportJobs", 
             path: "/v1/apps/{ApplicationId}/jobs/import", 
@@ -2045,7 +2045,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportJobsResponse {
         let input = GetImportJobsRequest(
             applicationId: applicationId, 
@@ -2058,7 +2058,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves the in-app messages targeted for the provided endpoint ID.
     @Sendable
     @inlinable
-    public func getInAppMessages(_ input: GetInAppMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInAppMessagesResponse {
+    public func getInAppMessages(_ input: GetInAppMessagesRequest, logger: Logger = .current) async throws -> GetInAppMessagesResponse {
         try await self.client.execute(
             operation: "GetInAppMessages", 
             path: "/v1/apps/{ApplicationId}/endpoints/{EndpointId}/inappmessages", 
@@ -2078,7 +2078,7 @@ public struct Pinpoint: AWSService {
     public func getInAppMessages(
         applicationId: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInAppMessagesResponse {
         let input = GetInAppMessagesRequest(
             applicationId: applicationId, 
@@ -2090,7 +2090,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves the content and settings of a message template for messages sent through the in-app channel.
     @Sendable
     @inlinable
-    public func getInAppTemplate(_ input: GetInAppTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInAppTemplateResponse {
+    public func getInAppTemplate(_ input: GetInAppTemplateRequest, logger: Logger = .current) async throws -> GetInAppTemplateResponse {
         try await self.client.execute(
             operation: "GetInAppTemplate", 
             path: "/v1/templates/{TemplateName}/inapp", 
@@ -2110,7 +2110,7 @@ public struct Pinpoint: AWSService {
     public func getInAppTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInAppTemplateResponse {
         let input = GetInAppTemplateRequest(
             templateName: templateName, 
@@ -2122,7 +2122,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status, configuration, and other settings for a journey.
     @Sendable
     @inlinable
-    public func getJourney(_ input: GetJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyResponse {
+    public func getJourney(_ input: GetJourneyRequest, logger: Logger = .current) async throws -> GetJourneyResponse {
         try await self.client.execute(
             operation: "GetJourney", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}", 
@@ -2142,7 +2142,7 @@ public struct Pinpoint: AWSService {
     public func getJourney(
         applicationId: String,
         journeyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyResponse {
         let input = GetJourneyRequest(
             applicationId: applicationId, 
@@ -2154,7 +2154,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard engagement metric that applies to a journey.
     @Sendable
     @inlinable
-    public func getJourneyDateRangeKpi(_ input: GetJourneyDateRangeKpiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyDateRangeKpiResponse {
+    public func getJourneyDateRangeKpi(_ input: GetJourneyDateRangeKpiRequest, logger: Logger = .current) async throws -> GetJourneyDateRangeKpiResponse {
         try await self.client.execute(
             operation: "GetJourneyDateRangeKpi", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/kpis/daterange/{KpiName}", 
@@ -2184,7 +2184,7 @@ public struct Pinpoint: AWSService {
         nextToken: String? = nil,
         pageSize: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyDateRangeKpiResponse {
         let input = GetJourneyDateRangeKpiRequest(
             applicationId: applicationId, 
@@ -2201,7 +2201,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard execution metric that applies to a journey activity.
     @Sendable
     @inlinable
-    public func getJourneyExecutionActivityMetrics(_ input: GetJourneyExecutionActivityMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyExecutionActivityMetricsResponse {
+    public func getJourneyExecutionActivityMetrics(_ input: GetJourneyExecutionActivityMetricsRequest, logger: Logger = .current) async throws -> GetJourneyExecutionActivityMetricsResponse {
         try await self.client.execute(
             operation: "GetJourneyExecutionActivityMetrics", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/activities/{JourneyActivityId}/execution-metrics", 
@@ -2227,7 +2227,7 @@ public struct Pinpoint: AWSService {
         journeyId: String,
         nextToken: String? = nil,
         pageSize: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyExecutionActivityMetricsResponse {
         let input = GetJourneyExecutionActivityMetricsRequest(
             applicationId: applicationId, 
@@ -2242,7 +2242,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard execution metric that applies to a journey.
     @Sendable
     @inlinable
-    public func getJourneyExecutionMetrics(_ input: GetJourneyExecutionMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyExecutionMetricsResponse {
+    public func getJourneyExecutionMetrics(_ input: GetJourneyExecutionMetricsRequest, logger: Logger = .current) async throws -> GetJourneyExecutionMetricsResponse {
         try await self.client.execute(
             operation: "GetJourneyExecutionMetrics", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/execution-metrics", 
@@ -2266,7 +2266,7 @@ public struct Pinpoint: AWSService {
         journeyId: String,
         nextToken: String? = nil,
         pageSize: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyExecutionMetricsResponse {
         let input = GetJourneyExecutionMetricsRequest(
             applicationId: applicationId, 
@@ -2280,7 +2280,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard run execution metric that applies to a journey activity.
     @Sendable
     @inlinable
-    public func getJourneyRunExecutionActivityMetrics(_ input: GetJourneyRunExecutionActivityMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyRunExecutionActivityMetricsResponse {
+    public func getJourneyRunExecutionActivityMetrics(_ input: GetJourneyRunExecutionActivityMetricsRequest, logger: Logger = .current) async throws -> GetJourneyRunExecutionActivityMetricsResponse {
         try await self.client.execute(
             operation: "GetJourneyRunExecutionActivityMetrics", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/runs/{RunId}/activities/{JourneyActivityId}/execution-metrics", 
@@ -2308,7 +2308,7 @@ public struct Pinpoint: AWSService {
         nextToken: String? = nil,
         pageSize: String? = nil,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyRunExecutionActivityMetricsResponse {
         let input = GetJourneyRunExecutionActivityMetricsRequest(
             applicationId: applicationId, 
@@ -2324,7 +2324,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves (queries) pre-aggregated data for a standard run execution metric that applies to a journey.
     @Sendable
     @inlinable
-    public func getJourneyRunExecutionMetrics(_ input: GetJourneyRunExecutionMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyRunExecutionMetricsResponse {
+    public func getJourneyRunExecutionMetrics(_ input: GetJourneyRunExecutionMetricsRequest, logger: Logger = .current) async throws -> GetJourneyRunExecutionMetricsResponse {
         try await self.client.execute(
             operation: "GetJourneyRunExecutionMetrics", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/runs/{RunId}/execution-metrics", 
@@ -2350,7 +2350,7 @@ public struct Pinpoint: AWSService {
         nextToken: String? = nil,
         pageSize: String? = nil,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyRunExecutionMetricsResponse {
         let input = GetJourneyRunExecutionMetricsRequest(
             applicationId: applicationId, 
@@ -2365,7 +2365,7 @@ public struct Pinpoint: AWSService {
     /// Provides information about the runs of a journey.
     @Sendable
     @inlinable
-    public func getJourneyRuns(_ input: GetJourneyRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJourneyRunsResponse {
+    public func getJourneyRuns(_ input: GetJourneyRunsRequest, logger: Logger = .current) async throws -> GetJourneyRunsResponse {
         try await self.client.execute(
             operation: "GetJourneyRuns", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/runs", 
@@ -2389,7 +2389,7 @@ public struct Pinpoint: AWSService {
         journeyId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJourneyRunsResponse {
         let input = GetJourneyRunsRequest(
             applicationId: applicationId, 
@@ -2403,7 +2403,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves the content and settings of a message template for messages that are sent through a push notification channel.
     @Sendable
     @inlinable
-    public func getPushTemplate(_ input: GetPushTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPushTemplateResponse {
+    public func getPushTemplate(_ input: GetPushTemplateRequest, logger: Logger = .current) async throws -> GetPushTemplateResponse {
         try await self.client.execute(
             operation: "GetPushTemplate", 
             path: "/v1/templates/{TemplateName}/push", 
@@ -2423,7 +2423,7 @@ public struct Pinpoint: AWSService {
     public func getPushTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPushTemplateResponse {
         let input = GetPushTemplateRequest(
             templateName: templateName, 
@@ -2435,7 +2435,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about an Amazon Pinpoint configuration for a recommender model.
     @Sendable
     @inlinable
-    public func getRecommenderConfiguration(_ input: GetRecommenderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommenderConfigurationResponse {
+    public func getRecommenderConfiguration(_ input: GetRecommenderConfigurationRequest, logger: Logger = .current) async throws -> GetRecommenderConfigurationResponse {
         try await self.client.execute(
             operation: "GetRecommenderConfiguration", 
             path: "/v1/recommenders/{RecommenderId}", 
@@ -2453,7 +2453,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getRecommenderConfiguration(
         recommenderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommenderConfigurationResponse {
         let input = GetRecommenderConfigurationRequest(
             recommenderId: recommenderId
@@ -2464,7 +2464,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about all the recommender model configurations that are associated with your Amazon Pinpoint account.
     @Sendable
     @inlinable
-    public func getRecommenderConfigurations(_ input: GetRecommenderConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommenderConfigurationsResponse {
+    public func getRecommenderConfigurations(_ input: GetRecommenderConfigurationsRequest, logger: Logger = .current) async throws -> GetRecommenderConfigurationsResponse {
         try await self.client.execute(
             operation: "GetRecommenderConfigurations", 
             path: "/v1/recommenders", 
@@ -2484,7 +2484,7 @@ public struct Pinpoint: AWSService {
     public func getRecommenderConfigurations(
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommenderConfigurationsResponse {
         let input = GetRecommenderConfigurationsRequest(
             pageSize: pageSize, 
@@ -2496,7 +2496,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the configuration, dimension, and other settings for a specific segment that's associated with an application.
     @Sendable
     @inlinable
-    public func getSegment(_ input: GetSegmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentResponse {
+    public func getSegment(_ input: GetSegmentRequest, logger: Logger = .current) async throws -> GetSegmentResponse {
         try await self.client.execute(
             operation: "GetSegment", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}", 
@@ -2516,7 +2516,7 @@ public struct Pinpoint: AWSService {
     public func getSegment(
         applicationId: String,
         segmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentResponse {
         let input = GetSegmentRequest(
             applicationId: applicationId, 
@@ -2528,7 +2528,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the export jobs for a segment.
     @Sendable
     @inlinable
-    public func getSegmentExportJobs(_ input: GetSegmentExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentExportJobsResponse {
+    public func getSegmentExportJobs(_ input: GetSegmentExportJobsRequest, logger: Logger = .current) async throws -> GetSegmentExportJobsResponse {
         try await self.client.execute(
             operation: "GetSegmentExportJobs", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}/jobs/export", 
@@ -2552,7 +2552,7 @@ public struct Pinpoint: AWSService {
         pageSize: String? = nil,
         segmentId: String,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentExportJobsResponse {
         let input = GetSegmentExportJobsRequest(
             applicationId: applicationId, 
@@ -2566,7 +2566,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the import jobs for a segment.
     @Sendable
     @inlinable
-    public func getSegmentImportJobs(_ input: GetSegmentImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentImportJobsResponse {
+    public func getSegmentImportJobs(_ input: GetSegmentImportJobsRequest, logger: Logger = .current) async throws -> GetSegmentImportJobsResponse {
         try await self.client.execute(
             operation: "GetSegmentImportJobs", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}/jobs/import", 
@@ -2590,7 +2590,7 @@ public struct Pinpoint: AWSService {
         pageSize: String? = nil,
         segmentId: String,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentImportJobsResponse {
         let input = GetSegmentImportJobsRequest(
             applicationId: applicationId, 
@@ -2604,7 +2604,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the configuration, dimension, and other settings for a specific version of a segment that's associated with an application.
     @Sendable
     @inlinable
-    public func getSegmentVersion(_ input: GetSegmentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentVersionResponse {
+    public func getSegmentVersion(_ input: GetSegmentVersionRequest, logger: Logger = .current) async throws -> GetSegmentVersionResponse {
         try await self.client.execute(
             operation: "GetSegmentVersion", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}/versions/{Version}", 
@@ -2626,7 +2626,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         segmentId: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentVersionResponse {
         let input = GetSegmentVersionRequest(
             applicationId: applicationId, 
@@ -2639,7 +2639,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the configuration, dimension, and other settings for all the versions of a specific segment that's associated with an application.
     @Sendable
     @inlinable
-    public func getSegmentVersions(_ input: GetSegmentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentVersionsResponse {
+    public func getSegmentVersions(_ input: GetSegmentVersionsRequest, logger: Logger = .current) async throws -> GetSegmentVersionsResponse {
         try await self.client.execute(
             operation: "GetSegmentVersions", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}/versions", 
@@ -2663,7 +2663,7 @@ public struct Pinpoint: AWSService {
         pageSize: String? = nil,
         segmentId: String,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentVersionsResponse {
         let input = GetSegmentVersionsRequest(
             applicationId: applicationId, 
@@ -2677,7 +2677,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the configuration, dimension, and other settings for all the segments that are associated with an application.
     @Sendable
     @inlinable
-    public func getSegments(_ input: GetSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentsResponse {
+    public func getSegments(_ input: GetSegmentsRequest, logger: Logger = .current) async throws -> GetSegmentsResponse {
         try await self.client.execute(
             operation: "GetSegments", 
             path: "/v1/apps/{ApplicationId}/segments", 
@@ -2699,7 +2699,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentsResponse {
         let input = GetSegmentsRequest(
             applicationId: applicationId, 
@@ -2712,7 +2712,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the SMS channel for an application.
     @Sendable
     @inlinable
-    public func getSmsChannel(_ input: GetSmsChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSmsChannelResponse {
+    public func getSmsChannel(_ input: GetSmsChannelRequest, logger: Logger = .current) async throws -> GetSmsChannelResponse {
         try await self.client.execute(
             operation: "GetSmsChannel", 
             path: "/v1/apps/{ApplicationId}/channels/sms", 
@@ -2730,7 +2730,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getSmsChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSmsChannelResponse {
         let input = GetSmsChannelRequest(
             applicationId: applicationId
@@ -2741,7 +2741,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves the content and settings of a message template for messages that are sent through the SMS channel.
     @Sendable
     @inlinable
-    public func getSmsTemplate(_ input: GetSmsTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSmsTemplateResponse {
+    public func getSmsTemplate(_ input: GetSmsTemplateRequest, logger: Logger = .current) async throws -> GetSmsTemplateResponse {
         try await self.client.execute(
             operation: "GetSmsTemplate", 
             path: "/v1/templates/{TemplateName}/sms", 
@@ -2761,7 +2761,7 @@ public struct Pinpoint: AWSService {
     public func getSmsTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSmsTemplateResponse {
         let input = GetSmsTemplateRequest(
             templateName: templateName, 
@@ -2773,7 +2773,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about all the endpoints that are associated with a specific user ID.
     @Sendable
     @inlinable
-    public func getUserEndpoints(_ input: GetUserEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserEndpointsResponse {
+    public func getUserEndpoints(_ input: GetUserEndpointsRequest, logger: Logger = .current) async throws -> GetUserEndpointsResponse {
         try await self.client.execute(
             operation: "GetUserEndpoints", 
             path: "/v1/apps/{ApplicationId}/users/{UserId}", 
@@ -2793,7 +2793,7 @@ public struct Pinpoint: AWSService {
     public func getUserEndpoints(
         applicationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserEndpointsResponse {
         let input = GetUserEndpointsRequest(
             applicationId: applicationId, 
@@ -2805,7 +2805,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status and settings of the voice channel for an application.
     @Sendable
     @inlinable
-    public func getVoiceChannel(_ input: GetVoiceChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceChannelResponse {
+    public func getVoiceChannel(_ input: GetVoiceChannelRequest, logger: Logger = .current) async throws -> GetVoiceChannelResponse {
         try await self.client.execute(
             operation: "GetVoiceChannel", 
             path: "/v1/apps/{ApplicationId}/channels/voice", 
@@ -2823,7 +2823,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func getVoiceChannel(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceChannelResponse {
         let input = GetVoiceChannelRequest(
             applicationId: applicationId
@@ -2834,7 +2834,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves the content and settings of a message template for messages that are sent through the voice channel.
     @Sendable
     @inlinable
-    public func getVoiceTemplate(_ input: GetVoiceTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceTemplateResponse {
+    public func getVoiceTemplate(_ input: GetVoiceTemplateRequest, logger: Logger = .current) async throws -> GetVoiceTemplateResponse {
         try await self.client.execute(
             operation: "GetVoiceTemplate", 
             path: "/v1/templates/{TemplateName}/voice", 
@@ -2854,7 +2854,7 @@ public struct Pinpoint: AWSService {
     public func getVoiceTemplate(
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceTemplateResponse {
         let input = GetVoiceTemplateRequest(
             templateName: templateName, 
@@ -2866,7 +2866,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about the status, configuration, and other settings for all the journeys that are associated with an application.
     @Sendable
     @inlinable
-    public func listJourneys(_ input: ListJourneysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJourneysResponse {
+    public func listJourneys(_ input: ListJourneysRequest, logger: Logger = .current) async throws -> ListJourneysResponse {
         try await self.client.execute(
             operation: "ListJourneys", 
             path: "/v1/apps/{ApplicationId}/journeys", 
@@ -2888,7 +2888,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         pageSize: String? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJourneysResponse {
         let input = ListJourneysRequest(
             applicationId: applicationId, 
@@ -2901,7 +2901,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves all the tags (keys and values) that are associated with an application, campaign, message template, or segment.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{ResourceArn}", 
@@ -2919,7 +2919,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2930,7 +2930,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about all the versions of a specific message template.
     @Sendable
     @inlinable
-    public func listTemplateVersions(_ input: ListTemplateVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateVersionsResponse {
+    public func listTemplateVersions(_ input: ListTemplateVersionsRequest, logger: Logger = .current) async throws -> ListTemplateVersionsResponse {
         try await self.client.execute(
             operation: "ListTemplateVersions", 
             path: "/v1/templates/{TemplateName}/{TemplateType}/versions", 
@@ -2954,7 +2954,7 @@ public struct Pinpoint: AWSService {
         pageSize: String? = nil,
         templateName: String,
         templateType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateVersionsResponse {
         let input = ListTemplateVersionsRequest(
             nextToken: nextToken, 
@@ -2968,7 +2968,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about all the message templates that are associated with your Amazon Pinpoint account.
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplatesResponse {
+    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = .current) async throws -> ListTemplatesResponse {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/v1/templates", 
@@ -2992,7 +2992,7 @@ public struct Pinpoint: AWSService {
         pageSize: String? = nil,
         prefix: String? = nil,
         templateType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplatesResponse {
         let input = ListTemplatesRequest(
             nextToken: nextToken, 
@@ -3006,7 +3006,7 @@ public struct Pinpoint: AWSService {
     /// Retrieves information about a phone number.
     @Sendable
     @inlinable
-    public func phoneNumberValidate(_ input: PhoneNumberValidateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PhoneNumberValidateResponse {
+    public func phoneNumberValidate(_ input: PhoneNumberValidateRequest, logger: Logger = .current) async throws -> PhoneNumberValidateResponse {
         try await self.client.execute(
             operation: "PhoneNumberValidate", 
             path: "/v1/phone/number/validate", 
@@ -3024,7 +3024,7 @@ public struct Pinpoint: AWSService {
     @inlinable
     public func phoneNumberValidate(
         numberValidateRequest: NumberValidateRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PhoneNumberValidateResponse {
         let input = PhoneNumberValidateRequest(
             numberValidateRequest: numberValidateRequest
@@ -3035,7 +3035,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new event stream for an application or updates the settings of an existing event stream for an application.
     @Sendable
     @inlinable
-    public func putEventStream(_ input: PutEventStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventStreamResponse {
+    public func putEventStream(_ input: PutEventStreamRequest, logger: Logger = .current) async throws -> PutEventStreamResponse {
         try await self.client.execute(
             operation: "PutEventStream", 
             path: "/v1/apps/{ApplicationId}/eventstream", 
@@ -3055,7 +3055,7 @@ public struct Pinpoint: AWSService {
     public func putEventStream(
         applicationId: String,
         writeEventStream: WriteEventStream? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventStreamResponse {
         let input = PutEventStreamRequest(
             applicationId: applicationId, 
@@ -3067,7 +3067,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new event to record for endpoints, or creates or updates endpoint data that existing events are associated with.
     @Sendable
     @inlinable
-    public func putEvents(_ input: PutEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventsResponse {
+    public func putEvents(_ input: PutEventsRequest, logger: Logger = .current) async throws -> PutEventsResponse {
         try await self.client.execute(
             operation: "PutEvents", 
             path: "/v1/apps/{ApplicationId}/events", 
@@ -3087,7 +3087,7 @@ public struct Pinpoint: AWSService {
     public func putEvents(
         applicationId: String,
         eventsRequest: EventsRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventsResponse {
         let input = PutEventsRequest(
             applicationId: applicationId, 
@@ -3099,7 +3099,7 @@ public struct Pinpoint: AWSService {
     /// Removes one or more custom attributes, of the same attribute type, from the application. Existing endpoints still have the attributes but Amazon Pinpoint will stop capturing new or changed values for these attributes.
     @Sendable
     @inlinable
-    public func removeAttributes(_ input: RemoveAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveAttributesResponse {
+    public func removeAttributes(_ input: RemoveAttributesRequest, logger: Logger = .current) async throws -> RemoveAttributesResponse {
         try await self.client.execute(
             operation: "RemoveAttributes", 
             path: "/v1/apps/{ApplicationId}/attributes/{AttributeType}", 
@@ -3121,7 +3121,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         attributeType: String,
         updateAttributesRequest: UpdateAttributesRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveAttributesResponse {
         let input = RemoveAttributesRequest(
             applicationId: applicationId, 
@@ -3134,7 +3134,7 @@ public struct Pinpoint: AWSService {
     /// Creates and sends a direct message.
     @Sendable
     @inlinable
-    public func sendMessages(_ input: SendMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMessagesResponse {
+    public func sendMessages(_ input: SendMessagesRequest, logger: Logger = .current) async throws -> SendMessagesResponse {
         try await self.client.execute(
             operation: "SendMessages", 
             path: "/v1/apps/{ApplicationId}/messages", 
@@ -3154,7 +3154,7 @@ public struct Pinpoint: AWSService {
     public func sendMessages(
         applicationId: String,
         messageRequest: MessageRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMessagesResponse {
         let input = SendMessagesRequest(
             applicationId: applicationId, 
@@ -3166,7 +3166,7 @@ public struct Pinpoint: AWSService {
     /// Send an OTP message
     @Sendable
     @inlinable
-    public func sendOTPMessage(_ input: SendOTPMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendOTPMessageResponse {
+    public func sendOTPMessage(_ input: SendOTPMessageRequest, logger: Logger = .current) async throws -> SendOTPMessageResponse {
         try await self.client.execute(
             operation: "SendOTPMessage", 
             path: "/v1/apps/{ApplicationId}/otp", 
@@ -3186,7 +3186,7 @@ public struct Pinpoint: AWSService {
     public func sendOTPMessage(
         applicationId: String,
         sendOTPMessageRequestParameters: SendOTPMessageRequestParameters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendOTPMessageResponse {
         let input = SendOTPMessageRequest(
             applicationId: applicationId, 
@@ -3198,7 +3198,7 @@ public struct Pinpoint: AWSService {
     /// Creates and sends a message to a list of users.
     @Sendable
     @inlinable
-    public func sendUsersMessages(_ input: SendUsersMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendUsersMessagesResponse {
+    public func sendUsersMessages(_ input: SendUsersMessagesRequest, logger: Logger = .current) async throws -> SendUsersMessagesResponse {
         try await self.client.execute(
             operation: "SendUsersMessages", 
             path: "/v1/apps/{ApplicationId}/users-messages", 
@@ -3218,7 +3218,7 @@ public struct Pinpoint: AWSService {
     public func sendUsersMessages(
         applicationId: String,
         sendUsersMessageRequest: SendUsersMessageRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendUsersMessagesResponse {
         let input = SendUsersMessagesRequest(
             applicationId: applicationId, 
@@ -3230,7 +3230,7 @@ public struct Pinpoint: AWSService {
     /// Adds one or more tags (keys and values) to an application, campaign, message template, or segment.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{ResourceArn}", 
@@ -3250,7 +3250,7 @@ public struct Pinpoint: AWSService {
     public func tagResource(
         resourceArn: String,
         tagsModel: TagsModel? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3262,7 +3262,7 @@ public struct Pinpoint: AWSService {
     /// Removes one or more tags (keys and values) from an application, campaign, message template, or segment.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{ResourceArn}", 
@@ -3282,7 +3282,7 @@ public struct Pinpoint: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3294,7 +3294,7 @@ public struct Pinpoint: AWSService {
     /// Enables the ADM channel for an application or updates the status and settings of the ADM channel for an application.
     @Sendable
     @inlinable
-    public func updateAdmChannel(_ input: UpdateAdmChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAdmChannelResponse {
+    public func updateAdmChannel(_ input: UpdateAdmChannelRequest, logger: Logger = .current) async throws -> UpdateAdmChannelResponse {
         try await self.client.execute(
             operation: "UpdateAdmChannel", 
             path: "/v1/apps/{ApplicationId}/channels/adm", 
@@ -3314,7 +3314,7 @@ public struct Pinpoint: AWSService {
     public func updateAdmChannel(
         admChannelRequest: ADMChannelRequest? = nil,
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAdmChannelResponse {
         let input = UpdateAdmChannelRequest(
             admChannelRequest: admChannelRequest, 
@@ -3326,7 +3326,7 @@ public struct Pinpoint: AWSService {
     /// Enables the APNs channel for an application or updates the status and settings of the APNs channel for an application.
     @Sendable
     @inlinable
-    public func updateApnsChannel(_ input: UpdateApnsChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApnsChannelResponse {
+    public func updateApnsChannel(_ input: UpdateApnsChannelRequest, logger: Logger = .current) async throws -> UpdateApnsChannelResponse {
         try await self.client.execute(
             operation: "UpdateApnsChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns", 
@@ -3346,7 +3346,7 @@ public struct Pinpoint: AWSService {
     public func updateApnsChannel(
         apnsChannelRequest: APNSChannelRequest? = nil,
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApnsChannelResponse {
         let input = UpdateApnsChannelRequest(
             apnsChannelRequest: apnsChannelRequest, 
@@ -3358,7 +3358,7 @@ public struct Pinpoint: AWSService {
     /// Enables the APNs sandbox channel for an application or updates the status and settings of the APNs sandbox channel for an application.
     @Sendable
     @inlinable
-    public func updateApnsSandboxChannel(_ input: UpdateApnsSandboxChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApnsSandboxChannelResponse {
+    public func updateApnsSandboxChannel(_ input: UpdateApnsSandboxChannelRequest, logger: Logger = .current) async throws -> UpdateApnsSandboxChannelResponse {
         try await self.client.execute(
             operation: "UpdateApnsSandboxChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_sandbox", 
@@ -3378,7 +3378,7 @@ public struct Pinpoint: AWSService {
     public func updateApnsSandboxChannel(
         apnsSandboxChannelRequest: APNSSandboxChannelRequest? = nil,
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApnsSandboxChannelResponse {
         let input = UpdateApnsSandboxChannelRequest(
             apnsSandboxChannelRequest: apnsSandboxChannelRequest, 
@@ -3390,7 +3390,7 @@ public struct Pinpoint: AWSService {
     /// Enables the APNs VoIP channel for an application or updates the status and settings of the APNs VoIP channel for an application.
     @Sendable
     @inlinable
-    public func updateApnsVoipChannel(_ input: UpdateApnsVoipChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApnsVoipChannelResponse {
+    public func updateApnsVoipChannel(_ input: UpdateApnsVoipChannelRequest, logger: Logger = .current) async throws -> UpdateApnsVoipChannelResponse {
         try await self.client.execute(
             operation: "UpdateApnsVoipChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_voip", 
@@ -3410,7 +3410,7 @@ public struct Pinpoint: AWSService {
     public func updateApnsVoipChannel(
         apnsVoipChannelRequest: APNSVoipChannelRequest? = nil,
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApnsVoipChannelResponse {
         let input = UpdateApnsVoipChannelRequest(
             apnsVoipChannelRequest: apnsVoipChannelRequest, 
@@ -3422,7 +3422,7 @@ public struct Pinpoint: AWSService {
     /// Enables the APNs VoIP sandbox channel for an application or updates the status and settings of the APNs VoIP sandbox channel for an application.
     @Sendable
     @inlinable
-    public func updateApnsVoipSandboxChannel(_ input: UpdateApnsVoipSandboxChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApnsVoipSandboxChannelResponse {
+    public func updateApnsVoipSandboxChannel(_ input: UpdateApnsVoipSandboxChannelRequest, logger: Logger = .current) async throws -> UpdateApnsVoipSandboxChannelResponse {
         try await self.client.execute(
             operation: "UpdateApnsVoipSandboxChannel", 
             path: "/v1/apps/{ApplicationId}/channels/apns_voip_sandbox", 
@@ -3442,7 +3442,7 @@ public struct Pinpoint: AWSService {
     public func updateApnsVoipSandboxChannel(
         apnsVoipSandboxChannelRequest: APNSVoipSandboxChannelRequest? = nil,
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApnsVoipSandboxChannelResponse {
         let input = UpdateApnsVoipSandboxChannelRequest(
             apnsVoipSandboxChannelRequest: apnsVoipSandboxChannelRequest, 
@@ -3454,7 +3454,7 @@ public struct Pinpoint: AWSService {
     /// Updates the settings for an application.
     @Sendable
     @inlinable
-    public func updateApplicationSettings(_ input: UpdateApplicationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationSettingsResponse {
+    public func updateApplicationSettings(_ input: UpdateApplicationSettingsRequest, logger: Logger = .current) async throws -> UpdateApplicationSettingsResponse {
         try await self.client.execute(
             operation: "UpdateApplicationSettings", 
             path: "/v1/apps/{ApplicationId}/settings", 
@@ -3474,7 +3474,7 @@ public struct Pinpoint: AWSService {
     public func updateApplicationSettings(
         applicationId: String,
         writeApplicationSettingsRequest: WriteApplicationSettingsRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationSettingsResponse {
         let input = UpdateApplicationSettingsRequest(
             applicationId: applicationId, 
@@ -3486,7 +3486,7 @@ public struct Pinpoint: AWSService {
     /// Enables the Baidu channel for an application or updates the status and settings of the Baidu channel for an application.
     @Sendable
     @inlinable
-    public func updateBaiduChannel(_ input: UpdateBaiduChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBaiduChannelResponse {
+    public func updateBaiduChannel(_ input: UpdateBaiduChannelRequest, logger: Logger = .current) async throws -> UpdateBaiduChannelResponse {
         try await self.client.execute(
             operation: "UpdateBaiduChannel", 
             path: "/v1/apps/{ApplicationId}/channels/baidu", 
@@ -3506,7 +3506,7 @@ public struct Pinpoint: AWSService {
     public func updateBaiduChannel(
         applicationId: String,
         baiduChannelRequest: BaiduChannelRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBaiduChannelResponse {
         let input = UpdateBaiduChannelRequest(
             applicationId: applicationId, 
@@ -3518,7 +3518,7 @@ public struct Pinpoint: AWSService {
     /// Updates the configuration and other settings for a campaign.
     @Sendable
     @inlinable
-    public func updateCampaign(_ input: UpdateCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCampaignResponse {
+    public func updateCampaign(_ input: UpdateCampaignRequest, logger: Logger = .current) async throws -> UpdateCampaignResponse {
         try await self.client.execute(
             operation: "UpdateCampaign", 
             path: "/v1/apps/{ApplicationId}/campaigns/{CampaignId}", 
@@ -3540,7 +3540,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         campaignId: String,
         writeCampaignRequest: WriteCampaignRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCampaignResponse {
         let input = UpdateCampaignRequest(
             applicationId: applicationId, 
@@ -3553,7 +3553,7 @@ public struct Pinpoint: AWSService {
     /// Enables the email channel for an application or updates the status and settings of the email channel for an application.
     @Sendable
     @inlinable
-    public func updateEmailChannel(_ input: UpdateEmailChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEmailChannelResponse {
+    public func updateEmailChannel(_ input: UpdateEmailChannelRequest, logger: Logger = .current) async throws -> UpdateEmailChannelResponse {
         try await self.client.execute(
             operation: "UpdateEmailChannel", 
             path: "/v1/apps/{ApplicationId}/channels/email", 
@@ -3573,7 +3573,7 @@ public struct Pinpoint: AWSService {
     public func updateEmailChannel(
         applicationId: String,
         emailChannelRequest: EmailChannelRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEmailChannelResponse {
         let input = UpdateEmailChannelRequest(
             applicationId: applicationId, 
@@ -3585,7 +3585,7 @@ public struct Pinpoint: AWSService {
     /// Updates an existing message template for messages that are sent through the email channel.
     @Sendable
     @inlinable
-    public func updateEmailTemplate(_ input: UpdateEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEmailTemplateResponse {
+    public func updateEmailTemplate(_ input: UpdateEmailTemplateRequest, logger: Logger = .current) async throws -> UpdateEmailTemplateResponse {
         try await self.client.execute(
             operation: "UpdateEmailTemplate", 
             path: "/v1/templates/{TemplateName}/email", 
@@ -3609,7 +3609,7 @@ public struct Pinpoint: AWSService {
         emailTemplateRequest: EmailTemplateRequest? = nil,
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEmailTemplateResponse {
         let input = UpdateEmailTemplateRequest(
             createNewVersion: createNewVersion, 
@@ -3623,7 +3623,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new endpoint for an application or updates the settings and attributes of an existing endpoint for an application. You can also use this operation to define custom attributes for an endpoint. If an update includes one or more values for a custom attribute, Amazon Pinpoint replaces (overwrites) any existing values with the new values.
     @Sendable
     @inlinable
-    public func updateEndpoint(_ input: UpdateEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointResponse {
+    public func updateEndpoint(_ input: UpdateEndpointRequest, logger: Logger = .current) async throws -> UpdateEndpointResponse {
         try await self.client.execute(
             operation: "UpdateEndpoint", 
             path: "/v1/apps/{ApplicationId}/endpoints/{EndpointId}", 
@@ -3645,7 +3645,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         endpointId: String,
         endpointRequest: EndpointRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointResponse {
         let input = UpdateEndpointRequest(
             applicationId: applicationId, 
@@ -3658,7 +3658,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new batch of endpoints for an application or updates the settings and attributes of a batch of existing endpoints for an application. You can also use this operation to define custom attributes for a batch of endpoints. If an update includes one or more values for a custom attribute, Amazon Pinpoint replaces (overwrites) any existing values with the new values.
     @Sendable
     @inlinable
-    public func updateEndpointsBatch(_ input: UpdateEndpointsBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointsBatchResponse {
+    public func updateEndpointsBatch(_ input: UpdateEndpointsBatchRequest, logger: Logger = .current) async throws -> UpdateEndpointsBatchResponse {
         try await self.client.execute(
             operation: "UpdateEndpointsBatch", 
             path: "/v1/apps/{ApplicationId}/endpoints", 
@@ -3678,7 +3678,7 @@ public struct Pinpoint: AWSService {
     public func updateEndpointsBatch(
         applicationId: String,
         endpointBatchRequest: EndpointBatchRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointsBatchResponse {
         let input = UpdateEndpointsBatchRequest(
             applicationId: applicationId, 
@@ -3690,7 +3690,7 @@ public struct Pinpoint: AWSService {
     /// Enables the GCM channel for an application or updates the status and settings of the GCM channel for an application.
     @Sendable
     @inlinable
-    public func updateGcmChannel(_ input: UpdateGcmChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGcmChannelResponse {
+    public func updateGcmChannel(_ input: UpdateGcmChannelRequest, logger: Logger = .current) async throws -> UpdateGcmChannelResponse {
         try await self.client.execute(
             operation: "UpdateGcmChannel", 
             path: "/v1/apps/{ApplicationId}/channels/gcm", 
@@ -3710,7 +3710,7 @@ public struct Pinpoint: AWSService {
     public func updateGcmChannel(
         applicationId: String,
         gcmChannelRequest: GCMChannelRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGcmChannelResponse {
         let input = UpdateGcmChannelRequest(
             applicationId: applicationId, 
@@ -3722,7 +3722,7 @@ public struct Pinpoint: AWSService {
     /// Updates an existing message template for messages sent through the in-app message channel.
     @Sendable
     @inlinable
-    public func updateInAppTemplate(_ input: UpdateInAppTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInAppTemplateResponse {
+    public func updateInAppTemplate(_ input: UpdateInAppTemplateRequest, logger: Logger = .current) async throws -> UpdateInAppTemplateResponse {
         try await self.client.execute(
             operation: "UpdateInAppTemplate", 
             path: "/v1/templates/{TemplateName}/inapp", 
@@ -3746,7 +3746,7 @@ public struct Pinpoint: AWSService {
         inAppTemplateRequest: InAppTemplateRequest? = nil,
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInAppTemplateResponse {
         let input = UpdateInAppTemplateRequest(
             createNewVersion: createNewVersion, 
@@ -3760,7 +3760,7 @@ public struct Pinpoint: AWSService {
     /// Updates the configuration and other settings for a journey.
     @Sendable
     @inlinable
-    public func updateJourney(_ input: UpdateJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJourneyResponse {
+    public func updateJourney(_ input: UpdateJourneyRequest, logger: Logger = .current) async throws -> UpdateJourneyResponse {
         try await self.client.execute(
             operation: "UpdateJourney", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}", 
@@ -3782,7 +3782,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         journeyId: String,
         writeJourneyRequest: WriteJourneyRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJourneyResponse {
         let input = UpdateJourneyRequest(
             applicationId: applicationId, 
@@ -3795,7 +3795,7 @@ public struct Pinpoint: AWSService {
     /// Cancels (stops) an active journey.
     @Sendable
     @inlinable
-    public func updateJourneyState(_ input: UpdateJourneyStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJourneyStateResponse {
+    public func updateJourneyState(_ input: UpdateJourneyStateRequest, logger: Logger = .current) async throws -> UpdateJourneyStateResponse {
         try await self.client.execute(
             operation: "UpdateJourneyState", 
             path: "/v1/apps/{ApplicationId}/journeys/{JourneyId}/state", 
@@ -3817,7 +3817,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         journeyId: String,
         journeyStateRequest: JourneyStateRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJourneyStateResponse {
         let input = UpdateJourneyStateRequest(
             applicationId: applicationId, 
@@ -3830,7 +3830,7 @@ public struct Pinpoint: AWSService {
     /// Updates an existing message template for messages that are sent through a push notification channel.
     @Sendable
     @inlinable
-    public func updatePushTemplate(_ input: UpdatePushTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePushTemplateResponse {
+    public func updatePushTemplate(_ input: UpdatePushTemplateRequest, logger: Logger = .current) async throws -> UpdatePushTemplateResponse {
         try await self.client.execute(
             operation: "UpdatePushTemplate", 
             path: "/v1/templates/{TemplateName}/push", 
@@ -3854,7 +3854,7 @@ public struct Pinpoint: AWSService {
         pushNotificationTemplateRequest: PushNotificationTemplateRequest? = nil,
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePushTemplateResponse {
         let input = UpdatePushTemplateRequest(
             createNewVersion: createNewVersion, 
@@ -3868,7 +3868,7 @@ public struct Pinpoint: AWSService {
     /// Updates an Amazon Pinpoint configuration for a recommender model.
     @Sendable
     @inlinable
-    public func updateRecommenderConfiguration(_ input: UpdateRecommenderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecommenderConfigurationResponse {
+    public func updateRecommenderConfiguration(_ input: UpdateRecommenderConfigurationRequest, logger: Logger = .current) async throws -> UpdateRecommenderConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateRecommenderConfiguration", 
             path: "/v1/recommenders/{RecommenderId}", 
@@ -3888,7 +3888,7 @@ public struct Pinpoint: AWSService {
     public func updateRecommenderConfiguration(
         recommenderId: String,
         updateRecommenderConfiguration: UpdateRecommenderConfigurationShape? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecommenderConfigurationResponse {
         let input = UpdateRecommenderConfigurationRequest(
             recommenderId: recommenderId, 
@@ -3900,7 +3900,7 @@ public struct Pinpoint: AWSService {
     /// Creates a new segment for an application or updates the configuration, dimension, and other settings for an existing segment that's associated with an application.
     @Sendable
     @inlinable
-    public func updateSegment(_ input: UpdateSegmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSegmentResponse {
+    public func updateSegment(_ input: UpdateSegmentRequest, logger: Logger = .current) async throws -> UpdateSegmentResponse {
         try await self.client.execute(
             operation: "UpdateSegment", 
             path: "/v1/apps/{ApplicationId}/segments/{SegmentId}", 
@@ -3922,7 +3922,7 @@ public struct Pinpoint: AWSService {
         applicationId: String,
         segmentId: String,
         writeSegmentRequest: WriteSegmentRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSegmentResponse {
         let input = UpdateSegmentRequest(
             applicationId: applicationId, 
@@ -3935,7 +3935,7 @@ public struct Pinpoint: AWSService {
     /// Enables the SMS channel for an application or updates the status and settings of the SMS channel for an application.
     @Sendable
     @inlinable
-    public func updateSmsChannel(_ input: UpdateSmsChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSmsChannelResponse {
+    public func updateSmsChannel(_ input: UpdateSmsChannelRequest, logger: Logger = .current) async throws -> UpdateSmsChannelResponse {
         try await self.client.execute(
             operation: "UpdateSmsChannel", 
             path: "/v1/apps/{ApplicationId}/channels/sms", 
@@ -3955,7 +3955,7 @@ public struct Pinpoint: AWSService {
     public func updateSmsChannel(
         applicationId: String,
         smsChannelRequest: SMSChannelRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSmsChannelResponse {
         let input = UpdateSmsChannelRequest(
             applicationId: applicationId, 
@@ -3967,7 +3967,7 @@ public struct Pinpoint: AWSService {
     /// Updates an existing message template for messages that are sent through the SMS channel.
     @Sendable
     @inlinable
-    public func updateSmsTemplate(_ input: UpdateSmsTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSmsTemplateResponse {
+    public func updateSmsTemplate(_ input: UpdateSmsTemplateRequest, logger: Logger = .current) async throws -> UpdateSmsTemplateResponse {
         try await self.client.execute(
             operation: "UpdateSmsTemplate", 
             path: "/v1/templates/{TemplateName}/sms", 
@@ -3991,7 +3991,7 @@ public struct Pinpoint: AWSService {
         smsTemplateRequest: SMSTemplateRequest? = nil,
         templateName: String,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSmsTemplateResponse {
         let input = UpdateSmsTemplateRequest(
             createNewVersion: createNewVersion, 
@@ -4005,7 +4005,7 @@ public struct Pinpoint: AWSService {
     /// Changes the status of a specific version of a message template to active.
     @Sendable
     @inlinable
-    public func updateTemplateActiveVersion(_ input: UpdateTemplateActiveVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateActiveVersionResponse {
+    public func updateTemplateActiveVersion(_ input: UpdateTemplateActiveVersionRequest, logger: Logger = .current) async throws -> UpdateTemplateActiveVersionResponse {
         try await self.client.execute(
             operation: "UpdateTemplateActiveVersion", 
             path: "/v1/templates/{TemplateName}/{TemplateType}/active-version", 
@@ -4027,7 +4027,7 @@ public struct Pinpoint: AWSService {
         templateActiveVersionRequest: TemplateActiveVersionRequest? = nil,
         templateName: String,
         templateType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateActiveVersionResponse {
         let input = UpdateTemplateActiveVersionRequest(
             templateActiveVersionRequest: templateActiveVersionRequest, 
@@ -4040,7 +4040,7 @@ public struct Pinpoint: AWSService {
     /// Enables the voice channel for an application or updates the status and settings of the voice channel for an application.
     @Sendable
     @inlinable
-    public func updateVoiceChannel(_ input: UpdateVoiceChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVoiceChannelResponse {
+    public func updateVoiceChannel(_ input: UpdateVoiceChannelRequest, logger: Logger = .current) async throws -> UpdateVoiceChannelResponse {
         try await self.client.execute(
             operation: "UpdateVoiceChannel", 
             path: "/v1/apps/{ApplicationId}/channels/voice", 
@@ -4060,7 +4060,7 @@ public struct Pinpoint: AWSService {
     public func updateVoiceChannel(
         applicationId: String,
         voiceChannelRequest: VoiceChannelRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVoiceChannelResponse {
         let input = UpdateVoiceChannelRequest(
             applicationId: applicationId, 
@@ -4072,7 +4072,7 @@ public struct Pinpoint: AWSService {
     /// Updates an existing message template for messages that are sent through the voice channel.
     @Sendable
     @inlinable
-    public func updateVoiceTemplate(_ input: UpdateVoiceTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVoiceTemplateResponse {
+    public func updateVoiceTemplate(_ input: UpdateVoiceTemplateRequest, logger: Logger = .current) async throws -> UpdateVoiceTemplateResponse {
         try await self.client.execute(
             operation: "UpdateVoiceTemplate", 
             path: "/v1/templates/{TemplateName}/voice", 
@@ -4096,7 +4096,7 @@ public struct Pinpoint: AWSService {
         templateName: String,
         version: String? = nil,
         voiceTemplateRequest: VoiceTemplateRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVoiceTemplateResponse {
         let input = UpdateVoiceTemplateRequest(
             createNewVersion: createNewVersion, 
@@ -4110,7 +4110,7 @@ public struct Pinpoint: AWSService {
     /// Verify an OTP
     @Sendable
     @inlinable
-    public func verifyOTPMessage(_ input: VerifyOTPMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyOTPMessageResponse {
+    public func verifyOTPMessage(_ input: VerifyOTPMessageRequest, logger: Logger = .current) async throws -> VerifyOTPMessageResponse {
         try await self.client.execute(
             operation: "VerifyOTPMessage", 
             path: "/v1/apps/{ApplicationId}/verify-otp", 
@@ -4130,7 +4130,7 @@ public struct Pinpoint: AWSService {
     public func verifyOTPMessage(
         applicationId: String,
         verifyOTPMessageRequestParameters: VerifyOTPMessageRequestParameters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyOTPMessageResponse {
         let input = VerifyOTPMessageRequest(
             applicationId: applicationId, 

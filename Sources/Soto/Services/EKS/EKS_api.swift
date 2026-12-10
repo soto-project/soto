@@ -159,7 +159,7 @@ public struct EKS: AWSService {
     /// Activates a successor certificate authority (CA) as the signing certificate authority for your cluster, completing a CA rotation. When you activate a successor CA, Amazon EKS promotes it to be the cluster's signer (its signingStatus becomes IN_USE) and the outgoing CA is retired (NOT_USED). The outgoing CA remains in the cluster's trust bundle but no longer signs certificates. The successor CA you activate must already be present on the cluster and fully distributed (its distributionStatus must be COMPLETE). This is an asynchronous operation that returns an update object you can track with  DescribeUpdate . Before you activate the successor CA, make sure the worker nodes you manage and your external clients have been updated to trust it, so they maintain connectivity to the API server after activation. For a limited period after activation, CA rollback is available to revert to the outgoing CA if needed. If you don't activate the successor CA yourself, Amazon EKS activates it automatically as the expiration deadline approaches. For more information, see Rotate the Amazon EKS cluster certificate authority in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func activateCertificateAuthority(_ input: ActivateCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateCertificateAuthorityResponse {
+    public func activateCertificateAuthority(_ input: ActivateCertificateAuthorityRequest, logger: Logger = .current) async throws -> ActivateCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "ActivateCertificateAuthority", 
             path: "/clusters/{clusterName}/certificate-authorities/{certificateAuthorityId}/activate", 
@@ -181,7 +181,7 @@ public struct EKS: AWSService {
         certificateAuthorityId: String,
         clientRequestToken: String? = ActivateCertificateAuthorityRequest.idempotencyToken(),
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateCertificateAuthorityResponse {
         let input = ActivateCertificateAuthorityRequest(
             certificateAuthorityId: certificateAuthorityId, 
@@ -194,7 +194,7 @@ public struct EKS: AWSService {
     /// Associates an access policy and its scope to an access entry. For more information about associating access policies, see Associating and disassociating access policies to and from access entries in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func associateAccessPolicy(_ input: AssociateAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAccessPolicyResponse {
+    public func associateAccessPolicy(_ input: AssociateAccessPolicyRequest, logger: Logger = .current) async throws -> AssociateAccessPolicyResponse {
         try await self.client.execute(
             operation: "AssociateAccessPolicy", 
             path: "/clusters/{clusterName}/access-entries/{principalArn}/access-policies", 
@@ -218,7 +218,7 @@ public struct EKS: AWSService {
         clusterName: String,
         policyArn: String,
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAccessPolicyResponse {
         let input = AssociateAccessPolicyRequest(
             accessScope: accessScope, 
@@ -232,7 +232,7 @@ public struct EKS: AWSService {
     /// Associates an encryption configuration to an existing cluster. Use this API to enable encryption on existing clusters that don't already have encryption enabled. This allows you to implement a defense-in-depth security strategy without migrating applications to new Amazon EKS clusters.
     @Sendable
     @inlinable
-    public func associateEncryptionConfig(_ input: AssociateEncryptionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEncryptionConfigResponse {
+    public func associateEncryptionConfig(_ input: AssociateEncryptionConfigRequest, logger: Logger = .current) async throws -> AssociateEncryptionConfigResponse {
         try await self.client.execute(
             operation: "AssociateEncryptionConfig", 
             path: "/clusters/{clusterName}/encryption-config/associate", 
@@ -254,7 +254,7 @@ public struct EKS: AWSService {
         clientRequestToken: String? = AssociateEncryptionConfigRequest.idempotencyToken(),
         clusterName: String,
         encryptionConfig: [EncryptionConfig],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEncryptionConfigResponse {
         let input = AssociateEncryptionConfigRequest(
             clientRequestToken: clientRequestToken, 
@@ -267,7 +267,7 @@ public struct EKS: AWSService {
     /// Associates an identity provider configuration to a cluster. If you want to authenticate identities using an identity provider, you can create an identity provider configuration and associate it to your cluster. After configuring authentication to your cluster you can create Kubernetes Role and ClusterRole objects, assign permissions to them, and then bind them to the identities using Kubernetes RoleBinding and ClusterRoleBinding objects. For more information see Using RBAC Authorization in the Kubernetes documentation.
     @Sendable
     @inlinable
-    public func associateIdentityProviderConfig(_ input: AssociateIdentityProviderConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateIdentityProviderConfigResponse {
+    public func associateIdentityProviderConfig(_ input: AssociateIdentityProviderConfigRequest, logger: Logger = .current) async throws -> AssociateIdentityProviderConfigResponse {
         try await self.client.execute(
             operation: "AssociateIdentityProviderConfig", 
             path: "/clusters/{clusterName}/identity-provider-configs/associate", 
@@ -291,7 +291,7 @@ public struct EKS: AWSService {
         clusterName: String,
         oidc: OidcIdentityProviderConfigRequest,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateIdentityProviderConfigResponse {
         let input = AssociateIdentityProviderConfigRequest(
             clientRequestToken: clientRequestToken, 
@@ -305,7 +305,7 @@ public struct EKS: AWSService {
     /// Cancels an in-progress update to an Amazon EKS cluster on a best-effort basis. Cancellation is only performed if the update can be cancelled. Currently, this is supported for VersionRollback update types on EKS Auto Mode clusters when nodes are rolling back. A successful cancellation stops the node rollback. After cancellation, nodes converge to the current cluster version honoring configured disruption controls. If the control plane rollback has already begun, the cancellation request fails.
     @Sendable
     @inlinable
-    public func cancelUpdate(_ input: CancelUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelUpdateResponse {
+    public func cancelUpdate(_ input: CancelUpdateRequest, logger: Logger = .current) async throws -> CancelUpdateResponse {
         try await self.client.execute(
             operation: "CancelUpdate", 
             path: "/clusters/{name}/updates/{updateId}/cancel-update", 
@@ -327,7 +327,7 @@ public struct EKS: AWSService {
         clientRequestToken: String? = CancelUpdateRequest.idempotencyToken(),
         name: String,
         updateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelUpdateResponse {
         let input = CancelUpdateRequest(
             clientRequestToken: clientRequestToken, 
@@ -340,7 +340,7 @@ public struct EKS: AWSService {
     /// Creates an access entry. An access entry allows an IAM principal to access your cluster. Access entries can replace the need to maintain entries in the aws-auth ConfigMap for authentication. You have the following options for authorizing an IAM principal to access Kubernetes objects on your cluster: Kubernetes role-based access control (RBAC), Amazon EKS, or both. Kubernetes RBAC authorization requires you to create and manage Kubernetes Role, ClusterRole, RoleBinding, and ClusterRoleBinding objects, in addition to managing access entries. If you use Amazon EKS authorization exclusively, you don't need to create and manage Kubernetes Role, ClusterRole, RoleBinding, and ClusterRoleBinding objects. For more information about access entries, see Access entries in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func createAccessEntry(_ input: CreateAccessEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessEntryResponse {
+    public func createAccessEntry(_ input: CreateAccessEntryRequest, logger: Logger = .current) async throws -> CreateAccessEntryResponse {
         try await self.client.execute(
             operation: "CreateAccessEntry", 
             path: "/clusters/{clusterName}/access-entries", 
@@ -370,7 +370,7 @@ public struct EKS: AWSService {
         tags: [String: String]? = nil,
         type: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessEntryResponse {
         let input = CreateAccessEntryRequest(
             clientRequestToken: clientRequestToken, 
@@ -387,7 +387,7 @@ public struct EKS: AWSService {
     /// Creates an Amazon EKS add-on. Amazon EKS add-ons help to automate the provisioning and lifecycle management of common operational software for Amazon EKS clusters. For more information, see Amazon EKS add-ons in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func createAddon(_ input: CreateAddonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAddonResponse {
+    public func createAddon(_ input: CreateAddonRequest, logger: Logger = .current) async throws -> CreateAddonResponse {
         try await self.client.execute(
             operation: "CreateAddon", 
             path: "/clusters/{clusterName}/addons", 
@@ -423,7 +423,7 @@ public struct EKS: AWSService {
         resolveConflicts: ResolveConflicts? = nil,
         serviceAccountRoleArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAddonResponse {
         let input = CreateAddonRequest(
             addonName: addonName, 
@@ -443,7 +443,7 @@ public struct EKS: AWSService {
     /// Creates a managed capability resource for an Amazon EKS cluster. Capabilities provide fully managed capabilities to build and scale with Kubernetes. When you create a capability, Amazon EKSprovisions and manages the infrastructure required to run the capability outside of your cluster. This approach reduces operational overhead and preserves cluster resources. You can only create one Capability of each type on a given Amazon EKS cluster. Valid types are Argo CD for declarative GitOps deployment, Amazon Web Services Controllers for Kubernetes (ACK) for resource management, and Kube Resource Orchestrator (KRO) for Kubernetes custom resource orchestration. For more information, see EKS Capabilities in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func createCapability(_ input: CreateCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCapabilityResponse {
+    public func createCapability(_ input: CreateCapabilityRequest, logger: Logger = .current) async throws -> CreateCapabilityResponse {
         try await self.client.execute(
             operation: "CreateCapability", 
             path: "/clusters/{clusterName}/capabilities", 
@@ -475,7 +475,7 @@ public struct EKS: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         type: CapabilityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCapabilityResponse {
         let input = CreateCapabilityRequest(
             capabilityName: capabilityName, 
@@ -493,7 +493,7 @@ public struct EKS: AWSService {
     /// Appends a successor certificate authority (CA) to your cluster, beginning the CA rotation process. A cluster certificate authority is the root of trust for your cluster's control plane. It signs the certificates that secure communication between the Kubernetes API server and its clients, and its public certificate is distributed to your cluster's trust bundle so that worker nodes and clients can verify the API server's identity. Each cluster can have at most two certificate authorities at a time: the outgoing CA that's currently signing (its signingStatus is IN_USE) and one successor CA (signingStatus of NOT_USED) that you can later activate to complete the rotation. Appending a successor CA adds its public certificate to the cluster's trust bundle so that the cluster trusts both CAs simultaneously (the dual trust period), but it doesn't begin signing certificates. Amazon EKS then distributes the successor CA to the Amazon Web Services managed components in your cluster; you can track this through the CA's distributionStatus. The successor CA can't be activated until its distributionStatus is COMPLETE. To activate it as the cluster's signer, use  ActivateCertificateAuthority . This is an asynchronous operation that returns an update object. If you don't append a successor CA yourself, Amazon EKS appends one automatically before the outgoing CA approaches expiration. For more information, see Rotate the Amazon EKS cluster certificate authority in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func createCertificateAuthority(_ input: CreateCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateAuthorityResponse {
+    public func createCertificateAuthority(_ input: CreateCertificateAuthorityRequest, logger: Logger = .current) async throws -> CreateCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "CreateCertificateAuthority", 
             path: "/clusters/{clusterName}/certificate-authorities", 
@@ -513,7 +513,7 @@ public struct EKS: AWSService {
     public func createCertificateAuthority(
         clientRequestToken: String? = CreateCertificateAuthorityRequest.idempotencyToken(),
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCertificateAuthorityResponse {
         let input = CreateCertificateAuthorityRequest(
             clientRequestToken: clientRequestToken, 
@@ -525,7 +525,7 @@ public struct EKS: AWSService {
     /// Creates an Amazon EKS control plane. The Amazon EKS control plane consists of control plane instances that run the Kubernetes software, such as etcd and the API server. The control plane runs in an account managed by Amazon Web Services, and the Kubernetes API is exposed by the Amazon EKS API server endpoint. Each Amazon EKS cluster control plane is single tenant and unique. It runs on its own set of Amazon EC2 instances. The cluster control plane is provisioned across multiple Availability Zones and fronted by an Elastic Load Balancing Network Load Balancer. Amazon EKS also provisions elastic network interfaces in your VPC subnets to provide connectivity from the control plane instances to the nodes (for example, to support kubectl exec, logs, and proxy data flows). Amazon EKS nodes run in your Amazon Web Services account and connect to your cluster's control plane over the Kubernetes API server endpoint and a certificate file that is created for your cluster. You can use the endpointPublicAccess and endpointPrivateAccess parameters to enable or disable public and private access to your cluster's Kubernetes API server endpoint. By default, public access is enabled, and private access is disabled. The endpoint domain name and IP address family depends on the value of the ipFamily for the cluster. For more information, see Amazon EKS Cluster Endpoint Access Control in the  Amazon EKS User Guide .  You can use the logging parameter to enable or disable exporting the Kubernetes control plane logs for your cluster to CloudWatch Logs. By default, cluster control plane logs aren't exported to CloudWatch Logs. For more information, see Amazon EKS Cluster Control Plane Logs in the  Amazon EKS User Guide .  CloudWatch Logs ingestion, archive storage, and data scanning rates apply to exported control plane logs. For more information, see CloudWatch Pricing.  In most cases, it takes several minutes to create a cluster. After you create an Amazon EKS cluster, you must configure your Kubernetes tooling to communicate with the API server and launch nodes into your cluster. For more information, see Allowing users to access your cluster and Launching Amazon EKS nodes in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/clusters", 
@@ -585,7 +585,7 @@ public struct EKS: AWSService {
         upgradePolicy: UpgradePolicyRequest? = nil,
         version: String? = nil,
         zonalShiftConfig: ZonalShiftConfigRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             accessConfig: accessConfig, 
@@ -617,7 +617,7 @@ public struct EKS: AWSService {
     /// Creates an EKS Anywhere subscription. When a subscription is created, it is a contract agreement for the length of the term specified in the request. Licenses that are used to validate support are provisioned in Amazon Web Services License Manager and the caller account is granted access to EKS Anywhere Curated Packages.
     @Sendable
     @inlinable
-    public func createEksAnywhereSubscription(_ input: CreateEksAnywhereSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEksAnywhereSubscriptionResponse {
+    public func createEksAnywhereSubscription(_ input: CreateEksAnywhereSubscriptionRequest, logger: Logger = .current) async throws -> CreateEksAnywhereSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateEksAnywhereSubscription", 
             path: "/eks-anywhere-subscriptions", 
@@ -647,7 +647,7 @@ public struct EKS: AWSService {
         name: String,
         tags: [String: String]? = nil,
         term: EksAnywhereSubscriptionTerm,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEksAnywhereSubscriptionResponse {
         let input = CreateEksAnywhereSubscriptionRequest(
             autoRenew: autoRenew, 
@@ -664,7 +664,7 @@ public struct EKS: AWSService {
     /// Creates an Fargate profile for your Amazon EKS cluster. You must have at least one Fargate profile in a cluster to be able to run pods on Fargate. The Fargate profile allows an administrator to declare which pods run on Fargate and specify which pods run on which Fargate profile. This declaration is done through the profile's selectors. Each profile can have up to five selectors that contain a namespace and labels. A namespace is required for every selector. The label field consists of multiple optional key-value pairs. Pods that match the selectors are scheduled on Fargate. If a to-be-scheduled pod matches any of the selectors in the Fargate profile, then that pod is run on Fargate. When you create a Fargate profile, you must specify a pod execution role to use with the pods that are scheduled with the profile. This role is added to the cluster's Kubernetes Role Based Access Control (RBAC) for authorization so that the kubelet that is running on the Fargate infrastructure can register with your Amazon EKS cluster so that it can appear in your cluster as a node. The pod execution role also provides IAM permissions to the Fargate infrastructure to allow read access to Amazon ECR image repositories. For more information, see Pod Execution Role in the Amazon EKS User Guide. Fargate profiles are immutable. However, you can create a new updated profile to replace an existing profile and then delete the original after the updated profile has finished creating. If any Fargate profiles in a cluster are in the DELETING status, you must wait for that Fargate profile to finish deleting before you can create any other profiles in that cluster. For more information, see Fargate profile in the Amazon EKS User Guide.
     @Sendable
     @inlinable
-    public func createFargateProfile(_ input: CreateFargateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFargateProfileResponse {
+    public func createFargateProfile(_ input: CreateFargateProfileRequest, logger: Logger = .current) async throws -> CreateFargateProfileResponse {
         try await self.client.execute(
             operation: "CreateFargateProfile", 
             path: "/clusters/{clusterName}/fargate-profiles", 
@@ -694,7 +694,7 @@ public struct EKS: AWSService {
         selectors: [FargateProfileSelector]? = nil,
         subnets: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFargateProfileResponse {
         let input = CreateFargateProfileRequest(
             clientRequestToken: clientRequestToken, 
@@ -711,7 +711,7 @@ public struct EKS: AWSService {
     /// Creates a managed node group for an Amazon EKS cluster. You can only create a node group for your cluster that is equal to the current Kubernetes version for the cluster. All node groups are created with the latest AMI release version for the respective minor Kubernetes version of the cluster, unless you deploy a custom AMI using a launch template. For later updates, you will only be able to update a node group using a launch template only if it was originally deployed with a launch template. Additionally, the launch template ID or name must match what was used when the node group was created. You can update the launch template version with necessary changes. For more information about using launch templates, see Customizing managed nodes with launch templates. An Amazon EKS managed node group is an Amazon EC2 Auto Scaling group and associated Amazon EC2 instances that are managed by Amazon Web Services for an Amazon EKS cluster. For more information, see Managed node groups in the Amazon EKS User Guide.  Windows AMI types are only supported for commercial Amazon Web Services Regions that support Windows on Amazon EKS.
     @Sendable
     @inlinable
-    public func createNodegroup(_ input: CreateNodegroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNodegroupResponse {
+    public func createNodegroup(_ input: CreateNodegroupRequest, logger: Logger = .current) async throws -> CreateNodegroupResponse {
         try await self.client.execute(
             operation: "CreateNodegroup", 
             path: "/clusters/{clusterName}/node-groups", 
@@ -767,7 +767,7 @@ public struct EKS: AWSService {
         updateConfig: NodegroupUpdateConfig? = nil,
         version: String? = nil,
         warmPoolConfig: WarmPoolConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNodegroupResponse {
         let input = CreateNodegroupRequest(
             amiType: amiType, 
@@ -797,7 +797,7 @@ public struct EKS: AWSService {
     /// Creates an EKS Pod Identity association between a service account in an Amazon EKS cluster and an IAM role with EKS Pod Identity. Use EKS Pod Identity to give temporary IAM credentials to Pods and the credentials are rotated automatically. Amazon EKS Pod Identity associations provide the ability to manage credentials for your applications, similar to the way that Amazon EC2 instance profiles provide credentials to Amazon EC2 instances. If a Pod uses a service account that has an association, Amazon EKS sets environment variables in the containers of the Pod. The environment variables configure the Amazon Web Services SDKs, including the Command Line Interface, to use the EKS Pod Identity credentials. EKS Pod Identity is a simpler method than IAM roles for service accounts, as this method doesn't use OIDC identity providers. Additionally, you can configure a role for EKS Pod Identity once, and reuse it across clusters. Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are eventually consistent, and may take several seconds to be effective after the initial API call returns successfully. You must design your applications to account for these potential delays. We recommend that you don’t include association create/updates in the critical, high-availability code paths of your application. Instead, make changes in a separate initialization or setup routine that you run less frequently. You can set a target IAM role in the same or a different account for advanced scenarios. With a target role, EKS Pod Identity automatically performs two role assumptions in sequence: first assuming the role in the association that is in this account, then using those credentials to assume the target IAM role. This process provides your Pod with temporary credentials that have the permissions defined in the target role, allowing secure access to resources in another Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createPodIdentityAssociation(_ input: CreatePodIdentityAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePodIdentityAssociationResponse {
+    public func createPodIdentityAssociation(_ input: CreatePodIdentityAssociationRequest, logger: Logger = .current) async throws -> CreatePodIdentityAssociationResponse {
         try await self.client.execute(
             operation: "CreatePodIdentityAssociation", 
             path: "/clusters/{clusterName}/pod-identity-associations", 
@@ -831,7 +831,7 @@ public struct EKS: AWSService {
         serviceAccount: String,
         tags: [String: String]? = nil,
         targetRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePodIdentityAssociationResponse {
         let input = CreatePodIdentityAssociationRequest(
             clientRequestToken: clientRequestToken, 
@@ -850,7 +850,7 @@ public struct EKS: AWSService {
     /// Deletes an access entry. Deleting an access entry of a type other than Standard can cause your cluster to function improperly. If you delete an access entry in error, you can recreate it.
     @Sendable
     @inlinable
-    public func deleteAccessEntry(_ input: DeleteAccessEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessEntryResponse {
+    public func deleteAccessEntry(_ input: DeleteAccessEntryRequest, logger: Logger = .current) async throws -> DeleteAccessEntryResponse {
         try await self.client.execute(
             operation: "DeleteAccessEntry", 
             path: "/clusters/{clusterName}/access-entries/{principalArn}", 
@@ -870,7 +870,7 @@ public struct EKS: AWSService {
     public func deleteAccessEntry(
         clusterName: String,
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessEntryResponse {
         let input = DeleteAccessEntryRequest(
             clusterName: clusterName, 
@@ -882,7 +882,7 @@ public struct EKS: AWSService {
     /// Deletes an Amazon EKS add-on. When you remove an add-on, it's deleted from the cluster. You can always manually start an add-on on the cluster using the Kubernetes API.
     @Sendable
     @inlinable
-    public func deleteAddon(_ input: DeleteAddonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAddonResponse {
+    public func deleteAddon(_ input: DeleteAddonRequest, logger: Logger = .current) async throws -> DeleteAddonResponse {
         try await self.client.execute(
             operation: "DeleteAddon", 
             path: "/clusters/{clusterName}/addons/{addonName}", 
@@ -904,7 +904,7 @@ public struct EKS: AWSService {
         addonName: String,
         clusterName: String,
         preserve: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAddonResponse {
         let input = DeleteAddonRequest(
             addonName: addonName, 
@@ -917,7 +917,7 @@ public struct EKS: AWSService {
     /// Deletes a managed capability from your Amazon EKS cluster. When you delete a capability, Amazon EKS removes the capability infrastructure but retains all resources that were managed by the capability. Before deleting a capability, you should delete all Kubernetes resources that were created by the capability. After the capability is deleted, these resources become difficult to manage because the controller that managed them is no longer available. To delete resources before removing the capability, use kubectl delete or remove them through your GitOps workflow.
     @Sendable
     @inlinable
-    public func deleteCapability(_ input: DeleteCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCapabilityResponse {
+    public func deleteCapability(_ input: DeleteCapabilityRequest, logger: Logger = .current) async throws -> DeleteCapabilityResponse {
         try await self.client.execute(
             operation: "DeleteCapability", 
             path: "/clusters/{clusterName}/capabilities/{capabilityName}", 
@@ -937,7 +937,7 @@ public struct EKS: AWSService {
     public func deleteCapability(
         capabilityName: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCapabilityResponse {
         let input = DeleteCapabilityRequest(
             capabilityName: capabilityName, 
@@ -949,7 +949,7 @@ public struct EKS: AWSService {
     /// Deletes a certificate authority (CA) from your cluster. Deleting a certificate authority removes its public certificate from the cluster's trust bundle. You can't delete the certificate authority that's currently signing certificates for the cluster (its signingStatus is IN_USE) — to remove the outgoing CA, first activate the successor CA with  ActivateCertificateAuthority . Amazon EKS also protects a successor CA from deletion in certain cases to keep a valid rotation path — for example, a successor that Amazon EKS appended can't be deleted while it's the only successor on the cluster. This is an asynchronous operation that returns an update object.
     @Sendable
     @inlinable
-    public func deleteCertificateAuthority(_ input: DeleteCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCertificateAuthorityResponse {
+    public func deleteCertificateAuthority(_ input: DeleteCertificateAuthorityRequest, logger: Logger = .current) async throws -> DeleteCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "DeleteCertificateAuthority", 
             path: "/clusters/{clusterName}/certificate-authorities/{certificateAuthorityId}", 
@@ -971,7 +971,7 @@ public struct EKS: AWSService {
         certificateAuthorityId: String,
         clientRequestToken: String? = DeleteCertificateAuthorityRequest.idempotencyToken(),
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCertificateAuthorityResponse {
         let input = DeleteCertificateAuthorityRequest(
             certificateAuthorityId: certificateAuthorityId, 
@@ -984,7 +984,7 @@ public struct EKS: AWSService {
     /// Deletes an Amazon EKS cluster control plane. If you have active services and ingress resources in your cluster that are associated with a load balancer, you must delete those services before deleting the cluster so that the load balancers are deleted properly. Otherwise, you can have orphaned resources in your VPC that prevent you from being able to delete the VPC. For more information, see Deleting a cluster in the Amazon EKS User Guide. If you have managed node groups or Fargate profiles attached to the cluster, you must delete them first. For more information, see DeleteNodgroup and DeleteFargateProfile.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/clusters/{name}", 
@@ -1002,7 +1002,7 @@ public struct EKS: AWSService {
     @inlinable
     public func deleteCluster(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             name: name
@@ -1013,7 +1013,7 @@ public struct EKS: AWSService {
     /// Deletes an expired or inactive subscription. Deleting inactive subscriptions removes them from the Amazon Web Services Management Console view and from list/describe API responses. Subscriptions can only be cancelled within 7 days of creation and are cancelled by creating a ticket in the Amazon Web Services Support Center.
     @Sendable
     @inlinable
-    public func deleteEksAnywhereSubscription(_ input: DeleteEksAnywhereSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEksAnywhereSubscriptionResponse {
+    public func deleteEksAnywhereSubscription(_ input: DeleteEksAnywhereSubscriptionRequest, logger: Logger = .current) async throws -> DeleteEksAnywhereSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteEksAnywhereSubscription", 
             path: "/eks-anywhere-subscriptions/{id}", 
@@ -1031,7 +1031,7 @@ public struct EKS: AWSService {
     @inlinable
     public func deleteEksAnywhereSubscription(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEksAnywhereSubscriptionResponse {
         let input = DeleteEksAnywhereSubscriptionRequest(
             id: id
@@ -1042,7 +1042,7 @@ public struct EKS: AWSService {
     /// Deletes an Fargate profile. When you delete a Fargate profile, any Pod running on Fargate that was created with the profile is deleted. If the Pod matches another Fargate profile, then it is scheduled on Fargate with that profile. If it no longer matches any Fargate profiles, then it's not scheduled on Fargate and may remain in a pending state. Only one Fargate profile in a cluster can be in the DELETING status at a time. You must wait for a Fargate profile to finish deleting before you can delete any other profiles in that cluster.
     @Sendable
     @inlinable
-    public func deleteFargateProfile(_ input: DeleteFargateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFargateProfileResponse {
+    public func deleteFargateProfile(_ input: DeleteFargateProfileRequest, logger: Logger = .current) async throws -> DeleteFargateProfileResponse {
         try await self.client.execute(
             operation: "DeleteFargateProfile", 
             path: "/clusters/{clusterName}/fargate-profiles/{fargateProfileName}", 
@@ -1062,7 +1062,7 @@ public struct EKS: AWSService {
     public func deleteFargateProfile(
         clusterName: String,
         fargateProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFargateProfileResponse {
         let input = DeleteFargateProfileRequest(
             clusterName: clusterName, 
@@ -1074,7 +1074,7 @@ public struct EKS: AWSService {
     /// Deletes a managed node group.
     @Sendable
     @inlinable
-    public func deleteNodegroup(_ input: DeleteNodegroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNodegroupResponse {
+    public func deleteNodegroup(_ input: DeleteNodegroupRequest, logger: Logger = .current) async throws -> DeleteNodegroupResponse {
         try await self.client.execute(
             operation: "DeleteNodegroup", 
             path: "/clusters/{clusterName}/node-groups/{nodegroupName}", 
@@ -1094,7 +1094,7 @@ public struct EKS: AWSService {
     public func deleteNodegroup(
         clusterName: String,
         nodegroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNodegroupResponse {
         let input = DeleteNodegroupRequest(
             clusterName: clusterName, 
@@ -1106,7 +1106,7 @@ public struct EKS: AWSService {
     /// Deletes a EKS Pod Identity association. The temporary Amazon Web Services credentials from the previous IAM role session might still be valid until the session expiry. If you need to immediately revoke the temporary session credentials, then go to the role in the IAM console.
     @Sendable
     @inlinable
-    public func deletePodIdentityAssociation(_ input: DeletePodIdentityAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePodIdentityAssociationResponse {
+    public func deletePodIdentityAssociation(_ input: DeletePodIdentityAssociationRequest, logger: Logger = .current) async throws -> DeletePodIdentityAssociationResponse {
         try await self.client.execute(
             operation: "DeletePodIdentityAssociation", 
             path: "/clusters/{clusterName}/pod-identity-associations/{associationId}", 
@@ -1126,7 +1126,7 @@ public struct EKS: AWSService {
     public func deletePodIdentityAssociation(
         associationId: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePodIdentityAssociationResponse {
         let input = DeletePodIdentityAssociationRequest(
             associationId: associationId, 
@@ -1138,7 +1138,7 @@ public struct EKS: AWSService {
     /// Deregisters a connected cluster to remove it from the Amazon EKS control plane. A connected cluster is a Kubernetes cluster that you've connected to your control plane using the Amazon EKS Connector.
     @Sendable
     @inlinable
-    public func deregisterCluster(_ input: DeregisterClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterClusterResponse {
+    public func deregisterCluster(_ input: DeregisterClusterRequest, logger: Logger = .current) async throws -> DeregisterClusterResponse {
         try await self.client.execute(
             operation: "DeregisterCluster", 
             path: "/cluster-registrations/{name}", 
@@ -1156,7 +1156,7 @@ public struct EKS: AWSService {
     @inlinable
     public func deregisterCluster(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterClusterResponse {
         let input = DeregisterClusterRequest(
             name: name
@@ -1167,7 +1167,7 @@ public struct EKS: AWSService {
     /// Describes an access entry.
     @Sendable
     @inlinable
-    public func describeAccessEntry(_ input: DescribeAccessEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccessEntryResponse {
+    public func describeAccessEntry(_ input: DescribeAccessEntryRequest, logger: Logger = .current) async throws -> DescribeAccessEntryResponse {
         try await self.client.execute(
             operation: "DescribeAccessEntry", 
             path: "/clusters/{clusterName}/access-entries/{principalArn}", 
@@ -1187,7 +1187,7 @@ public struct EKS: AWSService {
     public func describeAccessEntry(
         clusterName: String,
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccessEntryResponse {
         let input = DescribeAccessEntryRequest(
             clusterName: clusterName, 
@@ -1199,7 +1199,7 @@ public struct EKS: AWSService {
     /// Describes an Amazon EKS add-on.
     @Sendable
     @inlinable
-    public func describeAddon(_ input: DescribeAddonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAddonResponse {
+    public func describeAddon(_ input: DescribeAddonRequest, logger: Logger = .current) async throws -> DescribeAddonResponse {
         try await self.client.execute(
             operation: "DescribeAddon", 
             path: "/clusters/{clusterName}/addons/{addonName}", 
@@ -1219,7 +1219,7 @@ public struct EKS: AWSService {
     public func describeAddon(
         addonName: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAddonResponse {
         let input = DescribeAddonRequest(
             addonName: addonName, 
@@ -1231,7 +1231,7 @@ public struct EKS: AWSService {
     /// Returns configuration options.
     @Sendable
     @inlinable
-    public func describeAddonConfiguration(_ input: DescribeAddonConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAddonConfigurationResponse {
+    public func describeAddonConfiguration(_ input: DescribeAddonConfigurationRequest, logger: Logger = .current) async throws -> DescribeAddonConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeAddonConfiguration", 
             path: "/addons/configuration-schemas", 
@@ -1251,7 +1251,7 @@ public struct EKS: AWSService {
     public func describeAddonConfiguration(
         addonName: String,
         addonVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAddonConfigurationResponse {
         let input = DescribeAddonConfigurationRequest(
             addonName: addonName, 
@@ -1263,7 +1263,7 @@ public struct EKS: AWSService {
     /// Describes the versions for an add-on. Information such as the Kubernetes versions that you can use the add-on with, the owner, publisher, and the type of the add-on are returned.
     @Sendable
     @inlinable
-    public func describeAddonVersions(_ input: DescribeAddonVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAddonVersionsResponse {
+    public func describeAddonVersions(_ input: DescribeAddonVersionsRequest, logger: Logger = .current) async throws -> DescribeAddonVersionsResponse {
         try await self.client.execute(
             operation: "DescribeAddonVersions", 
             path: "/addons/supported-versions", 
@@ -1293,7 +1293,7 @@ public struct EKS: AWSService {
         owners: [String]? = nil,
         publishers: [String]? = nil,
         types: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAddonVersionsResponse {
         let input = DescribeAddonVersionsRequest(
             addonName: addonName, 
@@ -1310,7 +1310,7 @@ public struct EKS: AWSService {
     /// Returns detailed information about a specific managed capability in your Amazon EKS cluster, including its current status, configuration, health information, and any issues that may be affecting its operation.
     @Sendable
     @inlinable
-    public func describeCapability(_ input: DescribeCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCapabilityResponse {
+    public func describeCapability(_ input: DescribeCapabilityRequest, logger: Logger = .current) async throws -> DescribeCapabilityResponse {
         try await self.client.execute(
             operation: "DescribeCapability", 
             path: "/clusters/{clusterName}/capabilities/{capabilityName}", 
@@ -1330,7 +1330,7 @@ public struct EKS: AWSService {
     public func describeCapability(
         capabilityName: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCapabilityResponse {
         let input = DescribeCapabilityRequest(
             capabilityName: capabilityName, 
@@ -1342,7 +1342,7 @@ public struct EKS: AWSService {
     /// Returns detailed information about a certificate authority (CA) in your cluster, including its validity period, signing and distribution status, provenance, scheduled auto-activation events, and public certificate data.
     @Sendable
     @inlinable
-    public func describeCertificateAuthority(_ input: DescribeCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateAuthorityResponse {
+    public func describeCertificateAuthority(_ input: DescribeCertificateAuthorityRequest, logger: Logger = .current) async throws -> DescribeCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "DescribeCertificateAuthority", 
             path: "/clusters/{clusterName}/certificate-authorities/{certificateAuthorityId}", 
@@ -1362,7 +1362,7 @@ public struct EKS: AWSService {
     public func describeCertificateAuthority(
         certificateAuthorityId: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateAuthorityResponse {
         let input = DescribeCertificateAuthorityRequest(
             certificateAuthorityId: certificateAuthorityId, 
@@ -1374,7 +1374,7 @@ public struct EKS: AWSService {
     /// Describes an Amazon EKS cluster. The API server endpoint and certificate authority data returned by this operation are required for kubelet and kubectl to communicate with your Kubernetes API server. For more information, see Creating or updating a kubeconfig file for an Amazon EKS cluster.  The API server endpoint and certificate authority data aren't available until the cluster reaches the ACTIVE state.
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterResponse {
+    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = .current) async throws -> DescribeClusterResponse {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/clusters/{name}", 
@@ -1392,7 +1392,7 @@ public struct EKS: AWSService {
     @inlinable
     public func describeCluster(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterResponse {
         let input = DescribeClusterRequest(
             name: name
@@ -1403,7 +1403,7 @@ public struct EKS: AWSService {
     /// Lists available Kubernetes versions for Amazon EKS clusters.
     @Sendable
     @inlinable
-    public func describeClusterVersions(_ input: DescribeClusterVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterVersionsResponse {
+    public func describeClusterVersions(_ input: DescribeClusterVersionsRequest, logger: Logger = .current) async throws -> DescribeClusterVersionsResponse {
         try await self.client.execute(
             operation: "DescribeClusterVersions", 
             path: "/cluster-versions", 
@@ -1433,7 +1433,7 @@ public struct EKS: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         versionStatus: VersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterVersionsResponse {
         let input = DescribeClusterVersionsRequest(
             clusterType: clusterType, 
@@ -1450,7 +1450,7 @@ public struct EKS: AWSService {
     /// Returns descriptive information about a subscription.
     @Sendable
     @inlinable
-    public func describeEksAnywhereSubscription(_ input: DescribeEksAnywhereSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEksAnywhereSubscriptionResponse {
+    public func describeEksAnywhereSubscription(_ input: DescribeEksAnywhereSubscriptionRequest, logger: Logger = .current) async throws -> DescribeEksAnywhereSubscriptionResponse {
         try await self.client.execute(
             operation: "DescribeEksAnywhereSubscription", 
             path: "/eks-anywhere-subscriptions/{id}", 
@@ -1468,7 +1468,7 @@ public struct EKS: AWSService {
     @inlinable
     public func describeEksAnywhereSubscription(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEksAnywhereSubscriptionResponse {
         let input = DescribeEksAnywhereSubscriptionRequest(
             id: id
@@ -1479,7 +1479,7 @@ public struct EKS: AWSService {
     /// Describes an Fargate profile.
     @Sendable
     @inlinable
-    public func describeFargateProfile(_ input: DescribeFargateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFargateProfileResponse {
+    public func describeFargateProfile(_ input: DescribeFargateProfileRequest, logger: Logger = .current) async throws -> DescribeFargateProfileResponse {
         try await self.client.execute(
             operation: "DescribeFargateProfile", 
             path: "/clusters/{clusterName}/fargate-profiles/{fargateProfileName}", 
@@ -1499,7 +1499,7 @@ public struct EKS: AWSService {
     public func describeFargateProfile(
         clusterName: String,
         fargateProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFargateProfileResponse {
         let input = DescribeFargateProfileRequest(
             clusterName: clusterName, 
@@ -1511,7 +1511,7 @@ public struct EKS: AWSService {
     /// Describes an identity provider configuration.
     @Sendable
     @inlinable
-    public func describeIdentityProviderConfig(_ input: DescribeIdentityProviderConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIdentityProviderConfigResponse {
+    public func describeIdentityProviderConfig(_ input: DescribeIdentityProviderConfigRequest, logger: Logger = .current) async throws -> DescribeIdentityProviderConfigResponse {
         try await self.client.execute(
             operation: "DescribeIdentityProviderConfig", 
             path: "/clusters/{clusterName}/identity-provider-configs/describe", 
@@ -1531,7 +1531,7 @@ public struct EKS: AWSService {
     public func describeIdentityProviderConfig(
         clusterName: String,
         identityProviderConfig: IdentityProviderConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIdentityProviderConfigResponse {
         let input = DescribeIdentityProviderConfigRequest(
             clusterName: clusterName, 
@@ -1543,7 +1543,7 @@ public struct EKS: AWSService {
     /// Returns details about an insight that you specify using its ID.
     @Sendable
     @inlinable
-    public func describeInsight(_ input: DescribeInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInsightResponse {
+    public func describeInsight(_ input: DescribeInsightRequest, logger: Logger = .current) async throws -> DescribeInsightResponse {
         try await self.client.execute(
             operation: "DescribeInsight", 
             path: "/clusters/{clusterName}/insights/{id}", 
@@ -1563,7 +1563,7 @@ public struct EKS: AWSService {
     public func describeInsight(
         clusterName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInsightResponse {
         let input = DescribeInsightRequest(
             clusterName: clusterName, 
@@ -1575,7 +1575,7 @@ public struct EKS: AWSService {
     /// Returns the status of the latest on-demand cluster insights refresh operation.
     @Sendable
     @inlinable
-    public func describeInsightsRefresh(_ input: DescribeInsightsRefreshRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInsightsRefreshResponse {
+    public func describeInsightsRefresh(_ input: DescribeInsightsRefreshRequest, logger: Logger = .current) async throws -> DescribeInsightsRefreshResponse {
         try await self.client.execute(
             operation: "DescribeInsightsRefresh", 
             path: "/clusters/{clusterName}/insights-refresh", 
@@ -1593,7 +1593,7 @@ public struct EKS: AWSService {
     @inlinable
     public func describeInsightsRefresh(
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInsightsRefreshResponse {
         let input = DescribeInsightsRefreshRequest(
             clusterName: clusterName
@@ -1604,7 +1604,7 @@ public struct EKS: AWSService {
     /// Describes a managed node group.
     @Sendable
     @inlinable
-    public func describeNodegroup(_ input: DescribeNodegroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNodegroupResponse {
+    public func describeNodegroup(_ input: DescribeNodegroupRequest, logger: Logger = .current) async throws -> DescribeNodegroupResponse {
         try await self.client.execute(
             operation: "DescribeNodegroup", 
             path: "/clusters/{clusterName}/node-groups/{nodegroupName}", 
@@ -1624,7 +1624,7 @@ public struct EKS: AWSService {
     public func describeNodegroup(
         clusterName: String,
         nodegroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNodegroupResponse {
         let input = DescribeNodegroupRequest(
             clusterName: clusterName, 
@@ -1636,7 +1636,7 @@ public struct EKS: AWSService {
     /// Returns descriptive information about an EKS Pod Identity association. This action requires the ID of the association. You can get the ID from the response to the CreatePodIdentityAssocation for newly created associations. Or, you can list the IDs for associations with ListPodIdentityAssociations and filter the list by namespace or service account.
     @Sendable
     @inlinable
-    public func describePodIdentityAssociation(_ input: DescribePodIdentityAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePodIdentityAssociationResponse {
+    public func describePodIdentityAssociation(_ input: DescribePodIdentityAssociationRequest, logger: Logger = .current) async throws -> DescribePodIdentityAssociationResponse {
         try await self.client.execute(
             operation: "DescribePodIdentityAssociation", 
             path: "/clusters/{clusterName}/pod-identity-associations/{associationId}", 
@@ -1656,7 +1656,7 @@ public struct EKS: AWSService {
     public func describePodIdentityAssociation(
         associationId: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePodIdentityAssociationResponse {
         let input = DescribePodIdentityAssociationRequest(
             associationId: associationId, 
@@ -1668,7 +1668,7 @@ public struct EKS: AWSService {
     /// Describes an update to an Amazon EKS resource. When the status of the update is Successful, the update is complete. If an update fails, the status is Failed, and an error detail explains the reason for the failure.
     @Sendable
     @inlinable
-    public func describeUpdate(_ input: DescribeUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUpdateResponse {
+    public func describeUpdate(_ input: DescribeUpdateRequest, logger: Logger = .current) async throws -> DescribeUpdateResponse {
         try await self.client.execute(
             operation: "DescribeUpdate", 
             path: "/clusters/{name}/updates/{updateId}", 
@@ -1694,7 +1694,7 @@ public struct EKS: AWSService {
         name: String,
         nodegroupName: String? = nil,
         updateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUpdateResponse {
         let input = DescribeUpdateRequest(
             addonName: addonName, 
@@ -1709,7 +1709,7 @@ public struct EKS: AWSService {
     /// Disassociates an access policy from an access entry.
     @Sendable
     @inlinable
-    public func disassociateAccessPolicy(_ input: DisassociateAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAccessPolicyResponse {
+    public func disassociateAccessPolicy(_ input: DisassociateAccessPolicyRequest, logger: Logger = .current) async throws -> DisassociateAccessPolicyResponse {
         try await self.client.execute(
             operation: "DisassociateAccessPolicy", 
             path: "/clusters/{clusterName}/access-entries/{principalArn}/access-policies/{policyArn}", 
@@ -1731,7 +1731,7 @@ public struct EKS: AWSService {
         clusterName: String,
         policyArn: String,
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAccessPolicyResponse {
         let input = DisassociateAccessPolicyRequest(
             clusterName: clusterName, 
@@ -1744,7 +1744,7 @@ public struct EKS: AWSService {
     /// Disassociates an identity provider configuration from a cluster. If you disassociate an identity provider from your cluster, users included in the provider can no longer access the cluster. However, you can still access the cluster with IAM principals.
     @Sendable
     @inlinable
-    public func disassociateIdentityProviderConfig(_ input: DisassociateIdentityProviderConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateIdentityProviderConfigResponse {
+    public func disassociateIdentityProviderConfig(_ input: DisassociateIdentityProviderConfigRequest, logger: Logger = .current) async throws -> DisassociateIdentityProviderConfigResponse {
         try await self.client.execute(
             operation: "DisassociateIdentityProviderConfig", 
             path: "/clusters/{clusterName}/identity-provider-configs/disassociate", 
@@ -1766,7 +1766,7 @@ public struct EKS: AWSService {
         clientRequestToken: String? = DisassociateIdentityProviderConfigRequest.idempotencyToken(),
         clusterName: String,
         identityProviderConfig: IdentityProviderConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateIdentityProviderConfigResponse {
         let input = DisassociateIdentityProviderConfigRequest(
             clientRequestToken: clientRequestToken, 
@@ -1779,7 +1779,7 @@ public struct EKS: AWSService {
     /// Lists the access entries for your cluster.
     @Sendable
     @inlinable
-    public func listAccessEntries(_ input: ListAccessEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessEntriesResponse {
+    public func listAccessEntries(_ input: ListAccessEntriesRequest, logger: Logger = .current) async throws -> ListAccessEntriesResponse {
         try await self.client.execute(
             operation: "ListAccessEntries", 
             path: "/clusters/{clusterName}/access-entries", 
@@ -1803,7 +1803,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessEntriesResponse {
         let input = ListAccessEntriesRequest(
             associatedPolicyArn: associatedPolicyArn, 
@@ -1817,7 +1817,7 @@ public struct EKS: AWSService {
     /// Lists the available access policies.
     @Sendable
     @inlinable
-    public func listAccessPolicies(_ input: ListAccessPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessPoliciesResponse {
+    public func listAccessPolicies(_ input: ListAccessPoliciesRequest, logger: Logger = .current) async throws -> ListAccessPoliciesResponse {
         try await self.client.execute(
             operation: "ListAccessPolicies", 
             path: "/access-policies", 
@@ -1837,7 +1837,7 @@ public struct EKS: AWSService {
     public func listAccessPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessPoliciesResponse {
         let input = ListAccessPoliciesRequest(
             maxResults: maxResults, 
@@ -1849,7 +1849,7 @@ public struct EKS: AWSService {
     /// Lists the installed add-ons.
     @Sendable
     @inlinable
-    public func listAddons(_ input: ListAddonsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAddonsResponse {
+    public func listAddons(_ input: ListAddonsRequest, logger: Logger = .current) async throws -> ListAddonsResponse {
         try await self.client.execute(
             operation: "ListAddons", 
             path: "/clusters/{clusterName}/addons", 
@@ -1871,7 +1871,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAddonsResponse {
         let input = ListAddonsRequest(
             clusterName: clusterName, 
@@ -1884,7 +1884,7 @@ public struct EKS: AWSService {
     /// Lists the access policies associated with an access entry.
     @Sendable
     @inlinable
-    public func listAssociatedAccessPolicies(_ input: ListAssociatedAccessPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedAccessPoliciesResponse {
+    public func listAssociatedAccessPolicies(_ input: ListAssociatedAccessPoliciesRequest, logger: Logger = .current) async throws -> ListAssociatedAccessPoliciesResponse {
         try await self.client.execute(
             operation: "ListAssociatedAccessPolicies", 
             path: "/clusters/{clusterName}/access-entries/{principalArn}/access-policies", 
@@ -1908,7 +1908,7 @@ public struct EKS: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedAccessPoliciesResponse {
         let input = ListAssociatedAccessPoliciesRequest(
             clusterName: clusterName, 
@@ -1922,7 +1922,7 @@ public struct EKS: AWSService {
     /// Lists all managed capabilities in your Amazon EKS cluster. You can use this operation to get an overview of all capabilities and their current status.
     @Sendable
     @inlinable
-    public func listCapabilities(_ input: ListCapabilitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCapabilitiesResponse {
+    public func listCapabilities(_ input: ListCapabilitiesRequest, logger: Logger = .current) async throws -> ListCapabilitiesResponse {
         try await self.client.execute(
             operation: "ListCapabilities", 
             path: "/clusters/{clusterName}/capabilities", 
@@ -1944,7 +1944,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCapabilitiesResponse {
         let input = ListCapabilitiesRequest(
             clusterName: clusterName, 
@@ -1957,7 +1957,7 @@ public struct EKS: AWSService {
     /// Lists the certificate authorities (CAs) for your cluster. A cluster has at most two certificate authorities: the outgoing CA that's currently signing and, during a rotation, one successor CA.
     @Sendable
     @inlinable
-    public func listCertificateAuthorities(_ input: ListCertificateAuthoritiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateAuthoritiesResponse {
+    public func listCertificateAuthorities(_ input: ListCertificateAuthoritiesRequest, logger: Logger = .current) async throws -> ListCertificateAuthoritiesResponse {
         try await self.client.execute(
             operation: "ListCertificateAuthorities", 
             path: "/clusters/{clusterName}/certificate-authorities", 
@@ -1979,7 +1979,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificateAuthoritiesResponse {
         let input = ListCertificateAuthoritiesRequest(
             clusterName: clusterName, 
@@ -1992,7 +1992,7 @@ public struct EKS: AWSService {
     /// Lists the Amazon EKS clusters in your Amazon Web Services account in the specified Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResponse {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResponse {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/clusters", 
@@ -2014,7 +2014,7 @@ public struct EKS: AWSService {
         include: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResponse {
         let input = ListClustersRequest(
             include: include, 
@@ -2027,7 +2027,7 @@ public struct EKS: AWSService {
     /// Displays the full description of the subscription.
     @Sendable
     @inlinable
-    public func listEksAnywhereSubscriptions(_ input: ListEksAnywhereSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEksAnywhereSubscriptionsResponse {
+    public func listEksAnywhereSubscriptions(_ input: ListEksAnywhereSubscriptionsRequest, logger: Logger = .current) async throws -> ListEksAnywhereSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListEksAnywhereSubscriptions", 
             path: "/eks-anywhere-subscriptions", 
@@ -2049,7 +2049,7 @@ public struct EKS: AWSService {
         includeStatus: [EksAnywhereSubscriptionStatus]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEksAnywhereSubscriptionsResponse {
         let input = ListEksAnywhereSubscriptionsRequest(
             includeStatus: includeStatus, 
@@ -2062,7 +2062,7 @@ public struct EKS: AWSService {
     /// Lists the Fargate profiles associated with the specified cluster in your Amazon Web Services account in the specified Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listFargateProfiles(_ input: ListFargateProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFargateProfilesResponse {
+    public func listFargateProfiles(_ input: ListFargateProfilesRequest, logger: Logger = .current) async throws -> ListFargateProfilesResponse {
         try await self.client.execute(
             operation: "ListFargateProfiles", 
             path: "/clusters/{clusterName}/fargate-profiles", 
@@ -2084,7 +2084,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFargateProfilesResponse {
         let input = ListFargateProfilesRequest(
             clusterName: clusterName, 
@@ -2097,7 +2097,7 @@ public struct EKS: AWSService {
     /// Lists the identity provider configurations for your cluster.
     @Sendable
     @inlinable
-    public func listIdentityProviderConfigs(_ input: ListIdentityProviderConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityProviderConfigsResponse {
+    public func listIdentityProviderConfigs(_ input: ListIdentityProviderConfigsRequest, logger: Logger = .current) async throws -> ListIdentityProviderConfigsResponse {
         try await self.client.execute(
             operation: "ListIdentityProviderConfigs", 
             path: "/clusters/{clusterName}/identity-provider-configs", 
@@ -2119,7 +2119,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityProviderConfigsResponse {
         let input = ListIdentityProviderConfigsRequest(
             clusterName: clusterName, 
@@ -2132,7 +2132,7 @@ public struct EKS: AWSService {
     /// Returns a list of all insights checked for against the specified cluster. You can filter which insights are returned by category, associated Kubernetes version, and status. The default filter lists all categories and every status. The following lists the available categories:    UPGRADE_READINESS: Amazon EKS identifies issues that could impact your ability to upgrade to new versions of Kubernetes. These are called upgrade insights.    MISCONFIGURATION: Amazon EKS identifies misconfiguration in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. These are called configuration insights.
     @Sendable
     @inlinable
-    public func listInsights(_ input: ListInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInsightsResponse {
+    public func listInsights(_ input: ListInsightsRequest, logger: Logger = .current) async throws -> ListInsightsResponse {
         try await self.client.execute(
             operation: "ListInsights", 
             path: "/clusters/{clusterName}/insights", 
@@ -2156,7 +2156,7 @@ public struct EKS: AWSService {
         filter: InsightsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInsightsResponse {
         let input = ListInsightsRequest(
             clusterName: clusterName, 
@@ -2170,7 +2170,7 @@ public struct EKS: AWSService {
     /// Lists the managed node groups associated with the specified cluster in your Amazon Web Services account in the specified Amazon Web Services Region. Self-managed node groups aren't listed.
     @Sendable
     @inlinable
-    public func listNodegroups(_ input: ListNodegroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNodegroupsResponse {
+    public func listNodegroups(_ input: ListNodegroupsRequest, logger: Logger = .current) async throws -> ListNodegroupsResponse {
         try await self.client.execute(
             operation: "ListNodegroups", 
             path: "/clusters/{clusterName}/node-groups", 
@@ -2192,7 +2192,7 @@ public struct EKS: AWSService {
         clusterName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNodegroupsResponse {
         let input = ListNodegroupsRequest(
             clusterName: clusterName, 
@@ -2205,7 +2205,7 @@ public struct EKS: AWSService {
     /// List the EKS Pod Identity associations in a cluster. You can filter the list by the namespace that the association is in or the service account that the association uses.
     @Sendable
     @inlinable
-    public func listPodIdentityAssociations(_ input: ListPodIdentityAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPodIdentityAssociationsResponse {
+    public func listPodIdentityAssociations(_ input: ListPodIdentityAssociationsRequest, logger: Logger = .current) async throws -> ListPodIdentityAssociationsResponse {
         try await self.client.execute(
             operation: "ListPodIdentityAssociations", 
             path: "/clusters/{clusterName}/pod-identity-associations", 
@@ -2231,7 +2231,7 @@ public struct EKS: AWSService {
         namespace: String? = nil,
         nextToken: String? = nil,
         serviceAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPodIdentityAssociationsResponse {
         let input = ListPodIdentityAssociationsRequest(
             clusterName: clusterName, 
@@ -2246,7 +2246,7 @@ public struct EKS: AWSService {
     /// List the tags for an Amazon EKS resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2264,7 +2264,7 @@ public struct EKS: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2275,7 +2275,7 @@ public struct EKS: AWSService {
     /// Lists the updates associated with an Amazon EKS resource in your Amazon Web Services account, in the specified Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listUpdates(_ input: ListUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUpdatesResponse {
+    public func listUpdates(_ input: ListUpdatesRequest, logger: Logger = .current) async throws -> ListUpdatesResponse {
         try await self.client.execute(
             operation: "ListUpdates", 
             path: "/clusters/{name}/updates", 
@@ -2303,7 +2303,7 @@ public struct EKS: AWSService {
         name: String,
         nextToken: String? = nil,
         nodegroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUpdatesResponse {
         let input = ListUpdatesRequest(
             addonName: addonName, 
@@ -2319,7 +2319,7 @@ public struct EKS: AWSService {
     /// Connects a Kubernetes cluster to the Amazon EKS control plane.  Any Kubernetes cluster can be connected to the Amazon EKS control plane to view current information about the cluster and its nodes.  Cluster connection requires two steps. First, send a  RegisterClusterRequest to add it to the Amazon EKS control plane. Second, a Manifest containing the activationID and activationCode must be applied to the Kubernetes cluster through it's native provider to provide visibility. After the manifest is updated and applied, the connected cluster is visible to the Amazon EKS control plane. If the manifest isn't applied within three days, the connected cluster will no longer be visible and must be deregistered using DeregisterCluster.
     @Sendable
     @inlinable
-    public func registerCluster(_ input: RegisterClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterClusterResponse {
+    public func registerCluster(_ input: RegisterClusterRequest, logger: Logger = .current) async throws -> RegisterClusterResponse {
         try await self.client.execute(
             operation: "RegisterCluster", 
             path: "/cluster-registrations", 
@@ -2343,7 +2343,7 @@ public struct EKS: AWSService {
         connectorConfig: ConnectorConfigRequest,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterClusterResponse {
         let input = RegisterClusterRequest(
             clientRequestToken: clientRequestToken, 
@@ -2357,7 +2357,7 @@ public struct EKS: AWSService {
     /// Initiates an on-demand refresh operation for cluster insights, getting the latest analysis outside of the standard refresh schedule.
     @Sendable
     @inlinable
-    public func startInsightsRefresh(_ input: StartInsightsRefreshRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInsightsRefreshResponse {
+    public func startInsightsRefresh(_ input: StartInsightsRefreshRequest, logger: Logger = .current) async throws -> StartInsightsRefreshResponse {
         try await self.client.execute(
             operation: "StartInsightsRefresh", 
             path: "/clusters/{clusterName}/insights-refresh", 
@@ -2375,7 +2375,7 @@ public struct EKS: AWSService {
     @inlinable
     public func startInsightsRefresh(
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInsightsRefreshResponse {
         let input = StartInsightsRefreshRequest(
             clusterName: clusterName
@@ -2386,7 +2386,7 @@ public struct EKS: AWSService {
     /// Associates the specified tags to an Amazon EKS resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted. Tags that you create for Amazon EKS resources don't propagate to any other resources associated with the cluster. For example, if you tag a cluster with this operation, that tag doesn't automatically propagate to the subnets and nodes associated with the cluster.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2406,7 +2406,7 @@ public struct EKS: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2418,7 +2418,7 @@ public struct EKS: AWSService {
     /// Deletes specified tags from an Amazon EKS resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2438,7 +2438,7 @@ public struct EKS: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2450,7 +2450,7 @@ public struct EKS: AWSService {
     /// Updates an access entry.
     @Sendable
     @inlinable
-    public func updateAccessEntry(_ input: UpdateAccessEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessEntryResponse {
+    public func updateAccessEntry(_ input: UpdateAccessEntryRequest, logger: Logger = .current) async throws -> UpdateAccessEntryResponse {
         try await self.client.execute(
             operation: "UpdateAccessEntry", 
             path: "/clusters/{clusterName}/access-entries/{principalArn}", 
@@ -2476,7 +2476,7 @@ public struct EKS: AWSService {
         kubernetesGroups: [String]? = nil,
         principalArn: String,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessEntryResponse {
         let input = UpdateAccessEntryRequest(
             clientRequestToken: clientRequestToken, 
@@ -2491,7 +2491,7 @@ public struct EKS: AWSService {
     /// Updates an Amazon EKS add-on.
     @Sendable
     @inlinable
-    public func updateAddon(_ input: UpdateAddonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAddonResponse {
+    public func updateAddon(_ input: UpdateAddonRequest, logger: Logger = .current) async throws -> UpdateAddonResponse {
         try await self.client.execute(
             operation: "UpdateAddon", 
             path: "/clusters/{clusterName}/addons/{addonName}/update", 
@@ -2523,7 +2523,7 @@ public struct EKS: AWSService {
         podIdentityAssociations: [AddonPodIdentityAssociations]? = nil,
         resolveConflicts: ResolveConflicts? = nil,
         serviceAccountRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAddonResponse {
         let input = UpdateAddonRequest(
             addonName: addonName, 
@@ -2541,7 +2541,7 @@ public struct EKS: AWSService {
     /// Updates the configuration of a managed capability in your Amazon EKS cluster. You can update the IAM role, configuration settings, and delete propagation policy for a capability. When you update a capability, Amazon EKS applies the changes and may restart capability components as needed. The capability remains available during the update process, but some operations may be temporarily unavailable.
     @Sendable
     @inlinable
-    public func updateCapability(_ input: UpdateCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCapabilityResponse {
+    public func updateCapability(_ input: UpdateCapabilityRequest, logger: Logger = .current) async throws -> UpdateCapabilityResponse {
         try await self.client.execute(
             operation: "UpdateCapability", 
             path: "/clusters/{clusterName}/capabilities/{capabilityName}", 
@@ -2569,7 +2569,7 @@ public struct EKS: AWSService {
         configuration: UpdateCapabilityConfiguration? = nil,
         deletePropagationPolicy: CapabilityDeletePropagationPolicy? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCapabilityResponse {
         let input = UpdateCapabilityRequest(
             capabilityName: capabilityName, 
@@ -2585,7 +2585,7 @@ public struct EKS: AWSService {
     /// Updates an Amazon EKS cluster configuration. Your cluster continues to function during the update. The response output includes an update ID that you can use to track the status of your cluster update with DescribeUpdate. You can use this operation to do the following actions:   You can use this API operation to enable or disable exporting the Kubernetes control plane logs for your cluster to CloudWatch Logs. By default, cluster control plane logs aren't exported to CloudWatch Logs. For more information, see Amazon EKS Cluster control plane logs in the  Amazon EKS User Guide .  CloudWatch Logs ingestion, archive storage, and data scanning rates apply to exported control plane logs. For more information, see CloudWatch Pricing.    You can also use this API operation to enable or disable public and private access to your cluster's Kubernetes API server endpoint. By default, public access is enabled, and private access is disabled. For more information, see  Cluster API server endpoint in the  Amazon EKS User Guide .   You can also use this API operation to choose different subnets and security groups for the cluster. You must specify at least two subnets that are in different Availability Zones. You can't change which VPC the subnets are from, the subnets must be in the same VPC as the subnets that the cluster was created with. For more information about the VPC requirements, see https://docs.aws.amazon.com/eks/latest/userguide/network_reqs.html in the  Amazon EKS User Guide .   You can also use this API operation to enable or disable ARC zonal shift. If zonal shift is enabled, Amazon Web Services configures zonal autoshift for the cluster.   You can also use this API operation to add, change, or remove the configuration in the cluster for EKS Hybrid Nodes. To remove the configuration, use the remoteNetworkConfig key with an object containing both subkeys with empty arrays for each. Here is an inline example: "remoteNetworkConfig": { "remoteNodeNetworks": [], "remotePodNetworks": [] }.   Cluster updates are asynchronous, and they should finish within a few minutes. During an update, the cluster status moves to UPDATING (this status transition is eventually consistent). When the update is complete (either Failed or Successful), the cluster status moves to Active.
     @Sendable
     @inlinable
-    public func updateClusterConfig(_ input: UpdateClusterConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterConfigResponse {
+    public func updateClusterConfig(_ input: UpdateClusterConfigRequest, logger: Logger = .current) async throws -> UpdateClusterConfigResponse {
         try await self.client.execute(
             operation: "UpdateClusterConfig", 
             path: "/clusters/{name}/update-config", 
@@ -2633,7 +2633,7 @@ public struct EKS: AWSService {
         storageConfig: StorageConfigRequest? = nil,
         upgradePolicy: UpgradePolicyRequest? = nil,
         zonalShiftConfig: ZonalShiftConfigRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterConfigResponse {
         let input = UpdateClusterConfigRequest(
             accessConfig: accessConfig, 
@@ -2659,7 +2659,7 @@ public struct EKS: AWSService {
     /// Updates an Amazon EKS cluster to the specified Kubernetes version. Your cluster continues to function during the update. The response output includes an update ID that you can use to track the status of your cluster update with the  DescribeUpdate API operation. Cluster updates are asynchronous, and they should finish within a few minutes. During an update, the cluster status moves to UPDATING (this status transition is eventually consistent). When the update is complete (either Failed or Successful), the cluster status moves to Active. If your cluster has managed node groups attached to it, all of your node groups' Kubernetes versions must match the cluster's Kubernetes version in order to update the cluster to a new Kubernetes version.
     @Sendable
     @inlinable
-    public func updateClusterVersion(_ input: UpdateClusterVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterVersionResponse {
+    public func updateClusterVersion(_ input: UpdateClusterVersionRequest, logger: Logger = .current) async throws -> UpdateClusterVersionResponse {
         try await self.client.execute(
             operation: "UpdateClusterVersion", 
             path: "/clusters/{name}/updates", 
@@ -2685,7 +2685,7 @@ public struct EKS: AWSService {
         name: String,
         rollbackConfig: RollbackConfig? = nil,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterVersionResponse {
         let input = UpdateClusterVersionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2700,7 +2700,7 @@ public struct EKS: AWSService {
     /// Update an EKS Anywhere Subscription. Only auto renewal and tags can be updated after subscription creation.
     @Sendable
     @inlinable
-    public func updateEksAnywhereSubscription(_ input: UpdateEksAnywhereSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEksAnywhereSubscriptionResponse {
+    public func updateEksAnywhereSubscription(_ input: UpdateEksAnywhereSubscriptionRequest, logger: Logger = .current) async throws -> UpdateEksAnywhereSubscriptionResponse {
         try await self.client.execute(
             operation: "UpdateEksAnywhereSubscription", 
             path: "/eks-anywhere-subscriptions/{id}", 
@@ -2722,7 +2722,7 @@ public struct EKS: AWSService {
         autoRenew: Bool = false,
         clientRequestToken: String? = UpdateEksAnywhereSubscriptionRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEksAnywhereSubscriptionResponse {
         let input = UpdateEksAnywhereSubscriptionRequest(
             autoRenew: autoRenew, 
@@ -2735,7 +2735,7 @@ public struct EKS: AWSService {
     /// Updates an Amazon EKS managed node group configuration. Your node group continues to function during the update. The response output includes an update ID that you can use to track the status of your node group update with the  DescribeUpdate API operation. You can update the Kubernetes labels and taints for a node group and the scaling and version update configuration.
     @Sendable
     @inlinable
-    public func updateNodegroupConfig(_ input: UpdateNodegroupConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNodegroupConfigResponse {
+    public func updateNodegroupConfig(_ input: UpdateNodegroupConfigRequest, logger: Logger = .current) async throws -> UpdateNodegroupConfigResponse {
         try await self.client.execute(
             operation: "UpdateNodegroupConfig", 
             path: "/clusters/{clusterName}/node-groups/{nodegroupName}/update-config", 
@@ -2769,7 +2769,7 @@ public struct EKS: AWSService {
         taints: UpdateTaintsPayload? = nil,
         updateConfig: NodegroupUpdateConfig? = nil,
         warmPoolConfig: WarmPoolConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNodegroupConfigResponse {
         let input = UpdateNodegroupConfigRequest(
             clientRequestToken: clientRequestToken, 
@@ -2788,7 +2788,7 @@ public struct EKS: AWSService {
     /// Updates the Kubernetes version or AMI version of an Amazon EKS managed node group. You can update a node group using a launch template only if the node group was originally deployed with a launch template. Additionally, the launch template ID or name must match what was used when the node group was created. You can update the launch template version with necessary changes. If you need to update a custom AMI in a node group that was deployed with a launch template, then update your custom AMI, specify the new ID in a new version of the launch template, and then update the node group to the new version of the launch template. If you update without a launch template, then you can update to the latest available AMI version of a node group's current Kubernetes version by not specifying a Kubernetes version in the request. You can update to the latest AMI version of your cluster's current Kubernetes version by specifying your cluster's Kubernetes version in the request. For information about Linux versions, see Amazon EKS optimized Amazon Linux AMI versions in the Amazon EKS User Guide. For information about Windows versions, see Amazon EKS optimized Windows AMI versions in the Amazon EKS User Guide.  You cannot roll back a node group to an earlier Kubernetes version or AMI version. When a node in a managed node group is terminated due to a scaling action or update, every Pod on that node is drained first. Amazon EKS attempts to drain the nodes gracefully and will fail if it is unable to do so. You can force the update if Amazon EKS is unable to drain the nodes as a result of a Pod disruption budget issue.
     @Sendable
     @inlinable
-    public func updateNodegroupVersion(_ input: UpdateNodegroupVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNodegroupVersionResponse {
+    public func updateNodegroupVersion(_ input: UpdateNodegroupVersionRequest, logger: Logger = .current) async throws -> UpdateNodegroupVersionResponse {
         try await self.client.execute(
             operation: "UpdateNodegroupVersion", 
             path: "/clusters/{clusterName}/node-groups/{nodegroupName}/update-version", 
@@ -2818,7 +2818,7 @@ public struct EKS: AWSService {
         nodegroupName: String,
         releaseVersion: String? = nil,
         version: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNodegroupVersionResponse {
         let input = UpdateNodegroupVersionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2835,7 +2835,7 @@ public struct EKS: AWSService {
     /// Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or disableSessionTags. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings. Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are eventually consistent, and may take several seconds to be effective after the initial API call returns successfully. You must design your applications to account for these potential delays. We recommend that you don’t include association create/updates in the critical, high-availability code paths of your application. Instead, make changes in a separate initialization or setup routine that you run less frequently. You can set a target IAM role in the same or a different account for advanced scenarios. With a target role, EKS Pod Identity automatically performs two role assumptions in sequence: first assuming the role in the association that is in this account, then using those credentials to assume the target IAM role. This process provides your Pod with temporary credentials that have the permissions defined in the target role, allowing secure access to resources in another Amazon Web Services account.
     @Sendable
     @inlinable
-    public func updatePodIdentityAssociation(_ input: UpdatePodIdentityAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePodIdentityAssociationResponse {
+    public func updatePodIdentityAssociation(_ input: UpdatePodIdentityAssociationRequest, logger: Logger = .current) async throws -> UpdatePodIdentityAssociationResponse {
         try await self.client.execute(
             operation: "UpdatePodIdentityAssociation", 
             path: "/clusters/{clusterName}/pod-identity-associations/{associationId}", 
@@ -2865,7 +2865,7 @@ public struct EKS: AWSService {
         policy: String? = nil,
         roleArn: String? = nil,
         targetRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePodIdentityAssociationResponse {
         let input = UpdatePodIdentityAssociationRequest(
             associationId: associationId, 
@@ -2901,7 +2901,7 @@ extension EKS {
     @inlinable
     public func describeAddonVersionsPaginator(
         _ input: DescribeAddonVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAddonVersionsRequest, DescribeAddonVersionsResponse> {
         return .init(
             input: input,
@@ -2929,7 +2929,7 @@ extension EKS {
         owners: [String]? = nil,
         publishers: [String]? = nil,
         types: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAddonVersionsRequest, DescribeAddonVersionsResponse> {
         let input = DescribeAddonVersionsRequest(
             addonName: addonName, 
@@ -2950,7 +2950,7 @@ extension EKS {
     @inlinable
     public func describeClusterVersionsPaginator(
         _ input: DescribeClusterVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClusterVersionsRequest, DescribeClusterVersionsResponse> {
         return .init(
             input: input,
@@ -2978,7 +2978,7 @@ extension EKS {
         includeAll: Bool? = nil,
         maxResults: Int? = nil,
         versionStatus: VersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClusterVersionsRequest, DescribeClusterVersionsResponse> {
         let input = DescribeClusterVersionsRequest(
             clusterType: clusterType, 
@@ -2999,7 +2999,7 @@ extension EKS {
     @inlinable
     public func listAccessEntriesPaginator(
         _ input: ListAccessEntriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessEntriesRequest, ListAccessEntriesResponse> {
         return .init(
             input: input,
@@ -3021,7 +3021,7 @@ extension EKS {
         associatedPolicyArn: String? = nil,
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessEntriesRequest, ListAccessEntriesResponse> {
         let input = ListAccessEntriesRequest(
             associatedPolicyArn: associatedPolicyArn, 
@@ -3039,7 +3039,7 @@ extension EKS {
     @inlinable
     public func listAccessPoliciesPaginator(
         _ input: ListAccessPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessPoliciesRequest, ListAccessPoliciesResponse> {
         return .init(
             input: input,
@@ -3057,7 +3057,7 @@ extension EKS {
     @inlinable
     public func listAccessPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessPoliciesRequest, ListAccessPoliciesResponse> {
         let input = ListAccessPoliciesRequest(
             maxResults: maxResults
@@ -3073,7 +3073,7 @@ extension EKS {
     @inlinable
     public func listAddonsPaginator(
         _ input: ListAddonsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAddonsRequest, ListAddonsResponse> {
         return .init(
             input: input,
@@ -3093,7 +3093,7 @@ extension EKS {
     public func listAddonsPaginator(
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAddonsRequest, ListAddonsResponse> {
         let input = ListAddonsRequest(
             clusterName: clusterName, 
@@ -3110,7 +3110,7 @@ extension EKS {
     @inlinable
     public func listAssociatedAccessPoliciesPaginator(
         _ input: ListAssociatedAccessPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedAccessPoliciesRequest, ListAssociatedAccessPoliciesResponse> {
         return .init(
             input: input,
@@ -3132,7 +3132,7 @@ extension EKS {
         clusterName: String,
         maxResults: Int? = nil,
         principalArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedAccessPoliciesRequest, ListAssociatedAccessPoliciesResponse> {
         let input = ListAssociatedAccessPoliciesRequest(
             clusterName: clusterName, 
@@ -3150,7 +3150,7 @@ extension EKS {
     @inlinable
     public func listCapabilitiesPaginator(
         _ input: ListCapabilitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCapabilitiesRequest, ListCapabilitiesResponse> {
         return .init(
             input: input,
@@ -3170,7 +3170,7 @@ extension EKS {
     public func listCapabilitiesPaginator(
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCapabilitiesRequest, ListCapabilitiesResponse> {
         let input = ListCapabilitiesRequest(
             clusterName: clusterName, 
@@ -3187,7 +3187,7 @@ extension EKS {
     @inlinable
     public func listCertificateAuthoritiesPaginator(
         _ input: ListCertificateAuthoritiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificateAuthoritiesRequest, ListCertificateAuthoritiesResponse> {
         return .init(
             input: input,
@@ -3207,7 +3207,7 @@ extension EKS {
     public func listCertificateAuthoritiesPaginator(
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificateAuthoritiesRequest, ListCertificateAuthoritiesResponse> {
         let input = ListCertificateAuthoritiesRequest(
             clusterName: clusterName, 
@@ -3224,7 +3224,7 @@ extension EKS {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         return .init(
             input: input,
@@ -3244,7 +3244,7 @@ extension EKS {
     public func listClustersPaginator(
         include: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         let input = ListClustersRequest(
             include: include, 
@@ -3261,7 +3261,7 @@ extension EKS {
     @inlinable
     public func listEksAnywhereSubscriptionsPaginator(
         _ input: ListEksAnywhereSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEksAnywhereSubscriptionsRequest, ListEksAnywhereSubscriptionsResponse> {
         return .init(
             input: input,
@@ -3281,7 +3281,7 @@ extension EKS {
     public func listEksAnywhereSubscriptionsPaginator(
         includeStatus: [EksAnywhereSubscriptionStatus]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEksAnywhereSubscriptionsRequest, ListEksAnywhereSubscriptionsResponse> {
         let input = ListEksAnywhereSubscriptionsRequest(
             includeStatus: includeStatus, 
@@ -3298,7 +3298,7 @@ extension EKS {
     @inlinable
     public func listFargateProfilesPaginator(
         _ input: ListFargateProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFargateProfilesRequest, ListFargateProfilesResponse> {
         return .init(
             input: input,
@@ -3318,7 +3318,7 @@ extension EKS {
     public func listFargateProfilesPaginator(
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFargateProfilesRequest, ListFargateProfilesResponse> {
         let input = ListFargateProfilesRequest(
             clusterName: clusterName, 
@@ -3335,7 +3335,7 @@ extension EKS {
     @inlinable
     public func listIdentityProviderConfigsPaginator(
         _ input: ListIdentityProviderConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentityProviderConfigsRequest, ListIdentityProviderConfigsResponse> {
         return .init(
             input: input,
@@ -3355,7 +3355,7 @@ extension EKS {
     public func listIdentityProviderConfigsPaginator(
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentityProviderConfigsRequest, ListIdentityProviderConfigsResponse> {
         let input = ListIdentityProviderConfigsRequest(
             clusterName: clusterName, 
@@ -3372,7 +3372,7 @@ extension EKS {
     @inlinable
     public func listInsightsPaginator(
         _ input: ListInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInsightsRequest, ListInsightsResponse> {
         return .init(
             input: input,
@@ -3394,7 +3394,7 @@ extension EKS {
         clusterName: String,
         filter: InsightsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInsightsRequest, ListInsightsResponse> {
         let input = ListInsightsRequest(
             clusterName: clusterName, 
@@ -3412,7 +3412,7 @@ extension EKS {
     @inlinable
     public func listNodegroupsPaginator(
         _ input: ListNodegroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNodegroupsRequest, ListNodegroupsResponse> {
         return .init(
             input: input,
@@ -3432,7 +3432,7 @@ extension EKS {
     public func listNodegroupsPaginator(
         clusterName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNodegroupsRequest, ListNodegroupsResponse> {
         let input = ListNodegroupsRequest(
             clusterName: clusterName, 
@@ -3449,7 +3449,7 @@ extension EKS {
     @inlinable
     public func listPodIdentityAssociationsPaginator(
         _ input: ListPodIdentityAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPodIdentityAssociationsRequest, ListPodIdentityAssociationsResponse> {
         return .init(
             input: input,
@@ -3473,7 +3473,7 @@ extension EKS {
         maxResults: Int? = nil,
         namespace: String? = nil,
         serviceAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPodIdentityAssociationsRequest, ListPodIdentityAssociationsResponse> {
         let input = ListPodIdentityAssociationsRequest(
             clusterName: clusterName, 
@@ -3492,7 +3492,7 @@ extension EKS {
     @inlinable
     public func listUpdatesPaginator(
         _ input: ListUpdatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUpdatesRequest, ListUpdatesResponse> {
         return .init(
             input: input,
@@ -3518,7 +3518,7 @@ extension EKS {
         maxResults: Int? = nil,
         name: String,
         nodegroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUpdatesRequest, ListUpdatesResponse> {
         let input = ListUpdatesRequest(
             addonName: addonName, 
@@ -3735,7 +3735,7 @@ extension EKS {
     public func waitUntilAddonActive(
         _ input: DescribeAddonRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAddonRequest, _>(
             acceptors: [
@@ -3758,7 +3758,7 @@ extension EKS {
     public func waitUntilAddonActive(
         addonName: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAddonRequest(
             addonName: addonName, 
@@ -3776,7 +3776,7 @@ extension EKS {
     public func waitUntilAddonDeleted(
         _ input: DescribeAddonRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAddonRequest, _>(
             acceptors: [
@@ -3798,7 +3798,7 @@ extension EKS {
     public func waitUntilAddonDeleted(
         addonName: String,
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAddonRequest(
             addonName: addonName, 
@@ -3816,7 +3816,7 @@ extension EKS {
     public func waitUntilCertificateAuthorityUpdateComplete(
         _ input: DescribeUpdateRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeUpdateRequest, _>(
             acceptors: [
@@ -3845,7 +3845,7 @@ extension EKS {
         name: String,
         nodegroupName: String? = nil,
         updateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeUpdateRequest(
             addonName: addonName, 
@@ -3866,7 +3866,7 @@ extension EKS {
     public func waitUntilClusterActive(
         _ input: DescribeClusterRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterRequest, _>(
             acceptors: [
@@ -3887,7 +3887,7 @@ extension EKS {
     @inlinable
     public func waitUntilClusterActive(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterRequest(
             name: name
@@ -3904,7 +3904,7 @@ extension EKS {
     public func waitUntilClusterDeleted(
         _ input: DescribeClusterRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterRequest, _>(
             acceptors: [
@@ -3926,7 +3926,7 @@ extension EKS {
     @inlinable
     public func waitUntilClusterDeleted(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterRequest(
             name: name
@@ -3943,7 +3943,7 @@ extension EKS {
     public func waitUntilFargateProfileActive(
         _ input: DescribeFargateProfileRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFargateProfileRequest, _>(
             acceptors: [
@@ -3965,7 +3965,7 @@ extension EKS {
     public func waitUntilFargateProfileActive(
         clusterName: String,
         fargateProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFargateProfileRequest(
             clusterName: clusterName, 
@@ -3983,7 +3983,7 @@ extension EKS {
     public func waitUntilFargateProfileDeleted(
         _ input: DescribeFargateProfileRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFargateProfileRequest, _>(
             acceptors: [
@@ -4005,7 +4005,7 @@ extension EKS {
     public func waitUntilFargateProfileDeleted(
         clusterName: String,
         fargateProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFargateProfileRequest(
             clusterName: clusterName, 
@@ -4023,7 +4023,7 @@ extension EKS {
     public func waitUntilNodegroupActive(
         _ input: DescribeNodegroupRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNodegroupRequest, _>(
             acceptors: [
@@ -4045,7 +4045,7 @@ extension EKS {
     public func waitUntilNodegroupActive(
         clusterName: String,
         nodegroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNodegroupRequest(
             clusterName: clusterName, 
@@ -4063,7 +4063,7 @@ extension EKS {
     public func waitUntilNodegroupDeleted(
         _ input: DescribeNodegroupRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNodegroupRequest, _>(
             acceptors: [
@@ -4085,7 +4085,7 @@ extension EKS {
     public func waitUntilNodegroupDeleted(
         clusterName: String,
         nodegroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNodegroupRequest(
             clusterName: clusterName, 

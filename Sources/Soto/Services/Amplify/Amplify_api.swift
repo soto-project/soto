@@ -119,7 +119,7 @@ public struct Amplify: AWSService {
     /// Creates a new Amplify app.
     @Sendable
     @inlinable
-    public func createApp(_ input: CreateAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppResult {
+    public func createApp(_ input: CreateAppRequest, logger: Logger = .current) async throws -> CreateAppResult {
         try await self.client.execute(
             operation: "CreateApp", 
             path: "/apps", 
@@ -179,7 +179,7 @@ public struct Amplify: AWSService {
         platform: Platform? = nil,
         repository: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppResult {
         let input = CreateAppRequest(
             accessToken: accessToken, 
@@ -211,7 +211,7 @@ public struct Amplify: AWSService {
     /// Creates a new backend environment for an Amplify app.  This API is available only to Amplify Gen 1 applications where the backend is created using Amplify Studio or the Amplify command line interface (CLI). This API isn’t available to Amplify Gen 2 applications. When you deploy an application with Amplify Gen 2, you provision the app's backend infrastructure using Typescript code.
     @Sendable
     @inlinable
-    public func createBackendEnvironment(_ input: CreateBackendEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackendEnvironmentResult {
+    public func createBackendEnvironment(_ input: CreateBackendEnvironmentRequest, logger: Logger = .current) async throws -> CreateBackendEnvironmentResult {
         try await self.client.execute(
             operation: "CreateBackendEnvironment", 
             path: "/apps/{appId}/backendenvironments", 
@@ -235,7 +235,7 @@ public struct Amplify: AWSService {
         deploymentArtifacts: String? = nil,
         environmentName: String,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackendEnvironmentResult {
         let input = CreateBackendEnvironmentRequest(
             appId: appId, 
@@ -249,7 +249,7 @@ public struct Amplify: AWSService {
     ///  Creates a new branch for an Amplify app.
     @Sendable
     @inlinable
-    public func createBranch(_ input: CreateBranchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBranchResult {
+    public func createBranch(_ input: CreateBranchRequest, logger: Logger = .current) async throws -> CreateBranchResult {
         try await self.client.execute(
             operation: "CreateBranch", 
             path: "/apps/{appId}/branches", 
@@ -307,7 +307,7 @@ public struct Amplify: AWSService {
         stage: Stage? = nil,
         tags: [String: String]? = nil,
         ttl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBranchResult {
         let input = CreateBranchRequest(
             appId: appId, 
@@ -338,7 +338,7 @@ public struct Amplify: AWSService {
     /// Creates a deployment for a manually deployed Amplify app. Manually deployed apps are not connected to a Git repository.  The maximum duration between the CreateDeployment call and the StartDeployment call cannot exceed 8 hours. If the duration exceeds 8 hours, the StartDeployment call and the associated Job will fail.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentResult {
+    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logger = .current) async throws -> CreateDeploymentResult {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/apps/{appId}/branches/{branchName}/deployments", 
@@ -360,7 +360,7 @@ public struct Amplify: AWSService {
         appId: String,
         branchName: String,
         fileMap: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentResult {
         let input = CreateDeploymentRequest(
             appId: appId, 
@@ -373,7 +373,7 @@ public struct Amplify: AWSService {
     /// Creates a new domain association for an Amplify app. This action associates a custom domain with the Amplify app
     @Sendable
     @inlinable
-    public func createDomainAssociation(_ input: CreateDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainAssociationResult {
+    public func createDomainAssociation(_ input: CreateDomainAssociationRequest, logger: Logger = .current) async throws -> CreateDomainAssociationResult {
         try await self.client.execute(
             operation: "CreateDomainAssociation", 
             path: "/apps/{appId}/domains", 
@@ -403,7 +403,7 @@ public struct Amplify: AWSService {
         domainName: String,
         enableAutoSubDomain: Bool? = nil,
         subDomainSettings: [SubDomainSetting],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainAssociationResult {
         let input = CreateDomainAssociationRequest(
             appId: appId, 
@@ -420,7 +420,7 @@ public struct Amplify: AWSService {
     /// Creates a new webhook on an Amplify app.
     @Sendable
     @inlinable
-    public func createWebhook(_ input: CreateWebhookRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebhookResult {
+    public func createWebhook(_ input: CreateWebhookRequest, logger: Logger = .current) async throws -> CreateWebhookResult {
         try await self.client.execute(
             operation: "CreateWebhook", 
             path: "/apps/{appId}/webhooks", 
@@ -442,7 +442,7 @@ public struct Amplify: AWSService {
         appId: String,
         branchName: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebhookResult {
         let input = CreateWebhookRequest(
             appId: appId, 
@@ -455,7 +455,7 @@ public struct Amplify: AWSService {
     /// Deletes an existing Amplify app specified by an app ID.
     @Sendable
     @inlinable
-    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppResult {
+    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = .current) async throws -> DeleteAppResult {
         try await self.client.execute(
             operation: "DeleteApp", 
             path: "/apps/{appId}", 
@@ -473,7 +473,7 @@ public struct Amplify: AWSService {
     @inlinable
     public func deleteApp(
         appId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppResult {
         let input = DeleteAppRequest(
             appId: appId
@@ -484,7 +484,7 @@ public struct Amplify: AWSService {
     /// Deletes a backend environment for an Amplify app.  This API is available only to Amplify Gen 1 applications where the backend is created using Amplify Studio or the Amplify command line interface (CLI). This API isn’t available to Amplify Gen 2 applications. When you deploy an application with Amplify Gen 2, you provision the app's backend infrastructure using Typescript code.
     @Sendable
     @inlinable
-    public func deleteBackendEnvironment(_ input: DeleteBackendEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackendEnvironmentResult {
+    public func deleteBackendEnvironment(_ input: DeleteBackendEnvironmentRequest, logger: Logger = .current) async throws -> DeleteBackendEnvironmentResult {
         try await self.client.execute(
             operation: "DeleteBackendEnvironment", 
             path: "/apps/{appId}/backendenvironments/{environmentName}", 
@@ -504,7 +504,7 @@ public struct Amplify: AWSService {
     public func deleteBackendEnvironment(
         appId: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackendEnvironmentResult {
         let input = DeleteBackendEnvironmentRequest(
             appId: appId, 
@@ -516,7 +516,7 @@ public struct Amplify: AWSService {
     ///  Deletes a branch for an Amplify app.
     @Sendable
     @inlinable
-    public func deleteBranch(_ input: DeleteBranchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBranchResult {
+    public func deleteBranch(_ input: DeleteBranchRequest, logger: Logger = .current) async throws -> DeleteBranchResult {
         try await self.client.execute(
             operation: "DeleteBranch", 
             path: "/apps/{appId}/branches/{branchName}", 
@@ -536,7 +536,7 @@ public struct Amplify: AWSService {
     public func deleteBranch(
         appId: String,
         branchName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBranchResult {
         let input = DeleteBranchRequest(
             appId: appId, 
@@ -548,7 +548,7 @@ public struct Amplify: AWSService {
     /// Deletes a domain association for an Amplify app.
     @Sendable
     @inlinable
-    public func deleteDomainAssociation(_ input: DeleteDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainAssociationResult {
+    public func deleteDomainAssociation(_ input: DeleteDomainAssociationRequest, logger: Logger = .current) async throws -> DeleteDomainAssociationResult {
         try await self.client.execute(
             operation: "DeleteDomainAssociation", 
             path: "/apps/{appId}/domains/{domainName}", 
@@ -568,7 +568,7 @@ public struct Amplify: AWSService {
     public func deleteDomainAssociation(
         appId: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainAssociationResult {
         let input = DeleteDomainAssociationRequest(
             appId: appId, 
@@ -580,7 +580,7 @@ public struct Amplify: AWSService {
     ///  Deletes a job for a branch of an Amplify app.
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobResult {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws -> DeleteJobResult {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/apps/{appId}/branches/{branchName}/jobs/{jobId}", 
@@ -602,7 +602,7 @@ public struct Amplify: AWSService {
         appId: String,
         branchName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobResult {
         let input = DeleteJobRequest(
             appId: appId, 
@@ -615,7 +615,7 @@ public struct Amplify: AWSService {
     /// Deletes a webhook.
     @Sendable
     @inlinable
-    public func deleteWebhook(_ input: DeleteWebhookRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebhookResult {
+    public func deleteWebhook(_ input: DeleteWebhookRequest, logger: Logger = .current) async throws -> DeleteWebhookResult {
         try await self.client.execute(
             operation: "DeleteWebhook", 
             path: "/webhooks/{webhookId}", 
@@ -633,7 +633,7 @@ public struct Amplify: AWSService {
     @inlinable
     public func deleteWebhook(
         webhookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebhookResult {
         let input = DeleteWebhookRequest(
             webhookId: webhookId
@@ -644,7 +644,7 @@ public struct Amplify: AWSService {
     /// Returns the website access logs for a specific time range using a presigned URL.
     @Sendable
     @inlinable
-    public func generateAccessLogs(_ input: GenerateAccessLogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateAccessLogsResult {
+    public func generateAccessLogs(_ input: GenerateAccessLogsRequest, logger: Logger = .current) async throws -> GenerateAccessLogsResult {
         try await self.client.execute(
             operation: "GenerateAccessLogs", 
             path: "/apps/{appId}/accesslogs", 
@@ -668,7 +668,7 @@ public struct Amplify: AWSService {
         domainName: String,
         endTime: Date? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateAccessLogsResult {
         let input = GenerateAccessLogsRequest(
             appId: appId, 
@@ -682,7 +682,7 @@ public struct Amplify: AWSService {
     /// Returns an existing Amplify app specified by an app ID.
     @Sendable
     @inlinable
-    public func getApp(_ input: GetAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppResult {
+    public func getApp(_ input: GetAppRequest, logger: Logger = .current) async throws -> GetAppResult {
         try await self.client.execute(
             operation: "GetApp", 
             path: "/apps/{appId}", 
@@ -700,7 +700,7 @@ public struct Amplify: AWSService {
     @inlinable
     public func getApp(
         appId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppResult {
         let input = GetAppRequest(
             appId: appId
@@ -711,7 +711,7 @@ public struct Amplify: AWSService {
     /// Returns the artifact info that corresponds to an artifact id.
     @Sendable
     @inlinable
-    public func getArtifactUrl(_ input: GetArtifactUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArtifactUrlResult {
+    public func getArtifactUrl(_ input: GetArtifactUrlRequest, logger: Logger = .current) async throws -> GetArtifactUrlResult {
         try await self.client.execute(
             operation: "GetArtifactUrl", 
             path: "/artifacts/{artifactId}", 
@@ -729,7 +729,7 @@ public struct Amplify: AWSService {
     @inlinable
     public func getArtifactUrl(
         artifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArtifactUrlResult {
         let input = GetArtifactUrlRequest(
             artifactId: artifactId
@@ -740,7 +740,7 @@ public struct Amplify: AWSService {
     /// Returns a backend environment for an Amplify app.  This API is available only to Amplify Gen 1 applications where the backend is created using Amplify Studio or the Amplify command line interface (CLI). This API isn’t available to Amplify Gen 2 applications. When you deploy an application with Amplify Gen 2, you provision the app's backend infrastructure using Typescript code.
     @Sendable
     @inlinable
-    public func getBackendEnvironment(_ input: GetBackendEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendEnvironmentResult {
+    public func getBackendEnvironment(_ input: GetBackendEnvironmentRequest, logger: Logger = .current) async throws -> GetBackendEnvironmentResult {
         try await self.client.execute(
             operation: "GetBackendEnvironment", 
             path: "/apps/{appId}/backendenvironments/{environmentName}", 
@@ -760,7 +760,7 @@ public struct Amplify: AWSService {
     public func getBackendEnvironment(
         appId: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendEnvironmentResult {
         let input = GetBackendEnvironmentRequest(
             appId: appId, 
@@ -772,7 +772,7 @@ public struct Amplify: AWSService {
     ///  Returns a branch for an Amplify app.
     @Sendable
     @inlinable
-    public func getBranch(_ input: GetBranchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBranchResult {
+    public func getBranch(_ input: GetBranchRequest, logger: Logger = .current) async throws -> GetBranchResult {
         try await self.client.execute(
             operation: "GetBranch", 
             path: "/apps/{appId}/branches/{branchName}", 
@@ -792,7 +792,7 @@ public struct Amplify: AWSService {
     public func getBranch(
         appId: String,
         branchName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBranchResult {
         let input = GetBranchRequest(
             appId: appId, 
@@ -804,7 +804,7 @@ public struct Amplify: AWSService {
     /// Returns the domain information for an Amplify app.
     @Sendable
     @inlinable
-    public func getDomainAssociation(_ input: GetDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainAssociationResult {
+    public func getDomainAssociation(_ input: GetDomainAssociationRequest, logger: Logger = .current) async throws -> GetDomainAssociationResult {
         try await self.client.execute(
             operation: "GetDomainAssociation", 
             path: "/apps/{appId}/domains/{domainName}", 
@@ -824,7 +824,7 @@ public struct Amplify: AWSService {
     public func getDomainAssociation(
         appId: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainAssociationResult {
         let input = GetDomainAssociationRequest(
             appId: appId, 
@@ -836,7 +836,7 @@ public struct Amplify: AWSService {
     ///  Returns a job for a branch of an Amplify app.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResult {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResult {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/apps/{appId}/branches/{branchName}/jobs/{jobId}", 
@@ -858,7 +858,7 @@ public struct Amplify: AWSService {
         appId: String,
         branchName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResult {
         let input = GetJobRequest(
             appId: appId, 
@@ -871,7 +871,7 @@ public struct Amplify: AWSService {
     /// Returns the webhook information that corresponds to a specified webhook ID.
     @Sendable
     @inlinable
-    public func getWebhook(_ input: GetWebhookRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWebhookResult {
+    public func getWebhook(_ input: GetWebhookRequest, logger: Logger = .current) async throws -> GetWebhookResult {
         try await self.client.execute(
             operation: "GetWebhook", 
             path: "/webhooks/{webhookId}", 
@@ -889,7 +889,7 @@ public struct Amplify: AWSService {
     @inlinable
     public func getWebhook(
         webhookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWebhookResult {
         let input = GetWebhookRequest(
             webhookId: webhookId
@@ -900,7 +900,7 @@ public struct Amplify: AWSService {
     /// Returns a list of the existing Amplify apps.
     @Sendable
     @inlinable
-    public func listApps(_ input: ListAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppsResult {
+    public func listApps(_ input: ListAppsRequest, logger: Logger = .current) async throws -> ListAppsResult {
         try await self.client.execute(
             operation: "ListApps", 
             path: "/apps", 
@@ -920,7 +920,7 @@ public struct Amplify: AWSService {
     public func listApps(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppsResult {
         let input = ListAppsRequest(
             maxResults: maxResults, 
@@ -932,7 +932,7 @@ public struct Amplify: AWSService {
     /// Returns a list of end-to-end testing artifacts for a specified app, branch, and job. To return the build artifacts, use the GetJob API. For more information about Amplify testing support, see Setting up end-to-end Cypress tests for your Amplify application in the Amplify Hosting User Guide.
     @Sendable
     @inlinable
-    public func listArtifacts(_ input: ListArtifactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArtifactsResult {
+    public func listArtifacts(_ input: ListArtifactsRequest, logger: Logger = .current) async throws -> ListArtifactsResult {
         try await self.client.execute(
             operation: "ListArtifacts", 
             path: "/apps/{appId}/branches/{branchName}/jobs/{jobId}/artifacts", 
@@ -958,7 +958,7 @@ public struct Amplify: AWSService {
         jobId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArtifactsResult {
         let input = ListArtifactsRequest(
             appId: appId, 
@@ -973,7 +973,7 @@ public struct Amplify: AWSService {
     /// Lists the backend environments for an Amplify app.  This API is available only to Amplify Gen 1 applications where the backend is created using Amplify Studio or the Amplify command line interface (CLI). This API isn’t available to Amplify Gen 2 applications. When you deploy an application with Amplify Gen 2, you provision the app's backend infrastructure using Typescript code.
     @Sendable
     @inlinable
-    public func listBackendEnvironments(_ input: ListBackendEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBackendEnvironmentsResult {
+    public func listBackendEnvironments(_ input: ListBackendEnvironmentsRequest, logger: Logger = .current) async throws -> ListBackendEnvironmentsResult {
         try await self.client.execute(
             operation: "ListBackendEnvironments", 
             path: "/apps/{appId}/backendenvironments", 
@@ -997,7 +997,7 @@ public struct Amplify: AWSService {
         environmentName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBackendEnvironmentsResult {
         let input = ListBackendEnvironmentsRequest(
             appId: appId, 
@@ -1011,7 +1011,7 @@ public struct Amplify: AWSService {
     ///  Lists the branches of an Amplify app.
     @Sendable
     @inlinable
-    public func listBranches(_ input: ListBranchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBranchesResult {
+    public func listBranches(_ input: ListBranchesRequest, logger: Logger = .current) async throws -> ListBranchesResult {
         try await self.client.execute(
             operation: "ListBranches", 
             path: "/apps/{appId}/branches", 
@@ -1033,7 +1033,7 @@ public struct Amplify: AWSService {
         appId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBranchesResult {
         let input = ListBranchesRequest(
             appId: appId, 
@@ -1046,7 +1046,7 @@ public struct Amplify: AWSService {
     /// Returns the domain associations for an Amplify app.
     @Sendable
     @inlinable
-    public func listDomainAssociations(_ input: ListDomainAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainAssociationsResult {
+    public func listDomainAssociations(_ input: ListDomainAssociationsRequest, logger: Logger = .current) async throws -> ListDomainAssociationsResult {
         try await self.client.execute(
             operation: "ListDomainAssociations", 
             path: "/apps/{appId}/domains", 
@@ -1068,7 +1068,7 @@ public struct Amplify: AWSService {
         appId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainAssociationsResult {
         let input = ListDomainAssociationsRequest(
             appId: appId, 
@@ -1081,7 +1081,7 @@ public struct Amplify: AWSService {
     ///  Lists the jobs for a branch of an Amplify app.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResult {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResult {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/apps/{appId}/branches/{branchName}/jobs", 
@@ -1105,7 +1105,7 @@ public struct Amplify: AWSService {
         branchName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResult {
         let input = ListJobsRequest(
             appId: appId, 
@@ -1119,7 +1119,7 @@ public struct Amplify: AWSService {
     /// Returns a list of tags for a specified Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1137,7 +1137,7 @@ public struct Amplify: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1148,7 +1148,7 @@ public struct Amplify: AWSService {
     /// Returns a list of webhooks for an Amplify app.
     @Sendable
     @inlinable
-    public func listWebhooks(_ input: ListWebhooksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebhooksResult {
+    public func listWebhooks(_ input: ListWebhooksRequest, logger: Logger = .current) async throws -> ListWebhooksResult {
         try await self.client.execute(
             operation: "ListWebhooks", 
             path: "/apps/{appId}/webhooks", 
@@ -1170,7 +1170,7 @@ public struct Amplify: AWSService {
         appId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebhooksResult {
         let input = ListWebhooksRequest(
             appId: appId, 
@@ -1183,7 +1183,7 @@ public struct Amplify: AWSService {
     /// Starts a deployment for a manually deployed app. Manually deployed apps are not connected to a Git repository.  The maximum duration between the CreateDeployment call and the StartDeployment call cannot exceed 8 hours. If the duration exceeds 8 hours, the StartDeployment call and the associated Job will fail.
     @Sendable
     @inlinable
-    public func startDeployment(_ input: StartDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDeploymentResult {
+    public func startDeployment(_ input: StartDeploymentRequest, logger: Logger = .current) async throws -> StartDeploymentResult {
         try await self.client.execute(
             operation: "StartDeployment", 
             path: "/apps/{appId}/branches/{branchName}/deployments/start", 
@@ -1209,7 +1209,7 @@ public struct Amplify: AWSService {
         jobId: String? = nil,
         sourceUrl: String? = nil,
         sourceUrlType: SourceUrlType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDeploymentResult {
         let input = StartDeploymentRequest(
             appId: appId, 
@@ -1224,7 +1224,7 @@ public struct Amplify: AWSService {
     ///  Starts a new job for a branch of an Amplify app.
     @Sendable
     @inlinable
-    public func startJob(_ input: StartJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobResult {
+    public func startJob(_ input: StartJobRequest, logger: Logger = .current) async throws -> StartJobResult {
         try await self.client.execute(
             operation: "StartJob", 
             path: "/apps/{appId}/branches/{branchName}/jobs", 
@@ -1256,7 +1256,7 @@ public struct Amplify: AWSService {
         jobId: String? = nil,
         jobReason: String? = nil,
         jobType: JobType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobResult {
         let input = StartJobRequest(
             appId: appId, 
@@ -1274,7 +1274,7 @@ public struct Amplify: AWSService {
     ///  Stops a job that is in progress for a branch of an Amplify app.
     @Sendable
     @inlinable
-    public func stopJob(_ input: StopJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopJobResult {
+    public func stopJob(_ input: StopJobRequest, logger: Logger = .current) async throws -> StopJobResult {
         try await self.client.execute(
             operation: "StopJob", 
             path: "/apps/{appId}/branches/{branchName}/jobs/{jobId}/stop", 
@@ -1296,7 +1296,7 @@ public struct Amplify: AWSService {
         appId: String,
         branchName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopJobResult {
         let input = StopJobRequest(
             appId: appId, 
@@ -1309,7 +1309,7 @@ public struct Amplify: AWSService {
     /// Tags the resource with a tag key and value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1329,7 +1329,7 @@ public struct Amplify: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1341,7 +1341,7 @@ public struct Amplify: AWSService {
     /// Untags a resource with a specified Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1361,7 +1361,7 @@ public struct Amplify: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1373,7 +1373,7 @@ public struct Amplify: AWSService {
     /// Updates an existing Amplify app.
     @Sendable
     @inlinable
-    public func updateApp(_ input: UpdateAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppResult {
+    public func updateApp(_ input: UpdateAppRequest, logger: Logger = .current) async throws -> UpdateAppResult {
         try await self.client.execute(
             operation: "UpdateApp", 
             path: "/apps/{appId}", 
@@ -1433,7 +1433,7 @@ public struct Amplify: AWSService {
         oauthToken: String? = nil,
         platform: Platform? = nil,
         repository: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppResult {
         let input = UpdateAppRequest(
             accessToken: accessToken, 
@@ -1465,7 +1465,7 @@ public struct Amplify: AWSService {
     ///  Updates a branch for an Amplify app.
     @Sendable
     @inlinable
-    public func updateBranch(_ input: UpdateBranchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBranchResult {
+    public func updateBranch(_ input: UpdateBranchRequest, logger: Logger = .current) async throws -> UpdateBranchResult {
         try await self.client.execute(
             operation: "UpdateBranch", 
             path: "/apps/{appId}/branches/{branchName}", 
@@ -1521,7 +1521,7 @@ public struct Amplify: AWSService {
         pullRequestEnvironmentName: String? = nil,
         stage: Stage? = nil,
         ttl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBranchResult {
         let input = UpdateBranchRequest(
             appId: appId, 
@@ -1551,7 +1551,7 @@ public struct Amplify: AWSService {
     /// Creates a new domain association for an Amplify app.
     @Sendable
     @inlinable
-    public func updateDomainAssociation(_ input: UpdateDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainAssociationResult {
+    public func updateDomainAssociation(_ input: UpdateDomainAssociationRequest, logger: Logger = .current) async throws -> UpdateDomainAssociationResult {
         try await self.client.execute(
             operation: "UpdateDomainAssociation", 
             path: "/apps/{appId}/domains/{domainName}", 
@@ -1581,7 +1581,7 @@ public struct Amplify: AWSService {
         domainName: String,
         enableAutoSubDomain: Bool? = nil,
         subDomainSettings: [SubDomainSetting]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainAssociationResult {
         let input = UpdateDomainAssociationRequest(
             appId: appId, 
@@ -1598,7 +1598,7 @@ public struct Amplify: AWSService {
     /// Updates a webhook.
     @Sendable
     @inlinable
-    public func updateWebhook(_ input: UpdateWebhookRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebhookResult {
+    public func updateWebhook(_ input: UpdateWebhookRequest, logger: Logger = .current) async throws -> UpdateWebhookResult {
         try await self.client.execute(
             operation: "UpdateWebhook", 
             path: "/webhooks/{webhookId}", 
@@ -1620,7 +1620,7 @@ public struct Amplify: AWSService {
         branchName: String? = nil,
         description: String? = nil,
         webhookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebhookResult {
         let input = UpdateWebhookRequest(
             branchName: branchName, 
@@ -1652,7 +1652,7 @@ extension Amplify {
     @inlinable
     public func listAppsPaginator(
         _ input: ListAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResult> {
         return .init(
             input: input,
@@ -1670,7 +1670,7 @@ extension Amplify {
     @inlinable
     public func listAppsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResult> {
         let input = ListAppsRequest(
             maxResults: maxResults
@@ -1686,7 +1686,7 @@ extension Amplify {
     @inlinable
     public func listBranchesPaginator(
         _ input: ListBranchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBranchesRequest, ListBranchesResult> {
         return .init(
             input: input,
@@ -1706,7 +1706,7 @@ extension Amplify {
     public func listBranchesPaginator(
         appId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBranchesRequest, ListBranchesResult> {
         let input = ListBranchesRequest(
             appId: appId, 
@@ -1723,7 +1723,7 @@ extension Amplify {
     @inlinable
     public func listDomainAssociationsPaginator(
         _ input: ListDomainAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainAssociationsRequest, ListDomainAssociationsResult> {
         return .init(
             input: input,
@@ -1743,7 +1743,7 @@ extension Amplify {
     public func listDomainAssociationsPaginator(
         appId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainAssociationsRequest, ListDomainAssociationsResult> {
         let input = ListDomainAssociationsRequest(
             appId: appId, 
@@ -1760,7 +1760,7 @@ extension Amplify {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResult> {
         return .init(
             input: input,
@@ -1782,7 +1782,7 @@ extension Amplify {
         appId: String,
         branchName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResult> {
         let input = ListJobsRequest(
             appId: appId, 

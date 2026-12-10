@@ -119,7 +119,7 @@ public struct B2bi: AWSService {
     /// Instantiates a capability based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
     @Sendable
     @inlinable
-    public func createCapability(_ input: CreateCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCapabilityResponse {
+    public func createCapability(_ input: CreateCapabilityRequest, logger: Logger = .current) async throws -> CreateCapabilityResponse {
         try await self.client.execute(
             operation: "CreateCapability", 
             path: "/capabilities", 
@@ -147,7 +147,7 @@ public struct B2bi: AWSService {
         name: String,
         tags: [Tag]? = nil,
         type: CapabilityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCapabilityResponse {
         let input = CreateCapabilityRequest(
             clientToken: clientToken, 
@@ -163,7 +163,7 @@ public struct B2bi: AWSService {
     /// Creates a partnership between a customer and a trading partner, based on the supplied parameters. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
     @Sendable
     @inlinable
-    public func createPartnership(_ input: CreatePartnershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartnershipResponse {
+    public func createPartnership(_ input: CreatePartnershipRequest, logger: Logger = .current) async throws -> CreatePartnershipResponse {
         try await self.client.execute(
             operation: "CreatePartnership", 
             path: "/partnerships", 
@@ -195,7 +195,7 @@ public struct B2bi: AWSService {
         phone: String? = nil,
         profileId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartnershipResponse {
         let input = CreatePartnershipRequest(
             capabilities: capabilities, 
@@ -213,7 +213,7 @@ public struct B2bi: AWSService {
     /// Creates a customer profile. You can have up to five customer profiles, each representing a distinct private network. A profile is the mechanism used to create the concept of a private network.
     @Sendable
     @inlinable
-    public func createProfile(_ input: CreateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileResponse {
+    public func createProfile(_ input: CreateProfileRequest, logger: Logger = .current) async throws -> CreateProfileResponse {
         try await self.client.execute(
             operation: "CreateProfile", 
             path: "/profiles", 
@@ -243,7 +243,7 @@ public struct B2bi: AWSService {
         name: String,
         phone: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileResponse {
         let input = CreateProfileRequest(
             businessName: businessName, 
@@ -260,7 +260,7 @@ public struct B2bi: AWSService {
     /// Amazon Web Services B2B Data Interchange uses a mapping template in JSONata or XSLT format to transform a customer input file into a JSON or XML file that can be converted to EDI. If you provide a sample EDI file with the same structure as the EDI files that you wish to generate, then the service can generate a mapping template. The starter template contains placeholder values which you can replace with JSONata or XSLT expressions to take data from your input file and insert it into the JSON or XML file that is used to generate the EDI. If you do not provide a sample EDI file, then the service can generate a mapping template based on the EDI settings in the templateDetails parameter.   Currently, we only support generating a template that can generate the input to produce an Outbound X12 EDI file.
     @Sendable
     @inlinable
-    public func createStarterMappingTemplate(_ input: CreateStarterMappingTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStarterMappingTemplateResponse {
+    public func createStarterMappingTemplate(_ input: CreateStarterMappingTemplateRequest, logger: Logger = .current) async throws -> CreateStarterMappingTemplateResponse {
         try await self.client.execute(
             operation: "CreateStarterMappingTemplate", 
             path: "/createmappingstarttemplate", 
@@ -282,7 +282,7 @@ public struct B2bi: AWSService {
         mappingType: MappingType,
         outputSampleLocation: S3Location? = nil,
         templateDetails: TemplateDetails,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStarterMappingTemplateResponse {
         let input = CreateStarterMappingTemplateRequest(
             mappingType: mappingType, 
@@ -295,7 +295,7 @@ public struct B2bi: AWSService {
     /// Creates a transformer. Amazon Web Services B2B Data Interchange currently supports two scenarios:    Inbound EDI: the Amazon Web Services customer receives an EDI file from their trading partner. Amazon Web Services B2B Data Interchange converts this EDI file into a JSON or XML file with a service-defined structure. A mapping template provided by the customer, in JSONata or XSLT format, is optionally applied to this file to produce a JSON or XML file with the structure the customer requires.    Outbound EDI: the Amazon Web Services customer has a JSON or XML file containing data that they wish to use in an EDI file. A mapping template, provided by the customer (in either JSONata or XSLT format) is applied to this file to generate a JSON or XML file in the service-defined structure. This file is then converted to an EDI file.    The following fields are provided for backwards compatibility only: fileFormat, mappingTemplate, ediType, and sampleDocument.   Use the mapping data type in place of mappingTemplate and fileFormat    Use the sampleDocuments data type in place of sampleDocument    Use either the inputConversion or outputConversion in place of ediType
     @Sendable
     @inlinable
-    public func createTransformer(_ input: CreateTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTransformerResponse {
+    public func createTransformer(_ input: CreateTransformerRequest, logger: Logger = .current) async throws -> CreateTransformerResponse {
         try await self.client.execute(
             operation: "CreateTransformer", 
             path: "/transformers", 
@@ -325,7 +325,7 @@ public struct B2bi: AWSService {
         outputConversion: OutputConversion? = nil,
         sampleDocuments: SampleDocuments? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTransformerResponse {
         let input = CreateTransformerRequest(
             clientToken: clientToken, 
@@ -342,7 +342,7 @@ public struct B2bi: AWSService {
     /// Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
     @Sendable
     @inlinable
-    public func deleteCapability(_ input: DeleteCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCapability(_ input: DeleteCapabilityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCapability", 
             path: "/capabilities/{capabilityId}", 
@@ -360,7 +360,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func deleteCapability(
         capabilityId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCapabilityRequest(
             capabilityId: capabilityId
@@ -371,7 +371,7 @@ public struct B2bi: AWSService {
     /// Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
     @Sendable
     @inlinable
-    public func deletePartnership(_ input: DeletePartnershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePartnership(_ input: DeletePartnershipRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePartnership", 
             path: "/partnerships/{partnershipId}", 
@@ -389,7 +389,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func deletePartnership(
         partnershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePartnershipRequest(
             partnershipId: partnershipId
@@ -400,7 +400,7 @@ public struct B2bi: AWSService {
     /// Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.
     @Sendable
     @inlinable
-    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProfile", 
             path: "/profiles/{profileId}", 
@@ -418,7 +418,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func deleteProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProfileRequest(
             profileId: profileId
@@ -429,7 +429,7 @@ public struct B2bi: AWSService {
     /// Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
     @Sendable
     @inlinable
-    public func deleteTransformer(_ input: DeleteTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTransformer(_ input: DeleteTransformerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTransformer", 
             path: "/transformers/{transformerId}", 
@@ -447,7 +447,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func deleteTransformer(
         transformerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTransformerRequest(
             transformerId: transformerId
@@ -458,7 +458,7 @@ public struct B2bi: AWSService {
     /// Takes sample input and output documents and uses Amazon Bedrock to generate a mapping automatically. Depending on the accuracy and other factors, you can then edit the mapping for your needs.  Before you can use the AI-assisted feature for Amazon Web Services B2B Data Interchange you must enable models in Amazon Bedrock. For details, see AI-assisted template mapping prerequisites in the Amazon Web Services B2B Data Interchange User guide.  To generate a mapping, perform the following steps:   Start with an X12 EDI document to use as the input.   Call TestMapping using your EDI document.   Use the output from the TestMapping operation as either input or output for your GenerateMapping call, along with your sample file.
     @Sendable
     @inlinable
-    public func generateMapping(_ input: GenerateMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateMappingResponse {
+    public func generateMapping(_ input: GenerateMappingRequest, logger: Logger = .current) async throws -> GenerateMappingResponse {
         try await self.client.execute(
             operation: "GenerateMapping", 
             path: "/generate-mapping", 
@@ -480,7 +480,7 @@ public struct B2bi: AWSService {
         inputFileContent: String,
         mappingType: MappingType,
         outputFileContent: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateMappingResponse {
         let input = GenerateMappingRequest(
             inputFileContent: inputFileContent, 
@@ -493,7 +493,7 @@ public struct B2bi: AWSService {
     /// Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
     @Sendable
     @inlinable
-    public func getCapability(_ input: GetCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapabilityResponse {
+    public func getCapability(_ input: GetCapabilityRequest, logger: Logger = .current) async throws -> GetCapabilityResponse {
         try await self.client.execute(
             operation: "GetCapability", 
             path: "/capabilities/{capabilityId}", 
@@ -511,7 +511,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func getCapability(
         capabilityId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapabilityResponse {
         let input = GetCapabilityRequest(
             capabilityId: capabilityId
@@ -522,7 +522,7 @@ public struct B2bi: AWSService {
     /// Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
     @Sendable
     @inlinable
-    public func getPartnership(_ input: GetPartnershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartnershipResponse {
+    public func getPartnership(_ input: GetPartnershipRequest, logger: Logger = .current) async throws -> GetPartnershipResponse {
         try await self.client.execute(
             operation: "GetPartnership", 
             path: "/partnerships/{partnershipId}", 
@@ -540,7 +540,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func getPartnership(
         partnershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPartnershipResponse {
         let input = GetPartnershipRequest(
             partnershipId: partnershipId
@@ -551,7 +551,7 @@ public struct B2bi: AWSService {
     /// Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.
     @Sendable
     @inlinable
-    public func getProfile(_ input: GetProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileResponse {
+    public func getProfile(_ input: GetProfileRequest, logger: Logger = .current) async throws -> GetProfileResponse {
         try await self.client.execute(
             operation: "GetProfile", 
             path: "/profiles/{profileId}", 
@@ -569,7 +569,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func getProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileResponse {
         let input = GetProfileRequest(
             profileId: profileId
@@ -580,7 +580,7 @@ public struct B2bi: AWSService {
     /// Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
     @Sendable
     @inlinable
-    public func getTransformer(_ input: GetTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransformerResponse {
+    public func getTransformer(_ input: GetTransformerRequest, logger: Logger = .current) async throws -> GetTransformerResponse {
         try await self.client.execute(
             operation: "GetTransformer", 
             path: "/transformers/{transformerId}", 
@@ -598,7 +598,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func getTransformer(
         transformerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransformerResponse {
         let input = GetTransformerRequest(
             transformerId: transformerId
@@ -609,7 +609,7 @@ public struct B2bi: AWSService {
     /// Returns the details of the transformer run, based on the Transformer job ID.  If 30 days have elapsed since your transformer job was started, the system deletes it. So, if you run GetTransformerJob and supply a transformerId and transformerJobId for a job that was started more than 30 days previously, you receive a 404 response.
     @Sendable
     @inlinable
-    public func getTransformerJob(_ input: GetTransformerJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransformerJobResponse {
+    public func getTransformerJob(_ input: GetTransformerJobRequest, logger: Logger = .current) async throws -> GetTransformerJobResponse {
         try await self.client.execute(
             operation: "GetTransformerJob", 
             path: "/transformer-jobs/{transformerJobId}", 
@@ -629,7 +629,7 @@ public struct B2bi: AWSService {
     public func getTransformerJob(
         transformerId: String,
         transformerJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransformerJobResponse {
         let input = GetTransformerJobRequest(
             transformerId: transformerId, 
@@ -641,7 +641,7 @@ public struct B2bi: AWSService {
     /// Lists the capabilities associated with your Amazon Web Services account for your current or specified region. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
     @Sendable
     @inlinable
-    public func listCapabilities(_ input: ListCapabilitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCapabilitiesResponse {
+    public func listCapabilities(_ input: ListCapabilitiesRequest, logger: Logger = .current) async throws -> ListCapabilitiesResponse {
         try await self.client.execute(
             operation: "ListCapabilities", 
             path: "/capabilities", 
@@ -661,7 +661,7 @@ public struct B2bi: AWSService {
     public func listCapabilities(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCapabilitiesResponse {
         let input = ListCapabilitiesRequest(
             maxResults: maxResults, 
@@ -673,7 +673,7 @@ public struct B2bi: AWSService {
     /// Lists the partnerships associated with your Amazon Web Services account for your current or specified region. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
     @Sendable
     @inlinable
-    public func listPartnerships(_ input: ListPartnershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartnershipsResponse {
+    public func listPartnerships(_ input: ListPartnershipsRequest, logger: Logger = .current) async throws -> ListPartnershipsResponse {
         try await self.client.execute(
             operation: "ListPartnerships", 
             path: "/partnerships", 
@@ -695,7 +695,7 @@ public struct B2bi: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         profileId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPartnershipsResponse {
         let input = ListPartnershipsRequest(
             maxResults: maxResults, 
@@ -708,7 +708,7 @@ public struct B2bi: AWSService {
     /// Lists the profiles associated with your Amazon Web Services account for your current or specified region. A profile is the mechanism used to create the concept of a private network.
     @Sendable
     @inlinable
-    public func listProfiles(_ input: ListProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfilesResponse {
+    public func listProfiles(_ input: ListProfilesRequest, logger: Logger = .current) async throws -> ListProfilesResponse {
         try await self.client.execute(
             operation: "ListProfiles", 
             path: "/profiles", 
@@ -728,7 +728,7 @@ public struct B2bi: AWSService {
     public func listProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfilesResponse {
         let input = ListProfilesRequest(
             maxResults: maxResults, 
@@ -740,7 +740,7 @@ public struct B2bi: AWSService {
     /// Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a capability, partnership, profile, or transformer.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceARN}", 
@@ -758,7 +758,7 @@ public struct B2bi: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -769,7 +769,7 @@ public struct B2bi: AWSService {
     /// Lists the available transformers. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
     @Sendable
     @inlinable
-    public func listTransformers(_ input: ListTransformersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTransformersResponse {
+    public func listTransformers(_ input: ListTransformersRequest, logger: Logger = .current) async throws -> ListTransformersResponse {
         try await self.client.execute(
             operation: "ListTransformers", 
             path: "/transformers", 
@@ -789,7 +789,7 @@ public struct B2bi: AWSService {
     public func listTransformers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTransformersResponse {
         let input = ListTransformersRequest(
             maxResults: maxResults, 
@@ -801,7 +801,7 @@ public struct B2bi: AWSService {
     /// Runs a job, using a transformer, to parse input EDI (electronic data interchange) file into the output structures used by Amazon Web Services B2B Data Interchange. If you only want to transform EDI (electronic data interchange) documents, you don't need to create profiles, partnerships or capabilities. Just create and configure a transformer, and then run the StartTransformerJob API to process your files.  The system stores transformer jobs for 30 days. During that period, you can run GetTransformerJob and supply its transformerId and transformerJobId to return details of the job.
     @Sendable
     @inlinable
-    public func startTransformerJob(_ input: StartTransformerJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTransformerJobResponse {
+    public func startTransformerJob(_ input: StartTransformerJobRequest, logger: Logger = .current) async throws -> StartTransformerJobResponse {
         try await self.client.execute(
             operation: "StartTransformerJob", 
             path: "/transformer-jobs", 
@@ -825,7 +825,7 @@ public struct B2bi: AWSService {
         inputFile: S3Location,
         outputLocation: S3Location,
         transformerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTransformerJobResponse {
         let input = StartTransformerJobRequest(
             clientToken: clientToken, 
@@ -839,7 +839,7 @@ public struct B2bi: AWSService {
     /// Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities. There is no response returned from this call.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceARN}", 
@@ -859,7 +859,7 @@ public struct B2bi: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -871,7 +871,7 @@ public struct B2bi: AWSService {
     /// This operation mimics the latter half of a typical Outbound EDI request. It takes an input JSON/XML in the B2Bi shape as input, converts it to an X12 EDI string, and return that string.
     @Sendable
     @inlinable
-    public func testConversion(_ input: TestConversionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestConversionResponse {
+    public func testConversion(_ input: TestConversionRequest, logger: Logger = .current) async throws -> TestConversionResponse {
         try await self.client.execute(
             operation: "TestConversion", 
             path: "/testconversion", 
@@ -891,7 +891,7 @@ public struct B2bi: AWSService {
     public func testConversion(
         source: ConversionSource,
         target: ConversionTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestConversionResponse {
         let input = TestConversionRequest(
             source: source, 
@@ -903,7 +903,7 @@ public struct B2bi: AWSService {
     /// Maps the input file according to the provided template file. The API call downloads the file contents from the Amazon S3 location, and passes the contents in as a string, to the inputFileContent parameter.
     @Sendable
     @inlinable
-    public func testMapping(_ input: TestMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestMappingResponse {
+    public func testMapping(_ input: TestMappingRequest, logger: Logger = .current) async throws -> TestMappingResponse {
         try await self.client.execute(
             operation: "TestMapping", 
             path: "/testmapping", 
@@ -925,7 +925,7 @@ public struct B2bi: AWSService {
         fileFormat: FileFormat,
         inputFileContent: String,
         mappingTemplate: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestMappingResponse {
         let input = TestMappingRequest(
             fileFormat: fileFormat, 
@@ -938,7 +938,7 @@ public struct B2bi: AWSService {
     /// Parses the input EDI (electronic data interchange) file. The input file has a file size limit of 250 KB.
     @Sendable
     @inlinable
-    public func testParsing(_ input: TestParsingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestParsingResponse {
+    public func testParsing(_ input: TestParsingRequest, logger: Logger = .current) async throws -> TestParsingResponse {
         try await self.client.execute(
             operation: "TestParsing", 
             path: "/testparsing", 
@@ -962,7 +962,7 @@ public struct B2bi: AWSService {
         ediType: EdiType,
         fileFormat: FileFormat,
         inputFile: S3Location,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestParsingResponse {
         let input = TestParsingRequest(
             advancedOptions: advancedOptions, 
@@ -976,7 +976,7 @@ public struct B2bi: AWSService {
     /// Detaches a key-value pair from the specified resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceARN}", 
@@ -996,7 +996,7 @@ public struct B2bi: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1008,7 +1008,7 @@ public struct B2bi: AWSService {
     /// Updates some of the parameters for a capability, based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.
     @Sendable
     @inlinable
-    public func updateCapability(_ input: UpdateCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCapabilityResponse {
+    public func updateCapability(_ input: UpdateCapabilityRequest, logger: Logger = .current) async throws -> UpdateCapabilityResponse {
         try await self.client.execute(
             operation: "UpdateCapability", 
             path: "/capabilities/{capabilityId}", 
@@ -1032,7 +1032,7 @@ public struct B2bi: AWSService {
         configuration: CapabilityConfiguration? = nil,
         instructionsDocuments: [S3Location]? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCapabilityResponse {
         let input = UpdateCapabilityRequest(
             capabilityId: capabilityId, 
@@ -1046,7 +1046,7 @@ public struct B2bi: AWSService {
     /// Updates some of the parameters for a partnership between a customer and trading partner. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.
     @Sendable
     @inlinable
-    public func updatePartnership(_ input: UpdatePartnershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePartnershipResponse {
+    public func updatePartnership(_ input: UpdatePartnershipRequest, logger: Logger = .current) async throws -> UpdatePartnershipResponse {
         try await self.client.execute(
             operation: "UpdatePartnership", 
             path: "/partnerships/{partnershipId}", 
@@ -1070,7 +1070,7 @@ public struct B2bi: AWSService {
         capabilityOptions: CapabilityOptions? = nil,
         name: String? = nil,
         partnershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePartnershipResponse {
         let input = UpdatePartnershipRequest(
             capabilities: capabilities, 
@@ -1084,7 +1084,7 @@ public struct B2bi: AWSService {
     /// Updates the specified parameters for a profile. A profile is the mechanism used to create the concept of a private network.
     @Sendable
     @inlinable
-    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileResponse {
+    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = .current) async throws -> UpdateProfileResponse {
         try await self.client.execute(
             operation: "UpdateProfile", 
             path: "/profiles/{profileId}", 
@@ -1110,7 +1110,7 @@ public struct B2bi: AWSService {
         name: String? = nil,
         phone: String? = nil,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileResponse {
         let input = UpdateProfileRequest(
             businessName: businessName, 
@@ -1125,7 +1125,7 @@ public struct B2bi: AWSService {
     /// Updates the specified parameters for a transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.
     @Sendable
     @inlinable
-    public func updateTransformer(_ input: UpdateTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTransformerResponse {
+    public func updateTransformer(_ input: UpdateTransformerRequest, logger: Logger = .current) async throws -> UpdateTransformerResponse {
         try await self.client.execute(
             operation: "UpdateTransformer", 
             path: "/transformers/{transformerId}", 
@@ -1155,7 +1155,7 @@ public struct B2bi: AWSService {
         sampleDocuments: SampleDocuments? = nil,
         status: TransformerStatus? = nil,
         transformerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTransformerResponse {
         let input = UpdateTransformerRequest(
             inputConversion: inputConversion, 
@@ -1191,7 +1191,7 @@ extension B2bi {
     @inlinable
     public func listCapabilitiesPaginator(
         _ input: ListCapabilitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCapabilitiesRequest, ListCapabilitiesResponse> {
         return .init(
             input: input,
@@ -1209,7 +1209,7 @@ extension B2bi {
     @inlinable
     public func listCapabilitiesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCapabilitiesRequest, ListCapabilitiesResponse> {
         let input = ListCapabilitiesRequest(
             maxResults: maxResults
@@ -1225,7 +1225,7 @@ extension B2bi {
     @inlinable
     public func listPartnershipsPaginator(
         _ input: ListPartnershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPartnershipsRequest, ListPartnershipsResponse> {
         return .init(
             input: input,
@@ -1245,7 +1245,7 @@ extension B2bi {
     public func listPartnershipsPaginator(
         maxResults: Int? = nil,
         profileId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPartnershipsRequest, ListPartnershipsResponse> {
         let input = ListPartnershipsRequest(
             maxResults: maxResults, 
@@ -1262,7 +1262,7 @@ extension B2bi {
     @inlinable
     public func listProfilesPaginator(
         _ input: ListProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfilesRequest, ListProfilesResponse> {
         return .init(
             input: input,
@@ -1280,7 +1280,7 @@ extension B2bi {
     @inlinable
     public func listProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfilesRequest, ListProfilesResponse> {
         let input = ListProfilesRequest(
             maxResults: maxResults
@@ -1296,7 +1296,7 @@ extension B2bi {
     @inlinable
     public func listTransformersPaginator(
         _ input: ListTransformersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTransformersRequest, ListTransformersResponse> {
         return .init(
             input: input,
@@ -1314,7 +1314,7 @@ extension B2bi {
     @inlinable
     public func listTransformersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTransformersRequest, ListTransformersResponse> {
         let input = ListTransformersRequest(
             maxResults: maxResults
@@ -1377,7 +1377,7 @@ extension B2bi {
     public func waitUntilTransformerJobSucceeded(
         _ input: GetTransformerJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetTransformerJobRequest, _>(
             acceptors: [
@@ -1399,7 +1399,7 @@ extension B2bi {
     public func waitUntilTransformerJobSucceeded(
         transformerId: String,
         transformerJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetTransformerJobRequest(
             transformerId: transformerId, 

@@ -168,7 +168,7 @@ public struct OpenSearch: AWSService {
     /// Allows the destination Amazon OpenSearch Service domain owner to accept an inbound cross-cluster search connection request. For more information, see Cross-cluster search for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func acceptInboundConnection(_ input: AcceptInboundConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptInboundConnectionResponse {
+    public func acceptInboundConnection(_ input: AcceptInboundConnectionRequest, logger: Logger = .current) async throws -> AcceptInboundConnectionResponse {
         try await self.client.execute(
             operation: "AcceptInboundConnection", 
             path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/accept", 
@@ -186,7 +186,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func acceptInboundConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptInboundConnectionResponse {
         let input = AcceptInboundConnectionRequest(
             connectionId: connectionId
@@ -197,7 +197,7 @@ public struct OpenSearch: AWSService {
     /// Creates a new direct-query data source to the specified domain. For more information, see Creating Amazon OpenSearch Service data source integrations with Amazon S3.
     @Sendable
     @inlinable
-    public func addDataSource(_ input: AddDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddDataSourceResponse {
+    public func addDataSource(_ input: AddDataSourceRequest, logger: Logger = .current) async throws -> AddDataSourceResponse {
         try await self.client.execute(
             operation: "AddDataSource", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource", 
@@ -221,7 +221,7 @@ public struct OpenSearch: AWSService {
         description: String? = nil,
         domainName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddDataSourceResponse {
         let input = AddDataSourceRequest(
             dataSourceType: dataSourceType, 
@@ -235,7 +235,7 @@ public struct OpenSearch: AWSService {
     ///  Adds a new data source in Amazon OpenSearch Service so that you can perform direct queries on external data.
     @Sendable
     @inlinable
-    public func addDirectQueryDataSource(_ input: AddDirectQueryDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddDirectQueryDataSourceResponse {
+    public func addDirectQueryDataSource(_ input: AddDirectQueryDataSourceRequest, logger: Logger = .current) async throws -> AddDirectQueryDataSourceResponse {
         try await self.client.execute(
             operation: "AddDirectQueryDataSource", 
             path: "/2021-01-01/opensearch/directQueryDataSource", 
@@ -263,7 +263,7 @@ public struct OpenSearch: AWSService {
         description: String? = nil,
         openSearchArns: [String]? = nil,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddDirectQueryDataSourceResponse {
         let input = AddDirectQueryDataSourceRequest(
             dataSourceAccessPolicy: dataSourceAccessPolicy, 
@@ -279,7 +279,7 @@ public struct OpenSearch: AWSService {
     /// Attaches tags to an existing Amazon OpenSearch Service domain, data source, or application.  Tags are a set of case-sensitive key-value pairs. A domain, data source, or application can have up to 10 tags. For more information, see Tagging Amazon OpenSearch Service resources.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addTags(_ input: AddTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/2021-01-01/tags", 
@@ -299,7 +299,7 @@ public struct OpenSearch: AWSService {
     public func addTags(
         arn: String,
         tagList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddTagsRequest(
             arn: arn, 
@@ -311,7 +311,7 @@ public struct OpenSearch: AWSService {
     /// Associates a package with an Amazon OpenSearch Service domain. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func associatePackage(_ input: AssociatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePackageResponse {
+    public func associatePackage(_ input: AssociatePackageRequest, logger: Logger = .current) async throws -> AssociatePackageResponse {
         try await self.client.execute(
             operation: "AssociatePackage", 
             path: "/2021-01-01/packages/associate/{PackageID}/{DomainName}", 
@@ -335,7 +335,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         packageID: String,
         prerequisitePackageIDList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePackageResponse {
         let input = AssociatePackageRequest(
             associationConfiguration: associationConfiguration, 
@@ -349,7 +349,7 @@ public struct OpenSearch: AWSService {
     /// Operation in the Amazon OpenSearch Service API for associating multiple packages with a domain simultaneously.
     @Sendable
     @inlinable
-    public func associatePackages(_ input: AssociatePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePackagesResponse {
+    public func associatePackages(_ input: AssociatePackagesRequest, logger: Logger = .current) async throws -> AssociatePackagesResponse {
         try await self.client.execute(
             operation: "AssociatePackages", 
             path: "/2021-01-01/packages/associateMultiple", 
@@ -369,7 +369,7 @@ public struct OpenSearch: AWSService {
     public func associatePackages(
         domainName: String,
         packageList: [PackageDetailsForAssociation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePackagesResponse {
         let input = AssociatePackagesRequest(
             domainName: domainName, 
@@ -381,7 +381,7 @@ public struct OpenSearch: AWSService {
     /// Attaches a data source to an OpenSearch application. The data source must be an Amazon OpenSearch Service domain. If both the application and the data source are active, the attachment completes immediately with a status of ATTACHED. Otherwise, the operation returns PENDING and completes the attachment automatically once both become active. If the attachment cannot be completed, its status becomes FAILED. This operation is idempotent: If the data source is already attached or pending, the operation returns the existing attachment.
     @Sendable
     @inlinable
-    public func attachDataSource(_ input: AttachDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachDataSourceResponse {
+    public func attachDataSource(_ input: AttachDataSourceRequest, logger: Logger = .current) async throws -> AttachDataSourceResponse {
         try await self.client.execute(
             operation: "AttachDataSource", 
             path: "/2021-01-01/opensearch/application/{id}/attachDataSource", 
@@ -407,7 +407,7 @@ public struct OpenSearch: AWSService {
         id: String,
         workspaceConfiguration: WorkspaceConfigurationInput? = nil,
         workspaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachDataSourceResponse {
         let input = AttachDataSourceRequest(
             clientToken: clientToken, 
@@ -422,7 +422,7 @@ public struct OpenSearch: AWSService {
     /// Provides access to an Amazon OpenSearch Service domain through the use of an interface VPC endpoint.
     @Sendable
     @inlinable
-    public func authorizeVpcEndpointAccess(_ input: AuthorizeVpcEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizeVpcEndpointAccessResponse {
+    public func authorizeVpcEndpointAccess(_ input: AuthorizeVpcEndpointAccessRequest, logger: Logger = .current) async throws -> AuthorizeVpcEndpointAccessResponse {
         try await self.client.execute(
             operation: "AuthorizeVpcEndpointAccess", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/authorizeVpcEndpointAccess", 
@@ -446,7 +446,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         service: AWSServicePrincipal? = nil,
         serviceOptions: ServiceOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AuthorizeVpcEndpointAccessResponse {
         let input = AuthorizeVpcEndpointAccessRequest(
             account: account, 
@@ -460,7 +460,7 @@ public struct OpenSearch: AWSService {
     /// Cancels a pending configuration change on an Amazon OpenSearch Service domain.
     @Sendable
     @inlinable
-    public func cancelDomainConfigChange(_ input: CancelDomainConfigChangeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDomainConfigChangeResponse {
+    public func cancelDomainConfigChange(_ input: CancelDomainConfigChangeRequest, logger: Logger = .current) async throws -> CancelDomainConfigChangeResponse {
         try await self.client.execute(
             operation: "CancelDomainConfigChange", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/config/cancel", 
@@ -480,7 +480,7 @@ public struct OpenSearch: AWSService {
     public func cancelDomainConfigChange(
         domainName: String,
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDomainConfigChangeResponse {
         let input = CancelDomainConfigChangeRequest(
             domainName: domainName, 
@@ -492,7 +492,7 @@ public struct OpenSearch: AWSService {
     /// Cancels a scheduled service software update for an Amazon OpenSearch Service domain. You can only perform this operation before the AutomatedUpdateDate and when the domain's UpdateStatus is PENDING_UPDATE. For more information, see Service software updates in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func cancelServiceSoftwareUpdate(_ input: CancelServiceSoftwareUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelServiceSoftwareUpdateResponse {
+    public func cancelServiceSoftwareUpdate(_ input: CancelServiceSoftwareUpdateRequest, logger: Logger = .current) async throws -> CancelServiceSoftwareUpdateResponse {
         try await self.client.execute(
             operation: "CancelServiceSoftwareUpdate", 
             path: "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel", 
@@ -510,7 +510,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func cancelServiceSoftwareUpdate(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelServiceSoftwareUpdateResponse {
         let input = CancelServiceSoftwareUpdateRequest(
             domainName: domainName
@@ -521,7 +521,7 @@ public struct OpenSearch: AWSService {
     /// Creates an OpenSearch UI application. For more information, see Using the OpenSearch user interface in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/2021-01-01/opensearch/application", 
@@ -551,7 +551,7 @@ public struct OpenSearch: AWSService {
         kmsKeyArn: String? = nil,
         name: String,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             appConfigs: appConfigs, 
@@ -568,7 +568,7 @@ public struct OpenSearch: AWSService {
     /// Creates an Amazon OpenSearch Service domain. For more information, see Creating and managing Amazon OpenSearch Service domains.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResponse {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/2021-01-01/opensearch/domain", 
@@ -634,7 +634,7 @@ public struct OpenSearch: AWSService {
         tagList: [Tag]? = nil,
         useCase: DomainUseCase? = nil,
         vpcOptions: VPCOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResponse {
         let input = CreateDomainRequest(
             accessPolicies: accessPolicies, 
@@ -669,7 +669,7 @@ public struct OpenSearch: AWSService {
     /// Creates an OpenSearch index with optional automatic semantic enrichment for specified text fields. Automatic semantic enrichment enables semantic search capabilities without requiring machine learning expertise, improving search relevance by up to 20% by understanding search intent and contextual meaning beyond keyword matching. The semantic enrichment process has zero impact on search latency as sparse encodings are stored directly within the index during indexing. For more information, see Automatic semantic enrichment.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexResponse {
+    public func createIndex(_ input: CreateIndexRequest, logger: Logger = .current) async throws -> CreateIndexResponse {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/index", 
@@ -691,7 +691,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         indexName: String,
         indexSchema: AWSDocument,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexResponse {
         let input = CreateIndexRequest(
             domainName: domainName, 
@@ -704,7 +704,7 @@ public struct OpenSearch: AWSService {
     /// Creates a new cross-cluster search connection from a source Amazon OpenSearch Service domain to a destination domain. For more information, see Cross-cluster search for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func createOutboundConnection(_ input: CreateOutboundConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOutboundConnectionResponse {
+    public func createOutboundConnection(_ input: CreateOutboundConnectionRequest, logger: Logger = .current) async throws -> CreateOutboundConnectionResponse {
         try await self.client.execute(
             operation: "CreateOutboundConnection", 
             path: "/2021-01-01/opensearch/cc/outboundConnection", 
@@ -730,7 +730,7 @@ public struct OpenSearch: AWSService {
         connectionProperties: ConnectionProperties? = nil,
         localDomainInfo: DomainInformationContainer,
         remoteDomainInfo: DomainInformationContainer,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOutboundConnectionResponse {
         let input = CreateOutboundConnectionRequest(
             connectionAlias: connectionAlias, 
@@ -745,7 +745,7 @@ public struct OpenSearch: AWSService {
     /// Creates a package for use with Amazon OpenSearch Service domains. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func createPackage(_ input: CreatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackageResponse {
+    public func createPackage(_ input: CreatePackageRequest, logger: Logger = .current) async throws -> CreatePackageResponse {
         try await self.client.execute(
             operation: "CreatePackage", 
             path: "/2021-01-01/packages", 
@@ -777,7 +777,7 @@ public struct OpenSearch: AWSService {
         packageSource: PackageSource,
         packageType: PackageType,
         packageVendingOptions: PackageVendingOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackageResponse {
         let input = CreatePackageRequest(
             engineVersion: engineVersion, 
@@ -795,7 +795,7 @@ public struct OpenSearch: AWSService {
     /// Creates an Amazon OpenSearch Service-managed VPC endpoint.
     @Sendable
     @inlinable
-    public func createVpcEndpoint(_ input: CreateVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcEndpointResponse {
+    public func createVpcEndpoint(_ input: CreateVpcEndpointRequest, logger: Logger = .current) async throws -> CreateVpcEndpointResponse {
         try await self.client.execute(
             operation: "CreateVpcEndpoint", 
             path: "/2021-01-01/opensearch/vpcEndpoints", 
@@ -817,7 +817,7 @@ public struct OpenSearch: AWSService {
         clientToken: String? = nil,
         domainArn: String,
         vpcOptions: VPCOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcEndpointResponse {
         let input = CreateVpcEndpointRequest(
             clientToken: clientToken, 
@@ -830,7 +830,7 @@ public struct OpenSearch: AWSService {
     /// Deletes a specified OpenSearch application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/2021-01-01/opensearch/application/{id}", 
@@ -848,7 +848,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deleteApplication(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             id: id
@@ -859,7 +859,7 @@ public struct OpenSearch: AWSService {
     /// Deletes a direct-query data source. For more information, see Deleting an Amazon OpenSearch Service data source with Amazon S3.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceResponse {
+    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = .current) async throws -> DeleteDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", 
@@ -879,7 +879,7 @@ public struct OpenSearch: AWSService {
     public func deleteDataSource(
         domainName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceResponse {
         let input = DeleteDataSourceRequest(
             domainName: domainName, 
@@ -891,7 +891,7 @@ public struct OpenSearch: AWSService {
     ///  Deletes a previously configured direct query data source from Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func deleteDirectQueryDataSource(_ input: DeleteDirectQueryDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDirectQueryDataSource(_ input: DeleteDirectQueryDataSourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDirectQueryDataSource", 
             path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", 
@@ -909,7 +909,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deleteDirectQueryDataSource(
         dataSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDirectQueryDataSourceRequest(
             dataSourceName: dataSourceName
@@ -920,7 +920,7 @@ public struct OpenSearch: AWSService {
     /// Deletes an Amazon OpenSearch Service domain and all of its data. You can't recover a domain after you delete it.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResponse {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResponse {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/2021-01-01/opensearch/domain/{DomainName}", 
@@ -938,7 +938,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deleteDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResponse {
         let input = DeleteDomainRequest(
             domainName: domainName
@@ -949,7 +949,7 @@ public struct OpenSearch: AWSService {
     /// Allows the destination Amazon OpenSearch Service domain owner to delete an existing inbound cross-cluster search connection. For more information, see Cross-cluster search for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func deleteInboundConnection(_ input: DeleteInboundConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInboundConnectionResponse {
+    public func deleteInboundConnection(_ input: DeleteInboundConnectionRequest, logger: Logger = .current) async throws -> DeleteInboundConnectionResponse {
         try await self.client.execute(
             operation: "DeleteInboundConnection", 
             path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}", 
@@ -967,7 +967,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deleteInboundConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInboundConnectionResponse {
         let input = DeleteInboundConnectionRequest(
             connectionId: connectionId
@@ -978,7 +978,7 @@ public struct OpenSearch: AWSService {
     /// Deletes an OpenSearch index. This operation permanently removes the index and cannot be undone.
     @Sendable
     @inlinable
-    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexResponse {
+    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = .current) async throws -> DeleteIndexResponse {
         try await self.client.execute(
             operation: "DeleteIndex", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", 
@@ -998,7 +998,7 @@ public struct OpenSearch: AWSService {
     public func deleteIndex(
         domainName: String,
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexResponse {
         let input = DeleteIndexRequest(
             domainName: domainName, 
@@ -1010,7 +1010,7 @@ public struct OpenSearch: AWSService {
     /// Allows the source Amazon OpenSearch Service domain owner to delete an existing outbound cross-cluster search connection. For more information, see Cross-cluster search for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func deleteOutboundConnection(_ input: DeleteOutboundConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOutboundConnectionResponse {
+    public func deleteOutboundConnection(_ input: DeleteOutboundConnectionRequest, logger: Logger = .current) async throws -> DeleteOutboundConnectionResponse {
         try await self.client.execute(
             operation: "DeleteOutboundConnection", 
             path: "/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}", 
@@ -1028,7 +1028,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deleteOutboundConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOutboundConnectionResponse {
         let input = DeleteOutboundConnectionRequest(
             connectionId: connectionId
@@ -1039,7 +1039,7 @@ public struct OpenSearch: AWSService {
     /// Deletes an Amazon OpenSearch Service package. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageResponse {
+    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = .current) async throws -> DeletePackageResponse {
         try await self.client.execute(
             operation: "DeletePackage", 
             path: "/2021-01-01/packages/{PackageID}", 
@@ -1057,7 +1057,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deletePackage(
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageResponse {
         let input = DeletePackageRequest(
             packageID: packageID
@@ -1068,7 +1068,7 @@ public struct OpenSearch: AWSService {
     /// Deletes an Amazon OpenSearch Service-managed interface VPC endpoint.
     @Sendable
     @inlinable
-    public func deleteVpcEndpoint(_ input: DeleteVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcEndpointResponse {
+    public func deleteVpcEndpoint(_ input: DeleteVpcEndpointRequest, logger: Logger = .current) async throws -> DeleteVpcEndpointResponse {
         try await self.client.execute(
             operation: "DeleteVpcEndpoint", 
             path: "/2021-01-01/opensearch/vpcEndpoints/{VpcEndpointId}", 
@@ -1086,7 +1086,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func deleteVpcEndpoint(
         vpcEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcEndpointResponse {
         let input = DeleteVpcEndpointRequest(
             vpcEndpointId: vpcEndpointId
@@ -1097,7 +1097,7 @@ public struct OpenSearch: AWSService {
     /// Deregisters a capability from an OpenSearch UI application. This operation removes the capability and its associated configuration.
     @Sendable
     @inlinable
-    public func deregisterCapability(_ input: DeregisterCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterCapabilityResponse {
+    public func deregisterCapability(_ input: DeregisterCapabilityRequest, logger: Logger = .current) async throws -> DeregisterCapabilityResponse {
         try await self.client.execute(
             operation: "DeregisterCapability", 
             path: "/2021-01-01/opensearch/application/{applicationId}/capability/deregister/{capabilityName}", 
@@ -1117,7 +1117,7 @@ public struct OpenSearch: AWSService {
     public func deregisterCapability(
         applicationId: String,
         capabilityName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterCapabilityResponse {
         let input = DeregisterCapabilityRequest(
             applicationId: applicationId, 
@@ -1129,7 +1129,7 @@ public struct OpenSearch: AWSService {
     /// Returns the current status and details of a specific data source attachment for an OpenSearch application. Throws a ResourceNotFoundException if no attachment record exists for the specified application and data source combination.
     @Sendable
     @inlinable
-    public func describeDataSourceAttachment(_ input: DescribeDataSourceAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSourceAttachmentResponse {
+    public func describeDataSourceAttachment(_ input: DescribeDataSourceAttachmentRequest, logger: Logger = .current) async throws -> DescribeDataSourceAttachmentResponse {
         try await self.client.execute(
             operation: "DescribeDataSourceAttachment", 
             path: "/2021-01-01/opensearch/application/{id}/describeDataSourceAttachment", 
@@ -1149,7 +1149,7 @@ public struct OpenSearch: AWSService {
     public func describeDataSourceAttachment(
         dataSourceArn: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSourceAttachmentResponse {
         let input = DescribeDataSourceAttachmentRequest(
             dataSourceArn: dataSourceArn, 
@@ -1161,7 +1161,7 @@ public struct OpenSearch: AWSService {
     /// Describes the domain configuration for the specified Amazon OpenSearch Service domain, including the domain ID, domain service endpoint, and domain ARN.
     @Sendable
     @inlinable
-    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainResponse {
+    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = .current) async throws -> DescribeDomainResponse {
         try await self.client.execute(
             operation: "DescribeDomain", 
             path: "/2021-01-01/opensearch/domain/{DomainName}", 
@@ -1179,7 +1179,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func describeDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainResponse {
         let input = DescribeDomainRequest(
             domainName: domainName
@@ -1190,7 +1190,7 @@ public struct OpenSearch: AWSService {
     /// Returns the list of optimizations that Auto-Tune has made to an Amazon OpenSearch Service domain. For more information, see Auto-Tune for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describeDomainAutoTunes(_ input: DescribeDomainAutoTunesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainAutoTunesResponse {
+    public func describeDomainAutoTunes(_ input: DescribeDomainAutoTunesRequest, logger: Logger = .current) async throws -> DescribeDomainAutoTunesResponse {
         try await self.client.execute(
             operation: "DescribeDomainAutoTunes", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/autoTunes", 
@@ -1212,7 +1212,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainAutoTunesResponse {
         let input = DescribeDomainAutoTunesRequest(
             domainName: domainName, 
@@ -1225,7 +1225,7 @@ public struct OpenSearch: AWSService {
     /// Returns information about the current blue/green deployment happening on an Amazon OpenSearch Service domain. For more information, see Making configuration changes in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describeDomainChangeProgress(_ input: DescribeDomainChangeProgressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainChangeProgressResponse {
+    public func describeDomainChangeProgress(_ input: DescribeDomainChangeProgressRequest, logger: Logger = .current) async throws -> DescribeDomainChangeProgressResponse {
         try await self.client.execute(
             operation: "DescribeDomainChangeProgress", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/progress", 
@@ -1245,7 +1245,7 @@ public struct OpenSearch: AWSService {
     public func describeDomainChangeProgress(
         changeId: String? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainChangeProgressResponse {
         let input = DescribeDomainChangeProgressRequest(
             changeId: changeId, 
@@ -1257,7 +1257,7 @@ public struct OpenSearch: AWSService {
     /// Returns the configuration of an Amazon OpenSearch Service domain.
     @Sendable
     @inlinable
-    public func describeDomainConfig(_ input: DescribeDomainConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainConfigResponse {
+    public func describeDomainConfig(_ input: DescribeDomainConfigRequest, logger: Logger = .current) async throws -> DescribeDomainConfigResponse {
         try await self.client.execute(
             operation: "DescribeDomainConfig", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/config", 
@@ -1275,7 +1275,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func describeDomainConfig(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainConfigResponse {
         let input = DescribeDomainConfigRequest(
             domainName: domainName
@@ -1286,7 +1286,7 @@ public struct OpenSearch: AWSService {
     /// Returns information about domain and node health, the standby Availability Zone, number of nodes per Availability Zone, and shard count per node.
     @Sendable
     @inlinable
-    public func describeDomainHealth(_ input: DescribeDomainHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainHealthResponse {
+    public func describeDomainHealth(_ input: DescribeDomainHealthRequest, logger: Logger = .current) async throws -> DescribeDomainHealthResponse {
         try await self.client.execute(
             operation: "DescribeDomainHealth", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/health", 
@@ -1304,7 +1304,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func describeDomainHealth(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainHealthResponse {
         let input = DescribeDomainHealthRequest(
             domainName: domainName
@@ -1315,7 +1315,7 @@ public struct OpenSearch: AWSService {
     /// Returns information about domain and nodes, including data nodes, master nodes, ultrawarm nodes, Availability Zone(s), standby nodes, node configurations, and node states.
     @Sendable
     @inlinable
-    public func describeDomainNodes(_ input: DescribeDomainNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainNodesResponse {
+    public func describeDomainNodes(_ input: DescribeDomainNodesRequest, logger: Logger = .current) async throws -> DescribeDomainNodesResponse {
         try await self.client.execute(
             operation: "DescribeDomainNodes", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/nodes", 
@@ -1333,7 +1333,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func describeDomainNodes(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainNodesResponse {
         let input = DescribeDomainNodesRequest(
             domainName: domainName
@@ -1344,7 +1344,7 @@ public struct OpenSearch: AWSService {
     /// Returns domain configuration information about the specified Amazon OpenSearch Service domains.
     @Sendable
     @inlinable
-    public func describeDomains(_ input: DescribeDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainsResponse {
+    public func describeDomains(_ input: DescribeDomainsRequest, logger: Logger = .current) async throws -> DescribeDomainsResponse {
         try await self.client.execute(
             operation: "DescribeDomains", 
             path: "/2021-01-01/opensearch/domain-info", 
@@ -1362,7 +1362,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func describeDomains(
         domainNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainsResponse {
         let input = DescribeDomainsRequest(
             domainNames: domainNames
@@ -1373,7 +1373,7 @@ public struct OpenSearch: AWSService {
     /// Describes the progress of a pre-update dry run analysis on an Amazon OpenSearch Service domain. For more information, see Determining whether a change will cause a blue/green deployment.
     @Sendable
     @inlinable
-    public func describeDryRunProgress(_ input: DescribeDryRunProgressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDryRunProgressResponse {
+    public func describeDryRunProgress(_ input: DescribeDryRunProgressRequest, logger: Logger = .current) async throws -> DescribeDryRunProgressResponse {
         try await self.client.execute(
             operation: "DescribeDryRunProgress", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/dryRun", 
@@ -1395,7 +1395,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         dryRunId: String? = nil,
         loadDryRunConfig: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDryRunProgressResponse {
         let input = DescribeDryRunProgressRequest(
             domainName: domainName, 
@@ -1408,7 +1408,7 @@ public struct OpenSearch: AWSService {
     /// Lists all the inbound cross-cluster search connections for a destination (remote) Amazon OpenSearch Service domain. For more information, see Cross-cluster search for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describeInboundConnections(_ input: DescribeInboundConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInboundConnectionsResponse {
+    public func describeInboundConnections(_ input: DescribeInboundConnectionsRequest, logger: Logger = .current) async throws -> DescribeInboundConnectionsResponse {
         try await self.client.execute(
             operation: "DescribeInboundConnections", 
             path: "/2021-01-01/opensearch/cc/inboundConnection/search", 
@@ -1430,7 +1430,7 @@ public struct OpenSearch: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInboundConnectionsResponse {
         let input = DescribeInboundConnectionsRequest(
             filters: filters, 
@@ -1443,7 +1443,7 @@ public struct OpenSearch: AWSService {
     /// Describes the details of an existing insight for an Amazon OpenSearch Service domain. Returns detailed fields associated with the specified insight, such as text descriptions and metric data.
     @Sendable
     @inlinable
-    public func describeInsightDetails(_ input: DescribeInsightDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInsightDetailsResponse {
+    public func describeInsightDetails(_ input: DescribeInsightDetailsRequest, logger: Logger = .current) async throws -> DescribeInsightDetailsResponse {
         try await self.client.execute(
             operation: "DescribeInsightDetails", 
             path: "/2021-01-01/opensearch/insight-details", 
@@ -1465,7 +1465,7 @@ public struct OpenSearch: AWSService {
         entity: InsightEntity,
         insightId: String,
         showHtmlContent: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInsightDetailsResponse {
         let input = DescribeInsightDetailsRequest(
             entity: entity, 
@@ -1478,7 +1478,7 @@ public struct OpenSearch: AWSService {
     /// Describes the instance count, storage, and master node limits for a given OpenSearch or Elasticsearch version and instance type.
     @Sendable
     @inlinable
-    public func describeInstanceTypeLimits(_ input: DescribeInstanceTypeLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstanceTypeLimitsResponse {
+    public func describeInstanceTypeLimits(_ input: DescribeInstanceTypeLimitsRequest, logger: Logger = .current) async throws -> DescribeInstanceTypeLimitsResponse {
         try await self.client.execute(
             operation: "DescribeInstanceTypeLimits", 
             path: "/2021-01-01/opensearch/instanceTypeLimits/{EngineVersion}/{InstanceType}", 
@@ -1500,7 +1500,7 @@ public struct OpenSearch: AWSService {
         domainName: String? = nil,
         engineVersion: String,
         instanceType: OpenSearchPartitionInstanceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstanceTypeLimitsResponse {
         let input = DescribeInstanceTypeLimitsRequest(
             domainName: domainName, 
@@ -1513,7 +1513,7 @@ public struct OpenSearch: AWSService {
     /// Lists all the outbound cross-cluster connections for a local (source) Amazon OpenSearch Service domain. For more information, see Cross-cluster search for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describeOutboundConnections(_ input: DescribeOutboundConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOutboundConnectionsResponse {
+    public func describeOutboundConnections(_ input: DescribeOutboundConnectionsRequest, logger: Logger = .current) async throws -> DescribeOutboundConnectionsResponse {
         try await self.client.execute(
             operation: "DescribeOutboundConnections", 
             path: "/2021-01-01/opensearch/cc/outboundConnection/search", 
@@ -1535,7 +1535,7 @@ public struct OpenSearch: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOutboundConnectionsResponse {
         let input = DescribeOutboundConnectionsRequest(
             filters: filters, 
@@ -1548,7 +1548,7 @@ public struct OpenSearch: AWSService {
     /// Describes all packages available to OpenSearch Service. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describePackages(_ input: DescribePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackagesResponse {
+    public func describePackages(_ input: DescribePackagesRequest, logger: Logger = .current) async throws -> DescribePackagesResponse {
         try await self.client.execute(
             operation: "DescribePackages", 
             path: "/2021-01-01/packages/describe", 
@@ -1570,7 +1570,7 @@ public struct OpenSearch: AWSService {
         filters: [DescribePackagesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackagesResponse {
         let input = DescribePackagesRequest(
             filters: filters, 
@@ -1583,7 +1583,7 @@ public struct OpenSearch: AWSService {
     /// Describes the available Amazon OpenSearch Service Reserved Instance offerings for a given Region. For more information, see Reserved Instances in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describeReservedInstanceOfferings(_ input: DescribeReservedInstanceOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedInstanceOfferingsResponse {
+    public func describeReservedInstanceOfferings(_ input: DescribeReservedInstanceOfferingsRequest, logger: Logger = .current) async throws -> DescribeReservedInstanceOfferingsResponse {
         try await self.client.execute(
             operation: "DescribeReservedInstanceOfferings", 
             path: "/2021-01-01/opensearch/reservedInstanceOfferings", 
@@ -1605,7 +1605,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reservedInstanceOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedInstanceOfferingsResponse {
         let input = DescribeReservedInstanceOfferingsRequest(
             maxResults: maxResults, 
@@ -1618,7 +1618,7 @@ public struct OpenSearch: AWSService {
     /// Describes the Amazon OpenSearch Service instances that you have reserved in a given Region. For more information, see Reserved Instances in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func describeReservedInstances(_ input: DescribeReservedInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedInstancesResponse {
+    public func describeReservedInstances(_ input: DescribeReservedInstancesRequest, logger: Logger = .current) async throws -> DescribeReservedInstancesResponse {
         try await self.client.execute(
             operation: "DescribeReservedInstances", 
             path: "/2021-01-01/opensearch/reservedInstances", 
@@ -1640,7 +1640,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reservedInstanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedInstancesResponse {
         let input = DescribeReservedInstancesRequest(
             maxResults: maxResults, 
@@ -1653,7 +1653,7 @@ public struct OpenSearch: AWSService {
     /// Describes one or more Amazon OpenSearch Service-managed VPC endpoints.
     @Sendable
     @inlinable
-    public func describeVpcEndpoints(_ input: DescribeVpcEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVpcEndpointsResponse {
+    public func describeVpcEndpoints(_ input: DescribeVpcEndpointsRequest, logger: Logger = .current) async throws -> DescribeVpcEndpointsResponse {
         try await self.client.execute(
             operation: "DescribeVpcEndpoints", 
             path: "/2021-01-01/opensearch/vpcEndpoints/describe", 
@@ -1671,7 +1671,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func describeVpcEndpoints(
         vpcEndpointIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVpcEndpointsResponse {
         let input = DescribeVpcEndpointsRequest(
             vpcEndpointIds: vpcEndpointIds
@@ -1682,7 +1682,7 @@ public struct OpenSearch: AWSService {
     /// Removes a data source from an OpenSearch application. The application must be in the ACTIVE state. This operation removes the data source saved object from the application and deletes the attachment record. Throws a ConflictException if the specified data source has a PENDING attachment, and a ResourceNotFoundException if the data source is not currently attached to the application.
     @Sendable
     @inlinable
-    public func detachDataSource(_ input: DetachDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachDataSourceResponse {
+    public func detachDataSource(_ input: DetachDataSourceRequest, logger: Logger = .current) async throws -> DetachDataSourceResponse {
         try await self.client.execute(
             operation: "DetachDataSource", 
             path: "/2021-01-01/opensearch/application/{id}/detachDataSource", 
@@ -1702,7 +1702,7 @@ public struct OpenSearch: AWSService {
     public func detachDataSource(
         dataSourceArn: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachDataSourceResponse {
         let input = DetachDataSourceRequest(
             dataSourceArn: dataSourceArn, 
@@ -1714,7 +1714,7 @@ public struct OpenSearch: AWSService {
     /// Removes a package from the specified Amazon OpenSearch Service domain. The package can't be in use with any OpenSearch index for the dissociation to succeed. The package is still available in OpenSearch Service for association later. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func dissociatePackage(_ input: DissociatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DissociatePackageResponse {
+    public func dissociatePackage(_ input: DissociatePackageRequest, logger: Logger = .current) async throws -> DissociatePackageResponse {
         try await self.client.execute(
             operation: "DissociatePackage", 
             path: "/2021-01-01/packages/dissociate/{PackageID}/{DomainName}", 
@@ -1734,7 +1734,7 @@ public struct OpenSearch: AWSService {
     public func dissociatePackage(
         domainName: String,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DissociatePackageResponse {
         let input = DissociatePackageRequest(
             domainName: domainName, 
@@ -1746,7 +1746,7 @@ public struct OpenSearch: AWSService {
     /// Dissociates multiple packages from a domain simultaneously.
     @Sendable
     @inlinable
-    public func dissociatePackages(_ input: DissociatePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DissociatePackagesResponse {
+    public func dissociatePackages(_ input: DissociatePackagesRequest, logger: Logger = .current) async throws -> DissociatePackagesResponse {
         try await self.client.execute(
             operation: "DissociatePackages", 
             path: "/2021-01-01/packages/dissociateMultiple", 
@@ -1766,7 +1766,7 @@ public struct OpenSearch: AWSService {
     public func dissociatePackages(
         domainName: String,
         packageList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DissociatePackagesResponse {
         let input = DissociatePackagesRequest(
             domainName: domainName, 
@@ -1778,7 +1778,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves the configuration and status of an existing OpenSearch application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/2021-01-01/opensearch/application/{id}", 
@@ -1796,7 +1796,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func getApplication(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             id: id
@@ -1807,7 +1807,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves information about a registered capability for an OpenSearch UI application, including its configuration and current status.
     @Sendable
     @inlinable
-    public func getCapability(_ input: GetCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapabilityResponse {
+    public func getCapability(_ input: GetCapabilityRequest, logger: Logger = .current) async throws -> GetCapabilityResponse {
         try await self.client.execute(
             operation: "GetCapability", 
             path: "/2021-01-01/opensearch/application/{applicationId}/capability/{capabilityName}", 
@@ -1827,7 +1827,7 @@ public struct OpenSearch: AWSService {
     public func getCapability(
         applicationId: String,
         capabilityName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapabilityResponse {
         let input = GetCapabilityRequest(
             applicationId: applicationId, 
@@ -1839,7 +1839,7 @@ public struct OpenSearch: AWSService {
     /// Returns a map of OpenSearch or Elasticsearch versions and the versions you can upgrade them to.
     @Sendable
     @inlinable
-    public func getCompatibleVersions(_ input: GetCompatibleVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCompatibleVersionsResponse {
+    public func getCompatibleVersions(_ input: GetCompatibleVersionsRequest, logger: Logger = .current) async throws -> GetCompatibleVersionsResponse {
         try await self.client.execute(
             operation: "GetCompatibleVersions", 
             path: "/2021-01-01/opensearch/compatibleVersions", 
@@ -1857,7 +1857,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func getCompatibleVersions(
         domainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCompatibleVersionsResponse {
         let input = GetCompatibleVersionsRequest(
             domainName: domainName
@@ -1868,7 +1868,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves information about a direct query data source.
     @Sendable
     @inlinable
-    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceResponse {
+    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = .current) async throws -> GetDataSourceResponse {
         try await self.client.execute(
             operation: "GetDataSource", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", 
@@ -1888,7 +1888,7 @@ public struct OpenSearch: AWSService {
     public func getDataSource(
         domainName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceResponse {
         let input = GetDataSourceRequest(
             domainName: domainName, 
@@ -1900,7 +1900,7 @@ public struct OpenSearch: AWSService {
     /// Gets the ARN of the current default application. If the default application isn't set, the operation returns a resource not found error.
     @Sendable
     @inlinable
-    public func getDefaultApplicationSetting(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDefaultApplicationSettingResponse {
+    public func getDefaultApplicationSetting(logger: Logger = .current) async throws -> GetDefaultApplicationSettingResponse {
         try await self.client.execute(
             operation: "GetDefaultApplicationSetting", 
             path: "/2021-01-01/opensearch/defaultApplicationSetting", 
@@ -1913,7 +1913,7 @@ public struct OpenSearch: AWSService {
     ///  Returns detailed configuration information for a specific direct query data source in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func getDirectQueryDataSource(_ input: GetDirectQueryDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDirectQueryDataSourceResponse {
+    public func getDirectQueryDataSource(_ input: GetDirectQueryDataSourceRequest, logger: Logger = .current) async throws -> GetDirectQueryDataSourceResponse {
         try await self.client.execute(
             operation: "GetDirectQueryDataSource", 
             path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", 
@@ -1931,7 +1931,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func getDirectQueryDataSource(
         dataSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDirectQueryDataSourceResponse {
         let input = GetDirectQueryDataSourceRequest(
             dataSourceName: dataSourceName
@@ -1942,7 +1942,7 @@ public struct OpenSearch: AWSService {
     /// The status of the maintenance action.
     @Sendable
     @inlinable
-    public func getDomainMaintenanceStatus(_ input: GetDomainMaintenanceStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainMaintenanceStatusResponse {
+    public func getDomainMaintenanceStatus(_ input: GetDomainMaintenanceStatusRequest, logger: Logger = .current) async throws -> GetDomainMaintenanceStatusResponse {
         try await self.client.execute(
             operation: "GetDomainMaintenanceStatus", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance", 
@@ -1962,7 +1962,7 @@ public struct OpenSearch: AWSService {
     public func getDomainMaintenanceStatus(
         domainName: String,
         maintenanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainMaintenanceStatusResponse {
         let input = GetDomainMaintenanceStatusRequest(
             domainName: domainName, 
@@ -1974,7 +1974,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves information about an OpenSearch index including its schema and semantic enrichment configuration. Use this operation to view the current index structure and semantic search settings.
     @Sendable
     @inlinable
-    public func getIndex(_ input: GetIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexResponse {
+    public func getIndex(_ input: GetIndexRequest, logger: Logger = .current) async throws -> GetIndexResponse {
         try await self.client.execute(
             operation: "GetIndex", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", 
@@ -1994,7 +1994,7 @@ public struct OpenSearch: AWSService {
     public func getIndex(
         domainName: String,
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIndexResponse {
         let input = GetIndexRequest(
             domainName: domainName, 
@@ -2006,7 +2006,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves the current status and progress of a migration job, including the number of exported and imported objects and error details if the migration failed.
     @Sendable
     @inlinable
-    public func getMigration(_ input: GetMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMigrationResponse {
+    public func getMigration(_ input: GetMigrationRequest, logger: Logger = .current) async throws -> GetMigrationResponse {
         try await self.client.execute(
             operation: "GetMigration", 
             path: "/2021-01-01/opensearch/app-migrations/{migrationId}", 
@@ -2024,7 +2024,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func getMigration(
         migrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMigrationResponse {
         let input = GetMigrationRequest(
             migrationId: migrationId
@@ -2035,7 +2035,7 @@ public struct OpenSearch: AWSService {
     /// Returns a list of Amazon OpenSearch Service package versions, along with their creation time, commit message, and plugin properties (if the package is a zip plugin package). For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func getPackageVersionHistory(_ input: GetPackageVersionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageVersionHistoryResponse {
+    public func getPackageVersionHistory(_ input: GetPackageVersionHistoryRequest, logger: Logger = .current) async throws -> GetPackageVersionHistoryResponse {
         try await self.client.execute(
             operation: "GetPackageVersionHistory", 
             path: "/2021-01-01/packages/{PackageID}/history", 
@@ -2057,7 +2057,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPackageVersionHistoryResponse {
         let input = GetPackageVersionHistoryRequest(
             maxResults: maxResults, 
@@ -2070,7 +2070,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves the complete history of the last 10 upgrades performed on an Amazon OpenSearch Service domain.
     @Sendable
     @inlinable
-    public func getUpgradeHistory(_ input: GetUpgradeHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUpgradeHistoryResponse {
+    public func getUpgradeHistory(_ input: GetUpgradeHistoryRequest, logger: Logger = .current) async throws -> GetUpgradeHistoryResponse {
         try await self.client.execute(
             operation: "GetUpgradeHistory", 
             path: "/2021-01-01/opensearch/upgradeDomain/{DomainName}/history", 
@@ -2092,7 +2092,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUpgradeHistoryResponse {
         let input = GetUpgradeHistoryRequest(
             domainName: domainName, 
@@ -2105,7 +2105,7 @@ public struct OpenSearch: AWSService {
     /// Returns the most recent status of the last upgrade or upgrade eligibility check performed on an Amazon OpenSearch Service domain.
     @Sendable
     @inlinable
-    public func getUpgradeStatus(_ input: GetUpgradeStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUpgradeStatusResponse {
+    public func getUpgradeStatus(_ input: GetUpgradeStatusRequest, logger: Logger = .current) async throws -> GetUpgradeStatusResponse {
         try await self.client.execute(
             operation: "GetUpgradeStatus", 
             path: "/2021-01-01/opensearch/upgradeDomain/{DomainName}/status", 
@@ -2123,7 +2123,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func getUpgradeStatus(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUpgradeStatusResponse {
         let input = GetUpgradeStatusRequest(
             domainName: domainName
@@ -2134,7 +2134,7 @@ public struct OpenSearch: AWSService {
     /// Submits feedback for an existing insight in an Amazon OpenSearch Service domain. Allows users to provide a thumbs up or thumbs down rating and optional text feedback for a specific insight.
     @Sendable
     @inlinable
-    public func insightFeedback(_ input: InsightFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InsightFeedbackResponse {
+    public func insightFeedback(_ input: InsightFeedbackRequest, logger: Logger = .current) async throws -> InsightFeedbackResponse {
         try await self.client.execute(
             operation: "InsightFeedback", 
             path: "/2021-01-01/opensearch/insight-feedback", 
@@ -2158,7 +2158,7 @@ public struct OpenSearch: AWSService {
         feedbackText: String? = nil,
         insightId: String,
         thumbs: InsightFeedbackThumbs,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InsightFeedbackResponse {
         let input = InsightFeedbackRequest(
             entity: entity, 
@@ -2172,7 +2172,7 @@ public struct OpenSearch: AWSService {
     /// Lists all OpenSearch applications under your account.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/2021-01-01/opensearch/list-applications", 
@@ -2194,7 +2194,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         statuses: [ApplicationStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -2207,7 +2207,7 @@ public struct OpenSearch: AWSService {
     /// Returns a paginated list of all data source attachments for an OpenSearch application, including attachments in all states (PENDING, ATTACHED, and FAILED).
     @Sendable
     @inlinable
-    public func listDataSourceAttachments(_ input: ListDataSourceAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourceAttachmentsResponse {
+    public func listDataSourceAttachments(_ input: ListDataSourceAttachmentsRequest, logger: Logger = .current) async throws -> ListDataSourceAttachmentsResponse {
         try await self.client.execute(
             operation: "ListDataSourceAttachments", 
             path: "/2021-01-01/opensearch/application/{id}/listDataSourceAttachments", 
@@ -2229,7 +2229,7 @@ public struct OpenSearch: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourceAttachmentsResponse {
         let input = ListDataSourceAttachmentsRequest(
             id: id, 
@@ -2242,7 +2242,7 @@ public struct OpenSearch: AWSService {
     /// Lists direct-query data sources for a specific domain. For more information, see For more information, see Working with Amazon OpenSearch Service direct queries with Amazon S3.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesResponse {
+    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = .current) async throws -> ListDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource", 
@@ -2260,7 +2260,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func listDataSources(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesResponse {
         let input = ListDataSourcesRequest(
             domainName: domainName
@@ -2271,7 +2271,7 @@ public struct OpenSearch: AWSService {
     ///  Lists an inventory of all the direct query data sources that you have configured within Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func listDirectQueryDataSources(_ input: ListDirectQueryDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDirectQueryDataSourcesResponse {
+    public func listDirectQueryDataSources(_ input: ListDirectQueryDataSourcesRequest, logger: Logger = .current) async throws -> ListDirectQueryDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDirectQueryDataSources", 
             path: "/2021-01-01/opensearch/directQueryDataSource", 
@@ -2289,7 +2289,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func listDirectQueryDataSources(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDirectQueryDataSourcesResponse {
         let input = ListDirectQueryDataSourcesRequest(
             nextToken: nextToken
@@ -2300,7 +2300,7 @@ public struct OpenSearch: AWSService {
     /// A list of maintenance actions for the domain.
     @Sendable
     @inlinable
-    public func listDomainMaintenances(_ input: ListDomainMaintenancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainMaintenancesResponse {
+    public func listDomainMaintenances(_ input: ListDomainMaintenancesRequest, logger: Logger = .current) async throws -> ListDomainMaintenancesResponse {
         try await self.client.execute(
             operation: "ListDomainMaintenances", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenances", 
@@ -2326,7 +2326,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: MaintenanceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainMaintenancesResponse {
         let input = ListDomainMaintenancesRequest(
             action: action, 
@@ -2341,7 +2341,7 @@ public struct OpenSearch: AWSService {
     /// Returns the names of all Amazon OpenSearch Service domains owned by the current user in the active Region.
     @Sendable
     @inlinable
-    public func listDomainNames(_ input: ListDomainNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainNamesResponse {
+    public func listDomainNames(_ input: ListDomainNamesRequest, logger: Logger = .current) async throws -> ListDomainNamesResponse {
         try await self.client.execute(
             operation: "ListDomainNames", 
             path: "/2021-01-01/domain", 
@@ -2359,7 +2359,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func listDomainNames(
         engineType: EngineType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainNamesResponse {
         let input = ListDomainNamesRequest(
             engineType: engineType
@@ -2370,7 +2370,7 @@ public struct OpenSearch: AWSService {
     /// Lists all Amazon OpenSearch Service domains associated with a given package. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func listDomainsForPackage(_ input: ListDomainsForPackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsForPackageResponse {
+    public func listDomainsForPackage(_ input: ListDomainsForPackageRequest, logger: Logger = .current) async throws -> ListDomainsForPackageResponse {
         try await self.client.execute(
             operation: "ListDomainsForPackage", 
             path: "/2021-01-01/packages/{PackageID}/domains", 
@@ -2392,7 +2392,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsForPackageResponse {
         let input = ListDomainsForPackageRequest(
             maxResults: maxResults, 
@@ -2405,7 +2405,7 @@ public struct OpenSearch: AWSService {
     /// Lists insights for an Amazon OpenSearch Service domain or Amazon Web Services account. Returns a paginated list of insights based on the specified entity, filters, time range, and sort order.
     @Sendable
     @inlinable
-    public func listInsights(_ input: ListInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInsightsResponse {
+    public func listInsights(_ input: ListInsightsRequest, logger: Logger = .current) async throws -> ListInsightsResponse {
         try await self.client.execute(
             operation: "ListInsights", 
             path: "/2021-01-01/opensearch/insights", 
@@ -2431,7 +2431,7 @@ public struct OpenSearch: AWSService {
         nextToken: String? = nil,
         sortOrder: InsightSortOrder? = nil,
         timeRange: InsightTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInsightsResponse {
         let input = ListInsightsRequest(
             entity: entity, 
@@ -2446,7 +2446,7 @@ public struct OpenSearch: AWSService {
     /// Lists all instance types and available features for a given OpenSearch or Elasticsearch version.
     @Sendable
     @inlinable
-    public func listInstanceTypeDetails(_ input: ListInstanceTypeDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceTypeDetailsResponse {
+    public func listInstanceTypeDetails(_ input: ListInstanceTypeDetailsRequest, logger: Logger = .current) async throws -> ListInstanceTypeDetailsResponse {
         try await self.client.execute(
             operation: "ListInstanceTypeDetails", 
             path: "/2021-01-01/opensearch/instanceTypeDetails/{EngineVersion}", 
@@ -2474,7 +2474,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         retrieveAZs: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceTypeDetailsResponse {
         let input = ListInstanceTypeDetailsRequest(
             domainName: domainName, 
@@ -2490,7 +2490,7 @@ public struct OpenSearch: AWSService {
     /// Lists migration jobs for an Amazon OpenSearch Service application. You can filter results by migration status. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listMigrations(_ input: ListMigrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMigrationsResponse {
+    public func listMigrations(_ input: ListMigrationsRequest, logger: Logger = .current) async throws -> ListMigrationsResponse {
         try await self.client.execute(
             operation: "ListMigrations", 
             path: "/2021-01-01/opensearch/app-migrations", 
@@ -2514,7 +2514,7 @@ public struct OpenSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMigrationsResponse {
         let input = ListMigrationsRequest(
             applicationId: applicationId, 
@@ -2528,7 +2528,7 @@ public struct OpenSearch: AWSService {
     /// Lists all packages associated with an Amazon OpenSearch Service domain. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func listPackagesForDomain(_ input: ListPackagesForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackagesForDomainResponse {
+    public func listPackagesForDomain(_ input: ListPackagesForDomainRequest, logger: Logger = .current) async throws -> ListPackagesForDomainResponse {
         try await self.client.execute(
             operation: "ListPackagesForDomain", 
             path: "/2021-01-01/domain/{DomainName}/packages", 
@@ -2550,7 +2550,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackagesForDomainResponse {
         let input = ListPackagesForDomainRequest(
             domainName: domainName, 
@@ -2563,7 +2563,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves a list of configuration changes that are scheduled for a domain. These changes can be service software updates or blue/green Auto-Tune enhancements.
     @Sendable
     @inlinable
-    public func listScheduledActions(_ input: ListScheduledActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduledActionsResponse {
+    public func listScheduledActions(_ input: ListScheduledActionsRequest, logger: Logger = .current) async throws -> ListScheduledActionsResponse {
         try await self.client.execute(
             operation: "ListScheduledActions", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/scheduledActions", 
@@ -2585,7 +2585,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduledActionsResponse {
         let input = ListScheduledActionsRequest(
             domainName: domainName, 
@@ -2598,7 +2598,7 @@ public struct OpenSearch: AWSService {
     /// Returns all resource tags for an Amazon OpenSearch Service domain, data source, or application. For more information, see Tagging Amazon OpenSearch Service resources.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/2021-01-01/tags", 
@@ -2616,7 +2616,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func listTags(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             arn: arn
@@ -2627,7 +2627,7 @@ public struct OpenSearch: AWSService {
     /// Lists all versions of OpenSearch and Elasticsearch that Amazon OpenSearch Service supports.
     @Sendable
     @inlinable
-    public func listVersions(_ input: ListVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVersionsResponse {
+    public func listVersions(_ input: ListVersionsRequest, logger: Logger = .current) async throws -> ListVersionsResponse {
         try await self.client.execute(
             operation: "ListVersions", 
             path: "/2021-01-01/opensearch/versions", 
@@ -2647,7 +2647,7 @@ public struct OpenSearch: AWSService {
     public func listVersions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVersionsResponse {
         let input = ListVersionsRequest(
             maxResults: maxResults, 
@@ -2659,7 +2659,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves information about each Amazon Web Services principal that is allowed to access a given Amazon OpenSearch Service domain through the use of an interface VPC endpoint.
     @Sendable
     @inlinable
-    public func listVpcEndpointAccess(_ input: ListVpcEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointAccessResponse {
+    public func listVpcEndpointAccess(_ input: ListVpcEndpointAccessRequest, logger: Logger = .current) async throws -> ListVpcEndpointAccessResponse {
         try await self.client.execute(
             operation: "ListVpcEndpointAccess", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/listVpcEndpointAccess", 
@@ -2679,7 +2679,7 @@ public struct OpenSearch: AWSService {
     public func listVpcEndpointAccess(
         domainName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointAccessResponse {
         let input = ListVpcEndpointAccessRequest(
             domainName: domainName, 
@@ -2691,7 +2691,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves all Amazon OpenSearch Service-managed VPC endpoints in the current Amazon Web Services account and Region.
     @Sendable
     @inlinable
-    public func listVpcEndpoints(_ input: ListVpcEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointsResponse {
+    public func listVpcEndpoints(_ input: ListVpcEndpointsRequest, logger: Logger = .current) async throws -> ListVpcEndpointsResponse {
         try await self.client.execute(
             operation: "ListVpcEndpoints", 
             path: "/2021-01-01/opensearch/vpcEndpoints", 
@@ -2709,7 +2709,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func listVpcEndpoints(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointsResponse {
         let input = ListVpcEndpointsRequest(
             nextToken: nextToken
@@ -2720,7 +2720,7 @@ public struct OpenSearch: AWSService {
     /// Retrieves all Amazon OpenSearch Service-managed VPC endpoints associated with a particular domain.
     @Sendable
     @inlinable
-    public func listVpcEndpointsForDomain(_ input: ListVpcEndpointsForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointsForDomainResponse {
+    public func listVpcEndpointsForDomain(_ input: ListVpcEndpointsForDomainRequest, logger: Logger = .current) async throws -> ListVpcEndpointsForDomainResponse {
         try await self.client.execute(
             operation: "ListVpcEndpointsForDomain", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/vpcEndpoints", 
@@ -2740,7 +2740,7 @@ public struct OpenSearch: AWSService {
     public func listVpcEndpointsForDomain(
         domainName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointsForDomainResponse {
         let input = ListVpcEndpointsForDomainRequest(
             domainName: domainName, 
@@ -2752,7 +2752,7 @@ public struct OpenSearch: AWSService {
     /// Allows you to purchase Amazon OpenSearch Service Reserved Instances.
     @Sendable
     @inlinable
-    public func purchaseReservedInstanceOffering(_ input: PurchaseReservedInstanceOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseReservedInstanceOfferingResponse {
+    public func purchaseReservedInstanceOffering(_ input: PurchaseReservedInstanceOfferingRequest, logger: Logger = .current) async throws -> PurchaseReservedInstanceOfferingResponse {
         try await self.client.execute(
             operation: "PurchaseReservedInstanceOffering", 
             path: "/2021-01-01/opensearch/purchaseReservedInstanceOffering", 
@@ -2774,7 +2774,7 @@ public struct OpenSearch: AWSService {
         instanceCount: Int? = nil,
         reservationName: String,
         reservedInstanceOfferingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseReservedInstanceOfferingResponse {
         let input = PurchaseReservedInstanceOfferingRequest(
             instanceCount: instanceCount, 
@@ -2787,7 +2787,7 @@ public struct OpenSearch: AWSService {
     /// Sets the default application to the application with the specified ARN. To remove the default application, use the GetDefaultApplicationSetting operation to get the current default and then call the PutDefaultApplicationSetting with the current applications ARN and the setAsDefault parameter set to false.
     @Sendable
     @inlinable
-    public func putDefaultApplicationSetting(_ input: PutDefaultApplicationSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDefaultApplicationSettingResponse {
+    public func putDefaultApplicationSetting(_ input: PutDefaultApplicationSettingRequest, logger: Logger = .current) async throws -> PutDefaultApplicationSettingResponse {
         try await self.client.execute(
             operation: "PutDefaultApplicationSetting", 
             path: "/2021-01-01/opensearch/defaultApplicationSetting", 
@@ -2807,7 +2807,7 @@ public struct OpenSearch: AWSService {
     public func putDefaultApplicationSetting(
         applicationArn: String,
         setAsDefault: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDefaultApplicationSettingResponse {
         let input = PutDefaultApplicationSettingRequest(
             applicationArn: applicationArn, 
@@ -2819,7 +2819,7 @@ public struct OpenSearch: AWSService {
     /// Registers a capability for an OpenSearch UI application. Use this operation to enable specific capabilities, such as AI features, for a given application. The capability configuration defines the type and settings of the capability to register. For more information about the AI features, see Agentic AI for OpenSearch UI.
     @Sendable
     @inlinable
-    public func registerCapability(_ input: RegisterCapabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterCapabilityResponse {
+    public func registerCapability(_ input: RegisterCapabilityRequest, logger: Logger = .current) async throws -> RegisterCapabilityResponse {
         try await self.client.execute(
             operation: "RegisterCapability", 
             path: "/2021-01-01/opensearch/application/{applicationId}/capability/register", 
@@ -2841,7 +2841,7 @@ public struct OpenSearch: AWSService {
         applicationId: String,
         capabilityConfig: CapabilityBaseRequestConfig,
         capabilityName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterCapabilityResponse {
         let input = RegisterCapabilityRequest(
             applicationId: applicationId, 
@@ -2854,7 +2854,7 @@ public struct OpenSearch: AWSService {
     /// Allows the remote Amazon OpenSearch Service domain owner to reject an inbound cross-cluster connection request.
     @Sendable
     @inlinable
-    public func rejectInboundConnection(_ input: RejectInboundConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectInboundConnectionResponse {
+    public func rejectInboundConnection(_ input: RejectInboundConnectionRequest, logger: Logger = .current) async throws -> RejectInboundConnectionResponse {
         try await self.client.execute(
             operation: "RejectInboundConnection", 
             path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject", 
@@ -2872,7 +2872,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func rejectInboundConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectInboundConnectionResponse {
         let input = RejectInboundConnectionRequest(
             connectionId: connectionId
@@ -2883,7 +2883,7 @@ public struct OpenSearch: AWSService {
     /// Removes the specified set of tags from an Amazon OpenSearch Service domain, data source, or application. For more information, see  Tagging Amazon OpenSearch Service resources.
     @Sendable
     @inlinable
-    public func removeTags(_ input: RemoveTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeTags(_ input: RemoveTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveTags", 
             path: "/2021-01-01/tags-removal", 
@@ -2903,7 +2903,7 @@ public struct OpenSearch: AWSService {
     public func removeTags(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveTagsRequest(
             arn: arn, 
@@ -2915,7 +2915,7 @@ public struct OpenSearch: AWSService {
     /// Revokes access to an Amazon OpenSearch Service domain that was provided through an interface VPC endpoint.
     @Sendable
     @inlinable
-    public func revokeVpcEndpointAccess(_ input: RevokeVpcEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeVpcEndpointAccessResponse {
+    public func revokeVpcEndpointAccess(_ input: RevokeVpcEndpointAccessRequest, logger: Logger = .current) async throws -> RevokeVpcEndpointAccessResponse {
         try await self.client.execute(
             operation: "RevokeVpcEndpointAccess", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/revokeVpcEndpointAccess", 
@@ -2939,7 +2939,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         service: AWSServicePrincipal? = nil,
         serviceOptions: ServiceOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeVpcEndpointAccessResponse {
         let input = RevokeVpcEndpointAccessRequest(
             account: account, 
@@ -2953,7 +2953,7 @@ public struct OpenSearch: AWSService {
     /// Rolls back a service software update for a domain to the previous version. For more information, see Service software updates in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func rollbackServiceSoftwareUpdate(_ input: RollbackServiceSoftwareUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RollbackServiceSoftwareUpdateResponse {
+    public func rollbackServiceSoftwareUpdate(_ input: RollbackServiceSoftwareUpdateRequest, logger: Logger = .current) async throws -> RollbackServiceSoftwareUpdateResponse {
         try await self.client.execute(
             operation: "RollbackServiceSoftwareUpdate", 
             path: "/2021-01-01/opensearch/serviceSoftwareUpdate/rollback", 
@@ -2971,7 +2971,7 @@ public struct OpenSearch: AWSService {
     @inlinable
     public func rollbackServiceSoftwareUpdate(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RollbackServiceSoftwareUpdateResponse {
         let input = RollbackServiceSoftwareUpdateRequest(
             domainName: domainName
@@ -2982,7 +2982,7 @@ public struct OpenSearch: AWSService {
     /// Starts the node maintenance process on the data node. These processes can include a node reboot, an Opensearch or Elasticsearch process restart, or a Dashboard or Kibana restart.
     @Sendable
     @inlinable
-    public func startDomainMaintenance(_ input: StartDomainMaintenanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDomainMaintenanceResponse {
+    public func startDomainMaintenance(_ input: StartDomainMaintenanceRequest, logger: Logger = .current) async throws -> StartDomainMaintenanceResponse {
         try await self.client.execute(
             operation: "StartDomainMaintenance", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance", 
@@ -3004,7 +3004,7 @@ public struct OpenSearch: AWSService {
         action: MaintenanceType,
         domainName: String,
         nodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDomainMaintenanceResponse {
         let input = StartDomainMaintenanceRequest(
             action: action, 
@@ -3017,7 +3017,7 @@ public struct OpenSearch: AWSService {
     /// Initiates a migration job to migrate saved objects from a data source to an Amazon OpenSearch Service application workspace. Saved objects include dashboards, visualizations, index patterns, and searches. You can specify export filters to control the scope of the migration and a conflict resolution strategy for handling existing objects in the target workspace.
     @Sendable
     @inlinable
-    public func startMigration(_ input: StartMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMigrationResponse {
+    public func startMigration(_ input: StartMigrationRequest, logger: Logger = .current) async throws -> StartMigrationResponse {
         try await self.client.execute(
             operation: "StartMigration", 
             path: "/2021-01-01/opensearch/app-migrations", 
@@ -3039,7 +3039,7 @@ public struct OpenSearch: AWSService {
         applicationId: String,
         clientToken: String? = nil,
         migrationOptions: MigrationOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMigrationResponse {
         let input = StartMigrationRequest(
             applicationId: applicationId, 
@@ -3052,7 +3052,7 @@ public struct OpenSearch: AWSService {
     /// Schedules a service software update for an Amazon OpenSearch Service domain. For more information, see Service software updates in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func startServiceSoftwareUpdate(_ input: StartServiceSoftwareUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartServiceSoftwareUpdateResponse {
+    public func startServiceSoftwareUpdate(_ input: StartServiceSoftwareUpdateRequest, logger: Logger = .current) async throws -> StartServiceSoftwareUpdateResponse {
         try await self.client.execute(
             operation: "StartServiceSoftwareUpdate", 
             path: "/2021-01-01/opensearch/serviceSoftwareUpdate/start", 
@@ -3074,7 +3074,7 @@ public struct OpenSearch: AWSService {
         desiredStartTime: Int64? = nil,
         domainName: String,
         scheduleAt: ScheduleAt? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartServiceSoftwareUpdateResponse {
         let input = StartServiceSoftwareUpdateRequest(
             desiredStartTime: desiredStartTime, 
@@ -3087,7 +3087,7 @@ public struct OpenSearch: AWSService {
     /// Updates the configuration and settings of an existing OpenSearch application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/2021-01-01/opensearch/application/{id}", 
@@ -3111,7 +3111,7 @@ public struct OpenSearch: AWSService {
         dataSources: [DataSource]? = nil,
         iamIdentityCenterOptions: IamIdentityCenterOptionsInput? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             appConfigs: appConfigs, 
@@ -3125,7 +3125,7 @@ public struct OpenSearch: AWSService {
     /// Updates a direct-query data source. For more information, see Working with Amazon OpenSearch Service data source integrations with Amazon S3.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceResponse {
+    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = .current) async throws -> UpdateDataSourceResponse {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", 
@@ -3151,7 +3151,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         name: String,
         status: DataSourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceResponse {
         let input = UpdateDataSourceRequest(
             dataSourceType: dataSourceType, 
@@ -3166,7 +3166,7 @@ public struct OpenSearch: AWSService {
     ///  Updates the configuration or properties of an existing direct query data source in Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func updateDirectQueryDataSource(_ input: UpdateDirectQueryDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDirectQueryDataSourceResponse {
+    public func updateDirectQueryDataSource(_ input: UpdateDirectQueryDataSourceRequest, logger: Logger = .current) async throws -> UpdateDirectQueryDataSourceResponse {
         try await self.client.execute(
             operation: "UpdateDirectQueryDataSource", 
             path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", 
@@ -3192,7 +3192,7 @@ public struct OpenSearch: AWSService {
         dataSourceType: DirectQueryDataSourceType,
         description: String? = nil,
         openSearchArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDirectQueryDataSourceResponse {
         let input = UpdateDirectQueryDataSourceRequest(
             dataSourceAccessPolicy: dataSourceAccessPolicy, 
@@ -3207,7 +3207,7 @@ public struct OpenSearch: AWSService {
     /// Modifies the cluster configuration of the specified Amazon OpenSearch Service domain.
     @Sendable
     @inlinable
-    public func updateDomainConfig(_ input: UpdateDomainConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainConfigResponse {
+    public func updateDomainConfig(_ input: UpdateDomainConfigRequest, logger: Logger = .current) async throws -> UpdateDomainConfigResponse {
         try await self.client.execute(
             operation: "UpdateDomainConfig", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/config", 
@@ -3273,7 +3273,7 @@ public struct OpenSearch: AWSService {
         softwareUpdateOptions: SoftwareUpdateOptions? = nil,
         useCase: DomainUseCase? = nil,
         vpcOptions: VPCOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainConfigResponse {
         let input = UpdateDomainConfigRequest(
             accessPolicies: accessPolicies, 
@@ -3308,7 +3308,7 @@ public struct OpenSearch: AWSService {
     /// Updates an existing OpenSearch index schema and semantic enrichment configuration. This operation allows modification of field mappings and semantic search settings for text fields. Changes to semantic enrichment configuration will apply to newly ingested documents.
     @Sendable
     @inlinable
-    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexResponse {
+    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = .current) async throws -> UpdateIndexResponse {
         try await self.client.execute(
             operation: "UpdateIndex", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", 
@@ -3330,7 +3330,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         indexName: String,
         indexSchema: AWSDocument,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIndexResponse {
         let input = UpdateIndexRequest(
             domainName: domainName, 
@@ -3343,7 +3343,7 @@ public struct OpenSearch: AWSService {
     /// Updates a package for use with Amazon OpenSearch Service domains. For more information, see Custom packages for Amazon OpenSearch Service.
     @Sendable
     @inlinable
-    public func updatePackage(_ input: UpdatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageResponse {
+    public func updatePackage(_ input: UpdatePackageRequest, logger: Logger = .current) async throws -> UpdatePackageResponse {
         try await self.client.execute(
             operation: "UpdatePackage", 
             path: "/2021-01-01/packages/update", 
@@ -3371,7 +3371,7 @@ public struct OpenSearch: AWSService {
         packageEncryptionOptions: PackageEncryptionOptions? = nil,
         packageID: String,
         packageSource: PackageSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageResponse {
         let input = UpdatePackageRequest(
             commitMessage: commitMessage, 
@@ -3387,7 +3387,7 @@ public struct OpenSearch: AWSService {
     /// Updates the scope of a package. Scope of the package defines users who can view and associate a package.
     @Sendable
     @inlinable
-    public func updatePackageScope(_ input: UpdatePackageScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageScopeResponse {
+    public func updatePackageScope(_ input: UpdatePackageScopeRequest, logger: Logger = .current) async throws -> UpdatePackageScopeResponse {
         try await self.client.execute(
             operation: "UpdatePackageScope", 
             path: "/2021-01-01/packages/updateScope", 
@@ -3409,7 +3409,7 @@ public struct OpenSearch: AWSService {
         operation: PackageScopeOperationEnum,
         packageID: String,
         packageUserList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageScopeResponse {
         let input = UpdatePackageScopeRequest(
             operation: operation, 
@@ -3422,7 +3422,7 @@ public struct OpenSearch: AWSService {
     /// Reschedules a planned domain configuration change for a later time. This change can be a scheduled service software update or a blue/green Auto-Tune enhancement.
     @Sendable
     @inlinable
-    public func updateScheduledAction(_ input: UpdateScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduledActionResponse {
+    public func updateScheduledAction(_ input: UpdateScheduledActionRequest, logger: Logger = .current) async throws -> UpdateScheduledActionResponse {
         try await self.client.execute(
             operation: "UpdateScheduledAction", 
             path: "/2021-01-01/opensearch/domain/{DomainName}/scheduledAction/update", 
@@ -3448,7 +3448,7 @@ public struct OpenSearch: AWSService {
         desiredStartTime: Int64? = nil,
         domainName: String,
         scheduleAt: ScheduleAt,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduledActionResponse {
         let input = UpdateScheduledActionRequest(
             actionID: actionID, 
@@ -3463,7 +3463,7 @@ public struct OpenSearch: AWSService {
     /// Modifies an Amazon OpenSearch Service-managed interface VPC endpoint.
     @Sendable
     @inlinable
-    public func updateVpcEndpoint(_ input: UpdateVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVpcEndpointResponse {
+    public func updateVpcEndpoint(_ input: UpdateVpcEndpointRequest, logger: Logger = .current) async throws -> UpdateVpcEndpointResponse {
         try await self.client.execute(
             operation: "UpdateVpcEndpoint", 
             path: "/2021-01-01/opensearch/vpcEndpoints/update", 
@@ -3483,7 +3483,7 @@ public struct OpenSearch: AWSService {
     public func updateVpcEndpoint(
         vpcEndpointId: String,
         vpcOptions: VPCOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVpcEndpointResponse {
         let input = UpdateVpcEndpointRequest(
             vpcEndpointId: vpcEndpointId, 
@@ -3495,7 +3495,7 @@ public struct OpenSearch: AWSService {
     /// Allows you to either upgrade your Amazon OpenSearch Service domain or perform an upgrade eligibility check to a compatible version of OpenSearch or Elasticsearch.
     @Sendable
     @inlinable
-    public func upgradeDomain(_ input: UpgradeDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpgradeDomainResponse {
+    public func upgradeDomain(_ input: UpgradeDomainRequest, logger: Logger = .current) async throws -> UpgradeDomainResponse {
         try await self.client.execute(
             operation: "UpgradeDomain", 
             path: "/2021-01-01/opensearch/upgradeDomain", 
@@ -3519,7 +3519,7 @@ public struct OpenSearch: AWSService {
         domainName: String,
         performCheckOnly: Bool? = nil,
         targetVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpgradeDomainResponse {
         let input = UpgradeDomainRequest(
             advancedOptions: advancedOptions, 
@@ -3552,7 +3552,7 @@ extension OpenSearch {
     @inlinable
     public func describeDomainAutoTunesPaginator(
         _ input: DescribeDomainAutoTunesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDomainAutoTunesRequest, DescribeDomainAutoTunesResponse> {
         return .init(
             input: input,
@@ -3572,7 +3572,7 @@ extension OpenSearch {
     public func describeDomainAutoTunesPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDomainAutoTunesRequest, DescribeDomainAutoTunesResponse> {
         let input = DescribeDomainAutoTunesRequest(
             domainName: domainName, 
@@ -3589,7 +3589,7 @@ extension OpenSearch {
     @inlinable
     public func describeInboundConnectionsPaginator(
         _ input: DescribeInboundConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInboundConnectionsRequest, DescribeInboundConnectionsResponse> {
         return .init(
             input: input,
@@ -3609,7 +3609,7 @@ extension OpenSearch {
     public func describeInboundConnectionsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInboundConnectionsRequest, DescribeInboundConnectionsResponse> {
         let input = DescribeInboundConnectionsRequest(
             filters: filters, 
@@ -3626,7 +3626,7 @@ extension OpenSearch {
     @inlinable
     public func describeOutboundConnectionsPaginator(
         _ input: DescribeOutboundConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOutboundConnectionsRequest, DescribeOutboundConnectionsResponse> {
         return .init(
             input: input,
@@ -3646,7 +3646,7 @@ extension OpenSearch {
     public func describeOutboundConnectionsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOutboundConnectionsRequest, DescribeOutboundConnectionsResponse> {
         let input = DescribeOutboundConnectionsRequest(
             filters: filters, 
@@ -3663,7 +3663,7 @@ extension OpenSearch {
     @inlinable
     public func describePackagesPaginator(
         _ input: DescribePackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePackagesRequest, DescribePackagesResponse> {
         return .init(
             input: input,
@@ -3683,7 +3683,7 @@ extension OpenSearch {
     public func describePackagesPaginator(
         filters: [DescribePackagesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePackagesRequest, DescribePackagesResponse> {
         let input = DescribePackagesRequest(
             filters: filters, 
@@ -3700,7 +3700,7 @@ extension OpenSearch {
     @inlinable
     public func describeReservedInstanceOfferingsPaginator(
         _ input: DescribeReservedInstanceOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedInstanceOfferingsRequest, DescribeReservedInstanceOfferingsResponse> {
         return .init(
             input: input,
@@ -3720,7 +3720,7 @@ extension OpenSearch {
     public func describeReservedInstanceOfferingsPaginator(
         maxResults: Int? = nil,
         reservedInstanceOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedInstanceOfferingsRequest, DescribeReservedInstanceOfferingsResponse> {
         let input = DescribeReservedInstanceOfferingsRequest(
             maxResults: maxResults, 
@@ -3737,7 +3737,7 @@ extension OpenSearch {
     @inlinable
     public func describeReservedInstancesPaginator(
         _ input: DescribeReservedInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedInstancesRequest, DescribeReservedInstancesResponse> {
         return .init(
             input: input,
@@ -3757,7 +3757,7 @@ extension OpenSearch {
     public func describeReservedInstancesPaginator(
         maxResults: Int? = nil,
         reservedInstanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedInstancesRequest, DescribeReservedInstancesResponse> {
         let input = DescribeReservedInstancesRequest(
             maxResults: maxResults, 
@@ -3774,7 +3774,7 @@ extension OpenSearch {
     @inlinable
     public func getPackageVersionHistoryPaginator(
         _ input: GetPackageVersionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPackageVersionHistoryRequest, GetPackageVersionHistoryResponse> {
         return .init(
             input: input,
@@ -3794,7 +3794,7 @@ extension OpenSearch {
     public func getPackageVersionHistoryPaginator(
         maxResults: Int? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPackageVersionHistoryRequest, GetPackageVersionHistoryResponse> {
         let input = GetPackageVersionHistoryRequest(
             maxResults: maxResults, 
@@ -3811,7 +3811,7 @@ extension OpenSearch {
     @inlinable
     public func getUpgradeHistoryPaginator(
         _ input: GetUpgradeHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUpgradeHistoryRequest, GetUpgradeHistoryResponse> {
         return .init(
             input: input,
@@ -3831,7 +3831,7 @@ extension OpenSearch {
     public func getUpgradeHistoryPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUpgradeHistoryRequest, GetUpgradeHistoryResponse> {
         let input = GetUpgradeHistoryRequest(
             domainName: domainName, 
@@ -3848,7 +3848,7 @@ extension OpenSearch {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -3868,7 +3868,7 @@ extension OpenSearch {
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
         statuses: [ApplicationStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -3885,7 +3885,7 @@ extension OpenSearch {
     @inlinable
     public func listDomainMaintenancesPaginator(
         _ input: ListDomainMaintenancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainMaintenancesRequest, ListDomainMaintenancesResponse> {
         return .init(
             input: input,
@@ -3909,7 +3909,7 @@ extension OpenSearch {
         domainName: String,
         maxResults: Int? = nil,
         status: MaintenanceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainMaintenancesRequest, ListDomainMaintenancesResponse> {
         let input = ListDomainMaintenancesRequest(
             action: action, 
@@ -3928,7 +3928,7 @@ extension OpenSearch {
     @inlinable
     public func listDomainsForPackagePaginator(
         _ input: ListDomainsForPackageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsForPackageRequest, ListDomainsForPackageResponse> {
         return .init(
             input: input,
@@ -3948,7 +3948,7 @@ extension OpenSearch {
     public func listDomainsForPackagePaginator(
         maxResults: Int? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsForPackageRequest, ListDomainsForPackageResponse> {
         let input = ListDomainsForPackageRequest(
             maxResults: maxResults, 
@@ -3965,7 +3965,7 @@ extension OpenSearch {
     @inlinable
     public func listInstanceTypeDetailsPaginator(
         _ input: ListInstanceTypeDetailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstanceTypeDetailsRequest, ListInstanceTypeDetailsResponse> {
         return .init(
             input: input,
@@ -3991,7 +3991,7 @@ extension OpenSearch {
         instanceType: String? = nil,
         maxResults: Int? = nil,
         retrieveAZs: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstanceTypeDetailsRequest, ListInstanceTypeDetailsResponse> {
         let input = ListInstanceTypeDetailsRequest(
             domainName: domainName, 
@@ -4011,7 +4011,7 @@ extension OpenSearch {
     @inlinable
     public func listPackagesForDomainPaginator(
         _ input: ListPackagesForDomainRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackagesForDomainRequest, ListPackagesForDomainResponse> {
         return .init(
             input: input,
@@ -4031,7 +4031,7 @@ extension OpenSearch {
     public func listPackagesForDomainPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackagesForDomainRequest, ListPackagesForDomainResponse> {
         let input = ListPackagesForDomainRequest(
             domainName: domainName, 
@@ -4048,7 +4048,7 @@ extension OpenSearch {
     @inlinable
     public func listScheduledActionsPaginator(
         _ input: ListScheduledActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduledActionsRequest, ListScheduledActionsResponse> {
         return .init(
             input: input,
@@ -4068,7 +4068,7 @@ extension OpenSearch {
     public func listScheduledActionsPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduledActionsRequest, ListScheduledActionsResponse> {
         let input = ListScheduledActionsRequest(
             domainName: domainName, 
@@ -4085,7 +4085,7 @@ extension OpenSearch {
     @inlinable
     public func listVersionsPaginator(
         _ input: ListVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVersionsRequest, ListVersionsResponse> {
         return .init(
             input: input,
@@ -4103,7 +4103,7 @@ extension OpenSearch {
     @inlinable
     public func listVersionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVersionsRequest, ListVersionsResponse> {
         let input = ListVersionsRequest(
             maxResults: maxResults

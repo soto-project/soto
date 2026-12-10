@@ -131,7 +131,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.
     @Sendable
     @inlinable
-    public func associateAttributeGroup(_ input: AssociateAttributeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAttributeGroupResponse {
+    public func associateAttributeGroup(_ input: AssociateAttributeGroupRequest, logger: Logger = .current) async throws -> AssociateAttributeGroupResponse {
         try await self.client.execute(
             operation: "AssociateAttributeGroup", 
             path: "/applications/{application}/attribute-groups/{attributeGroup}", 
@@ -151,7 +151,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func associateAttributeGroup(
         application: String,
         attributeGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAttributeGroupResponse {
         let input = AssociateAttributeGroupRequest(
             application: application, 
@@ -163,7 +163,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Associates a resource with an application.  The resource can be specified by its ARN or name.  The application can be specified by ARN, ID, or name.   Minimum permissions   You must have the following permissions to associate a resource using the OPTIONS parameter set to APPLY_APPLICATION_TAG.     tag:GetResources     tag:TagResources     You must also have these additional permissions if you don't use the AWSServiceCatalogAppRegistryFullAccess policy.  For more information, see AWSServiceCatalogAppRegistryFullAccess in the AppRegistry Administrator Guide.     resource-groups:AssociateResource     cloudformation:UpdateStack     cloudformation:DescribeStacks      In addition, you must have the tagging permission defined by the Amazon Web Services service that creates the resource.  For more information, see TagResources in the Resource Groups Tagging API Reference.
     @Sendable
     @inlinable
-    public func associateResource(_ input: AssociateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResourceResponse {
+    public func associateResource(_ input: AssociateResourceRequest, logger: Logger = .current) async throws -> AssociateResourceResponse {
         try await self.client.execute(
             operation: "AssociateResource", 
             path: "/applications/{application}/resources/{resourceType}/{resource}", 
@@ -187,7 +187,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         options: [AssociationOption]? = nil,
         resource: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResourceResponse {
         let input = AssociateResourceRequest(
             application: application, 
@@ -201,7 +201,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Creates a new application that is the top-level node in a hierarchy of related cloud resource abstractions.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -225,7 +225,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             clientToken: clientToken, 
@@ -239,7 +239,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Creates a new attribute group as a container for user-defined attributes. This feature enables users to have full control over their cloud application's metadata in a rich machine-readable format to facilitate integration with automated workflows and third-party tools.
     @Sendable
     @inlinable
-    public func createAttributeGroup(_ input: CreateAttributeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAttributeGroupResponse {
+    public func createAttributeGroup(_ input: CreateAttributeGroupRequest, logger: Logger = .current) async throws -> CreateAttributeGroupResponse {
         try await self.client.execute(
             operation: "CreateAttributeGroup", 
             path: "/attribute-groups", 
@@ -265,7 +265,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAttributeGroupResponse {
         let input = CreateAttributeGroupRequest(
             attributes: attributes, 
@@ -280,7 +280,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Deletes an application that is specified either by its application ID, name, or ARN. All associated attribute groups and resources must be disassociated from it before deleting an application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{application}", 
@@ -298,7 +298,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     @inlinable
     public func deleteApplication(
         application: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             application: application
@@ -309,7 +309,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Deletes an attribute group, specified either by its attribute group ID, name, or ARN.
     @Sendable
     @inlinable
-    public func deleteAttributeGroup(_ input: DeleteAttributeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAttributeGroupResponse {
+    public func deleteAttributeGroup(_ input: DeleteAttributeGroupRequest, logger: Logger = .current) async throws -> DeleteAttributeGroupResponse {
         try await self.client.execute(
             operation: "DeleteAttributeGroup", 
             path: "/attribute-groups/{attributeGroup}", 
@@ -327,7 +327,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     @inlinable
     public func deleteAttributeGroup(
         attributeGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAttributeGroupResponse {
         let input = DeleteAttributeGroupRequest(
             attributeGroup: attributeGroup
@@ -338,7 +338,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Disassociates an attribute group from an application to remove the extra attributes contained in the attribute group from the application's metadata. This operation reverts AssociateAttributeGroup.
     @Sendable
     @inlinable
-    public func disassociateAttributeGroup(_ input: DisassociateAttributeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAttributeGroupResponse {
+    public func disassociateAttributeGroup(_ input: DisassociateAttributeGroupRequest, logger: Logger = .current) async throws -> DisassociateAttributeGroupResponse {
         try await self.client.execute(
             operation: "DisassociateAttributeGroup", 
             path: "/applications/{application}/attribute-groups/{attributeGroup}", 
@@ -358,7 +358,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func disassociateAttributeGroup(
         application: String,
         attributeGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAttributeGroupResponse {
         let input = DisassociateAttributeGroupRequest(
             application: application, 
@@ -370,7 +370,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Disassociates a resource from application.  Both the resource and the application can be specified either by ID or name.   Minimum permissions   You must have the following permissions to remove a resource that's been associated with an application using the APPLY_APPLICATION_TAG option for AssociateResource.     tag:GetResources     tag:UntagResources     You must also have the following permissions if you don't use the AWSServiceCatalogAppRegistryFullAccess policy.  For more information, see AWSServiceCatalogAppRegistryFullAccess in the AppRegistry Administrator Guide.     resource-groups:DisassociateResource     cloudformation:UpdateStack     cloudformation:DescribeStacks      In addition, you must have the tagging permission defined by the Amazon Web Services service that creates the resource.  For more information, see UntagResources in the Resource Groups Tagging API Reference.
     @Sendable
     @inlinable
-    public func disassociateResource(_ input: DisassociateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResourceResponse {
+    public func disassociateResource(_ input: DisassociateResourceRequest, logger: Logger = .current) async throws -> DisassociateResourceResponse {
         try await self.client.execute(
             operation: "DisassociateResource", 
             path: "/applications/{application}/resources/{resourceType}/{resource}", 
@@ -392,7 +392,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         application: String,
         resource: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResourceResponse {
         let input = DisassociateResourceRequest(
             application: application, 
@@ -405,7 +405,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Retrieves metadata information  about one  of your applications.  The application can be specified  by its ARN, ID, or name  (which is unique  within one account  in one region  at a given point  in time).  Specify  by ARN or ID  in automated workflows  if you want  to make sure  that the exact same application is returned or a ResourceNotFoundException is thrown,  avoiding the ABA addressing problem.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{application}", 
@@ -423,7 +423,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     @inlinable
     public func getApplication(
         application: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             application: application
@@ -434,7 +434,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Gets the resource associated with the application.
     @Sendable
     @inlinable
-    public func getAssociatedResource(_ input: GetAssociatedResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssociatedResourceResponse {
+    public func getAssociatedResource(_ input: GetAssociatedResourceRequest, logger: Logger = .current) async throws -> GetAssociatedResourceResponse {
         try await self.client.execute(
             operation: "GetAssociatedResource", 
             path: "/applications/{application}/resources/{resourceType}/{resource}", 
@@ -462,7 +462,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         resource: String,
         resourceTagStatus: [ResourceItemStatus]? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssociatedResourceResponse {
         let input = GetAssociatedResourceRequest(
             application: application, 
@@ -478,7 +478,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Retrieves an attribute group by its ARN, ID, or name.  The attribute group can be specified  by its ARN, ID, or name.
     @Sendable
     @inlinable
-    public func getAttributeGroup(_ input: GetAttributeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttributeGroupResponse {
+    public func getAttributeGroup(_ input: GetAttributeGroupRequest, logger: Logger = .current) async throws -> GetAttributeGroupResponse {
         try await self.client.execute(
             operation: "GetAttributeGroup", 
             path: "/attribute-groups/{attributeGroup}", 
@@ -496,7 +496,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     @inlinable
     public func getAttributeGroup(
         attributeGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttributeGroupResponse {
         let input = GetAttributeGroupRequest(
             attributeGroup: attributeGroup
@@ -507,7 +507,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Retrieves a TagKey configuration from an account.
     @Sendable
     @inlinable
-    public func getConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationResponse {
+    public func getConfiguration(logger: Logger = .current) async throws -> GetConfigurationResponse {
         try await self.client.execute(
             operation: "GetConfiguration", 
             path: "/configuration", 
@@ -520,7 +520,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Retrieves a list of all of your applications. Results are paginated.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -540,7 +540,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func listApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -552,7 +552,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Lists all attribute groups that are associated with specified application.  Results are paginated.
     @Sendable
     @inlinable
-    public func listAssociatedAttributeGroups(_ input: ListAssociatedAttributeGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedAttributeGroupsResponse {
+    public func listAssociatedAttributeGroups(_ input: ListAssociatedAttributeGroupsRequest, logger: Logger = .current) async throws -> ListAssociatedAttributeGroupsResponse {
         try await self.client.execute(
             operation: "ListAssociatedAttributeGroups", 
             path: "/applications/{application}/attribute-groups", 
@@ -574,7 +574,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         application: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedAttributeGroupsResponse {
         let input = ListAssociatedAttributeGroupsRequest(
             application: application, 
@@ -587,7 +587,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Lists all  of the resources  that are associated  with the specified application. Results are paginated.    If you share an application,  and a consumer account associates a tag query  to the application,  all of the users  who can access the application  can also view the tag values  in all accounts  that are associated  with it  using this API.
     @Sendable
     @inlinable
-    public func listAssociatedResources(_ input: ListAssociatedResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedResourcesResponse {
+    public func listAssociatedResources(_ input: ListAssociatedResourcesRequest, logger: Logger = .current) async throws -> ListAssociatedResourcesResponse {
         try await self.client.execute(
             operation: "ListAssociatedResources", 
             path: "/applications/{application}/resources", 
@@ -609,7 +609,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         application: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedResourcesResponse {
         let input = ListAssociatedResourcesRequest(
             application: application, 
@@ -622,7 +622,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Lists all attribute groups which you have access to. Results are paginated.
     @Sendable
     @inlinable
-    public func listAttributeGroups(_ input: ListAttributeGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttributeGroupsResponse {
+    public func listAttributeGroups(_ input: ListAttributeGroupsRequest, logger: Logger = .current) async throws -> ListAttributeGroupsResponse {
         try await self.client.execute(
             operation: "ListAttributeGroups", 
             path: "/attribute-groups", 
@@ -642,7 +642,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func listAttributeGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttributeGroupsResponse {
         let input = ListAttributeGroupsRequest(
             maxResults: maxResults, 
@@ -654,7 +654,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Lists the details of all attribute groups associated with a specific application. The results display in pages.
     @Sendable
     @inlinable
-    public func listAttributeGroupsForApplication(_ input: ListAttributeGroupsForApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttributeGroupsForApplicationResponse {
+    public func listAttributeGroupsForApplication(_ input: ListAttributeGroupsForApplicationRequest, logger: Logger = .current) async throws -> ListAttributeGroupsForApplicationResponse {
         try await self.client.execute(
             operation: "ListAttributeGroupsForApplication", 
             path: "/applications/{application}/attribute-group-details", 
@@ -676,7 +676,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         application: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttributeGroupsForApplicationResponse {
         let input = ListAttributeGroupsForApplicationRequest(
             application: application, 
@@ -689,7 +689,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Lists all of the tags on the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -707,7 +707,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -718,7 +718,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///  Associates a TagKey configuration  to an account.
     @Sendable
     @inlinable
-    public func putConfiguration(_ input: PutConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putConfiguration(_ input: PutConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutConfiguration", 
             path: "/configuration", 
@@ -736,7 +736,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     @inlinable
     public func putConfiguration(
         configuration: AppRegistryConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutConfigurationRequest(
             configuration: configuration
@@ -747,7 +747,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Syncs the resource with current AppRegistry records. Specifically, the resource’s AppRegistry system tags sync with its associated application. We remove the resource's AppRegistry system tags if it does not associate with the application. The caller must have permissions to read and update the resource.
     @Sendable
     @inlinable
-    public func syncResource(_ input: SyncResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SyncResourceResponse {
+    public func syncResource(_ input: SyncResourceRequest, logger: Logger = .current) async throws -> SyncResourceResponse {
         try await self.client.execute(
             operation: "SyncResource", 
             path: "/sync/{resourceType}/{resource}", 
@@ -767,7 +767,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func syncResource(
         resource: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SyncResourceResponse {
         let input = SyncResourceRequest(
             resource: resource, 
@@ -779,7 +779,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified resource. Each tag consists of a key and an optional value. If a tag with the same key is already associated with the resource, this action updates its value. This operation returns an empty response if the call was successful.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -799,7 +799,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -811,7 +811,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Removes tags from a resource. This operation returns an empty response if the call was successful.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -831,7 +831,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -843,7 +843,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Updates an existing application with new attributes.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{application}", 
@@ -863,7 +863,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     public func updateApplication(
         application: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             application: application, 
@@ -875,7 +875,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     /// Updates an existing attribute group with new details.
     @Sendable
     @inlinable
-    public func updateAttributeGroup(_ input: UpdateAttributeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAttributeGroupResponse {
+    public func updateAttributeGroup(_ input: UpdateAttributeGroupRequest, logger: Logger = .current) async throws -> UpdateAttributeGroupResponse {
         try await self.client.execute(
             operation: "UpdateAttributeGroup", 
             path: "/attribute-groups/{attributeGroup}", 
@@ -897,7 +897,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
         attributeGroup: String,
         attributes: String? = nil,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAttributeGroupResponse {
         let input = UpdateAttributeGroupRequest(
             attributeGroup: attributeGroup, 
@@ -929,7 +929,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -947,7 +947,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults
@@ -963,7 +963,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listAssociatedAttributeGroupsPaginator(
         _ input: ListAssociatedAttributeGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedAttributeGroupsRequest, ListAssociatedAttributeGroupsResponse> {
         return .init(
             input: input,
@@ -983,7 +983,7 @@ extension ServiceCatalogAppRegistry {
     public func listAssociatedAttributeGroupsPaginator(
         application: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedAttributeGroupsRequest, ListAssociatedAttributeGroupsResponse> {
         let input = ListAssociatedAttributeGroupsRequest(
             application: application, 
@@ -1000,7 +1000,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listAssociatedResourcesPaginator(
         _ input: ListAssociatedResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedResourcesRequest, ListAssociatedResourcesResponse> {
         return .init(
             input: input,
@@ -1020,7 +1020,7 @@ extension ServiceCatalogAppRegistry {
     public func listAssociatedResourcesPaginator(
         application: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedResourcesRequest, ListAssociatedResourcesResponse> {
         let input = ListAssociatedResourcesRequest(
             application: application, 
@@ -1037,7 +1037,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listAttributeGroupsPaginator(
         _ input: ListAttributeGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttributeGroupsRequest, ListAttributeGroupsResponse> {
         return .init(
             input: input,
@@ -1055,7 +1055,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listAttributeGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttributeGroupsRequest, ListAttributeGroupsResponse> {
         let input = ListAttributeGroupsRequest(
             maxResults: maxResults
@@ -1071,7 +1071,7 @@ extension ServiceCatalogAppRegistry {
     @inlinable
     public func listAttributeGroupsForApplicationPaginator(
         _ input: ListAttributeGroupsForApplicationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttributeGroupsForApplicationRequest, ListAttributeGroupsForApplicationResponse> {
         return .init(
             input: input,
@@ -1091,7 +1091,7 @@ extension ServiceCatalogAppRegistry {
     public func listAttributeGroupsForApplicationPaginator(
         application: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttributeGroupsForApplicationRequest, ListAttributeGroupsForApplicationResponse> {
         let input = ListAttributeGroupsForApplicationRequest(
             application: application, 

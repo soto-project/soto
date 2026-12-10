@@ -179,7 +179,7 @@ public struct Bedrock: AWSService {
     /// Deletes one or more advanced prompt optimization jobs.
     @Sendable
     @inlinable
-    public func batchDeleteAdvancedPromptOptimizationJob(_ input: BatchDeleteAdvancedPromptOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteAdvancedPromptOptimizationJobResponse {
+    public func batchDeleteAdvancedPromptOptimizationJob(_ input: BatchDeleteAdvancedPromptOptimizationJobRequest, logger: Logger = .current) async throws -> BatchDeleteAdvancedPromptOptimizationJobResponse {
         try await self.client.execute(
             operation: "BatchDeleteAdvancedPromptOptimizationJob", 
             path: "/advanced-prompt-optimization-job/batch-delete", 
@@ -197,7 +197,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func batchDeleteAdvancedPromptOptimizationJob(
         jobIdentifiers: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteAdvancedPromptOptimizationJobResponse {
         let input = BatchDeleteAdvancedPromptOptimizationJobRequest(
             jobIdentifiers: jobIdentifiers
@@ -208,7 +208,7 @@ public struct Bedrock: AWSService {
     /// Deletes a batch of evaluation jobs. An evaluation job can only be deleted if it has following status FAILED, COMPLETED, and STOPPED. You can request up to 25 model evaluation jobs be deleted in a single request.
     @Sendable
     @inlinable
-    public func batchDeleteEvaluationJob(_ input: BatchDeleteEvaluationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteEvaluationJobResponse {
+    public func batchDeleteEvaluationJob(_ input: BatchDeleteEvaluationJobRequest, logger: Logger = .current) async throws -> BatchDeleteEvaluationJobResponse {
         try await self.client.execute(
             operation: "BatchDeleteEvaluationJob", 
             path: "/evaluation-jobs/batch-delete", 
@@ -226,7 +226,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func batchDeleteEvaluationJob(
         jobIdentifiers: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteEvaluationJobResponse {
         let input = BatchDeleteEvaluationJobRequest(
             jobIdentifiers: jobIdentifiers
@@ -237,7 +237,7 @@ public struct Bedrock: AWSService {
     /// Cancels a running Automated Reasoning policy build workflow. This stops the policy generation process and prevents further processing of the source documents.
     @Sendable
     @inlinable
-    public func cancelAutomatedReasoningPolicyBuildWorkflow(_ input: CancelAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAutomatedReasoningPolicyBuildWorkflowResponse {
+    public func cancelAutomatedReasoningPolicyBuildWorkflow(_ input: CancelAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = .current) async throws -> CancelAutomatedReasoningPolicyBuildWorkflowResponse {
         try await self.client.execute(
             operation: "CancelAutomatedReasoningPolicyBuildWorkflow", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/cancel", 
@@ -257,7 +257,7 @@ public struct Bedrock: AWSService {
     public func cancelAutomatedReasoningPolicyBuildWorkflow(
         buildWorkflowId: String,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAutomatedReasoningPolicyBuildWorkflowResponse {
         let input = CancelAutomatedReasoningPolicyBuildWorkflowRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -269,7 +269,7 @@ public struct Bedrock: AWSService {
     /// Creates an advanced prompt optimization job. The job optimizes your prompt templates for specific models using your evaluation dataset and criteria.
     @Sendable
     @inlinable
-    public func createAdvancedPromptOptimizationJob(_ input: CreateAdvancedPromptOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAdvancedPromptOptimizationJobResponse {
+    public func createAdvancedPromptOptimizationJob(_ input: CreateAdvancedPromptOptimizationJobRequest, logger: Logger = .current) async throws -> CreateAdvancedPromptOptimizationJobResponse {
         try await self.client.execute(
             operation: "CreateAdvancedPromptOptimizationJob", 
             path: "/advanced-prompt-optimization-jobs", 
@@ -301,7 +301,7 @@ public struct Bedrock: AWSService {
         modelConfigurations: [ModelConfiguration],
         outputConfig: AdvancedPromptOptimizationOutputConfig,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAdvancedPromptOptimizationJobResponse {
         let input = CreateAdvancedPromptOptimizationJobRequest(
             clientToken: clientToken, 
@@ -319,7 +319,7 @@ public struct Bedrock: AWSService {
     /// Creates an Automated Reasoning policy for Amazon Bedrock Guardrails. Automated Reasoning policies use mathematical techniques to detect hallucinations, suggest corrections, and highlight unstated assumptions in the responses of your GenAI application. To create a policy, you upload a source document that describes the rules that you're encoding. Automated Reasoning extracts important concepts from the source document that will become variables in the policy and infers policy rules.
     @Sendable
     @inlinable
-    public func createAutomatedReasoningPolicy(_ input: CreateAutomatedReasoningPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutomatedReasoningPolicyResponse {
+    public func createAutomatedReasoningPolicy(_ input: CreateAutomatedReasoningPolicyRequest, logger: Logger = .current) async throws -> CreateAutomatedReasoningPolicyResponse {
         try await self.client.execute(
             operation: "CreateAutomatedReasoningPolicy", 
             path: "/automated-reasoning-policies", 
@@ -347,7 +347,7 @@ public struct Bedrock: AWSService {
         name: String,
         policyDefinition: AutomatedReasoningPolicyDefinition? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutomatedReasoningPolicyResponse {
         let input = CreateAutomatedReasoningPolicyRequest(
             clientRequestToken: clientRequestToken, 
@@ -363,7 +363,7 @@ public struct Bedrock: AWSService {
     /// Creates a test for an Automated Reasoning policy. Tests validate that your policy works as expected by providing sample inputs and expected outcomes. Use tests to verify policy behavior before deploying to production.
     @Sendable
     @inlinable
-    public func createAutomatedReasoningPolicyTestCase(_ input: CreateAutomatedReasoningPolicyTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutomatedReasoningPolicyTestCaseResponse {
+    public func createAutomatedReasoningPolicyTestCase(_ input: CreateAutomatedReasoningPolicyTestCaseRequest, logger: Logger = .current) async throws -> CreateAutomatedReasoningPolicyTestCaseResponse {
         try await self.client.execute(
             operation: "CreateAutomatedReasoningPolicyTestCase", 
             path: "/automated-reasoning-policies/{policyArn}/test-cases", 
@@ -391,7 +391,7 @@ public struct Bedrock: AWSService {
         guardContent: String,
         policyArn: String,
         queryContent: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutomatedReasoningPolicyTestCaseResponse {
         let input = CreateAutomatedReasoningPolicyTestCaseRequest(
             clientRequestToken: clientRequestToken, 
@@ -407,7 +407,7 @@ public struct Bedrock: AWSService {
     /// Creates a new version of an existing Automated Reasoning policy. This allows you to iterate on your policy rules while maintaining previous versions for rollback or comparison purposes.
     @Sendable
     @inlinable
-    public func createAutomatedReasoningPolicyVersion(_ input: CreateAutomatedReasoningPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutomatedReasoningPolicyVersionResponse {
+    public func createAutomatedReasoningPolicyVersion(_ input: CreateAutomatedReasoningPolicyVersionRequest, logger: Logger = .current) async throws -> CreateAutomatedReasoningPolicyVersionResponse {
         try await self.client.execute(
             operation: "CreateAutomatedReasoningPolicyVersion", 
             path: "/automated-reasoning-policies/{policyArn}/versions", 
@@ -431,7 +431,7 @@ public struct Bedrock: AWSService {
         lastUpdatedDefinitionHash: String,
         policyArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutomatedReasoningPolicyVersionResponse {
         let input = CreateAutomatedReasoningPolicyVersionRequest(
             clientRequestToken: clientRequestToken, 
@@ -445,7 +445,7 @@ public struct Bedrock: AWSService {
     /// Creates a new custom model in Amazon Bedrock. After the model is active, you can use it for inference. You can provide the model data source in one of the following ways:    customModelDataSource — Specify a SageMaker AI model package ARN. Amazon Bedrock resolves the model package to retrieve the model artifacts. This is the preferred method for new SageMaker AI training outputs.    modelSourceConfig — Specify an Amazon S3 URI pointing to the Amazon-managed Amazon S3 bucket containing your model artifacts.   To use the model for inference, you must purchase Provisioned Throughput for it. You can't use On-demand inference with these custom models. For more information about Provisioned Throughput, see Provisioned Throughput. The model appears in ListCustomModels with a customizationType of imported. To track the status of the new model, you use the GetCustomModel API operation. The model can be in the following states:    Creating - Initial state during validation and registration    Active - Model is ready for use in inference    Failed - Creation process encountered an error    Related APIs     GetCustomModel     ListCustomModels     DeleteCustomModel
     @Sendable
     @inlinable
-    public func createCustomModel(_ input: CreateCustomModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomModelResponse {
+    public func createCustomModel(_ input: CreateCustomModelRequest, logger: Logger = .current) async throws -> CreateCustomModelResponse {
         try await self.client.execute(
             operation: "CreateCustomModel", 
             path: "/custom-models/create-custom-model", 
@@ -475,7 +475,7 @@ public struct Bedrock: AWSService {
         modelSourceConfig: ModelDataSource? = nil,
         modelTags: [Tag]? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomModelResponse {
         let input = CreateCustomModelRequest(
             clientRequestToken: clientRequestToken, 
@@ -492,7 +492,7 @@ public struct Bedrock: AWSService {
     /// Deploys a custom model for on-demand inference in Amazon Bedrock. After you deploy your custom model, you use the deployment's Amazon Resource Name (ARN) as the modelId parameter when you submit prompts and generate responses with model inference.  For more information about setting up on-demand inference for custom models, see Set up inference for a custom model.  The following actions are related to the CreateCustomModelDeployment operation:    GetCustomModelDeployment     ListCustomModelDeployments     DeleteCustomModelDeployment
     @Sendable
     @inlinable
-    public func createCustomModelDeployment(_ input: CreateCustomModelDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomModelDeploymentResponse {
+    public func createCustomModelDeployment(_ input: CreateCustomModelDeploymentRequest, logger: Logger = .current) async throws -> CreateCustomModelDeploymentResponse {
         try await self.client.execute(
             operation: "CreateCustomModelDeployment", 
             path: "/model-customization/custom-model-deployments", 
@@ -518,7 +518,7 @@ public struct Bedrock: AWSService {
         modelArn: String,
         modelDeploymentName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomModelDeploymentResponse {
         let input = CreateCustomModelDeploymentRequest(
             clientRequestToken: clientRequestToken, 
@@ -533,7 +533,7 @@ public struct Bedrock: AWSService {
     /// Creates an evaluation job.
     @Sendable
     @inlinable
-    public func createEvaluationJob(_ input: CreateEvaluationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEvaluationJobResponse {
+    public func createEvaluationJob(_ input: CreateEvaluationJobRequest, logger: Logger = .current) async throws -> CreateEvaluationJobResponse {
         try await self.client.execute(
             operation: "CreateEvaluationJob", 
             path: "/evaluation-jobs", 
@@ -569,7 +569,7 @@ public struct Bedrock: AWSService {
         jobTags: [Tag]? = nil,
         outputDataConfig: EvaluationOutputDataConfig,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEvaluationJobResponse {
         let input = CreateEvaluationJobRequest(
             applicationType: applicationType, 
@@ -589,7 +589,7 @@ public struct Bedrock: AWSService {
     /// Request a model access agreement for the specified model.
     @Sendable
     @inlinable
-    public func createFoundationModelAgreement(_ input: CreateFoundationModelAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFoundationModelAgreementResponse {
+    public func createFoundationModelAgreement(_ input: CreateFoundationModelAgreementRequest, logger: Logger = .current) async throws -> CreateFoundationModelAgreementResponse {
         try await self.client.execute(
             operation: "CreateFoundationModelAgreement", 
             path: "/create-foundation-model-agreement", 
@@ -609,7 +609,7 @@ public struct Bedrock: AWSService {
     public func createFoundationModelAgreement(
         modelId: String,
         offerToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFoundationModelAgreementResponse {
         let input = CreateFoundationModelAgreementRequest(
             modelId: modelId, 
@@ -621,7 +621,7 @@ public struct Bedrock: AWSService {
     /// Creates a guardrail to block topics and to implement safeguards for your generative AI applications. You can configure the following policies in a guardrail to avoid undesirable and harmful content, filter out denied topics and words, and remove sensitive information for privacy protection.    Content filters - Adjust filter strengths to block input prompts or model responses containing harmful content.    Denied topics - Define a set of topics that are undesirable in the context of your application. These topics will be blocked if detected in user queries or model responses.    Word filters - Configure filters to block undesirable words, phrases, and profanity. Such words can include offensive terms, competitor names etc.    Sensitive information filters - Block or mask sensitive information such as personally identifiable information (PII) or custom regex in user inputs and model responses.   In addition to the above policies, you can also configure the messages to be returned to the user if a user input or model response is in violation of the policies defined in the guardrail. For more information, see Amazon Bedrock Guardrails in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createGuardrail(_ input: CreateGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGuardrailResponse {
+    public func createGuardrail(_ input: CreateGuardrailRequest, logger: Logger = .current) async throws -> CreateGuardrailResponse {
         try await self.client.execute(
             operation: "CreateGuardrail", 
             path: "/guardrails", 
@@ -665,7 +665,7 @@ public struct Bedrock: AWSService {
         tags: [Tag]? = nil,
         topicPolicyConfig: GuardrailTopicPolicyConfig? = nil,
         wordPolicyConfig: GuardrailWordPolicyConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGuardrailResponse {
         let input = CreateGuardrailRequest(
             automatedReasoningPolicyConfig: automatedReasoningPolicyConfig, 
@@ -689,7 +689,7 @@ public struct Bedrock: AWSService {
     /// Creates a version of the guardrail. Use this API to create a snapshot of the guardrail when you are satisfied with a configuration, or to compare the configuration with another version.
     @Sendable
     @inlinable
-    public func createGuardrailVersion(_ input: CreateGuardrailVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGuardrailVersionResponse {
+    public func createGuardrailVersion(_ input: CreateGuardrailVersionRequest, logger: Logger = .current) async throws -> CreateGuardrailVersionResponse {
         try await self.client.execute(
             operation: "CreateGuardrailVersion", 
             path: "/guardrails/{guardrailIdentifier}", 
@@ -711,7 +711,7 @@ public struct Bedrock: AWSService {
         clientRequestToken: String? = CreateGuardrailVersionRequest.idempotencyToken(),
         description: String? = nil,
         guardrailIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGuardrailVersionResponse {
         let input = CreateGuardrailVersionRequest(
             clientRequestToken: clientRequestToken, 
@@ -724,7 +724,7 @@ public struct Bedrock: AWSService {
     /// Creates an application inference profile to track metrics and costs when invoking a model. To create an application inference profile for a foundation model in one region, specify the ARN of the model in that region. To create an application inference profile for a foundation model across multiple regions, specify the ARN of the system-defined inference profile that contains the regions that you want to route requests to. For more information, see Increase throughput and resilience with cross-region inference in Amazon Bedrock. in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createInferenceProfile(_ input: CreateInferenceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInferenceProfileResponse {
+    public func createInferenceProfile(_ input: CreateInferenceProfileRequest, logger: Logger = .current) async throws -> CreateInferenceProfileResponse {
         try await self.client.execute(
             operation: "CreateInferenceProfile", 
             path: "/inference-profiles", 
@@ -750,7 +750,7 @@ public struct Bedrock: AWSService {
         inferenceProfileName: String,
         modelSource: InferenceProfileModelSource,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInferenceProfileResponse {
         let input = CreateInferenceProfileRequest(
             clientRequestToken: clientRequestToken, 
@@ -765,7 +765,7 @@ public struct Bedrock: AWSService {
     /// Creates an endpoint for a model from Amazon Bedrock Marketplace. The endpoint is hosted by Amazon SageMaker.
     @Sendable
     @inlinable
-    public func createMarketplaceModelEndpoint(_ input: CreateMarketplaceModelEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMarketplaceModelEndpointResponse {
+    public func createMarketplaceModelEndpoint(_ input: CreateMarketplaceModelEndpointRequest, logger: Logger = .current) async throws -> CreateMarketplaceModelEndpointResponse {
         try await self.client.execute(
             operation: "CreateMarketplaceModelEndpoint", 
             path: "/marketplace-model/endpoints", 
@@ -793,7 +793,7 @@ public struct Bedrock: AWSService {
         endpointName: String,
         modelSourceIdentifier: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMarketplaceModelEndpointResponse {
         let input = CreateMarketplaceModelEndpointRequest(
             acceptEula: acceptEula, 
@@ -809,7 +809,7 @@ public struct Bedrock: AWSService {
     /// Copies a model to another region so that it can be used there. For more information, see Copy models to be used in other regions in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createModelCopyJob(_ input: CreateModelCopyJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelCopyJobResponse {
+    public func createModelCopyJob(_ input: CreateModelCopyJobRequest, logger: Logger = .current) async throws -> CreateModelCopyJobResponse {
         try await self.client.execute(
             operation: "CreateModelCopyJob", 
             path: "/model-copy-jobs", 
@@ -835,7 +835,7 @@ public struct Bedrock: AWSService {
         sourceModelArn: String,
         targetModelName: String,
         targetModelTags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelCopyJobResponse {
         let input = CreateModelCopyJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -850,7 +850,7 @@ public struct Bedrock: AWSService {
     /// Creates a fine-tuning job to customize a base model. You specify the base foundation model and the location of the training data. After the model-customization job completes successfully, your custom model resource will be ready to use. Amazon Bedrock returns validation loss metrics and output generations after the job completes.  For information on the format of training and validation data, see Prepare the datasets.  Model-customization jobs are asynchronous and the completion time depends on the base model and the training/validation data size. To monitor a job, use the GetModelCustomizationJob operation to retrieve the job status. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createModelCustomizationJob(_ input: CreateModelCustomizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelCustomizationJobResponse {
+    public func createModelCustomizationJob(_ input: CreateModelCustomizationJobRequest, logger: Logger = .current) async throws -> CreateModelCustomizationJobResponse {
         try await self.client.execute(
             operation: "CreateModelCustomizationJob", 
             path: "/model-customization-jobs", 
@@ -896,7 +896,7 @@ public struct Bedrock: AWSService {
         trainingDataConfig: TrainingDataConfig,
         validationDataConfig: ValidationDataConfig? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelCustomizationJobResponse {
         let input = CreateModelCustomizationJobRequest(
             baseModelIdentifier: baseModelIdentifier, 
@@ -921,7 +921,7 @@ public struct Bedrock: AWSService {
     /// Creates a model import job to import model that you have customized in other environments, such as Amazon SageMaker. For more information, see Import a customized model
     @Sendable
     @inlinable
-    public func createModelImportJob(_ input: CreateModelImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelImportJobResponse {
+    public func createModelImportJob(_ input: CreateModelImportJobRequest, logger: Logger = .current) async throws -> CreateModelImportJobResponse {
         try await self.client.execute(
             operation: "CreateModelImportJob", 
             path: "/model-import-jobs", 
@@ -955,7 +955,7 @@ public struct Bedrock: AWSService {
         modelDataSource: ModelDataSource,
         roleArn: String,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelImportJobResponse {
         let input = CreateModelImportJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -974,7 +974,7 @@ public struct Bedrock: AWSService {
     /// Creates a batch inference job to invoke a model on multiple prompts. Format your data according to Format your inference data and upload it to an Amazon S3 bucket. For more information, see Process multiple prompts with batch inference. The response returns a jobArn that you can use to stop or get details about the job.
     @Sendable
     @inlinable
-    public func createModelInvocationJob(_ input: CreateModelInvocationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelInvocationJobResponse {
+    public func createModelInvocationJob(_ input: CreateModelInvocationJobRequest, logger: Logger = .current) async throws -> CreateModelInvocationJobResponse {
         try await self.client.execute(
             operation: "CreateModelInvocationJob", 
             path: "/model-invocation-job", 
@@ -1010,7 +1010,7 @@ public struct Bedrock: AWSService {
         tags: [Tag]? = nil,
         timeoutDurationInHours: Int? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelInvocationJobResponse {
         let input = CreateModelInvocationJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -1030,7 +1030,7 @@ public struct Bedrock: AWSService {
     /// Creates a prompt router that manages the routing of requests between multiple foundation models based on the routing criteria.
     @Sendable
     @inlinable
-    public func createPromptRouter(_ input: CreatePromptRouterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePromptRouterResponse {
+    public func createPromptRouter(_ input: CreatePromptRouterRequest, logger: Logger = .current) async throws -> CreatePromptRouterResponse {
         try await self.client.execute(
             operation: "CreatePromptRouter", 
             path: "/prompt-routers", 
@@ -1060,7 +1060,7 @@ public struct Bedrock: AWSService {
         promptRouterName: String,
         routingCriteria: RoutingCriteria,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePromptRouterResponse {
         let input = CreatePromptRouterRequest(
             clientRequestToken: clientRequestToken, 
@@ -1077,7 +1077,7 @@ public struct Bedrock: AWSService {
     /// Creates dedicated throughput for a base or custom model with the model units and for the duration that you specify. For pricing details, see Amazon Bedrock Pricing. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createProvisionedModelThroughput(_ input: CreateProvisionedModelThroughputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisionedModelThroughputResponse {
+    public func createProvisionedModelThroughput(_ input: CreateProvisionedModelThroughputRequest, logger: Logger = .current) async throws -> CreateProvisionedModelThroughputResponse {
         try await self.client.execute(
             operation: "CreateProvisionedModelThroughput", 
             path: "/provisioned-model-throughput", 
@@ -1105,7 +1105,7 @@ public struct Bedrock: AWSService {
         modelUnits: Int,
         provisionedModelName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisionedModelThroughputResponse {
         let input = CreateProvisionedModelThroughputRequest(
             clientRequestToken: clientRequestToken, 
@@ -1121,7 +1121,7 @@ public struct Bedrock: AWSService {
     /// Deletes an Automated Reasoning policy or policy version. This operation is idempotent. If you delete a policy more than once, each call succeeds. Deleting a policy removes it permanently and cannot be undone.
     @Sendable
     @inlinable
-    public func deleteAutomatedReasoningPolicy(_ input: DeleteAutomatedReasoningPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutomatedReasoningPolicyResponse {
+    public func deleteAutomatedReasoningPolicy(_ input: DeleteAutomatedReasoningPolicyRequest, logger: Logger = .current) async throws -> DeleteAutomatedReasoningPolicyResponse {
         try await self.client.execute(
             operation: "DeleteAutomatedReasoningPolicy", 
             path: "/automated-reasoning-policies/{policyArn}", 
@@ -1141,7 +1141,7 @@ public struct Bedrock: AWSService {
     public func deleteAutomatedReasoningPolicy(
         force: Bool? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutomatedReasoningPolicyResponse {
         let input = DeleteAutomatedReasoningPolicyRequest(
             force: force, 
@@ -1153,7 +1153,7 @@ public struct Bedrock: AWSService {
     /// Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.
     @Sendable
     @inlinable
-    public func deleteAutomatedReasoningPolicyBuildWorkflow(_ input: DeleteAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutomatedReasoningPolicyBuildWorkflowResponse {
+    public func deleteAutomatedReasoningPolicyBuildWorkflow(_ input: DeleteAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = .current) async throws -> DeleteAutomatedReasoningPolicyBuildWorkflowResponse {
         try await self.client.execute(
             operation: "DeleteAutomatedReasoningPolicyBuildWorkflow", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}", 
@@ -1175,7 +1175,7 @@ public struct Bedrock: AWSService {
         buildWorkflowId: String,
         lastUpdatedAt: Date,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutomatedReasoningPolicyBuildWorkflowResponse {
         let input = DeleteAutomatedReasoningPolicyBuildWorkflowRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -1188,7 +1188,7 @@ public struct Bedrock: AWSService {
     /// Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.
     @Sendable
     @inlinable
-    public func deleteAutomatedReasoningPolicyTestCase(_ input: DeleteAutomatedReasoningPolicyTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutomatedReasoningPolicyTestCaseResponse {
+    public func deleteAutomatedReasoningPolicyTestCase(_ input: DeleteAutomatedReasoningPolicyTestCaseRequest, logger: Logger = .current) async throws -> DeleteAutomatedReasoningPolicyTestCaseResponse {
         try await self.client.execute(
             operation: "DeleteAutomatedReasoningPolicyTestCase", 
             path: "/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}", 
@@ -1210,7 +1210,7 @@ public struct Bedrock: AWSService {
         lastUpdatedAt: Date,
         policyArn: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutomatedReasoningPolicyTestCaseResponse {
         let input = DeleteAutomatedReasoningPolicyTestCaseRequest(
             lastUpdatedAt: lastUpdatedAt, 
@@ -1223,7 +1223,7 @@ public struct Bedrock: AWSService {
     /// Deletes a custom model that you created earlier. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func deleteCustomModel(_ input: DeleteCustomModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomModelResponse {
+    public func deleteCustomModel(_ input: DeleteCustomModelRequest, logger: Logger = .current) async throws -> DeleteCustomModelResponse {
         try await self.client.execute(
             operation: "DeleteCustomModel", 
             path: "/custom-models/{modelIdentifier}", 
@@ -1241,7 +1241,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteCustomModel(
         modelIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomModelResponse {
         let input = DeleteCustomModelRequest(
             modelIdentifier: modelIdentifier
@@ -1252,7 +1252,7 @@ public struct Bedrock: AWSService {
     /// Deletes a custom model deployment. This operation stops the deployment and removes it from your account. After deletion, the deployment ARN can no longer be used for inference requests. The following actions are related to the DeleteCustomModelDeployment operation:    CreateCustomModelDeployment     GetCustomModelDeployment     ListCustomModelDeployments
     @Sendable
     @inlinable
-    public func deleteCustomModelDeployment(_ input: DeleteCustomModelDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomModelDeploymentResponse {
+    public func deleteCustomModelDeployment(_ input: DeleteCustomModelDeploymentRequest, logger: Logger = .current) async throws -> DeleteCustomModelDeploymentResponse {
         try await self.client.execute(
             operation: "DeleteCustomModelDeployment", 
             path: "/model-customization/custom-model-deployments/{customModelDeploymentIdentifier}", 
@@ -1270,7 +1270,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteCustomModelDeployment(
         customModelDeploymentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomModelDeploymentResponse {
         let input = DeleteCustomModelDeploymentRequest(
             customModelDeploymentIdentifier: customModelDeploymentIdentifier
@@ -1281,7 +1281,7 @@ public struct Bedrock: AWSService {
     /// Deletes the account-level enforced guardrail configuration.
     @Sendable
     @inlinable
-    public func deleteEnforcedGuardrailConfiguration(_ input: DeleteEnforcedGuardrailConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnforcedGuardrailConfigurationResponse {
+    public func deleteEnforcedGuardrailConfiguration(_ input: DeleteEnforcedGuardrailConfigurationRequest, logger: Logger = .current) async throws -> DeleteEnforcedGuardrailConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteEnforcedGuardrailConfiguration", 
             path: "/enforcedGuardrailsConfiguration/{configId}", 
@@ -1299,7 +1299,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteEnforcedGuardrailConfiguration(
         configId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnforcedGuardrailConfigurationResponse {
         let input = DeleteEnforcedGuardrailConfigurationRequest(
             configId: configId
@@ -1310,7 +1310,7 @@ public struct Bedrock: AWSService {
     /// Delete the model access agreement for the specified model.
     @Sendable
     @inlinable
-    public func deleteFoundationModelAgreement(_ input: DeleteFoundationModelAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFoundationModelAgreementResponse {
+    public func deleteFoundationModelAgreement(_ input: DeleteFoundationModelAgreementRequest, logger: Logger = .current) async throws -> DeleteFoundationModelAgreementResponse {
         try await self.client.execute(
             operation: "DeleteFoundationModelAgreement", 
             path: "/delete-foundation-model-agreement", 
@@ -1328,7 +1328,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteFoundationModelAgreement(
         modelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFoundationModelAgreementResponse {
         let input = DeleteFoundationModelAgreementRequest(
             modelId: modelId
@@ -1339,7 +1339,7 @@ public struct Bedrock: AWSService {
     /// Deletes a guardrail.   To delete a guardrail, only specify the ARN of the guardrail in the guardrailIdentifier field. If you delete a guardrail, all of its versions will be deleted.   To delete a version of a guardrail, specify the ARN of the guardrail in the guardrailIdentifier field and the version in the guardrailVersion field.
     @Sendable
     @inlinable
-    public func deleteGuardrail(_ input: DeleteGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGuardrailResponse {
+    public func deleteGuardrail(_ input: DeleteGuardrailRequest, logger: Logger = .current) async throws -> DeleteGuardrailResponse {
         try await self.client.execute(
             operation: "DeleteGuardrail", 
             path: "/guardrails/{guardrailIdentifier}", 
@@ -1359,7 +1359,7 @@ public struct Bedrock: AWSService {
     public func deleteGuardrail(
         guardrailIdentifier: String,
         guardrailVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGuardrailResponse {
         let input = DeleteGuardrailRequest(
             guardrailIdentifier: guardrailIdentifier, 
@@ -1371,7 +1371,7 @@ public struct Bedrock: AWSService {
     /// Deletes a custom model that you imported earlier. For more information, see Import a customized model in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func deleteImportedModel(_ input: DeleteImportedModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImportedModelResponse {
+    public func deleteImportedModel(_ input: DeleteImportedModelRequest, logger: Logger = .current) async throws -> DeleteImportedModelResponse {
         try await self.client.execute(
             operation: "DeleteImportedModel", 
             path: "/imported-models/{modelIdentifier}", 
@@ -1389,7 +1389,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteImportedModel(
         modelIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImportedModelResponse {
         let input = DeleteImportedModelRequest(
             modelIdentifier: modelIdentifier
@@ -1400,7 +1400,7 @@ public struct Bedrock: AWSService {
     /// Deletes an application inference profile. For more information, see Increase throughput and resilience with cross-region inference in Amazon Bedrock. in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func deleteInferenceProfile(_ input: DeleteInferenceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInferenceProfileResponse {
+    public func deleteInferenceProfile(_ input: DeleteInferenceProfileRequest, logger: Logger = .current) async throws -> DeleteInferenceProfileResponse {
         try await self.client.execute(
             operation: "DeleteInferenceProfile", 
             path: "/inference-profiles/{inferenceProfileIdentifier}", 
@@ -1418,7 +1418,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteInferenceProfile(
         inferenceProfileIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInferenceProfileResponse {
         let input = DeleteInferenceProfileRequest(
             inferenceProfileIdentifier: inferenceProfileIdentifier
@@ -1429,7 +1429,7 @@ public struct Bedrock: AWSService {
     /// Deletes an endpoint for a model from Amazon Bedrock Marketplace.
     @Sendable
     @inlinable
-    public func deleteMarketplaceModelEndpoint(_ input: DeleteMarketplaceModelEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMarketplaceModelEndpointResponse {
+    public func deleteMarketplaceModelEndpoint(_ input: DeleteMarketplaceModelEndpointRequest, logger: Logger = .current) async throws -> DeleteMarketplaceModelEndpointResponse {
         try await self.client.execute(
             operation: "DeleteMarketplaceModelEndpoint", 
             path: "/marketplace-model/endpoints/{endpointArn}", 
@@ -1447,7 +1447,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteMarketplaceModelEndpoint(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMarketplaceModelEndpointResponse {
         let input = DeleteMarketplaceModelEndpointRequest(
             endpointArn: endpointArn
@@ -1458,7 +1458,7 @@ public struct Bedrock: AWSService {
     /// Delete the invocation logging.
     @Sendable
     @inlinable
-    public func deleteModelInvocationLoggingConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteModelInvocationLoggingConfigurationResponse {
+    public func deleteModelInvocationLoggingConfiguration(logger: Logger = .current) async throws -> DeleteModelInvocationLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteModelInvocationLoggingConfiguration", 
             path: "/logging/modelinvocations", 
@@ -1471,7 +1471,7 @@ public struct Bedrock: AWSService {
     /// Deletes a specified prompt router. This action cannot be undone.
     @Sendable
     @inlinable
-    public func deletePromptRouter(_ input: DeletePromptRouterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePromptRouterResponse {
+    public func deletePromptRouter(_ input: DeletePromptRouterRequest, logger: Logger = .current) async throws -> DeletePromptRouterResponse {
         try await self.client.execute(
             operation: "DeletePromptRouter", 
             path: "/prompt-routers/{promptRouterArn}", 
@@ -1489,7 +1489,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deletePromptRouter(
         promptRouterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePromptRouterResponse {
         let input = DeletePromptRouterRequest(
             promptRouterArn: promptRouterArn
@@ -1500,7 +1500,7 @@ public struct Bedrock: AWSService {
     /// Deletes a Provisioned Throughput. You can't delete a Provisioned Throughput before the commitment term is over. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func deleteProvisionedModelThroughput(_ input: DeleteProvisionedModelThroughputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProvisionedModelThroughputResponse {
+    public func deleteProvisionedModelThroughput(_ input: DeleteProvisionedModelThroughputRequest, logger: Logger = .current) async throws -> DeleteProvisionedModelThroughputResponse {
         try await self.client.execute(
             operation: "DeleteProvisionedModelThroughput", 
             path: "/provisioned-model-throughput/{provisionedModelId}", 
@@ -1518,7 +1518,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteProvisionedModelThroughput(
         provisionedModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProvisionedModelThroughputResponse {
         let input = DeleteProvisionedModelThroughputRequest(
             provisionedModelId: provisionedModelId
@@ -1529,7 +1529,7 @@ public struct Bedrock: AWSService {
     /// Deletes a previously created Bedrock resource policy.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/resource-policy/{resourceArn}", 
@@ -1547,7 +1547,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1558,7 +1558,7 @@ public struct Bedrock: AWSService {
     /// Deregisters an endpoint for a model from Amazon Bedrock Marketplace. This operation removes the endpoint's association with Amazon Bedrock but does not delete the underlying Amazon SageMaker endpoint.
     @Sendable
     @inlinable
-    public func deregisterMarketplaceModelEndpoint(_ input: DeregisterMarketplaceModelEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterMarketplaceModelEndpointResponse {
+    public func deregisterMarketplaceModelEndpoint(_ input: DeregisterMarketplaceModelEndpointRequest, logger: Logger = .current) async throws -> DeregisterMarketplaceModelEndpointResponse {
         try await self.client.execute(
             operation: "DeregisterMarketplaceModelEndpoint", 
             path: "/marketplace-model/endpoints/{endpointArn}/registration", 
@@ -1576,7 +1576,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func deregisterMarketplaceModelEndpoint(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterMarketplaceModelEndpointResponse {
         let input = DeregisterMarketplaceModelEndpointRequest(
             endpointArn: endpointArn
@@ -1587,7 +1587,7 @@ public struct Bedrock: AWSService {
     /// Exports the policy definition for an Automated Reasoning policy version. Returns the complete policy definition including rules, variables, and custom variable types in a structured format.
     @Sendable
     @inlinable
-    public func exportAutomatedReasoningPolicyVersion(_ input: ExportAutomatedReasoningPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportAutomatedReasoningPolicyVersionResponse {
+    public func exportAutomatedReasoningPolicyVersion(_ input: ExportAutomatedReasoningPolicyVersionRequest, logger: Logger = .current) async throws -> ExportAutomatedReasoningPolicyVersionResponse {
         try await self.client.execute(
             operation: "ExportAutomatedReasoningPolicyVersion", 
             path: "/automated-reasoning-policies/{policyArn}/export", 
@@ -1605,7 +1605,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func exportAutomatedReasoningPolicyVersion(
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportAutomatedReasoningPolicyVersionResponse {
         let input = ExportAutomatedReasoningPolicyVersionRequest(
             policyArn: policyArn
@@ -1616,7 +1616,7 @@ public struct Bedrock: AWSService {
     /// Returns the account-wide data retention mode for Amazon Bedrock.
     @Sendable
     @inlinable
-    public func getAccountDataRetention(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountDataRetentionResponse {
+    public func getAccountDataRetention(logger: Logger = .current) async throws -> GetAccountDataRetentionResponse {
         try await self.client.execute(
             operation: "GetAccountDataRetention", 
             path: "/data-retention", 
@@ -1629,7 +1629,7 @@ public struct Bedrock: AWSService {
     /// Gets information about an advanced prompt optimization job.
     @Sendable
     @inlinable
-    public func getAdvancedPromptOptimizationJob(_ input: GetAdvancedPromptOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdvancedPromptOptimizationJobResponse {
+    public func getAdvancedPromptOptimizationJob(_ input: GetAdvancedPromptOptimizationJobRequest, logger: Logger = .current) async throws -> GetAdvancedPromptOptimizationJobResponse {
         try await self.client.execute(
             operation: "GetAdvancedPromptOptimizationJob", 
             path: "/advanced-prompt-optimization-jobs/{jobIdentifier}", 
@@ -1647,7 +1647,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getAdvancedPromptOptimizationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAdvancedPromptOptimizationJobResponse {
         let input = GetAdvancedPromptOptimizationJobRequest(
             jobIdentifier: jobIdentifier
@@ -1658,7 +1658,7 @@ public struct Bedrock: AWSService {
     /// Retrieves details about an Automated Reasoning policy or policy version. Returns information including the policy definition, metadata, and timestamps.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicy(_ input: GetAutomatedReasoningPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyResponse {
+    public func getAutomatedReasoningPolicy(_ input: GetAutomatedReasoningPolicyRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicy", 
             path: "/automated-reasoning-policies/{policyArn}", 
@@ -1676,7 +1676,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getAutomatedReasoningPolicy(
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyResponse {
         let input = GetAutomatedReasoningPolicyRequest(
             policyArn: policyArn
@@ -1687,7 +1687,7 @@ public struct Bedrock: AWSService {
     /// Retrieves the current annotations for an Automated Reasoning policy build workflow. Annotations contain corrections to the rules, variables and types to be applied to the policy.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicyAnnotations(_ input: GetAutomatedReasoningPolicyAnnotationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyAnnotationsResponse {
+    public func getAutomatedReasoningPolicyAnnotations(_ input: GetAutomatedReasoningPolicyAnnotationsRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyAnnotationsResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicyAnnotations", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/annotations", 
@@ -1707,7 +1707,7 @@ public struct Bedrock: AWSService {
     public func getAutomatedReasoningPolicyAnnotations(
         buildWorkflowId: String,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyAnnotationsResponse {
         let input = GetAutomatedReasoningPolicyAnnotationsRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -1719,7 +1719,7 @@ public struct Bedrock: AWSService {
     /// Retrieves detailed information about an Automated Reasoning policy build workflow, including its status, configuration, and metadata.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicyBuildWorkflow(_ input: GetAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyBuildWorkflowResponse {
+    public func getAutomatedReasoningPolicyBuildWorkflow(_ input: GetAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyBuildWorkflowResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicyBuildWorkflow", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}", 
@@ -1739,7 +1739,7 @@ public struct Bedrock: AWSService {
     public func getAutomatedReasoningPolicyBuildWorkflow(
         buildWorkflowId: String,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyBuildWorkflowResponse {
         let input = GetAutomatedReasoningPolicyBuildWorkflowRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -1751,7 +1751,7 @@ public struct Bedrock: AWSService {
     /// Retrieves the resulting assets from a completed Automated Reasoning policy build workflow, including build logs, quality reports, and generated policy artifacts.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicyBuildWorkflowResultAssets(_ input: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse {
+    public func getAutomatedReasoningPolicyBuildWorkflowResultAssets(_ input: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicyBuildWorkflowResultAssets", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/result-assets", 
@@ -1775,7 +1775,7 @@ public struct Bedrock: AWSService {
         assetType: AutomatedReasoningPolicyBuildResultAssetType,
         buildWorkflowId: String,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse {
         let input = GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest(
             assetId: assetId, 
@@ -1789,7 +1789,7 @@ public struct Bedrock: AWSService {
     /// Retrieves the next test scenario for validating an Automated Reasoning policy. This is used during the interactive policy refinement process to test policy behavior.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicyNextScenario(_ input: GetAutomatedReasoningPolicyNextScenarioRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyNextScenarioResponse {
+    public func getAutomatedReasoningPolicyNextScenario(_ input: GetAutomatedReasoningPolicyNextScenarioRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyNextScenarioResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicyNextScenario", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/scenarios", 
@@ -1809,7 +1809,7 @@ public struct Bedrock: AWSService {
     public func getAutomatedReasoningPolicyNextScenario(
         buildWorkflowId: String,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyNextScenarioResponse {
         let input = GetAutomatedReasoningPolicyNextScenarioRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -1821,7 +1821,7 @@ public struct Bedrock: AWSService {
     /// Retrieves details about a specific Automated Reasoning policy test.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicyTestCase(_ input: GetAutomatedReasoningPolicyTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyTestCaseResponse {
+    public func getAutomatedReasoningPolicyTestCase(_ input: GetAutomatedReasoningPolicyTestCaseRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyTestCaseResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicyTestCase", 
             path: "/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}", 
@@ -1841,7 +1841,7 @@ public struct Bedrock: AWSService {
     public func getAutomatedReasoningPolicyTestCase(
         policyArn: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyTestCaseResponse {
         let input = GetAutomatedReasoningPolicyTestCaseRequest(
             policyArn: policyArn, 
@@ -1853,7 +1853,7 @@ public struct Bedrock: AWSService {
     /// Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.
     @Sendable
     @inlinable
-    public func getAutomatedReasoningPolicyTestResult(_ input: GetAutomatedReasoningPolicyTestResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomatedReasoningPolicyTestResultResponse {
+    public func getAutomatedReasoningPolicyTestResult(_ input: GetAutomatedReasoningPolicyTestResultRequest, logger: Logger = .current) async throws -> GetAutomatedReasoningPolicyTestResultResponse {
         try await self.client.execute(
             operation: "GetAutomatedReasoningPolicyTestResult", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-cases/{testCaseId}/test-results", 
@@ -1875,7 +1875,7 @@ public struct Bedrock: AWSService {
         buildWorkflowId: String,
         policyArn: String,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomatedReasoningPolicyTestResultResponse {
         let input = GetAutomatedReasoningPolicyTestResultRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -1888,7 +1888,7 @@ public struct Bedrock: AWSService {
     /// Get the properties associated with a Amazon Bedrock custom model that you have created. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getCustomModel(_ input: GetCustomModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomModelResponse {
+    public func getCustomModel(_ input: GetCustomModelRequest, logger: Logger = .current) async throws -> GetCustomModelResponse {
         try await self.client.execute(
             operation: "GetCustomModel", 
             path: "/custom-models/{modelIdentifier}", 
@@ -1906,7 +1906,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getCustomModel(
         modelIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomModelResponse {
         let input = GetCustomModelRequest(
             modelIdentifier: modelIdentifier
@@ -1917,7 +1917,7 @@ public struct Bedrock: AWSService {
     /// Retrieves information about a custom model deployment, including its status, configuration, and metadata. Use this operation to monitor the deployment status and retrieve details needed for inference requests. The following actions are related to the GetCustomModelDeployment operation:    CreateCustomModelDeployment     ListCustomModelDeployments     DeleteCustomModelDeployment
     @Sendable
     @inlinable
-    public func getCustomModelDeployment(_ input: GetCustomModelDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomModelDeploymentResponse {
+    public func getCustomModelDeployment(_ input: GetCustomModelDeploymentRequest, logger: Logger = .current) async throws -> GetCustomModelDeploymentResponse {
         try await self.client.execute(
             operation: "GetCustomModelDeployment", 
             path: "/model-customization/custom-model-deployments/{customModelDeploymentIdentifier}", 
@@ -1935,7 +1935,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getCustomModelDeployment(
         customModelDeploymentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomModelDeploymentResponse {
         let input = GetCustomModelDeploymentRequest(
             customModelDeploymentIdentifier: customModelDeploymentIdentifier
@@ -1946,7 +1946,7 @@ public struct Bedrock: AWSService {
     /// Gets information about an evaluation job, such as the status of the job.
     @Sendable
     @inlinable
-    public func getEvaluationJob(_ input: GetEvaluationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvaluationJobResponse {
+    public func getEvaluationJob(_ input: GetEvaluationJobRequest, logger: Logger = .current) async throws -> GetEvaluationJobResponse {
         try await self.client.execute(
             operation: "GetEvaluationJob", 
             path: "/evaluation-jobs/{jobIdentifier}", 
@@ -1964,7 +1964,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getEvaluationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvaluationJobResponse {
         let input = GetEvaluationJobRequest(
             jobIdentifier: jobIdentifier
@@ -1975,7 +1975,7 @@ public struct Bedrock: AWSService {
     /// Get details about a Amazon Bedrock foundation model.
     @Sendable
     @inlinable
-    public func getFoundationModel(_ input: GetFoundationModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFoundationModelResponse {
+    public func getFoundationModel(_ input: GetFoundationModelRequest, logger: Logger = .current) async throws -> GetFoundationModelResponse {
         try await self.client.execute(
             operation: "GetFoundationModel", 
             path: "/foundation-models/{modelIdentifier}", 
@@ -1993,7 +1993,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getFoundationModel(
         modelIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFoundationModelResponse {
         let input = GetFoundationModelRequest(
             modelIdentifier: modelIdentifier
@@ -2004,7 +2004,7 @@ public struct Bedrock: AWSService {
     /// Get information about the Foundation model availability.
     @Sendable
     @inlinable
-    public func getFoundationModelAvailability(_ input: GetFoundationModelAvailabilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFoundationModelAvailabilityResponse {
+    public func getFoundationModelAvailability(_ input: GetFoundationModelAvailabilityRequest, logger: Logger = .current) async throws -> GetFoundationModelAvailabilityResponse {
         try await self.client.execute(
             operation: "GetFoundationModelAvailability", 
             path: "/foundation-model-availability/{modelId}", 
@@ -2022,7 +2022,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getFoundationModelAvailability(
         modelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFoundationModelAvailabilityResponse {
         let input = GetFoundationModelAvailabilityRequest(
             modelId: modelId
@@ -2033,7 +2033,7 @@ public struct Bedrock: AWSService {
     /// Gets details about a guardrail. If you don't specify a version, the response returns details for the DRAFT version.
     @Sendable
     @inlinable
-    public func getGuardrail(_ input: GetGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGuardrailResponse {
+    public func getGuardrail(_ input: GetGuardrailRequest, logger: Logger = .current) async throws -> GetGuardrailResponse {
         try await self.client.execute(
             operation: "GetGuardrail", 
             path: "/guardrails/{guardrailIdentifier}", 
@@ -2053,7 +2053,7 @@ public struct Bedrock: AWSService {
     public func getGuardrail(
         guardrailIdentifier: String,
         guardrailVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGuardrailResponse {
         let input = GetGuardrailRequest(
             guardrailIdentifier: guardrailIdentifier, 
@@ -2065,7 +2065,7 @@ public struct Bedrock: AWSService {
     /// Gets properties associated with a customized model you imported.
     @Sendable
     @inlinable
-    public func getImportedModel(_ input: GetImportedModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportedModelResponse {
+    public func getImportedModel(_ input: GetImportedModelRequest, logger: Logger = .current) async throws -> GetImportedModelResponse {
         try await self.client.execute(
             operation: "GetImportedModel", 
             path: "/imported-models/{modelIdentifier}", 
@@ -2083,7 +2083,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getImportedModel(
         modelIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportedModelResponse {
         let input = GetImportedModelRequest(
             modelIdentifier: modelIdentifier
@@ -2094,7 +2094,7 @@ public struct Bedrock: AWSService {
     /// Gets information about an inference profile. For more information, see Increase throughput and resilience with cross-region inference in Amazon Bedrock. in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getInferenceProfile(_ input: GetInferenceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInferenceProfileResponse {
+    public func getInferenceProfile(_ input: GetInferenceProfileRequest, logger: Logger = .current) async throws -> GetInferenceProfileResponse {
         try await self.client.execute(
             operation: "GetInferenceProfile", 
             path: "/inference-profiles/{inferenceProfileIdentifier}", 
@@ -2112,7 +2112,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getInferenceProfile(
         inferenceProfileIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInferenceProfileResponse {
         let input = GetInferenceProfileRequest(
             inferenceProfileIdentifier: inferenceProfileIdentifier
@@ -2123,7 +2123,7 @@ public struct Bedrock: AWSService {
     /// Retrieves details about a specific endpoint for a model from Amazon Bedrock Marketplace.
     @Sendable
     @inlinable
-    public func getMarketplaceModelEndpoint(_ input: GetMarketplaceModelEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMarketplaceModelEndpointResponse {
+    public func getMarketplaceModelEndpoint(_ input: GetMarketplaceModelEndpointRequest, logger: Logger = .current) async throws -> GetMarketplaceModelEndpointResponse {
         try await self.client.execute(
             operation: "GetMarketplaceModelEndpoint", 
             path: "/marketplace-model/endpoints/{endpointArn}", 
@@ -2141,7 +2141,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getMarketplaceModelEndpoint(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMarketplaceModelEndpointResponse {
         let input = GetMarketplaceModelEndpointRequest(
             endpointArn: endpointArn
@@ -2152,7 +2152,7 @@ public struct Bedrock: AWSService {
     /// Retrieves information about a model copy job. For more information, see Copy models to be used in other regions in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getModelCopyJob(_ input: GetModelCopyJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelCopyJobResponse {
+    public func getModelCopyJob(_ input: GetModelCopyJobRequest, logger: Logger = .current) async throws -> GetModelCopyJobResponse {
         try await self.client.execute(
             operation: "GetModelCopyJob", 
             path: "/model-copy-jobs/{jobArn}", 
@@ -2170,7 +2170,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getModelCopyJob(
         jobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelCopyJobResponse {
         let input = GetModelCopyJobRequest(
             jobArn: jobArn
@@ -2181,7 +2181,7 @@ public struct Bedrock: AWSService {
     /// Retrieves the properties associated with a model-customization job, including the status of the job. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getModelCustomizationJob(_ input: GetModelCustomizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelCustomizationJobResponse {
+    public func getModelCustomizationJob(_ input: GetModelCustomizationJobRequest, logger: Logger = .current) async throws -> GetModelCustomizationJobResponse {
         try await self.client.execute(
             operation: "GetModelCustomizationJob", 
             path: "/model-customization-jobs/{jobIdentifier}", 
@@ -2199,7 +2199,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getModelCustomizationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelCustomizationJobResponse {
         let input = GetModelCustomizationJobRequest(
             jobIdentifier: jobIdentifier
@@ -2210,7 +2210,7 @@ public struct Bedrock: AWSService {
     /// Retrieves the properties associated with import model job, including the status of the job. For more information, see Import a customized model in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getModelImportJob(_ input: GetModelImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelImportJobResponse {
+    public func getModelImportJob(_ input: GetModelImportJobRequest, logger: Logger = .current) async throws -> GetModelImportJobResponse {
         try await self.client.execute(
             operation: "GetModelImportJob", 
             path: "/model-import-jobs/{jobIdentifier}", 
@@ -2228,7 +2228,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getModelImportJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelImportJobResponse {
         let input = GetModelImportJobRequest(
             jobIdentifier: jobIdentifier
@@ -2239,7 +2239,7 @@ public struct Bedrock: AWSService {
     /// Gets details about a batch inference job. For more information, see Monitor batch inference jobs
     @Sendable
     @inlinable
-    public func getModelInvocationJob(_ input: GetModelInvocationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelInvocationJobResponse {
+    public func getModelInvocationJob(_ input: GetModelInvocationJobRequest, logger: Logger = .current) async throws -> GetModelInvocationJobResponse {
         try await self.client.execute(
             operation: "GetModelInvocationJob", 
             path: "/model-invocation-job/{jobIdentifier}", 
@@ -2257,7 +2257,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getModelInvocationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelInvocationJobResponse {
         let input = GetModelInvocationJobRequest(
             jobIdentifier: jobIdentifier
@@ -2268,7 +2268,7 @@ public struct Bedrock: AWSService {
     /// Get the current configuration values for model invocation logging.
     @Sendable
     @inlinable
-    public func getModelInvocationLoggingConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelInvocationLoggingConfigurationResponse {
+    public func getModelInvocationLoggingConfiguration(logger: Logger = .current) async throws -> GetModelInvocationLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "GetModelInvocationLoggingConfiguration", 
             path: "/logging/modelinvocations", 
@@ -2281,7 +2281,7 @@ public struct Bedrock: AWSService {
     /// Retrieves details about a prompt router.
     @Sendable
     @inlinable
-    public func getPromptRouter(_ input: GetPromptRouterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPromptRouterResponse {
+    public func getPromptRouter(_ input: GetPromptRouterRequest, logger: Logger = .current) async throws -> GetPromptRouterResponse {
         try await self.client.execute(
             operation: "GetPromptRouter", 
             path: "/prompt-routers/{promptRouterArn}", 
@@ -2299,7 +2299,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getPromptRouter(
         promptRouterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPromptRouterResponse {
         let input = GetPromptRouterRequest(
             promptRouterArn: promptRouterArn
@@ -2310,7 +2310,7 @@ public struct Bedrock: AWSService {
     /// Returns details for a Provisioned Throughput. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getProvisionedModelThroughput(_ input: GetProvisionedModelThroughputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProvisionedModelThroughputResponse {
+    public func getProvisionedModelThroughput(_ input: GetProvisionedModelThroughputRequest, logger: Logger = .current) async throws -> GetProvisionedModelThroughputResponse {
         try await self.client.execute(
             operation: "GetProvisionedModelThroughput", 
             path: "/provisioned-model-throughput/{provisionedModelId}", 
@@ -2328,7 +2328,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getProvisionedModelThroughput(
         provisionedModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProvisionedModelThroughputResponse {
         let input = GetProvisionedModelThroughputRequest(
             provisionedModelId: provisionedModelId
@@ -2339,7 +2339,7 @@ public struct Bedrock: AWSService {
     /// Gets the resource policy document for a Bedrock resource
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resource-policy/{resourceArn}", 
@@ -2357,7 +2357,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -2368,7 +2368,7 @@ public struct Bedrock: AWSService {
     /// Get usecase for model access.
     @Sendable
     @inlinable
-    public func getUseCaseForModelAccess(logger: Logger = AWSClient.loggingDisabled) async throws -> GetUseCaseForModelAccessResponse {
+    public func getUseCaseForModelAccess(logger: Logger = .current) async throws -> GetUseCaseForModelAccessResponse {
         try await self.client.execute(
             operation: "GetUseCaseForModelAccess", 
             path: "/use-case-for-model-access", 
@@ -2381,7 +2381,7 @@ public struct Bedrock: AWSService {
     /// Lists the advanced prompt optimization jobs in your account.
     @Sendable
     @inlinable
-    public func listAdvancedPromptOptimizationJobs(_ input: ListAdvancedPromptOptimizationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAdvancedPromptOptimizationJobsResponse {
+    public func listAdvancedPromptOptimizationJobs(_ input: ListAdvancedPromptOptimizationJobsRequest, logger: Logger = .current) async throws -> ListAdvancedPromptOptimizationJobsResponse {
         try await self.client.execute(
             operation: "ListAdvancedPromptOptimizationJobs", 
             path: "/advanced-prompt-optimization-jobs", 
@@ -2405,7 +2405,7 @@ public struct Bedrock: AWSService {
         nextToken: String? = nil,
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAdvancedPromptOptimizationJobsResponse {
         let input = ListAdvancedPromptOptimizationJobsRequest(
             maxResults: maxResults, 
@@ -2419,7 +2419,7 @@ public struct Bedrock: AWSService {
     /// Lists all Automated Reasoning policies in your account, with optional filtering by policy ARN. This helps you manage and discover existing policies.
     @Sendable
     @inlinable
-    public func listAutomatedReasoningPolicies(_ input: ListAutomatedReasoningPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomatedReasoningPoliciesResponse {
+    public func listAutomatedReasoningPolicies(_ input: ListAutomatedReasoningPoliciesRequest, logger: Logger = .current) async throws -> ListAutomatedReasoningPoliciesResponse {
         try await self.client.execute(
             operation: "ListAutomatedReasoningPolicies", 
             path: "/automated-reasoning-policies", 
@@ -2441,7 +2441,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomatedReasoningPoliciesResponse {
         let input = ListAutomatedReasoningPoliciesRequest(
             maxResults: maxResults, 
@@ -2454,7 +2454,7 @@ public struct Bedrock: AWSService {
     /// Lists all build workflows for an Automated Reasoning policy, showing the history of policy creation and modification attempts.
     @Sendable
     @inlinable
-    public func listAutomatedReasoningPolicyBuildWorkflows(_ input: ListAutomatedReasoningPolicyBuildWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomatedReasoningPolicyBuildWorkflowsResponse {
+    public func listAutomatedReasoningPolicyBuildWorkflows(_ input: ListAutomatedReasoningPolicyBuildWorkflowsRequest, logger: Logger = .current) async throws -> ListAutomatedReasoningPolicyBuildWorkflowsResponse {
         try await self.client.execute(
             operation: "ListAutomatedReasoningPolicyBuildWorkflows", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows", 
@@ -2476,7 +2476,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomatedReasoningPolicyBuildWorkflowsResponse {
         let input = ListAutomatedReasoningPolicyBuildWorkflowsRequest(
             maxResults: maxResults, 
@@ -2489,7 +2489,7 @@ public struct Bedrock: AWSService {
     /// Lists tests for an Automated Reasoning policy. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listAutomatedReasoningPolicyTestCases(_ input: ListAutomatedReasoningPolicyTestCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomatedReasoningPolicyTestCasesResponse {
+    public func listAutomatedReasoningPolicyTestCases(_ input: ListAutomatedReasoningPolicyTestCasesRequest, logger: Logger = .current) async throws -> ListAutomatedReasoningPolicyTestCasesResponse {
         try await self.client.execute(
             operation: "ListAutomatedReasoningPolicyTestCases", 
             path: "/automated-reasoning-policies/{policyArn}/test-cases", 
@@ -2511,7 +2511,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomatedReasoningPolicyTestCasesResponse {
         let input = ListAutomatedReasoningPolicyTestCasesRequest(
             maxResults: maxResults, 
@@ -2524,7 +2524,7 @@ public struct Bedrock: AWSService {
     /// Lists test results for an Automated Reasoning policy, showing how the policy performed against various test scenarios and validation checks.
     @Sendable
     @inlinable
-    public func listAutomatedReasoningPolicyTestResults(_ input: ListAutomatedReasoningPolicyTestResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomatedReasoningPolicyTestResultsResponse {
+    public func listAutomatedReasoningPolicyTestResults(_ input: ListAutomatedReasoningPolicyTestResultsRequest, logger: Logger = .current) async throws -> ListAutomatedReasoningPolicyTestResultsResponse {
         try await self.client.execute(
             operation: "ListAutomatedReasoningPolicyTestResults", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-results", 
@@ -2548,7 +2548,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomatedReasoningPolicyTestResultsResponse {
         let input = ListAutomatedReasoningPolicyTestResultsRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -2562,7 +2562,7 @@ public struct Bedrock: AWSService {
     /// Lists custom model deployments in your account. You can filter the results by creation time, name, status, and associated model. Use this operation to manage and monitor your custom model deployments. We recommend using pagination to ensure that the operation returns quickly and successfully. The following actions are related to the ListCustomModelDeployments operation:    CreateCustomModelDeployment     GetCustomModelDeployment     DeleteCustomModelDeployment
     @Sendable
     @inlinable
-    public func listCustomModelDeployments(_ input: ListCustomModelDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomModelDeploymentsResponse {
+    public func listCustomModelDeployments(_ input: ListCustomModelDeploymentsRequest, logger: Logger = .current) async throws -> ListCustomModelDeploymentsResponse {
         try await self.client.execute(
             operation: "ListCustomModelDeployments", 
             path: "/model-customization/custom-model-deployments", 
@@ -2596,7 +2596,7 @@ public struct Bedrock: AWSService {
         sortBy: SortModelsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: CustomModelDeploymentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomModelDeploymentsResponse {
         let input = ListCustomModelDeploymentsRequest(
             createdAfter: createdAfter, 
@@ -2615,7 +2615,7 @@ public struct Bedrock: AWSService {
     /// Returns a list of the custom models that you have created with the CreateModelCustomizationJob operation. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listCustomModels(_ input: ListCustomModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomModelsResponse {
+    public func listCustomModels(_ input: ListCustomModelsRequest, logger: Logger = .current) async throws -> ListCustomModelsResponse {
         try await self.client.execute(
             operation: "ListCustomModels", 
             path: "/custom-models", 
@@ -2653,7 +2653,7 @@ public struct Bedrock: AWSService {
         nextToken: String? = nil,
         sortBy: SortModelsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomModelsResponse {
         let input = ListCustomModelsRequest(
             baseModelArnEquals: baseModelArnEquals, 
@@ -2674,7 +2674,7 @@ public struct Bedrock: AWSService {
     /// Lists the account-level enforced guardrail configurations.
     @Sendable
     @inlinable
-    public func listEnforcedGuardrailsConfiguration(_ input: ListEnforcedGuardrailsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnforcedGuardrailsConfigurationResponse {
+    public func listEnforcedGuardrailsConfiguration(_ input: ListEnforcedGuardrailsConfigurationRequest, logger: Logger = .current) async throws -> ListEnforcedGuardrailsConfigurationResponse {
         try await self.client.execute(
             operation: "ListEnforcedGuardrailsConfiguration", 
             path: "/enforcedGuardrailsConfiguration", 
@@ -2692,7 +2692,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func listEnforcedGuardrailsConfiguration(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnforcedGuardrailsConfigurationResponse {
         let input = ListEnforcedGuardrailsConfigurationRequest(
             nextToken: nextToken
@@ -2703,7 +2703,7 @@ public struct Bedrock: AWSService {
     /// Lists all existing evaluation jobs.
     @Sendable
     @inlinable
-    public func listEvaluationJobs(_ input: ListEvaluationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEvaluationJobsResponse {
+    public func listEvaluationJobs(_ input: ListEvaluationJobsRequest, logger: Logger = .current) async throws -> ListEvaluationJobsResponse {
         try await self.client.execute(
             operation: "ListEvaluationJobs", 
             path: "/evaluation-jobs", 
@@ -2737,7 +2737,7 @@ public struct Bedrock: AWSService {
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: EvaluationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEvaluationJobsResponse {
         let input = ListEvaluationJobsRequest(
             applicationTypeEquals: applicationTypeEquals, 
@@ -2756,7 +2756,7 @@ public struct Bedrock: AWSService {
     /// Get the offers associated with the specified model.
     @Sendable
     @inlinable
-    public func listFoundationModelAgreementOffers(_ input: ListFoundationModelAgreementOffersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFoundationModelAgreementOffersResponse {
+    public func listFoundationModelAgreementOffers(_ input: ListFoundationModelAgreementOffersRequest, logger: Logger = .current) async throws -> ListFoundationModelAgreementOffersResponse {
         try await self.client.execute(
             operation: "ListFoundationModelAgreementOffers", 
             path: "/list-foundation-model-agreement-offers/{modelId}", 
@@ -2776,7 +2776,7 @@ public struct Bedrock: AWSService {
     public func listFoundationModelAgreementOffers(
         modelId: String,
         offerType: OfferType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFoundationModelAgreementOffersResponse {
         let input = ListFoundationModelAgreementOffersRequest(
             modelId: modelId, 
@@ -2788,7 +2788,7 @@ public struct Bedrock: AWSService {
     /// Lists Amazon Bedrock foundation models that you can use. You can filter the results with the request parameters. For more information, see Foundation models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listFoundationModels(_ input: ListFoundationModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFoundationModelsResponse {
+    public func listFoundationModels(_ input: ListFoundationModelsRequest, logger: Logger = .current) async throws -> ListFoundationModelsResponse {
         try await self.client.execute(
             operation: "ListFoundationModels", 
             path: "/foundation-models", 
@@ -2812,7 +2812,7 @@ public struct Bedrock: AWSService {
         byInferenceType: InferenceType? = nil,
         byOutputModality: ModelModality? = nil,
         byProvider: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFoundationModelsResponse {
         let input = ListFoundationModelsRequest(
             byCustomizationType: byCustomizationType, 
@@ -2826,7 +2826,7 @@ public struct Bedrock: AWSService {
     /// Lists details about all the guardrails in an account. To list the DRAFT version of all your guardrails, don't specify the guardrailIdentifier field. To list all versions of a guardrail, specify the ARN of the guardrail in the guardrailIdentifier field. You can set the maximum number of results to return in a response in the maxResults field. If there are more results than the number you set, the response returns a nextToken that you can send in another ListGuardrails request to see the next batch of results.
     @Sendable
     @inlinable
-    public func listGuardrails(_ input: ListGuardrailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGuardrailsResponse {
+    public func listGuardrails(_ input: ListGuardrailsRequest, logger: Logger = .current) async throws -> ListGuardrailsResponse {
         try await self.client.execute(
             operation: "ListGuardrails", 
             path: "/guardrails", 
@@ -2848,7 +2848,7 @@ public struct Bedrock: AWSService {
         guardrailIdentifier: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGuardrailsResponse {
         let input = ListGuardrailsRequest(
             guardrailIdentifier: guardrailIdentifier, 
@@ -2861,7 +2861,7 @@ public struct Bedrock: AWSService {
     /// Returns a list of models you've imported. You can filter the results to return based on one or more criteria. For more information, see Import a customized model in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listImportedModels(_ input: ListImportedModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportedModelsResponse {
+    public func listImportedModels(_ input: ListImportedModelsRequest, logger: Logger = .current) async throws -> ListImportedModelsResponse {
         try await self.client.execute(
             operation: "ListImportedModels", 
             path: "/imported-models", 
@@ -2891,7 +2891,7 @@ public struct Bedrock: AWSService {
         nextToken: String? = nil,
         sortBy: SortModelsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportedModelsResponse {
         let input = ListImportedModelsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -2908,7 +2908,7 @@ public struct Bedrock: AWSService {
     /// Returns a list of inference profiles that you can use. For more information, see Increase throughput and resilience with cross-region inference in Amazon Bedrock. in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listInferenceProfiles(_ input: ListInferenceProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceProfilesResponse {
+    public func listInferenceProfiles(_ input: ListInferenceProfilesRequest, logger: Logger = .current) async throws -> ListInferenceProfilesResponse {
         try await self.client.execute(
             operation: "ListInferenceProfiles", 
             path: "/inference-profiles", 
@@ -2930,7 +2930,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         typeEquals: InferenceProfileType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceProfilesResponse {
         let input = ListInferenceProfilesRequest(
             maxResults: maxResults, 
@@ -2943,7 +2943,7 @@ public struct Bedrock: AWSService {
     /// Lists the endpoints for models from Amazon Bedrock Marketplace in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listMarketplaceModelEndpoints(_ input: ListMarketplaceModelEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMarketplaceModelEndpointsResponse {
+    public func listMarketplaceModelEndpoints(_ input: ListMarketplaceModelEndpointsRequest, logger: Logger = .current) async throws -> ListMarketplaceModelEndpointsResponse {
         try await self.client.execute(
             operation: "ListMarketplaceModelEndpoints", 
             path: "/marketplace-model/endpoints", 
@@ -2965,7 +2965,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         modelSourceEquals: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMarketplaceModelEndpointsResponse {
         let input = ListMarketplaceModelEndpointsRequest(
             maxResults: maxResults, 
@@ -2978,7 +2978,7 @@ public struct Bedrock: AWSService {
     /// Returns a list of model copy jobs that you have submitted. You can filter the jobs to return based on one or more criteria. For more information, see Copy models to be used in other regions in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listModelCopyJobs(_ input: ListModelCopyJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelCopyJobsResponse {
+    public func listModelCopyJobs(_ input: ListModelCopyJobsRequest, logger: Logger = .current) async throws -> ListModelCopyJobsResponse {
         try await self.client.execute(
             operation: "ListModelCopyJobs", 
             path: "/model-copy-jobs", 
@@ -3014,7 +3014,7 @@ public struct Bedrock: AWSService {
         sourceModelArnEquals: String? = nil,
         statusEquals: ModelCopyJobStatus? = nil,
         targetModelNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelCopyJobsResponse {
         let input = ListModelCopyJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -3034,7 +3034,7 @@ public struct Bedrock: AWSService {
     /// Returns a list of model customization jobs that you have submitted. You can filter the jobs to return based on one or more criteria. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listModelCustomizationJobs(_ input: ListModelCustomizationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelCustomizationJobsResponse {
+    public func listModelCustomizationJobs(_ input: ListModelCustomizationJobsRequest, logger: Logger = .current) async throws -> ListModelCustomizationJobsResponse {
         try await self.client.execute(
             operation: "ListModelCustomizationJobs", 
             path: "/model-customization-jobs", 
@@ -3066,7 +3066,7 @@ public struct Bedrock: AWSService {
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: FineTuningJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelCustomizationJobsResponse {
         let input = ListModelCustomizationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -3084,7 +3084,7 @@ public struct Bedrock: AWSService {
     /// Returns a list of import jobs you've submitted. You can filter the results to return based on one or more criteria. For more information, see Import a customized model in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listModelImportJobs(_ input: ListModelImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelImportJobsResponse {
+    public func listModelImportJobs(_ input: ListModelImportJobsRequest, logger: Logger = .current) async throws -> ListModelImportJobsResponse {
         try await self.client.execute(
             operation: "ListModelImportJobs", 
             path: "/model-import-jobs", 
@@ -3116,7 +3116,7 @@ public struct Bedrock: AWSService {
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ModelImportJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelImportJobsResponse {
         let input = ListModelImportJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -3134,7 +3134,7 @@ public struct Bedrock: AWSService {
     /// Lists all batch inference jobs in the account. For more information, see View details about a batch inference job.
     @Sendable
     @inlinable
-    public func listModelInvocationJobs(_ input: ListModelInvocationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelInvocationJobsResponse {
+    public func listModelInvocationJobs(_ input: ListModelInvocationJobsRequest, logger: Logger = .current) async throws -> ListModelInvocationJobsResponse {
         try await self.client.execute(
             operation: "ListModelInvocationJobs", 
             path: "/model-invocation-jobs", 
@@ -3166,7 +3166,7 @@ public struct Bedrock: AWSService {
         statusEquals: ModelInvocationJobStatus? = nil,
         submitTimeAfter: Date? = nil,
         submitTimeBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelInvocationJobsResponse {
         let input = ListModelInvocationJobsRequest(
             maxResults: maxResults, 
@@ -3184,7 +3184,7 @@ public struct Bedrock: AWSService {
     /// Retrieves a list of prompt routers.
     @Sendable
     @inlinable
-    public func listPromptRouters(_ input: ListPromptRoutersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPromptRoutersResponse {
+    public func listPromptRouters(_ input: ListPromptRoutersRequest, logger: Logger = .current) async throws -> ListPromptRoutersResponse {
         try await self.client.execute(
             operation: "ListPromptRouters", 
             path: "/prompt-routers", 
@@ -3206,7 +3206,7 @@ public struct Bedrock: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: PromptRouterType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPromptRoutersResponse {
         let input = ListPromptRoutersRequest(
             maxResults: maxResults, 
@@ -3219,7 +3219,7 @@ public struct Bedrock: AWSService {
     /// Lists the Provisioned Throughputs in the account. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listProvisionedModelThroughputs(_ input: ListProvisionedModelThroughputsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisionedModelThroughputsResponse {
+    public func listProvisionedModelThroughputs(_ input: ListProvisionedModelThroughputsRequest, logger: Logger = .current) async throws -> ListProvisionedModelThroughputsResponse {
         try await self.client.execute(
             operation: "ListProvisionedModelThroughputs", 
             path: "/provisioned-model-throughputs", 
@@ -3253,7 +3253,7 @@ public struct Bedrock: AWSService {
         sortBy: SortByProvisionedModels? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ProvisionedModelStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisionedModelThroughputsResponse {
         let input = ListProvisionedModelThroughputsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -3272,7 +3272,7 @@ public struct Bedrock: AWSService {
     /// List the tags associated with the specified resource. For more information, see Tagging resources in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/listTagsForResource", 
@@ -3290,7 +3290,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -3301,7 +3301,7 @@ public struct Bedrock: AWSService {
     /// Sets the account-wide data retention mode for Amazon Bedrock.
     @Sendable
     @inlinable
-    public func putAccountDataRetention(_ input: PutAccountDataRetentionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountDataRetentionResponse {
+    public func putAccountDataRetention(_ input: PutAccountDataRetentionRequest, logger: Logger = .current) async throws -> PutAccountDataRetentionResponse {
         try await self.client.execute(
             operation: "PutAccountDataRetention", 
             path: "/data-retention", 
@@ -3319,7 +3319,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func putAccountDataRetention(
         mode: DataRetentionMode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountDataRetentionResponse {
         let input = PutAccountDataRetentionRequest(
             mode: mode
@@ -3330,7 +3330,7 @@ public struct Bedrock: AWSService {
     /// Sets the account-level enforced guardrail configuration.
     @Sendable
     @inlinable
-    public func putEnforcedGuardrailConfiguration(_ input: PutEnforcedGuardrailConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEnforcedGuardrailConfigurationResponse {
+    public func putEnforcedGuardrailConfiguration(_ input: PutEnforcedGuardrailConfigurationRequest, logger: Logger = .current) async throws -> PutEnforcedGuardrailConfigurationResponse {
         try await self.client.execute(
             operation: "PutEnforcedGuardrailConfiguration", 
             path: "/enforcedGuardrailsConfiguration", 
@@ -3350,7 +3350,7 @@ public struct Bedrock: AWSService {
     public func putEnforcedGuardrailConfiguration(
         configId: String? = nil,
         guardrailInferenceConfig: AccountEnforcedGuardrailInferenceInputConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEnforcedGuardrailConfigurationResponse {
         let input = PutEnforcedGuardrailConfigurationRequest(
             configId: configId, 
@@ -3362,7 +3362,7 @@ public struct Bedrock: AWSService {
     /// Set the configuration values for model invocation logging.
     @Sendable
     @inlinable
-    public func putModelInvocationLoggingConfiguration(_ input: PutModelInvocationLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutModelInvocationLoggingConfigurationResponse {
+    public func putModelInvocationLoggingConfiguration(_ input: PutModelInvocationLoggingConfigurationRequest, logger: Logger = .current) async throws -> PutModelInvocationLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "PutModelInvocationLoggingConfiguration", 
             path: "/logging/modelinvocations", 
@@ -3380,7 +3380,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func putModelInvocationLoggingConfiguration(
         loggingConfig: LoggingConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutModelInvocationLoggingConfigurationResponse {
         let input = PutModelInvocationLoggingConfigurationRequest(
             loggingConfig: loggingConfig
@@ -3391,7 +3391,7 @@ public struct Bedrock: AWSService {
     /// Adds a resource policy for a Bedrock resource.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/resource-policy", 
@@ -3411,7 +3411,7 @@ public struct Bedrock: AWSService {
     public func putResourcePolicy(
         resourceArn: String,
         resourcePolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             resourceArn: resourceArn, 
@@ -3423,7 +3423,7 @@ public struct Bedrock: AWSService {
     /// Put usecase for model access.
     @Sendable
     @inlinable
-    public func putUseCaseForModelAccess(_ input: PutUseCaseForModelAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutUseCaseForModelAccessResponse {
+    public func putUseCaseForModelAccess(_ input: PutUseCaseForModelAccessRequest, logger: Logger = .current) async throws -> PutUseCaseForModelAccessResponse {
         try await self.client.execute(
             operation: "PutUseCaseForModelAccess", 
             path: "/use-case-for-model-access", 
@@ -3441,7 +3441,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func putUseCaseForModelAccess(
         formData: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutUseCaseForModelAccessResponse {
         let input = PutUseCaseForModelAccessRequest(
             formData: formData
@@ -3452,7 +3452,7 @@ public struct Bedrock: AWSService {
     /// Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.
     @Sendable
     @inlinable
-    public func registerMarketplaceModelEndpoint(_ input: RegisterMarketplaceModelEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterMarketplaceModelEndpointResponse {
+    public func registerMarketplaceModelEndpoint(_ input: RegisterMarketplaceModelEndpointRequest, logger: Logger = .current) async throws -> RegisterMarketplaceModelEndpointResponse {
         try await self.client.execute(
             operation: "RegisterMarketplaceModelEndpoint", 
             path: "/marketplace-model/endpoints/{endpointIdentifier}/registration", 
@@ -3472,7 +3472,7 @@ public struct Bedrock: AWSService {
     public func registerMarketplaceModelEndpoint(
         endpointIdentifier: String,
         modelSourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterMarketplaceModelEndpointResponse {
         let input = RegisterMarketplaceModelEndpointRequest(
             endpointIdentifier: endpointIdentifier, 
@@ -3484,7 +3484,7 @@ public struct Bedrock: AWSService {
     /// Starts a new build workflow for an Automated Reasoning policy. This initiates the process of analyzing source documents and generating policy rules, variables, and types.
     @Sendable
     @inlinable
-    public func startAutomatedReasoningPolicyBuildWorkflow(_ input: StartAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutomatedReasoningPolicyBuildWorkflowResponse {
+    public func startAutomatedReasoningPolicyBuildWorkflow(_ input: StartAutomatedReasoningPolicyBuildWorkflowRequest, logger: Logger = .current) async throws -> StartAutomatedReasoningPolicyBuildWorkflowResponse {
         try await self.client.execute(
             operation: "StartAutomatedReasoningPolicyBuildWorkflow", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowType}/start", 
@@ -3508,7 +3508,7 @@ public struct Bedrock: AWSService {
         clientRequestToken: String? = StartAutomatedReasoningPolicyBuildWorkflowRequest.idempotencyToken(),
         policyArn: String,
         sourceContent: AutomatedReasoningPolicyBuildWorkflowSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutomatedReasoningPolicyBuildWorkflowResponse {
         let input = StartAutomatedReasoningPolicyBuildWorkflowRequest(
             buildWorkflowType: buildWorkflowType, 
@@ -3522,7 +3522,7 @@ public struct Bedrock: AWSService {
     /// Initiates a test workflow to validate Automated Reasoning policy tests. The workflow executes the specified tests against the policy and generates validation results.
     @Sendable
     @inlinable
-    public func startAutomatedReasoningPolicyTestWorkflow(_ input: StartAutomatedReasoningPolicyTestWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutomatedReasoningPolicyTestWorkflowResponse {
+    public func startAutomatedReasoningPolicyTestWorkflow(_ input: StartAutomatedReasoningPolicyTestWorkflowRequest, logger: Logger = .current) async throws -> StartAutomatedReasoningPolicyTestWorkflowResponse {
         try await self.client.execute(
             operation: "StartAutomatedReasoningPolicyTestWorkflow", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-workflows", 
@@ -3546,7 +3546,7 @@ public struct Bedrock: AWSService {
         clientRequestToken: String? = StartAutomatedReasoningPolicyTestWorkflowRequest.idempotencyToken(),
         policyArn: String,
         testCaseIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutomatedReasoningPolicyTestWorkflowResponse {
         let input = StartAutomatedReasoningPolicyTestWorkflowRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -3560,7 +3560,7 @@ public struct Bedrock: AWSService {
     /// Stops an advanced prompt optimization job that is in progress.
     @Sendable
     @inlinable
-    public func stopAdvancedPromptOptimizationJob(_ input: StopAdvancedPromptOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAdvancedPromptOptimizationJobResponse {
+    public func stopAdvancedPromptOptimizationJob(_ input: StopAdvancedPromptOptimizationJobRequest, logger: Logger = .current) async throws -> StopAdvancedPromptOptimizationJobResponse {
         try await self.client.execute(
             operation: "StopAdvancedPromptOptimizationJob", 
             path: "/advanced-prompt-optimization-jobs/{jobIdentifier}/stop", 
@@ -3578,7 +3578,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func stopAdvancedPromptOptimizationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAdvancedPromptOptimizationJobResponse {
         let input = StopAdvancedPromptOptimizationJobRequest(
             jobIdentifier: jobIdentifier
@@ -3589,7 +3589,7 @@ public struct Bedrock: AWSService {
     /// Stops an evaluation job that is current being created or running.
     @Sendable
     @inlinable
-    public func stopEvaluationJob(_ input: StopEvaluationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEvaluationJobResponse {
+    public func stopEvaluationJob(_ input: StopEvaluationJobRequest, logger: Logger = .current) async throws -> StopEvaluationJobResponse {
         try await self.client.execute(
             operation: "StopEvaluationJob", 
             path: "/evaluation-job/{jobIdentifier}/stop", 
@@ -3607,7 +3607,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func stopEvaluationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEvaluationJobResponse {
         let input = StopEvaluationJobRequest(
             jobIdentifier: jobIdentifier
@@ -3618,7 +3618,7 @@ public struct Bedrock: AWSService {
     /// Stops an active model customization job. For more information, see Custom models in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func stopModelCustomizationJob(_ input: StopModelCustomizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopModelCustomizationJobResponse {
+    public func stopModelCustomizationJob(_ input: StopModelCustomizationJobRequest, logger: Logger = .current) async throws -> StopModelCustomizationJobResponse {
         try await self.client.execute(
             operation: "StopModelCustomizationJob", 
             path: "/model-customization-jobs/{jobIdentifier}/stop", 
@@ -3636,7 +3636,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func stopModelCustomizationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopModelCustomizationJobResponse {
         let input = StopModelCustomizationJobRequest(
             jobIdentifier: jobIdentifier
@@ -3647,7 +3647,7 @@ public struct Bedrock: AWSService {
     /// Stops a batch inference job. You're only charged for tokens that were already processed. For more information, see Stop a batch inference job.
     @Sendable
     @inlinable
-    public func stopModelInvocationJob(_ input: StopModelInvocationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopModelInvocationJobResponse {
+    public func stopModelInvocationJob(_ input: StopModelInvocationJobRequest, logger: Logger = .current) async throws -> StopModelInvocationJobResponse {
         try await self.client.execute(
             operation: "StopModelInvocationJob", 
             path: "/model-invocation-job/{jobIdentifier}/stop", 
@@ -3665,7 +3665,7 @@ public struct Bedrock: AWSService {
     @inlinable
     public func stopModelInvocationJob(
         jobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopModelInvocationJobResponse {
         let input = StopModelInvocationJobRequest(
             jobIdentifier: jobIdentifier
@@ -3676,7 +3676,7 @@ public struct Bedrock: AWSService {
     /// Associate tags with a resource. For more information, see Tagging resources in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tagResource", 
@@ -3696,7 +3696,7 @@ public struct Bedrock: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -3708,7 +3708,7 @@ public struct Bedrock: AWSService {
     /// Remove one or more tags from a resource. For more information, see Tagging resources in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untagResource", 
@@ -3728,7 +3728,7 @@ public struct Bedrock: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -3740,7 +3740,7 @@ public struct Bedrock: AWSService {
     /// Updates an existing Automated Reasoning policy with new rules, variables, or configuration. This creates a new version of the policy while preserving the previous version.
     @Sendable
     @inlinable
-    public func updateAutomatedReasoningPolicy(_ input: UpdateAutomatedReasoningPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomatedReasoningPolicyResponse {
+    public func updateAutomatedReasoningPolicy(_ input: UpdateAutomatedReasoningPolicyRequest, logger: Logger = .current) async throws -> UpdateAutomatedReasoningPolicyResponse {
         try await self.client.execute(
             operation: "UpdateAutomatedReasoningPolicy", 
             path: "/automated-reasoning-policies/{policyArn}", 
@@ -3764,7 +3764,7 @@ public struct Bedrock: AWSService {
         name: String? = nil,
         policyArn: String,
         policyDefinition: AutomatedReasoningPolicyDefinition,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomatedReasoningPolicyResponse {
         let input = UpdateAutomatedReasoningPolicyRequest(
             description: description, 
@@ -3778,7 +3778,7 @@ public struct Bedrock: AWSService {
     /// Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.
     @Sendable
     @inlinable
-    public func updateAutomatedReasoningPolicyAnnotations(_ input: UpdateAutomatedReasoningPolicyAnnotationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomatedReasoningPolicyAnnotationsResponse {
+    public func updateAutomatedReasoningPolicyAnnotations(_ input: UpdateAutomatedReasoningPolicyAnnotationsRequest, logger: Logger = .current) async throws -> UpdateAutomatedReasoningPolicyAnnotationsResponse {
         try await self.client.execute(
             operation: "UpdateAutomatedReasoningPolicyAnnotations", 
             path: "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/annotations", 
@@ -3802,7 +3802,7 @@ public struct Bedrock: AWSService {
         buildWorkflowId: String,
         lastUpdatedAnnotationSetHash: String,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomatedReasoningPolicyAnnotationsResponse {
         let input = UpdateAutomatedReasoningPolicyAnnotationsRequest(
             annotations: annotations, 
@@ -3816,7 +3816,7 @@ public struct Bedrock: AWSService {
     /// Updates an existing Automated Reasoning policy test. You can modify the content, query, expected result, and confidence threshold.
     @Sendable
     @inlinable
-    public func updateAutomatedReasoningPolicyTestCase(_ input: UpdateAutomatedReasoningPolicyTestCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomatedReasoningPolicyTestCaseResponse {
+    public func updateAutomatedReasoningPolicyTestCase(_ input: UpdateAutomatedReasoningPolicyTestCaseRequest, logger: Logger = .current) async throws -> UpdateAutomatedReasoningPolicyTestCaseResponse {
         try await self.client.execute(
             operation: "UpdateAutomatedReasoningPolicyTestCase", 
             path: "/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}", 
@@ -3848,7 +3848,7 @@ public struct Bedrock: AWSService {
         policyArn: String,
         queryContent: String? = nil,
         testCaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomatedReasoningPolicyTestCaseResponse {
         let input = UpdateAutomatedReasoningPolicyTestCaseRequest(
             clientRequestToken: clientRequestToken, 
@@ -3866,7 +3866,7 @@ public struct Bedrock: AWSService {
     ///  Updates a custom model deployment with a new custom model. This allows you to deploy updated models without creating new deployment endpoints.
     @Sendable
     @inlinable
-    public func updateCustomModelDeployment(_ input: UpdateCustomModelDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomModelDeploymentResponse {
+    public func updateCustomModelDeployment(_ input: UpdateCustomModelDeploymentRequest, logger: Logger = .current) async throws -> UpdateCustomModelDeploymentResponse {
         try await self.client.execute(
             operation: "UpdateCustomModelDeployment", 
             path: "/model-customization/custom-model-deployments/{customModelDeploymentIdentifier}", 
@@ -3886,7 +3886,7 @@ public struct Bedrock: AWSService {
     public func updateCustomModelDeployment(
         customModelDeploymentIdentifier: String,
         modelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomModelDeploymentResponse {
         let input = UpdateCustomModelDeploymentRequest(
             customModelDeploymentIdentifier: customModelDeploymentIdentifier, 
@@ -3898,7 +3898,7 @@ public struct Bedrock: AWSService {
     /// Updates a guardrail with the values you specify.   Specify a name and optional description.   Specify messages for when the guardrail successfully blocks a prompt or a model response in the blockedInputMessaging and blockedOutputsMessaging fields.   Specify topics for the guardrail to deny in the topicPolicyConfig object. Each GuardrailTopicConfig object in the topicsConfig list pertains to one topic.   Give a name and description so that the guardrail can properly identify the topic.   Specify DENY in the type field.   (Optional) Provide up to five prompts that you would categorize as belonging to the topic in the examples list.     Specify filter strengths for the harmful categories defined in Amazon Bedrock in the contentPolicyConfig object. Each GuardrailContentFilterConfig object in the filtersConfig list pertains to a harmful category. For more information, see Content filters. For more information about the fields in a content filter, see GuardrailContentFilterConfig.   Specify the category in the type field.   Specify the strength of the filter for prompts in the inputStrength field and for model responses in the strength field of the GuardrailContentFilterConfig.     (Optional) For security, include the ARN of a KMS key in the kmsKeyId field.
     @Sendable
     @inlinable
-    public func updateGuardrail(_ input: UpdateGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGuardrailResponse {
+    public func updateGuardrail(_ input: UpdateGuardrailRequest, logger: Logger = .current) async throws -> UpdateGuardrailResponse {
         try await self.client.execute(
             operation: "UpdateGuardrail", 
             path: "/guardrails/{guardrailIdentifier}", 
@@ -3940,7 +3940,7 @@ public struct Bedrock: AWSService {
         sensitiveInformationPolicyConfig: GuardrailSensitiveInformationPolicyConfig? = nil,
         topicPolicyConfig: GuardrailTopicPolicyConfig? = nil,
         wordPolicyConfig: GuardrailWordPolicyConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGuardrailResponse {
         let input = UpdateGuardrailRequest(
             automatedReasoningPolicyConfig: automatedReasoningPolicyConfig, 
@@ -3963,7 +3963,7 @@ public struct Bedrock: AWSService {
     /// Updates the configuration of an existing endpoint for a model from Amazon Bedrock Marketplace.
     @Sendable
     @inlinable
-    public func updateMarketplaceModelEndpoint(_ input: UpdateMarketplaceModelEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMarketplaceModelEndpointResponse {
+    public func updateMarketplaceModelEndpoint(_ input: UpdateMarketplaceModelEndpointRequest, logger: Logger = .current) async throws -> UpdateMarketplaceModelEndpointResponse {
         try await self.client.execute(
             operation: "UpdateMarketplaceModelEndpoint", 
             path: "/marketplace-model/endpoints/{endpointArn}", 
@@ -3985,7 +3985,7 @@ public struct Bedrock: AWSService {
         clientRequestToken: String? = UpdateMarketplaceModelEndpointRequest.idempotencyToken(),
         endpointArn: String,
         endpointConfig: EndpointConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMarketplaceModelEndpointResponse {
         let input = UpdateMarketplaceModelEndpointRequest(
             clientRequestToken: clientRequestToken, 
@@ -3998,7 +3998,7 @@ public struct Bedrock: AWSService {
     /// Updates the name or associated model for a Provisioned Throughput. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func updateProvisionedModelThroughput(_ input: UpdateProvisionedModelThroughputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProvisionedModelThroughputResponse {
+    public func updateProvisionedModelThroughput(_ input: UpdateProvisionedModelThroughputRequest, logger: Logger = .current) async throws -> UpdateProvisionedModelThroughputResponse {
         try await self.client.execute(
             operation: "UpdateProvisionedModelThroughput", 
             path: "/provisioned-model-throughput/{provisionedModelId}", 
@@ -4020,7 +4020,7 @@ public struct Bedrock: AWSService {
         desiredModelId: String? = nil,
         desiredProvisionedModelName: String? = nil,
         provisionedModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProvisionedModelThroughputResponse {
         let input = UpdateProvisionedModelThroughputRequest(
             desiredModelId: desiredModelId, 
@@ -4052,7 +4052,7 @@ extension Bedrock {
     @inlinable
     public func listAdvancedPromptOptimizationJobsPaginator(
         _ input: ListAdvancedPromptOptimizationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAdvancedPromptOptimizationJobsRequest, ListAdvancedPromptOptimizationJobsResponse> {
         return .init(
             input: input,
@@ -4074,7 +4074,7 @@ extension Bedrock {
         maxResults: Int? = nil,
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAdvancedPromptOptimizationJobsRequest, ListAdvancedPromptOptimizationJobsResponse> {
         let input = ListAdvancedPromptOptimizationJobsRequest(
             maxResults: maxResults, 
@@ -4092,7 +4092,7 @@ extension Bedrock {
     @inlinable
     public func listAutomatedReasoningPoliciesPaginator(
         _ input: ListAutomatedReasoningPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPoliciesRequest, ListAutomatedReasoningPoliciesResponse> {
         return .init(
             input: input,
@@ -4112,7 +4112,7 @@ extension Bedrock {
     public func listAutomatedReasoningPoliciesPaginator(
         maxResults: Int? = nil,
         policyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPoliciesRequest, ListAutomatedReasoningPoliciesResponse> {
         let input = ListAutomatedReasoningPoliciesRequest(
             maxResults: maxResults, 
@@ -4129,7 +4129,7 @@ extension Bedrock {
     @inlinable
     public func listAutomatedReasoningPolicyBuildWorkflowsPaginator(
         _ input: ListAutomatedReasoningPolicyBuildWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPolicyBuildWorkflowsRequest, ListAutomatedReasoningPolicyBuildWorkflowsResponse> {
         return .init(
             input: input,
@@ -4149,7 +4149,7 @@ extension Bedrock {
     public func listAutomatedReasoningPolicyBuildWorkflowsPaginator(
         maxResults: Int? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPolicyBuildWorkflowsRequest, ListAutomatedReasoningPolicyBuildWorkflowsResponse> {
         let input = ListAutomatedReasoningPolicyBuildWorkflowsRequest(
             maxResults: maxResults, 
@@ -4166,7 +4166,7 @@ extension Bedrock {
     @inlinable
     public func listAutomatedReasoningPolicyTestCasesPaginator(
         _ input: ListAutomatedReasoningPolicyTestCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPolicyTestCasesRequest, ListAutomatedReasoningPolicyTestCasesResponse> {
         return .init(
             input: input,
@@ -4186,7 +4186,7 @@ extension Bedrock {
     public func listAutomatedReasoningPolicyTestCasesPaginator(
         maxResults: Int? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPolicyTestCasesRequest, ListAutomatedReasoningPolicyTestCasesResponse> {
         let input = ListAutomatedReasoningPolicyTestCasesRequest(
             maxResults: maxResults, 
@@ -4203,7 +4203,7 @@ extension Bedrock {
     @inlinable
     public func listAutomatedReasoningPolicyTestResultsPaginator(
         _ input: ListAutomatedReasoningPolicyTestResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPolicyTestResultsRequest, ListAutomatedReasoningPolicyTestResultsResponse> {
         return .init(
             input: input,
@@ -4225,7 +4225,7 @@ extension Bedrock {
         buildWorkflowId: String,
         maxResults: Int? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomatedReasoningPolicyTestResultsRequest, ListAutomatedReasoningPolicyTestResultsResponse> {
         let input = ListAutomatedReasoningPolicyTestResultsRequest(
             buildWorkflowId: buildWorkflowId, 
@@ -4243,7 +4243,7 @@ extension Bedrock {
     @inlinable
     public func listCustomModelDeploymentsPaginator(
         _ input: ListCustomModelDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomModelDeploymentsRequest, ListCustomModelDeploymentsResponse> {
         return .init(
             input: input,
@@ -4275,7 +4275,7 @@ extension Bedrock {
         sortBy: SortModelsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: CustomModelDeploymentStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomModelDeploymentsRequest, ListCustomModelDeploymentsResponse> {
         let input = ListCustomModelDeploymentsRequest(
             createdAfter: createdAfter, 
@@ -4298,7 +4298,7 @@ extension Bedrock {
     @inlinable
     public func listCustomModelsPaginator(
         _ input: ListCustomModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomModelsRequest, ListCustomModelsResponse> {
         return .init(
             input: input,
@@ -4334,7 +4334,7 @@ extension Bedrock {
         nameContains: String? = nil,
         sortBy: SortModelsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomModelsRequest, ListCustomModelsResponse> {
         let input = ListCustomModelsRequest(
             baseModelArnEquals: baseModelArnEquals, 
@@ -4359,7 +4359,7 @@ extension Bedrock {
     @inlinable
     public func listEnforcedGuardrailsConfigurationPaginator(
         _ input: ListEnforcedGuardrailsConfigurationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnforcedGuardrailsConfigurationRequest, ListEnforcedGuardrailsConfigurationResponse> {
         return .init(
             input: input,
@@ -4375,7 +4375,7 @@ extension Bedrock {
     ///   - logger: Logger used for logging
     @inlinable
     public func listEnforcedGuardrailsConfigurationPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnforcedGuardrailsConfigurationRequest, ListEnforcedGuardrailsConfigurationResponse> {
         let input = ListEnforcedGuardrailsConfigurationRequest(
         )
@@ -4390,7 +4390,7 @@ extension Bedrock {
     @inlinable
     public func listEvaluationJobsPaginator(
         _ input: ListEvaluationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEvaluationJobsRequest, ListEvaluationJobsResponse> {
         return .init(
             input: input,
@@ -4422,7 +4422,7 @@ extension Bedrock {
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: EvaluationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEvaluationJobsRequest, ListEvaluationJobsResponse> {
         let input = ListEvaluationJobsRequest(
             applicationTypeEquals: applicationTypeEquals, 
@@ -4445,7 +4445,7 @@ extension Bedrock {
     @inlinable
     public func listGuardrailsPaginator(
         _ input: ListGuardrailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGuardrailsRequest, ListGuardrailsResponse> {
         return .init(
             input: input,
@@ -4465,7 +4465,7 @@ extension Bedrock {
     public func listGuardrailsPaginator(
         guardrailIdentifier: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGuardrailsRequest, ListGuardrailsResponse> {
         let input = ListGuardrailsRequest(
             guardrailIdentifier: guardrailIdentifier, 
@@ -4482,7 +4482,7 @@ extension Bedrock {
     @inlinable
     public func listImportedModelsPaginator(
         _ input: ListImportedModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportedModelsRequest, ListImportedModelsResponse> {
         return .init(
             input: input,
@@ -4510,7 +4510,7 @@ extension Bedrock {
         nameContains: String? = nil,
         sortBy: SortModelsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportedModelsRequest, ListImportedModelsResponse> {
         let input = ListImportedModelsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -4531,7 +4531,7 @@ extension Bedrock {
     @inlinable
     public func listInferenceProfilesPaginator(
         _ input: ListInferenceProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceProfilesRequest, ListInferenceProfilesResponse> {
         return .init(
             input: input,
@@ -4551,7 +4551,7 @@ extension Bedrock {
     public func listInferenceProfilesPaginator(
         maxResults: Int? = nil,
         typeEquals: InferenceProfileType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceProfilesRequest, ListInferenceProfilesResponse> {
         let input = ListInferenceProfilesRequest(
             maxResults: maxResults, 
@@ -4568,7 +4568,7 @@ extension Bedrock {
     @inlinable
     public func listMarketplaceModelEndpointsPaginator(
         _ input: ListMarketplaceModelEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMarketplaceModelEndpointsRequest, ListMarketplaceModelEndpointsResponse> {
         return .init(
             input: input,
@@ -4588,7 +4588,7 @@ extension Bedrock {
     public func listMarketplaceModelEndpointsPaginator(
         maxResults: Int? = nil,
         modelSourceEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMarketplaceModelEndpointsRequest, ListMarketplaceModelEndpointsResponse> {
         let input = ListMarketplaceModelEndpointsRequest(
             maxResults: maxResults, 
@@ -4605,7 +4605,7 @@ extension Bedrock {
     @inlinable
     public func listModelCopyJobsPaginator(
         _ input: ListModelCopyJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelCopyJobsRequest, ListModelCopyJobsResponse> {
         return .init(
             input: input,
@@ -4639,7 +4639,7 @@ extension Bedrock {
         sourceModelArnEquals: String? = nil,
         statusEquals: ModelCopyJobStatus? = nil,
         targetModelNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelCopyJobsRequest, ListModelCopyJobsResponse> {
         let input = ListModelCopyJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -4663,7 +4663,7 @@ extension Bedrock {
     @inlinable
     public func listModelCustomizationJobsPaginator(
         _ input: ListModelCustomizationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelCustomizationJobsRequest, ListModelCustomizationJobsResponse> {
         return .init(
             input: input,
@@ -4693,7 +4693,7 @@ extension Bedrock {
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: FineTuningJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelCustomizationJobsRequest, ListModelCustomizationJobsResponse> {
         let input = ListModelCustomizationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -4715,7 +4715,7 @@ extension Bedrock {
     @inlinable
     public func listModelImportJobsPaginator(
         _ input: ListModelImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelImportJobsRequest, ListModelImportJobsResponse> {
         return .init(
             input: input,
@@ -4745,7 +4745,7 @@ extension Bedrock {
         sortBy: SortJobsBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ModelImportJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelImportJobsRequest, ListModelImportJobsResponse> {
         let input = ListModelImportJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -4767,7 +4767,7 @@ extension Bedrock {
     @inlinable
     public func listModelInvocationJobsPaginator(
         _ input: ListModelInvocationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelInvocationJobsRequest, ListModelInvocationJobsResponse> {
         return .init(
             input: input,
@@ -4797,7 +4797,7 @@ extension Bedrock {
         statusEquals: ModelInvocationJobStatus? = nil,
         submitTimeAfter: Date? = nil,
         submitTimeBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelInvocationJobsRequest, ListModelInvocationJobsResponse> {
         let input = ListModelInvocationJobsRequest(
             maxResults: maxResults, 
@@ -4819,7 +4819,7 @@ extension Bedrock {
     @inlinable
     public func listPromptRoutersPaginator(
         _ input: ListPromptRoutersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPromptRoutersRequest, ListPromptRoutersResponse> {
         return .init(
             input: input,
@@ -4839,7 +4839,7 @@ extension Bedrock {
     public func listPromptRoutersPaginator(
         maxResults: Int? = nil,
         type: PromptRouterType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPromptRoutersRequest, ListPromptRoutersResponse> {
         let input = ListPromptRoutersRequest(
             maxResults: maxResults, 
@@ -4856,7 +4856,7 @@ extension Bedrock {
     @inlinable
     public func listProvisionedModelThroughputsPaginator(
         _ input: ListProvisionedModelThroughputsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProvisionedModelThroughputsRequest, ListProvisionedModelThroughputsResponse> {
         return .init(
             input: input,
@@ -4888,7 +4888,7 @@ extension Bedrock {
         sortBy: SortByProvisionedModels? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ProvisionedModelStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProvisionedModelThroughputsRequest, ListProvisionedModelThroughputsResponse> {
         let input = ListProvisionedModelThroughputsRequest(
             creationTimeAfter: creationTimeAfter, 

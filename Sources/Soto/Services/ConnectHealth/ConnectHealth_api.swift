@@ -118,7 +118,7 @@ public struct ConnectHealth: AWSService {
     /// Activates a Subscription to enable billing for a user.
     @Sendable
     @inlinable
-    public func activateSubscription(_ input: ActivateSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateSubscriptionOutput {
+    public func activateSubscription(_ input: ActivateSubscriptionInput, logger: Logger = .current) async throws -> ActivateSubscriptionOutput {
         try await self.client.execute(
             operation: "ActivateSubscription", 
             path: "/domains/{domainId}/subscriptions/{subscriptionId}/activate", 
@@ -138,7 +138,7 @@ public struct ConnectHealth: AWSService {
     public func activateSubscription(
         domainId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateSubscriptionOutput {
         let input = ActivateSubscriptionInput(
             domainId: domainId, 
@@ -150,7 +150,7 @@ public struct ConnectHealth: AWSService {
     /// Creates a new Domain for managing HealthAgent resources.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainOutput {
+    public func createDomain(_ input: CreateDomainInput, logger: Logger = .current) async throws -> CreateDomainOutput {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/domain", 
@@ -174,7 +174,7 @@ public struct ConnectHealth: AWSService {
         name: String,
         tags: [String: String]? = nil,
         webAppSetupConfiguration: CreateWebAppConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainOutput {
         let input = CreateDomainInput(
             kmsKeyArn: kmsKeyArn, 
@@ -188,7 +188,7 @@ public struct ConnectHealth: AWSService {
     /// Creates a new Subscription within a Domain for billing and user management.
     @Sendable
     @inlinable
-    public func createSubscription(_ input: CreateSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionOutput {
+    public func createSubscription(_ input: CreateSubscriptionInput, logger: Logger = .current) async throws -> CreateSubscriptionOutput {
         try await self.client.execute(
             operation: "CreateSubscription", 
             path: "/domains/{domainId}/subscriptions", 
@@ -206,7 +206,7 @@ public struct ConnectHealth: AWSService {
     @inlinable
     public func createSubscription(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriptionOutput {
         let input = CreateSubscriptionInput(
             domainId: domainId
@@ -217,7 +217,7 @@ public struct ConnectHealth: AWSService {
     /// Deactivates a Subscription to stop billing for a user.
     @Sendable
     @inlinable
-    public func deactivateSubscription(_ input: DeactivateSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateSubscriptionOutput {
+    public func deactivateSubscription(_ input: DeactivateSubscriptionInput, logger: Logger = .current) async throws -> DeactivateSubscriptionOutput {
         try await self.client.execute(
             operation: "DeactivateSubscription", 
             path: "/domains/{domainId}/subscriptions/{subscriptionId}/deactivate", 
@@ -237,7 +237,7 @@ public struct ConnectHealth: AWSService {
     public func deactivateSubscription(
         domainId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivateSubscriptionOutput {
         let input = DeactivateSubscriptionInput(
             domainId: domainId, 
@@ -249,7 +249,7 @@ public struct ConnectHealth: AWSService {
     /// Deletes a Domain and all associated resources.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainOutput {
+    public func deleteDomain(_ input: DeleteDomainInput, logger: Logger = .current) async throws -> DeleteDomainOutput {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/domain/{domainId}", 
@@ -267,7 +267,7 @@ public struct ConnectHealth: AWSService {
     @inlinable
     public func deleteDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainOutput {
         let input = DeleteDomainInput(
             domainId: domainId
@@ -278,7 +278,7 @@ public struct ConnectHealth: AWSService {
     /// Retrieves information about a Domain.
     @Sendable
     @inlinable
-    public func getDomain(_ input: GetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainOutput {
+    public func getDomain(_ input: GetDomainInput, logger: Logger = .current) async throws -> GetDomainOutput {
         try await self.client.execute(
             operation: "GetDomain", 
             path: "/domain/{domainId}", 
@@ -296,7 +296,7 @@ public struct ConnectHealth: AWSService {
     @inlinable
     public func getDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainOutput {
         let input = GetDomainInput(
             domainId: domainId
@@ -307,7 +307,7 @@ public struct ConnectHealth: AWSService {
     /// Retrieves details about an existing Medical Scribe listening session
     @Sendable
     @inlinable
-    public func getMedicalScribeListeningSession(_ input: GetMedicalScribeListeningSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalScribeListeningSessionOutput {
+    public func getMedicalScribeListeningSession(_ input: GetMedicalScribeListeningSessionInput, logger: Logger = .current) async throws -> GetMedicalScribeListeningSessionOutput {
         try await self.client.execute(
             operation: "GetMedicalScribeListeningSession", 
             path: "/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}", 
@@ -330,7 +330,7 @@ public struct ConnectHealth: AWSService {
         domainId: String,
         sessionId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMedicalScribeListeningSessionOutput {
         let input = GetMedicalScribeListeningSessionInput(
             domainId: domainId, 
@@ -343,7 +343,7 @@ public struct ConnectHealth: AWSService {
     /// Get details of a started patient insights job.
     @Sendable
     @inlinable
-    public func getPatientInsightsJob(_ input: GetPatientInsightsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPatientInsightsJobResponse {
+    public func getPatientInsightsJob(_ input: GetPatientInsightsJobRequest, logger: Logger = .current) async throws -> GetPatientInsightsJobResponse {
         try await self.client.execute(
             operation: "GetPatientInsightsJob", 
             path: "/domain/{domainId}/patient-insights-job/{jobId}", 
@@ -364,7 +364,7 @@ public struct ConnectHealth: AWSService {
     public func getPatientInsightsJob(
         domainId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPatientInsightsJobResponse {
         let input = GetPatientInsightsJobRequest(
             domainId: domainId, 
@@ -376,7 +376,7 @@ public struct ConnectHealth: AWSService {
     /// Retrieves information about a Subscription.
     @Sendable
     @inlinable
-    public func getSubscription(_ input: GetSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionOutput {
+    public func getSubscription(_ input: GetSubscriptionInput, logger: Logger = .current) async throws -> GetSubscriptionOutput {
         try await self.client.execute(
             operation: "GetSubscription", 
             path: "/domains/{domainId}/subscriptions/{subscriptionId}", 
@@ -396,7 +396,7 @@ public struct ConnectHealth: AWSService {
     public func getSubscription(
         domainId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionOutput {
         let input = GetSubscriptionInput(
             domainId: domainId, 
@@ -408,7 +408,7 @@ public struct ConnectHealth: AWSService {
     /// Lists Domains for a given account.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsOutput {
+    public func listDomains(_ input: ListDomainsInput, logger: Logger = .current) async throws -> ListDomainsOutput {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/domain", 
@@ -430,7 +430,7 @@ public struct ConnectHealth: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: DomainStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsOutput {
         let input = ListDomainsInput(
             maxResults: maxResults, 
@@ -443,7 +443,7 @@ public struct ConnectHealth: AWSService {
     /// Lists all Subscriptions within a Domain.
     @Sendable
     @inlinable
-    public func listSubscriptions(_ input: ListSubscriptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionsOutput {
+    public func listSubscriptions(_ input: ListSubscriptionsInput, logger: Logger = .current) async throws -> ListSubscriptionsOutput {
         try await self.client.execute(
             operation: "ListSubscriptions", 
             path: "/domains/{domainId}/subscriptions", 
@@ -465,7 +465,7 @@ public struct ConnectHealth: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionsOutput {
         let input = ListSubscriptionsInput(
             domainId: domainId, 
@@ -478,7 +478,7 @@ public struct ConnectHealth: AWSService {
     /// Lists the tags associated with the specified resource
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -496,7 +496,7 @@ public struct ConnectHealth: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -507,7 +507,7 @@ public struct ConnectHealth: AWSService {
     /// Starts a new Medical Scribe listening session for real-time audio transcription
     @Sendable
     @inlinable
-    public func startMedicalScribeListeningSession(_ input: StartMedicalScribeListeningSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalScribeListeningSessionOutput {
+    public func startMedicalScribeListeningSession(_ input: StartMedicalScribeListeningSessionInput, logger: Logger = .current) async throws -> StartMedicalScribeListeningSessionOutput {
         try await self.client.execute(
             operation: "StartMedicalScribeListeningSession", 
             path: "/medical-scribe-stream/", 
@@ -538,7 +538,7 @@ public struct ConnectHealth: AWSService {
         mediaSampleRateHertz: Int,
         sessionId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalScribeListeningSessionOutput {
         let input = StartMedicalScribeListeningSessionInput(
             domainId: domainId, 
@@ -555,7 +555,7 @@ public struct ConnectHealth: AWSService {
     /// Starts a new patient insights job.
     @Sendable
     @inlinable
-    public func startPatientInsightsJob(_ input: StartPatientInsightsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPatientInsightsJobResponse {
+    public func startPatientInsightsJob(_ input: StartPatientInsightsJobRequest, logger: Logger = .current) async throws -> StartPatientInsightsJobResponse {
         try await self.client.execute(
             operation: "StartPatientInsightsJob", 
             path: "/domain/{domainId}/patient-insights-job", 
@@ -588,7 +588,7 @@ public struct ConnectHealth: AWSService {
         outputDataConfig: OutputDataConfig,
         patientContext: PatientInsightsPatientContext,
         userContext: UserContext,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPatientInsightsJobResponse {
         let input = StartPatientInsightsJobRequest(
             clientToken: clientToken, 
@@ -606,7 +606,7 @@ public struct ConnectHealth: AWSService {
     /// Associates the specified tags with the specified resource
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -626,7 +626,7 @@ public struct ConnectHealth: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -638,7 +638,7 @@ public struct ConnectHealth: AWSService {
     /// Removes the specified tags from the specified resource
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -658,7 +658,7 @@ public struct ConnectHealth: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -689,7 +689,7 @@ extension ConnectHealth {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, ListDomainsOutput> {
         return .init(
             input: input,
@@ -709,7 +709,7 @@ extension ConnectHealth {
     public func listDomainsPaginator(
         maxResults: Int? = nil,
         status: DomainStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, ListDomainsOutput> {
         let input = ListDomainsInput(
             maxResults: maxResults, 
@@ -726,7 +726,7 @@ extension ConnectHealth {
     @inlinable
     public func listSubscriptionsPaginator(
         _ input: ListSubscriptionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsInput, ListSubscriptionsOutput> {
         return .init(
             input: input,
@@ -746,7 +746,7 @@ extension ConnectHealth {
     public func listSubscriptionsPaginator(
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsInput, ListSubscriptionsOutput> {
         let input = ListSubscriptionsInput(
             domainId: domainId, 

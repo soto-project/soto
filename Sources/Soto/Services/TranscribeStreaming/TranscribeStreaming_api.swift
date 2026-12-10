@@ -158,7 +158,7 @@ public struct TranscribeStreaming: AWSService {
     /// Provides details about the specified Amazon Web Services HealthScribe streaming session. To view the status of the streaming session, check the StreamStatus field in the response. To get the details of post-stream analytics, including its status, check the PostStreamAnalyticsResult field in the response.
     @Sendable
     @inlinable
-    public func getMedicalScribeStream(_ input: GetMedicalScribeStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalScribeStreamResponse {
+    public func getMedicalScribeStream(_ input: GetMedicalScribeStreamRequest, logger: Logger = .current) async throws -> GetMedicalScribeStreamResponse {
         try await self.client.execute(
             operation: "GetMedicalScribeStream", 
             path: "/medical-scribe-stream/{SessionId}", 
@@ -176,7 +176,7 @@ public struct TranscribeStreaming: AWSService {
     @inlinable
     public func getMedicalScribeStream(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMedicalScribeStreamResponse {
         let input = GetMedicalScribeStreamRequest(
             sessionId: sessionId
@@ -187,7 +187,7 @@ public struct TranscribeStreaming: AWSService {
     /// Starts a bidirectional HTTP/2 or WebSocket stream where audio is streamed to  Amazon Transcribe and the transcription results are streamed to your application. Use this operation for Call Analytics transcriptions. The following parameters are required:    language-code or identify-language     media-encoding     sample-rate    For more information on streaming with Amazon Transcribe, see Transcribing streaming audio.
     @Sendable
     @inlinable
-    public func startCallAnalyticsStreamTranscription(_ input: StartCallAnalyticsStreamTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCallAnalyticsStreamTranscriptionResponse {
+    public func startCallAnalyticsStreamTranscription(_ input: StartCallAnalyticsStreamTranscriptionRequest, logger: Logger = .current) async throws -> StartCallAnalyticsStreamTranscriptionResponse {
         try await self.client.execute(
             operation: "StartCallAnalyticsStreamTranscription", 
             path: "/call-analytics-stream-transcription", 
@@ -241,7 +241,7 @@ public struct TranscribeStreaming: AWSService {
         vocabularyFilterNames: String? = nil,
         vocabularyName: String? = nil,
         vocabularyNames: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCallAnalyticsStreamTranscriptionResponse {
         let input = StartCallAnalyticsStreamTranscriptionRequest(
             audioStream: audioStream, 
@@ -270,7 +270,7 @@ public struct TranscribeStreaming: AWSService {
     /// Starts a bidirectional HTTP/2 stream, where audio is streamed to Amazon Web Services HealthScribe and the transcription results are streamed to your application. When you start a stream, you first specify the stream configuration in a MedicalScribeConfigurationEvent.  This event includes channel definitions, encryption settings, medical scribe context, and post-stream analytics settings, such as the output configuration for aggregated transcript and clinical note generation. These are additional streaming session configurations beyond those provided in your initial start request headers. Whether you are starting a new session or resuming an existing session,  your first event must be a MedicalScribeConfigurationEvent.   After you send a MedicalScribeConfigurationEvent, you start AudioEvents and Amazon Web Services HealthScribe  responds with real-time transcription results. When you are finished, to start processing the results with the post-stream analytics, send a MedicalScribeSessionControlEvent with a Type of  END_OF_SESSION and Amazon Web Services HealthScribe starts the analytics.  You can pause or resume streaming. To pause streaming, complete the input stream without sending the MedicalScribeSessionControlEvent. To resume streaming, call the StartMedicalScribeStream and specify the same SessionId you used to start the stream.  The following parameters are required:    language-code     media-encoding     media-sample-rate-hertz     For more information on streaming with Amazon Web Services HealthScribe, see Amazon Web Services HealthScribe.
     @Sendable
     @inlinable
-    public func startMedicalScribeStream(_ input: StartMedicalScribeStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalScribeStreamResponse {
+    public func startMedicalScribeStream(_ input: StartMedicalScribeStreamRequest, logger: Logger = .current) async throws -> StartMedicalScribeStreamResponse {
         try await self.client.execute(
             operation: "StartMedicalScribeStream", 
             path: "/medical-scribe-stream", 
@@ -296,7 +296,7 @@ public struct TranscribeStreaming: AWSService {
         mediaEncoding: MedicalScribeMediaEncoding,
         mediaSampleRateHertz: Int,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalScribeStreamResponse {
         let input = StartMedicalScribeStreamRequest(
             inputStream: inputStream, 
@@ -311,7 +311,7 @@ public struct TranscribeStreaming: AWSService {
     /// Starts a bidirectional HTTP/2 or WebSocket stream where audio is streamed to  Amazon Transcribe Medical and the transcription results are streamed to your application. The following parameters are required:    language-code     media-encoding     sample-rate    For more information on streaming with Amazon Transcribe Medical, see  Transcribing streaming audio.
     @Sendable
     @inlinable
-    public func startMedicalStreamTranscription(_ input: StartMedicalStreamTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalStreamTranscriptionResponse {
+    public func startMedicalStreamTranscription(_ input: StartMedicalStreamTranscriptionRequest, logger: Logger = .current) async throws -> StartMedicalStreamTranscriptionResponse {
         try await self.client.execute(
             operation: "StartMedicalStreamTranscription", 
             path: "/medical-stream-transcription", 
@@ -351,7 +351,7 @@ public struct TranscribeStreaming: AWSService {
         specialty: Specialty,
         type: `Type`,
         vocabularyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalStreamTranscriptionResponse {
         let input = StartMedicalStreamTranscriptionRequest(
             audioStream: audioStream, 
@@ -373,7 +373,7 @@ public struct TranscribeStreaming: AWSService {
     /// Starts a bidirectional HTTP/2 or WebSocket stream where audio is streamed to  Amazon Transcribe and the transcription results are streamed to your application. The following parameters are required:    language-code or identify-language or identify-multiple-language     media-encoding     sample-rate    For more information on streaming with Amazon Transcribe, see Transcribing streaming audio.
     @Sendable
     @inlinable
-    public func startStreamTranscription(_ input: StartStreamTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartStreamTranscriptionResponse {
+    public func startStreamTranscription(_ input: StartStreamTranscriptionRequest, logger: Logger = .current) async throws -> StartStreamTranscriptionResponse {
         try await self.client.execute(
             operation: "StartStreamTranscription", 
             path: "/stream-transcription", 
@@ -439,7 +439,7 @@ public struct TranscribeStreaming: AWSService {
         vocabularyFilterNames: String? = nil,
         vocabularyName: String? = nil,
         vocabularyNames: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartStreamTranscriptionResponse {
         let input = StartStreamTranscriptionRequest(
             audioStream: audioStream, 

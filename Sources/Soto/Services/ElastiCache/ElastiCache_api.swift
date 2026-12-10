@@ -130,7 +130,7 @@ public struct ElastiCache: AWSService {
     /// A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. For example, you can use cost-allocation tags to your ElastiCache resources, Amazon generates a cost allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories (such as cost centers, application names, or owners) to organize your costs across multiple services. For more information, see Using Cost Allocation Tags in Amazon ElastiCache in the ElastiCache User Guide.
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TagListMessage {
+    public func addTagsToResource(_ input: AddTagsToResourceMessage, logger: Logger = .current) async throws -> TagListMessage {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -150,7 +150,7 @@ public struct ElastiCache: AWSService {
     public func addTagsToResource(
         resourceName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagListMessage {
         let input = AddTagsToResourceMessage(
             resourceName: resourceName, 
@@ -162,7 +162,7 @@ public struct ElastiCache: AWSService {
     /// Allows network ingress to a cache security group. Applications using ElastiCache must be running on Amazon EC2, and Amazon EC2 security groups are used as the authorization mechanism.  You cannot authorize ingress from an Amazon EC2 security group in one region to an ElastiCache cluster in another region.
     @Sendable
     @inlinable
-    public func authorizeCacheSecurityGroupIngress(_ input: AuthorizeCacheSecurityGroupIngressMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizeCacheSecurityGroupIngressResult {
+    public func authorizeCacheSecurityGroupIngress(_ input: AuthorizeCacheSecurityGroupIngressMessage, logger: Logger = .current) async throws -> AuthorizeCacheSecurityGroupIngressResult {
         try await self.client.execute(
             operation: "AuthorizeCacheSecurityGroupIngress", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct ElastiCache: AWSService {
         cacheSecurityGroupName: String? = nil,
         ec2SecurityGroupName: String? = nil,
         ec2SecurityGroupOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AuthorizeCacheSecurityGroupIngressResult {
         let input = AuthorizeCacheSecurityGroupIngressMessage(
             cacheSecurityGroupName: cacheSecurityGroupName, 
@@ -197,7 +197,7 @@ public struct ElastiCache: AWSService {
     /// Apply the service update. For more information on service updates and applying them, see Applying Service Updates.
     @Sendable
     @inlinable
-    public func batchApplyUpdateAction(_ input: BatchApplyUpdateActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionResultsMessage {
+    public func batchApplyUpdateAction(_ input: BatchApplyUpdateActionMessage, logger: Logger = .current) async throws -> UpdateActionResultsMessage {
         try await self.client.execute(
             operation: "BatchApplyUpdateAction", 
             path: "/", 
@@ -219,7 +219,7 @@ public struct ElastiCache: AWSService {
         cacheClusterIds: [String]? = nil,
         replicationGroupIds: [String]? = nil,
         serviceUpdateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionResultsMessage {
         let input = BatchApplyUpdateActionMessage(
             cacheClusterIds: cacheClusterIds, 
@@ -232,7 +232,7 @@ public struct ElastiCache: AWSService {
     /// Stop the service update. For more information on service updates and stopping them, see Stopping Service Updates.
     @Sendable
     @inlinable
-    public func batchStopUpdateAction(_ input: BatchStopUpdateActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionResultsMessage {
+    public func batchStopUpdateAction(_ input: BatchStopUpdateActionMessage, logger: Logger = .current) async throws -> UpdateActionResultsMessage {
         try await self.client.execute(
             operation: "BatchStopUpdateAction", 
             path: "/", 
@@ -254,7 +254,7 @@ public struct ElastiCache: AWSService {
         cacheClusterIds: [String]? = nil,
         replicationGroupIds: [String]? = nil,
         serviceUpdateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionResultsMessage {
         let input = BatchStopUpdateActionMessage(
             cacheClusterIds: cacheClusterIds, 
@@ -267,7 +267,7 @@ public struct ElastiCache: AWSService {
     /// Complete the migration of data.
     @Sendable
     @inlinable
-    public func completeMigration(_ input: CompleteMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteMigrationResponse {
+    public func completeMigration(_ input: CompleteMigrationMessage, logger: Logger = .current) async throws -> CompleteMigrationResponse {
         try await self.client.execute(
             operation: "CompleteMigration", 
             path: "/", 
@@ -287,7 +287,7 @@ public struct ElastiCache: AWSService {
     public func completeMigration(
         force: Bool? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteMigrationResponse {
         let input = CompleteMigrationMessage(
             force: force, 
@@ -299,7 +299,7 @@ public struct ElastiCache: AWSService {
     /// Creates a copy of an existing serverless cache’s snapshot. Available for Valkey, Redis OSS and Serverless Memcached only.
     @Sendable
     @inlinable
-    public func copyServerlessCacheSnapshot(_ input: CopyServerlessCacheSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyServerlessCacheSnapshotResponse {
+    public func copyServerlessCacheSnapshot(_ input: CopyServerlessCacheSnapshotRequest, logger: Logger = .current) async throws -> CopyServerlessCacheSnapshotResponse {
         try await self.client.execute(
             operation: "CopyServerlessCacheSnapshot", 
             path: "/", 
@@ -323,7 +323,7 @@ public struct ElastiCache: AWSService {
         sourceServerlessCacheSnapshotName: String? = nil,
         tags: [Tag]? = nil,
         targetServerlessCacheSnapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyServerlessCacheSnapshotResponse {
         let input = CopyServerlessCacheSnapshotRequest(
             kmsKeyId: kmsKeyId, 
@@ -337,7 +337,7 @@ public struct ElastiCache: AWSService {
     /// Makes a copy of an existing snapshot.  This operation is valid for Valkey or Redis OSS only.   Users or groups that have permissions to use the CopySnapshot operation can create their own Amazon S3 buckets and copy snapshots to it. To control access to your snapshots, use an IAM policy to control who has the ability to use the CopySnapshot operation. For more information about using IAM to control the use of ElastiCache operations, see Exporting Snapshots and Authentication & Access Control.  You could receive the following error messages.  Error Messages     Error Message: The S3 bucket %s is outside of the region.  Solution: Create an Amazon S3 bucket in the same region as your snapshot. For more information, see Step 1: Create an Amazon S3 Bucket in the ElastiCache User Guide.    Error Message: The S3 bucket %s does not exist.  Solution: Create an Amazon S3 bucket in the same region as your snapshot. For more information, see Step 1: Create an Amazon S3 Bucket in the ElastiCache User Guide.    Error Message: The S3 bucket %s is not owned by the authenticated user.  Solution: Create an Amazon S3 bucket in the same region as your snapshot. For more information, see Step 1: Create an Amazon S3 Bucket in the ElastiCache User Guide.    Error Message: The authenticated user does not have sufficient permissions to perform the desired activity.  Solution: Contact your system administrator to get the needed permissions.    Error Message: The S3 bucket %s already contains an object with key %s.  Solution: Give the TargetSnapshotName a new and unique value. If exporting a snapshot, you could alternatively create a new Amazon S3 bucket and use this same value for TargetSnapshotName.    Error Message:  ElastiCache has not been granted READ permissions %s on the S3 Bucket.  Solution: Add List and Read permissions on the bucket. For more information, see Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket in the ElastiCache User Guide.    Error Message:  ElastiCache has not been granted WRITE permissions %s on the S3 Bucket.  Solution: Add Upload/Delete permissions on the bucket. For more information, see Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket in the ElastiCache User Guide.    Error Message:  ElastiCache has not been granted READ_ACP permissions %s on the S3 Bucket.  Solution: Add View Permissions on the bucket. For more information, see Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket in the ElastiCache User Guide.
     @Sendable
     @inlinable
-    public func copySnapshot(_ input: CopySnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CopySnapshotResult {
+    public func copySnapshot(_ input: CopySnapshotMessage, logger: Logger = .current) async throws -> CopySnapshotResult {
         try await self.client.execute(
             operation: "CopySnapshot", 
             path: "/", 
@@ -363,7 +363,7 @@ public struct ElastiCache: AWSService {
         tags: [Tag]? = nil,
         targetBucket: String? = nil,
         targetSnapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopySnapshotResult {
         let input = CopySnapshotMessage(
             kmsKeyId: kmsKeyId, 
@@ -378,7 +378,7 @@ public struct ElastiCache: AWSService {
     /// Creates a cluster. All nodes in the cluster run the same protocol-compliant cache engine software, either Memcached, Valkey or Redis OSS. This operation is not supported for Valkey or Redis OSS (cluster mode enabled) clusters.
     @Sendable
     @inlinable
-    public func createCacheCluster(_ input: CreateCacheClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCacheClusterResult {
+    public func createCacheCluster(_ input: CreateCacheClusterMessage, logger: Logger = .current) async throws -> CreateCacheClusterResult {
         try await self.client.execute(
             operation: "CreateCacheCluster", 
             path: "/", 
@@ -454,7 +454,7 @@ public struct ElastiCache: AWSService {
         snapshotWindow: String? = nil,
         tags: [Tag]? = nil,
         transitEncryptionEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCacheClusterResult {
         let input = CreateCacheClusterMessage(
             authToken: authToken, 
@@ -494,7 +494,7 @@ public struct ElastiCache: AWSService {
     /// Creates a new Amazon ElastiCache cache parameter group. An ElastiCache cache parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster or replication group using the CacheParameterGroup. A newly created CacheParameterGroup is an exact duplicate of the default parameter group for the CacheParameterGroupFamily. To customize the newly created CacheParameterGroup you can change the values of specific parameters. For more information, see:    ModifyCacheParameterGroup in the ElastiCache API Reference.    Parameters and Parameter Groups in the ElastiCache User Guide.
     @Sendable
     @inlinable
-    public func createCacheParameterGroup(_ input: CreateCacheParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCacheParameterGroupResult {
+    public func createCacheParameterGroup(_ input: CreateCacheParameterGroupMessage, logger: Logger = .current) async throws -> CreateCacheParameterGroupResult {
         try await self.client.execute(
             operation: "CreateCacheParameterGroup", 
             path: "/", 
@@ -518,7 +518,7 @@ public struct ElastiCache: AWSService {
         cacheParameterGroupName: String? = nil,
         description: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCacheParameterGroupResult {
         let input = CreateCacheParameterGroupMessage(
             cacheParameterGroupFamily: cacheParameterGroupFamily, 
@@ -532,7 +532,7 @@ public struct ElastiCache: AWSService {
     /// Creates a new cache security group. Use a cache security group to control access to one or more clusters. Cache security groups are only used when you are creating a cluster outside of an Amazon Virtual Private Cloud (Amazon VPC). If you are creating a cluster inside of a VPC, use a cache subnet group instead. For more information, see CreateCacheSubnetGroup.
     @Sendable
     @inlinable
-    public func createCacheSecurityGroup(_ input: CreateCacheSecurityGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCacheSecurityGroupResult {
+    public func createCacheSecurityGroup(_ input: CreateCacheSecurityGroupMessage, logger: Logger = .current) async throws -> CreateCacheSecurityGroupResult {
         try await self.client.execute(
             operation: "CreateCacheSecurityGroup", 
             path: "/", 
@@ -554,7 +554,7 @@ public struct ElastiCache: AWSService {
         cacheSecurityGroupName: String? = nil,
         description: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCacheSecurityGroupResult {
         let input = CreateCacheSecurityGroupMessage(
             cacheSecurityGroupName: cacheSecurityGroupName, 
@@ -567,7 +567,7 @@ public struct ElastiCache: AWSService {
     /// Creates a new cache subnet group. Use this parameter only when you are creating a cluster in an Amazon Virtual Private Cloud (Amazon VPC).
     @Sendable
     @inlinable
-    public func createCacheSubnetGroup(_ input: CreateCacheSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCacheSubnetGroupResult {
+    public func createCacheSubnetGroup(_ input: CreateCacheSubnetGroupMessage, logger: Logger = .current) async throws -> CreateCacheSubnetGroupResult {
         try await self.client.execute(
             operation: "CreateCacheSubnetGroup", 
             path: "/", 
@@ -591,7 +591,7 @@ public struct ElastiCache: AWSService {
         cacheSubnetGroupName: String? = nil,
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCacheSubnetGroupResult {
         let input = CreateCacheSubnetGroupMessage(
             cacheSubnetGroupDescription: cacheSubnetGroupDescription, 
@@ -605,7 +605,7 @@ public struct ElastiCache: AWSService {
     /// Global Datastore offers fully managed, fast, reliable and secure cross-region replication. Using Global Datastore with Valkey or Redis OSS, you can create cross-region read replica clusters for ElastiCache to enable low-latency reads and disaster recovery across regions. For more information, see Replication Across Regions Using Global Datastore.    The GlobalReplicationGroupIdSuffix is the name of the Global datastore.   The PrimaryReplicationGroupId represents the name of the primary cluster that accepts writes and will replicate updates to the secondary cluster.
     @Sendable
     @inlinable
-    public func createGlobalReplicationGroup(_ input: CreateGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlobalReplicationGroupResult {
+    public func createGlobalReplicationGroup(_ input: CreateGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> CreateGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "CreateGlobalReplicationGroup", 
             path: "/", 
@@ -629,7 +629,7 @@ public struct ElastiCache: AWSService {
         globalReplicationGroupIdSuffix: String? = nil,
         primaryReplicationGroupId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlobalReplicationGroupResult {
         let input = CreateGlobalReplicationGroupMessage(
             globalReplicationGroupDescription: globalReplicationGroupDescription, 
@@ -643,7 +643,7 @@ public struct ElastiCache: AWSService {
     /// Creates a Valkey or Redis OSS (cluster mode disabled) or a Valkey or Redis OSS (cluster mode enabled) replication group. This API can be used to create a standalone regional replication group or a secondary replication group associated with a Global datastore. A Valkey or Redis OSS (cluster mode disabled) replication group is a collection of nodes, where one of the nodes is a read/write primary and the others are read-only replicas. Writes to the primary are asynchronously propagated to the replicas. A Valkey or Redis OSS cluster-mode enabled cluster is comprised of from 1 to 90 shards (API/CLI: node groups). Each shard has a primary node and up to 5 read-only replica nodes. The configuration can range from 90 shards and 0 replicas to 15 shards and 5 replicas, which is the maximum number or replicas allowed.  The node or shard limit can be increased to a maximum of 500 per cluster if the Valkey or Redis OSS  engine version is 5.0.6 or higher. For example, you can choose to configure a 500 node cluster that ranges between 83 shards (one primary and 5 replicas per shard) and 500 shards (single primary and no replicas). Make sure there are enough available IP addresses to accommodate the increase. Common pitfalls include the subnets in the subnet group have too small a CIDR range or the subnets are shared and heavily used by other clusters. For more information, see Creating a Subnet Group. For versions below 5.0.6, the limit is 250 per cluster. To request a limit increase, see Amazon Service Limits and choose the limit type Nodes per cluster per instance type.  When a Valkey or Redis OSS (cluster mode disabled) replication group has been successfully created, you can add one or more read replicas to it, up to a total of 5 read replicas. If you need to increase or decrease the number of node groups (console: shards), you can use scaling.  For more information, see Scaling self-designed clusters in the ElastiCache User Guide.  This operation is valid for Valkey and Redis OSS only.
     @Sendable
     @inlinable
-    public func createReplicationGroup(_ input: CreateReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicationGroupResult {
+    public func createReplicationGroup(_ input: CreateReplicationGroupMessage, logger: Logger = .current) async throws -> CreateReplicationGroupResult {
         try await self.client.execute(
             operation: "CreateReplicationGroup", 
             path: "/", 
@@ -739,7 +739,7 @@ public struct ElastiCache: AWSService {
         transitEncryptionEnabled: Bool? = nil,
         transitEncryptionMode: TransitEncryptionMode? = nil,
         userGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicationGroupResult {
         let input = CreateReplicationGroupMessage(
             atRestEncryptionEnabled: atRestEncryptionEnabled, 
@@ -789,7 +789,7 @@ public struct ElastiCache: AWSService {
     /// Creates a serverless cache.
     @Sendable
     @inlinable
-    public func createServerlessCache(_ input: CreateServerlessCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServerlessCacheResponse {
+    public func createServerlessCache(_ input: CreateServerlessCacheRequest, logger: Logger = .current) async throws -> CreateServerlessCacheResponse {
         try await self.client.execute(
             operation: "CreateServerlessCache", 
             path: "/", 
@@ -833,7 +833,7 @@ public struct ElastiCache: AWSService {
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
         userGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServerlessCacheResponse {
         let input = CreateServerlessCacheRequest(
             cacheUsageLimits: cacheUsageLimits, 
@@ -857,7 +857,7 @@ public struct ElastiCache: AWSService {
     /// This API creates a copy of an entire ServerlessCache at a specific moment in time. Available for Valkey, Redis OSS and Serverless Memcached only.
     @Sendable
     @inlinable
-    public func createServerlessCacheSnapshot(_ input: CreateServerlessCacheSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServerlessCacheSnapshotResponse {
+    public func createServerlessCacheSnapshot(_ input: CreateServerlessCacheSnapshotRequest, logger: Logger = .current) async throws -> CreateServerlessCacheSnapshotResponse {
         try await self.client.execute(
             operation: "CreateServerlessCacheSnapshot", 
             path: "/", 
@@ -881,7 +881,7 @@ public struct ElastiCache: AWSService {
         serverlessCacheName: String? = nil,
         serverlessCacheSnapshotName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServerlessCacheSnapshotResponse {
         let input = CreateServerlessCacheSnapshotRequest(
             kmsKeyId: kmsKeyId, 
@@ -895,7 +895,7 @@ public struct ElastiCache: AWSService {
     /// Creates a copy of an entire cluster or replication group at a specific moment in time.  This operation is valid for Valkey or Redis OSS only.
     @Sendable
     @inlinable
-    public func createSnapshot(_ input: CreateSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotResult {
+    public func createSnapshot(_ input: CreateSnapshotMessage, logger: Logger = .current) async throws -> CreateSnapshotResult {
         try await self.client.execute(
             operation: "CreateSnapshot", 
             path: "/", 
@@ -921,7 +921,7 @@ public struct ElastiCache: AWSService {
         replicationGroupId: String? = nil,
         snapshotName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotResult {
         let input = CreateSnapshotMessage(
             cacheClusterId: cacheClusterId, 
@@ -936,7 +936,7 @@ public struct ElastiCache: AWSService {
     /// For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user. For more information, see Using Role Based Access Control (RBAC).
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> User {
+    public func createUser(_ input: CreateUserMessage, logger: Logger = .current) async throws -> User {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -968,7 +968,7 @@ public struct ElastiCache: AWSService {
         tags: [Tag]? = nil,
         userId: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> User {
         let input = CreateUserMessage(
             accessString: accessString, 
@@ -986,7 +986,7 @@ public struct ElastiCache: AWSService {
     /// For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user group. For more information, see Using Role Based Access Control (RBAC)
     @Sendable
     @inlinable
-    public func createUserGroup(_ input: CreateUserGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UserGroup {
+    public func createUserGroup(_ input: CreateUserGroupMessage, logger: Logger = .current) async throws -> UserGroup {
         try await self.client.execute(
             operation: "CreateUserGroup", 
             path: "/", 
@@ -1010,7 +1010,7 @@ public struct ElastiCache: AWSService {
         tags: [Tag]? = nil,
         userGroupId: String? = nil,
         userIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UserGroup {
         let input = CreateUserGroupMessage(
             engine: engine, 
@@ -1024,7 +1024,7 @@ public struct ElastiCache: AWSService {
     /// Decreases the number of node groups in a Global datastore
     @Sendable
     @inlinable
-    public func decreaseNodeGroupsInGlobalReplicationGroup(_ input: DecreaseNodeGroupsInGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DecreaseNodeGroupsInGlobalReplicationGroupResult {
+    public func decreaseNodeGroupsInGlobalReplicationGroup(_ input: DecreaseNodeGroupsInGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> DecreaseNodeGroupsInGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "DecreaseNodeGroupsInGlobalReplicationGroup", 
             path: "/", 
@@ -1050,7 +1050,7 @@ public struct ElastiCache: AWSService {
         globalNodeGroupsToRetain: [String]? = nil,
         globalReplicationGroupId: String? = nil,
         nodeGroupCount: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DecreaseNodeGroupsInGlobalReplicationGroupResult {
         let input = DecreaseNodeGroupsInGlobalReplicationGroupMessage(
             applyImmediately: applyImmediately, 
@@ -1065,7 +1065,7 @@ public struct ElastiCache: AWSService {
     /// Dynamically decreases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time.
     @Sendable
     @inlinable
-    public func decreaseReplicaCount(_ input: DecreaseReplicaCountMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DecreaseReplicaCountResult {
+    public func decreaseReplicaCount(_ input: DecreaseReplicaCountMessage, logger: Logger = .current) async throws -> DecreaseReplicaCountResult {
         try await self.client.execute(
             operation: "DecreaseReplicaCount", 
             path: "/", 
@@ -1091,7 +1091,7 @@ public struct ElastiCache: AWSService {
         replicaConfiguration: [ConfigureShard]? = nil,
         replicasToRemove: [String]? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DecreaseReplicaCountResult {
         let input = DecreaseReplicaCountMessage(
             applyImmediately: applyImmediately, 
@@ -1106,7 +1106,7 @@ public struct ElastiCache: AWSService {
     /// Deletes a previously provisioned cluster. DeleteCacheCluster deletes all associated cache nodes, node endpoints and the cluster itself. When you receive a successful response from this operation, Amazon ElastiCache immediately begins deleting the cluster; you cannot cancel or revert this operation. This operation is not valid for:   Valkey or Redis OSS (cluster mode enabled) clusters   Valkey or Redis OSS (cluster mode disabled) clusters   A cluster that is the last read replica of a replication group   A cluster that is the primary node of a replication group   A node group (shard) that has Multi-AZ mode enabled   A cluster from a Valkey or Redis OSS (cluster mode enabled) replication group   A cluster that is not in the available state
     @Sendable
     @inlinable
-    public func deleteCacheCluster(_ input: DeleteCacheClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCacheClusterResult {
+    public func deleteCacheCluster(_ input: DeleteCacheClusterMessage, logger: Logger = .current) async throws -> DeleteCacheClusterResult {
         try await self.client.execute(
             operation: "DeleteCacheCluster", 
             path: "/", 
@@ -1126,7 +1126,7 @@ public struct ElastiCache: AWSService {
     public func deleteCacheCluster(
         cacheClusterId: String? = nil,
         finalSnapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCacheClusterResult {
         let input = DeleteCacheClusterMessage(
             cacheClusterId: cacheClusterId, 
@@ -1138,7 +1138,7 @@ public struct ElastiCache: AWSService {
     /// Deletes the specified cache parameter group. You cannot delete a cache parameter group if it is associated with any cache clusters. You cannot delete the default cache parameter groups in your account.
     @Sendable
     @inlinable
-    public func deleteCacheParameterGroup(_ input: DeleteCacheParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCacheParameterGroup(_ input: DeleteCacheParameterGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCacheParameterGroup", 
             path: "/", 
@@ -1156,7 +1156,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteCacheParameterGroup(
         cacheParameterGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCacheParameterGroupMessage(
             cacheParameterGroupName: cacheParameterGroupName
@@ -1167,7 +1167,7 @@ public struct ElastiCache: AWSService {
     /// Deletes a cache security group.  You cannot delete a cache security group if it is associated with any clusters.
     @Sendable
     @inlinable
-    public func deleteCacheSecurityGroup(_ input: DeleteCacheSecurityGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCacheSecurityGroup(_ input: DeleteCacheSecurityGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCacheSecurityGroup", 
             path: "/", 
@@ -1185,7 +1185,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteCacheSecurityGroup(
         cacheSecurityGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCacheSecurityGroupMessage(
             cacheSecurityGroupName: cacheSecurityGroupName
@@ -1196,7 +1196,7 @@ public struct ElastiCache: AWSService {
     /// Deletes a cache subnet group.  You cannot delete a default cache subnet group or one that is associated with any clusters.
     @Sendable
     @inlinable
-    public func deleteCacheSubnetGroup(_ input: DeleteCacheSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCacheSubnetGroup(_ input: DeleteCacheSubnetGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCacheSubnetGroup", 
             path: "/", 
@@ -1214,7 +1214,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteCacheSubnetGroup(
         cacheSubnetGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCacheSubnetGroupMessage(
             cacheSubnetGroupName: cacheSubnetGroupName
@@ -1225,7 +1225,7 @@ public struct ElastiCache: AWSService {
     /// Deleting a Global datastore is a two-step process:    First, you must DisassociateGlobalReplicationGroup to remove the secondary clusters in the Global datastore.   Once the Global datastore contains only the primary cluster, you can use the DeleteGlobalReplicationGroup API to delete the Global datastore while retainining the primary cluster using RetainPrimaryReplicationGroup=true.   Since the Global Datastore has only a primary cluster, you can delete the Global Datastore while retaining the primary by setting RetainPrimaryReplicationGroup=true. The primary cluster is never deleted when deleting a Global Datastore. It can only be deleted when it no longer is associated with any Global Datastore. When you receive a successful response from this operation, Amazon ElastiCache immediately begins deleting the selected resources; you cannot cancel or revert this operation.
     @Sendable
     @inlinable
-    public func deleteGlobalReplicationGroup(_ input: DeleteGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlobalReplicationGroupResult {
+    public func deleteGlobalReplicationGroup(_ input: DeleteGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> DeleteGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "DeleteGlobalReplicationGroup", 
             path: "/", 
@@ -1245,7 +1245,7 @@ public struct ElastiCache: AWSService {
     public func deleteGlobalReplicationGroup(
         globalReplicationGroupId: String? = nil,
         retainPrimaryReplicationGroup: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlobalReplicationGroupResult {
         let input = DeleteGlobalReplicationGroupMessage(
             globalReplicationGroupId: globalReplicationGroupId, 
@@ -1257,7 +1257,7 @@ public struct ElastiCache: AWSService {
     /// Deletes an existing replication group. By default, this operation deletes the entire replication group, including the primary/primaries and all of the read replicas. If the replication group has only one primary, you can optionally delete only the read replicas, while retaining the primary by setting RetainPrimaryCluster=true. When you receive a successful response from this operation, Amazon ElastiCache immediately begins deleting the selected resources; you cannot cancel or revert this operation.     CreateSnapshot permission is required to create a final snapshot.  Without this permission, the API call will fail with an Access Denied exception.   This operation is valid for Redis OSS only.
     @Sendable
     @inlinable
-    public func deleteReplicationGroup(_ input: DeleteReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationGroupResult {
+    public func deleteReplicationGroup(_ input: DeleteReplicationGroupMessage, logger: Logger = .current) async throws -> DeleteReplicationGroupResult {
         try await self.client.execute(
             operation: "DeleteReplicationGroup", 
             path: "/", 
@@ -1279,7 +1279,7 @@ public struct ElastiCache: AWSService {
         finalSnapshotIdentifier: String? = nil,
         replicationGroupId: String? = nil,
         retainPrimaryCluster: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationGroupResult {
         let input = DeleteReplicationGroupMessage(
             finalSnapshotIdentifier: finalSnapshotIdentifier, 
@@ -1292,7 +1292,7 @@ public struct ElastiCache: AWSService {
     /// Deletes a specified existing serverless cache.   CreateServerlessCacheSnapshot permission is required to create a final snapshot.  Without this permission, the API call will fail with an Access Denied exception.
     @Sendable
     @inlinable
-    public func deleteServerlessCache(_ input: DeleteServerlessCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServerlessCacheResponse {
+    public func deleteServerlessCache(_ input: DeleteServerlessCacheRequest, logger: Logger = .current) async throws -> DeleteServerlessCacheResponse {
         try await self.client.execute(
             operation: "DeleteServerlessCache", 
             path: "/", 
@@ -1312,7 +1312,7 @@ public struct ElastiCache: AWSService {
     public func deleteServerlessCache(
         finalSnapshotName: String? = nil,
         serverlessCacheName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServerlessCacheResponse {
         let input = DeleteServerlessCacheRequest(
             finalSnapshotName: finalSnapshotName, 
@@ -1324,7 +1324,7 @@ public struct ElastiCache: AWSService {
     /// Deletes an existing serverless cache snapshot. Available for Valkey, Redis OSS and Serverless Memcached only.
     @Sendable
     @inlinable
-    public func deleteServerlessCacheSnapshot(_ input: DeleteServerlessCacheSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServerlessCacheSnapshotResponse {
+    public func deleteServerlessCacheSnapshot(_ input: DeleteServerlessCacheSnapshotRequest, logger: Logger = .current) async throws -> DeleteServerlessCacheSnapshotResponse {
         try await self.client.execute(
             operation: "DeleteServerlessCacheSnapshot", 
             path: "/", 
@@ -1342,7 +1342,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteServerlessCacheSnapshot(
         serverlessCacheSnapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServerlessCacheSnapshotResponse {
         let input = DeleteServerlessCacheSnapshotRequest(
             serverlessCacheSnapshotName: serverlessCacheSnapshotName
@@ -1353,7 +1353,7 @@ public struct ElastiCache: AWSService {
     /// Deletes an existing snapshot. When you receive a successful response from this operation, ElastiCache immediately begins deleting the snapshot; you cannot cancel or revert this operation.  This operation is valid for Valkey or Redis OSS only.
     @Sendable
     @inlinable
-    public func deleteSnapshot(_ input: DeleteSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotResult {
+    public func deleteSnapshot(_ input: DeleteSnapshotMessage, logger: Logger = .current) async throws -> DeleteSnapshotResult {
         try await self.client.execute(
             operation: "DeleteSnapshot", 
             path: "/", 
@@ -1371,7 +1371,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteSnapshot(
         snapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotResult {
         let input = DeleteSnapshotMessage(
             snapshotName: snapshotName
@@ -1382,7 +1382,7 @@ public struct ElastiCache: AWSService {
     /// For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user. The user will be removed from all user groups and in turn removed from all replication groups. For more information, see Using Role Based Access Control (RBAC).
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> User {
+    public func deleteUser(_ input: DeleteUserMessage, logger: Logger = .current) async throws -> User {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -1400,7 +1400,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteUser(
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> User {
         let input = DeleteUserMessage(
             userId: userId
@@ -1411,7 +1411,7 @@ public struct ElastiCache: AWSService {
     /// For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user group. The user group must first be disassociated from the replication group before it can be deleted. For more information, see Using Role Based Access Control (RBAC).
     @Sendable
     @inlinable
-    public func deleteUserGroup(_ input: DeleteUserGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UserGroup {
+    public func deleteUserGroup(_ input: DeleteUserGroupMessage, logger: Logger = .current) async throws -> UserGroup {
         try await self.client.execute(
             operation: "DeleteUserGroup", 
             path: "/", 
@@ -1429,7 +1429,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func deleteUserGroup(
         userGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UserGroup {
         let input = DeleteUserGroupMessage(
             userGroupId: userGroupId
@@ -1440,7 +1440,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cache cluster if a cluster identifier is supplied. By default, abbreviated information about the clusters is returned. You can use the optional ShowCacheNodeInfo flag to retrieve detailed information about the cache nodes associated with the clusters. These details include the DNS address and port for the cache node endpoint. If the cluster is in the creating state, only cluster-level information is displayed until all of the nodes are successfully provisioned. If the cluster is in the deleting state, only cluster-level information is displayed. If cache nodes are currently being added to the cluster, node endpoint information and creation time for the additional nodes are not displayed until they are completely provisioned. When the cluster state is available, the cluster is ready for use. If cache nodes are currently being removed from the cluster, no endpoint information for the removed nodes is displayed.
     @Sendable
     @inlinable
-    public func describeCacheClusters(_ input: DescribeCacheClustersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheClusterMessage {
+    public func describeCacheClusters(_ input: DescribeCacheClustersMessage, logger: Logger = .current) async throws -> CacheClusterMessage {
         try await self.client.execute(
             operation: "DescribeCacheClusters", 
             path: "/", 
@@ -1466,7 +1466,7 @@ public struct ElastiCache: AWSService {
         maxRecords: Int? = nil,
         showCacheClustersNotInReplicationGroups: Bool? = nil,
         showCacheNodeInfo: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheClusterMessage {
         let input = DescribeCacheClustersMessage(
             cacheClusterId: cacheClusterId, 
@@ -1481,7 +1481,7 @@ public struct ElastiCache: AWSService {
     /// Returns a list of the available cache engines and their versions.
     @Sendable
     @inlinable
-    public func describeCacheEngineVersions(_ input: DescribeCacheEngineVersionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheEngineVersionMessage {
+    public func describeCacheEngineVersions(_ input: DescribeCacheEngineVersionsMessage, logger: Logger = .current) async throws -> CacheEngineVersionMessage {
         try await self.client.execute(
             operation: "DescribeCacheEngineVersions", 
             path: "/", 
@@ -1509,7 +1509,7 @@ public struct ElastiCache: AWSService {
         engineVersion: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheEngineVersionMessage {
         let input = DescribeCacheEngineVersionsMessage(
             cacheParameterGroupFamily: cacheParameterGroupFamily, 
@@ -1525,7 +1525,7 @@ public struct ElastiCache: AWSService {
     /// Returns a list of cache parameter group descriptions. If a cache parameter group name is specified, the list contains only the descriptions for that group.
     @Sendable
     @inlinable
-    public func describeCacheParameterGroups(_ input: DescribeCacheParameterGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheParameterGroupsMessage {
+    public func describeCacheParameterGroups(_ input: DescribeCacheParameterGroupsMessage, logger: Logger = .current) async throws -> CacheParameterGroupsMessage {
         try await self.client.execute(
             operation: "DescribeCacheParameterGroups", 
             path: "/", 
@@ -1547,7 +1547,7 @@ public struct ElastiCache: AWSService {
         cacheParameterGroupName: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheParameterGroupsMessage {
         let input = DescribeCacheParameterGroupsMessage(
             cacheParameterGroupName: cacheParameterGroupName, 
@@ -1560,7 +1560,7 @@ public struct ElastiCache: AWSService {
     /// Returns the detailed parameter list for a particular cache parameter group.
     @Sendable
     @inlinable
-    public func describeCacheParameters(_ input: DescribeCacheParametersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheParameterGroupDetails {
+    public func describeCacheParameters(_ input: DescribeCacheParametersMessage, logger: Logger = .current) async throws -> CacheParameterGroupDetails {
         try await self.client.execute(
             operation: "DescribeCacheParameters", 
             path: "/", 
@@ -1584,7 +1584,7 @@ public struct ElastiCache: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheParameterGroupDetails {
         let input = DescribeCacheParametersMessage(
             cacheParameterGroupName: cacheParameterGroupName, 
@@ -1598,7 +1598,7 @@ public struct ElastiCache: AWSService {
     /// Returns a list of cache security group descriptions. If a cache security group name is specified, the list contains only the description of that group. This applicable only when you have ElastiCache in Classic setup
     @Sendable
     @inlinable
-    public func describeCacheSecurityGroups(_ input: DescribeCacheSecurityGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheSecurityGroupMessage {
+    public func describeCacheSecurityGroups(_ input: DescribeCacheSecurityGroupsMessage, logger: Logger = .current) async throws -> CacheSecurityGroupMessage {
         try await self.client.execute(
             operation: "DescribeCacheSecurityGroups", 
             path: "/", 
@@ -1620,7 +1620,7 @@ public struct ElastiCache: AWSService {
         cacheSecurityGroupName: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheSecurityGroupMessage {
         let input = DescribeCacheSecurityGroupsMessage(
             cacheSecurityGroupName: cacheSecurityGroupName, 
@@ -1633,7 +1633,7 @@ public struct ElastiCache: AWSService {
     /// Returns a list of cache subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This is applicable only when you have ElastiCache in VPC setup. All ElastiCache clusters now launch in VPC by default.
     @Sendable
     @inlinable
-    public func describeCacheSubnetGroups(_ input: DescribeCacheSubnetGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheSubnetGroupMessage {
+    public func describeCacheSubnetGroups(_ input: DescribeCacheSubnetGroupsMessage, logger: Logger = .current) async throws -> CacheSubnetGroupMessage {
         try await self.client.execute(
             operation: "DescribeCacheSubnetGroups", 
             path: "/", 
@@ -1655,7 +1655,7 @@ public struct ElastiCache: AWSService {
         cacheSubnetGroupName: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheSubnetGroupMessage {
         let input = DescribeCacheSubnetGroupsMessage(
             cacheSubnetGroupName: cacheSubnetGroupName, 
@@ -1668,7 +1668,7 @@ public struct ElastiCache: AWSService {
     /// Returns the default engine and system parameter information for the specified cache engine.
     @Sendable
     @inlinable
-    public func describeEngineDefaultParameters(_ input: DescribeEngineDefaultParametersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEngineDefaultParametersResult {
+    public func describeEngineDefaultParameters(_ input: DescribeEngineDefaultParametersMessage, logger: Logger = .current) async throws -> DescribeEngineDefaultParametersResult {
         try await self.client.execute(
             operation: "DescribeEngineDefaultParameters", 
             path: "/", 
@@ -1690,7 +1690,7 @@ public struct ElastiCache: AWSService {
         cacheParameterGroupFamily: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEngineDefaultParametersResult {
         let input = DescribeEngineDefaultParametersMessage(
             cacheParameterGroupFamily: cacheParameterGroupFamily, 
@@ -1703,7 +1703,7 @@ public struct ElastiCache: AWSService {
     /// Returns events related to clusters, cache security groups, and cache parameter groups. You can obtain events specific to a particular cluster, cache security group, or cache parameter group by providing the name as a parameter. By default, only the events occurring within the last hour are returned; however, you can retrieve up to 14 days' worth of events if necessary.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventsMessage {
+    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = .current) async throws -> EventsMessage {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -1733,7 +1733,7 @@ public struct ElastiCache: AWSService {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventsMessage {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -1750,7 +1750,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about a particular global replication group. If no identifier is specified, returns information about all Global datastores.
     @Sendable
     @inlinable
-    public func describeGlobalReplicationGroups(_ input: DescribeGlobalReplicationGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGlobalReplicationGroupsResult {
+    public func describeGlobalReplicationGroups(_ input: DescribeGlobalReplicationGroupsMessage, logger: Logger = .current) async throws -> DescribeGlobalReplicationGroupsResult {
         try await self.client.execute(
             operation: "DescribeGlobalReplicationGroups", 
             path: "/", 
@@ -1774,7 +1774,7 @@ public struct ElastiCache: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         showMemberInfo: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGlobalReplicationGroupsResult {
         let input = DescribeGlobalReplicationGroupsMessage(
             globalReplicationGroupId: globalReplicationGroupId, 
@@ -1788,7 +1788,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about a particular replication group. If no identifier is specified, DescribeReplicationGroups returns information about all replication groups.  This operation is valid for Valkey or Redis OSS only.
     @Sendable
     @inlinable
-    public func describeReplicationGroups(_ input: DescribeReplicationGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationGroupMessage {
+    public func describeReplicationGroups(_ input: DescribeReplicationGroupsMessage, logger: Logger = .current) async throws -> ReplicationGroupMessage {
         try await self.client.execute(
             operation: "DescribeReplicationGroups", 
             path: "/", 
@@ -1810,7 +1810,7 @@ public struct ElastiCache: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationGroupMessage {
         let input = DescribeReplicationGroupsMessage(
             marker: marker, 
@@ -1823,7 +1823,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about reserved cache nodes for this account, or about a specified reserved cache node.
     @Sendable
     @inlinable
-    public func describeReservedCacheNodes(_ input: DescribeReservedCacheNodesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReservedCacheNodeMessage {
+    public func describeReservedCacheNodes(_ input: DescribeReservedCacheNodesMessage, logger: Logger = .current) async throws -> ReservedCacheNodeMessage {
         try await self.client.execute(
             operation: "DescribeReservedCacheNodes", 
             path: "/", 
@@ -1855,7 +1855,7 @@ public struct ElastiCache: AWSService {
         productDescription: String? = nil,
         reservedCacheNodeId: String? = nil,
         reservedCacheNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReservedCacheNodeMessage {
         let input = DescribeReservedCacheNodesMessage(
             cacheNodeType: cacheNodeType, 
@@ -1873,7 +1873,7 @@ public struct ElastiCache: AWSService {
     /// Lists available reserved cache node offerings.
     @Sendable
     @inlinable
-    public func describeReservedCacheNodesOfferings(_ input: DescribeReservedCacheNodesOfferingsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ReservedCacheNodesOfferingMessage {
+    public func describeReservedCacheNodesOfferings(_ input: DescribeReservedCacheNodesOfferingsMessage, logger: Logger = .current) async throws -> ReservedCacheNodesOfferingMessage {
         try await self.client.execute(
             operation: "DescribeReservedCacheNodesOfferings", 
             path: "/", 
@@ -1903,7 +1903,7 @@ public struct ElastiCache: AWSService {
         offeringType: String? = nil,
         productDescription: String? = nil,
         reservedCacheNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReservedCacheNodesOfferingMessage {
         let input = DescribeReservedCacheNodesOfferingsMessage(
             cacheNodeType: cacheNodeType, 
@@ -1920,7 +1920,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about serverless cache snapshots.  By default, this API lists all of the customer’s serverless cache snapshots.  It can also describe a single serverless cache snapshot, or the snapshots associated with  a particular serverless cache. Available for Valkey, Redis OSS and Serverless Memcached only.
     @Sendable
     @inlinable
-    public func describeServerlessCacheSnapshots(_ input: DescribeServerlessCacheSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServerlessCacheSnapshotsResponse {
+    public func describeServerlessCacheSnapshots(_ input: DescribeServerlessCacheSnapshotsRequest, logger: Logger = .current) async throws -> DescribeServerlessCacheSnapshotsResponse {
         try await self.client.execute(
             operation: "DescribeServerlessCacheSnapshots", 
             path: "/", 
@@ -1946,7 +1946,7 @@ public struct ElastiCache: AWSService {
         serverlessCacheName: String? = nil,
         serverlessCacheSnapshotName: String? = nil,
         snapshotType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServerlessCacheSnapshotsResponse {
         let input = DescribeServerlessCacheSnapshotsRequest(
             maxResults: maxResults, 
@@ -1961,7 +1961,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about a specific serverless cache.  If no identifier is specified, then the API returns information on all the serverless caches belonging to  this Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeServerlessCaches(_ input: DescribeServerlessCachesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServerlessCachesResponse {
+    public func describeServerlessCaches(_ input: DescribeServerlessCachesRequest, logger: Logger = .current) async throws -> DescribeServerlessCachesResponse {
         try await self.client.execute(
             operation: "DescribeServerlessCaches", 
             path: "/", 
@@ -1983,7 +1983,7 @@ public struct ElastiCache: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serverlessCacheName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServerlessCachesResponse {
         let input = DescribeServerlessCachesRequest(
             maxResults: maxResults, 
@@ -1996,7 +1996,7 @@ public struct ElastiCache: AWSService {
     /// Returns details of the service updates
     @Sendable
     @inlinable
-    public func describeServiceUpdates(_ input: DescribeServiceUpdatesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ServiceUpdatesMessage {
+    public func describeServiceUpdates(_ input: DescribeServiceUpdatesMessage, logger: Logger = .current) async throws -> ServiceUpdatesMessage {
         try await self.client.execute(
             operation: "DescribeServiceUpdates", 
             path: "/", 
@@ -2020,7 +2020,7 @@ public struct ElastiCache: AWSService {
         maxRecords: Int? = nil,
         serviceUpdateName: String? = nil,
         serviceUpdateStatus: [ServiceUpdateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ServiceUpdatesMessage {
         let input = DescribeServiceUpdatesMessage(
             marker: marker, 
@@ -2034,7 +2034,7 @@ public struct ElastiCache: AWSService {
     /// Returns information about cluster or replication group snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cache cluster.  This operation is valid for Valkey or Redis OSS only.
     @Sendable
     @inlinable
-    public func describeSnapshots(_ input: DescribeSnapshotsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotsListMessage {
+    public func describeSnapshots(_ input: DescribeSnapshotsMessage, logger: Logger = .current) async throws -> DescribeSnapshotsListMessage {
         try await self.client.execute(
             operation: "DescribeSnapshots", 
             path: "/", 
@@ -2064,7 +2064,7 @@ public struct ElastiCache: AWSService {
         showNodeGroupConfig: Bool? = nil,
         snapshotName: String? = nil,
         snapshotSource: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSnapshotsListMessage {
         let input = DescribeSnapshotsMessage(
             cacheClusterId: cacheClusterId, 
@@ -2081,7 +2081,7 @@ public struct ElastiCache: AWSService {
     /// Returns details of the update actions
     @Sendable
     @inlinable
-    public func describeUpdateActions(_ input: DescribeUpdateActionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionsMessage {
+    public func describeUpdateActions(_ input: DescribeUpdateActionsMessage, logger: Logger = .current) async throws -> UpdateActionsMessage {
         try await self.client.execute(
             operation: "DescribeUpdateActions", 
             path: "/", 
@@ -2117,7 +2117,7 @@ public struct ElastiCache: AWSService {
         serviceUpdateTimeRange: TimeRangeFilter? = nil,
         showNodeLevelUpdateStatus: Bool? = nil,
         updateActionStatus: [UpdateActionStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionsMessage {
         let input = DescribeUpdateActionsMessage(
             cacheClusterIds: cacheClusterIds, 
@@ -2137,7 +2137,7 @@ public struct ElastiCache: AWSService {
     /// Returns a list of user groups.
     @Sendable
     @inlinable
-    public func describeUserGroups(_ input: DescribeUserGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserGroupsResult {
+    public func describeUserGroups(_ input: DescribeUserGroupsMessage, logger: Logger = .current) async throws -> DescribeUserGroupsResult {
         try await self.client.execute(
             operation: "DescribeUserGroups", 
             path: "/", 
@@ -2159,7 +2159,7 @@ public struct ElastiCache: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         userGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserGroupsResult {
         let input = DescribeUserGroupsMessage(
             marker: marker, 
@@ -2172,7 +2172,7 @@ public struct ElastiCache: AWSService {
     /// Returns a list of users.
     @Sendable
     @inlinable
-    public func describeUsers(_ input: DescribeUsersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUsersResult {
+    public func describeUsers(_ input: DescribeUsersMessage, logger: Logger = .current) async throws -> DescribeUsersResult {
         try await self.client.execute(
             operation: "DescribeUsers", 
             path: "/", 
@@ -2198,7 +2198,7 @@ public struct ElastiCache: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUsersResult {
         let input = DescribeUsersMessage(
             engine: engine, 
@@ -2213,7 +2213,7 @@ public struct ElastiCache: AWSService {
     /// Remove a secondary cluster from the Global datastore using the Global datastore name. The secondary cluster will no longer receive updates from the primary cluster, but will remain as a standalone cluster in that Amazon region.
     @Sendable
     @inlinable
-    public func disassociateGlobalReplicationGroup(_ input: DisassociateGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateGlobalReplicationGroupResult {
+    public func disassociateGlobalReplicationGroup(_ input: DisassociateGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> DisassociateGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "DisassociateGlobalReplicationGroup", 
             path: "/", 
@@ -2235,7 +2235,7 @@ public struct ElastiCache: AWSService {
         globalReplicationGroupId: String? = nil,
         replicationGroupId: String? = nil,
         replicationGroupRegion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateGlobalReplicationGroupResult {
         let input = DisassociateGlobalReplicationGroupMessage(
             globalReplicationGroupId: globalReplicationGroupId, 
@@ -2248,7 +2248,7 @@ public struct ElastiCache: AWSService {
     /// Provides the functionality to export the serverless cache snapshot data to Amazon S3. Available for Valkey and Redis OSS only.
     @Sendable
     @inlinable
-    public func exportServerlessCacheSnapshot(_ input: ExportServerlessCacheSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportServerlessCacheSnapshotResponse {
+    public func exportServerlessCacheSnapshot(_ input: ExportServerlessCacheSnapshotRequest, logger: Logger = .current) async throws -> ExportServerlessCacheSnapshotResponse {
         try await self.client.execute(
             operation: "ExportServerlessCacheSnapshot", 
             path: "/", 
@@ -2268,7 +2268,7 @@ public struct ElastiCache: AWSService {
     public func exportServerlessCacheSnapshot(
         s3BucketName: String? = nil,
         serverlessCacheSnapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportServerlessCacheSnapshotResponse {
         let input = ExportServerlessCacheSnapshotRequest(
             s3BucketName: s3BucketName, 
@@ -2280,7 +2280,7 @@ public struct ElastiCache: AWSService {
     /// Used to failover the primary region to a secondary region. The secondary region will become primary, and all other clusters will become secondary.
     @Sendable
     @inlinable
-    public func failoverGlobalReplicationGroup(_ input: FailoverGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverGlobalReplicationGroupResult {
+    public func failoverGlobalReplicationGroup(_ input: FailoverGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> FailoverGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "FailoverGlobalReplicationGroup", 
             path: "/", 
@@ -2302,7 +2302,7 @@ public struct ElastiCache: AWSService {
         globalReplicationGroupId: String? = nil,
         primaryRegion: String? = nil,
         primaryReplicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FailoverGlobalReplicationGroupResult {
         let input = FailoverGlobalReplicationGroupMessage(
             globalReplicationGroupId: globalReplicationGroupId, 
@@ -2315,7 +2315,7 @@ public struct ElastiCache: AWSService {
     /// Increase the number of node groups in the Global datastore
     @Sendable
     @inlinable
-    public func increaseNodeGroupsInGlobalReplicationGroup(_ input: IncreaseNodeGroupsInGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> IncreaseNodeGroupsInGlobalReplicationGroupResult {
+    public func increaseNodeGroupsInGlobalReplicationGroup(_ input: IncreaseNodeGroupsInGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> IncreaseNodeGroupsInGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "IncreaseNodeGroupsInGlobalReplicationGroup", 
             path: "/", 
@@ -2339,7 +2339,7 @@ public struct ElastiCache: AWSService {
         globalReplicationGroupId: String? = nil,
         nodeGroupCount: Int? = nil,
         regionalConfigurations: [RegionalConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IncreaseNodeGroupsInGlobalReplicationGroupResult {
         let input = IncreaseNodeGroupsInGlobalReplicationGroupMessage(
             applyImmediately: applyImmediately, 
@@ -2353,7 +2353,7 @@ public struct ElastiCache: AWSService {
     /// Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time.
     @Sendable
     @inlinable
-    public func increaseReplicaCount(_ input: IncreaseReplicaCountMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> IncreaseReplicaCountResult {
+    public func increaseReplicaCount(_ input: IncreaseReplicaCountMessage, logger: Logger = .current) async throws -> IncreaseReplicaCountResult {
         try await self.client.execute(
             operation: "IncreaseReplicaCount", 
             path: "/", 
@@ -2377,7 +2377,7 @@ public struct ElastiCache: AWSService {
         newReplicaCount: Int? = nil,
         replicaConfiguration: [ConfigureShard]? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IncreaseReplicaCountResult {
         let input = IncreaseReplicaCountMessage(
             applyImmediately: applyImmediately, 
@@ -2391,7 +2391,7 @@ public struct ElastiCache: AWSService {
     /// Lists all available node types that you can scale with your cluster's replication group's current node type. When you use the ModifyCacheCluster or ModifyReplicationGroup operations to scale your cluster or replication group, the value of the CacheNodeType parameter must be one of the node types returned by this operation.
     @Sendable
     @inlinable
-    public func listAllowedNodeTypeModifications(_ input: ListAllowedNodeTypeModificationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AllowedNodeTypeModificationsMessage {
+    public func listAllowedNodeTypeModifications(_ input: ListAllowedNodeTypeModificationsMessage, logger: Logger = .current) async throws -> AllowedNodeTypeModificationsMessage {
         try await self.client.execute(
             operation: "ListAllowedNodeTypeModifications", 
             path: "/", 
@@ -2411,7 +2411,7 @@ public struct ElastiCache: AWSService {
     public func listAllowedNodeTypeModifications(
         cacheClusterId: String? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AllowedNodeTypeModificationsMessage {
         let input = ListAllowedNodeTypeModificationsMessage(
             cacheClusterId: cacheClusterId, 
@@ -2423,7 +2423,7 @@ public struct ElastiCache: AWSService {
     /// Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. If the cluster is not in the available state, ListTagsForResource returns an error.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TagListMessage {
+    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = .current) async throws -> TagListMessage {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2441,7 +2441,7 @@ public struct ElastiCache: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagListMessage {
         let input = ListTagsForResourceMessage(
             resourceName: resourceName
@@ -2452,7 +2452,7 @@ public struct ElastiCache: AWSService {
     /// Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration parameters by specifying the parameters and the new values.
     @Sendable
     @inlinable
-    public func modifyCacheCluster(_ input: ModifyCacheClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyCacheClusterResult {
+    public func modifyCacheCluster(_ input: ModifyCacheClusterMessage, logger: Logger = .current) async throws -> ModifyCacheClusterResult {
         try await self.client.execute(
             operation: "ModifyCacheCluster", 
             path: "/", 
@@ -2514,7 +2514,7 @@ public struct ElastiCache: AWSService {
         securityGroupIds: [String]? = nil,
         snapshotRetentionLimit: Int? = nil,
         snapshotWindow: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyCacheClusterResult {
         let input = ModifyCacheClusterMessage(
             applyImmediately: applyImmediately, 
@@ -2547,7 +2547,7 @@ public struct ElastiCache: AWSService {
     /// Modifies the parameters of a cache parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.
     @Sendable
     @inlinable
-    public func modifyCacheParameterGroup(_ input: ModifyCacheParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheParameterGroupNameMessage {
+    public func modifyCacheParameterGroup(_ input: ModifyCacheParameterGroupMessage, logger: Logger = .current) async throws -> CacheParameterGroupNameMessage {
         try await self.client.execute(
             operation: "ModifyCacheParameterGroup", 
             path: "/", 
@@ -2567,7 +2567,7 @@ public struct ElastiCache: AWSService {
     public func modifyCacheParameterGroup(
         cacheParameterGroupName: String? = nil,
         parameterNameValues: [ParameterNameValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheParameterGroupNameMessage {
         let input = ModifyCacheParameterGroupMessage(
             cacheParameterGroupName: cacheParameterGroupName, 
@@ -2579,7 +2579,7 @@ public struct ElastiCache: AWSService {
     /// Modifies an existing cache subnet group.
     @Sendable
     @inlinable
-    public func modifyCacheSubnetGroup(_ input: ModifyCacheSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyCacheSubnetGroupResult {
+    public func modifyCacheSubnetGroup(_ input: ModifyCacheSubnetGroupMessage, logger: Logger = .current) async throws -> ModifyCacheSubnetGroupResult {
         try await self.client.execute(
             operation: "ModifyCacheSubnetGroup", 
             path: "/", 
@@ -2601,7 +2601,7 @@ public struct ElastiCache: AWSService {
         cacheSubnetGroupDescription: String? = nil,
         cacheSubnetGroupName: String? = nil,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyCacheSubnetGroupResult {
         let input = ModifyCacheSubnetGroupMessage(
             cacheSubnetGroupDescription: cacheSubnetGroupDescription, 
@@ -2614,7 +2614,7 @@ public struct ElastiCache: AWSService {
     /// Modifies the settings for a Global datastore.
     @Sendable
     @inlinable
-    public func modifyGlobalReplicationGroup(_ input: ModifyGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyGlobalReplicationGroupResult {
+    public func modifyGlobalReplicationGroup(_ input: ModifyGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> ModifyGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "ModifyGlobalReplicationGroup", 
             path: "/", 
@@ -2646,7 +2646,7 @@ public struct ElastiCache: AWSService {
         engineVersion: String? = nil,
         globalReplicationGroupDescription: String? = nil,
         globalReplicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyGlobalReplicationGroupResult {
         let input = ModifyGlobalReplicationGroupMessage(
             applyImmediately: applyImmediately, 
@@ -2664,7 +2664,7 @@ public struct ElastiCache: AWSService {
     /// Modifies the settings for a replication group. This is limited to Valkey and Redis OSS 7 and above.    Scaling for Valkey or Redis OSS (cluster mode enabled) in the ElastiCache User Guide    ModifyReplicationGroupShardConfiguration in the ElastiCache API Reference    This operation is valid for Valkey or Redis OSS only.
     @Sendable
     @inlinable
-    public func modifyReplicationGroup(_ input: ModifyReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReplicationGroupResult {
+    public func modifyReplicationGroup(_ input: ModifyReplicationGroupMessage, logger: Logger = .current) async throws -> ModifyReplicationGroupResult {
         try await self.client.execute(
             operation: "ModifyReplicationGroup", 
             path: "/", 
@@ -2740,7 +2740,7 @@ public struct ElastiCache: AWSService {
         transitEncryptionMode: TransitEncryptionMode? = nil,
         userGroupIdsToAdd: [String]? = nil,
         userGroupIdsToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReplicationGroupResult {
         let input = ModifyReplicationGroupMessage(
             applyImmediately: applyImmediately, 
@@ -2780,7 +2780,7 @@ public struct ElastiCache: AWSService {
     /// Modifies a replication group's shards (node groups) by allowing you to add shards, remove shards, or rebalance the keyspaces among existing shards.
     @Sendable
     @inlinable
-    public func modifyReplicationGroupShardConfiguration(_ input: ModifyReplicationGroupShardConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReplicationGroupShardConfigurationResult {
+    public func modifyReplicationGroupShardConfiguration(_ input: ModifyReplicationGroupShardConfigurationMessage, logger: Logger = .current) async throws -> ModifyReplicationGroupShardConfigurationResult {
         try await self.client.execute(
             operation: "ModifyReplicationGroupShardConfiguration", 
             path: "/", 
@@ -2808,7 +2808,7 @@ public struct ElastiCache: AWSService {
         nodeGroupsToRetain: [String]? = nil,
         replicationGroupId: String? = nil,
         reshardingConfiguration: [ReshardingConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReplicationGroupShardConfigurationResult {
         let input = ModifyReplicationGroupShardConfigurationMessage(
             applyImmediately: applyImmediately, 
@@ -2824,7 +2824,7 @@ public struct ElastiCache: AWSService {
     /// This API modifies the attributes of a serverless cache.
     @Sendable
     @inlinable
-    public func modifyServerlessCache(_ input: ModifyServerlessCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyServerlessCacheResponse {
+    public func modifyServerlessCache(_ input: ModifyServerlessCacheRequest, logger: Logger = .current) async throws -> ModifyServerlessCacheResponse {
         try await self.client.execute(
             operation: "ModifyServerlessCache", 
             path: "/", 
@@ -2860,7 +2860,7 @@ public struct ElastiCache: AWSService {
         serverlessCacheName: String? = nil,
         snapshotRetentionLimit: Int? = nil,
         userGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyServerlessCacheResponse {
         let input = ModifyServerlessCacheRequest(
             cacheUsageLimits: cacheUsageLimits, 
@@ -2880,7 +2880,7 @@ public struct ElastiCache: AWSService {
     /// Changes user password(s) and/or access string.
     @Sendable
     @inlinable
-    public func modifyUser(_ input: ModifyUserMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> User {
+    public func modifyUser(_ input: ModifyUserMessage, logger: Logger = .current) async throws -> User {
         try await self.client.execute(
             operation: "ModifyUser", 
             path: "/", 
@@ -2910,7 +2910,7 @@ public struct ElastiCache: AWSService {
         noPasswordRequired: Bool? = nil,
         passwords: [String]? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> User {
         let input = ModifyUserMessage(
             accessString: accessString, 
@@ -2927,7 +2927,7 @@ public struct ElastiCache: AWSService {
     /// Changes the list of users that belong to the user group.
     @Sendable
     @inlinable
-    public func modifyUserGroup(_ input: ModifyUserGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> UserGroup {
+    public func modifyUserGroup(_ input: ModifyUserGroupMessage, logger: Logger = .current) async throws -> UserGroup {
         try await self.client.execute(
             operation: "ModifyUserGroup", 
             path: "/", 
@@ -2951,7 +2951,7 @@ public struct ElastiCache: AWSService {
         userGroupId: String? = nil,
         userIdsToAdd: [String]? = nil,
         userIdsToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UserGroup {
         let input = ModifyUserGroupMessage(
             engine: engine, 
@@ -2965,7 +2965,7 @@ public struct ElastiCache: AWSService {
     /// Allows you to purchase a reserved cache node offering. Reserved nodes are not eligible for cancellation and are non-refundable. For more information, see Managing Costs with Reserved Nodes.
     @Sendable
     @inlinable
-    public func purchaseReservedCacheNodesOffering(_ input: PurchaseReservedCacheNodesOfferingMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseReservedCacheNodesOfferingResult {
+    public func purchaseReservedCacheNodesOffering(_ input: PurchaseReservedCacheNodesOfferingMessage, logger: Logger = .current) async throws -> PurchaseReservedCacheNodesOfferingResult {
         try await self.client.execute(
             operation: "PurchaseReservedCacheNodesOffering", 
             path: "/", 
@@ -2989,7 +2989,7 @@ public struct ElastiCache: AWSService {
         reservedCacheNodeId: String? = nil,
         reservedCacheNodesOfferingId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseReservedCacheNodesOfferingResult {
         let input = PurchaseReservedCacheNodesOfferingMessage(
             cacheNodeCount: cacheNodeCount, 
@@ -3003,7 +3003,7 @@ public struct ElastiCache: AWSService {
     /// Redistribute slots to ensure uniform distribution across existing shards in the cluster.
     @Sendable
     @inlinable
-    public func rebalanceSlotsInGlobalReplicationGroup(_ input: RebalanceSlotsInGlobalReplicationGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RebalanceSlotsInGlobalReplicationGroupResult {
+    public func rebalanceSlotsInGlobalReplicationGroup(_ input: RebalanceSlotsInGlobalReplicationGroupMessage, logger: Logger = .current) async throws -> RebalanceSlotsInGlobalReplicationGroupResult {
         try await self.client.execute(
             operation: "RebalanceSlotsInGlobalReplicationGroup", 
             path: "/", 
@@ -3023,7 +3023,7 @@ public struct ElastiCache: AWSService {
     public func rebalanceSlotsInGlobalReplicationGroup(
         applyImmediately: Bool? = nil,
         globalReplicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebalanceSlotsInGlobalReplicationGroupResult {
         let input = RebalanceSlotsInGlobalReplicationGroupMessage(
             applyImmediately: applyImmediately, 
@@ -3035,7 +3035,7 @@ public struct ElastiCache: AWSService {
     /// Reboots some, or all, of the cache nodes within a provisioned cluster. This operation applies any modified cache parameter groups to the cluster. The reboot operation takes place as soon as possible, and results in a momentary outage to the cluster. During the reboot, the cluster status is set to REBOOTING. The reboot causes the contents of the cache (for each cache node being rebooted) to be lost. When the reboot is complete, a cluster event is created. Rebooting a cluster is currently supported on Memcached, Valkey and Redis OSS (cluster mode disabled) clusters. Rebooting is not supported on Valkey or Redis OSS (cluster mode enabled) clusters. If you make changes to parameters that require a Valkey or Redis OSS (cluster mode enabled) cluster reboot for the changes to be applied, see Rebooting a Cluster for an alternate process.
     @Sendable
     @inlinable
-    public func rebootCacheCluster(_ input: RebootCacheClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootCacheClusterResult {
+    public func rebootCacheCluster(_ input: RebootCacheClusterMessage, logger: Logger = .current) async throws -> RebootCacheClusterResult {
         try await self.client.execute(
             operation: "RebootCacheCluster", 
             path: "/", 
@@ -3055,7 +3055,7 @@ public struct ElastiCache: AWSService {
     public func rebootCacheCluster(
         cacheClusterId: String? = nil,
         cacheNodeIdsToReboot: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootCacheClusterResult {
         let input = RebootCacheClusterMessage(
             cacheClusterId: cacheClusterId, 
@@ -3067,7 +3067,7 @@ public struct ElastiCache: AWSService {
     /// Removes the tags identified by the TagKeys list from the named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions.
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TagListMessage {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceMessage, logger: Logger = .current) async throws -> TagListMessage {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -3087,7 +3087,7 @@ public struct ElastiCache: AWSService {
     public func removeTagsFromResource(
         resourceName: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagListMessage {
         let input = RemoveTagsFromResourceMessage(
             resourceName: resourceName, 
@@ -3099,7 +3099,7 @@ public struct ElastiCache: AWSService {
     /// Modifies the parameters of a cache parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire cache parameter group, specify the ResetAllParameters and CacheParameterGroupName parameters.
     @Sendable
     @inlinable
-    public func resetCacheParameterGroup(_ input: ResetCacheParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CacheParameterGroupNameMessage {
+    public func resetCacheParameterGroup(_ input: ResetCacheParameterGroupMessage, logger: Logger = .current) async throws -> CacheParameterGroupNameMessage {
         try await self.client.execute(
             operation: "ResetCacheParameterGroup", 
             path: "/", 
@@ -3121,7 +3121,7 @@ public struct ElastiCache: AWSService {
         cacheParameterGroupName: String? = nil,
         parameterNameValues: [ParameterNameValue]? = nil,
         resetAllParameters: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CacheParameterGroupNameMessage {
         let input = ResetCacheParameterGroupMessage(
             cacheParameterGroupName: cacheParameterGroupName, 
@@ -3134,7 +3134,7 @@ public struct ElastiCache: AWSService {
     /// Revokes ingress from a cache security group. Use this operation to disallow access from an Amazon EC2 security group that had been previously authorized.
     @Sendable
     @inlinable
-    public func revokeCacheSecurityGroupIngress(_ input: RevokeCacheSecurityGroupIngressMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeCacheSecurityGroupIngressResult {
+    public func revokeCacheSecurityGroupIngress(_ input: RevokeCacheSecurityGroupIngressMessage, logger: Logger = .current) async throws -> RevokeCacheSecurityGroupIngressResult {
         try await self.client.execute(
             operation: "RevokeCacheSecurityGroupIngress", 
             path: "/", 
@@ -3156,7 +3156,7 @@ public struct ElastiCache: AWSService {
         cacheSecurityGroupName: String? = nil,
         ec2SecurityGroupName: String? = nil,
         ec2SecurityGroupOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeCacheSecurityGroupIngressResult {
         let input = RevokeCacheSecurityGroupIngressMessage(
             cacheSecurityGroupName: cacheSecurityGroupName, 
@@ -3169,7 +3169,7 @@ public struct ElastiCache: AWSService {
     /// Start the migration of data.
     @Sendable
     @inlinable
-    public func startMigration(_ input: StartMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMigrationResponse {
+    public func startMigration(_ input: StartMigrationMessage, logger: Logger = .current) async throws -> StartMigrationResponse {
         try await self.client.execute(
             operation: "StartMigration", 
             path: "/", 
@@ -3189,7 +3189,7 @@ public struct ElastiCache: AWSService {
     public func startMigration(
         customerNodeEndpointList: [CustomerNodeEndpoint]? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMigrationResponse {
         let input = StartMigrationMessage(
             customerNodeEndpointList: customerNodeEndpointList, 
@@ -3201,7 +3201,7 @@ public struct ElastiCache: AWSService {
     /// Represents the input of a TestFailover operation which tests automatic failover on a specified node group (called shard in the console) in a replication group (called cluster in the console). This API is designed for testing the behavior of your application in case of ElastiCache failover. It is not designed to be an operational tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large-scale operational events, Amazon may block this API.   Note the following    A customer can use this operation to test automatic failover on up to 15 shards (called node groups in the ElastiCache API and Amazon CLI) in any rolling 24-hour period.   If calling this operation on shards in different clusters (called replication groups in the API and CLI), the calls can be made concurrently.    If calling this operation multiple times on different shards in the same Valkey or Redis OSS (cluster mode enabled) replication group, the first node replacement must complete before a subsequent call can be made.   To determine whether the node replacement is complete you can check Events using the Amazon ElastiCache console, the Amazon CLI, or the ElastiCache API. Look for the following automatic failover related events, listed here in order of occurrance:   Replication group message: Test Failover API called for node group     Cache cluster message: Failover from primary node to replica node  completed    Replication group message: Failover from primary node to replica node  completed    Cache cluster message: Recovering cache nodes     Cache cluster message: Finished recovery for cache nodes     For more information see:    Viewing ElastiCache Events in the ElastiCache User Guide     DescribeEvents in the ElastiCache API Reference     Also see, Testing Multi-AZ  in the ElastiCache User Guide.
     @Sendable
     @inlinable
-    public func testFailover(_ input: TestFailoverMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TestFailoverResult {
+    public func testFailover(_ input: TestFailoverMessage, logger: Logger = .current) async throws -> TestFailoverResult {
         try await self.client.execute(
             operation: "TestFailover", 
             path: "/", 
@@ -3221,7 +3221,7 @@ public struct ElastiCache: AWSService {
     public func testFailover(
         nodeGroupId: String? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestFailoverResult {
         let input = TestFailoverMessage(
             nodeGroupId: nodeGroupId, 
@@ -3233,7 +3233,7 @@ public struct ElastiCache: AWSService {
     ///  Async API to test connection between source and target replication group.
     @Sendable
     @inlinable
-    public func testMigration(_ input: TestMigrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TestMigrationResponse {
+    public func testMigration(_ input: TestMigrationMessage, logger: Logger = .current) async throws -> TestMigrationResponse {
         try await self.client.execute(
             operation: "TestMigration", 
             path: "/", 
@@ -3253,7 +3253,7 @@ public struct ElastiCache: AWSService {
     public func testMigration(
         customerNodeEndpointList: [CustomerNodeEndpoint]? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestMigrationResponse {
         let input = TestMigrationMessage(
             customerNodeEndpointList: customerNodeEndpointList, 
@@ -3284,7 +3284,7 @@ extension ElastiCache {
     @inlinable
     public func describeCacheClustersPaginator(
         _ input: DescribeCacheClustersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCacheClustersMessage, CacheClusterMessage> {
         return .init(
             input: input,
@@ -3308,7 +3308,7 @@ extension ElastiCache {
         maxRecords: Int? = nil,
         showCacheClustersNotInReplicationGroups: Bool? = nil,
         showCacheNodeInfo: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCacheClustersMessage, CacheClusterMessage> {
         let input = DescribeCacheClustersMessage(
             cacheClusterId: cacheClusterId, 
@@ -3327,7 +3327,7 @@ extension ElastiCache {
     @inlinable
     public func describeCacheEngineVersionsPaginator(
         _ input: DescribeCacheEngineVersionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCacheEngineVersionsMessage, CacheEngineVersionMessage> {
         return .init(
             input: input,
@@ -3353,7 +3353,7 @@ extension ElastiCache {
         engine: String? = nil,
         engineVersion: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCacheEngineVersionsMessage, CacheEngineVersionMessage> {
         let input = DescribeCacheEngineVersionsMessage(
             cacheParameterGroupFamily: cacheParameterGroupFamily, 
@@ -3373,7 +3373,7 @@ extension ElastiCache {
     @inlinable
     public func describeCacheParameterGroupsPaginator(
         _ input: DescribeCacheParameterGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCacheParameterGroupsMessage, CacheParameterGroupsMessage> {
         return .init(
             input: input,
@@ -3393,7 +3393,7 @@ extension ElastiCache {
     public func describeCacheParameterGroupsPaginator(
         cacheParameterGroupName: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCacheParameterGroupsMessage, CacheParameterGroupsMessage> {
         let input = DescribeCacheParameterGroupsMessage(
             cacheParameterGroupName: cacheParameterGroupName, 
@@ -3410,7 +3410,7 @@ extension ElastiCache {
     @inlinable
     public func describeCacheParametersPaginator(
         _ input: DescribeCacheParametersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCacheParametersMessage, CacheParameterGroupDetails> {
         return .init(
             input: input,
@@ -3432,7 +3432,7 @@ extension ElastiCache {
         cacheParameterGroupName: String? = nil,
         maxRecords: Int? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCacheParametersMessage, CacheParameterGroupDetails> {
         let input = DescribeCacheParametersMessage(
             cacheParameterGroupName: cacheParameterGroupName, 
@@ -3450,7 +3450,7 @@ extension ElastiCache {
     @inlinable
     public func describeCacheSecurityGroupsPaginator(
         _ input: DescribeCacheSecurityGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCacheSecurityGroupsMessage, CacheSecurityGroupMessage> {
         return .init(
             input: input,
@@ -3470,7 +3470,7 @@ extension ElastiCache {
     public func describeCacheSecurityGroupsPaginator(
         cacheSecurityGroupName: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCacheSecurityGroupsMessage, CacheSecurityGroupMessage> {
         let input = DescribeCacheSecurityGroupsMessage(
             cacheSecurityGroupName: cacheSecurityGroupName, 
@@ -3487,7 +3487,7 @@ extension ElastiCache {
     @inlinable
     public func describeCacheSubnetGroupsPaginator(
         _ input: DescribeCacheSubnetGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCacheSubnetGroupsMessage, CacheSubnetGroupMessage> {
         return .init(
             input: input,
@@ -3507,7 +3507,7 @@ extension ElastiCache {
     public func describeCacheSubnetGroupsPaginator(
         cacheSubnetGroupName: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCacheSubnetGroupsMessage, CacheSubnetGroupMessage> {
         let input = DescribeCacheSubnetGroupsMessage(
             cacheSubnetGroupName: cacheSubnetGroupName, 
@@ -3524,7 +3524,7 @@ extension ElastiCache {
     @inlinable
     public func describeEngineDefaultParametersPaginator(
         _ input: DescribeEngineDefaultParametersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEngineDefaultParametersMessage, DescribeEngineDefaultParametersResult> {
         return .init(
             input: input,
@@ -3544,7 +3544,7 @@ extension ElastiCache {
     public func describeEngineDefaultParametersPaginator(
         cacheParameterGroupFamily: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEngineDefaultParametersMessage, DescribeEngineDefaultParametersResult> {
         let input = DescribeEngineDefaultParametersMessage(
             cacheParameterGroupFamily: cacheParameterGroupFamily, 
@@ -3561,7 +3561,7 @@ extension ElastiCache {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventsMessage> {
         return .init(
             input: input,
@@ -3589,7 +3589,7 @@ extension ElastiCache {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventsMessage> {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -3610,7 +3610,7 @@ extension ElastiCache {
     @inlinable
     public func describeGlobalReplicationGroupsPaginator(
         _ input: DescribeGlobalReplicationGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeGlobalReplicationGroupsMessage, DescribeGlobalReplicationGroupsResult> {
         return .init(
             input: input,
@@ -3632,7 +3632,7 @@ extension ElastiCache {
         globalReplicationGroupId: String? = nil,
         maxRecords: Int? = nil,
         showMemberInfo: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeGlobalReplicationGroupsMessage, DescribeGlobalReplicationGroupsResult> {
         let input = DescribeGlobalReplicationGroupsMessage(
             globalReplicationGroupId: globalReplicationGroupId, 
@@ -3650,7 +3650,7 @@ extension ElastiCache {
     @inlinable
     public func describeReplicationGroupsPaginator(
         _ input: DescribeReplicationGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationGroupsMessage, ReplicationGroupMessage> {
         return .init(
             input: input,
@@ -3670,7 +3670,7 @@ extension ElastiCache {
     public func describeReplicationGroupsPaginator(
         maxRecords: Int? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationGroupsMessage, ReplicationGroupMessage> {
         let input = DescribeReplicationGroupsMessage(
             maxRecords: maxRecords, 
@@ -3687,7 +3687,7 @@ extension ElastiCache {
     @inlinable
     public func describeReservedCacheNodesPaginator(
         _ input: DescribeReservedCacheNodesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedCacheNodesMessage, ReservedCacheNodeMessage> {
         return .init(
             input: input,
@@ -3717,7 +3717,7 @@ extension ElastiCache {
         productDescription: String? = nil,
         reservedCacheNodeId: String? = nil,
         reservedCacheNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedCacheNodesMessage, ReservedCacheNodeMessage> {
         let input = DescribeReservedCacheNodesMessage(
             cacheNodeType: cacheNodeType, 
@@ -3739,7 +3739,7 @@ extension ElastiCache {
     @inlinable
     public func describeReservedCacheNodesOfferingsPaginator(
         _ input: DescribeReservedCacheNodesOfferingsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedCacheNodesOfferingsMessage, ReservedCacheNodesOfferingMessage> {
         return .init(
             input: input,
@@ -3767,7 +3767,7 @@ extension ElastiCache {
         offeringType: String? = nil,
         productDescription: String? = nil,
         reservedCacheNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedCacheNodesOfferingsMessage, ReservedCacheNodesOfferingMessage> {
         let input = DescribeReservedCacheNodesOfferingsMessage(
             cacheNodeType: cacheNodeType, 
@@ -3788,7 +3788,7 @@ extension ElastiCache {
     @inlinable
     public func describeServerlessCacheSnapshotsPaginator(
         _ input: DescribeServerlessCacheSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeServerlessCacheSnapshotsRequest, DescribeServerlessCacheSnapshotsResponse> {
         return .init(
             input: input,
@@ -3812,7 +3812,7 @@ extension ElastiCache {
         serverlessCacheName: String? = nil,
         serverlessCacheSnapshotName: String? = nil,
         snapshotType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeServerlessCacheSnapshotsRequest, DescribeServerlessCacheSnapshotsResponse> {
         let input = DescribeServerlessCacheSnapshotsRequest(
             maxResults: maxResults, 
@@ -3831,7 +3831,7 @@ extension ElastiCache {
     @inlinable
     public func describeServerlessCachesPaginator(
         _ input: DescribeServerlessCachesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeServerlessCachesRequest, DescribeServerlessCachesResponse> {
         return .init(
             input: input,
@@ -3851,7 +3851,7 @@ extension ElastiCache {
     public func describeServerlessCachesPaginator(
         maxResults: Int? = nil,
         serverlessCacheName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeServerlessCachesRequest, DescribeServerlessCachesResponse> {
         let input = DescribeServerlessCachesRequest(
             maxResults: maxResults, 
@@ -3868,7 +3868,7 @@ extension ElastiCache {
     @inlinable
     public func describeServiceUpdatesPaginator(
         _ input: DescribeServiceUpdatesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeServiceUpdatesMessage, ServiceUpdatesMessage> {
         return .init(
             input: input,
@@ -3890,7 +3890,7 @@ extension ElastiCache {
         maxRecords: Int? = nil,
         serviceUpdateName: String? = nil,
         serviceUpdateStatus: [ServiceUpdateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeServiceUpdatesMessage, ServiceUpdatesMessage> {
         let input = DescribeServiceUpdatesMessage(
             maxRecords: maxRecords, 
@@ -3908,7 +3908,7 @@ extension ElastiCache {
     @inlinable
     public func describeSnapshotsPaginator(
         _ input: DescribeSnapshotsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsMessage, DescribeSnapshotsListMessage> {
         return .init(
             input: input,
@@ -3936,7 +3936,7 @@ extension ElastiCache {
         showNodeGroupConfig: Bool? = nil,
         snapshotName: String? = nil,
         snapshotSource: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsMessage, DescribeSnapshotsListMessage> {
         let input = DescribeSnapshotsMessage(
             cacheClusterId: cacheClusterId, 
@@ -3957,7 +3957,7 @@ extension ElastiCache {
     @inlinable
     public func describeUpdateActionsPaginator(
         _ input: DescribeUpdateActionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUpdateActionsMessage, UpdateActionsMessage> {
         return .init(
             input: input,
@@ -3991,7 +3991,7 @@ extension ElastiCache {
         serviceUpdateTimeRange: TimeRangeFilter? = nil,
         showNodeLevelUpdateStatus: Bool? = nil,
         updateActionStatus: [UpdateActionStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUpdateActionsMessage, UpdateActionsMessage> {
         let input = DescribeUpdateActionsMessage(
             cacheClusterIds: cacheClusterIds, 
@@ -4015,7 +4015,7 @@ extension ElastiCache {
     @inlinable
     public func describeUserGroupsPaginator(
         _ input: DescribeUserGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUserGroupsMessage, DescribeUserGroupsResult> {
         return .init(
             input: input,
@@ -4035,7 +4035,7 @@ extension ElastiCache {
     public func describeUserGroupsPaginator(
         maxRecords: Int? = nil,
         userGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUserGroupsMessage, DescribeUserGroupsResult> {
         let input = DescribeUserGroupsMessage(
             maxRecords: maxRecords, 
@@ -4052,7 +4052,7 @@ extension ElastiCache {
     @inlinable
     public func describeUsersPaginator(
         _ input: DescribeUsersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUsersMessage, DescribeUsersResult> {
         return .init(
             input: input,
@@ -4076,7 +4076,7 @@ extension ElastiCache {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUsersMessage, DescribeUsersResult> {
         let input = DescribeUsersMessage(
             engine: engine, 
@@ -4346,7 +4346,7 @@ extension ElastiCache {
     public func waitUntilCacheClusterAvailable(
         _ input: DescribeCacheClustersMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeCacheClustersMessage, _>(
             acceptors: [
@@ -4377,7 +4377,7 @@ extension ElastiCache {
         maxRecords: Int? = nil,
         showCacheClustersNotInReplicationGroups: Bool? = nil,
         showCacheNodeInfo: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeCacheClustersMessage(
             cacheClusterId: cacheClusterId, 
@@ -4398,7 +4398,7 @@ extension ElastiCache {
     public func waitUntilCacheClusterDeleted(
         _ input: DescribeCacheClustersMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeCacheClustersMessage, _>(
             acceptors: [
@@ -4432,7 +4432,7 @@ extension ElastiCache {
         maxRecords: Int? = nil,
         showCacheClustersNotInReplicationGroups: Bool? = nil,
         showCacheNodeInfo: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeCacheClustersMessage(
             cacheClusterId: cacheClusterId, 
@@ -4453,7 +4453,7 @@ extension ElastiCache {
     public func waitUntilReplicationGroupAvailable(
         _ input: DescribeReplicationGroupsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationGroupsMessage, _>(
             acceptors: [
@@ -4477,7 +4477,7 @@ extension ElastiCache {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationGroupsMessage(
             marker: marker, 
@@ -4496,7 +4496,7 @@ extension ElastiCache {
     public func waitUntilReplicationGroupDeleted(
         _ input: DescribeReplicationGroupsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeReplicationGroupsMessage, _>(
             acceptors: [
@@ -4521,7 +4521,7 @@ extension ElastiCache {
         marker: String? = nil,
         maxRecords: Int? = nil,
         replicationGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeReplicationGroupsMessage(
             marker: marker, 

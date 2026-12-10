@@ -387,7 +387,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession .    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to AbortMultipartUpload:    CreateMultipartUpload     UploadPart     CompleteMultipartUpload     ListParts     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func abortMultipartUpload(_ input: AbortMultipartUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AbortMultipartUploadOutput {
+    public func abortMultipartUpload(_ input: AbortMultipartUploadRequest, logger: Logger = .current) async throws -> AbortMultipartUploadOutput {
         try await self.client.execute(
             operation: "AbortMultipartUpload", 
             path: "/{Bucket}/{Key+}?x-id=AbortMultipartUpload", 
@@ -416,7 +416,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AbortMultipartUploadOutput {
         let input = AbortMultipartUploadRequest(
             bucket: bucket, 
@@ -433,7 +433,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession . If the object is encrypted with SSE-KMS, you must also have the kms:GenerateDataKey and kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the KMS key.    Special errors    Error Code: EntityTooSmall    Description: Your proposed upload is smaller than the minimum allowed object size. Each part must be at least 5 MB in size, except the last part.   HTTP Status Code: 400 Bad Request     Error Code: InvalidPart    Description: One or more of the specified parts could not be found. The part might not have been uploaded, or the specified ETag might not have matched the uploaded part's ETag.   HTTP Status Code: 400 Bad Request     Error Code: InvalidPartOrder    Description: The list of parts was not in ascending order. The parts list must be specified in order by part number.   HTTP Status Code: 400 Bad Request     Error Code: NoSuchUpload    Description: The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.   HTTP Status Code: 404 Not Found      HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to CompleteMultipartUpload:    CreateMultipartUpload     UploadPart     AbortMultipartUpload     ListParts     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func completeMultipartUpload(_ input: CompleteMultipartUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteMultipartUploadOutput {
+    public func completeMultipartUpload(_ input: CompleteMultipartUploadRequest, logger: Logger = .current) async throws -> CompleteMultipartUploadOutput {
         try await self.client.execute(
             operation: "CompleteMultipartUpload", 
             path: "/{Bucket}/{Key+}", 
@@ -496,7 +496,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteMultipartUploadOutput {
         let input = CompleteMultipartUploadRequest(
             bucket: bucket, 
@@ -529,7 +529,7 @@ public struct S3: AWSService {
     /// Creates a copy of an object that is already stored in Amazon S3.  End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025,  the request will receive an HTTP 405 (Method Not Allowed) error. This change affects the following Amazon Web Services Regions: US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Ireland), and South America (São Paulo).   You can store individual objects of up to 50 TB in Amazon S3. You create a copy of your object up to 5 GB in size in a single atomic action using this API. However, to copy an object greater than 5 GB, you must use the multipart upload Upload Part - Copy (UploadPartCopy) API. For more information, see Copy Object Using the REST Multipart Upload API.  You can copy individual objects between general purpose buckets, between directory buckets, and between general purpose buckets and directory buckets.    Amazon S3 supports copy operations using Multi-Region Access Points only as a destination when using the Multi-Region Access Point ARN.     Directory buckets  - For directory buckets, you must make requests for this API operation to the Zonal endpoint. These endpoints support virtual-hosted-style requests in the format https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name . Path-style requests are not supported. For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   VPC endpoints don't support cross-Region requests (including copies). If you're using VPC endpoints, your source and destination buckets should be in the same Amazon Web Services Region as your VPC endpoint.    Both the Region that you want to copy the object from and the Region that you want to copy the object to must be enabled for your account. For more information about how to enable a Region for your account, see Enable or disable a Region for standalone accounts in the Amazon Web Services Account Management Guide.  Amazon S3 transfer acceleration does not support cross-Region copies. If you request a cross-Region copy using a transfer acceleration endpoint, you get a 400 Bad Request error. For more information, see Transfer Acceleration.   Authentication and authorization  All CopyObject requests must be authenticated and signed by using IAM credentials (access key ID and secret access key for the IAM identities). All headers with the x-amz- prefix, including x-amz-copy-source, must be signed. For more information, see REST Authentication.  Directory buckets - You must use the IAM credentials to authenticate and authorize your access to the CopyObject API operation, instead of using the temporary security credentials through the CreateSession API operation. Amazon Web Services CLI or SDKs handles authentication and authorization on your behalf.  Permissions  You must have read access to the source object and write access to the destination bucket.    General purpose bucket permissions - You must have permissions in an IAM policy based on the source and destination bucket types in a CopyObject operation.   If the source object is in a general purpose bucket, you must have  s3:GetObject permission to read the source object that is being copied.    If the destination bucket is a general purpose bucket, you must have  s3:PutObject permission to write the object copy to the destination bucket.       Directory bucket permissions - You must have permissions in a bucket policy or an IAM identity-based policy based on the source and destination bucket types in a CopyObject operation.   If the source object that you want to copy is in a directory bucket, you must have the  s3express:CreateSession permission in the Action element of a policy to read the object. If no session mode is specified,  the session will be created with the maximum allowable privilege, attempting ReadWrite  first, then ReadOnly if ReadWrite is not permitted. If you want to explicitly  restrict the access to be read-only, you can set the s3express:SessionMode condition key to  ReadOnly on the copy source bucket.   If the copy destination is a directory bucket, you must have the  s3express:CreateSession permission in the Action element of a policy to write the object to the destination. The s3express:SessionMode condition key can't be set to ReadOnly on the copy destination bucket.    If the object is encrypted with SSE-KMS, you must also have the kms:GenerateDataKey and kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the KMS key. For example policies, see Example bucket policies for S3 Express One Zone and Amazon Web Services Identity and Access Management (IAM) identity-based policies for S3 Express One Zone in the Amazon S3 User Guide.    Response and special errors  When the request is an HTTP 1.1 request, the response is chunk encoded. When the request is not an HTTP 1.1 request, the response would not contain the Content-Length. You always need to read the entire response body to check if the copy succeeds.    If the copy is successful, you receive a response with information about the copied object.   A copy request might return an error when Amazon S3 receives the copy request or while Amazon S3 is copying the files. A 200 OK response can contain either a success or an error.   If the error occurs before the copy action starts, you receive a standard Amazon S3 error.   If the error occurs during the copy operation, the error response is embedded in the 200 OK response. For example, in a cross-region copy, you may encounter throttling and receive a 200 OK response. For more information, see Resolve the Error 200 response when copying objects to Amazon S3. The 200 OK status code means the copy was accepted, but it doesn't mean the copy is complete. Another example is when you disconnect from Amazon S3 before the copy is complete, Amazon S3 might cancel the copy and you may receive a 200 OK response. You must stay connected to Amazon S3 until the entire response is successfully received and processed. If you call this API operation directly, make sure to design your application to parse the content of the response and handle it appropriately. If you use Amazon Web Services SDKs, SDKs handle this condition. The SDKs detect the embedded error and apply error handling per your configuration settings (including automatically retrying the request as appropriate). If the condition persists, the SDKs throw an exception (or, for the SDKs that don't use exceptions, they return an error).      Charge  The copy request charge is based on the storage class and Region that you specify for the destination object. The request can also result in a data retrieval charge for the source if the source storage class bills for data retrieval. If the copy source is in a different region, the data transfer is billed to the copy source account. For pricing information, see Amazon S3 pricing.  HTTP Host header syntax     Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.    Amazon S3 on Outposts - When you use this action with S3 on Outposts through the REST API, you must direct requests to the S3 on Outposts hostname. The S3 on Outposts hostname takes the form  AccessPointName-AccountId.outpostID.s3-outposts.Region.amazonaws.com. The hostname isn't required when you use the Amazon Web Services CLI or SDKs.     The following operations are related to CopyObject:    PutObject     GetObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func copyObject(_ input: CopyObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyObjectOutput {
+    public func copyObject(_ input: CopyObjectRequest, logger: Logger = .current) async throws -> CopyObjectOutput {
         try await self.client.execute(
             operation: "CopyObject", 
             path: "/{Bucket}/{Key+}?x-id=CopyObject", 
@@ -639,7 +639,7 @@ public struct S3: AWSService {
         tagging: String? = nil,
         taggingDirective: TaggingDirective? = nil,
         websiteRedirectLocation: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyObjectOutput {
         let input = CopyObjectRequest(
             acl: acl, 
@@ -697,7 +697,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.     Permissions     General purpose bucket permissions - In addition to the s3:CreateBucket permission, the following permissions are required in a policy when your CreateBucket request includes specific headers:     Access control lists (ACLs) - In your CreateBucket request, if you specify an access control list (ACL) and set it to public-read, public-read-write, authenticated-read, or if you explicitly specify any other custom ACLs, both s3:CreateBucket and s3:PutBucketAcl permissions are required. In your CreateBucket request, if you set the ACL to private, or if you don't specify any ACLs, only the s3:CreateBucket permission is required.     Object Lock - In your CreateBucket request, if you set x-amz-bucket-object-lock-enabled to true, the s3:PutBucketObjectLockConfiguration and s3:PutBucketVersioning permissions are required.    S3 Object Ownership - If your CreateBucket request includes the x-amz-object-ownership header, then the s3:PutBucketOwnershipControls permission is required.  To set an ACL on a bucket as part of a CreateBucket request, you must explicitly set S3 Object Ownership for the bucket to a different value than the default, BucketOwnerEnforced. Additionally, if your desired bucket ACL grants public access, you must first create the bucket (without the bucket ACL) and then explicitly disable Block Public Access on the bucket before using PutBucketAcl to set the ACL. If you try to create a bucket with a public ACL, the request will fail.  For the majority of modern use cases in S3, we recommend that you keep all Block Public Access settings enabled and keep ACLs disabled. If you would like to share data with users outside of your account, you can use bucket policies as needed. For more information, see Controlling ownership of objects and disabling ACLs for your bucket  and Blocking public access to your Amazon S3 storage  in the Amazon S3 User Guide.      S3 Block Public Access - If your specific use case requires granting public access to your S3 resources, you can disable Block Public Access. Specifically, you can create a new bucket with Block Public Access enabled, then separately call the  DeletePublicAccessBlock API. To use this operation, you must have the s3:PutBucketPublicAccessBlock permission. For more information about S3 Block Public Access, see Blocking public access to your Amazon S3 storage  in the Amazon S3 User Guide.       Directory bucket permissions - You must have the s3express:CreateBucket permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.  The permissions for ACLs, Object Lock, S3 Object Ownership, and S3 Block Public Access are not supported for directory buckets. For directory buckets, all Block Public Access settings are enabled at the bucket level and S3 Object Ownership is set to Bucket owner enforced (ACLs disabled). These settings can't be modified.  For more information about permissions for creating and working with directory buckets, see Directory buckets in the Amazon S3 User Guide. For more information about supported S3 features for directory buckets, see Features of S3 Express One Zone in the Amazon S3 User Guide.     HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to CreateBucket:    PutObject     DeleteBucket     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func createBucket(_ input: CreateBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBucketOutput {
+    public func createBucket(_ input: CreateBucketRequest, logger: Logger = .current) async throws -> CreateBucketOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "CreateBucket", 
@@ -738,7 +738,7 @@ public struct S3: AWSService {
         grantWriteACP: String? = nil,
         objectLockEnabledForBucket: Bool? = nil,
         objectOwnership: ObjectOwnership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBucketOutput {
         let input = CreateBucketRequest(
             acl: acl, 
@@ -759,7 +759,7 @@ public struct S3: AWSService {
     /// Creates an S3 Metadata V2 metadata configuration for a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.  Permissions  To use this operation, you must have the following permissions. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide. If you want to encrypt your metadata tables with server-side encryption with Key Management Service (KMS) keys (SSE-KMS), you need additional permissions in your KMS key policy. For more information, see  Setting up permissions for configuring metadata tables in the Amazon S3 User Guide. If you also want to integrate your table bucket with Amazon Web Services analytics services so that you can query your metadata table, you need additional permissions. For more information, see  Integrating Amazon S3 Tables with Amazon Web Services analytics services in the Amazon S3 User Guide. To query your metadata tables, you need additional permissions. For more information, see   Permissions for querying metadata tables in the Amazon S3 User Guide.    s3:CreateBucketMetadataTableConfiguration   The IAM policy action name is the same for the V1 and V2 API operations.     s3tables:CreateTableBucket     s3tables:CreateNamespace     s3tables:GetTable     s3tables:CreateTable     s3tables:PutTablePolicy     s3tables:PutTableBucketPolicy     s3tables:PutTableEncryption     kms:DescribeKey     iam:PassRole - required if you include an AnnotationTableConfiguration with an IAM role.     The following operations are related to CreateBucketMetadataConfiguration:    DeleteBucketMetadataConfiguration     GetBucketMetadataConfiguration     UpdateBucketMetadataInventoryTableConfiguration     UpdateBucketMetadataJournalTableConfiguration     UpdateBucketMetadataAnnotationTableConfiguration    If you include an AnnotationTableConfiguration with an IAM role, the role must have a trust policy that allows the Amazon S3 metadata service to assume it, and a permissions policy that grants the actions needed to read annotations from your bucket. The following examples show a trust policy and a permissions policy that you can adapt for your bucket and account.  You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func createBucketMetadataConfiguration(_ input: CreateBucketMetadataConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createBucketMetadataConfiguration(_ input: CreateBucketMetadataConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "CreateBucketMetadataConfiguration", 
@@ -787,7 +787,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         metadataConfiguration: MetadataConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateBucketMetadataConfigurationRequest(
             bucket: bucket, 
@@ -802,7 +802,7 @@ public struct S3: AWSService {
     ///   We recommend that you create your S3 Metadata configurations by using the V2  CreateBucketMetadataConfiguration API operation. We no longer recommend using the V1  CreateBucketMetadataTableConfiguration API operation.  If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete  and re-create your configuration by using CreateBucketMetadataConfiguration so that you can expire journal table records and create  a live inventory table.  Creates a V1 S3 Metadata configuration for a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.  Permissions  To use this operation, you must have the following permissions. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide. If you want to encrypt your metadata tables with server-side encryption with Key Management Service (KMS) keys (SSE-KMS), you need additional permissions. For more information, see  Setting up permissions for configuring metadata tables in the Amazon S3 User Guide. If you also want to integrate your table bucket with Amazon Web Services analytics services so that you can query your metadata table, you need additional permissions. For more information, see  Integrating Amazon S3 Tables with Amazon Web Services analytics services in the Amazon S3 User Guide.    s3:CreateBucketMetadataTableConfiguration     s3tables:CreateNamespace     s3tables:GetTable     s3tables:CreateTable     s3tables:PutTablePolicy      The following operations are related to CreateBucketMetadataTableConfiguration:    DeleteBucketMetadataTableConfiguration     GetBucketMetadataTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func createBucketMetadataTableConfiguration(_ input: CreateBucketMetadataTableConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createBucketMetadataTableConfiguration(_ input: CreateBucketMetadataTableConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "CreateBucketMetadataTableConfiguration", 
@@ -830,7 +830,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         metadataTableConfiguration: MetadataTableConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateBucketMetadataTableConfigurationRequest(
             bucket: bucket, 
@@ -847,7 +847,7 @@ public struct S3: AWSService {
     ///    For directory buckets, when you perform a CreateMultipartUpload operation and an UploadPartCopy operation, the request headers you provide in the CreateMultipartUpload request must match the default encryption configuration of the destination bucket.      HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to CreateMultipartUpload:    UploadPart     CompleteMultipartUpload     AbortMultipartUpload     ListParts     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func createMultipartUpload(_ input: CreateMultipartUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMultipartUploadOutput {
+    public func createMultipartUpload(_ input: CreateMultipartUploadRequest, logger: Logger = .current) async throws -> CreateMultipartUploadOutput {
         try await self.client.execute(
             operation: "CreateMultipartUpload", 
             path: "/{Bucket}/{Key+}?uploads", 
@@ -933,7 +933,7 @@ public struct S3: AWSService {
         storageClass: StorageClass? = nil,
         tagging: String? = nil,
         websiteRedirectLocation: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMultipartUploadOutput {
         let input = CreateMultipartUploadRequest(
             acl: acl, 
@@ -979,7 +979,7 @@ public struct S3: AWSService {
     ///    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.    You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func createSession(_ input: CreateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionOutput {
+    public func createSession(_ input: CreateSessionRequest, logger: Logger = .current) async throws -> CreateSessionOutput {
         try await self.client.execute(
             operation: "CreateSession", 
             path: "/{Bucket}?session", 
@@ -1009,7 +1009,7 @@ public struct S3: AWSService {
         sessionMode: SessionMode? = nil,
         ssekmsEncryptionContext: String? = nil,
         ssekmsKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionOutput {
         let input = CreateSessionRequest(
             bucket: bucket, 
@@ -1026,7 +1026,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.     Permissions     General purpose bucket permissions - You must have the s3:DeleteBucket permission on the specified bucket in a policy.    Directory bucket permissions - You must have the s3express:DeleteBucket permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to DeleteBucket:    CreateBucket     DeleteObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucket(_ input: DeleteBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucket(_ input: DeleteBucketRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucket", 
@@ -1049,7 +1049,7 @@ public struct S3: AWSService {
     public func deleteBucket(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketRequest(
             bucket: bucket, 
@@ -1061,7 +1061,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Deletes an analytics configuration for the bucket (specified by the analytics configuration ID). To use this operation, you must have permissions to perform the s3:PutAnalyticsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources. For information about the Amazon S3 analytics feature, see Amazon S3 Analytics – Storage Class Analysis.  The following operations are related to DeleteBucketAnalyticsConfiguration:    GetBucketAnalyticsConfiguration     ListBucketAnalyticsConfigurations     PutBucketAnalyticsConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketAnalyticsConfiguration(_ input: DeleteBucketAnalyticsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketAnalyticsConfiguration(_ input: DeleteBucketAnalyticsConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketAnalyticsConfiguration", 
@@ -1085,7 +1085,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketAnalyticsConfigurationRequest(
             bucket: bucket, 
@@ -1098,7 +1098,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Deletes the cors configuration information set for the bucket. To use this operation, you must have permission to perform the s3:PutBucketCORS action. The bucket owner has this permission by default and can grant this permission to others.  For information about cors, see Enabling Cross-Origin Resource Sharing in the Amazon S3 User Guide.  Related Resources     PutBucketCors     RESTOPTIONSobject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketCors(_ input: DeleteBucketCorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketCors(_ input: DeleteBucketCorsRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketCors", 
@@ -1120,7 +1120,7 @@ public struct S3: AWSService {
     public func deleteBucketCors(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketCorsRequest(
             bucket: bucket, 
@@ -1132,7 +1132,7 @@ public struct S3: AWSService {
     /// This implementation of the DELETE action resets the default encryption for the bucket as server-side encryption with Amazon S3 managed keys (SSE-S3).     General purpose buckets - For information about the bucket default encryption feature, see Amazon S3 Bucket Default Encryption in the Amazon S3 User Guide.    Directory buckets - For directory buckets, there are only two supported options for server-side encryption: SSE-S3 and SSE-KMS. For information about the default encryption configuration in directory buckets, see Setting default server-side encryption behavior for directory buckets.     Permissions     General purpose bucket permissions - The s3:PutEncryptionConfiguration permission is required in a policy. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Operations and Managing Access Permissions to Your Amazon S3 Resources.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:PutEncryptionConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to DeleteBucketEncryption:    PutBucketEncryption     GetBucketEncryption     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketEncryption(_ input: DeleteBucketEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketEncryption(_ input: DeleteBucketEncryptionRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketEncryption", 
@@ -1154,7 +1154,7 @@ public struct S3: AWSService {
     public func deleteBucketEncryption(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketEncryptionRequest(
             bucket: bucket, 
@@ -1166,7 +1166,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Deletes the S3 Intelligent-Tiering configuration from the specified bucket. The S3 Intelligent-Tiering storage class is designed to optimize storage costs by automatically moving data to the most cost-effective storage access tier, without performance impact or operational overhead. S3 Intelligent-Tiering delivers automatic cost savings in three low latency and high throughput access tiers. To get the lowest storage cost on data that can be accessed in minutes to hours, you can choose to activate additional archiving capabilities. The S3 Intelligent-Tiering storage class is  the ideal storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period. If the size of an object is less than 128 KB, it is not monitored and not eligible for auto-tiering. Smaller objects can be stored, but they are always charged at the Frequent Access tier rates in the S3 Intelligent-Tiering storage class. For more information, see Storage class for automatically optimizing frequently and infrequently accessed objects. Operations related to DeleteBucketIntelligentTieringConfiguration include:     GetBucketIntelligentTieringConfiguration     PutBucketIntelligentTieringConfiguration     ListBucketIntelligentTieringConfigurations     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketIntelligentTieringConfiguration(_ input: DeleteBucketIntelligentTieringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketIntelligentTieringConfiguration(_ input: DeleteBucketIntelligentTieringConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketIntelligentTieringConfiguration", 
@@ -1190,7 +1190,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketIntelligentTieringConfigurationRequest(
             bucket: bucket, 
@@ -1210,7 +1210,7 @@ public struct S3: AWSService {
     /// 	                 For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For information about the Amazon S3 inventory feature, see Amazon S3 Inventory.  After deleting a configuration, Amazon S3 might still deliver one additional inventory report during a brief transition period while the system processes the deletion.  Operations related to DeleteBucketInventoryConfiguration include:     GetBucketInventoryConfiguration     PutBucketInventoryConfiguration     ListBucketInventoryConfigurations     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketInventoryConfiguration(_ input: DeleteBucketInventoryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketInventoryConfiguration(_ input: DeleteBucketInventoryConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketInventoryConfiguration", 
@@ -1241,7 +1241,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketInventoryConfigurationRequest(
             bucket: bucket, 
@@ -1255,7 +1255,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.       HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region.amazonaws.com.   For more information about the object expiration, see Elements to Describe Lifecycle Actions. Related actions include:    PutBucketLifecycleConfiguration     GetBucketLifecycleConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketLifecycle(_ input: DeleteBucketLifecycleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketLifecycle(_ input: DeleteBucketLifecycleRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketLifecycle", 
@@ -1278,7 +1278,7 @@ public struct S3: AWSService {
     public func deleteBucketLifecycle(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketLifecycleRequest(
             bucket: bucket, 
@@ -1290,7 +1290,7 @@ public struct S3: AWSService {
     ///  Deletes an S3 Metadata configuration from a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.   You can use the V2 DeleteBucketMetadataConfiguration API operation with V1 or V2  metadata configurations. However, if you try to use the V1  DeleteBucketMetadataTableConfiguration API operation with V2 configurations, you will receive an HTTP 405 Method Not Allowed error.   Permissions  To use this operation, you must have the s3:DeleteBucketMetadataTableConfiguration permission. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide.   The IAM policy action name is the same for the V1 and V2 API operations.    The following operations are related to DeleteBucketMetadataConfiguration:    CreateBucketMetadataConfiguration     GetBucketMetadataConfiguration     UpdateBucketMetadataInventoryTableConfiguration     UpdateBucketMetadataJournalTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketMetadataConfiguration(_ input: DeleteBucketMetadataConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketMetadataConfiguration(_ input: DeleteBucketMetadataConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketMetadataConfiguration", 
@@ -1312,7 +1312,7 @@ public struct S3: AWSService {
     public func deleteBucketMetadataConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketMetadataConfigurationRequest(
             bucket: bucket, 
@@ -1324,7 +1324,7 @@ public struct S3: AWSService {
     ///   We recommend that you delete your S3 Metadata configurations by using the V2  DeleteBucketMetadataTableConfiguration API operation. We no longer recommend using  the V1 DeleteBucketMetadataTableConfiguration API operation.  If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete  and re-create your configuration by using CreateBucketMetadataConfiguration so that you can expire journal table records and create  a live inventory table.  Deletes a V1 S3 Metadata configuration from a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.   You can use the V2 DeleteBucketMetadataConfiguration API operation with V1 or V2  metadata table configurations. However, if you try to use the V1  DeleteBucketMetadataTableConfiguration API operation with V2 configurations, you will receive an HTTP 405 Method Not Allowed error. Make sure that you update your processes to use the new V2 API operations (CreateBucketMetadataConfiguration, GetBucketMetadataConfiguration, and DeleteBucketMetadataConfiguration) instead of the V1 API operations.    Permissions  To use this operation, you must have the s3:DeleteBucketMetadataTableConfiguration permission. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide.    The following operations are related to DeleteBucketMetadataTableConfiguration:    CreateBucketMetadataTableConfiguration     GetBucketMetadataTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketMetadataTableConfiguration(_ input: DeleteBucketMetadataTableConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketMetadataTableConfiguration(_ input: DeleteBucketMetadataTableConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketMetadataTableConfiguration", 
@@ -1346,7 +1346,7 @@ public struct S3: AWSService {
     public func deleteBucketMetadataTableConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketMetadataTableConfigurationRequest(
             bucket: bucket, 
@@ -1359,7 +1359,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  To use this operation, you must have permissions to perform the s3:PutMetricsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.    General purpose bucket permissions - The s3:PutMetricsConfiguration permission is required in a policy. For more information about general purpose buckets permissions, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:PutMetricsConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For information about CloudWatch request metrics for Amazon S3, see Monitoring Metrics with Amazon CloudWatch.  The following operations are related to DeleteBucketMetricsConfiguration:    GetBucketMetricsConfiguration     PutBucketMetricsConfiguration     ListBucketMetricsConfigurations     Monitoring Metrics with Amazon CloudWatch     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketMetricsConfiguration(_ input: DeleteBucketMetricsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketMetricsConfiguration(_ input: DeleteBucketMetricsConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketMetricsConfiguration", 
@@ -1384,7 +1384,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketMetricsConfigurationRequest(
             bucket: bucket, 
@@ -1397,7 +1397,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Removes OwnershipControls for an Amazon S3 bucket. To use this operation, you must have the s3:PutBucketOwnershipControls permission. For more information about Amazon S3 permissions, see Specifying Permissions in a Policy. For information about Amazon S3 Object Ownership, see Using Object Ownership.  The following operations are related to DeleteBucketOwnershipControls:    GetBucketOwnershipControls     PutBucketOwnershipControls     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketOwnershipControls(_ input: DeleteBucketOwnershipControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketOwnershipControls(_ input: DeleteBucketOwnershipControlsRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketOwnershipControls", 
@@ -1419,7 +1419,7 @@ public struct S3: AWSService {
     public func deleteBucketOwnershipControls(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketOwnershipControlsRequest(
             bucket: bucket, 
@@ -1432,7 +1432,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  If you are using an identity other than the root user of the Amazon Web Services account that owns the bucket, the calling identity must both have the DeleteBucketPolicy permissions on the specified bucket and belong to the bucket owner's account in order to use this operation. If you don't have DeleteBucketPolicy permissions, Amazon S3 returns a 403 Access Denied error. If you have the correct permissions, but you're not using an identity that belongs to the bucket owner's account, Amazon S3 returns a 405 Method Not Allowed error.  To ensure that bucket owners don't inadvertently lock themselves out of their own buckets, the root principal in a bucket owner's Amazon Web Services account can perform the GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy API actions, even if their bucket policy explicitly denies the root principal's access. Bucket owner root principals can only be blocked from performing these API actions by VPC endpoint policies and Amazon Web Services Organizations policies.     General purpose bucket permissions - The s3:DeleteBucketPolicy permission is required in a policy. For more information about general purpose buckets bucket policies, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:DeleteBucketPolicy permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to DeleteBucketPolicy     CreateBucket     DeleteObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketPolicy(_ input: DeleteBucketPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketPolicy(_ input: DeleteBucketPolicyRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketPolicy", 
@@ -1455,7 +1455,7 @@ public struct S3: AWSService {
     public func deleteBucketPolicy(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketPolicyRequest(
             bucket: bucket, 
@@ -1467,7 +1467,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Deletes the replication configuration from the bucket. To use this operation, you must have permissions to perform the s3:PutReplicationConfiguration action. The bucket owner has these permissions by default and can grant it to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.   It can take a while for the deletion of a replication configuration to fully propagate.  For information about replication configuration, see Replication in the Amazon S3 User Guide. The following operations are related to DeleteBucketReplication:    PutBucketReplication     GetBucketReplication     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketReplication(_ input: DeleteBucketReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketReplication(_ input: DeleteBucketReplicationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketReplication", 
@@ -1489,7 +1489,7 @@ public struct S3: AWSService {
     public func deleteBucketReplication(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketReplicationRequest(
             bucket: bucket, 
@@ -1501,7 +1501,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Deletes tags from the general purpose bucket if attribute based access control (ABAC) is not enabled for the bucket. When you enable ABAC for a general purpose bucket, you can no longer use this operation for that bucket and must use UntagResource instead. To use this operation, you must have permission to perform the s3:PutBucketTagging action. By default, the bucket owner has this permission and can grant this permission to others.  The following operations are related to DeleteBucketTagging:    GetBucketTagging     PutBucketTagging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketTagging(_ input: DeleteBucketTaggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketTagging(_ input: DeleteBucketTaggingRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketTagging", 
@@ -1523,7 +1523,7 @@ public struct S3: AWSService {
     public func deleteBucketTagging(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketTaggingRequest(
             bucket: bucket, 
@@ -1535,7 +1535,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  This action removes the website configuration for a bucket. Amazon S3 returns a 200 OK response upon successfully deleting a website configuration on the specified bucket. You will get a 200 OK response if the website configuration you are trying to delete does not exist on the bucket. Amazon S3 returns a 404 response if the bucket specified in the request does not exist. This DELETE action requires the S3:DeleteBucketWebsite permission. By default, only the bucket owner can delete the website configuration attached to a bucket. However, bucket owners can grant other users permission to delete the website configuration by writing a bucket policy granting them the S3:DeleteBucketWebsite permission.  For more information about hosting websites, see Hosting Websites on Amazon S3.  The following operations are related to DeleteBucketWebsite:    GetBucketWebsite     PutBucketWebsite     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteBucketWebsite(_ input: DeleteBucketWebsiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBucketWebsite(_ input: DeleteBucketWebsiteRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeleteBucketWebsite", 
@@ -1557,7 +1557,7 @@ public struct S3: AWSService {
     public func deleteBucketWebsite(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBucketWebsiteRequest(
             bucket: bucket, 
@@ -1570,7 +1570,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession .    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following action is related to DeleteObject:    PutObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.   The If-Match header is supported for both general purpose and directory buckets. IfMatchLastModifiedTime and IfMatchSize is only supported for directory buckets.
     @Sendable
     @inlinable
-    public func deleteObject(_ input: DeleteObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectOutput {
+    public func deleteObject(_ input: DeleteObjectRequest, logger: Logger = .current) async throws -> DeleteObjectOutput {
         try await self.client.execute(
             operation: "DeleteObject", 
             path: "/{Bucket}/{Key+}?x-id=DeleteObject", 
@@ -1607,7 +1607,7 @@ public struct S3: AWSService {
         mfa: String? = nil,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectOutput {
         let input = DeleteObjectRequest(
             bucket: bucket, 
@@ -1627,7 +1627,7 @@ public struct S3: AWSService {
     /// Deletes a specific annotation from an Amazon S3 object. Use the x-amz-object-if-match header to perform a conditional delete that only succeeds if the object's ETag matches the provided value, preventing race conditions during concurrent updates. Deleting an annotation is permanent. Annotations are not independently versioned, so there is no delete marker or way to recover a deleted annotation. To use this operation, you must have the s3:DeleteObjectAnnotation permission. If the object is protected by Object Lock in governance mode, you must also include the x-amz-bypass-governance-retention header.  Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).  The following operations are related to DeleteObjectAnnotation:    PutObjectAnnotation     GetObjectAnnotation     ListObjectAnnotations
     @Sendable
     @inlinable
-    public func deleteObjectAnnotation(_ input: DeleteObjectAnnotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectAnnotationOutput {
+    public func deleteObjectAnnotation(_ input: DeleteObjectAnnotationRequest, logger: Logger = .current) async throws -> DeleteObjectAnnotationOutput {
         try await self.client.execute(
             operation: "DeleteObjectAnnotation", 
             path: "/{Bucket}/{Key+}?annotation", 
@@ -1657,7 +1657,7 @@ public struct S3: AWSService {
         objectIfMatch: String? = nil,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectAnnotationOutput {
         let input = DeleteObjectAnnotationRequest(
             annotationName: annotationName, 
@@ -1674,7 +1674,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Removes the entire tag set from the specified object. For more information about managing object tags, see  Object Tagging. To use this operation, you must have permission to perform the s3:DeleteObjectTagging action. To delete tags of a specific object version, add the versionId query parameter in the request. You will need permission for the s3:DeleteObjectVersionTagging action. The following operations are related to DeleteObjectTagging:    PutObjectTagging     GetObjectTagging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteObjectTagging(_ input: DeleteObjectTaggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectTaggingOutput {
+    public func deleteObjectTagging(_ input: DeleteObjectTaggingRequest, logger: Logger = .current) async throws -> DeleteObjectTaggingOutput {
         try await self.client.execute(
             operation: "DeleteObjectTagging", 
             path: "/{Bucket}/{Key+}?tagging", 
@@ -1698,7 +1698,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         key: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectTaggingOutput {
         let input = DeleteObjectTaggingRequest(
             bucket: bucket, 
@@ -1713,7 +1713,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession .    Content-MD5 request header     General purpose bucket - The Content-MD5 request header is required for all Multi-Object Delete requests. Amazon S3 uses the header value to ensure that your request body has not been altered in transit.    Directory bucket - The Content-MD5 request header or a additional checksum request header (including x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-sha1, or x-amz-checksum-sha256) is required for all Multi-Object Delete requests.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to DeleteObjects:    CreateMultipartUpload     UploadPart     CompleteMultipartUpload     ListParts     AbortMultipartUpload     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deleteObjects(_ input: DeleteObjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectsOutput {
+    public func deleteObjects(_ input: DeleteObjectsRequest, logger: Logger = .current) async throws -> DeleteObjectsOutput {
         try await self.client.execute(
             operation: "DeleteObjects", 
             path: "/{Bucket}?delete", 
@@ -1744,7 +1744,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         mfa: String? = nil,
         requestPayer: RequestPayer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectsOutput {
         let input = DeleteObjectsRequest(
             bucket: bucket, 
@@ -1761,7 +1761,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Removes the PublicAccessBlock configuration for an Amazon S3 bucket. This operation removes the bucket-level configuration only. The effective public access behavior will still be governed by account-level settings (which may inherit from organization-level policies). To use this operation, you must have the s3:PutBucketPublicAccessBlock permission. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources. The following operations are related to DeletePublicAccessBlock:    Using Amazon S3 Block Public Access     GetPublicAccessBlock     PutPublicAccessBlock     GetBucketPolicyStatus     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func deletePublicAccessBlock(_ input: DeletePublicAccessBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePublicAccessBlock(_ input: DeletePublicAccessBlockRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "DeletePublicAccessBlock", 
@@ -1783,7 +1783,7 @@ public struct S3: AWSService {
     public func deletePublicAccessBlock(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePublicAccessBlockRequest(
             bucket: bucket, 
@@ -1795,7 +1795,7 @@ public struct S3: AWSService {
     /// Returns the attribute-based access control (ABAC) property of the general purpose bucket. If ABAC is enabled on your bucket, you can use tags on the bucket for access control. For more information, see Enabling ABAC in general purpose buckets.
     @Sendable
     @inlinable
-    public func getBucketAbac(_ input: GetBucketAbacRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketAbacOutput {
+    public func getBucketAbac(_ input: GetBucketAbacRequest, logger: Logger = .current) async throws -> GetBucketAbacOutput {
         try await self.client.execute(
             operation: "GetBucketAbac", 
             path: "/{Bucket}?abac", 
@@ -1815,7 +1815,7 @@ public struct S3: AWSService {
     public func getBucketAbac(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketAbacOutput {
         let input = GetBucketAbacRequest(
             bucket: bucket, 
@@ -1827,7 +1827,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  This implementation of the GET action uses the accelerate subresource to return the Transfer Acceleration state of a bucket, which is either Enabled or Suspended. Amazon S3 Transfer Acceleration is a bucket-level feature that enables you to perform faster data transfers to and from Amazon S3. To use this operation, you must have permission to perform the s3:GetAccelerateConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to your Amazon S3 Resources in the Amazon S3 User Guide. You set the Transfer Acceleration state of an existing bucket to Enabled or Suspended by using the PutBucketAccelerateConfiguration operation.  A GET accelerate request does not return a state value for a bucket that has no transfer acceleration state. A bucket has no Transfer Acceleration state if a state has never been set on the bucket.  For more information about transfer acceleration, see Transfer Acceleration in the Amazon S3 User Guide. The following operations are related to GetBucketAccelerateConfiguration:    PutBucketAccelerateConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketAccelerateConfiguration(_ input: GetBucketAccelerateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketAccelerateConfigurationOutput {
+    public func getBucketAccelerateConfiguration(_ input: GetBucketAccelerateConfigurationRequest, logger: Logger = .current) async throws -> GetBucketAccelerateConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketAccelerateConfiguration", 
@@ -1851,7 +1851,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         requestPayer: RequestPayer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketAccelerateConfigurationOutput {
         let input = GetBucketAccelerateConfigurationRequest(
             bucket: bucket, 
@@ -1866,7 +1866,7 @@ public struct S3: AWSService {
     /// For more information about InvalidAccessPointAliasError, see List of Error Codes.  If your bucket uses the bucket owner enforced setting for S3 Object Ownership, requests to read ACLs are still supported and return the bucket-owner-full-control ACL with the owner being the account that created the bucket. For more information, see  Controlling object ownership and disabling ACLs in the Amazon S3 User Guide.   You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.  The following operations are related to GetBucketAcl:    ListObjects
     @Sendable
     @inlinable
-    public func getBucketAcl(_ input: GetBucketAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketAclOutput {
+    public func getBucketAcl(_ input: GetBucketAclRequest, logger: Logger = .current) async throws -> GetBucketAclOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketAcl", 
@@ -1890,7 +1890,7 @@ public struct S3: AWSService {
     public func getBucketAcl(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketAclOutput {
         let input = GetBucketAclRequest(
             bucket: bucket, 
@@ -1902,7 +1902,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  This implementation of the GET action returns an analytics configuration (identified by the analytics configuration ID) from the bucket. To use this operation, you must have permissions to perform the s3:GetAnalyticsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see  Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources in the Amazon S3 User Guide.  For information about Amazon S3 analytics feature, see Amazon S3 Analytics – Storage Class Analysis in the Amazon S3 User Guide. The following operations are related to GetBucketAnalyticsConfiguration:    DeleteBucketAnalyticsConfiguration     ListBucketAnalyticsConfigurations     PutBucketAnalyticsConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketAnalyticsConfiguration(_ input: GetBucketAnalyticsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketAnalyticsConfigurationOutput {
+    public func getBucketAnalyticsConfiguration(_ input: GetBucketAnalyticsConfigurationRequest, logger: Logger = .current) async throws -> GetBucketAnalyticsConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketAnalyticsConfiguration", 
@@ -1926,7 +1926,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketAnalyticsConfigurationOutput {
         let input = GetBucketAnalyticsConfigurationRequest(
             bucket: bucket, 
@@ -1941,7 +1941,7 @@ public struct S3: AWSService {
     /// For more information about InvalidAccessPointAliasError, see List of Error Codes. For more information about CORS, see  Enabling Cross-Origin Resource Sharing. The following operations are related to GetBucketCors:    PutBucketCors     DeleteBucketCors     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketCors(_ input: GetBucketCorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketCorsOutput {
+    public func getBucketCors(_ input: GetBucketCorsRequest, logger: Logger = .current) async throws -> GetBucketCorsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketCors", 
@@ -1965,7 +1965,7 @@ public struct S3: AWSService {
     public func getBucketCors(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketCorsOutput {
         let input = GetBucketCorsRequest(
             bucket: bucket, 
@@ -1977,7 +1977,7 @@ public struct S3: AWSService {
     /// Returns the default encryption configuration for an Amazon S3 bucket. By default, all buckets have a default encryption configuration that uses server-side encryption with Amazon S3 managed keys (SSE-S3). This operation also returns the BucketKeyEnabled and BlockedEncryptionTypes statuses.      General purpose buckets - For information about the bucket default encryption feature, see Amazon S3 Bucket Default Encryption in the Amazon S3 User Guide.    Directory buckets - For directory buckets, there are only two supported options for server-side encryption: SSE-S3 and SSE-KMS. For information about the default encryption configuration in directory buckets, see Setting default server-side encryption behavior for directory buckets.     Permissions     General purpose bucket permissions - The s3:GetEncryptionConfiguration permission is required in a policy. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Operations and Managing Access Permissions to Your Amazon S3 Resources.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:GetEncryptionConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to GetBucketEncryption:    PutBucketEncryption     DeleteBucketEncryption     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketEncryption(_ input: GetBucketEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketEncryptionOutput {
+    public func getBucketEncryption(_ input: GetBucketEncryptionRequest, logger: Logger = .current) async throws -> GetBucketEncryptionOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketEncryption", 
@@ -1999,7 +1999,7 @@ public struct S3: AWSService {
     public func getBucketEncryption(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketEncryptionOutput {
         let input = GetBucketEncryptionRequest(
             bucket: bucket, 
@@ -2011,7 +2011,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Gets the S3 Intelligent-Tiering configuration from the specified bucket. The S3 Intelligent-Tiering storage class is designed to optimize storage costs by automatically moving data to the most cost-effective storage access tier, without performance impact or operational overhead. S3 Intelligent-Tiering delivers automatic cost savings in three low latency and high throughput access tiers. To get the lowest storage cost on data that can be accessed in minutes to hours, you can choose to activate additional archiving capabilities. The S3 Intelligent-Tiering storage class is  the ideal storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period. If the size of an object is less than 128 KB, it is not monitored and not eligible for auto-tiering. Smaller objects can be stored, but they are always charged at the Frequent Access tier rates in the S3 Intelligent-Tiering storage class. For more information, see Storage class for automatically optimizing frequently and infrequently accessed objects. Operations related to GetBucketIntelligentTieringConfiguration include:     DeleteBucketIntelligentTieringConfiguration     PutBucketIntelligentTieringConfiguration     ListBucketIntelligentTieringConfigurations     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketIntelligentTieringConfiguration(_ input: GetBucketIntelligentTieringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketIntelligentTieringConfigurationOutput {
+    public func getBucketIntelligentTieringConfiguration(_ input: GetBucketIntelligentTieringConfigurationRequest, logger: Logger = .current) async throws -> GetBucketIntelligentTieringConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketIntelligentTieringConfiguration", 
@@ -2035,7 +2035,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketIntelligentTieringConfigurationOutput {
         let input = GetBucketIntelligentTieringConfigurationRequest(
             bucket: bucket, 
@@ -2055,7 +2055,7 @@ public struct S3: AWSService {
     /// 	                 For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For information about the Amazon S3 inventory feature, see Amazon S3 Inventory. The following operations are related to GetBucketInventoryConfiguration:    DeleteBucketInventoryConfiguration     ListBucketInventoryConfigurations     PutBucketInventoryConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketInventoryConfiguration(_ input: GetBucketInventoryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketInventoryConfigurationOutput {
+    public func getBucketInventoryConfiguration(_ input: GetBucketInventoryConfigurationRequest, logger: Logger = .current) async throws -> GetBucketInventoryConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketInventoryConfiguration", 
@@ -2086,7 +2086,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketInventoryConfigurationOutput {
         let input = GetBucketInventoryConfigurationRequest(
             bucket: bucket, 
@@ -2100,7 +2100,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.     HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region.amazonaws.com.    GetBucketLifecycleConfiguration has the following special error:   Error code: NoSuchLifecycleConfiguration    Description: The lifecycle configuration does not exist.   HTTP Status Code: 404 Not Found   SOAP Fault Code Prefix: Client     The following operations are related to GetBucketLifecycleConfiguration:    GetBucketLifecycle     PutBucketLifecycle     DeleteBucketLifecycle     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketLifecycleConfiguration(_ input: GetBucketLifecycleConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketLifecycleConfigurationOutput {
+    public func getBucketLifecycleConfiguration(_ input: GetBucketLifecycleConfigurationRequest, logger: Logger = .current) async throws -> GetBucketLifecycleConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketLifecycleConfiguration", 
@@ -2123,7 +2123,7 @@ public struct S3: AWSService {
     public func getBucketLifecycleConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketLifecycleConfigurationOutput {
         let input = GetBucketLifecycleConfigurationRequest(
             bucket: bucket, 
@@ -2137,7 +2137,7 @@ public struct S3: AWSService {
     /// For more information about InvalidAccessPointAliasError, see List of Error Codes.  This operation is not supported for directory buckets.  The following operations are related to GetBucketLocation:    GetObject     CreateBucket     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketLocation(_ input: GetBucketLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketLocationOutput {
+    public func getBucketLocation(_ input: GetBucketLocationRequest, logger: Logger = .current) async throws -> GetBucketLocationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketLocation", 
@@ -2161,7 +2161,7 @@ public struct S3: AWSService {
     public func getBucketLocation(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketLocationOutput {
         let input = GetBucketLocationRequest(
             bucket: bucket, 
@@ -2173,7 +2173,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the logging status of a bucket and the permissions users have to view and modify that status. The following operations are related to GetBucketLogging:    CreateBucket     PutBucketLogging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketLogging(_ input: GetBucketLoggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketLoggingOutput {
+    public func getBucketLogging(_ input: GetBucketLoggingRequest, logger: Logger = .current) async throws -> GetBucketLoggingOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketLogging", 
@@ -2195,7 +2195,7 @@ public struct S3: AWSService {
     public func getBucketLogging(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketLoggingOutput {
         let input = GetBucketLoggingRequest(
             bucket: bucket, 
@@ -2207,7 +2207,7 @@ public struct S3: AWSService {
     /// Retrieves the S3 Metadata configuration for a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.   You can use the V2 GetBucketMetadataConfiguration API operation with V1 or V2  metadata configurations. However, if you try to use the V1  GetBucketMetadataTableConfiguration API operation with V2 configurations, you will receive an HTTP 405 Method Not Allowed error.   Permissions  To use this operation, you must have the s3:GetBucketMetadataTableConfiguration permission. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide.   The IAM policy action name is the same for the V1 and V2 API operations.    The following operations are related to GetBucketMetadataConfiguration:    CreateBucketMetadataConfiguration     DeleteBucketMetadataConfiguration     UpdateBucketMetadataInventoryTableConfiguration     UpdateBucketMetadataJournalTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketMetadataConfiguration(_ input: GetBucketMetadataConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketMetadataConfigurationOutput {
+    public func getBucketMetadataConfiguration(_ input: GetBucketMetadataConfigurationRequest, logger: Logger = .current) async throws -> GetBucketMetadataConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketMetadataConfiguration", 
@@ -2229,7 +2229,7 @@ public struct S3: AWSService {
     public func getBucketMetadataConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketMetadataConfigurationOutput {
         let input = GetBucketMetadataConfigurationRequest(
             bucket: bucket, 
@@ -2241,7 +2241,7 @@ public struct S3: AWSService {
     ///   We recommend that you retrieve your S3 Metadata configurations by using the V2  GetBucketMetadataTableConfiguration API operation. We no longer recommend using the V1  GetBucketMetadataTableConfiguration API operation.  If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete  and re-create your configuration by using CreateBucketMetadataConfiguration so that you can expire journal table records and create  a live inventory table.  Retrieves the V1 S3 Metadata configuration for a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.   You can use the V2 GetBucketMetadataConfiguration API operation with V1 or V2  metadata table configurations. However, if you try to use the V1  GetBucketMetadataTableConfiguration API operation with V2 configurations, you will receive an HTTP 405 Method Not Allowed error. Make sure that you update your processes to use the new V2 API operations (CreateBucketMetadataConfiguration, GetBucketMetadataConfiguration, and DeleteBucketMetadataConfiguration) instead of the V1 API operations.    Permissions  To use this operation, you must have the s3:GetBucketMetadataTableConfiguration permission. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide.    The following operations are related to GetBucketMetadataTableConfiguration:    CreateBucketMetadataTableConfiguration     DeleteBucketMetadataTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketMetadataTableConfiguration(_ input: GetBucketMetadataTableConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketMetadataTableConfigurationOutput {
+    public func getBucketMetadataTableConfiguration(_ input: GetBucketMetadataTableConfigurationRequest, logger: Logger = .current) async throws -> GetBucketMetadataTableConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketMetadataTableConfiguration", 
@@ -2263,7 +2263,7 @@ public struct S3: AWSService {
     public func getBucketMetadataTableConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketMetadataTableConfigurationOutput {
         let input = GetBucketMetadataTableConfigurationRequest(
             bucket: bucket, 
@@ -2276,7 +2276,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  To use this operation, you must have permissions to perform the s3:GetMetricsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.    General purpose bucket permissions - The s3:GetMetricsConfiguration permission is required in a policy. For more information about general purpose buckets permissions, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:GetMetricsConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For information about CloudWatch request metrics for Amazon S3, see Monitoring Metrics with Amazon CloudWatch. The following operations are related to GetBucketMetricsConfiguration:    PutBucketMetricsConfiguration     DeleteBucketMetricsConfiguration     ListBucketMetricsConfigurations     Monitoring Metrics with Amazon CloudWatch     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketMetricsConfiguration(_ input: GetBucketMetricsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketMetricsConfigurationOutput {
+    public func getBucketMetricsConfiguration(_ input: GetBucketMetricsConfigurationRequest, logger: Logger = .current) async throws -> GetBucketMetricsConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketMetricsConfiguration", 
@@ -2301,7 +2301,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketMetricsConfigurationOutput {
         let input = GetBucketMetricsConfigurationRequest(
             bucket: bucket, 
@@ -2316,7 +2316,7 @@ public struct S3: AWSService {
     /// For more information about InvalidAccessPointAliasError, see List of Error Codes. For more information about setting and reading the notification configuration on a bucket, see Setting Up Notification of Bucket Events. For more information about bucket policies, see Using Bucket Policies. The following action is related to GetBucketNotification:    PutBucketNotification     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketNotificationConfiguration(_ input: GetBucketNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NotificationConfiguration {
+    public func getBucketNotificationConfiguration(_ input: GetBucketNotificationConfigurationRequest, logger: Logger = .current) async throws -> NotificationConfiguration {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketNotificationConfiguration", 
@@ -2340,7 +2340,7 @@ public struct S3: AWSService {
     public func getBucketNotificationConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotificationConfiguration {
         let input = GetBucketNotificationConfigurationRequest(
             bucket: bucket, 
@@ -2352,7 +2352,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Retrieves OwnershipControls for an Amazon S3 bucket. To use this operation, you must have the s3:GetBucketOwnershipControls permission. For more information about Amazon S3 permissions, see Specifying permissions in a policy.   A bucket doesn't have OwnershipControls settings in the following cases:   The bucket was created before the BucketOwnerEnforced ownership setting was introduced and you've never explicitly applied this value   You've manually deleted the bucket ownership control value using the DeleteBucketOwnershipControls API operation.   By default, Amazon S3 sets OwnershipControls for all newly created buckets.  For information about Amazon S3 Object Ownership, see Using Object Ownership.  The following operations are related to GetBucketOwnershipControls:    PutBucketOwnershipControls     DeleteBucketOwnershipControls     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketOwnershipControls(_ input: GetBucketOwnershipControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketOwnershipControlsOutput {
+    public func getBucketOwnershipControls(_ input: GetBucketOwnershipControlsRequest, logger: Logger = .current) async throws -> GetBucketOwnershipControlsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketOwnershipControls", 
@@ -2374,7 +2374,7 @@ public struct S3: AWSService {
     public func getBucketOwnershipControls(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketOwnershipControlsOutput {
         let input = GetBucketOwnershipControlsRequest(
             bucket: bucket, 
@@ -2387,7 +2387,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  If you are using an identity other than the root user of the Amazon Web Services account that owns the bucket, the calling identity must both have the GetBucketPolicy permissions on the specified bucket and belong to the bucket owner's account in order to use this operation. If you don't have GetBucketPolicy permissions, Amazon S3 returns a 403 Access Denied error. If you have the correct permissions, but you're not using an identity that belongs to the bucket owner's account, Amazon S3 returns a 405 Method Not Allowed error.  To ensure that bucket owners don't inadvertently lock themselves out of their own buckets, the root principal in a bucket owner's Amazon Web Services account can perform the GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy API actions, even if their bucket policy explicitly denies the root principal's access. Bucket owner root principals can only be blocked from performing these API actions by VPC endpoint policies and Amazon Web Services Organizations policies.     General purpose bucket permissions - The s3:GetBucketPolicy permission is required in a policy. For more information about general purpose buckets bucket policies, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:GetBucketPolicy permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    Example bucket policies   General purpose buckets example bucket policies - See Bucket policy examples in the Amazon S3 User Guide.  Directory bucket example bucket policies - See Example bucket policies for S3 Express One Zone in the Amazon S3 User Guide.  HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following action is related to GetBucketPolicy:    GetObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketPolicy(_ input: GetBucketPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketPolicyOutput {
+    public func getBucketPolicy(_ input: GetBucketPolicyRequest, logger: Logger = .current) async throws -> GetBucketPolicyOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketPolicy", 
@@ -2410,7 +2410,7 @@ public struct S3: AWSService {
     public func getBucketPolicy(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketPolicyOutput {
         let input = GetBucketPolicyRequest(
             bucket: bucket, 
@@ -2422,7 +2422,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Retrieves the policy status for an Amazon S3 bucket, indicating whether the bucket is public. In order to use this operation, you must have the s3:GetBucketPolicyStatus permission. For more information about Amazon S3 permissions, see Specifying Permissions in a Policy. For more information about when Amazon S3 considers a bucket public, see The Meaning of "Public".  The following operations are related to GetBucketPolicyStatus:    Using Amazon S3 Block Public Access     GetPublicAccessBlock     PutPublicAccessBlock     DeletePublicAccessBlock     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketPolicyStatus(_ input: GetBucketPolicyStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketPolicyStatusOutput {
+    public func getBucketPolicyStatus(_ input: GetBucketPolicyStatusRequest, logger: Logger = .current) async throws -> GetBucketPolicyStatusOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketPolicyStatus", 
@@ -2444,7 +2444,7 @@ public struct S3: AWSService {
     public func getBucketPolicyStatus(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketPolicyStatusOutput {
         let input = GetBucketPolicyStatusRequest(
             bucket: bucket, 
@@ -2456,7 +2456,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the replication configuration of a bucket.  It can take a while to propagate the put or delete a replication configuration to all Amazon S3 systems. Therefore, a get request soon after put or delete can return a wrong result.   For information about replication configuration, see Replication in the Amazon S3 User Guide. This action requires permissions for the s3:GetReplicationConfiguration action. For more information about permissions, see Using Bucket Policies and User Policies. If you include the Filter element in a replication configuration, you must also include the DeleteMarkerReplication and Priority elements. The response also returns those elements. For information about GetBucketReplication errors, see List of replication-related error codes  The following operations are related to GetBucketReplication:    PutBucketReplication     DeleteBucketReplication     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketReplication(_ input: GetBucketReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketReplicationOutput {
+    public func getBucketReplication(_ input: GetBucketReplicationRequest, logger: Logger = .current) async throws -> GetBucketReplicationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketReplication", 
@@ -2478,7 +2478,7 @@ public struct S3: AWSService {
     public func getBucketReplication(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketReplicationOutput {
         let input = GetBucketReplicationRequest(
             bucket: bucket, 
@@ -2490,7 +2490,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the request payment configuration of a bucket. To use this version of the operation, you must be the bucket owner. For more information, see Requester Pays Buckets. The following operations are related to GetBucketRequestPayment:    ListObjects     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketRequestPayment(_ input: GetBucketRequestPaymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketRequestPaymentOutput {
+    public func getBucketRequestPayment(_ input: GetBucketRequestPaymentRequest, logger: Logger = .current) async throws -> GetBucketRequestPaymentOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketRequestPayment", 
@@ -2512,7 +2512,7 @@ public struct S3: AWSService {
     public func getBucketRequestPayment(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketRequestPaymentOutput {
         let input = GetBucketRequestPaymentRequest(
             bucket: bucket, 
@@ -2524,7 +2524,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the tag set associated with the general purpose bucket. To use this operation, you must have permission to perform the s3:GetBucketTagging action. By default, the bucket owner has this permission and can grant this permission to others.  GetBucketTagging has the following special error:   Error code: NoSuchTagSet    Description: There is no tag set associated with the bucket.     The following operations are related to GetBucketTagging:    PutBucketTagging     DeleteBucketTagging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketTagging(_ input: GetBucketTaggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketTaggingOutput {
+    public func getBucketTagging(_ input: GetBucketTaggingRequest, logger: Logger = .current) async throws -> GetBucketTaggingOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketTagging", 
@@ -2546,7 +2546,7 @@ public struct S3: AWSService {
     public func getBucketTagging(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketTaggingOutput {
         let input = GetBucketTaggingRequest(
             bucket: bucket, 
@@ -2558,7 +2558,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the versioning state of a bucket. To retrieve the versioning state of a bucket, you must be the bucket owner. This implementation also returns the MFA Delete status of the versioning state. If the MFA Delete status is enabled, the bucket owner must use an authentication device to change the versioning state of the bucket. The following operations are related to GetBucketVersioning:    GetObject     PutObject     DeleteObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketVersioning(_ input: GetBucketVersioningRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketVersioningOutput {
+    public func getBucketVersioning(_ input: GetBucketVersioningRequest, logger: Logger = .current) async throws -> GetBucketVersioningOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketVersioning", 
@@ -2580,7 +2580,7 @@ public struct S3: AWSService {
     public func getBucketVersioning(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketVersioningOutput {
         let input = GetBucketVersioningRequest(
             bucket: bucket, 
@@ -2592,7 +2592,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the website configuration for a bucket. To host website on Amazon S3, you can configure a bucket as website by adding a website configuration. For more information about hosting websites, see Hosting Websites on Amazon S3.  This GET action requires the S3:GetBucketWebsite permission. By default, only the bucket owner can read the bucket website configuration. However, bucket owners can allow other users to read the website configuration by writing a bucket policy granting them the S3:GetBucketWebsite permission. The following operations are related to GetBucketWebsite:    DeleteBucketWebsite     PutBucketWebsite     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getBucketWebsite(_ input: GetBucketWebsiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketWebsiteOutput {
+    public func getBucketWebsite(_ input: GetBucketWebsiteRequest, logger: Logger = .current) async throws -> GetBucketWebsiteOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetBucketWebsite", 
@@ -2614,7 +2614,7 @@ public struct S3: AWSService {
     public func getBucketWebsite(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketWebsiteOutput {
         let input = GetBucketWebsiteRequest(
             bucket: bucket, 
@@ -2628,7 +2628,7 @@ public struct S3: AWSService {
     /// Unsupported storage class values won't write a destination object and will respond with the HTTP status code 400 Bad Request.  Encryption  Encryption request headers, like x-amz-server-side-encryption, should not be sent for the GetObject requests, if your object uses server-side encryption with Amazon S3 managed encryption keys (SSE-S3), server-side encryption with Key Management Service (KMS) keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS). If you include the header in your GetObject requests for the object that uses these types of keys, you’ll get an HTTP 400 Bad Request error.  Directory buckets - For directory buckets, there are only two supported options for server-side encryption: SSE-S3 and SSE-KMS. SSE-C isn't supported. For more information, see Protecting data with server-side encryption in the Amazon S3 User Guide.  Overriding response header values through the request  There are times when you want to override certain response header values of a GetObject response. For example, you might override the Content-Disposition response header value through your GetObject request. You can override values for a set of response headers. These modified response header values are included only in a successful response, that is, when the HTTP status code 200 OK is returned. The headers you can override using the following query parameters in the request are a subset of the headers that Amazon S3 accepts when you create an object.  The response headers that you can override for the GetObject response are Cache-Control, Content-Disposition, Content-Encoding, Content-Language, Content-Type, and Expires. To override values for a set of response headers in the GetObject response, you can use the following query parameters in the request.    response-cache-control     response-content-disposition     response-content-encoding     response-content-language     response-content-type     response-expires     When you use these parameters, you must sign the request by using either an Authorization header or a presigned URL. These parameters cannot be used with an unsigned (anonymous) request.   HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to GetObject:    ListBuckets     GetObjectAcl     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObject(_ input: GetObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectOutput {
+    public func getObject(_ input: GetObjectRequest, logger: Logger = .current) async throws -> GetObjectOutput {
         try await self.client.execute(
             operation: "GetObject", 
             path: "/{Bucket}/{Key+}?x-id=GetObject", 
@@ -2688,7 +2688,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectOutput {
         let input = GetObjectRequest(
             bucket: bucket, 
@@ -2719,7 +2719,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the access control list (ACL) of an object. To use this operation, you must have s3:GetObjectAcl permissions or READ_ACP access to the object. For more information, see Mapping of ACL permissions and access policy permissions in the Amazon S3 User Guide  This functionality is not supported for Amazon S3 on Outposts. By default, GET returns ACL information about the current version of an object. To return ACL information about a different version, use the versionId subresource.  If your bucket uses the bucket owner enforced setting for S3 Object Ownership, requests to read ACLs are still supported and return the bucket-owner-full-control ACL with the owner being the account that created the bucket. For more information, see  Controlling object ownership and disabling ACLs in the Amazon S3 User Guide.  The following operations are related to GetObjectAcl:    GetObject     GetObjectAttributes     DeleteObject     PutObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectAcl(_ input: GetObjectAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectAclOutput {
+    public func getObjectAcl(_ input: GetObjectAclRequest, logger: Logger = .current) async throws -> GetObjectAclOutput {
         try await self.client.execute(
             operation: "GetObjectAcl", 
             path: "/{Bucket}/{Key+}?acl", 
@@ -2745,7 +2745,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectAclOutput {
         let input = GetObjectAclRequest(
             bucket: bucket, 
@@ -2760,7 +2760,7 @@ public struct S3: AWSService {
     /// Retrieves an annotation from an Amazon S3 object. To use this operation, you must have the s3:GetObjectAnnotation permission. If checksum mode is enabled via the x-amz-checksum-mode header, Amazon S3 returns the stored checksum in the response headers for client-side validation.  Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).  The following operations are related to GetObjectAnnotation:    PutObjectAnnotation     ListObjectAnnotations     DeleteObjectAnnotation
     @Sendable
     @inlinable
-    public func getObjectAnnotation(_ input: GetObjectAnnotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectAnnotationOutput {
+    public func getObjectAnnotation(_ input: GetObjectAnnotationRequest, logger: Logger = .current) async throws -> GetObjectAnnotationOutput {
         try await self.client.execute(
             operation: "GetObjectAnnotation", 
             path: "/{Bucket}/{Key+}?annotation&x-id=GetObjectAnnotation", 
@@ -2790,7 +2790,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectAnnotationOutput {
         let input = GetObjectAnnotationRequest(
             annotationName: annotationName, 
@@ -2808,7 +2808,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession . If the object is encrypted with SSE-KMS, you must also have the kms:GenerateDataKey and kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the KMS key.    Encryption   Encryption request headers, like x-amz-server-side-encryption, should not be sent for HEAD requests if your object uses server-side encryption with Key Management Service (KMS) keys (SSE-KMS), dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS), or server-side encryption with Amazon S3 managed encryption keys (SSE-S3). The x-amz-server-side-encryption header is used when you PUT an object to S3 and want to specify the encryption method. If you include this header in a GET request for an object that uses these types of keys, you’ll get an HTTP 400 Bad Request error. It's because the encryption method can't be changed when you retrieve the object.  If you encrypted an object when you stored the object in Amazon S3 by using server-side encryption with customer-provided encryption keys (SSE-C), then when you retrieve the metadata from the object, you must use the following headers. These headers provide the server with the encryption key required to retrieve the object's metadata. The headers are:     x-amz-server-side-encryption-customer-algorithm     x-amz-server-side-encryption-customer-key     x-amz-server-side-encryption-customer-key-MD5    For more information about SSE-C, see Server-Side Encryption (Using Customer-Provided Encryption Keys) in the Amazon S3 User Guide.   Directory bucket permissions - For directory buckets, there are only two supported options for server-side encryption: server-side encryption with Amazon S3 managed keys (SSE-S3) (AES256) and server-side encryption with KMS keys (SSE-KMS) (aws:kms). We recommend that the bucket's default encryption uses the desired encryption configuration and you don't override the bucket default encryption in your  CreateSession requests or PUT object requests. Then, new objects  are automatically encrypted with the desired encryption settings. For more information, see Protecting data with server-side encryption in the Amazon S3 User Guide. For more information about the encryption overriding behaviors in directory buckets, see Specifying server-side encryption with KMS for new object uploads.   Versioning   Directory buckets - S3 Versioning isn't enabled and supported for directory buckets. For this API operation, only the null value of the version ID is supported by directory buckets. You can only specify null to the versionId query parameter in the request.  Conditional request headers  Consider the following when using request headers:   If both of the If-Match and If-Unmodified-Since headers are present in the request as follows, then Amazon S3 returns the HTTP status code 200 OK and the data requested:    If-Match condition evaluates to true.    If-Unmodified-Since condition evaluates to false.   For more information about conditional requests, see RFC 7232.   If both of the If-None-Match and If-Modified-Since headers are present in the request as follows, then Amazon S3 returns the HTTP status code 304 Not Modified:    If-None-Match condition evaluates to false.    If-Modified-Since condition evaluates to true.   For more information about conditional requests, see RFC 7232.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following actions are related to GetObjectAttributes:    GetObject     GetObjectAcl     GetObjectLegalHold     GetObjectLockConfiguration     GetObjectRetention     GetObjectTagging     HeadObject     ListParts     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectAttributes(_ input: GetObjectAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectAttributesOutput {
+    public func getObjectAttributes(_ input: GetObjectAttributesRequest, logger: Logger = .current) async throws -> GetObjectAttributesOutput {
         try await self.client.execute(
             operation: "GetObjectAttributes", 
             path: "/{Bucket}/{Key+}?attributes", 
@@ -2847,7 +2847,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectAttributesOutput {
         let input = GetObjectAttributesRequest(
             bucket: bucket, 
@@ -2868,7 +2868,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Gets an object's current legal hold status. For more information, see Locking Objects. This functionality is not supported for Amazon S3 on Outposts. The following action is related to GetObjectLegalHold:    GetObjectAttributes     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectLegalHold(_ input: GetObjectLegalHoldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectLegalHoldOutput {
+    public func getObjectLegalHold(_ input: GetObjectLegalHoldRequest, logger: Logger = .current) async throws -> GetObjectLegalHoldOutput {
         try await self.client.execute(
             operation: "GetObjectLegalHold", 
             path: "/{Bucket}/{Key+}?legal-hold", 
@@ -2894,7 +2894,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectLegalHoldOutput {
         let input = GetObjectLegalHoldRequest(
             bucket: bucket, 
@@ -2909,7 +2909,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Gets the Object Lock configuration for a bucket. The rule specified in the Object Lock configuration will be applied by default to every new object placed in the specified bucket. For more information, see Locking Objects. The following action is related to GetObjectLockConfiguration:    GetObjectAttributes     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectLockConfiguration(_ input: GetObjectLockConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectLockConfigurationOutput {
+    public func getObjectLockConfiguration(_ input: GetObjectLockConfigurationRequest, logger: Logger = .current) async throws -> GetObjectLockConfigurationOutput {
         try await self.client.execute(
             operation: "GetObjectLockConfiguration", 
             path: "/{Bucket}?object-lock", 
@@ -2929,7 +2929,7 @@ public struct S3: AWSService {
     public func getObjectLockConfiguration(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectLockConfigurationOutput {
         let input = GetObjectLockConfigurationRequest(
             bucket: bucket, 
@@ -2941,7 +2941,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Retrieves an object's retention settings. For more information, see Locking Objects. This functionality is not supported for Amazon S3 on Outposts. The following action is related to GetObjectRetention:    GetObjectAttributes     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectRetention(_ input: GetObjectRetentionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectRetentionOutput {
+    public func getObjectRetention(_ input: GetObjectRetentionRequest, logger: Logger = .current) async throws -> GetObjectRetentionOutput {
         try await self.client.execute(
             operation: "GetObjectRetention", 
             path: "/{Bucket}/{Key+}?retention", 
@@ -2967,7 +2967,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectRetentionOutput {
         let input = GetObjectRetentionRequest(
             bucket: bucket, 
@@ -2982,7 +2982,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns the tag-set of an object. You send the GET request against the tagging subresource associated with the object. To use this operation, you must have permission to perform the s3:GetObjectTagging action. By default, the GET action returns information about current version of an object. For a versioned bucket, you can have multiple versions of an object in your bucket. To retrieve tags of any other version, use the versionId query parameter. You also need permission for the s3:GetObjectVersionTagging action. By default, the bucket owner has this permission and can grant this permission to others. For information about the Amazon S3 object tagging feature, see Object Tagging. The following actions are related to GetObjectTagging:    DeleteObjectTagging     GetObjectAttributes     PutObjectTagging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectTagging(_ input: GetObjectTaggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectTaggingOutput {
+    public func getObjectTagging(_ input: GetObjectTaggingRequest, logger: Logger = .current) async throws -> GetObjectTaggingOutput {
         try await self.client.execute(
             operation: "GetObjectTagging", 
             path: "/{Bucket}/{Key+}?tagging", 
@@ -3008,7 +3008,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectTaggingOutput {
         let input = GetObjectTaggingRequest(
             bucket: bucket, 
@@ -3023,7 +3023,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns torrent files from a bucket. BitTorrent can save you bandwidth when you're distributing large files.  You can get torrent only for objects that are less than 5 GB in size, and that are not encrypted using server-side encryption with a customer-provided encryption key.  To use GET, you must have READ access to the object. This functionality is not supported for Amazon S3 on Outposts. The following action is related to GetObjectTorrent:    GetObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getObjectTorrent(_ input: GetObjectTorrentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectTorrentOutput {
+    public func getObjectTorrent(_ input: GetObjectTorrentRequest, logger: Logger = .current) async throws -> GetObjectTorrentOutput {
         try await self.client.execute(
             operation: "GetObjectTorrent", 
             path: "/{Bucket}/{Key+}?torrent", 
@@ -3047,7 +3047,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         key: String,
         requestPayer: RequestPayer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectTorrentOutput {
         let input = GetObjectTorrentRequest(
             bucket: bucket, 
@@ -3061,7 +3061,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Retrieves the PublicAccessBlock configuration for an Amazon S3 bucket. This operation returns the bucket-level configuration only. To understand the effective public access behavior, you must also consider account-level settings (which may inherit from organization-level policies). To use this operation, you must have the s3:GetBucketPublicAccessBlock permission. For more information about Amazon S3 permissions, see Specifying Permissions in a Policy.  When Amazon S3 evaluates the PublicAccessBlock configuration for a bucket or an object, it checks the PublicAccessBlock configuration for both the bucket (or the bucket that contains the object) and the bucket owner's account. Account-level settings automatically inherit from organization-level policies when present. If the PublicAccessBlock settings are different between the bucket and the account, Amazon S3 uses the most restrictive combination of the bucket-level and account-level settings.  For more information about when Amazon S3 considers a bucket or an object public, see The Meaning of "Public". The following operations are related to GetPublicAccessBlock:    Using Amazon S3 Block Public Access     PutPublicAccessBlock     GetPublicAccessBlock     DeletePublicAccessBlock     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func getPublicAccessBlock(_ input: GetPublicAccessBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPublicAccessBlockOutput {
+    public func getPublicAccessBlock(_ input: GetPublicAccessBlockRequest, logger: Logger = .current) async throws -> GetPublicAccessBlockOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "GetPublicAccessBlock", 
@@ -3083,7 +3083,7 @@ public struct S3: AWSService {
     public func getPublicAccessBlock(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPublicAccessBlockOutput {
         let input = GetPublicAccessBlockRequest(
             bucket: bucket, 
@@ -3095,7 +3095,7 @@ public struct S3: AWSService {
     /// You can use this operation to determine if a bucket exists and if you have permission to access it. The action returns a 200 OK HTTP status code if the bucket exists and you have  permission to access it. You can make a HeadBucket call on any bucket name to any  Region in the partition, and regardless of the permissions on the bucket, you will receive a  response header with the correct bucket location so that you can then make a proper, signed request  to the appropriate Regional endpoint.  If the bucket doesn't exist or you don't have permission to access it, the HEAD  request returns a generic 400 Bad Request, 403 Forbidden, or  404 Not Found HTTP status code. A message body isn't included, so you can't determine  the exception beyond these HTTP response codes.   Authentication and authorization   General purpose buckets - Request to public buckets that grant the s3:ListBucket permission publicly do not need to be signed. All other HeadBucket requests must be authenticated and signed by using IAM credentials (access key ID and secret access key for the IAM identities). All headers with the x-amz- prefix, including x-amz-copy-source, must be signed. For more information, see REST Authentication.  Directory buckets - You must use IAM credentials to authenticate and authorize your access to the HeadBucket API operation, instead of using the temporary security credentials through the CreateSession API operation. Amazon Web Services CLI or SDKs handles authentication and authorization on your behalf.  Permissions      General purpose bucket permissions - To use this operation, you must have permissions to perform the s3:ListBucket action. The bucket owner has this permission by default and can grant this permission to others. For more information about permissions, see Managing access permissions to your Amazon S3 resources in the Amazon S3 User Guide.    Directory bucket permissions - You must have the  s3express:CreateSession permission in the Action element of a policy. If no session mode is specified, the session will be  created with the maximum allowable privilege, attempting ReadWrite first,  then ReadOnly if ReadWrite is not permitted. If you want to explicitly  restrict the access to be read-only, you can set the s3express:SessionMode condition key to  ReadOnly on the bucket. For more information about example bucket policies, see Example bucket policies for S3 Express One Zone and Amazon Web Services Identity and Access Management (IAM) identity-based policies for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.  You must make requests for this API operation to the Zonal endpoint. These endpoints support virtual-hosted-style requests in the format https://bucket-name.s3express-zone-id.region-code.amazonaws.com. Path-style requests are not supported. For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func headBucket(_ input: HeadBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> HeadBucketOutput {
+    public func headBucket(_ input: HeadBucketRequest, logger: Logger = .current) async throws -> HeadBucketOutput {
         try await self.client.execute(
             operation: "HeadBucket", 
             path: "/{Bucket}", 
@@ -3115,7 +3115,7 @@ public struct S3: AWSService {
     public func headBucket(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HeadBucketOutput {
         let input = HeadBucketRequest(
             bucket: bucket, 
@@ -3128,7 +3128,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession . If you enable x-amz-checksum-mode in the request and the object is encrypted with Amazon Web Services Key Management Service (Amazon Web Services KMS), you must also have the kms:GenerateDataKey and kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the KMS key to retrieve the checksum of the object.    Encryption   Encryption request headers, like x-amz-server-side-encryption, should not be sent for HEAD requests if your object uses server-side encryption with Key Management Service (KMS) keys (SSE-KMS), dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS), or server-side encryption with Amazon S3 managed encryption keys (SSE-S3). The x-amz-server-side-encryption header is used when you PUT an object to S3 and want to specify the encryption method. If you include this header in a HEAD request for an object that uses these types of keys, you’ll get an HTTP 400 Bad Request error. It's because the encryption method can't be changed when you retrieve the object.  If you encrypt an object by using server-side encryption with customer-provided encryption keys (SSE-C) when you store the object in Amazon S3, then when you retrieve the metadata from the object, you must use the following headers to provide the encryption key for the server to be able to retrieve the object's metadata. The headers are:     x-amz-server-side-encryption-customer-algorithm     x-amz-server-side-encryption-customer-key     x-amz-server-side-encryption-customer-key-MD5    For more information about SSE-C, see Server-Side Encryption (Using Customer-Provided Encryption Keys) in the Amazon S3 User Guide.   Directory bucket  - For directory buckets, there are only two supported options for server-side encryption: SSE-S3 and SSE-KMS. SSE-C isn't supported. For more information, see Protecting data with server-side encryption in the Amazon S3 User Guide.    Versioning    If the current version of the object is a delete marker, Amazon S3 behaves as if the object was deleted and includes x-amz-delete-marker: true in the response.   If the specified version is a delete marker, the response returns a 405 Method Not Allowed error and the Last-Modified: timestamp response header.       Directory buckets - Delete marker is not supported for directory buckets.    Directory buckets - S3 Versioning isn't enabled and supported for directory buckets. For this API operation, only the null value of the version ID is supported by directory buckets. You can only specify null to the versionId query parameter in the request.     HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.  For directory buckets, you must make requests for this API operation to the Zonal endpoint. These endpoints support virtual-hosted-style requests in the format https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name . Path-style requests are not supported. For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.    The following actions are related to HeadObject:    GetObject     GetObjectAttributes     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func headObject(_ input: HeadObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> HeadObjectOutput {
+    public func headObject(_ input: HeadObjectRequest, logger: Logger = .current) async throws -> HeadObjectOutput {
         try await self.client.execute(
             operation: "HeadObject", 
             path: "/{Bucket}/{Key+}", 
@@ -3187,7 +3187,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HeadObjectOutput {
         let input = HeadObjectRequest(
             bucket: bucket, 
@@ -3218,7 +3218,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Lists the analytics configurations for the bucket. You can have up to 1,000 analytics configurations per bucket. This action supports list pagination and does not return more than 100 configurations at a time. You should always check the IsTruncated element in the response. If there are no more configurations to list, IsTruncated is set to false. If there are more configurations to list, IsTruncated is set to true, and there will be a value in NextContinuationToken. You use the NextContinuationToken value to continue the pagination of the list by passing the value in continuation-token in the request to GET the next page. To use this operation, you must have permissions to perform the s3:GetAnalyticsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources. For information about Amazon S3 analytics feature, see Amazon S3 Analytics – Storage Class Analysis.  The following operations are related to ListBucketAnalyticsConfigurations:    GetBucketAnalyticsConfiguration     DeleteBucketAnalyticsConfiguration     PutBucketAnalyticsConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listBucketAnalyticsConfigurations(_ input: ListBucketAnalyticsConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBucketAnalyticsConfigurationsOutput {
+    public func listBucketAnalyticsConfigurations(_ input: ListBucketAnalyticsConfigurationsRequest, logger: Logger = .current) async throws -> ListBucketAnalyticsConfigurationsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "ListBucketAnalyticsConfigurations", 
@@ -3242,7 +3242,7 @@ public struct S3: AWSService {
         bucket: String,
         continuationToken: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBucketAnalyticsConfigurationsOutput {
         let input = ListBucketAnalyticsConfigurationsRequest(
             bucket: bucket, 
@@ -3255,7 +3255,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Lists the S3 Intelligent-Tiering configuration from the specified bucket. The S3 Intelligent-Tiering storage class is designed to optimize storage costs by automatically moving data to the most cost-effective storage access tier, without performance impact or operational overhead. S3 Intelligent-Tiering delivers automatic cost savings in three low latency and high throughput access tiers. To get the lowest storage cost on data that can be accessed in minutes to hours, you can choose to activate additional archiving capabilities. The S3 Intelligent-Tiering storage class is  the ideal storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period. If the size of an object is less than 128 KB, it is not monitored and not eligible for auto-tiering. Smaller objects can be stored, but they are always charged at the Frequent Access tier rates in the S3 Intelligent-Tiering storage class. For more information, see Storage class for automatically optimizing frequently and infrequently accessed objects. Operations related to ListBucketIntelligentTieringConfigurations include:     DeleteBucketIntelligentTieringConfiguration     PutBucketIntelligentTieringConfiguration     GetBucketIntelligentTieringConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listBucketIntelligentTieringConfigurations(_ input: ListBucketIntelligentTieringConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBucketIntelligentTieringConfigurationsOutput {
+    public func listBucketIntelligentTieringConfigurations(_ input: ListBucketIntelligentTieringConfigurationsRequest, logger: Logger = .current) async throws -> ListBucketIntelligentTieringConfigurationsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "ListBucketIntelligentTieringConfigurations", 
@@ -3279,7 +3279,7 @@ public struct S3: AWSService {
         bucket: String,
         continuationToken: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBucketIntelligentTieringConfigurationsOutput {
         let input = ListBucketIntelligentTieringConfigurationsRequest(
             bucket: bucket, 
@@ -3299,7 +3299,7 @@ public struct S3: AWSService {
     /// 	                 For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For information about the Amazon S3 inventory feature, see Amazon S3 Inventory  The following operations are related to ListBucketInventoryConfigurations:    GetBucketInventoryConfiguration     DeleteBucketInventoryConfiguration     PutBucketInventoryConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listBucketInventoryConfigurations(_ input: ListBucketInventoryConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBucketInventoryConfigurationsOutput {
+    public func listBucketInventoryConfigurations(_ input: ListBucketInventoryConfigurationsRequest, logger: Logger = .current) async throws -> ListBucketInventoryConfigurationsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "ListBucketInventoryConfigurations", 
@@ -3330,7 +3330,7 @@ public struct S3: AWSService {
         bucket: String,
         continuationToken: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBucketInventoryConfigurationsOutput {
         let input = ListBucketInventoryConfigurationsRequest(
             bucket: bucket, 
@@ -3344,7 +3344,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.  This action supports list pagination and does not return more than 100 configurations at a time. Always check the IsTruncated element in the response. If there are no more configurations to list, IsTruncated is set to false. If there are more configurations to list, IsTruncated is set to true, and there is a value in NextContinuationToken. You use the NextContinuationToken value to continue the pagination of the list by passing the value in continuation-token in the request to GET the next page.  Permissions  To use this operation, you must have permissions to perform the s3:GetMetricsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.    General purpose bucket permissions - The s3:GetMetricsConfiguration permission is required in a policy. For more information about general purpose buckets permissions, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:GetMetricsConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For more information about metrics configurations and CloudWatch request metrics, see Monitoring Metrics with Amazon CloudWatch. The following operations are related to ListBucketMetricsConfigurations:    PutBucketMetricsConfiguration     GetBucketMetricsConfiguration     DeleteBucketMetricsConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listBucketMetricsConfigurations(_ input: ListBucketMetricsConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBucketMetricsConfigurationsOutput {
+    public func listBucketMetricsConfigurations(_ input: ListBucketMetricsConfigurationsRequest, logger: Logger = .current) async throws -> ListBucketMetricsConfigurationsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "ListBucketMetricsConfigurations", 
@@ -3369,7 +3369,7 @@ public struct S3: AWSService {
         bucket: String,
         continuationToken: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBucketMetricsConfigurationsOutput {
         let input = ListBucketMetricsConfigurationsRequest(
             bucket: bucket, 
@@ -3382,7 +3382,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns a list of all buckets owned by the authenticated sender of the request. To grant IAM permission to use this operation, you must add the s3:ListAllMyBuckets policy action.  For information about Amazon S3 buckets, see Creating, configuring, and working with Amazon S3 buckets.  We strongly recommend using only paginated ListBuckets requests. Unpaginated ListBuckets requests are only supported for Amazon Web Services accounts set to the default general purpose bucket quota of 10,000. If you have an approved general purpose bucket quota above 10,000, you must send paginated ListBuckets requests to list your account’s buckets. All unpaginated ListBuckets requests will be rejected for Amazon Web Services accounts with a general purpose bucket quota greater than 10,000.    You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listBuckets(_ input: ListBucketsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBucketsOutput {
+    public func listBuckets(_ input: ListBucketsRequest, logger: Logger = .current) async throws -> ListBucketsOutput {
         try await self.client.execute(
             operation: "ListBuckets", 
             path: "/?x-id=ListBuckets", 
@@ -3406,7 +3406,7 @@ public struct S3: AWSService {
         continuationToken: String? = nil,
         maxBuckets: Int? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBucketsOutput {
         let input = ListBucketsRequest(
             bucketRegion: bucketRegion, 
@@ -3421,7 +3421,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  You must have the s3express:ListAllMyDirectoryBuckets permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.  HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region.amazonaws.com.    The BucketRegion response element is not part of the ListDirectoryBuckets Response Syntax.   You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listDirectoryBuckets(_ input: ListDirectoryBucketsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDirectoryBucketsOutput {
+    public func listDirectoryBuckets(_ input: ListDirectoryBucketsRequest, logger: Logger = .current) async throws -> ListDirectoryBucketsOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "ListDirectoryBuckets", 
@@ -3444,7 +3444,7 @@ public struct S3: AWSService {
     public func listDirectoryBuckets(
         continuationToken: String? = nil,
         maxDirectoryBuckets: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDirectoryBucketsOutput {
         let input = ListDirectoryBucketsRequest(
             continuationToken: continuationToken, 
@@ -3457,7 +3457,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession .    Sorting of multipart uploads in response     General purpose bucket - In the ListMultipartUploads response, the multipart uploads are sorted based on two criteria:   Key-based sorting - Multipart uploads are initially sorted in ascending order based on their object keys.   Time-based sorting - For uploads that share the same object key, they are further sorted in ascending order based on the upload initiation time. Among uploads with the same key, the one that was initiated first will appear before the ones that were initiated later.      Directory bucket - In the ListMultipartUploads response, the multipart uploads aren't sorted lexicographically based on the object keys.      HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to ListMultipartUploads:    CreateMultipartUpload     UploadPart     CompleteMultipartUpload     ListParts     AbortMultipartUpload     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listMultipartUploads(_ input: ListMultipartUploadsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultipartUploadsOutput {
+    public func listMultipartUploads(_ input: ListMultipartUploadsRequest, logger: Logger = .current) async throws -> ListMultipartUploadsOutput {
         try await self.client.execute(
             operation: "ListMultipartUploads", 
             path: "/{Bucket}?uploads", 
@@ -3492,7 +3492,7 @@ public struct S3: AWSService {
         prefix: String? = nil,
         requestPayer: RequestPayer? = nil,
         uploadIdMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultipartUploadsOutput {
         let input = ListMultipartUploadsRequest(
             bucket: bucket, 
@@ -3511,7 +3511,7 @@ public struct S3: AWSService {
     /// Lists the annotations attached to an Amazon S3 object. Results are paginated, with a maximum of 1,000 annotations per object. Use the AnnotationPrefix parameter to filter the results by name prefix. To use this operation, you must have the s3:ListObjectAnnotations permission.  Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).  The following operations are related to ListObjectAnnotations:    PutObjectAnnotation     GetObjectAnnotation     DeleteObjectAnnotation
     @Sendable
     @inlinable
-    public func listObjectAnnotations(_ input: ListObjectAnnotationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectAnnotationsOutput {
+    public func listObjectAnnotations(_ input: ListObjectAnnotationsRequest, logger: Logger = .current) async throws -> ListObjectAnnotationsOutput {
         try await self.client.execute(
             operation: "ListObjectAnnotations", 
             path: "/{Bucket}/{Key+}?annotation&x-id=ListObjectAnnotations", 
@@ -3543,7 +3543,7 @@ public struct S3: AWSService {
         maxAnnotationResults: Int? = nil,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectAnnotationsOutput {
         let input = ListObjectAnnotationsRequest(
             annotationPrefix: annotationPrefix, 
@@ -3561,7 +3561,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns metadata about all versions of the objects in a bucket. You can also use request parameters as selection criteria to return metadata about a subset of all the object versions.  To use this operation, you must have permission to perform the s3:ListBucketVersions action. Be aware of the name difference.    A 200 OK response can contain valid or invalid XML. Make sure to design your application to parse the contents of the response and handle it appropriately.  To use this operation, you must have READ access to the bucket. The following operations are related to ListObjectVersions:    ListObjectsV2     GetObject     PutObject     DeleteObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listObjectVersions(_ input: ListObjectVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectVersionsOutput {
+    public func listObjectVersions(_ input: ListObjectVersionsRequest, logger: Logger = .current) async throws -> ListObjectVersionsOutput {
         try await self.client.execute(
             operation: "ListObjectVersions", 
             path: "/{Bucket}?versions", 
@@ -3597,7 +3597,7 @@ public struct S3: AWSService {
         prefix: String? = nil,
         requestPayer: RequestPayer? = nil,
         versionIdMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectVersionsOutput {
         let input = ListObjectVersionsRequest(
             bucket: bucket, 
@@ -3617,7 +3617,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Returns some or all (up to 1,000) of the objects in a bucket. You can use the request parameters as selection criteria to return a subset of the objects in a bucket. A 200 OK response can contain valid or invalid XML. Be sure to design your application to parse the contents of the response and handle it appropriately.  This action has been revised. We recommend that you use the newer version, ListObjectsV2, when developing applications. For backward compatibility, Amazon S3 continues to support ListObjects.  The following operations are related to ListObjects:    ListObjectsV2     GetObject     PutObject     CreateBucket     ListBuckets     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listObjects(_ input: ListObjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectsOutput {
+    public func listObjects(_ input: ListObjectsRequest, logger: Logger = .current) async throws -> ListObjectsOutput {
         try await self.client.execute(
             operation: "ListObjects", 
             path: "/{Bucket}", 
@@ -3651,7 +3651,7 @@ public struct S3: AWSService {
         optionalObjectAttributes: [OptionalObjectAttributes]? = nil,
         prefix: String? = nil,
         requestPayer: RequestPayer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectsOutput {
         let input = ListObjectsRequest(
             bucket: bucket, 
@@ -3671,7 +3671,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession .    Sorting order of returned objects     General purpose bucket - For general purpose buckets, ListObjectsV2 returns objects in lexicographical order based on their key names.    Directory bucket - For directory buckets, ListObjectsV2 does not return objects in lexicographical order.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.    This section describes the latest revision of this action. We recommend that you use this revised API operation for application development. For backward compatibility, Amazon S3 continues to support the prior version of this API operation, ListObjects.  The following operations are related to ListObjectsV2:    GetObject     PutObject     CreateBucket     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listObjectsV2(_ input: ListObjectsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectsV2Output {
+    public func listObjectsV2(_ input: ListObjectsV2Request, logger: Logger = .current) async throws -> ListObjectsV2Output {
         try await self.client.execute(
             operation: "ListObjectsV2", 
             path: "/{Bucket}?list-type=2", 
@@ -3710,7 +3710,7 @@ public struct S3: AWSService {
         prefix: String? = nil,
         requestPayer: RequestPayer? = nil,
         startAfter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectsV2Output {
         let input = ListObjectsV2Request(
             bucket: bucket, 
@@ -3732,7 +3732,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession .    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to ListParts:    CreateMultipartUpload     UploadPart     CompleteMultipartUpload     AbortMultipartUpload     GetObjectAttributes     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func listParts(_ input: ListPartsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartsOutput {
+    public func listParts(_ input: ListPartsRequest, logger: Logger = .current) async throws -> ListPartsOutput {
         try await self.client.execute(
             operation: "ListParts", 
             path: "/{Bucket}/{Key+}?x-id=ListParts", 
@@ -3769,7 +3769,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPartsOutput {
         let input = ListPartsRequest(
             bucket: bucket, 
@@ -3789,7 +3789,7 @@ public struct S3: AWSService {
     /// Sets the attribute-based access control (ABAC) property of the general purpose bucket. You must have s3:PutBucketABAC permission to perform this action. When you enable ABAC, you can use tags for access control on your buckets. Additionally, when ABAC is enabled, you must use the TagResource and UntagResource actions to manage tags on your buckets. You can nolonger use the PutBucketTagging and DeleteBucketTagging actions to tag your bucket. For more information, see Enabling ABAC in general purpose buckets.
     @Sendable
     @inlinable
-    public func putBucketAbac(_ input: PutBucketAbacRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketAbac(_ input: PutBucketAbacRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutBucketAbac", 
             path: "/{Bucket}?abac", 
@@ -3815,7 +3815,7 @@ public struct S3: AWSService {
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketAbacRequest(
             abacStatus: abacStatus, 
@@ -3830,7 +3830,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets the accelerate configuration of an existing bucket. Amazon S3 Transfer Acceleration is a bucket-level feature that enables you to perform faster data transfers to Amazon S3. To use this operation, you must have permission to perform the s3:PutAccelerateConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources. The Transfer Acceleration state of a bucket can be set to one of the following two values:   Enabled – Enables accelerated data transfers to the bucket.   Suspended – Disables accelerated data transfers to the bucket.   The GetBucketAccelerateConfiguration action returns the transfer acceleration state of a bucket. After setting the Transfer Acceleration state of a bucket to Enabled, it might take up to thirty minutes before the data transfer rates to the bucket increase. The name of the bucket used for Transfer Acceleration must be DNS-compliant and must not contain periods ("."). For more information about transfer acceleration, see Transfer Acceleration. The following operations are related to PutBucketAccelerateConfiguration:    GetBucketAccelerateConfiguration     CreateBucket     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketAccelerateConfiguration(_ input: PutBucketAccelerateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketAccelerateConfiguration(_ input: PutBucketAccelerateConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketAccelerateConfiguration", 
@@ -3856,7 +3856,7 @@ public struct S3: AWSService {
         bucket: String,
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketAccelerateConfigurationRequest(
             accelerateConfiguration: accelerateConfiguration, 
@@ -3870,7 +3870,7 @@ public struct S3: AWSService {
     ///  End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025,  the request will receive an HTTP 405 (Method Not Allowed) error. This change affects the following Amazon Web Services Regions: US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Ireland), and South America (São Paulo).   This operation is not supported for directory buckets.  Sets the permissions on an existing bucket using access control lists (ACL). For more information, see Using ACLs. To set the ACL of a bucket, you must have the WRITE_ACP permission. You can use one of the following two ways to set a bucket's permissions:   Specify the ACL in the request body   Specify permissions using request headers    You cannot specify access permission using both the body and the request headers.  Depending on your application needs, you may choose to set the ACL on a bucket using either the request body or the headers. For example, if you have an existing application that updates a bucket ACL using the request body, then you can continue to use that approach.  If your bucket uses the bucket owner enforced setting for S3 Object Ownership, ACLs are disabled and no longer affect permissions. You must use policies to grant access to your bucket and the objects in it. Requests to set ACLs or update ACLs fail and return the AccessControlListNotSupported error code. Requests to read ACLs are still supported. For more information, see Controlling object ownership in the Amazon S3 User Guide.   Permissions  You can set access permissions by using one of the following methods:   Specify a canned ACL with the x-amz-acl request header. Amazon S3 supports a set of predefined ACLs, known as canned ACLs. Each canned ACL has a predefined set of grantees and permissions. Specify the canned ACL name as the value of x-amz-acl. If you use this header, you cannot use other access control-specific headers in your request. For more information, see Canned ACL.   Specify access permissions explicitly with the x-amz-grant-read, x-amz-grant-read-acp, x-amz-grant-write-acp, and x-amz-grant-full-control headers. When using these headers, you specify explicit access permissions and grantees (Amazon Web Services accounts or Amazon S3 groups) who will receive the permission. If you use these ACL-specific headers, you cannot use the x-amz-acl header to set a canned ACL. These parameters map to the set of permissions that Amazon S3 supports in an ACL. For more information, see Access Control List (ACL) Overview. You specify each grantee as a type=value pair, where the type is one of the following:    id – if the value specified is the canonical user ID of an Amazon Web Services account    uri – if you are granting permissions to a predefined group    emailAddress – if the value specified is the email address of an Amazon Web Services account  Using email addresses to specify a grantee is only supported in the following Amazon Web Services Regions:    US East (N. Virginia)   US West (N. California)   US West (Oregon)   Asia Pacific (Singapore)   Asia Pacific (Sydney)   Asia Pacific (Tokyo)   Europe (Ireland)   South America (São Paulo)   For a list of all the Amazon S3 supported Regions and endpoints, see Regions and Endpoints in the Amazon Web Services General Reference.    For example, the following x-amz-grant-write header grants create, overwrite, and delete objects permission to LogDelivery group predefined by Amazon S3 and two Amazon Web Services accounts identified by their email addresses.  x-amz-grant-write: uri="http://acs.amazonaws.com/groups/s3/LogDelivery", id="111122223333", id="555566667777"     You can use either a canned ACL or specify access permissions explicitly. You cannot do both.  Grantee Values  You can specify the person (grantee) to whom you're assigning access rights (using request elements) in the following ways. For examples of how to specify these grantee values in JSON format, see the Amazon Web Services CLI example in  Enabling Amazon S3 server access logging in the Amazon S3 User Guide.   By the person's ID:  <>ID<><>GranteesEmail<>   DisplayName is optional and ignored in the request   By URI:  <>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<>    By Email address:  <>Grantees@email.com<>&  The grantee is resolved to the CanonicalUser and, in a response to a GET Object acl request, appears as the CanonicalUser.   Using email addresses to specify a grantee is only supported in the following Amazon Web Services Regions:    US East (N. Virginia)   US West (N. California)   US West (Oregon)   Asia Pacific (Singapore)   Asia Pacific (Sydney)   Asia Pacific (Tokyo)   Europe (Ireland)   South America (São Paulo)   For a list of all the Amazon S3 supported Regions and endpoints, see Regions and Endpoints in the Amazon Web Services General Reference.      The following operations are related to PutBucketAcl:    CreateBucket     DeleteBucket     GetObjectAcl     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketAcl(_ input: PutBucketAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketAcl(_ input: PutBucketAclRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketAcl", 
@@ -3910,7 +3910,7 @@ public struct S3: AWSService {
         grantReadACP: String? = nil,
         grantWrite: String? = nil,
         grantWriteACP: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketAclRequest(
             accessControlPolicy: accessControlPolicy, 
@@ -3931,7 +3931,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets an analytics configuration for the bucket (specified by the analytics configuration ID). You can have up to 1,000 analytics configurations per bucket. You can choose to have storage class analysis export analysis reports sent to a comma-separated values (CSV) flat file. See the DataExport request element. Reports are updated daily and are based on the object filters that you configure. When selecting data export, you specify a destination bucket and an optional destination prefix where the file is written. You can export the data to a destination bucket in a different account. However, the destination bucket must be in the same Region as the bucket that you are making the PUT analytics configuration to. For more information, see Amazon S3 Analytics – Storage Class Analysis.   You must create a bucket policy on the destination bucket where the exported file is written to grant permissions to Amazon S3 to write objects to the bucket. For an example policy, see Granting Permissions for Amazon S3 Inventory and Storage Class Analysis.  To use this operation, you must have permissions to perform the s3:PutAnalyticsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.  PutBucketAnalyticsConfiguration has the following special errors:      HTTP Error: HTTP 400 Bad Request     Code: InvalidArgument     Cause: Invalid argument.         HTTP Error: HTTP 400 Bad Request     Code: TooManyConfigurations     Cause: You are attempting to create a new configuration but have already reached the 1,000-configuration limit.         HTTP Error: HTTP 403 Forbidden     Code: AccessDenied     Cause: You are not the owner of the specified bucket, or you do not have the s3:PutAnalyticsConfiguration bucket permission to set the configuration on the bucket.      The following operations are related to PutBucketAnalyticsConfiguration:    GetBucketAnalyticsConfiguration     DeleteBucketAnalyticsConfiguration     ListBucketAnalyticsConfigurations     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketAnalyticsConfiguration(_ input: PutBucketAnalyticsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketAnalyticsConfiguration(_ input: PutBucketAnalyticsConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketAnalyticsConfiguration", 
@@ -3957,7 +3957,7 @@ public struct S3: AWSService {
         bucket: String,
         expectedBucketOwner: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketAnalyticsConfigurationRequest(
             analyticsConfiguration: analyticsConfiguration, 
@@ -3971,7 +3971,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets the cors configuration for your bucket. If the configuration exists, Amazon S3 replaces it. To use this operation, you must be allowed to perform the s3:PutBucketCORS action. By default, the bucket owner has this permission and can grant it to others. You set this configuration on a bucket so that the bucket can service cross-origin requests. For example, you might want to enable a request whose origin is http://www.example.com to access your Amazon S3 bucket at my.example.bucket.com by using the browser's XMLHttpRequest capability. To enable cross-origin resource sharing (CORS) on a bucket, you add the cors subresource to the bucket. The cors subresource is an XML document in which you configure rules that identify origins and the HTTP methods that can be executed on your bucket. The document is limited to 64 KB in size.  When Amazon S3 receives a cross-origin request (or a pre-flight OPTIONS request) against a bucket, it evaluates the cors configuration on the bucket and uses the first CORSRule rule that matches the incoming browser request to enable a cross-origin request. For a rule to match, the following conditions must be met:   The request's Origin header must match AllowedOrigin elements.   The request method (for example, GET, PUT, HEAD, and so on) or the Access-Control-Request-Method header in case of a pre-flight OPTIONS request must be one of the AllowedMethod elements.    Every header specified in the Access-Control-Request-Headers request header of a pre-flight request must match an AllowedHeader element.    For more information about CORS, go to Enabling Cross-Origin Resource Sharing in the Amazon S3 User Guide. The following operations are related to PutBucketCors:    GetBucketCors     DeleteBucketCors     RESTOPTIONSobject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketCors(_ input: PutBucketCorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketCors(_ input: PutBucketCorsRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketCors", 
@@ -3999,7 +3999,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         corsConfiguration: CORSConfiguration,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketCorsRequest(
             bucket: bucket, 
@@ -4018,7 +4018,7 @@ public struct S3: AWSService {
     /// to directory buckets, from directory buckets to general purpose buckets, or between directory buckets, through CopyObject, UploadPartCopy, the Copy operation in Batch Operations, or  the import jobs. In this case, Amazon S3 makes a call to KMS every time a copy request is made for a KMS-encrypted object.   When you specify an KMS customer managed key for encryption in your directory bucket, only use the key ID or key ARN. The key alias format of the KMS key isn't supported.   For directory buckets, if you use PutBucketEncryption to set your default bucket encryption to SSE-KMS, Amazon S3 validates the KMS key ID provided in PutBucketEncryption requests.       If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, then KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner. Also, this action requires Amazon Web Services Signature Version 4. For more information, see  Authenticating Requests (Amazon Web Services Signature Version 4).    Permissions     General purpose bucket permissions - The s3:PutEncryptionConfiguration permission is required in a policy. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Operations and Managing Access Permissions to Your Amazon S3 Resources in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:PutEncryptionConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide. To set a directory bucket default encryption with SSE-KMS, you must also have the kms:GenerateDataKey and the kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the target KMS key.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to PutBucketEncryption:    GetBucketEncryption     DeleteBucketEncryption     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketEncryption(_ input: PutBucketEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketEncryption(_ input: PutBucketEncryptionRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketEncryption", 
@@ -4050,7 +4050,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketEncryptionRequest(
             bucket: bucket, 
@@ -4065,7 +4065,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Puts a S3 Intelligent-Tiering configuration to the specified bucket. You can have up to 1,000 S3 Intelligent-Tiering configurations per bucket. The S3 Intelligent-Tiering storage class is designed to optimize storage costs by automatically moving data to the most cost-effective storage access tier, without performance impact or operational overhead. S3 Intelligent-Tiering delivers automatic cost savings in three low latency and high throughput access tiers. To get the lowest storage cost on data that can be accessed in minutes to hours, you can choose to activate additional archiving capabilities. The S3 Intelligent-Tiering storage class is  the ideal storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period. If the size of an object is less than 128 KB, it is not monitored and not eligible for auto-tiering. Smaller objects can be stored, but they are always charged at the Frequent Access tier rates in the S3 Intelligent-Tiering storage class. For more information, see Storage class for automatically optimizing frequently and infrequently accessed objects. Operations related to PutBucketIntelligentTieringConfiguration include:     DeleteBucketIntelligentTieringConfiguration     GetBucketIntelligentTieringConfiguration     ListBucketIntelligentTieringConfigurations     You only need S3 Intelligent-Tiering enabled on a bucket if you want to automatically move objects stored in the S3 Intelligent-Tiering storage class to the Archive Access or Deep Archive Access tier.   PutBucketIntelligentTieringConfiguration has the following special errors:  HTTP 400 Bad Request Error   Code: InvalidArgument  Cause: Invalid Argument  HTTP 400 Bad Request Error   Code: TooManyConfigurations  Cause: You are attempting to create a new configuration but have already reached the 1,000-configuration limit.   HTTP 403 Forbidden Error   Cause: You are not the owner of the specified bucket, or you do not have the s3:PutIntelligentTieringConfiguration bucket permission to set the configuration on the bucket.     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketIntelligentTieringConfiguration(_ input: PutBucketIntelligentTieringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketIntelligentTieringConfiguration(_ input: PutBucketIntelligentTieringConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketIntelligentTieringConfiguration", 
@@ -4091,7 +4091,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         id: String,
         intelligentTieringConfiguration: IntelligentTieringConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketIntelligentTieringConfigurationRequest(
             bucket: bucket, 
@@ -4112,7 +4112,7 @@ public struct S3: AWSService {
     /// 	                 For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.   To restrict access to an inventory report, see Restricting access to an Amazon S3 Inventory report in the Amazon S3 User Guide. For more information about the metadata fields available in S3 Inventory, see Amazon S3 Inventory lists in the Amazon S3 User Guide. For more information about permissions, see Permissions related to bucket subresource operations and Identity and access management in Amazon S3 in the Amazon S3 User Guide.  HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.    PutBucketInventoryConfiguration has the following special errors:  HTTP 400 Bad Request Error   Code: InvalidArgument  Cause: Invalid Argument  HTTP 400 Bad Request Error   Code: TooManyConfigurations  Cause: You are attempting to create a new configuration but have already reached the 1,000-configuration limit.   HTTP 403 Forbidden Error   Cause: You are not the owner of the specified bucket, or you do not have the s3:PutInventoryConfiguration bucket permission to set the configuration on the bucket.    The following operations are related to PutBucketInventoryConfiguration:    GetBucketInventoryConfiguration     DeleteBucketInventoryConfiguration     ListBucketInventoryConfigurations     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketInventoryConfiguration(_ input: PutBucketInventoryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketInventoryConfiguration(_ input: PutBucketInventoryConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketInventoryConfiguration", 
@@ -4145,7 +4145,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         id: String,
         inventoryConfiguration: InventoryConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketInventoryConfigurationRequest(
             bucket: bucket, 
@@ -4160,7 +4160,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.     HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region.amazonaws.com. The following operations are related to PutBucketLifecycleConfiguration:    GetBucketLifecycleConfiguration     DeleteBucketLifecycle       You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketLifecycleConfiguration(_ input: PutBucketLifecycleConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutBucketLifecycleConfigurationOutput {
+    public func putBucketLifecycleConfiguration(_ input: PutBucketLifecycleConfigurationRequest, logger: Logger = .current) async throws -> PutBucketLifecycleConfigurationOutput {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketLifecycleConfiguration", 
@@ -4189,7 +4189,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         lifecycleConfiguration: BucketLifecycleConfiguration? = nil,
         transitionDefaultMinimumObjectSize: TransitionDefaultMinimumObjectSize? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutBucketLifecycleConfigurationOutput {
         let input = PutBucketLifecycleConfigurationRequest(
             bucket: bucket, 
@@ -4204,7 +4204,7 @@ public struct S3: AWSService {
     ///  End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025,  the request will receive an HTTP 405 (Method Not Allowed) error. This change affects the following Amazon Web Services Regions: US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Ireland), and South America (São Paulo).   This operation is not supported for directory buckets.  Set the logging parameters for a bucket and to specify permissions for who can view and modify the logging parameters. All logs are saved to buckets in the same Amazon Web Services Region as the source bucket. To set the logging status of a bucket, you must be the bucket owner. The bucket owner is automatically granted FULL_CONTROL to all logs. You use the Grantee request element to grant access to other people. The Permissions request element specifies the kind of access the grantee has to the logs.  If the target bucket for log delivery uses the bucket owner enforced setting for S3 Object Ownership, you can't use the Grantee request element to grant access to others. Permissions can only be granted using policies. For more information, see Permissions for server access log delivery in the Amazon S3 User Guide.   Grantee Values  You can specify the person (grantee) to whom you're assigning access rights (by using request elements) in the following ways. For examples of how to specify these grantee values in JSON format, see the Amazon Web Services CLI example in  Enabling Amazon S3 server access logging in the Amazon S3 User Guide.   By the person's ID:  <>ID<><>GranteesEmail<>    DisplayName is optional and ignored in the request.   By Email address:  <>Grantees@email.com<>  The grantee is resolved to the CanonicalUser and, in a response to a GETObjectAcl request, appears as the CanonicalUser.   By URI:  <>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<>      To enable logging, you use LoggingEnabled and its children request elements. To disable logging, you use an empty BucketLoggingStatus request element:    For more information about server access logging, see Server Access Logging in the Amazon S3 User Guide.  For more information about creating a bucket, see CreateBucket. For more information about returning the logging status of a bucket, see GetBucketLogging. The following operations are related to PutBucketLogging:    PutObject     DeleteBucket     CreateBucket     GetBucketLogging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketLogging(_ input: PutBucketLoggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketLogging(_ input: PutBucketLoggingRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketLogging", 
@@ -4232,7 +4232,7 @@ public struct S3: AWSService {
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketLoggingRequest(
             bucket: bucket, 
@@ -4248,7 +4248,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  To use this operation, you must have permissions to perform the s3:PutMetricsConfiguration action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.    General purpose bucket permissions - The s3:PutMetricsConfiguration permission is required in a policy. For more information about general purpose buckets permissions, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:PutMetricsConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   For information about CloudWatch request metrics for Amazon S3, see Monitoring Metrics with Amazon CloudWatch. The following operations are related to PutBucketMetricsConfiguration:    DeleteBucketMetricsConfiguration     GetBucketMetricsConfiguration     ListBucketMetricsConfigurations     PutBucketMetricsConfiguration has the following special error:   Error code: TooManyConfigurations    Description: You are attempting to create a new configuration but have already reached the 1,000-configuration limit.   HTTP Status Code: HTTP 400 Bad Request      You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketMetricsConfiguration(_ input: PutBucketMetricsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketMetricsConfiguration(_ input: PutBucketMetricsConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketMetricsConfiguration", 
@@ -4275,7 +4275,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         id: String,
         metricsConfiguration: MetricsConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketMetricsConfigurationRequest(
             bucket: bucket, 
@@ -4289,7 +4289,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Enables notifications of specified events for a bucket. For more information about event notifications, see Configuring Event Notifications. Using this API, you can replace an existing notification configuration. The configuration is an XML file that defines the event types that you want Amazon S3 to publish and the destination where you want Amazon S3 to publish an event notification when it detects an event of the specified type. By default, your bucket has no event notifications configured. That is, the notification configuration will be an empty NotificationConfiguration.       This action replaces the existing notification configuration with the configuration you include in the request body. After Amazon S3 receives this request, it first verifies that any Amazon Simple Notification Service (Amazon SNS) or Amazon Simple Queue Service (Amazon SQS) destination exists, and that the bucket owner has permission to publish to it by sending a test notification. In the case of Lambda destinations, Amazon S3 verifies that the Lambda function permissions grant Amazon S3 permission to invoke the function from the Amazon S3 bucket. For more information, see Configuring Notifications for Amazon S3 Events. You can disable notifications by adding the empty NotificationConfiguration element. For more information about the number of event notification configurations that you can create per bucket, see Amazon S3 service quotas in Amazon Web Services General Reference. By default, only the bucket owner can configure notifications on a bucket. However, bucket owners can use a bucket policy to grant permission to other users to set this configuration with the required s3:PutBucketNotification permission.  The PUT notification is an atomic operation. For example, suppose your notification configuration includes SNS topic, SQS queue, and Lambda function configurations. When you send a PUT request with this configuration, Amazon S3 sends test messages to your SNS topic. If the message fails, the entire PUT action will fail, and Amazon S3 will not add the configuration to your bucket.  If the configuration in the request body includes only one TopicConfiguration specifying only the s3:ReducedRedundancyLostObject event type, the response will also include the x-amz-sns-test-message-id header containing the message ID of the test notification sent to the topic. The following action is related to PutBucketNotificationConfiguration:    GetBucketNotificationConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketNotificationConfiguration(_ input: PutBucketNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketNotificationConfiguration(_ input: PutBucketNotificationConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketNotificationConfiguration", 
@@ -4315,7 +4315,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         notificationConfiguration: NotificationConfiguration,
         skipDestinationValidation: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketNotificationConfigurationRequest(
             bucket: bucket, 
@@ -4329,7 +4329,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Creates or modifies OwnershipControls for an Amazon S3 bucket. To use this operation, you must have the s3:PutBucketOwnershipControls permission. For more information about Amazon S3 permissions, see Specifying permissions in a policy.  For information about Amazon S3 Object Ownership, see Using object ownership.  The following operations are related to PutBucketOwnershipControls:    GetBucketOwnershipControls     DeleteBucketOwnershipControls     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketOwnershipControls(_ input: PutBucketOwnershipControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketOwnershipControls(_ input: PutBucketOwnershipControlsRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketOwnershipControls", 
@@ -4357,7 +4357,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         ownershipControls: OwnershipControls,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketOwnershipControlsRequest(
             bucket: bucket, 
@@ -4373,7 +4373,7 @@ public struct S3: AWSService {
     /// For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.   Permissions  If you are using an identity other than the root user of the Amazon Web Services account that owns the bucket, the calling identity must both have the PutBucketPolicy permissions on the specified bucket and belong to the bucket owner's account in order to use this operation. If you don't have PutBucketPolicy permissions, Amazon S3 returns a 403 Access Denied error. If you have the correct permissions, but you're not using an identity that belongs to the bucket owner's account, Amazon S3 returns a 405 Method Not Allowed error.  To ensure that bucket owners don't inadvertently lock themselves out of their own buckets, the root principal in a bucket owner's Amazon Web Services account can perform the GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy API actions, even if their bucket policy explicitly denies the root principal's access. Bucket owner root principals can only be blocked from performing these API actions by VPC endpoint policies and Amazon Web Services Organizations policies.     General purpose bucket permissions - The s3:PutBucketPolicy permission is required in a policy. For more information about general purpose buckets bucket policies, see Using Bucket Policies and User Policies in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:PutBucketPolicy permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide.    Example bucket policies   General purpose buckets example bucket policies - See Bucket policy examples in the Amazon S3 User Guide.  Directory bucket example bucket policies - See Example bucket policies for S3 Express One Zone in the Amazon S3 User Guide.  HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to PutBucketPolicy:    CreateBucket     DeleteBucket     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketPolicy(_ input: PutBucketPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketPolicy(_ input: PutBucketPolicyRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketPolicy", 
@@ -4404,7 +4404,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         policy: AWSHTTPBody,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketPolicyRequest(
             bucket: bucket, 
@@ -4420,7 +4420,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Creates a replication configuration or replaces an existing one. For more information, see Replication in the Amazon S3 User Guide.  Specify the replication configuration in the request body. In the replication configuration, you provide the name of the destination bucket or buckets where you want Amazon S3 to replicate objects, the IAM role that Amazon S3 can assume to replicate objects on your behalf, and other relevant information. You can invoke this request for a specific Amazon Web Services Region by using the  aws:RequestedRegion condition key. A replication configuration must include at least one rule, and can contain a maximum of 1,000. Each rule identifies a subset of objects to replicate by filtering the objects in the source bucket. To choose additional subsets of objects to replicate, add a rule for each subset. To specify a subset of the objects in the source bucket to apply a replication rule to, add the Filter element as a child of the Rule element. You can filter objects based on an object key prefix, one or more object tags, or both. When you add the Filter element in the configuration, you must also add the following elements: DeleteMarkerReplication, Status, and Priority.  If you are using an earlier version of the replication configuration, Amazon S3 handles replication of delete markers differently. For more information, see Backward Compatibility.  For information about enabling versioning on a bucket, see Using Versioning.  Handling Replication of Encrypted Objects  By default, Amazon S3 doesn't replicate objects that are stored at rest using server-side encryption with KMS keys. To replicate Amazon Web Services KMS-encrypted objects, add the following: SourceSelectionCriteria, SseKmsEncryptedObjects, Status, EncryptionConfiguration, and ReplicaKmsKeyID. For information about replication configuration, see Replicating Objects Created with SSE Using KMS keys. For information on PutBucketReplication errors, see List of replication-related error codes   Permissions  To create a PutBucketReplication request, you must have s3:PutReplicationConfiguration permissions for the bucket.   By default, a resource owner, in this case the Amazon Web Services account that created the bucket, can perform this operation. The resource owner can also grant others permissions to perform the operation. For more information about permissions, see Specifying Permissions in a Policy and Managing Access Permissions to Your Amazon S3 Resources.  To perform this operation, the user or role performing the action must have the iam:PassRole permission.    The following operations are related to PutBucketReplication:    GetBucketReplication     DeleteBucketReplication     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketReplication(_ input: PutBucketReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketReplication(_ input: PutBucketReplicationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketReplication", 
@@ -4450,7 +4450,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         replicationConfiguration: ReplicationConfiguration,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketReplicationRequest(
             bucket: bucket, 
@@ -4466,7 +4466,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets the request payment configuration for a bucket. By default, the bucket owner pays for downloads from the bucket. This configuration parameter enables the bucket owner (only) to specify that the person requesting the download will be charged for the download. For more information, see Requester Pays Buckets. The following operations are related to PutBucketRequestPayment:    CreateBucket     GetBucketRequestPayment     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketRequestPayment(_ input: PutBucketRequestPaymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketRequestPayment(_ input: PutBucketRequestPaymentRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketRequestPayment", 
@@ -4494,7 +4494,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         requestPaymentConfiguration: RequestPaymentConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketRequestPaymentRequest(
             bucket: bucket, 
@@ -4509,7 +4509,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets the tags for a general purpose bucket if attribute based access control (ABAC) is not enabled for the bucket. When you enable ABAC for a general purpose bucket, you can no longer use this operation for that bucket and must use the TagResource or UntagResource operations instead. Use tags to organize your Amazon Web Services bill to reflect your own cost structure. To do this, sign up to get your Amazon Web Services account bill with tag key values included. Then, to see the cost of combined resources, organize your billing information according to resources with the same tag key values. For example, you can tag several resources with a specific application name, and then organize your billing information to see the total cost of that application across several services. For more information, see Cost Allocation and Tagging and Using Cost Allocation in Amazon S3 Bucket Tags.  When this operation sets the tags for a bucket, it will overwrite any current tags the bucket already has. You cannot use this operation to add tags to an existing list of tags.  To use this operation, you must have permissions to perform the s3:PutBucketTagging action. The bucket owner has this permission by default and can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources.  PutBucketTagging has the following special errors. For more Amazon S3 errors see, Error Responses.    InvalidTag - The tag provided was not a valid tag. This error can occur if the tag did not pass input validation. For more information, see Using Cost Allocation in Amazon S3 Bucket Tags.    MalformedXML - The XML provided does not match the schema.    OperationAborted - A conflicting conditional action is currently in progress against this resource. Please try again.    InternalError - The service was unable to apply the provided tag to the bucket.   The following operations are related to PutBucketTagging:    GetBucketTagging     DeleteBucketTagging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketTagging(_ input: PutBucketTaggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketTagging(_ input: PutBucketTaggingRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketTagging", 
@@ -4537,7 +4537,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         tagging: Tagging,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketTaggingRequest(
             bucket: bucket, 
@@ -4552,7 +4552,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.   When you enable versioning on a bucket for the first time, it might take a short amount of time for the change to be fully propagated. While this change is propagating, you might encounter intermittent HTTP 404 NoSuchKey errors for requests to objects created or updated after enabling versioning. We recommend that you wait for 15 minutes after enabling versioning before issuing write operations (PUT or DELETE) on objects in the bucket.   Sets the versioning state of an existing bucket. You can set the versioning state with one of the following values:  Enabled—Enables versioning for the objects in the bucket. All objects added to the bucket receive a unique version ID.  Suspended—Disables versioning for the objects in the bucket. All objects added to the bucket receive the version ID null. If the versioning state has never been set on a bucket, it has no versioning state; a GetBucketVersioning request does not return a versioning state value. In order to enable MFA Delete, you must be the bucket owner. If you are the bucket owner and want to enable MFA Delete in the bucket versioning configuration, you must include the x-amz-mfa request header and the Status and the MfaDelete request elements in a request to set the versioning state of the bucket.  If you have an object expiration lifecycle configuration in your non-versioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration policy. The noncurrent expiration lifecycle configuration will manage the deletes of the noncurrent object versions in the version-enabled bucket. (A version-enabled bucket maintains one current and zero or more noncurrent object versions.) For more information, see Lifecycle and Versioning.  The following operations are related to PutBucketVersioning:    CreateBucket     DeleteBucket     GetBucketVersioning     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketVersioning(_ input: PutBucketVersioningRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketVersioning(_ input: PutBucketVersioningRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketVersioning", 
@@ -4582,7 +4582,7 @@ public struct S3: AWSService {
         expectedBucketOwner: String? = nil,
         mfa: String? = nil,
         versioningConfiguration: VersioningConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketVersioningRequest(
             bucket: bucket, 
@@ -4598,7 +4598,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets the configuration of the website that is specified in the website subresource. To configure a bucket as a website, you can add this subresource on the bucket with website configuration information such as the file name of the index document and any redirect rules. For more information, see Hosting Websites on Amazon S3. This PUT action requires the S3:PutBucketWebsite permission. By default, only the bucket owner can configure the website attached to a bucket; however, bucket owners can allow other users to set the website configuration by writing a bucket policy that grants them the S3:PutBucketWebsite permission. To redirect all website requests sent to the bucket's website endpoint, you add a website configuration with the following elements. Because all requests are sent to another website, you don't need to provide index document name for the bucket.    WebsiteConfiguration     RedirectAllRequestsTo     HostName     Protocol    If you want granular control over redirects, you can use the following elements to add routing rules that describe conditions for redirecting requests and information about the redirect destination. In this case, the website configuration must provide an index document for the bucket, because some requests might not be redirected.     WebsiteConfiguration     IndexDocument     Suffix     ErrorDocument     Key     RoutingRules     RoutingRule     Condition     HttpErrorCodeReturnedEquals     KeyPrefixEquals     Redirect     Protocol     HostName     ReplaceKeyPrefixWith     ReplaceKeyWith     HttpRedirectCode    Amazon S3 has a limitation of 50 routing rules per website configuration. If you require more than 50 routing rules, you can use object redirect. For more information, see Configuring an Object Redirect in the Amazon S3 User Guide. The maximum request length is limited to 128 KB.  You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putBucketWebsite(_ input: PutBucketWebsiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBucketWebsite(_ input: PutBucketWebsiteRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutBucketWebsite", 
@@ -4626,7 +4626,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         websiteConfiguration: WebsiteConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBucketWebsiteRequest(
             bucket: bucket, 
@@ -4642,7 +4642,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession . If the object is encrypted with SSE-KMS, you must also have the kms:GenerateDataKey and kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the KMS key.    Data integrity with Content-MD5     General purpose bucket - To ensure that data is not corrupted traversing the network, use the Content-MD5 header. When you use this header, Amazon S3 checks the object against the provided MD5 value and, if they do not match, Amazon S3 returns an error. Alternatively, when the object's ETag is its MD5 digest, you can calculate the MD5 while putting the object to Amazon S3 and compare the returned ETag to the calculated MD5 value.    Directory bucket - This functionality is not supported for directory buckets.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.    Errors    You might receive an InvalidRequest error for several reasons. Depending on the reason for the error, you might receive one of the following messages:   Cannot specify both a write offset value and user-defined object metadata for existing objects.   Checksum Type mismatch occurred, expected checksum Type: sha1, actual checksum Type: crc32c.   Request body cannot be empty when 'write offset' is specified.       For more information about related Amazon S3 APIs, see the following:    CopyObject     DeleteObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putObject(_ input: PutObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectOutput {
+    public func putObject(_ input: PutObjectRequest, logger: Logger = .current) async throws -> PutObjectOutput {
         try await self.client.execute(
             operation: "PutObject", 
             path: "/{Bucket}/{Key+}?x-id=PutObject", 
@@ -4757,7 +4757,7 @@ public struct S3: AWSService {
         tagging: String? = nil,
         websiteRedirectLocation: String? = nil,
         writeOffsetBytes: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectOutput {
         let input = PutObjectRequest(
             acl: acl, 
@@ -4816,7 +4816,7 @@ public struct S3: AWSService {
     ///  End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025,  the request will receive an HTTP 405 (Method Not Allowed) error. This change affects the following Amazon Web Services Regions: US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Ireland), and South America (São Paulo).   This operation is not supported for directory buckets.  Uses the acl subresource to set the access control list (ACL) permissions for a new or existing object in an S3 bucket. You must have the WRITE_ACP permission to set the ACL of an object. For more information, see What permissions can I grant? in the Amazon S3 User Guide. This functionality is not supported for Amazon S3 on Outposts. Depending on your application needs, you can choose to set the ACL on an object using either the request body or the headers. For example, if you have an existing application that updates a bucket ACL using the request body, you can continue to use that approach. For more information, see Access Control List (ACL) Overview in the Amazon S3 User Guide.  If your bucket uses the bucket owner enforced setting for S3 Object Ownership, ACLs are disabled and no longer affect permissions. You must use policies to grant access to your bucket and the objects in it. Requests to set ACLs or update ACLs fail and return the AccessControlListNotSupported error code. Requests to read ACLs are still supported. For more information, see Controlling object ownership in the Amazon S3 User Guide.   Permissions  You can set access permissions using one of the following methods:   Specify a canned ACL with the x-amz-acl request header. Amazon S3 supports a set of predefined ACLs, known as canned ACLs. Each canned ACL has a predefined set of grantees and permissions. Specify the canned ACL name as the value of x-amz-acl. If you use this header, you cannot use other access control-specific headers in your request. For more information, see Canned ACL.   Specify access permissions explicitly with the x-amz-grant-read, x-amz-grant-read-acp, x-amz-grant-write-acp, and x-amz-grant-full-control headers. When using these headers, you specify explicit access permissions and grantees (Amazon Web Services accounts or Amazon S3 groups) who will receive the permission. If you use these ACL-specific headers, you cannot use x-amz-acl header to set a canned ACL. These parameters map to the set of permissions that Amazon S3 supports in an ACL. For more information, see Access Control List (ACL) Overview. You specify each grantee as a type=value pair, where the type is one of the following:    id – if the value specified is the canonical user ID of an Amazon Web Services account    uri – if you are granting permissions to a predefined group    emailAddress – if the value specified is the email address of an Amazon Web Services account  Using email addresses to specify a grantee is only supported in the following Amazon Web Services Regions:    US East (N. Virginia)   US West (N. California)   US West (Oregon)   Asia Pacific (Singapore)   Asia Pacific (Sydney)   Asia Pacific (Tokyo)   Europe (Ireland)   South America (São Paulo)   For a list of all the Amazon S3 supported Regions and endpoints, see Regions and Endpoints in the Amazon Web Services General Reference.    For example, the following x-amz-grant-read header grants list objects permission to the two Amazon Web Services accounts identified by their email addresses.  x-amz-grant-read: emailAddress="xyz@amazon.com", emailAddress="abc@amazon.com"     You can use either a canned ACL or specify access permissions explicitly. You cannot do both.  Grantee Values  You can specify the person (grantee) to whom you're assigning access rights (using request elements) in the following ways. For examples of how to specify these grantee values in JSON format, see the Amazon Web Services CLI example in  Enabling Amazon S3 server access logging in the Amazon S3 User Guide.   By the person's ID:  <>ID<><>GranteesEmail<>   DisplayName is optional and ignored in the request.   By URI:  <>http://acs.amazonaws.com/groups/global/AuthenticatedUsers<>    By Email address:  <>Grantees@email.com<>lt;/Grantee>  The grantee is resolved to the CanonicalUser and, in a response to a GET Object acl request, appears as the CanonicalUser.  Using email addresses to specify a grantee is only supported in the following Amazon Web Services Regions:    US East (N. Virginia)   US West (N. California)   US West (Oregon)   Asia Pacific (Singapore)   Asia Pacific (Sydney)   Asia Pacific (Tokyo)   Europe (Ireland)   South America (São Paulo)   For a list of all the Amazon S3 supported Regions and endpoints, see Regions and Endpoints in the Amazon Web Services General Reference.     Versioning  The ACL of an object is set at the object version level. By default, PUT sets the ACL of the current version of an object. To set the ACL of a different version, use the versionId subresource.   The following operations are related to PutObjectAcl:    CopyObject     GetObject     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putObjectAcl(_ input: PutObjectAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectAclOutput {
+    public func putObjectAcl(_ input: PutObjectAclRequest, logger: Logger = .current) async throws -> PutObjectAclOutput {
         try await self.client.execute(
             operation: "PutObjectAcl", 
             path: "/{Bucket}/{Key+}?acl", 
@@ -4860,7 +4860,7 @@ public struct S3: AWSService {
         key: String,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectAclOutput {
         let input = PutObjectAclRequest(
             accessControlPolicy: accessControlPolicy, 
@@ -4884,7 +4884,7 @@ public struct S3: AWSService {
     /// Attaches an annotation to an Amazon S3 object. An annotation is a named payload of 1 byte to 1 MiB that you can associate with a specific object or object version. Each object can have up to 1,000 annotations. For annotation naming rules and restrictions, see Annotation naming guidelines in the Amazon S3 User Guide. Annotations inherit the encryption of their parent object. For objects without server-side encryption, annotations are encrypted with SSE-S3 (the default for new objects). Objects encrypted with SSE-C cannot have annotations. To use this operation, you must have the s3:PutObjectAnnotation permission. If the bucket has Requester Pays enabled, you must include the x-amz-request-payer header.  Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).  The following operations are related to PutObjectAnnotation:    GetObjectAnnotation     ListObjectAnnotations     DeleteObjectAnnotation
     @Sendable
     @inlinable
-    public func putObjectAnnotation(_ input: PutObjectAnnotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectAnnotationOutput {
+    public func putObjectAnnotation(_ input: PutObjectAnnotationRequest, logger: Logger = .current) async throws -> PutObjectAnnotationOutput {
         try await self.client.execute(
             operation: "PutObjectAnnotation", 
             path: "/{Bucket}/{Key+}?annotation", 
@@ -4940,7 +4940,7 @@ public struct S3: AWSService {
         objectIfMatch: String? = nil,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectAnnotationOutput {
         let input = PutObjectAnnotationRequest(
             annotationName: annotationName, 
@@ -4970,7 +4970,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Applies a legal hold configuration to the specified object. For more information, see Locking Objects. This functionality is not supported for Amazon S3 on Outposts.  You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putObjectLegalHold(_ input: PutObjectLegalHoldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectLegalHoldOutput {
+    public func putObjectLegalHold(_ input: PutObjectLegalHoldRequest, logger: Logger = .current) async throws -> PutObjectLegalHoldOutput {
         try await self.client.execute(
             operation: "PutObjectLegalHold", 
             path: "/{Bucket}/{Key+}?legal-hold", 
@@ -5002,7 +5002,7 @@ public struct S3: AWSService {
         legalHold: ObjectLockLegalHold? = nil,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectLegalHoldOutput {
         let input = PutObjectLegalHoldRequest(
             bucket: bucket, 
@@ -5020,7 +5020,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Places an Object Lock configuration on the specified bucket. The rule specified in the Object Lock configuration will be applied by default to every new object placed in the specified bucket. For more information, see Locking Objects.     The DefaultRetention settings require both a mode and a period.   The DefaultRetention period can be either Days or Years but you must select one. You cannot specify Days and Years at the same time.   You can enable Object Lock for new or existing buckets. For more information, see Configuring Object Lock.     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putObjectLockConfiguration(_ input: PutObjectLockConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectLockConfigurationOutput {
+    public func putObjectLockConfiguration(_ input: PutObjectLockConfigurationRequest, logger: Logger = .current) async throws -> PutObjectLockConfigurationOutput {
         try await self.client.execute(
             operation: "PutObjectLockConfiguration", 
             path: "/{Bucket}?object-lock", 
@@ -5050,7 +5050,7 @@ public struct S3: AWSService {
         objectLockConfiguration: ObjectLockConfiguration? = nil,
         requestPayer: RequestPayer? = nil,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectLockConfigurationOutput {
         let input = PutObjectLockConfigurationRequest(
             bucket: bucket, 
@@ -5067,7 +5067,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Places an Object Retention configuration on an object. For more information, see Locking Objects. Users or accounts require the s3:PutObjectRetention permission in order to place an Object Retention configuration on objects. Bypassing a Governance Retention configuration requires the s3:BypassGovernanceRetention permission.  This functionality is not supported for Amazon S3 on Outposts.  You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putObjectRetention(_ input: PutObjectRetentionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectRetentionOutput {
+    public func putObjectRetention(_ input: PutObjectRetentionRequest, logger: Logger = .current) async throws -> PutObjectRetentionOutput {
         try await self.client.execute(
             operation: "PutObjectRetention", 
             path: "/{Bucket}/{Key+}?retention", 
@@ -5101,7 +5101,7 @@ public struct S3: AWSService {
         requestPayer: RequestPayer? = nil,
         retention: ObjectLockRetention? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectRetentionOutput {
         let input = PutObjectRetentionRequest(
             bucket: bucket, 
@@ -5120,7 +5120,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Sets the supplied tag-set to an object that already exists in a bucket. A tag is a key-value pair. For more information, see Object Tagging. You can associate tags with an object by sending a PUT request against the tagging subresource that is associated with the object. You can retrieve tags by sending a GET request. For more information, see GetObjectTagging. For tagging-related restrictions related to characters and encodings, see Tag Restrictions. Note that Amazon S3 limits the maximum number of tags to 10 tags per object. To use this operation, you must have permission to perform the s3:PutObjectTagging action. By default, the bucket owner has this permission and can grant this permission to others. To put tags of any other version, use the versionId query parameter. You also need permission for the s3:PutObjectVersionTagging action.  PutObjectTagging has the following special errors. For more Amazon S3 errors see, Error Responses.    InvalidTag - The tag provided was not a valid tag. This error can occur if the tag did not pass input validation. For more information, see Object Tagging.    MalformedXML - The XML provided does not match the schema.    OperationAborted - A conflicting conditional action is currently in progress against this resource. Please try again.    InternalError - The service was unable to apply the provided tag to the object.   The following operations are related to PutObjectTagging:    GetObjectTagging     DeleteObjectTagging     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putObjectTagging(_ input: PutObjectTaggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectTaggingOutput {
+    public func putObjectTagging(_ input: PutObjectTaggingRequest, logger: Logger = .current) async throws -> PutObjectTaggingOutput {
         try await self.client.execute(
             operation: "PutObjectTagging", 
             path: "/{Bucket}/{Key+}?tagging", 
@@ -5152,7 +5152,7 @@ public struct S3: AWSService {
         requestPayer: RequestPayer? = nil,
         tagging: Tagging,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectTaggingOutput {
         let input = PutObjectTaggingRequest(
             bucket: bucket, 
@@ -5170,7 +5170,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Creates or modifies the PublicAccessBlock configuration for an Amazon S3 bucket. To use this operation, you must have the s3:PutBucketPublicAccessBlock permission. For more information about Amazon S3 permissions, see Specifying Permissions in a Policy.  When Amazon S3 evaluates the PublicAccessBlock configuration for a bucket or an object, it checks the PublicAccessBlock configuration for both the bucket (or the bucket that contains the object) and the bucket owner's account. Account-level settings automatically inherit from organization-level policies when present. If the PublicAccessBlock configurations are different between the bucket and the account, Amazon S3 uses the most restrictive combination of the bucket-level and account-level settings.  For more information about when Amazon S3 considers a bucket or an object public, see The Meaning of "Public". The following operations are related to PutPublicAccessBlock:    GetPublicAccessBlock     DeletePublicAccessBlock     GetBucketPolicyStatus     Using Amazon S3 Block Public Access     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func putPublicAccessBlock(_ input: PutPublicAccessBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putPublicAccessBlock(_ input: PutPublicAccessBlockRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "PutPublicAccessBlock", 
@@ -5198,7 +5198,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         publicAccessBlockConfiguration: PublicAccessBlockConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutPublicAccessBlockRequest(
             bucket: bucket, 
@@ -5213,7 +5213,7 @@ public struct S3: AWSService {
     /// Renames an existing object in a directory bucket that uses the S3 Express One Zone storage class. You can use RenameObject by specifying an existing object’s name as the source and the new name of the object as the destination within the same directory bucket.   RenameObject is only supported for objects stored in the S3 Express One Zone storage class.  To prevent overwriting an object, you can use the If-None-Match conditional header.    If-None-Match - Renames the object only if an object with the specified name does not already exist in the directory bucket. If you don't want to overwrite an existing object, you can add the If-None-Match conditional header with the value ‘*’ in the RenameObject request. Amazon S3 then returns a 412 Precondition Failed error if the object with the specified name already exists. For more information, see RFC 7232.    Permissions  To grant access to the RenameObject operation on a directory bucket, we recommend that you use the CreateSession operation for session-based authorization. Specifically, you grant the s3express:CreateSession permission to the directory bucket in a bucket policy or an IAM identity-based policy. Then, you make the CreateSession API call on the directory bucket to obtain a session token. With the session token in your request header, you can make API requests to this operation. After the session token expires, you make another CreateSession API call to generate a new session token for use. The Amazon Web Services CLI and SDKs will create and manage your session including refreshing the session token automatically to avoid service interruptions when a session expires. In your bucket policy, you can specify the s3express:SessionMode condition key to control who can create a ReadWrite or ReadOnly session. A ReadWrite session is required for executing all the Zonal endpoint API operations, including RenameObject. For more information about authorization, see  CreateSession . To learn more about Zonal endpoint API operations, see Authorizing Zonal endpoint API operations with CreateSession in the Amazon S3 User Guide.   HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.    You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func renameObject(_ input: RenameObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RenameObjectOutput {
+    public func renameObject(_ input: RenameObjectRequest, logger: Logger = .current) async throws -> RenameObjectOutput {
         try await self.client.execute(
             operation: "RenameObject", 
             path: "/{Bucket}/{Key+}?renameObject", 
@@ -5253,7 +5253,7 @@ public struct S3: AWSService {
         sourceIfModifiedSince: Date? = nil,
         sourceIfNoneMatch: String? = nil,
         sourceIfUnmodifiedSince: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RenameObjectOutput {
         let input = RenameObjectRequest(
             bucket: bucket, 
@@ -5275,7 +5275,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Restores an archived copy of an object back into Amazon S3 This functionality is not supported for Amazon S3 on Outposts. This action performs the following types of requests:     restore an archive - Restore an archived object   For more information about the S3 structure in the request body, see the following:    PutObject     Managing Access with ACLs in the Amazon S3 User Guide     Protecting Data Using Server-Side Encryption in the Amazon S3 User Guide     Permissions  To use this operation, you must have permissions to perform the s3:RestoreObject action. The bucket owner has this permission by default and can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Subresource Operations and Managing Access Permissions to Your Amazon S3 Resources in the Amazon S3 User Guide.  Restoring objects  Objects that you archive to the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage class, and S3 Intelligent-Tiering Archive or S3 Intelligent-Tiering Deep Archive tiers, are not accessible in real time. For objects in the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes, you must first initiate a restore request, and then wait until a temporary copy of the object is available. If you want a permanent copy of the object, create a copy of it in the Amazon S3 Standard storage class in your S3 bucket. To access an archived object, you must restore the object for the duration (number of days) that you specify. For objects in the Archive Access or Deep Archive Access tiers of S3 Intelligent-Tiering, you must first initiate a restore request, and then wait until the object is moved into the Frequent Access tier. To restore a specific object version, you can provide a version ID. If you don't provide a version ID, Amazon S3 restores the current version. When restoring an archived object, you can specify one of the following data access tier options in the Tier element of the request body:     Expedited - Expedited retrievals allow you to quickly access your data stored in the S3 Glacier Flexible Retrieval storage class or S3 Intelligent-Tiering Archive tier when occasional urgent requests for restoring archives are required. For all but the largest archived objects (250 MB+), data accessed using Expedited retrievals is typically made available within 1–5 minutes. Provisioned capacity ensures that retrieval capacity for Expedited retrievals is available when you need it. Expedited retrievals and provisioned capacity are not available for objects stored in the S3 Glacier Deep Archive storage class or S3 Intelligent-Tiering Deep Archive tier.    Standard - Standard retrievals allow you to access any of your archived objects within several hours. This is the default option for retrieval requests that do not specify the retrieval option. Standard retrievals typically finish within 3–5 hours for objects stored in the S3 Glacier Flexible Retrieval storage class or S3 Intelligent-Tiering Archive tier. They typically finish within 12 hours for objects stored in the S3 Glacier Deep Archive storage class or S3 Intelligent-Tiering Deep Archive tier. Standard retrievals are free for objects stored in S3 Intelligent-Tiering.    Bulk - Bulk retrievals free for objects stored in the S3 Glacier Flexible Retrieval and S3 Intelligent-Tiering storage classes, enabling you to retrieve large amounts, even petabytes, of data at no cost. Bulk retrievals typically finish within 5–12 hours for objects stored in the S3 Glacier Flexible Retrieval storage class or S3 Intelligent-Tiering Archive tier. Bulk retrievals are also the lowest-cost retrieval option when restoring objects from S3 Glacier Deep Archive. They typically finish within 48 hours for objects stored in the S3 Glacier Deep Archive storage class or S3 Intelligent-Tiering Deep Archive tier.    For more information about archive retrieval options and provisioned capacity for Expedited data access, see Restoring Archived Objects in the Amazon S3 User Guide.  You can use Amazon S3 restore speed upgrade to change the restore speed to a faster speed while it is in progress. For more information, see  Upgrading the speed of an in-progress restore in the Amazon S3 User Guide.  To get the status of object restoration, you can send a HEAD request. Operations return the x-amz-restore header, which provides information about the restoration status, in the response. You can use Amazon S3 event notifications to notify you when a restore is initiated or completed. For more information, see Configuring Amazon S3 Event Notifications in the Amazon S3 User Guide. After restoring an archived object, you can update the restoration period by reissuing the request with a new period. Amazon S3 updates the restoration period relative to the current time and charges only for the request-there are no data transfer charges. You cannot update the restoration period when Amazon S3 is actively processing your current restore request for the object. If your bucket has a lifecycle configuration with a rule that includes an expiration action, the object expiration overrides the life span that you specify in a restore request. For example, if you restore an object copy for 10 days, but the object is scheduled to expire in 3 days, Amazon S3 deletes the object in 3 days. For more information about lifecycle configuration, see PutBucketLifecycleConfiguration and Object Lifecycle Management in Amazon S3 User Guide.  Responses  A successful action returns either the 200 OK or 202 Accepted status code.    If the object is not previously restored, then Amazon S3 returns 202 Accepted in the response.    If the object is previously restored, Amazon S3 returns 200 OK in the response.      Special errors:    Code: RestoreAlreadyInProgress     Cause: Object restore is already in progress.     HTTP Status Code: 409 Conflict     SOAP Fault Code Prefix: Client         Code: GlacierExpeditedRetrievalNotAvailable     Cause: expedited retrievals are currently not available. Try again later. (Returned if there is insufficient capacity to process the Expedited request. This error applies only to Expedited retrievals and not to S3 Standard or Bulk retrievals.)     HTTP Status Code: 503     SOAP Fault Code Prefix: N/A        The following operations are related to RestoreObject:    PutBucketLifecycleConfiguration     GetBucketNotificationConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func restoreObject(_ input: RestoreObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreObjectOutput {
+    public func restoreObject(_ input: RestoreObjectRequest, logger: Logger = .current) async throws -> RestoreObjectOutput {
         try await self.client.execute(
             operation: "RestoreObject", 
             path: "/{Bucket}/{Key+}?restore", 
@@ -5305,7 +5305,7 @@ public struct S3: AWSService {
         requestPayer: RequestPayer? = nil,
         restoreRequest: RestoreRequest? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreObjectOutput {
         let input = RestoreObjectRequest(
             bucket: bucket, 
@@ -5322,7 +5322,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  This action filters the contents of an Amazon S3 object based on a simple structured query language (SQL) statement. In the request, along with the SQL expression, you must also specify a data serialization format (JSON, CSV, or Apache Parquet) of the object. Amazon S3 uses this format to parse object data into records, and returns only records that match the specified SQL expression. You must also specify the data serialization format for the response. This functionality is not supported for Amazon S3 on Outposts. For more information about Amazon S3 Select, see Selecting Content from Objects and SELECT Command in the Amazon S3 User Guide.   Permissions  You must have the s3:GetObject permission for this operation. Amazon S3 Select does not support anonymous access. For more information about permissions, see Specifying Permissions in a Policy in the Amazon S3 User Guide.  Object Data Formats  You can use Amazon S3 Select to query objects that have the following format properties:    CSV, JSON, and Parquet - Objects must be in CSV, JSON, or Parquet format.    UTF-8 - UTF-8 is the only encoding type Amazon S3 Select supports.    GZIP or BZIP2 - CSV and JSON files can be compressed using GZIP or BZIP2. GZIP and BZIP2 are the only compression formats that Amazon S3 Select supports for CSV and JSON files. Amazon S3 Select supports columnar compression for Parquet using GZIP or Snappy. Amazon S3 Select does not support whole-object compression for Parquet objects.    Server-side encryption - Amazon S3 Select supports querying objects that are protected with server-side encryption. For objects that are encrypted with customer-provided encryption keys (SSE-C), you must use HTTPS, and you must use the headers that are documented in the GetObject. For more information about SSE-C, see Server-Side Encryption (Using Customer-Provided Encryption Keys) in the Amazon S3 User Guide. For objects that are encrypted with Amazon S3 managed keys (SSE-S3) and Amazon Web Services KMS keys (SSE-KMS), server-side encryption is handled transparently, so you don't need to specify anything. For more information about server-side encryption, including SSE-S3 and SSE-KMS, see Protecting Data Using Server-Side Encryption in the Amazon S3 User Guide.    Working with the Response Body  Given the response size is unknown, Amazon S3 Select streams the response as a series of messages and includes a Transfer-Encoding header with chunked as its value in the response. For more information, see Appendix: SelectObjectContent Response.  GetObject Support  The SelectObjectContent action does not support the following GetObject functionality. For more information, see GetObject.    Range: Although you can specify a scan range for an Amazon S3 Select request (see SelectObjectContentRequest - ScanRange in the request parameters), you cannot specify the range of bytes of an object to return.    The GLACIER, DEEP_ARCHIVE, and REDUCED_REDUNDANCY storage classes, or the ARCHIVE_ACCESS and DEEP_ARCHIVE_ACCESS access tiers of the INTELLIGENT_TIERING storage class: You cannot query objects in the GLACIER, DEEP_ARCHIVE, or REDUCED_REDUNDANCY storage classes, nor objects in the ARCHIVE_ACCESS or DEEP_ARCHIVE_ACCESS access tiers of the INTELLIGENT_TIERING storage class. For more information about storage classes, see Using Amazon S3 storage classes in the Amazon S3 User Guide.    Special Errors  For a list of special errors for this operation, see List of SELECT Object Content Error Codes    The following operations are related to SelectObjectContent:    GetObject     GetBucketLifecycleConfiguration     PutBucketLifecycleConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func selectObjectContent(_ input: SelectObjectContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SelectObjectContentOutput {
+    public func selectObjectContent(_ input: SelectObjectContentRequest, logger: Logger = .current) async throws -> SelectObjectContentOutput {
         try await self.client.execute(
             operation: "SelectObjectContent", 
             path: "/{Bucket}/{Key+}?select&select-type=2", 
@@ -5362,7 +5362,7 @@ public struct S3: AWSService {
         sseCustomerAlgorithm: String? = nil,
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SelectObjectContentOutput {
         let input = SelectObjectContentRequest(
             bucket: bucket, 
@@ -5384,7 +5384,7 @@ public struct S3: AWSService {
     /// Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. Use this operation to enable or disable the annotation table, or to update its associated IAM role. An annotation table is a queryable Iceberg table that contains records of all annotations attached to objects in the bucket. To use this operation, the bucket must have an existing Amazon S3 Metadata configuration. To use this operation, you must have the s3:UpdateBucketMetadataAnnotationTableConfiguration permission. If you are specifying or changing the IAM role, you must also have iam:PassRole permission for the role. The IAM role must have a trust policy that allows the Amazon S3 metadata service to assume it, and a permissions policy that grants the actions needed to read annotations from your bucket. The following examples show a trust policy and a permissions policy that you can adapt for your bucket and account. The following operations are related to UpdateBucketMetadataAnnotationTableConfiguration:    CreateBucketMetadataConfiguration     GetBucketMetadataConfiguration
     @Sendable
     @inlinable
-    public func updateBucketMetadataAnnotationTableConfiguration(_ input: UpdateBucketMetadataAnnotationTableConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateBucketMetadataAnnotationTableConfiguration(_ input: UpdateBucketMetadataAnnotationTableConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "UpdateBucketMetadataAnnotationTableConfiguration", 
@@ -5412,7 +5412,7 @@ public struct S3: AWSService {
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateBucketMetadataAnnotationTableConfigurationRequest(
             annotationTableConfiguration: annotationTableConfiguration, 
@@ -5427,7 +5427,7 @@ public struct S3: AWSService {
     /// Enables or disables a live inventory table for an S3 Metadata configuration on a general  purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.  Permissions  To use this operation, you must have the following permissions. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide. If you want to encrypt your inventory table with server-side encryption with Key Management Service (KMS) keys (SSE-KMS), you need additional permissions in your KMS key policy. For more information, see  Setting up permissions for configuring metadata tables in the Amazon S3 User Guide.    s3:UpdateBucketMetadataInventoryTableConfiguration     s3tables:CreateTableBucket     s3tables:CreateNamespace     s3tables:GetTable     s3tables:CreateTable     s3tables:PutTablePolicy     s3tables:PutTableEncryption     kms:DescribeKey      The following operations are related to UpdateBucketMetadataInventoryTableConfiguration:    CreateBucketMetadataConfiguration     DeleteBucketMetadataConfiguration     GetBucketMetadataConfiguration     UpdateBucketMetadataJournalTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func updateBucketMetadataInventoryTableConfiguration(_ input: UpdateBucketMetadataInventoryTableConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateBucketMetadataInventoryTableConfiguration(_ input: UpdateBucketMetadataInventoryTableConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "UpdateBucketMetadataInventoryTableConfiguration", 
@@ -5455,7 +5455,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         inventoryTableConfiguration: InventoryTableConfigurationUpdates,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateBucketMetadataInventoryTableConfigurationRequest(
             bucket: bucket, 
@@ -5470,7 +5470,7 @@ public struct S3: AWSService {
     /// Enables or disables journal table record expiration for an S3 Metadata configuration on a general  purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide.  Permissions  To use this operation, you must have the s3:UpdateBucketMetadataJournalTableConfiguration permission. For more information, see Setting up permissions for configuring metadata tables in the Amazon S3 User Guide.    The following operations are related to UpdateBucketMetadataJournalTableConfiguration:    CreateBucketMetadataConfiguration     DeleteBucketMetadataConfiguration     GetBucketMetadataConfiguration     UpdateBucketMetadataInventoryTableConfiguration     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func updateBucketMetadataJournalTableConfiguration(_ input: UpdateBucketMetadataJournalTableConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateBucketMetadataJournalTableConfiguration(_ input: UpdateBucketMetadataJournalTableConfigurationRequest, logger: Logger = .current) async throws {
         try await S3Middleware.$executionContext.withValue(.init(useS3ExpressControlEndpoint: true)) {
             try await self.client.execute(
                 operation: "UpdateBucketMetadataJournalTableConfiguration", 
@@ -5498,7 +5498,7 @@ public struct S3: AWSService {
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
         journalTableConfiguration: JournalTableConfigurationUpdates,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateBucketMetadataJournalTableConfigurationRequest(
             bucket: bucket, 
@@ -5513,7 +5513,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets or Amazon S3 on Outposts buckets.    Updates the server-side encryption type of an existing encrypted object in a general purpose bucket.  You can use the UpdateObjectEncryption operation to change encrypted objects from  server-side encryption with Amazon S3 managed keys (SSE-S3) to server-side encryption with Key Management Service (KMS)  keys (SSE-KMS), or to apply S3 Bucket Keys. You can also use the UpdateObjectEncryption operation  to change the customer-managed KMS key used to encrypt your data so that you can comply with custom  key-rotation standards.  Using the UpdateObjectEncryption operation, you can atomically update the server-side  encryption type of an existing object in a general purpose bucket without any data movement. The  UpdateObjectEncryption operation uses envelope encryption to re-encrypt the data key used to  encrypt and decrypt your object with your newly specified server-side encryption type. In other words,  when you use the UpdateObjectEncryption operation, your data isn't copied, archived  objects in the S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive storage classes aren't  restored, and objects in the S3 Intelligent-Tiering storage class aren't moved between tiers.  Additionally, the UpdateObjectEncryption operation preserves all object metadata  properties, including the storage class, creation date, last modified date, ETag, and checksum  properties. For more information, see   Updating server-side encryption for existing objects in the  Amazon S3 User Guide. By default, all UpdateObjectEncryption requests that specify a  customer-managed  KMS key are restricted to KMS keys that are owned by the  bucket owner's Amazon Web Services account. If you're  using Organizations, you can request the ability to use KMS keys owned by other member  accounts  within your organization by contacting Amazon Web Services Support.  Source objects that are unencrypted, or encrypted with either dual-layer server-side encryption  with KMS keys (DSSE-KMS) or server-side encryption with customer-provided keys (SSE-C) aren't  supported by this operation. Additionally, you cannot specify SSE-S3 encryption as the requested new encryption type UpdateObjectEncryption request.   Permissions    To use the UpdateObjectEncryption operation, you must have the following  permissions:    s3:UpdateObjectEncryption     kms:Encrypt     kms:Decrypt     kms:GenerateDataKey     kms:ReEncrypt*      If you're using Organizations, to use this operation with customer-managed  KMS keys from other Amazon Web Services accounts within your organization, you must have the  organizations:DescribeAccount permission.      Errors    You might receive an InvalidRequest error for several reasons. Depending  on the reason for the error, you might receive one of the following messages:   The UpdateObjectEncryption operation doesn't supported unencrypted  source objects. Only source objects encrypted with SSE-S3 or SSE-KMS are supported.   The UpdateObjectEncryption operation doesn't support source objects  with the encryption type DSSE-KMS or SSE-C. Only source objects encrypted with SSE-S3  or SSE-KMS are supported.   The UpdateObjectEncryption operation doesn't support updating the  encryption type to DSSE-KMS or SSE-C. Modify the request to specify SSE-KMS  for the updated encryption type, and then try again.   Requests that modify an object encryption configuration require Amazon Web Services Signature  Version 4. Modify the request to use Amazon Web Services Signature Version 4, and then try again.   Requests that modify an object encryption configuration require a valid new  encryption type. Valid values are SSEKMS. Modify the request to specify SSE-KMS for the updated encryption type, and then try again.   Requests that modify an object's encryption type to SSE-KMS require an Amazon Web Services KMS key  Amazon Resource Name (ARN). Modify the request to specify a KMS key ARN, and then  try again.   Requests that modify an object's encryption type to SSE-KMS require a valid  Amazon Web Services KMS key Amazon Resource Name (ARN). Confirm that you have a correctly formatted  KMS key ARN in your request, and then try again.   The BucketKeyEnabled value isn't valid. Valid values are  true or false. Modify the request to specify a valid value,  and then try again.     You might receive an AccessDenied error for several reasons. Depending on  the reason for the error, you might receive one of the following messages:   The Amazon Web Services KMS key in the request must be owned by the same account as the bucket. Modify  the request to specify a KMS key from the same account, and then try again.   The bucket owner's account was approved to make UpdateObjectEncryption requests  that use any Amazon Web Services KMS key in their organization, but the bucket owner's account isn't part of  an organization in Organizations. Make sure that the bucket owner's account and the  specified KMS key belong to the same organization, and then try again.    The specified Amazon Web Services KMS key must be from the same organization in Organizations as  the bucket. Specify a KMS key that belongs to the same organization as the bucket, and then  try again.    The encryption type for the specified object can’t be updated because that object is  protected by S3 Object Lock. If the object has a governance-mode retention period or a legal  hold, you must first remove the Object Lock status on the object before you issue your  UpdateObjectEncryption request. You can't use the UpdateObjectEncryption operation with objects that have an Object Lock compliance mode retention period applied to them.
     @Sendable
     @inlinable
-    public func updateObjectEncryption(_ input: UpdateObjectEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateObjectEncryptionResponse {
+    public func updateObjectEncryption(_ input: UpdateObjectEncryptionRequest, logger: Logger = .current) async throws -> UpdateObjectEncryptionResponse {
         try await self.client.execute(
             operation: "UpdateObjectEncryption", 
             path: "/{Bucket}/{Key+}?encryption", 
@@ -5545,7 +5545,7 @@ public struct S3: AWSService {
         objectEncryption: ObjectEncryption,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateObjectEncryptionResponse {
         let input = UpdateObjectEncryptionRequest(
             bucket: bucket, 
@@ -5564,7 +5564,7 @@ public struct S3: AWSService {
     /// Amazon Web Services CLI or SDKs create session and refresh the session token automatically to avoid service interruptions when a session expires. For more information about authorization, see  CreateSession . If the object is encrypted with SSE-KMS, you must also have the kms:GenerateDataKey and kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the KMS key.    Data integrity   General purpose bucket - To ensure that data is not corrupted traversing the network, specify the Content-MD5 header in the upload part request. Amazon S3 checks the part data against the provided MD5 value. If they do not match, Amazon S3 returns an error. If the upload request is signed with Signature Version 4, then Amazon Web Services S3 uses the x-amz-content-sha256 header as a checksum instead of Content-MD5. For more information see Authenticating Requests: Using the Authorization Header (Amazon Web Services Signature Version 4).    Directory buckets - MD5 is not supported by directory buckets. You can use checksum algorithms to check object integrity.   Encryption     General purpose bucket - Server-side encryption is for data encryption at rest. Amazon S3 encrypts your data as it writes it to disks in its data centers and decrypts it when you access it. You have mutually exclusive options to protect data using server-side encryption in Amazon S3, depending on how you choose to manage the encryption keys. Specifically, the encryption key options are Amazon S3 managed keys (SSE-S3), Amazon Web Services KMS keys (SSE-KMS), and Customer-Provided Keys (SSE-C). Amazon S3 encrypts data with server-side encryption using Amazon S3 managed keys (SSE-S3) by default. You can optionally tell Amazon S3 to encrypt data at rest using server-side encryption with other key options. The option you use depends on whether you want to use KMS keys (SSE-KMS) or provide your own encryption key (SSE-C). Server-side encryption is supported by the S3 Multipart Upload operations. Unless you are using a customer-provided encryption key (SSE-C), you don't need to specify the encryption parameters in each UploadPart request. Instead, you only need to specify the server-side encryption parameters in the initial Initiate Multipart request. For more information, see CreateMultipartUpload.  If you have server-side encryption with customer-provided keys (SSE-C) blocked for your general purpose bucket, you will get an HTTP 403 Access Denied error when you specify the SSE-C request headers while writing new data to your bucket. For more information, see Blocking or unblocking SSE-C for a general purpose bucket.  If you request server-side encryption using a customer-provided encryption key (SSE-C) in your initiate multipart upload request, you must provide identical encryption information in each part upload using the following request headers.   x-amz-server-side-encryption-customer-algorithm   x-amz-server-side-encryption-customer-key   x-amz-server-side-encryption-customer-key-MD5   For more information, see Using Server-Side Encryption in the Amazon S3 User Guide.    Directory buckets  - For directory buckets, there are only two supported options for server-side encryption: server-side encryption with Amazon S3 managed keys (SSE-S3) (AES256) and server-side encryption with KMS keys (SSE-KMS) (aws:kms).    Special errors    Error Code: NoSuchUpload    Description: The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.   HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client      HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to UploadPart:    CreateMultipartUpload     CompleteMultipartUpload     AbortMultipartUpload     ListParts     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func uploadPart(_ input: UploadPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UploadPartOutput {
+    public func uploadPart(_ input: UploadPartRequest, logger: Logger = .current) async throws -> UploadPartOutput {
         try await self.client.execute(
             operation: "UploadPart", 
             path: "/{Bucket}/{Key+}?x-id=UploadPart", 
@@ -5627,7 +5627,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UploadPartOutput {
         let input = UploadPartRequest(
             body: body, 
@@ -5661,7 +5661,7 @@ public struct S3: AWSService {
     /// to directory buckets, from directory buckets to general purpose buckets, or between directory buckets, through UploadPartCopy. In this case, Amazon S3 makes a call to KMS every time a copy request is made for a KMS-encrypted object.    Special errors    Error Code: NoSuchUpload    Description: The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.   HTTP Status Code: 404 Not Found     Error Code: InvalidRequest    Description: The specified copy source is not supported as a byte-range copy source.   HTTP Status Code: 400 Bad Request      HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is  Bucket-name.s3express-zone-id.region-code.amazonaws.com.   The following operations are related to UploadPartCopy:    CreateMultipartUpload     UploadPart     CompleteMultipartUpload     AbortMultipartUpload     ListParts     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func uploadPartCopy(_ input: UploadPartCopyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UploadPartCopyOutput {
+    public func uploadPartCopy(_ input: UploadPartCopyRequest, logger: Logger = .current) async throws -> UploadPartCopyOutput {
         try await self.client.execute(
             operation: "UploadPartCopy", 
             path: "/{Bucket}/{Key+}?x-id=UploadPartCopy", 
@@ -5716,7 +5716,7 @@ public struct S3: AWSService {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UploadPartCopyOutput {
         let input = UploadPartCopyRequest(
             bucket: bucket, 
@@ -5745,7 +5745,7 @@ public struct S3: AWSService {
     ///  This operation is not supported for directory buckets.  Passes transformed objects to a GetObject operation when using Object Lambda access points. For information about Object Lambda access points, see Transforming objects with Object Lambda access points in the Amazon S3 User Guide. This operation supports metadata that can be returned by GetObject, in addition to RequestRoute, RequestToken, StatusCode, ErrorCode, and ErrorMessage. The GetObject response metadata is supported so that the WriteGetObjectResponse caller, typically an Lambda function, can provide the same metadata when it internally invokes GetObject. When WriteGetObjectResponse is called by a customer-owned Lambda function, the metadata returned to the end user GetObject call might differ from what Amazon S3 would normally return. You can include any number of metadata headers. When including a metadata header, it should be prefaced with x-amz-meta. For example, x-amz-meta-my-custom-header: MyCustomValue. The primary use case for this is to forward GetObject metadata. Amazon Web Services provides some prebuilt Lambda functions that you can use with S3 Object Lambda to detect and redact personally identifiable information (PII) and decompress S3 objects. These Lambda functions are available in the Amazon Web Services Serverless Application Repository, and can be selected through the Amazon Web Services Management Console when you create your Object Lambda access point. Example 1: PII Access Control - This Lambda function uses Amazon Comprehend, a natural language processing (NLP) service using machine learning to find insights and relationships in text. It automatically detects personally identifiable information (PII) such as names, addresses, dates, credit card numbers, and social security numbers from documents in your Amazon S3 bucket.  Example 2: PII Redaction - This Lambda function uses Amazon Comprehend, a natural language processing (NLP) service using machine learning to find insights and relationships in text. It automatically redacts personally identifiable information (PII) such as names, addresses, dates, credit card numbers, and social security numbers from documents in your Amazon S3 bucket.  Example 3: Decompression - The Lambda function S3ObjectLambdaDecompression, is equipped to decompress objects stored in S3 in one of six compressed file formats including bzip2, gzip, snappy, zlib, zstandard and ZIP.  For information on how to view and use these functions, see Using Amazon Web Services built Lambda functions in the Amazon S3 User Guide.  You must URL encode any signed header values that contain spaces. For example, if your header value is my  file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
     @Sendable
     @inlinable
-    public func writeGetObjectResponse(_ input: WriteGetObjectResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func writeGetObjectResponse(_ input: WriteGetObjectResponseRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "WriteGetObjectResponse", 
             path: "/WriteGetObjectResponse", 
@@ -5854,7 +5854,7 @@ public struct S3: AWSService {
         storageClass: StorageClass? = nil,
         tagCount: Int? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = WriteGetObjectResponseRequest(
             acceptRanges: acceptRanges, 
@@ -5929,7 +5929,7 @@ extension S3 {
     @inlinable
     public func listBucketsPaginator(
         _ input: ListBucketsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBucketsRequest, ListBucketsOutput> {
         return .init(
             input: input,
@@ -5951,7 +5951,7 @@ extension S3 {
         bucketRegion: String? = nil,
         maxBuckets: Int? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBucketsRequest, ListBucketsOutput> {
         let input = ListBucketsRequest(
             bucketRegion: bucketRegion, 
@@ -5969,7 +5969,7 @@ extension S3 {
     @inlinable
     public func listDirectoryBucketsPaginator(
         _ input: ListDirectoryBucketsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDirectoryBucketsRequest, ListDirectoryBucketsOutput> {
         return .init(
             input: input,
@@ -5987,7 +5987,7 @@ extension S3 {
     @inlinable
     public func listDirectoryBucketsPaginator(
         maxDirectoryBuckets: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDirectoryBucketsRequest, ListDirectoryBucketsOutput> {
         let input = ListDirectoryBucketsRequest(
             maxDirectoryBuckets: maxDirectoryBuckets
@@ -6003,7 +6003,7 @@ extension S3 {
     @inlinable
     public func listObjectAnnotationsPaginator(
         _ input: ListObjectAnnotationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectAnnotationsRequest, ListObjectAnnotationsOutput> {
         return .init(
             input: input,
@@ -6033,7 +6033,7 @@ extension S3 {
         maxAnnotationResults: Int? = nil,
         requestPayer: RequestPayer? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectAnnotationsRequest, ListObjectAnnotationsOutput> {
         let input = ListObjectAnnotationsRequest(
             annotationPrefix: annotationPrefix, 
@@ -6055,7 +6055,7 @@ extension S3 {
     @inlinable
     public func listObjectsV2Paginator(
         _ input: ListObjectsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectsV2Request, ListObjectsV2Output> {
         return .init(
             input: input,
@@ -6091,7 +6091,7 @@ extension S3 {
         prefix: String? = nil,
         requestPayer: RequestPayer? = nil,
         startAfter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectsV2Request, ListObjectsV2Output> {
         let input = ListObjectsV2Request(
             bucket: bucket, 
@@ -6116,7 +6116,7 @@ extension S3 {
     @inlinable
     public func listPartsPaginator(
         _ input: ListPartsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPartsRequest, ListPartsOutput> {
         return .init(
             input: input,
@@ -6152,7 +6152,7 @@ extension S3 {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPartsRequest, ListPartsOutput> {
         let input = ListPartsRequest(
             bucket: bucket, 
@@ -6258,7 +6258,7 @@ extension S3 {
     public func waitUntilBucketExists(
         _ input: HeadBucketRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<HeadBucketRequest, _>(
             acceptors: [
@@ -6280,7 +6280,7 @@ extension S3 {
     public func waitUntilBucketExists(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = HeadBucketRequest(
             bucket: bucket, 
@@ -6298,7 +6298,7 @@ extension S3 {
     public func waitUntilBucketNotExists(
         _ input: HeadBucketRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<HeadBucketRequest, _>(
             acceptors: [
@@ -6319,7 +6319,7 @@ extension S3 {
     public func waitUntilBucketNotExists(
         bucket: String,
         expectedBucketOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = HeadBucketRequest(
             bucket: bucket, 
@@ -6337,7 +6337,7 @@ extension S3 {
     public func waitUntilObjectExists(
         _ input: HeadObjectRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<HeadObjectRequest, _>(
             acceptors: [
@@ -6397,7 +6397,7 @@ extension S3 {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = HeadObjectRequest(
             bucket: bucket, 
@@ -6434,7 +6434,7 @@ extension S3 {
     public func waitUntilObjectNotExists(
         _ input: HeadObjectRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<HeadObjectRequest, _>(
             acceptors: [
@@ -6493,7 +6493,7 @@ extension S3 {
         sseCustomerKey: String? = nil,
         sseCustomerKeyMD5: String? = nil,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = HeadObjectRequest(
             bucket: bucket, 

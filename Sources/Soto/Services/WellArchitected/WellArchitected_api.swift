@@ -118,7 +118,7 @@ public struct WellArchitected: AWSService {
     /// Associate a lens to a workload. Up to 10 lenses can be associated with a workload in a single API operation. A maximum of 20 lenses can be associated with a workload.   Disclaimer  By accessing and/or applying custom lenses created by another Amazon Web Services user or account, you acknowledge that custom lenses created by other users and shared with you are Third Party Content as defined in the Amazon Web Services Customer Agreement.
     @Sendable
     @inlinable
-    public func associateLenses(_ input: AssociateLensesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateLenses(_ input: AssociateLensesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateLenses", 
             path: "/workloads/{WorkloadId}/associateLenses", 
@@ -138,7 +138,7 @@ public struct WellArchitected: AWSService {
     public func associateLenses(
         lensAliases: [String]? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateLensesInput(
             lensAliases: lensAliases, 
@@ -150,7 +150,7 @@ public struct WellArchitected: AWSService {
     /// Associate a profile with a workload.
     @Sendable
     @inlinable
-    public func associateProfiles(_ input: AssociateProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateProfiles(_ input: AssociateProfilesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateProfiles", 
             path: "/workloads/{WorkloadId}/associateProfiles", 
@@ -170,7 +170,7 @@ public struct WellArchitected: AWSService {
     public func associateProfiles(
         profileArns: [String]? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateProfilesInput(
             profileArns: profileArns, 
@@ -182,7 +182,7 @@ public struct WellArchitected: AWSService {
     /// Creates a context associated with an optimization profile. Contexts provide application and environment information used during recommendation generation.
     @Sendable
     @inlinable
-    public func createAgentContext(_ input: CreateAgentContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentContextResponse {
+    public func createAgentContext(_ input: CreateAgentContextRequest, logger: Logger = .current) async throws -> CreateAgentContextResponse {
         try await self.client.execute(
             operation: "CreateAgentContext", 
             path: "/api/v1/agent-profiles/{profileArn}/contexts", 
@@ -208,7 +208,7 @@ public struct WellArchitected: AWSService {
         contextType: ContextType,
         profileArn: String,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentContextResponse {
         let input = CreateAgentContextRequest(
             clientToken: clientToken, 
@@ -223,7 +223,7 @@ public struct WellArchitected: AWSService {
     /// Creates an optimization goal associated with a profile. Goals define specific targets and objectives for the optimization process.
     @Sendable
     @inlinable
-    public func createAgentGoal(_ input: CreateAgentGoalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentGoalResponse {
+    public func createAgentGoal(_ input: CreateAgentGoalRequest, logger: Logger = .current) async throws -> CreateAgentGoalResponse {
         try await self.client.execute(
             operation: "CreateAgentGoal", 
             path: "/api/v1/agent-profiles/{profileArn}/goals", 
@@ -249,7 +249,7 @@ public struct WellArchitected: AWSService {
         pillars: [Pillar],
         profileArn: String,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentGoalResponse {
         let input = CreateAgentGoalRequest(
             clientToken: clientToken, 
@@ -264,7 +264,7 @@ public struct WellArchitected: AWSService {
     /// Creates an optimization profile that defines the scope and configuration for generating recommendations. A profile specifies the execution role, target pillars, and aggregation settings for analyzing your Amazon Web Services resources.
     @Sendable
     @inlinable
-    public func createAgentProfile(_ input: CreateAgentProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentProfileResponse {
+    public func createAgentProfile(_ input: CreateAgentProfileRequest, logger: Logger = .current) async throws -> CreateAgentProfileResponse {
         try await self.client.execute(
             operation: "CreateAgentProfile", 
             path: "/api/v1/agent-profiles", 
@@ -300,7 +300,7 @@ public struct WellArchitected: AWSService {
         name: String,
         pillars: [Pillar],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentProfileResponse {
         let input = CreateAgentProfileRequest(
             aggregationConfiguration: aggregationConfiguration, 
@@ -320,7 +320,7 @@ public struct WellArchitected: AWSService {
     /// Create a lens share. The owner of a lens can share it with other Amazon Web Services accounts, users, an organization, and organizational units (OUs) in the same Amazon Web Services Region. Lenses provided by Amazon Web Services (Amazon Web Services Official Content) cannot be shared.  Shared access to a lens is not removed until the lens invitation is deleted. If you share a lens with an organization or OU, all accounts in the organization or OU are granted access to the lens. For more information, see Sharing a custom lens in the Well-Architected Tool User Guide.   Disclaimer  By sharing your custom lenses with other Amazon Web Services accounts, you acknowledge that Amazon Web Services will make your custom lenses available to those other accounts. Those other accounts may continue to access and use your shared custom lenses even if you delete the custom lenses from your own Amazon Web Services account or terminate your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createLensShare(_ input: CreateLensShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLensShareOutput {
+    public func createLensShare(_ input: CreateLensShareInput, logger: Logger = .current) async throws -> CreateLensShareOutput {
         try await self.client.execute(
             operation: "CreateLensShare", 
             path: "/lenses/{LensAlias}/shares", 
@@ -342,7 +342,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         lensAlias: String,
         sharedWith: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLensShareOutput {
         let input = CreateLensShareInput(
             clientRequestToken: clientRequestToken, 
@@ -355,7 +355,7 @@ public struct WellArchitected: AWSService {
     /// Create a new lens version. A lens can have up to 100 versions. Use this operation to publish a new lens version after you have imported a lens. The LensAlias is used to identify the lens to be published. The owner of a lens can share the lens with other Amazon Web Services accounts and users in the same Amazon Web Services Region. Only the owner of a lens can delete it.
     @Sendable
     @inlinable
-    public func createLensVersion(_ input: CreateLensVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLensVersionOutput {
+    public func createLensVersion(_ input: CreateLensVersionInput, logger: Logger = .current) async throws -> CreateLensVersionOutput {
         try await self.client.execute(
             operation: "CreateLensVersion", 
             path: "/lenses/{LensAlias}/versions", 
@@ -379,7 +379,7 @@ public struct WellArchitected: AWSService {
         isMajorVersion: Bool? = nil,
         lensAlias: String,
         lensVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLensVersionOutput {
         let input = CreateLensVersionInput(
             clientRequestToken: clientRequestToken, 
@@ -393,7 +393,7 @@ public struct WellArchitected: AWSService {
     /// Create a milestone for an existing workload.
     @Sendable
     @inlinable
-    public func createMilestone(_ input: CreateMilestoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMilestoneOutput {
+    public func createMilestone(_ input: CreateMilestoneInput, logger: Logger = .current) async throws -> CreateMilestoneOutput {
         try await self.client.execute(
             operation: "CreateMilestone", 
             path: "/workloads/{WorkloadId}/milestones", 
@@ -415,7 +415,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         milestoneName: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMilestoneOutput {
         let input = CreateMilestoneInput(
             clientRequestToken: clientRequestToken, 
@@ -428,7 +428,7 @@ public struct WellArchitected: AWSService {
     /// Create a profile.
     @Sendable
     @inlinable
-    public func createProfile(_ input: CreateProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileOutput {
+    public func createProfile(_ input: CreateProfileInput, logger: Logger = .current) async throws -> CreateProfileOutput {
         try await self.client.execute(
             operation: "CreateProfile", 
             path: "/profiles", 
@@ -454,7 +454,7 @@ public struct WellArchitected: AWSService {
         profileName: String? = nil,
         profileQuestions: [ProfileQuestionUpdate]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileOutput {
         let input = CreateProfileInput(
             clientRequestToken: clientRequestToken, 
@@ -469,7 +469,7 @@ public struct WellArchitected: AWSService {
     /// Create a profile share.
     @Sendable
     @inlinable
-    public func createProfileShare(_ input: CreateProfileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileShareOutput {
+    public func createProfileShare(_ input: CreateProfileShareInput, logger: Logger = .current) async throws -> CreateProfileShareOutput {
         try await self.client.execute(
             operation: "CreateProfileShare", 
             path: "/profiles/{ProfileArn}/shares", 
@@ -491,7 +491,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         profileArn: String,
         sharedWith: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileShareOutput {
         let input = CreateProfileShareInput(
             clientRequestToken: clientRequestToken, 
@@ -504,7 +504,7 @@ public struct WellArchitected: AWSService {
     /// Create a review template.   Disclaimer  Do not include or gather personal identifiable information (PII) of end users or other identifiable individuals in or via your review templates. If your review template or those shared with you and used in your account do include or collect PII you are responsible for: ensuring that the included PII is processed in accordance with applicable law, providing adequate privacy notices, and obtaining necessary consents for processing such data.
     @Sendable
     @inlinable
-    public func createReviewTemplate(_ input: CreateReviewTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReviewTemplateOutput {
+    public func createReviewTemplate(_ input: CreateReviewTemplateInput, logger: Logger = .current) async throws -> CreateReviewTemplateOutput {
         try await self.client.execute(
             operation: "CreateReviewTemplate", 
             path: "/reviewTemplates", 
@@ -532,7 +532,7 @@ public struct WellArchitected: AWSService {
         notes: String? = nil,
         tags: [String: String]? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReviewTemplateOutput {
         let input = CreateReviewTemplateInput(
             clientRequestToken: clientRequestToken, 
@@ -548,7 +548,7 @@ public struct WellArchitected: AWSService {
     /// Create a review template share. The owner of a review template can share it with other Amazon Web Services accounts, users, an organization, and organizational units (OUs) in the same Amazon Web Services Region.   Shared access to a review template is not removed until the review template share invitation is deleted. If you share a review template with an organization or OU, all accounts in the organization or OU are granted access to the review template.   Disclaimer  By sharing your review template with other Amazon Web Services accounts, you acknowledge that Amazon Web Services will make your review template available to those other accounts.
     @Sendable
     @inlinable
-    public func createTemplateShare(_ input: CreateTemplateShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateShareOutput {
+    public func createTemplateShare(_ input: CreateTemplateShareInput, logger: Logger = .current) async throws -> CreateTemplateShareOutput {
         try await self.client.execute(
             operation: "CreateTemplateShare", 
             path: "/templates/shares/{TemplateArn}", 
@@ -570,7 +570,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         sharedWith: String? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateShareOutput {
         let input = CreateTemplateShareInput(
             clientRequestToken: clientRequestToken, 
@@ -583,7 +583,7 @@ public struct WellArchitected: AWSService {
     /// Create a new workload. The owner of a workload can share the workload with other Amazon Web Services accounts, users, an organization, and organizational units (OUs) in the same Amazon Web Services Region. Only the owner of a workload can delete it. For more information, see Defining a Workload in the Well-Architected Tool User Guide.  Either AwsRegions, NonAwsRegions, or both must be specified when creating a workload. You also must specify ReviewOwner, even though the parameter is listed as not being required in the following section.   When creating a workload using a review template, you must have the following IAM permissions:    wellarchitected:GetReviewTemplate     wellarchitected:GetReviewTemplateAnswer     wellarchitected:ListReviewTemplateAnswers     wellarchitected:GetReviewTemplateLensReview
     @Sendable
     @inlinable
-    public func createWorkload(_ input: CreateWorkloadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadOutput {
+    public func createWorkload(_ input: CreateWorkloadInput, logger: Logger = .current) async throws -> CreateWorkloadOutput {
         try await self.client.execute(
             operation: "CreateWorkload", 
             path: "/workloads", 
@@ -639,7 +639,7 @@ public struct WellArchitected: AWSService {
         reviewTemplateArns: [String]? = nil,
         tags: [String: String]? = nil,
         workloadName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkloadOutput {
         let input = CreateWorkloadInput(
             accountIds: accountIds, 
@@ -669,7 +669,7 @@ public struct WellArchitected: AWSService {
     /// Create a workload share. The owner of a workload can share it with other Amazon Web Services accounts and users in the same Amazon Web Services Region. Shared access to a workload is not removed until the workload invitation is deleted. If you share a workload with an organization or OU, all accounts in the organization or OU are granted access to the workload. For more information, see Sharing a workload in the Well-Architected Tool User Guide.
     @Sendable
     @inlinable
-    public func createWorkloadShare(_ input: CreateWorkloadShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadShareOutput {
+    public func createWorkloadShare(_ input: CreateWorkloadShareInput, logger: Logger = .current) async throws -> CreateWorkloadShareOutput {
         try await self.client.execute(
             operation: "CreateWorkloadShare", 
             path: "/workloads/{WorkloadId}/shares", 
@@ -693,7 +693,7 @@ public struct WellArchitected: AWSService {
         permissionType: PermissionType? = nil,
         sharedWith: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkloadShareOutput {
         let input = CreateWorkloadShareInput(
             clientRequestToken: clientRequestToken, 
@@ -707,7 +707,7 @@ public struct WellArchitected: AWSService {
     /// Deletes a context associated with a profile.
     @Sendable
     @inlinable
-    public func deleteAgentContext(_ input: DeleteAgentContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentContextResponse {
+    public func deleteAgentContext(_ input: DeleteAgentContextRequest, logger: Logger = .current) async throws -> DeleteAgentContextResponse {
         try await self.client.execute(
             operation: "DeleteAgentContext", 
             path: "/api/v1/agent-profiles/{profileArn}/contexts/{id}", 
@@ -727,7 +727,7 @@ public struct WellArchitected: AWSService {
     public func deleteAgentContext(
         id: String,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentContextResponse {
         let input = DeleteAgentContextRequest(
             id: id, 
@@ -739,7 +739,7 @@ public struct WellArchitected: AWSService {
     /// Deletes an optimization goal from a profile.
     @Sendable
     @inlinable
-    public func deleteAgentGoal(_ input: DeleteAgentGoalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentGoalResponse {
+    public func deleteAgentGoal(_ input: DeleteAgentGoalRequest, logger: Logger = .current) async throws -> DeleteAgentGoalResponse {
         try await self.client.execute(
             operation: "DeleteAgentGoal", 
             path: "/api/v1/agent-profiles/{profileArn}/goals/{id}", 
@@ -759,7 +759,7 @@ public struct WellArchitected: AWSService {
     public func deleteAgentGoal(
         id: String,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentGoalResponse {
         let input = DeleteAgentGoalRequest(
             id: id, 
@@ -771,7 +771,7 @@ public struct WellArchitected: AWSService {
     /// Deletes an optimization profile and its associated configuration. This action cannot be undone.
     @Sendable
     @inlinable
-    public func deleteAgentProfile(_ input: DeleteAgentProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentProfileResponse {
+    public func deleteAgentProfile(_ input: DeleteAgentProfileRequest, logger: Logger = .current) async throws -> DeleteAgentProfileResponse {
         try await self.client.execute(
             operation: "DeleteAgentProfile", 
             path: "/api/v1/agent-profiles/{profileArn}", 
@@ -789,7 +789,7 @@ public struct WellArchitected: AWSService {
     @inlinable
     public func deleteAgentProfile(
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentProfileResponse {
         let input = DeleteAgentProfileRequest(
             profileArn: profileArn
@@ -800,7 +800,7 @@ public struct WellArchitected: AWSService {
     /// Delete an existing lens. Only the owner of a lens can delete it. After the lens is deleted, Amazon Web Services accounts and users that you shared the lens with can continue to use it, but they will no longer be able to apply it to new workloads.    Disclaimer  By sharing your custom lenses with other Amazon Web Services accounts, you acknowledge that Amazon Web Services will make your custom lenses available to those other accounts. Those other accounts may continue to access and use your shared custom lenses even if you delete the custom lenses from your own Amazon Web Services account or terminate your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteLens(_ input: DeleteLensInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLens(_ input: DeleteLensInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLens", 
             path: "/lenses/{LensAlias}", 
@@ -822,7 +822,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         lensAlias: String,
         lensStatus: LensStatusType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLensInput(
             clientRequestToken: clientRequestToken, 
@@ -835,7 +835,7 @@ public struct WellArchitected: AWSService {
     /// Delete a lens share. After the lens share is deleted, Amazon Web Services accounts, users, organizations, and organizational units (OUs) that you shared the lens with can continue to use it, but they will no longer be able to apply it to new workloads.   Disclaimer  By sharing your custom lenses with other Amazon Web Services accounts, you acknowledge that Amazon Web Services will make your custom lenses available to those other accounts. Those other accounts may continue to access and use your shared custom lenses even if you delete the custom lenses from your own Amazon Web Services account or terminate your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteLensShare(_ input: DeleteLensShareInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLensShare(_ input: DeleteLensShareInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLensShare", 
             path: "/lenses/{LensAlias}/shares/{ShareId}", 
@@ -857,7 +857,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         lensAlias: String,
         shareId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLensShareInput(
             clientRequestToken: clientRequestToken, 
@@ -870,7 +870,7 @@ public struct WellArchitected: AWSService {
     /// Delete a profile.   Disclaimer  By sharing your profile with other Amazon Web Services accounts, you acknowledge that Amazon Web Services will make your profile available to those other accounts. Those other accounts may continue to access and use your shared profile even if you delete the profile from your own Amazon Web Services account or terminate your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteProfile(_ input: DeleteProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProfile(_ input: DeleteProfileInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProfile", 
             path: "/profiles/{ProfileArn}", 
@@ -890,7 +890,7 @@ public struct WellArchitected: AWSService {
     public func deleteProfile(
         clientRequestToken: String? = nil,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProfileInput(
             clientRequestToken: clientRequestToken, 
@@ -902,7 +902,7 @@ public struct WellArchitected: AWSService {
     /// Delete a profile share.
     @Sendable
     @inlinable
-    public func deleteProfileShare(_ input: DeleteProfileShareInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProfileShare(_ input: DeleteProfileShareInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProfileShare", 
             path: "/profiles/{ProfileArn}/shares/{ShareId}", 
@@ -924,7 +924,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         profileArn: String,
         shareId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProfileShareInput(
             clientRequestToken: clientRequestToken, 
@@ -937,7 +937,7 @@ public struct WellArchitected: AWSService {
     /// Delete a review template. Only the owner of a review template can delete it. After the review template is deleted, Amazon Web Services accounts, users, organizations, and organizational units (OUs) that you shared the review template with will no longer be able to apply it to new workloads.
     @Sendable
     @inlinable
-    public func deleteReviewTemplate(_ input: DeleteReviewTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteReviewTemplate(_ input: DeleteReviewTemplateInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteReviewTemplate", 
             path: "/reviewTemplates/{TemplateArn}", 
@@ -957,7 +957,7 @@ public struct WellArchitected: AWSService {
     public func deleteReviewTemplate(
         clientRequestToken: String? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteReviewTemplateInput(
             clientRequestToken: clientRequestToken, 
@@ -969,7 +969,7 @@ public struct WellArchitected: AWSService {
     /// Delete a review template share. After the review template share is deleted, Amazon Web Services accounts, users, organizations, and organizational units (OUs) that you shared the review template with will no longer be able to apply it to new workloads.
     @Sendable
     @inlinable
-    public func deleteTemplateShare(_ input: DeleteTemplateShareInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTemplateShare(_ input: DeleteTemplateShareInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTemplateShare", 
             path: "/templates/shares/{TemplateArn}/{ShareId}", 
@@ -991,7 +991,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         shareId: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTemplateShareInput(
             clientRequestToken: clientRequestToken, 
@@ -1004,7 +1004,7 @@ public struct WellArchitected: AWSService {
     /// Delete an existing workload.
     @Sendable
     @inlinable
-    public func deleteWorkload(_ input: DeleteWorkloadInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkload(_ input: DeleteWorkloadInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkload", 
             path: "/workloads/{WorkloadId}", 
@@ -1024,7 +1024,7 @@ public struct WellArchitected: AWSService {
     public func deleteWorkload(
         clientRequestToken: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkloadInput(
             clientRequestToken: clientRequestToken, 
@@ -1036,7 +1036,7 @@ public struct WellArchitected: AWSService {
     /// Delete a workload share.
     @Sendable
     @inlinable
-    public func deleteWorkloadShare(_ input: DeleteWorkloadShareInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkloadShare(_ input: DeleteWorkloadShareInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkloadShare", 
             path: "/workloads/{WorkloadId}/shares/{ShareId}", 
@@ -1058,7 +1058,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         shareId: String,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkloadShareInput(
             clientRequestToken: clientRequestToken, 
@@ -1071,7 +1071,7 @@ public struct WellArchitected: AWSService {
     /// Disassociate a lens from a workload. Up to 10 lenses can be disassociated from a workload in a single API operation.  The Amazon Web Services Well-Architected Framework lens (wellarchitected) cannot be removed from a workload.
     @Sendable
     @inlinable
-    public func disassociateLenses(_ input: DisassociateLensesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateLenses(_ input: DisassociateLensesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateLenses", 
             path: "/workloads/{WorkloadId}/disassociateLenses", 
@@ -1091,7 +1091,7 @@ public struct WellArchitected: AWSService {
     public func disassociateLenses(
         lensAliases: [String]? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateLensesInput(
             lensAliases: lensAliases, 
@@ -1103,7 +1103,7 @@ public struct WellArchitected: AWSService {
     /// Disassociate a profile from a workload.
     @Sendable
     @inlinable
-    public func disassociateProfiles(_ input: DisassociateProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateProfiles(_ input: DisassociateProfilesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateProfiles", 
             path: "/workloads/{WorkloadId}/disassociateProfiles", 
@@ -1123,7 +1123,7 @@ public struct WellArchitected: AWSService {
     public func disassociateProfiles(
         profileArns: [String]? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateProfilesInput(
             profileArns: profileArns, 
@@ -1135,7 +1135,7 @@ public struct WellArchitected: AWSService {
     /// Export an existing lens. Only the owner of a lens can export it. Lenses provided by Amazon Web Services (Amazon Web Services Official Content) cannot be exported. Lenses are defined in JSON. For more information, see JSON format specification in the Well-Architected Tool User Guide.   Disclaimer  Do not include or gather personal identifiable information (PII) of end users or other identifiable individuals in or via your custom lenses. If your custom lens or those shared with you and used in your account do include or collect PII you are responsible for: ensuring that the included PII is processed in accordance with applicable law, providing adequate privacy notices, and obtaining necessary consents for processing such data.
     @Sendable
     @inlinable
-    public func exportLens(_ input: ExportLensInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportLensOutput {
+    public func exportLens(_ input: ExportLensInput, logger: Logger = .current) async throws -> ExportLensOutput {
         try await self.client.execute(
             operation: "ExportLens", 
             path: "/lenses/{LensAlias}/export", 
@@ -1155,7 +1155,7 @@ public struct WellArchitected: AWSService {
     public func exportLens(
         lensAlias: String,
         lensVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportLensOutput {
         let input = ExportLensInput(
             lensAlias: lensAlias, 
@@ -1167,7 +1167,7 @@ public struct WellArchitected: AWSService {
     /// Retrieves detailed information about a specific context associated with a profile.
     @Sendable
     @inlinable
-    public func getAgentContext(_ input: GetAgentContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentContextResponse {
+    public func getAgentContext(_ input: GetAgentContextRequest, logger: Logger = .current) async throws -> GetAgentContextResponse {
         try await self.client.execute(
             operation: "GetAgentContext", 
             path: "/api/v1/agent-profiles/{profileArn}/contexts/{id}", 
@@ -1187,7 +1187,7 @@ public struct WellArchitected: AWSService {
     public func getAgentContext(
         id: String,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentContextResponse {
         let input = GetAgentContextRequest(
             id: id, 
@@ -1199,7 +1199,7 @@ public struct WellArchitected: AWSService {
     /// Retrieves detailed information about a specific optimization goal.
     @Sendable
     @inlinable
-    public func getAgentGoal(_ input: GetAgentGoalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentGoalResponse {
+    public func getAgentGoal(_ input: GetAgentGoalRequest, logger: Logger = .current) async throws -> GetAgentGoalResponse {
         try await self.client.execute(
             operation: "GetAgentGoal", 
             path: "/api/v1/agent-profiles/{profileArn}/goals/{id}", 
@@ -1219,7 +1219,7 @@ public struct WellArchitected: AWSService {
     public func getAgentGoal(
         id: String,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentGoalResponse {
         let input = GetAgentGoalRequest(
             id: id, 
@@ -1231,7 +1231,7 @@ public struct WellArchitected: AWSService {
     /// Retrieves detailed information about an optimization profile, including its configuration and metadata.
     @Sendable
     @inlinable
-    public func getAgentProfile(_ input: GetAgentProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentProfileResponse {
+    public func getAgentProfile(_ input: GetAgentProfileRequest, logger: Logger = .current) async throws -> GetAgentProfileResponse {
         try await self.client.execute(
             operation: "GetAgentProfile", 
             path: "/api/v1/agent-profiles/{profileArn}", 
@@ -1249,7 +1249,7 @@ public struct WellArchitected: AWSService {
     @inlinable
     public func getAgentProfile(
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentProfileResponse {
         let input = GetAgentProfileRequest(
             profileArn: profileArn
@@ -1260,7 +1260,7 @@ public struct WellArchitected: AWSService {
     /// Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance.
     @Sendable
     @inlinable
-    public func getAgentRecommendation(_ input: GetAgentRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRecommendationResponse {
+    public func getAgentRecommendation(_ input: GetAgentRecommendationRequest, logger: Logger = .current) async throws -> GetAgentRecommendationResponse {
         try await self.client.execute(
             operation: "GetAgentRecommendation", 
             path: "/api/v1/agent-recommendations/{recommendationArn}", 
@@ -1280,7 +1280,7 @@ public struct WellArchitected: AWSService {
     public func getAgentRecommendation(
         recommendationArn: String,
         remediationType: RemediationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentRecommendationResponse {
         let input = GetAgentRecommendationRequest(
             recommendationArn: recommendationArn, 
@@ -1292,7 +1292,7 @@ public struct WellArchitected: AWSService {
     /// Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS.
     @Sendable
     @inlinable
-    public func getAgentRecommendationGeneration(_ input: GetAgentRecommendationGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRecommendationGenerationResponse {
+    public func getAgentRecommendationGeneration(_ input: GetAgentRecommendationGenerationRequest, logger: Logger = .current) async throws -> GetAgentRecommendationGenerationResponse {
         try await self.client.execute(
             operation: "GetAgentRecommendationGeneration", 
             path: "/api/v1/agent-profiles/{profileArn}/generations/{generationId}", 
@@ -1312,7 +1312,7 @@ public struct WellArchitected: AWSService {
     public func getAgentRecommendationGeneration(
         generationId: String,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentRecommendationGenerationResponse {
         let input = GetAgentRecommendationGenerationRequest(
             generationId: generationId, 
@@ -1324,7 +1324,7 @@ public struct WellArchitected: AWSService {
     /// Get the answer to a specific question in a workload review.
     @Sendable
     @inlinable
-    public func getAnswer(_ input: GetAnswerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnswerOutput {
+    public func getAnswer(_ input: GetAnswerInput, logger: Logger = .current) async throws -> GetAnswerOutput {
         try await self.client.execute(
             operation: "GetAnswer", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}", 
@@ -1348,7 +1348,7 @@ public struct WellArchitected: AWSService {
         milestoneNumber: Int? = nil,
         questionId: String,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnswerOutput {
         let input = GetAnswerInput(
             lensAlias: lensAlias, 
@@ -1362,7 +1362,7 @@ public struct WellArchitected: AWSService {
     /// Get a consolidated report of your workloads. You can optionally choose to include workloads that have been shared with you.
     @Sendable
     @inlinable
-    public func getConsolidatedReport(_ input: GetConsolidatedReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConsolidatedReportOutput {
+    public func getConsolidatedReport(_ input: GetConsolidatedReportInput, logger: Logger = .current) async throws -> GetConsolidatedReportOutput {
         try await self.client.execute(
             operation: "GetConsolidatedReport", 
             path: "/consolidatedReport", 
@@ -1386,7 +1386,7 @@ public struct WellArchitected: AWSService {
         includeSharedResources: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConsolidatedReportOutput {
         let input = GetConsolidatedReportInput(
             format: format, 
@@ -1400,7 +1400,7 @@ public struct WellArchitected: AWSService {
     /// Global settings for all workloads.
     @Sendable
     @inlinable
-    public func getGlobalSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlobalSettingsOutput {
+    public func getGlobalSettings(logger: Logger = .current) async throws -> GetGlobalSettingsOutput {
         try await self.client.execute(
             operation: "GetGlobalSettings", 
             path: "/global-settings", 
@@ -1413,7 +1413,7 @@ public struct WellArchitected: AWSService {
     /// Get an existing lens.
     @Sendable
     @inlinable
-    public func getLens(_ input: GetLensInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLensOutput {
+    public func getLens(_ input: GetLensInput, logger: Logger = .current) async throws -> GetLensOutput {
         try await self.client.execute(
             operation: "GetLens", 
             path: "/lenses/{LensAlias}", 
@@ -1433,7 +1433,7 @@ public struct WellArchitected: AWSService {
     public func getLens(
         lensAlias: String,
         lensVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLensOutput {
         let input = GetLensInput(
             lensAlias: lensAlias, 
@@ -1445,7 +1445,7 @@ public struct WellArchitected: AWSService {
     /// Get lens review.
     @Sendable
     @inlinable
-    public func getLensReview(_ input: GetLensReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLensReviewOutput {
+    public func getLensReview(_ input: GetLensReviewInput, logger: Logger = .current) async throws -> GetLensReviewOutput {
         try await self.client.execute(
             operation: "GetLensReview", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}", 
@@ -1467,7 +1467,7 @@ public struct WellArchitected: AWSService {
         lensAlias: String,
         milestoneNumber: Int? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLensReviewOutput {
         let input = GetLensReviewInput(
             lensAlias: lensAlias, 
@@ -1480,7 +1480,7 @@ public struct WellArchitected: AWSService {
     /// Get lens review report.
     @Sendable
     @inlinable
-    public func getLensReviewReport(_ input: GetLensReviewReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLensReviewReportOutput {
+    public func getLensReviewReport(_ input: GetLensReviewReportInput, logger: Logger = .current) async throws -> GetLensReviewReportOutput {
         try await self.client.execute(
             operation: "GetLensReviewReport", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}/report", 
@@ -1502,7 +1502,7 @@ public struct WellArchitected: AWSService {
         lensAlias: String,
         milestoneNumber: Int? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLensReviewReportOutput {
         let input = GetLensReviewReportInput(
             lensAlias: lensAlias, 
@@ -1515,7 +1515,7 @@ public struct WellArchitected: AWSService {
     /// Get lens version differences.
     @Sendable
     @inlinable
-    public func getLensVersionDifference(_ input: GetLensVersionDifferenceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLensVersionDifferenceOutput {
+    public func getLensVersionDifference(_ input: GetLensVersionDifferenceInput, logger: Logger = .current) async throws -> GetLensVersionDifferenceOutput {
         try await self.client.execute(
             operation: "GetLensVersionDifference", 
             path: "/lenses/{LensAlias}/versionDifference", 
@@ -1537,7 +1537,7 @@ public struct WellArchitected: AWSService {
         baseLensVersion: String? = nil,
         lensAlias: String,
         targetLensVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLensVersionDifferenceOutput {
         let input = GetLensVersionDifferenceInput(
             baseLensVersion: baseLensVersion, 
@@ -1550,7 +1550,7 @@ public struct WellArchitected: AWSService {
     /// Get a milestone for an existing workload.
     @Sendable
     @inlinable
-    public func getMilestone(_ input: GetMilestoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMilestoneOutput {
+    public func getMilestone(_ input: GetMilestoneInput, logger: Logger = .current) async throws -> GetMilestoneOutput {
         try await self.client.execute(
             operation: "GetMilestone", 
             path: "/workloads/{WorkloadId}/milestones/{MilestoneNumber}", 
@@ -1570,7 +1570,7 @@ public struct WellArchitected: AWSService {
     public func getMilestone(
         milestoneNumber: Int,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMilestoneOutput {
         let input = GetMilestoneInput(
             milestoneNumber: milestoneNumber, 
@@ -1582,7 +1582,7 @@ public struct WellArchitected: AWSService {
     /// Get profile information.
     @Sendable
     @inlinable
-    public func getProfile(_ input: GetProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileOutput {
+    public func getProfile(_ input: GetProfileInput, logger: Logger = .current) async throws -> GetProfileOutput {
         try await self.client.execute(
             operation: "GetProfile", 
             path: "/profiles/{ProfileArn}", 
@@ -1602,7 +1602,7 @@ public struct WellArchitected: AWSService {
     public func getProfile(
         profileArn: String,
         profileVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileOutput {
         let input = GetProfileInput(
             profileArn: profileArn, 
@@ -1614,7 +1614,7 @@ public struct WellArchitected: AWSService {
     /// Get profile template.
     @Sendable
     @inlinable
-    public func getProfileTemplate(logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileTemplateOutput {
+    public func getProfileTemplate(logger: Logger = .current) async throws -> GetProfileTemplateOutput {
         try await self.client.execute(
             operation: "GetProfileTemplate", 
             path: "/profileTemplate", 
@@ -1627,7 +1627,7 @@ public struct WellArchitected: AWSService {
     /// Get review template.
     @Sendable
     @inlinable
-    public func getReviewTemplate(_ input: GetReviewTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReviewTemplateOutput {
+    public func getReviewTemplate(_ input: GetReviewTemplateInput, logger: Logger = .current) async throws -> GetReviewTemplateOutput {
         try await self.client.execute(
             operation: "GetReviewTemplate", 
             path: "/reviewTemplates/{TemplateArn}", 
@@ -1645,7 +1645,7 @@ public struct WellArchitected: AWSService {
     @inlinable
     public func getReviewTemplate(
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReviewTemplateOutput {
         let input = GetReviewTemplateInput(
             templateArn: templateArn
@@ -1656,7 +1656,7 @@ public struct WellArchitected: AWSService {
     /// Get review template answer.
     @Sendable
     @inlinable
-    public func getReviewTemplateAnswer(_ input: GetReviewTemplateAnswerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReviewTemplateAnswerOutput {
+    public func getReviewTemplateAnswer(_ input: GetReviewTemplateAnswerInput, logger: Logger = .current) async throws -> GetReviewTemplateAnswerOutput {
         try await self.client.execute(
             operation: "GetReviewTemplateAnswer", 
             path: "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}", 
@@ -1678,7 +1678,7 @@ public struct WellArchitected: AWSService {
         lensAlias: String,
         questionId: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReviewTemplateAnswerOutput {
         let input = GetReviewTemplateAnswerInput(
             lensAlias: lensAlias, 
@@ -1691,7 +1691,7 @@ public struct WellArchitected: AWSService {
     /// Get a lens review associated with a review template.
     @Sendable
     @inlinable
-    public func getReviewTemplateLensReview(_ input: GetReviewTemplateLensReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReviewTemplateLensReviewOutput {
+    public func getReviewTemplateLensReview(_ input: GetReviewTemplateLensReviewInput, logger: Logger = .current) async throws -> GetReviewTemplateLensReviewOutput {
         try await self.client.execute(
             operation: "GetReviewTemplateLensReview", 
             path: "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}", 
@@ -1711,7 +1711,7 @@ public struct WellArchitected: AWSService {
     public func getReviewTemplateLensReview(
         lensAlias: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReviewTemplateLensReviewOutput {
         let input = GetReviewTemplateLensReviewInput(
             lensAlias: lensAlias, 
@@ -1723,7 +1723,7 @@ public struct WellArchitected: AWSService {
     /// Get an existing workload.
     @Sendable
     @inlinable
-    public func getWorkload(_ input: GetWorkloadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadOutput {
+    public func getWorkload(_ input: GetWorkloadInput, logger: Logger = .current) async throws -> GetWorkloadOutput {
         try await self.client.execute(
             operation: "GetWorkload", 
             path: "/workloads/{WorkloadId}", 
@@ -1741,7 +1741,7 @@ public struct WellArchitected: AWSService {
     @inlinable
     public func getWorkload(
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkloadOutput {
         let input = GetWorkloadInput(
             workloadId: workloadId
@@ -1752,7 +1752,7 @@ public struct WellArchitected: AWSService {
     /// Import a new custom lens or update an existing custom lens. To update an existing custom lens, specify its ARN as the LensAlias. If no ARN is specified, a new custom lens is created. The new or updated lens will have a status of DRAFT. The lens cannot be applied to workloads or shared with other Amazon Web Services accounts until it's published with CreateLensVersion. Lenses are defined in JSON. For more information, see JSON format specification in the Well-Architected Tool User Guide. A custom lens cannot exceed 500 KB in size.   Disclaimer  Do not include or gather personal identifiable information (PII) of end users or other identifiable individuals in or via your custom lenses. If your custom lens or those shared with you and used in your account do include or collect PII you are responsible for: ensuring that the included PII is processed in accordance with applicable law, providing adequate privacy notices, and obtaining necessary consents for processing such data.
     @Sendable
     @inlinable
-    public func importLens(_ input: ImportLensInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportLensOutput {
+    public func importLens(_ input: ImportLensInput, logger: Logger = .current) async throws -> ImportLensOutput {
         try await self.client.execute(
             operation: "ImportLens", 
             path: "/importLens", 
@@ -1776,7 +1776,7 @@ public struct WellArchitected: AWSService {
         jsonString: String? = nil,
         lensAlias: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportLensOutput {
         let input = ImportLensInput(
             clientRequestToken: clientRequestToken, 
@@ -1790,7 +1790,7 @@ public struct WellArchitected: AWSService {
     /// Lists contexts associated with a profile.
     @Sendable
     @inlinable
-    public func listAgentContexts(_ input: ListAgentContextsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentContextsResponse {
+    public func listAgentContexts(_ input: ListAgentContextsRequest, logger: Logger = .current) async throws -> ListAgentContextsResponse {
         try await self.client.execute(
             operation: "ListAgentContexts", 
             path: "/api/v1/agent-profiles/{profileArn}/contexts", 
@@ -1812,7 +1812,7 @@ public struct WellArchitected: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentContextsResponse {
         let input = ListAgentContextsRequest(
             maxResults: maxResults, 
@@ -1825,7 +1825,7 @@ public struct WellArchitected: AWSService {
     /// Lists optimization goals associated with a specified profile. Goals define specific targets and objectives for the optimization process.
     @Sendable
     @inlinable
-    public func listAgentGoals(_ input: ListAgentGoalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentGoalsResponse {
+    public func listAgentGoals(_ input: ListAgentGoalsRequest, logger: Logger = .current) async throws -> ListAgentGoalsResponse {
         try await self.client.execute(
             operation: "ListAgentGoals", 
             path: "/api/v1/agent-profiles/{profileArn}/goals", 
@@ -1847,7 +1847,7 @@ public struct WellArchitected: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentGoalsResponse {
         let input = ListAgentGoalsRequest(
             maxResults: maxResults, 
@@ -1860,7 +1860,7 @@ public struct WellArchitected: AWSService {
     /// Lists optimization profiles in your account. Profiles define the scope and configuration for generating optimization recommendations.
     @Sendable
     @inlinable
-    public func listAgentProfiles(_ input: ListAgentProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentProfilesResponse {
+    public func listAgentProfiles(_ input: ListAgentProfilesRequest, logger: Logger = .current) async throws -> ListAgentProfilesResponse {
         try await self.client.execute(
             operation: "ListAgentProfiles", 
             path: "/api/v1/agent-profiles", 
@@ -1880,7 +1880,7 @@ public struct WellArchitected: AWSService {
     public func listAgentProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentProfilesResponse {
         let input = ListAgentProfilesRequest(
             maxResults: maxResults, 
@@ -1892,7 +1892,7 @@ public struct WellArchitected: AWSService {
     /// Lists recommendation generation processes for a specified profile.
     @Sendable
     @inlinable
-    public func listAgentRecommendationGenerations(_ input: ListAgentRecommendationGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRecommendationGenerationsResponse {
+    public func listAgentRecommendationGenerations(_ input: ListAgentRecommendationGenerationsRequest, logger: Logger = .current) async throws -> ListAgentRecommendationGenerationsResponse {
         try await self.client.execute(
             operation: "ListAgentRecommendationGenerations", 
             path: "/api/v1/agent-profiles/{profileArn}/generations", 
@@ -1916,7 +1916,7 @@ public struct WellArchitected: AWSService {
         nextToken: String? = nil,
         profileArn: String,
         recommendationType: RecommendationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRecommendationGenerationsResponse {
         let input = ListAgentRecommendationGenerationsRequest(
             maxResults: maxResults, 
@@ -1930,7 +1930,7 @@ public struct WellArchitected: AWSService {
     /// Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities.
     @Sendable
     @inlinable
-    public func listAgentRecommendationItems(_ input: ListAgentRecommendationItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRecommendationItemsResponse {
+    public func listAgentRecommendationItems(_ input: ListAgentRecommendationItemsRequest, logger: Logger = .current) async throws -> ListAgentRecommendationItemsResponse {
         try await self.client.execute(
             operation: "ListAgentRecommendationItems", 
             path: "/api/v1/agent-recommendations/{recommendationArn}/items", 
@@ -1954,7 +1954,7 @@ public struct WellArchitected: AWSService {
         nextToken: String? = nil,
         recommendationArn: String,
         type: RecommendationItemType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRecommendationItemsResponse {
         let input = ListAgentRecommendationItemsRequest(
             maxResults: maxResults, 
@@ -1968,7 +1968,7 @@ public struct WellArchitected: AWSService {
     /// Lists active optimization recommendations for a specified profile with optional filtering by state.
     @Sendable
     @inlinable
-    public func listAgentRecommendations(_ input: ListAgentRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRecommendationsResponse {
+    public func listAgentRecommendations(_ input: ListAgentRecommendationsRequest, logger: Logger = .current) async throws -> ListAgentRecommendationsResponse {
         try await self.client.execute(
             operation: "ListAgentRecommendations", 
             path: "/api/v1/agent-profiles/{profileArn}/recommendations", 
@@ -1994,7 +1994,7 @@ public struct WellArchitected: AWSService {
         pillar: Pillar? = nil,
         profileArn: String,
         state: RecommendationState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRecommendationsResponse {
         let input = ListAgentRecommendationsRequest(
             maxResults: maxResults, 
@@ -2009,7 +2009,7 @@ public struct WellArchitected: AWSService {
     /// List of answers for a particular workload and lens.
     @Sendable
     @inlinable
-    public func listAnswers(_ input: ListAnswersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnswersOutput {
+    public func listAnswers(_ input: ListAnswersInput, logger: Logger = .current) async throws -> ListAnswersOutput {
         try await self.client.execute(
             operation: "ListAnswers", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers", 
@@ -2039,7 +2039,7 @@ public struct WellArchitected: AWSService {
         pillarId: String? = nil,
         questionPriority: QuestionPriority? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnswersOutput {
         let input = ListAnswersInput(
             lensAlias: lensAlias, 
@@ -2056,7 +2056,7 @@ public struct WellArchitected: AWSService {
     /// List of Trusted Advisor check details by account related to the workload.
     @Sendable
     @inlinable
-    public func listCheckDetails(_ input: ListCheckDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCheckDetailsOutput {
+    public func listCheckDetails(_ input: ListCheckDetailsInput, logger: Logger = .current) async throws -> ListCheckDetailsOutput {
         try await self.client.execute(
             operation: "ListCheckDetails", 
             path: "/workloads/{WorkloadId}/checks", 
@@ -2086,7 +2086,7 @@ public struct WellArchitected: AWSService {
         pillarId: String? = nil,
         questionId: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCheckDetailsOutput {
         let input = ListCheckDetailsInput(
             choiceId: choiceId, 
@@ -2103,7 +2103,7 @@ public struct WellArchitected: AWSService {
     /// List of Trusted Advisor checks summarized for all accounts related to the workload.
     @Sendable
     @inlinable
-    public func listCheckSummaries(_ input: ListCheckSummariesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCheckSummariesOutput {
+    public func listCheckSummaries(_ input: ListCheckSummariesInput, logger: Logger = .current) async throws -> ListCheckSummariesOutput {
         try await self.client.execute(
             operation: "ListCheckSummaries", 
             path: "/workloads/{WorkloadId}/checkSummaries", 
@@ -2133,7 +2133,7 @@ public struct WellArchitected: AWSService {
         pillarId: String? = nil,
         questionId: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCheckSummariesOutput {
         let input = ListCheckSummariesInput(
             choiceId: choiceId, 
@@ -2150,7 +2150,7 @@ public struct WellArchitected: AWSService {
     /// List the improvements of a particular lens review.
     @Sendable
     @inlinable
-    public func listLensReviewImprovements(_ input: ListLensReviewImprovementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLensReviewImprovementsOutput {
+    public func listLensReviewImprovements(_ input: ListLensReviewImprovementsInput, logger: Logger = .current) async throws -> ListLensReviewImprovementsOutput {
         try await self.client.execute(
             operation: "ListLensReviewImprovements", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}/improvements", 
@@ -2180,7 +2180,7 @@ public struct WellArchitected: AWSService {
         pillarId: String? = nil,
         questionPriority: QuestionPriority? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLensReviewImprovementsOutput {
         let input = ListLensReviewImprovementsInput(
             lensAlias: lensAlias, 
@@ -2197,7 +2197,7 @@ public struct WellArchitected: AWSService {
     /// List lens reviews for a particular workload.
     @Sendable
     @inlinable
-    public func listLensReviews(_ input: ListLensReviewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLensReviewsOutput {
+    public func listLensReviews(_ input: ListLensReviewsInput, logger: Logger = .current) async throws -> ListLensReviewsOutput {
         try await self.client.execute(
             operation: "ListLensReviews", 
             path: "/workloads/{WorkloadId}/lensReviews", 
@@ -2221,7 +2221,7 @@ public struct WellArchitected: AWSService {
         milestoneNumber: Int? = nil,
         nextToken: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLensReviewsOutput {
         let input = ListLensReviewsInput(
             maxResults: maxResults, 
@@ -2235,7 +2235,7 @@ public struct WellArchitected: AWSService {
     /// List the lens shares associated with the lens.
     @Sendable
     @inlinable
-    public func listLensShares(_ input: ListLensSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLensSharesOutput {
+    public func listLensShares(_ input: ListLensSharesInput, logger: Logger = .current) async throws -> ListLensSharesOutput {
         try await self.client.execute(
             operation: "ListLensShares", 
             path: "/lenses/{LensAlias}/shares", 
@@ -2261,7 +2261,7 @@ public struct WellArchitected: AWSService {
         nextToken: String? = nil,
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLensSharesOutput {
         let input = ListLensSharesInput(
             lensAlias: lensAlias, 
@@ -2276,7 +2276,7 @@ public struct WellArchitected: AWSService {
     /// List the available lenses.
     @Sendable
     @inlinable
-    public func listLenses(_ input: ListLensesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLensesOutput {
+    public func listLenses(_ input: ListLensesInput, logger: Logger = .current) async throws -> ListLensesOutput {
         try await self.client.execute(
             operation: "ListLenses", 
             path: "/lenses", 
@@ -2302,7 +2302,7 @@ public struct WellArchitected: AWSService {
         lensType: LensType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLensesOutput {
         let input = ListLensesInput(
             lensName: lensName, 
@@ -2317,7 +2317,7 @@ public struct WellArchitected: AWSService {
     /// List all milestones for an existing workload.
     @Sendable
     @inlinable
-    public func listMilestones(_ input: ListMilestonesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMilestonesOutput {
+    public func listMilestones(_ input: ListMilestonesInput, logger: Logger = .current) async throws -> ListMilestonesOutput {
         try await self.client.execute(
             operation: "ListMilestones", 
             path: "/workloads/{WorkloadId}/milestonesSummaries", 
@@ -2339,7 +2339,7 @@ public struct WellArchitected: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMilestonesOutput {
         let input = ListMilestonesInput(
             maxResults: maxResults, 
@@ -2352,7 +2352,7 @@ public struct WellArchitected: AWSService {
     /// List lens notifications.
     @Sendable
     @inlinable
-    public func listNotifications(_ input: ListNotificationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationsOutput {
+    public func listNotifications(_ input: ListNotificationsInput, logger: Logger = .current) async throws -> ListNotificationsOutput {
         try await self.client.execute(
             operation: "ListNotifications", 
             path: "/notifications", 
@@ -2376,7 +2376,7 @@ public struct WellArchitected: AWSService {
         nextToken: String? = nil,
         resourceArn: String? = nil,
         workloadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationsOutput {
         let input = ListNotificationsInput(
             maxResults: maxResults, 
@@ -2390,7 +2390,7 @@ public struct WellArchitected: AWSService {
     /// List profile notifications.
     @Sendable
     @inlinable
-    public func listProfileNotifications(_ input: ListProfileNotificationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileNotificationsOutput {
+    public func listProfileNotifications(_ input: ListProfileNotificationsInput, logger: Logger = .current) async throws -> ListProfileNotificationsOutput {
         try await self.client.execute(
             operation: "ListProfileNotifications", 
             path: "/profileNotifications", 
@@ -2412,7 +2412,7 @@ public struct WellArchitected: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workloadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileNotificationsOutput {
         let input = ListProfileNotificationsInput(
             maxResults: maxResults, 
@@ -2425,7 +2425,7 @@ public struct WellArchitected: AWSService {
     /// List profile shares.
     @Sendable
     @inlinable
-    public func listProfileShares(_ input: ListProfileSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileSharesOutput {
+    public func listProfileShares(_ input: ListProfileSharesInput, logger: Logger = .current) async throws -> ListProfileSharesOutput {
         try await self.client.execute(
             operation: "ListProfileShares", 
             path: "/profiles/{ProfileArn}/shares", 
@@ -2451,7 +2451,7 @@ public struct WellArchitected: AWSService {
         profileArn: String,
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileSharesOutput {
         let input = ListProfileSharesInput(
             maxResults: maxResults, 
@@ -2466,7 +2466,7 @@ public struct WellArchitected: AWSService {
     /// List profiles.
     @Sendable
     @inlinable
-    public func listProfiles(_ input: ListProfilesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfilesOutput {
+    public func listProfiles(_ input: ListProfilesInput, logger: Logger = .current) async throws -> ListProfilesOutput {
         try await self.client.execute(
             operation: "ListProfiles", 
             path: "/profileSummaries", 
@@ -2490,7 +2490,7 @@ public struct WellArchitected: AWSService {
         nextToken: String? = nil,
         profileNamePrefix: String? = nil,
         profileOwnerType: ProfileOwnerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfilesOutput {
         let input = ListProfilesInput(
             maxResults: maxResults, 
@@ -2504,7 +2504,7 @@ public struct WellArchitected: AWSService {
     /// List the answers of a review template.
     @Sendable
     @inlinable
-    public func listReviewTemplateAnswers(_ input: ListReviewTemplateAnswersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReviewTemplateAnswersOutput {
+    public func listReviewTemplateAnswers(_ input: ListReviewTemplateAnswersInput, logger: Logger = .current) async throws -> ListReviewTemplateAnswersOutput {
         try await self.client.execute(
             operation: "ListReviewTemplateAnswers", 
             path: "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers", 
@@ -2530,7 +2530,7 @@ public struct WellArchitected: AWSService {
         nextToken: String? = nil,
         pillarId: String? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReviewTemplateAnswersOutput {
         let input = ListReviewTemplateAnswersInput(
             lensAlias: lensAlias, 
@@ -2545,7 +2545,7 @@ public struct WellArchitected: AWSService {
     /// List review templates.
     @Sendable
     @inlinable
-    public func listReviewTemplates(_ input: ListReviewTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReviewTemplatesOutput {
+    public func listReviewTemplates(_ input: ListReviewTemplatesInput, logger: Logger = .current) async throws -> ListReviewTemplatesOutput {
         try await self.client.execute(
             operation: "ListReviewTemplates", 
             path: "/reviewTemplates", 
@@ -2565,7 +2565,7 @@ public struct WellArchitected: AWSService {
     public func listReviewTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReviewTemplatesOutput {
         let input = ListReviewTemplatesInput(
             maxResults: maxResults, 
@@ -2577,7 +2577,7 @@ public struct WellArchitected: AWSService {
     /// List the share invitations.  WorkloadNamePrefix, LensNamePrefix, ProfileNamePrefix, and TemplateNamePrefix are mutually exclusive. Use the parameter that matches your ShareResourceType.
     @Sendable
     @inlinable
-    public func listShareInvitations(_ input: ListShareInvitationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListShareInvitationsOutput {
+    public func listShareInvitations(_ input: ListShareInvitationsInput, logger: Logger = .current) async throws -> ListShareInvitationsOutput {
         try await self.client.execute(
             operation: "ListShareInvitations", 
             path: "/shareInvitations", 
@@ -2607,7 +2607,7 @@ public struct WellArchitected: AWSService {
         shareResourceType: ShareResourceType? = nil,
         templateNamePrefix: String? = nil,
         workloadNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListShareInvitationsOutput {
         let input = ListShareInvitationsInput(
             lensNamePrefix: lensNamePrefix, 
@@ -2624,7 +2624,7 @@ public struct WellArchitected: AWSService {
     /// List the tags for a resource.  The WorkloadArn parameter can be a workload ARN, a custom lens ARN, a profile ARN, or review template ARN.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{WorkloadArn}", 
@@ -2642,7 +2642,7 @@ public struct WellArchitected: AWSService {
     @inlinable
     public func listTagsForResource(
         workloadArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             workloadArn: workloadArn
@@ -2653,7 +2653,7 @@ public struct WellArchitected: AWSService {
     /// List review template shares.
     @Sendable
     @inlinable
-    public func listTemplateShares(_ input: ListTemplateSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateSharesOutput {
+    public func listTemplateShares(_ input: ListTemplateSharesInput, logger: Logger = .current) async throws -> ListTemplateSharesOutput {
         try await self.client.execute(
             operation: "ListTemplateShares", 
             path: "/templates/shares/{TemplateArn}", 
@@ -2679,7 +2679,7 @@ public struct WellArchitected: AWSService {
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateSharesOutput {
         let input = ListTemplateSharesInput(
             maxResults: maxResults, 
@@ -2694,7 +2694,7 @@ public struct WellArchitected: AWSService {
     /// List the workload shares associated with the workload.
     @Sendable
     @inlinable
-    public func listWorkloadShares(_ input: ListWorkloadSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadSharesOutput {
+    public func listWorkloadShares(_ input: ListWorkloadSharesInput, logger: Logger = .current) async throws -> ListWorkloadSharesOutput {
         try await self.client.execute(
             operation: "ListWorkloadShares", 
             path: "/workloads/{WorkloadId}/shares", 
@@ -2720,7 +2720,7 @@ public struct WellArchitected: AWSService {
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadSharesOutput {
         let input = ListWorkloadSharesInput(
             maxResults: maxResults, 
@@ -2735,7 +2735,7 @@ public struct WellArchitected: AWSService {
     /// Paginated list of workloads.
     @Sendable
     @inlinable
-    public func listWorkloads(_ input: ListWorkloadsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadsOutput {
+    public func listWorkloads(_ input: ListWorkloadsInput, logger: Logger = .current) async throws -> ListWorkloadsOutput {
         try await self.client.execute(
             operation: "ListWorkloads", 
             path: "/workloadsSummaries", 
@@ -2757,7 +2757,7 @@ public struct WellArchitected: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workloadNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadsOutput {
         let input = ListWorkloadsInput(
             maxResults: maxResults, 
@@ -2770,7 +2770,7 @@ public struct WellArchitected: AWSService {
     /// Submits user feedback on a recommendation to help improve future optimization suggestions and track implementation outcomes.
     @Sendable
     @inlinable
-    public func putAgentRecommendationFeedback(_ input: PutAgentRecommendationFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAgentRecommendationFeedbackResponse {
+    public func putAgentRecommendationFeedback(_ input: PutAgentRecommendationFeedbackRequest, logger: Logger = .current) async throws -> PutAgentRecommendationFeedbackResponse {
         try await self.client.execute(
             operation: "PutAgentRecommendationFeedback", 
             path: "/api/v1/agent-recommendations/{recommendationArn}/feedback", 
@@ -2794,7 +2794,7 @@ public struct WellArchitected: AWSService {
         feedbackCategory: FeedbackCategory? = nil,
         recommendationArn: String,
         type: RecommendationFeedbackType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAgentRecommendationFeedbackResponse {
         let input = PutAgentRecommendationFeedbackRequest(
             comments: comments, 
@@ -2808,7 +2808,7 @@ public struct WellArchitected: AWSService {
     /// Initiates a new recommendation generation process for the specified optimization profile. This asynchronous operation analyzes your Amazon Web Services resources and generates optimization recommendations based on the configured pillars and scope. Use GetAgentRecommendationGeneration to check status.
     @Sendable
     @inlinable
-    public func startAgentRecommendationGeneration(_ input: StartAgentRecommendationGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAgentRecommendationGenerationResponse {
+    public func startAgentRecommendationGeneration(_ input: StartAgentRecommendationGenerationRequest, logger: Logger = .current) async throws -> StartAgentRecommendationGenerationResponse {
         try await self.client.execute(
             operation: "StartAgentRecommendationGeneration", 
             path: "/api/v1/agent-profiles/{profileArn}/generations", 
@@ -2834,7 +2834,7 @@ public struct WellArchitected: AWSService {
         profileArn: String,
         scope: Scope,
         types: [RecommendationType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAgentRecommendationGenerationResponse {
         let input = StartAgentRecommendationGenerationRequest(
             additionalContext: additionalContext, 
@@ -2849,7 +2849,7 @@ public struct WellArchitected: AWSService {
     /// Adds one or more tags to the specified resource.  The WorkloadArn parameter can be a workload ARN, a custom lens ARN, a profile ARN, or review template ARN.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{WorkloadArn}", 
@@ -2869,7 +2869,7 @@ public struct WellArchitected: AWSService {
     public func tagResource(
         tags: [String: String]? = nil,
         workloadArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             tags: tags, 
@@ -2881,7 +2881,7 @@ public struct WellArchitected: AWSService {
     /// Deletes specified tags from a resource.  The WorkloadArn parameter can be a workload ARN, a custom lens ARN, a profile ARN, or review template ARN.  To specify multiple tags, use separate tagKeys parameters, for example:  DELETE /tags/WorkloadArn?tagKeys=key1&amp;tagKeys=key2
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{WorkloadArn}", 
@@ -2901,7 +2901,7 @@ public struct WellArchitected: AWSService {
     public func untagResource(
         tagKeys: [String]? = nil,
         workloadArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             tagKeys: tagKeys, 
@@ -2913,7 +2913,7 @@ public struct WellArchitected: AWSService {
     /// Updates an existing context associated with a profile.
     @Sendable
     @inlinable
-    public func updateAgentContext(_ input: UpdateAgentContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentContextResponse {
+    public func updateAgentContext(_ input: UpdateAgentContextRequest, logger: Logger = .current) async throws -> UpdateAgentContextResponse {
         try await self.client.execute(
             operation: "UpdateAgentContext", 
             path: "/api/v1/agent-profiles/{profileArn}/contexts/{id}", 
@@ -2939,7 +2939,7 @@ public struct WellArchitected: AWSService {
         id: String,
         profileArn: String,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentContextResponse {
         let input = UpdateAgentContextRequest(
             clientToken: clientToken, 
@@ -2954,7 +2954,7 @@ public struct WellArchitected: AWSService {
     /// Updates the pillars and title of an existing goal associated with a profile.
     @Sendable
     @inlinable
-    public func updateAgentGoal(_ input: UpdateAgentGoalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentGoalResponse {
+    public func updateAgentGoal(_ input: UpdateAgentGoalRequest, logger: Logger = .current) async throws -> UpdateAgentGoalResponse {
         try await self.client.execute(
             operation: "UpdateAgentGoal", 
             path: "/api/v1/agent-profiles/{profileArn}/goals/{id}", 
@@ -2982,7 +2982,7 @@ public struct WellArchitected: AWSService {
         pillars: [Pillar]? = nil,
         profileArn: String,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentGoalResponse {
         let input = UpdateAgentGoalRequest(
             clientToken: clientToken, 
@@ -2998,7 +2998,7 @@ public struct WellArchitected: AWSService {
     /// Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings.
     @Sendable
     @inlinable
-    public func updateAgentProfile(_ input: UpdateAgentProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentProfileResponse {
+    public func updateAgentProfile(_ input: UpdateAgentProfileRequest, logger: Logger = .current) async throws -> UpdateAgentProfileResponse {
         try await self.client.execute(
             operation: "UpdateAgentProfile", 
             path: "/api/v1/agent-profiles/{profileArn}", 
@@ -3032,7 +3032,7 @@ public struct WellArchitected: AWSService {
         executionRoleArn: String? = nil,
         pillars: [Pillar]? = nil,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentProfileResponse {
         let input = UpdateAgentProfileRequest(
             aggregationConfiguration: aggregationConfiguration, 
@@ -3051,7 +3051,7 @@ public struct WellArchitected: AWSService {
     /// Updates the status of a recommendation to track its progress through the implementation lifecycle.
     @Sendable
     @inlinable
-    public func updateAgentRecommendationStatus(_ input: UpdateAgentRecommendationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentRecommendationStatusResponse {
+    public func updateAgentRecommendationStatus(_ input: UpdateAgentRecommendationStatusRequest, logger: Logger = .current) async throws -> UpdateAgentRecommendationStatusResponse {
         try await self.client.execute(
             operation: "UpdateAgentRecommendationStatus", 
             path: "/api/v1/agent-recommendations/{recommendationArn}/status", 
@@ -3073,7 +3073,7 @@ public struct WellArchitected: AWSService {
         recommendationArn: String,
         status: RecommendationStatus,
         updateReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentRecommendationStatusResponse {
         let input = UpdateAgentRecommendationStatusRequest(
             recommendationArn: recommendationArn, 
@@ -3086,7 +3086,7 @@ public struct WellArchitected: AWSService {
     /// Update the answer to a specific question in a workload review.
     @Sendable
     @inlinable
-    public func updateAnswer(_ input: UpdateAnswerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnswerOutput {
+    public func updateAnswer(_ input: UpdateAnswerInput, logger: Logger = .current) async throws -> UpdateAnswerOutput {
         try await self.client.execute(
             operation: "UpdateAnswer", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}", 
@@ -3118,7 +3118,7 @@ public struct WellArchitected: AWSService {
         reason: AnswerReason? = nil,
         selectedChoices: [String]? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnswerOutput {
         let input = UpdateAnswerInput(
             choiceUpdates: choiceUpdates, 
@@ -3136,7 +3136,7 @@ public struct WellArchitected: AWSService {
     /// Update whether the Amazon Web Services account is opted into organization sharing and discovery integration features.
     @Sendable
     @inlinable
-    public func updateGlobalSettings(_ input: UpdateGlobalSettingsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateGlobalSettings(_ input: UpdateGlobalSettingsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateGlobalSettings", 
             path: "/global-settings", 
@@ -3158,7 +3158,7 @@ public struct WellArchitected: AWSService {
         discoveryIntegrationStatus: DiscoveryIntegrationStatus? = nil,
         jiraConfiguration: AccountJiraConfigurationInput? = nil,
         organizationSharingStatus: OrganizationSharingStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateGlobalSettingsInput(
             discoveryIntegrationStatus: discoveryIntegrationStatus, 
@@ -3171,7 +3171,7 @@ public struct WellArchitected: AWSService {
     /// Update integration features.
     @Sendable
     @inlinable
-    public func updateIntegration(_ input: UpdateIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateIntegration(_ input: UpdateIntegrationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateIntegration", 
             path: "/workloads/{WorkloadId}/updateIntegration", 
@@ -3193,7 +3193,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         integratingService: IntegratingService? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateIntegrationInput(
             clientRequestToken: clientRequestToken, 
@@ -3206,7 +3206,7 @@ public struct WellArchitected: AWSService {
     /// Update lens review for a particular workload.
     @Sendable
     @inlinable
-    public func updateLensReview(_ input: UpdateLensReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLensReviewOutput {
+    public func updateLensReview(_ input: UpdateLensReviewInput, logger: Logger = .current) async throws -> UpdateLensReviewOutput {
         try await self.client.execute(
             operation: "UpdateLensReview", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}", 
@@ -3232,7 +3232,7 @@ public struct WellArchitected: AWSService {
         lensNotes: String? = nil,
         pillarNotes: [String: String]? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLensReviewOutput {
         let input = UpdateLensReviewInput(
             jiraConfiguration: jiraConfiguration, 
@@ -3247,7 +3247,7 @@ public struct WellArchitected: AWSService {
     /// Update a profile.
     @Sendable
     @inlinable
-    public func updateProfile(_ input: UpdateProfileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileOutput {
+    public func updateProfile(_ input: UpdateProfileInput, logger: Logger = .current) async throws -> UpdateProfileOutput {
         try await self.client.execute(
             operation: "UpdateProfile", 
             path: "/profiles/{ProfileArn}", 
@@ -3269,7 +3269,7 @@ public struct WellArchitected: AWSService {
         profileArn: String,
         profileDescription: String? = nil,
         profileQuestions: [ProfileQuestionUpdate]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileOutput {
         let input = UpdateProfileInput(
             profileArn: profileArn, 
@@ -3282,7 +3282,7 @@ public struct WellArchitected: AWSService {
     /// Update a review template.
     @Sendable
     @inlinable
-    public func updateReviewTemplate(_ input: UpdateReviewTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReviewTemplateOutput {
+    public func updateReviewTemplate(_ input: UpdateReviewTemplateInput, logger: Logger = .current) async throws -> UpdateReviewTemplateOutput {
         try await self.client.execute(
             operation: "UpdateReviewTemplate", 
             path: "/reviewTemplates/{TemplateArn}", 
@@ -3310,7 +3310,7 @@ public struct WellArchitected: AWSService {
         notes: String? = nil,
         templateArn: String,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReviewTemplateOutput {
         let input = UpdateReviewTemplateInput(
             description: description, 
@@ -3326,7 +3326,7 @@ public struct WellArchitected: AWSService {
     /// Update a review template answer.
     @Sendable
     @inlinable
-    public func updateReviewTemplateAnswer(_ input: UpdateReviewTemplateAnswerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReviewTemplateAnswerOutput {
+    public func updateReviewTemplateAnswer(_ input: UpdateReviewTemplateAnswerInput, logger: Logger = .current) async throws -> UpdateReviewTemplateAnswerOutput {
         try await self.client.execute(
             operation: "UpdateReviewTemplateAnswer", 
             path: "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}", 
@@ -3358,7 +3358,7 @@ public struct WellArchitected: AWSService {
         reason: AnswerReason? = nil,
         selectedChoices: [String]? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReviewTemplateAnswerOutput {
         let input = UpdateReviewTemplateAnswerInput(
             choiceUpdates: choiceUpdates, 
@@ -3376,7 +3376,7 @@ public struct WellArchitected: AWSService {
     /// Update a lens review associated with a review template.
     @Sendable
     @inlinable
-    public func updateReviewTemplateLensReview(_ input: UpdateReviewTemplateLensReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReviewTemplateLensReviewOutput {
+    public func updateReviewTemplateLensReview(_ input: UpdateReviewTemplateLensReviewInput, logger: Logger = .current) async throws -> UpdateReviewTemplateLensReviewOutput {
         try await self.client.execute(
             operation: "UpdateReviewTemplateLensReview", 
             path: "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}", 
@@ -3400,7 +3400,7 @@ public struct WellArchitected: AWSService {
         lensNotes: String? = nil,
         pillarNotes: [String: String]? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReviewTemplateLensReviewOutput {
         let input = UpdateReviewTemplateLensReviewInput(
             lensAlias: lensAlias, 
@@ -3414,7 +3414,7 @@ public struct WellArchitected: AWSService {
     /// Update a workload or custom lens share invitation.  This API operation can be called independently of any resource. Previous documentation implied that a workload ARN must be specified.
     @Sendable
     @inlinable
-    public func updateShareInvitation(_ input: UpdateShareInvitationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateShareInvitationOutput {
+    public func updateShareInvitation(_ input: UpdateShareInvitationInput, logger: Logger = .current) async throws -> UpdateShareInvitationOutput {
         try await self.client.execute(
             operation: "UpdateShareInvitation", 
             path: "/shareInvitations/{ShareInvitationId}", 
@@ -3434,7 +3434,7 @@ public struct WellArchitected: AWSService {
     public func updateShareInvitation(
         shareInvitationAction: ShareInvitationAction? = nil,
         shareInvitationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateShareInvitationOutput {
         let input = UpdateShareInvitationInput(
             shareInvitationAction: shareInvitationAction, 
@@ -3446,7 +3446,7 @@ public struct WellArchitected: AWSService {
     /// Update an existing workload.
     @Sendable
     @inlinable
-    public func updateWorkload(_ input: UpdateWorkloadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkloadOutput {
+    public func updateWorkload(_ input: UpdateWorkloadInput, logger: Logger = .current) async throws -> UpdateWorkloadOutput {
         try await self.client.execute(
             operation: "UpdateWorkload", 
             path: "/workloads/{WorkloadId}", 
@@ -3498,7 +3498,7 @@ public struct WellArchitected: AWSService {
         reviewOwner: String? = nil,
         workloadId: String,
         workloadName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkloadOutput {
         let input = UpdateWorkloadInput(
             accountIds: accountIds, 
@@ -3526,7 +3526,7 @@ public struct WellArchitected: AWSService {
     /// Update a workload share.
     @Sendable
     @inlinable
-    public func updateWorkloadShare(_ input: UpdateWorkloadShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkloadShareOutput {
+    public func updateWorkloadShare(_ input: UpdateWorkloadShareInput, logger: Logger = .current) async throws -> UpdateWorkloadShareOutput {
         try await self.client.execute(
             operation: "UpdateWorkloadShare", 
             path: "/workloads/{WorkloadId}/shares/{ShareId}", 
@@ -3548,7 +3548,7 @@ public struct WellArchitected: AWSService {
         permissionType: PermissionType? = nil,
         shareId: String,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkloadShareOutput {
         let input = UpdateWorkloadShareInput(
             permissionType: permissionType, 
@@ -3561,7 +3561,7 @@ public struct WellArchitected: AWSService {
     /// Upgrade lens review for a particular workload.
     @Sendable
     @inlinable
-    public func upgradeLensReview(_ input: UpgradeLensReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func upgradeLensReview(_ input: UpgradeLensReviewInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpgradeLensReview", 
             path: "/workloads/{WorkloadId}/lensReviews/{LensAlias}/upgrade", 
@@ -3585,7 +3585,7 @@ public struct WellArchitected: AWSService {
         lensAlias: String,
         milestoneName: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpgradeLensReviewInput(
             clientRequestToken: clientRequestToken, 
@@ -3599,7 +3599,7 @@ public struct WellArchitected: AWSService {
     /// Upgrade a profile.
     @Sendable
     @inlinable
-    public func upgradeProfileVersion(_ input: UpgradeProfileVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func upgradeProfileVersion(_ input: UpgradeProfileVersionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpgradeProfileVersion", 
             path: "/workloads/{WorkloadId}/profiles/{ProfileArn}/upgrade", 
@@ -3623,7 +3623,7 @@ public struct WellArchitected: AWSService {
         milestoneName: String? = nil,
         profileArn: String,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpgradeProfileVersionInput(
             clientRequestToken: clientRequestToken, 
@@ -3637,7 +3637,7 @@ public struct WellArchitected: AWSService {
     /// Upgrade the lens review of a review template.
     @Sendable
     @inlinable
-    public func upgradeReviewTemplateLensReview(_ input: UpgradeReviewTemplateLensReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func upgradeReviewTemplateLensReview(_ input: UpgradeReviewTemplateLensReviewInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpgradeReviewTemplateLensReview", 
             path: "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/upgrade", 
@@ -3659,7 +3659,7 @@ public struct WellArchitected: AWSService {
         clientRequestToken: String? = nil,
         lensAlias: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpgradeReviewTemplateLensReviewInput(
             clientRequestToken: clientRequestToken, 
@@ -3691,7 +3691,7 @@ extension WellArchitected {
     @inlinable
     public func getConsolidatedReportPaginator(
         _ input: GetConsolidatedReportInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetConsolidatedReportInput, GetConsolidatedReportOutput> {
         return .init(
             input: input,
@@ -3713,7 +3713,7 @@ extension WellArchitected {
         format: ReportFormat? = nil,
         includeSharedResources: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetConsolidatedReportInput, GetConsolidatedReportOutput> {
         let input = GetConsolidatedReportInput(
             format: format, 
@@ -3731,7 +3731,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentContextsPaginator(
         _ input: ListAgentContextsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentContextsRequest, ListAgentContextsResponse> {
         return .init(
             input: input,
@@ -3751,7 +3751,7 @@ extension WellArchitected {
     public func listAgentContextsPaginator(
         maxResults: Int? = nil,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentContextsRequest, ListAgentContextsResponse> {
         let input = ListAgentContextsRequest(
             maxResults: maxResults, 
@@ -3768,7 +3768,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentGoalsPaginator(
         _ input: ListAgentGoalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentGoalsRequest, ListAgentGoalsResponse> {
         return .init(
             input: input,
@@ -3788,7 +3788,7 @@ extension WellArchitected {
     public func listAgentGoalsPaginator(
         maxResults: Int? = nil,
         profileArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentGoalsRequest, ListAgentGoalsResponse> {
         let input = ListAgentGoalsRequest(
             maxResults: maxResults, 
@@ -3805,7 +3805,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentProfilesPaginator(
         _ input: ListAgentProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentProfilesRequest, ListAgentProfilesResponse> {
         return .init(
             input: input,
@@ -3823,7 +3823,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentProfilesRequest, ListAgentProfilesResponse> {
         let input = ListAgentProfilesRequest(
             maxResults: maxResults
@@ -3839,7 +3839,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentRecommendationGenerationsPaginator(
         _ input: ListAgentRecommendationGenerationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRecommendationGenerationsRequest, ListAgentRecommendationGenerationsResponse> {
         return .init(
             input: input,
@@ -3861,7 +3861,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         profileArn: String,
         recommendationType: RecommendationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRecommendationGenerationsRequest, ListAgentRecommendationGenerationsResponse> {
         let input = ListAgentRecommendationGenerationsRequest(
             maxResults: maxResults, 
@@ -3879,7 +3879,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentRecommendationItemsPaginator(
         _ input: ListAgentRecommendationItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRecommendationItemsRequest, ListAgentRecommendationItemsResponse> {
         return .init(
             input: input,
@@ -3901,7 +3901,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         recommendationArn: String,
         type: RecommendationItemType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRecommendationItemsRequest, ListAgentRecommendationItemsResponse> {
         let input = ListAgentRecommendationItemsRequest(
             maxResults: maxResults, 
@@ -3919,7 +3919,7 @@ extension WellArchitected {
     @inlinable
     public func listAgentRecommendationsPaginator(
         _ input: ListAgentRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRecommendationsRequest, ListAgentRecommendationsResponse> {
         return .init(
             input: input,
@@ -3943,7 +3943,7 @@ extension WellArchitected {
         pillar: Pillar? = nil,
         profileArn: String,
         state: RecommendationState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRecommendationsRequest, ListAgentRecommendationsResponse> {
         let input = ListAgentRecommendationsRequest(
             maxResults: maxResults, 
@@ -3962,7 +3962,7 @@ extension WellArchitected {
     @inlinable
     public func listAnswersPaginator(
         _ input: ListAnswersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnswersInput, ListAnswersOutput> {
         return .init(
             input: input,
@@ -3990,7 +3990,7 @@ extension WellArchitected {
         pillarId: String? = nil,
         questionPriority: QuestionPriority? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnswersInput, ListAnswersOutput> {
         let input = ListAnswersInput(
             lensAlias: lensAlias, 
@@ -4011,7 +4011,7 @@ extension WellArchitected {
     @inlinable
     public func listCheckDetailsPaginator(
         _ input: ListCheckDetailsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCheckDetailsInput, ListCheckDetailsOutput> {
         return .init(
             input: input,
@@ -4039,7 +4039,7 @@ extension WellArchitected {
         pillarId: String? = nil,
         questionId: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCheckDetailsInput, ListCheckDetailsOutput> {
         let input = ListCheckDetailsInput(
             choiceId: choiceId, 
@@ -4060,7 +4060,7 @@ extension WellArchitected {
     @inlinable
     public func listCheckSummariesPaginator(
         _ input: ListCheckSummariesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCheckSummariesInput, ListCheckSummariesOutput> {
         return .init(
             input: input,
@@ -4088,7 +4088,7 @@ extension WellArchitected {
         pillarId: String? = nil,
         questionId: String? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCheckSummariesInput, ListCheckSummariesOutput> {
         let input = ListCheckSummariesInput(
             choiceId: choiceId, 
@@ -4109,7 +4109,7 @@ extension WellArchitected {
     @inlinable
     public func listLensReviewImprovementsPaginator(
         _ input: ListLensReviewImprovementsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLensReviewImprovementsInput, ListLensReviewImprovementsOutput> {
         return .init(
             input: input,
@@ -4137,7 +4137,7 @@ extension WellArchitected {
         pillarId: String? = nil,
         questionPriority: QuestionPriority? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLensReviewImprovementsInput, ListLensReviewImprovementsOutput> {
         let input = ListLensReviewImprovementsInput(
             lensAlias: lensAlias, 
@@ -4158,7 +4158,7 @@ extension WellArchitected {
     @inlinable
     public func listLensReviewsPaginator(
         _ input: ListLensReviewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLensReviewsInput, ListLensReviewsOutput> {
         return .init(
             input: input,
@@ -4180,7 +4180,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         milestoneNumber: Int? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLensReviewsInput, ListLensReviewsOutput> {
         let input = ListLensReviewsInput(
             maxResults: maxResults, 
@@ -4198,7 +4198,7 @@ extension WellArchitected {
     @inlinable
     public func listLensSharesPaginator(
         _ input: ListLensSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLensSharesInput, ListLensSharesOutput> {
         return .init(
             input: input,
@@ -4222,7 +4222,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLensSharesInput, ListLensSharesOutput> {
         let input = ListLensSharesInput(
             lensAlias: lensAlias, 
@@ -4241,7 +4241,7 @@ extension WellArchitected {
     @inlinable
     public func listLensesPaginator(
         _ input: ListLensesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLensesInput, ListLensesOutput> {
         return .init(
             input: input,
@@ -4265,7 +4265,7 @@ extension WellArchitected {
         lensStatus: LensStatusType? = nil,
         lensType: LensType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLensesInput, ListLensesOutput> {
         let input = ListLensesInput(
             lensName: lensName, 
@@ -4284,7 +4284,7 @@ extension WellArchitected {
     @inlinable
     public func listMilestonesPaginator(
         _ input: ListMilestonesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMilestonesInput, ListMilestonesOutput> {
         return .init(
             input: input,
@@ -4304,7 +4304,7 @@ extension WellArchitected {
     public func listMilestonesPaginator(
         maxResults: Int? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMilestonesInput, ListMilestonesOutput> {
         let input = ListMilestonesInput(
             maxResults: maxResults, 
@@ -4321,7 +4321,7 @@ extension WellArchitected {
     @inlinable
     public func listNotificationsPaginator(
         _ input: ListNotificationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationsInput, ListNotificationsOutput> {
         return .init(
             input: input,
@@ -4343,7 +4343,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         resourceArn: String? = nil,
         workloadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationsInput, ListNotificationsOutput> {
         let input = ListNotificationsInput(
             maxResults: maxResults, 
@@ -4361,7 +4361,7 @@ extension WellArchitected {
     @inlinable
     public func listProfileNotificationsPaginator(
         _ input: ListProfileNotificationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfileNotificationsInput, ListProfileNotificationsOutput> {
         return .init(
             input: input,
@@ -4381,7 +4381,7 @@ extension WellArchitected {
     public func listProfileNotificationsPaginator(
         maxResults: Int? = nil,
         workloadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfileNotificationsInput, ListProfileNotificationsOutput> {
         let input = ListProfileNotificationsInput(
             maxResults: maxResults, 
@@ -4398,7 +4398,7 @@ extension WellArchitected {
     @inlinable
     public func listProfileSharesPaginator(
         _ input: ListProfileSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfileSharesInput, ListProfileSharesOutput> {
         return .init(
             input: input,
@@ -4422,7 +4422,7 @@ extension WellArchitected {
         profileArn: String,
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfileSharesInput, ListProfileSharesOutput> {
         let input = ListProfileSharesInput(
             maxResults: maxResults, 
@@ -4441,7 +4441,7 @@ extension WellArchitected {
     @inlinable
     public func listProfilesPaginator(
         _ input: ListProfilesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfilesInput, ListProfilesOutput> {
         return .init(
             input: input,
@@ -4463,7 +4463,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         profileNamePrefix: String? = nil,
         profileOwnerType: ProfileOwnerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfilesInput, ListProfilesOutput> {
         let input = ListProfilesInput(
             maxResults: maxResults, 
@@ -4481,7 +4481,7 @@ extension WellArchitected {
     @inlinable
     public func listReviewTemplateAnswersPaginator(
         _ input: ListReviewTemplateAnswersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReviewTemplateAnswersInput, ListReviewTemplateAnswersOutput> {
         return .init(
             input: input,
@@ -4505,7 +4505,7 @@ extension WellArchitected {
         maxResults: Int? = nil,
         pillarId: String? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReviewTemplateAnswersInput, ListReviewTemplateAnswersOutput> {
         let input = ListReviewTemplateAnswersInput(
             lensAlias: lensAlias, 
@@ -4524,7 +4524,7 @@ extension WellArchitected {
     @inlinable
     public func listReviewTemplatesPaginator(
         _ input: ListReviewTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReviewTemplatesInput, ListReviewTemplatesOutput> {
         return .init(
             input: input,
@@ -4542,7 +4542,7 @@ extension WellArchitected {
     @inlinable
     public func listReviewTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReviewTemplatesInput, ListReviewTemplatesOutput> {
         let input = ListReviewTemplatesInput(
             maxResults: maxResults
@@ -4558,7 +4558,7 @@ extension WellArchitected {
     @inlinable
     public func listShareInvitationsPaginator(
         _ input: ListShareInvitationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListShareInvitationsInput, ListShareInvitationsOutput> {
         return .init(
             input: input,
@@ -4586,7 +4586,7 @@ extension WellArchitected {
         shareResourceType: ShareResourceType? = nil,
         templateNamePrefix: String? = nil,
         workloadNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListShareInvitationsInput, ListShareInvitationsOutput> {
         let input = ListShareInvitationsInput(
             lensNamePrefix: lensNamePrefix, 
@@ -4607,7 +4607,7 @@ extension WellArchitected {
     @inlinable
     public func listTemplateSharesPaginator(
         _ input: ListTemplateSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateSharesInput, ListTemplateSharesOutput> {
         return .init(
             input: input,
@@ -4631,7 +4631,7 @@ extension WellArchitected {
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateSharesInput, ListTemplateSharesOutput> {
         let input = ListTemplateSharesInput(
             maxResults: maxResults, 
@@ -4650,7 +4650,7 @@ extension WellArchitected {
     @inlinable
     public func listWorkloadSharesPaginator(
         _ input: ListWorkloadSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadSharesInput, ListWorkloadSharesOutput> {
         return .init(
             input: input,
@@ -4674,7 +4674,7 @@ extension WellArchitected {
         sharedWithPrefix: String? = nil,
         status: ShareStatus? = nil,
         workloadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadSharesInput, ListWorkloadSharesOutput> {
         let input = ListWorkloadSharesInput(
             maxResults: maxResults, 
@@ -4693,7 +4693,7 @@ extension WellArchitected {
     @inlinable
     public func listWorkloadsPaginator(
         _ input: ListWorkloadsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadsInput, ListWorkloadsOutput> {
         return .init(
             input: input,
@@ -4713,7 +4713,7 @@ extension WellArchitected {
     public func listWorkloadsPaginator(
         maxResults: Int? = nil,
         workloadNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadsInput, ListWorkloadsOutput> {
         let input = ListWorkloadsInput(
             maxResults: maxResults, 

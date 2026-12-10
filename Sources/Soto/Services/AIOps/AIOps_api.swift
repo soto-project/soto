@@ -118,7 +118,7 @@ public struct AIOps: AWSService {
     /// Creates an investigation group in your account. Creating an investigation group is a one-time setup task for each Region in your account. It is a necessary task to be able to perform investigations. Settings in the investigation group help you centrally manage the common properties of your investigations, such as the following:   Who can access the investigations   Whether investigation data is encrypted with a customer managed Key Management Service key.   How long investigations and their data are retained by default.   Currently, you can have one investigation group in each Region in your account. Each investigation in a Region is a part of the investigation group in that Region To create an investigation group and set up CloudWatch investigations, you must be signed in to an IAM principal that has either the AIOpsConsoleAdminPolicy or the AdministratorAccess IAM policy attached, or to an account that has similar permissions.  You can configure CloudWatch alarms to start investigations and add events to investigations. If you create your investigation group with CreateInvestigationGroup and you want to enable alarms to do this, you must use PutInvestigationGroupPolicy to create a resource policy that grants this permission to CloudWatch alarms.  For more information about configuring CloudWatch alarms, see Using Amazon CloudWatch alarms
     @Sendable
     @inlinable
-    public func createInvestigationGroup(_ input: CreateInvestigationGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvestigationGroupOutput {
+    public func createInvestigationGroup(_ input: CreateInvestigationGroupInput, logger: Logger = .current) async throws -> CreateInvestigationGroupOutput {
         try await self.client.execute(
             operation: "CreateInvestigationGroup", 
             path: "/investigationGroups", 
@@ -152,7 +152,7 @@ public struct AIOps: AWSService {
         roleArn: String,
         tagKeyBoundaries: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvestigationGroupOutput {
         let input = CreateInvestigationGroupInput(
             chatbotNotificationChannel: chatbotNotificationChannel, 
@@ -171,7 +171,7 @@ public struct AIOps: AWSService {
     /// Deletes the specified investigation group from your account. You can currently have one investigation group per Region in your account. After you delete an investigation group, you can later create a new investigation group in the same Region.
     @Sendable
     @inlinable
-    public func deleteInvestigationGroup(_ input: DeleteInvestigationGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteInvestigationGroup(_ input: DeleteInvestigationGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteInvestigationGroup", 
             path: "/investigationGroups/{identifier}", 
@@ -189,7 +189,7 @@ public struct AIOps: AWSService {
     @inlinable
     public func deleteInvestigationGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteInvestigationGroupRequest(
             identifier: identifier
@@ -200,7 +200,7 @@ public struct AIOps: AWSService {
     /// Removes the IAM resource policy from being associated with the investigation group that you specify.
     @Sendable
     @inlinable
-    public func deleteInvestigationGroupPolicy(_ input: DeleteInvestigationGroupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInvestigationGroupPolicyOutput {
+    public func deleteInvestigationGroupPolicy(_ input: DeleteInvestigationGroupPolicyRequest, logger: Logger = .current) async throws -> DeleteInvestigationGroupPolicyOutput {
         try await self.client.execute(
             operation: "DeleteInvestigationGroupPolicy", 
             path: "/investigationGroups/{identifier}/policy", 
@@ -218,7 +218,7 @@ public struct AIOps: AWSService {
     @inlinable
     public func deleteInvestigationGroupPolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInvestigationGroupPolicyOutput {
         let input = DeleteInvestigationGroupPolicyRequest(
             identifier: identifier
@@ -229,7 +229,7 @@ public struct AIOps: AWSService {
     /// Returns the configuration information for the specified investigation group.
     @Sendable
     @inlinable
-    public func getInvestigationGroup(_ input: GetInvestigationGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvestigationGroupResponse {
+    public func getInvestigationGroup(_ input: GetInvestigationGroupRequest, logger: Logger = .current) async throws -> GetInvestigationGroupResponse {
         try await self.client.execute(
             operation: "GetInvestigationGroup", 
             path: "/investigationGroups/{identifier}", 
@@ -247,7 +247,7 @@ public struct AIOps: AWSService {
     @inlinable
     public func getInvestigationGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvestigationGroupResponse {
         let input = GetInvestigationGroupRequest(
             identifier: identifier
@@ -258,7 +258,7 @@ public struct AIOps: AWSService {
     /// Returns the JSON of the IAM resource policy associated with the specified investigation group in a string. For example, {\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"aiops.alarms.cloudwatch.amazonaws.com\"},\"Action\":[\"aiops:CreateInvestigation\",\"aiops:CreateInvestigationEvent\"],\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"111122223333\"},\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:cloudwatch:us-east-1:111122223333:alarm:*\"}}}]}.
     @Sendable
     @inlinable
-    public func getInvestigationGroupPolicy(_ input: GetInvestigationGroupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvestigationGroupPolicyResponse {
+    public func getInvestigationGroupPolicy(_ input: GetInvestigationGroupPolicyRequest, logger: Logger = .current) async throws -> GetInvestigationGroupPolicyResponse {
         try await self.client.execute(
             operation: "GetInvestigationGroupPolicy", 
             path: "/investigationGroups/{identifier}/policy", 
@@ -276,7 +276,7 @@ public struct AIOps: AWSService {
     @inlinable
     public func getInvestigationGroupPolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvestigationGroupPolicyResponse {
         let input = GetInvestigationGroupPolicyRequest(
             identifier: identifier
@@ -287,7 +287,7 @@ public struct AIOps: AWSService {
     /// Returns the ARN and name of each investigation group in the account.
     @Sendable
     @inlinable
-    public func listInvestigationGroups(_ input: ListInvestigationGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvestigationGroupsOutput {
+    public func listInvestigationGroups(_ input: ListInvestigationGroupsInput, logger: Logger = .current) async throws -> ListInvestigationGroupsOutput {
         try await self.client.execute(
             operation: "ListInvestigationGroups", 
             path: "/investigationGroups", 
@@ -307,7 +307,7 @@ public struct AIOps: AWSService {
     public func listInvestigationGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvestigationGroupsOutput {
         let input = ListInvestigationGroupsInput(
             maxResults: maxResults, 
@@ -319,7 +319,7 @@ public struct AIOps: AWSService {
     /// Displays the tags associated with a CloudWatch investigations resource. Currently, investigation groups support tagging.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -337,7 +337,7 @@ public struct AIOps: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -348,7 +348,7 @@ public struct AIOps: AWSService {
     /// Creates an IAM resource policy and assigns it to the specified investigation group. If you create your investigation group with CreateInvestigationGroup and you want to enable CloudWatch alarms to create investigations and add events to investigations, you must use this operation to create a policy similar to this example.   { "Version": "2008-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "aiops.alarms.cloudwatch.amazonaws.com" }, "Action": [ "aiops:CreateInvestigation", "aiops:CreateInvestigationEvent" ], "Resource": "*", "Condition": { "StringEquals": { "aws:SourceAccount": "account-id" }, "ArnLike": { "aws:SourceArn": "arn:aws:cloudwatch:region:account-id:alarm:*" } } } ] }
     @Sendable
     @inlinable
-    public func putInvestigationGroupPolicy(_ input: PutInvestigationGroupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInvestigationGroupPolicyResponse {
+    public func putInvestigationGroupPolicy(_ input: PutInvestigationGroupPolicyRequest, logger: Logger = .current) async throws -> PutInvestigationGroupPolicyResponse {
         try await self.client.execute(
             operation: "PutInvestigationGroupPolicy", 
             path: "/investigationGroups/{identifier}/policy", 
@@ -368,7 +368,7 @@ public struct AIOps: AWSService {
     public func putInvestigationGroupPolicy(
         identifier: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInvestigationGroupPolicyResponse {
         let input = PutInvestigationGroupPolicyRequest(
             identifier: identifier, 
@@ -380,7 +380,7 @@ public struct AIOps: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can associate as many as 50 tags with a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -400,7 +400,7 @@ public struct AIOps: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -412,7 +412,7 @@ public struct AIOps: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -432,7 +432,7 @@ public struct AIOps: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -444,7 +444,7 @@ public struct AIOps: AWSService {
     /// Updates the configuration of the specified investigation group.
     @Sendable
     @inlinable
-    public func updateInvestigationGroup(_ input: UpdateInvestigationGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInvestigationGroupOutput {
+    public func updateInvestigationGroup(_ input: UpdateInvestigationGroupRequest, logger: Logger = .current) async throws -> UpdateInvestigationGroupOutput {
         try await self.client.execute(
             operation: "UpdateInvestigationGroup", 
             path: "/investigationGroups/{identifier}", 
@@ -474,7 +474,7 @@ public struct AIOps: AWSService {
         isCloudTrailEventHistoryEnabled: Bool? = nil,
         roleArn: String? = nil,
         tagKeyBoundaries: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInvestigationGroupOutput {
         let input = UpdateInvestigationGroupRequest(
             chatbotNotificationChannel: chatbotNotificationChannel, 
@@ -510,7 +510,7 @@ extension AIOps {
     @inlinable
     public func listInvestigationGroupsPaginator(
         _ input: ListInvestigationGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvestigationGroupsInput, ListInvestigationGroupsOutput> {
         return .init(
             input: input,
@@ -528,7 +528,7 @@ extension AIOps {
     @inlinable
     public func listInvestigationGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvestigationGroupsInput, ListInvestigationGroupsOutput> {
         let input = ListInvestigationGroupsInput(
             maxResults: maxResults

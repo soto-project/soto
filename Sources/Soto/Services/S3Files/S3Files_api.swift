@@ -119,7 +119,7 @@ public struct S3Files: AWSService {
     /// Creates an S3 File System Access Point for application-specific access with POSIX user identity and root directory enforcement. Access points provide a way to manage access to shared datasets in multi-tenant scenarios.
     @Sendable
     @inlinable
-    public func createAccessPoint(_ input: CreateAccessPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessPointResponse {
+    public func createAccessPoint(_ input: CreateAccessPointRequest, logger: Logger = .current) async throws -> CreateAccessPointResponse {
         try await self.client.execute(
             operation: "CreateAccessPoint", 
             path: "/access-points", 
@@ -145,7 +145,7 @@ public struct S3Files: AWSService {
         posixUser: PosixUser? = nil,
         rootDirectory: RootDirectory? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessPointResponse {
         let input = CreateAccessPointRequest(
             clientToken: clientToken, 
@@ -160,7 +160,7 @@ public struct S3Files: AWSService {
     /// Creates an S3 File System resource scoped to a bucket or prefix within a bucket, enabling file system access to S3 data. To create a file system, you need an S3 bucket and an IAM role that grants the service permission to access the bucket.
     @Sendable
     @inlinable
-    public func createFileSystem(_ input: CreateFileSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFileSystemResponse {
+    public func createFileSystem(_ input: CreateFileSystemRequest, logger: Logger = .current) async throws -> CreateFileSystemResponse {
         try await self.client.execute(
             operation: "CreateFileSystem", 
             path: "/file-systems", 
@@ -190,7 +190,7 @@ public struct S3Files: AWSService {
         prefix: String? = nil,
         roleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFileSystemResponse {
         let input = CreateFileSystemRequest(
             acceptBucketWarning: acceptBucketWarning, 
@@ -207,7 +207,7 @@ public struct S3Files: AWSService {
     /// Creates a mount target resource as an endpoint for mounting the S3 File System from compute resources in a specific Availability Zone and VPC. Mount targets provide network access to the file system.
     @Sendable
     @inlinable
-    public func createMountTarget(_ input: CreateMountTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMountTargetResponse {
+    public func createMountTarget(_ input: CreateMountTargetRequest, logger: Logger = .current) async throws -> CreateMountTargetResponse {
         try await self.client.execute(
             operation: "CreateMountTarget", 
             path: "/mount-targets", 
@@ -235,7 +235,7 @@ public struct S3Files: AWSService {
         ipv6Address: String? = nil,
         securityGroups: [String]? = nil,
         subnetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMountTargetResponse {
         let input = CreateMountTargetRequest(
             fileSystemId: fileSystemId, 
@@ -251,7 +251,7 @@ public struct S3Files: AWSService {
     /// Deletes an S3 File System Access Point. This operation is irreversible.
     @Sendable
     @inlinable
-    public func deleteAccessPoint(_ input: DeleteAccessPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAccessPoint(_ input: DeleteAccessPointRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAccessPoint", 
             path: "/access-points/{accessPointId}", 
@@ -269,7 +269,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func deleteAccessPoint(
         accessPointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAccessPointRequest(
             accessPointId: accessPointId
@@ -280,7 +280,7 @@ public struct S3Files: AWSService {
     /// Deletes an S3 File System. You can optionally force deletion of a file system that has pending export data.
     @Sendable
     @inlinable
-    public func deleteFileSystem(_ input: DeleteFileSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFileSystem(_ input: DeleteFileSystemRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFileSystem", 
             path: "/file-systems/{fileSystemId}", 
@@ -300,7 +300,7 @@ public struct S3Files: AWSService {
     public func deleteFileSystem(
         fileSystemId: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFileSystemRequest(
             fileSystemId: fileSystemId, 
@@ -312,7 +312,7 @@ public struct S3Files: AWSService {
     /// Deletes the IAM resource policy of an S3 File System.
     @Sendable
     @inlinable
-    public func deleteFileSystemPolicy(_ input: DeleteFileSystemPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFileSystemPolicy(_ input: DeleteFileSystemPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFileSystemPolicy", 
             path: "/file-systems/{fileSystemId}/policy", 
@@ -330,7 +330,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func deleteFileSystemPolicy(
         fileSystemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFileSystemPolicyRequest(
             fileSystemId: fileSystemId
@@ -341,7 +341,7 @@ public struct S3Files: AWSService {
     /// Deletes the specified mount target. This operation is irreversible.
     @Sendable
     @inlinable
-    public func deleteMountTarget(_ input: DeleteMountTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMountTarget(_ input: DeleteMountTargetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMountTarget", 
             path: "/mount-targets/{mountTargetId}", 
@@ -359,7 +359,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func deleteMountTarget(
         mountTargetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMountTargetRequest(
             mountTargetId: mountTargetId
@@ -370,7 +370,7 @@ public struct S3Files: AWSService {
     /// Returns resource information for an S3 File System Access Point.
     @Sendable
     @inlinable
-    public func getAccessPoint(_ input: GetAccessPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessPointResponse {
+    public func getAccessPoint(_ input: GetAccessPointRequest, logger: Logger = .current) async throws -> GetAccessPointResponse {
         try await self.client.execute(
             operation: "GetAccessPoint", 
             path: "/access-points/{accessPointId}", 
@@ -388,7 +388,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func getAccessPoint(
         accessPointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessPointResponse {
         let input = GetAccessPointRequest(
             accessPointId: accessPointId
@@ -399,7 +399,7 @@ public struct S3Files: AWSService {
     /// Returns resource information for the specified S3 File System including status, configuration, and metadata.
     @Sendable
     @inlinable
-    public func getFileSystem(_ input: GetFileSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFileSystemResponse {
+    public func getFileSystem(_ input: GetFileSystemRequest, logger: Logger = .current) async throws -> GetFileSystemResponse {
         try await self.client.execute(
             operation: "GetFileSystem", 
             path: "/file-systems/{fileSystemId}", 
@@ -417,7 +417,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func getFileSystem(
         fileSystemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFileSystemResponse {
         let input = GetFileSystemRequest(
             fileSystemId: fileSystemId
@@ -428,7 +428,7 @@ public struct S3Files: AWSService {
     /// Returns the IAM resource policy of an S3 File System.
     @Sendable
     @inlinable
-    public func getFileSystemPolicy(_ input: GetFileSystemPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFileSystemPolicyResponse {
+    public func getFileSystemPolicy(_ input: GetFileSystemPolicyRequest, logger: Logger = .current) async throws -> GetFileSystemPolicyResponse {
         try await self.client.execute(
             operation: "GetFileSystemPolicy", 
             path: "/file-systems/{fileSystemId}/policy", 
@@ -446,7 +446,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func getFileSystemPolicy(
         fileSystemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFileSystemPolicyResponse {
         let input = GetFileSystemPolicyRequest(
             fileSystemId: fileSystemId
@@ -457,7 +457,7 @@ public struct S3Files: AWSService {
     /// Returns detailed resource information for the specified mount target including network configuration.
     @Sendable
     @inlinable
-    public func getMountTarget(_ input: GetMountTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMountTargetResponse {
+    public func getMountTarget(_ input: GetMountTargetRequest, logger: Logger = .current) async throws -> GetMountTargetResponse {
         try await self.client.execute(
             operation: "GetMountTarget", 
             path: "/mount-targets/{mountTargetId}", 
@@ -475,7 +475,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func getMountTarget(
         mountTargetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMountTargetResponse {
         let input = GetMountTargetRequest(
             mountTargetId: mountTargetId
@@ -486,7 +486,7 @@ public struct S3Files: AWSService {
     /// Returns the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules.
     @Sendable
     @inlinable
-    public func getSynchronizationConfiguration(_ input: GetSynchronizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSynchronizationConfigurationResponse {
+    public func getSynchronizationConfiguration(_ input: GetSynchronizationConfigurationRequest, logger: Logger = .current) async throws -> GetSynchronizationConfigurationResponse {
         try await self.client.execute(
             operation: "GetSynchronizationConfiguration", 
             path: "/file-systems/{fileSystemId}/synchronization-configuration", 
@@ -504,7 +504,7 @@ public struct S3Files: AWSService {
     @inlinable
     public func getSynchronizationConfiguration(
         fileSystemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSynchronizationConfigurationResponse {
         let input = GetSynchronizationConfigurationRequest(
             fileSystemId: fileSystemId
@@ -515,7 +515,7 @@ public struct S3Files: AWSService {
     /// Returns resource information for all S3 File System Access Points associated with the specified S3 File System.
     @Sendable
     @inlinable
-    public func listAccessPoints(_ input: ListAccessPointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessPointsResponse {
+    public func listAccessPoints(_ input: ListAccessPointsRequest, logger: Logger = .current) async throws -> ListAccessPointsResponse {
         try await self.client.execute(
             operation: "ListAccessPoints", 
             path: "/access-points", 
@@ -537,7 +537,7 @@ public struct S3Files: AWSService {
         fileSystemId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessPointsResponse {
         let input = ListAccessPointsRequest(
             fileSystemId: fileSystemId, 
@@ -550,7 +550,7 @@ public struct S3Files: AWSService {
     /// Returns a list of all S3 File Systems owned by the account with optional filtering by bucket.
     @Sendable
     @inlinable
-    public func listFileSystems(_ input: ListFileSystemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFileSystemsResponse {
+    public func listFileSystems(_ input: ListFileSystemsRequest, logger: Logger = .current) async throws -> ListFileSystemsResponse {
         try await self.client.execute(
             operation: "ListFileSystems", 
             path: "/file-systems", 
@@ -572,7 +572,7 @@ public struct S3Files: AWSService {
         bucket: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFileSystemsResponse {
         let input = ListFileSystemsRequest(
             bucket: bucket, 
@@ -585,7 +585,7 @@ public struct S3Files: AWSService {
     /// Returns resource information for all mount targets with optional filtering by file system, access point, and VPC.
     @Sendable
     @inlinable
-    public func listMountTargets(_ input: ListMountTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMountTargetsResponse {
+    public func listMountTargets(_ input: ListMountTargetsRequest, logger: Logger = .current) async throws -> ListMountTargetsResponse {
         try await self.client.execute(
             operation: "ListMountTargets", 
             path: "/mount-targets", 
@@ -609,7 +609,7 @@ public struct S3Files: AWSService {
         fileSystemId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMountTargetsResponse {
         let input = ListMountTargetsRequest(
             accessPointId: accessPointId, 
@@ -623,7 +623,7 @@ public struct S3Files: AWSService {
     /// Lists all tags for S3 Files resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/resource-tags/{resourceId}", 
@@ -645,7 +645,7 @@ public struct S3Files: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -658,7 +658,7 @@ public struct S3Files: AWSService {
     /// Creates or replaces the IAM resource policy for an S3 File System to control access permissions.
     @Sendable
     @inlinable
-    public func putFileSystemPolicy(_ input: PutFileSystemPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFileSystemPolicyResponse {
+    public func putFileSystemPolicy(_ input: PutFileSystemPolicyRequest, logger: Logger = .current) async throws -> PutFileSystemPolicyResponse {
         try await self.client.execute(
             operation: "PutFileSystemPolicy", 
             path: "/file-systems/{fileSystemId}/policy", 
@@ -678,7 +678,7 @@ public struct S3Files: AWSService {
     public func putFileSystemPolicy(
         fileSystemId: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFileSystemPolicyResponse {
         let input = PutFileSystemPolicyRequest(
             fileSystemId: fileSystemId, 
@@ -690,7 +690,7 @@ public struct S3Files: AWSService {
     /// Creates or updates the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules.
     @Sendable
     @inlinable
-    public func putSynchronizationConfiguration(_ input: PutSynchronizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSynchronizationConfigurationResponse {
+    public func putSynchronizationConfiguration(_ input: PutSynchronizationConfigurationRequest, logger: Logger = .current) async throws -> PutSynchronizationConfigurationResponse {
         try await self.client.execute(
             operation: "PutSynchronizationConfiguration", 
             path: "/file-systems/{fileSystemId}/synchronization-configuration", 
@@ -714,7 +714,7 @@ public struct S3Files: AWSService {
         fileSystemId: String,
         importDataRules: [ImportDataRule],
         latestVersionNumber: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSynchronizationConfigurationResponse {
         let input = PutSynchronizationConfigurationRequest(
             expirationDataRules: expirationDataRules, 
@@ -728,7 +728,7 @@ public struct S3Files: AWSService {
     /// Creates tags for S3 Files resources using standard Amazon Web Services tagging APIs.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/resource-tags/{resourceId}", 
@@ -748,7 +748,7 @@ public struct S3Files: AWSService {
     public func tagResource(
         resourceId: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceId: resourceId, 
@@ -760,7 +760,7 @@ public struct S3Files: AWSService {
     /// Removes tags from S3 Files resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/resource-tags/{resourceId}", 
@@ -780,7 +780,7 @@ public struct S3Files: AWSService {
     public func untagResource(
         resourceId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceId: resourceId, 
@@ -792,7 +792,7 @@ public struct S3Files: AWSService {
     /// Updates the mount target resource, specifically security group configurations.
     @Sendable
     @inlinable
-    public func updateMountTarget(_ input: UpdateMountTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMountTargetResponse {
+    public func updateMountTarget(_ input: UpdateMountTargetRequest, logger: Logger = .current) async throws -> UpdateMountTargetResponse {
         try await self.client.execute(
             operation: "UpdateMountTarget", 
             path: "/mount-targets/{mountTargetId}", 
@@ -812,7 +812,7 @@ public struct S3Files: AWSService {
     public func updateMountTarget(
         mountTargetId: String,
         securityGroups: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMountTargetResponse {
         let input = UpdateMountTargetRequest(
             mountTargetId: mountTargetId, 
@@ -843,7 +843,7 @@ extension S3Files {
     @inlinable
     public func listAccessPointsPaginator(
         _ input: ListAccessPointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessPointsRequest, ListAccessPointsResponse> {
         return .init(
             input: input,
@@ -863,7 +863,7 @@ extension S3Files {
     public func listAccessPointsPaginator(
         fileSystemId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessPointsRequest, ListAccessPointsResponse> {
         let input = ListAccessPointsRequest(
             fileSystemId: fileSystemId, 
@@ -880,7 +880,7 @@ extension S3Files {
     @inlinable
     public func listFileSystemsPaginator(
         _ input: ListFileSystemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFileSystemsRequest, ListFileSystemsResponse> {
         return .init(
             input: input,
@@ -900,7 +900,7 @@ extension S3Files {
     public func listFileSystemsPaginator(
         bucket: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFileSystemsRequest, ListFileSystemsResponse> {
         let input = ListFileSystemsRequest(
             bucket: bucket, 
@@ -917,7 +917,7 @@ extension S3Files {
     @inlinable
     public func listMountTargetsPaginator(
         _ input: ListMountTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMountTargetsRequest, ListMountTargetsResponse> {
         return .init(
             input: input,
@@ -939,7 +939,7 @@ extension S3Files {
         accessPointId: String? = nil,
         fileSystemId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMountTargetsRequest, ListMountTargetsResponse> {
         let input = ListMountTargetsRequest(
             accessPointId: accessPointId, 
@@ -957,7 +957,7 @@ extension S3Files {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -977,7 +977,7 @@ extension S3Files {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 

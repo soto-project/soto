@@ -135,7 +135,7 @@ public struct DocDB: AWSService {
     /// Adds a source identifier to an existing event notification subscription.
     @Sendable
     @inlinable
-    public func addSourceIdentifierToSubscription(_ input: AddSourceIdentifierToSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AddSourceIdentifierToSubscriptionResult {
+    public func addSourceIdentifierToSubscription(_ input: AddSourceIdentifierToSubscriptionMessage, logger: Logger = .current) async throws -> AddSourceIdentifierToSubscriptionResult {
         try await self.client.execute(
             operation: "AddSourceIdentifierToSubscription", 
             path: "/", 
@@ -155,7 +155,7 @@ public struct DocDB: AWSService {
     public func addSourceIdentifierToSubscription(
         sourceIdentifier: String? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddSourceIdentifierToSubscriptionResult {
         let input = AddSourceIdentifierToSubscriptionMessage(
             sourceIdentifier: sourceIdentifier, 
@@ -167,7 +167,7 @@ public struct DocDB: AWSService {
     /// Adds metadata tags to an Amazon DocumentDB resource. You can use these tags with cost allocation reporting to track costs that are associated with Amazon DocumentDB resources or in a Condition statement in an Identity and Access Management (IAM) policy for Amazon DocumentDB.
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addTagsToResource(_ input: AddTagsToResourceMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -187,7 +187,7 @@ public struct DocDB: AWSService {
     public func addTagsToResource(
         resourceName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddTagsToResourceMessage(
             resourceName: resourceName, 
@@ -199,7 +199,7 @@ public struct DocDB: AWSService {
     /// Applies a pending maintenance action to a resource (for example, to an Amazon DocumentDB instance).
     @Sendable
     @inlinable
-    public func applyPendingMaintenanceAction(_ input: ApplyPendingMaintenanceActionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplyPendingMaintenanceActionResult {
+    public func applyPendingMaintenanceAction(_ input: ApplyPendingMaintenanceActionMessage, logger: Logger = .current) async throws -> ApplyPendingMaintenanceActionResult {
         try await self.client.execute(
             operation: "ApplyPendingMaintenanceAction", 
             path: "/", 
@@ -221,7 +221,7 @@ public struct DocDB: AWSService {
         applyAction: String? = nil,
         optInType: String? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplyPendingMaintenanceActionResult {
         let input = ApplyPendingMaintenanceActionMessage(
             applyAction: applyAction, 
@@ -234,7 +234,7 @@ public struct DocDB: AWSService {
     /// Copies the specified cluster parameter group.
     @Sendable
     @inlinable
-    public func copyDBClusterParameterGroup(_ input: CopyDBClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyDBClusterParameterGroupResult {
+    public func copyDBClusterParameterGroup(_ input: CopyDBClusterParameterGroupMessage, logger: Logger = .current) async throws -> CopyDBClusterParameterGroupResult {
         try await self.client.execute(
             operation: "CopyDBClusterParameterGroup", 
             path: "/", 
@@ -258,7 +258,7 @@ public struct DocDB: AWSService {
         tags: [Tag]? = nil,
         targetDBClusterParameterGroupDescription: String? = nil,
         targetDBClusterParameterGroupIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyDBClusterParameterGroupResult {
         let input = CopyDBClusterParameterGroupMessage(
             sourceDBClusterParameterGroupIdentifier: sourceDBClusterParameterGroupIdentifier, 
@@ -272,7 +272,7 @@ public struct DocDB: AWSService {
     /// Copies a snapshot of a cluster. To copy a cluster snapshot from a shared manual cluster snapshot, SourceDBClusterSnapshotIdentifier must be the Amazon Resource Name (ARN) of the shared cluster snapshot. You can only copy a shared DB cluster snapshot, whether encrypted or not, in the same Amazon Web Services Region. To cancel the copy operation after it is in progress, delete the target cluster snapshot identified by TargetDBClusterSnapshotIdentifier while that cluster snapshot is in the copying status.
     @Sendable
     @inlinable
-    public func copyDBClusterSnapshot(_ input: CopyDBClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyDBClusterSnapshotResult {
+    public func copyDBClusterSnapshot(_ input: CopyDBClusterSnapshotMessage, logger: Logger = .current) async throws -> CopyDBClusterSnapshotResult {
         try await self.client.execute(
             operation: "CopyDBClusterSnapshot", 
             path: "/", 
@@ -300,7 +300,7 @@ public struct DocDB: AWSService {
         sourceDBClusterSnapshotIdentifier: String? = nil,
         tags: [Tag]? = nil,
         targetDBClusterSnapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyDBClusterSnapshotResult {
         let input = CopyDBClusterSnapshotMessage(
             copyTags: copyTags, 
@@ -316,7 +316,7 @@ public struct DocDB: AWSService {
     /// Creates a new Amazon DocumentDB cluster.
     @Sendable
     @inlinable
-    public func createDBCluster(_ input: CreateDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterResult {
+    public func createDBCluster(_ input: CreateDBClusterMessage, logger: Logger = .current) async throws -> CreateDBClusterResult {
         try await self.client.execute(
             operation: "CreateDBCluster", 
             path: "/", 
@@ -384,7 +384,7 @@ public struct DocDB: AWSService {
         storageType: String? = nil,
         tags: [Tag]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDBClusterResult {
         let input = CreateDBClusterMessage(
             availabilityZones: availabilityZones, 
@@ -420,7 +420,7 @@ public struct DocDB: AWSService {
     /// Creates a new cluster parameter group. Parameters in a cluster parameter group apply to all of the instances in a cluster. A cluster parameter group is initially created with the default parameters for the database engine used by instances in the cluster. In Amazon DocumentDB, you cannot make modifications directly to the default.docdb3.6 cluster parameter group. If your Amazon DocumentDB cluster is using the default cluster parameter group and you want to modify a value in it, you must first  create a new parameter group or  copy an existing parameter group, modify it, and then apply the modified parameter group to your cluster. For the new cluster parameter group and associated settings to take effect, you must then reboot the instances in the cluster without failover. For more information, see  Modifying Amazon DocumentDB Cluster Parameter Groups.
     @Sendable
     @inlinable
-    public func createDBClusterParameterGroup(_ input: CreateDBClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterParameterGroupResult {
+    public func createDBClusterParameterGroup(_ input: CreateDBClusterParameterGroupMessage, logger: Logger = .current) async throws -> CreateDBClusterParameterGroupResult {
         try await self.client.execute(
             operation: "CreateDBClusterParameterGroup", 
             path: "/", 
@@ -444,7 +444,7 @@ public struct DocDB: AWSService {
         dbParameterGroupFamily: String? = nil,
         description: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDBClusterParameterGroupResult {
         let input = CreateDBClusterParameterGroupMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -458,7 +458,7 @@ public struct DocDB: AWSService {
     /// Creates a snapshot of a cluster.
     @Sendable
     @inlinable
-    public func createDBClusterSnapshot(_ input: CreateDBClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterSnapshotResult {
+    public func createDBClusterSnapshot(_ input: CreateDBClusterSnapshotMessage, logger: Logger = .current) async throws -> CreateDBClusterSnapshotResult {
         try await self.client.execute(
             operation: "CreateDBClusterSnapshot", 
             path: "/", 
@@ -480,7 +480,7 @@ public struct DocDB: AWSService {
         dbClusterIdentifier: String? = nil,
         dbClusterSnapshotIdentifier: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDBClusterSnapshotResult {
         let input = CreateDBClusterSnapshotMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -493,7 +493,7 @@ public struct DocDB: AWSService {
     /// Creates a new instance.
     @Sendable
     @inlinable
-    public func createDBInstance(_ input: CreateDBInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBInstanceResult {
+    public func createDBInstance(_ input: CreateDBInstanceMessage, logger: Logger = .current) async throws -> CreateDBInstanceResult {
         try await self.client.execute(
             operation: "CreateDBInstance", 
             path: "/", 
@@ -535,7 +535,7 @@ public struct DocDB: AWSService {
         preferredMaintenanceWindow: String? = nil,
         promotionTier: Int? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDBInstanceResult {
         let input = CreateDBInstanceMessage(
             autoMinorVersionUpgrade: autoMinorVersionUpgrade, 
@@ -558,7 +558,7 @@ public struct DocDB: AWSService {
     /// Creates a new subnet group. subnet groups must contain at least one subnet in at least two Availability Zones in the Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func createDBSubnetGroup(_ input: CreateDBSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBSubnetGroupResult {
+    public func createDBSubnetGroup(_ input: CreateDBSubnetGroupMessage, logger: Logger = .current) async throws -> CreateDBSubnetGroupResult {
         try await self.client.execute(
             operation: "CreateDBSubnetGroup", 
             path: "/", 
@@ -582,7 +582,7 @@ public struct DocDB: AWSService {
         dbSubnetGroupName: String? = nil,
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDBSubnetGroupResult {
         let input = CreateDBSubnetGroupMessage(
             dbSubnetGroupDescription: dbSubnetGroupDescription, 
@@ -596,7 +596,7 @@ public struct DocDB: AWSService {
     /// Creates an Amazon DocumentDB event notification subscription. This action requires a topic Amazon Resource Name (ARN) created by using the Amazon DocumentDB console, the Amazon SNS console, or the Amazon SNS API. To obtain an ARN with Amazon SNS, you must create a topic in Amazon SNS and subscribe to the topic. The ARN is displayed in the Amazon SNS console. You can specify the type of source (SourceType) that you want to be notified of. You can also provide a list of Amazon DocumentDB sources (SourceIds) that trigger the events, and you can provide a list of event categories (EventCategories) for events that you want to be notified of. For example, you can specify SourceType = db-instance, SourceIds = mydbinstance1, mydbinstance2 and EventCategories = Availability, Backup. If you specify both the SourceType and SourceIds (such as SourceType = db-instance and SourceIdentifier = myDBInstance1), you are notified of all the db-instance events for the specified source. If you specify a SourceType but do not specify a SourceIdentifier, you receive notice of the events for that source type for all your Amazon DocumentDB sources. If you do not specify either the SourceType or the SourceIdentifier, you are notified of events generated from all Amazon DocumentDB sources belonging to your customer account.
     @Sendable
     @inlinable
-    public func createEventSubscription(_ input: CreateEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventSubscriptionResult {
+    public func createEventSubscription(_ input: CreateEventSubscriptionMessage, logger: Logger = .current) async throws -> CreateEventSubscriptionResult {
         try await self.client.execute(
             operation: "CreateEventSubscription", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct DocDB: AWSService {
         sourceType: String? = nil,
         subscriptionName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventSubscriptionResult {
         let input = CreateEventSubscriptionMessage(
             enabled: enabled, 
@@ -643,7 +643,7 @@ public struct DocDB: AWSService {
     /// Creates an Amazon DocumentDB global cluster that can span multiple multiple Amazon Web Services Regions.  The global cluster contains one primary cluster with read-write capability, and up-to 10 read-only secondary clusters. Global clusters uses storage-based fast replication across regions with latencies less than one second, using dedicated infrastructure with no impact to your workload’s performance.  You can create a global cluster that is initially empty, and then add a primary and a secondary to it.  Or you can specify an existing cluster during the create operation, and this cluster becomes the primary of the global cluster.   This action only applies to Amazon DocumentDB clusters.
     @Sendable
     @inlinable
-    public func createGlobalCluster(_ input: CreateGlobalClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlobalClusterResult {
+    public func createGlobalCluster(_ input: CreateGlobalClusterMessage, logger: Logger = .current) async throws -> CreateGlobalClusterResult {
         try await self.client.execute(
             operation: "CreateGlobalCluster", 
             path: "/", 
@@ -673,7 +673,7 @@ public struct DocDB: AWSService {
         globalClusterIdentifier: String? = nil,
         sourceDBClusterIdentifier: String? = nil,
         storageEncrypted: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlobalClusterResult {
         let input = CreateGlobalClusterMessage(
             databaseName: databaseName, 
@@ -690,7 +690,7 @@ public struct DocDB: AWSService {
     /// Deletes a previously provisioned cluster. When you delete a cluster, all automated backups for that cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified cluster are not deleted.
     @Sendable
     @inlinable
-    public func deleteDBCluster(_ input: DeleteDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBClusterResult {
+    public func deleteDBCluster(_ input: DeleteDBClusterMessage, logger: Logger = .current) async throws -> DeleteDBClusterResult {
         try await self.client.execute(
             operation: "DeleteDBCluster", 
             path: "/", 
@@ -712,7 +712,7 @@ public struct DocDB: AWSService {
         dbClusterIdentifier: String? = nil,
         finalDBSnapshotIdentifier: String? = nil,
         skipFinalSnapshot: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDBClusterResult {
         let input = DeleteDBClusterMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -725,7 +725,7 @@ public struct DocDB: AWSService {
     /// Deletes a specified cluster parameter group. The cluster parameter group to be deleted can't be associated with any clusters.
     @Sendable
     @inlinable
-    public func deleteDBClusterParameterGroup(_ input: DeleteDBClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDBClusterParameterGroup(_ input: DeleteDBClusterParameterGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDBClusterParameterGroup", 
             path: "/", 
@@ -743,7 +743,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func deleteDBClusterParameterGroup(
         dbClusterParameterGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDBClusterParameterGroupMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName
@@ -754,7 +754,7 @@ public struct DocDB: AWSService {
     /// Deletes a cluster snapshot. If the snapshot is being copied, the copy operation is terminated.  The cluster snapshot must be in the available state to be deleted.
     @Sendable
     @inlinable
-    public func deleteDBClusterSnapshot(_ input: DeleteDBClusterSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBClusterSnapshotResult {
+    public func deleteDBClusterSnapshot(_ input: DeleteDBClusterSnapshotMessage, logger: Logger = .current) async throws -> DeleteDBClusterSnapshotResult {
         try await self.client.execute(
             operation: "DeleteDBClusterSnapshot", 
             path: "/", 
@@ -772,7 +772,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func deleteDBClusterSnapshot(
         dbClusterSnapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDBClusterSnapshotResult {
         let input = DeleteDBClusterSnapshotMessage(
             dbClusterSnapshotIdentifier: dbClusterSnapshotIdentifier
@@ -783,7 +783,7 @@ public struct DocDB: AWSService {
     /// Deletes a previously provisioned instance.
     @Sendable
     @inlinable
-    public func deleteDBInstance(_ input: DeleteDBInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBInstanceResult {
+    public func deleteDBInstance(_ input: DeleteDBInstanceMessage, logger: Logger = .current) async throws -> DeleteDBInstanceResult {
         try await self.client.execute(
             operation: "DeleteDBInstance", 
             path: "/", 
@@ -801,7 +801,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func deleteDBInstance(
         dbInstanceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDBInstanceResult {
         let input = DeleteDBInstanceMessage(
             dbInstanceIdentifier: dbInstanceIdentifier
@@ -812,7 +812,7 @@ public struct DocDB: AWSService {
     /// Deletes a subnet group.  The specified database subnet group must not be associated with any DB instances.
     @Sendable
     @inlinable
-    public func deleteDBSubnetGroup(_ input: DeleteDBSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDBSubnetGroup(_ input: DeleteDBSubnetGroupMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDBSubnetGroup", 
             path: "/", 
@@ -830,7 +830,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func deleteDBSubnetGroup(
         dbSubnetGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDBSubnetGroupMessage(
             dbSubnetGroupName: dbSubnetGroupName
@@ -841,7 +841,7 @@ public struct DocDB: AWSService {
     /// Deletes an Amazon DocumentDB event notification subscription.
     @Sendable
     @inlinable
-    public func deleteEventSubscription(_ input: DeleteEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventSubscriptionResult {
+    public func deleteEventSubscription(_ input: DeleteEventSubscriptionMessage, logger: Logger = .current) async throws -> DeleteEventSubscriptionResult {
         try await self.client.execute(
             operation: "DeleteEventSubscription", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func deleteEventSubscription(
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventSubscriptionResult {
         let input = DeleteEventSubscriptionMessage(
             subscriptionName: subscriptionName
@@ -870,7 +870,7 @@ public struct DocDB: AWSService {
     /// Deletes a global cluster. The primary and secondary clusters must already be detached or deleted before attempting to delete a global cluster.  This action only applies to Amazon DocumentDB clusters.
     @Sendable
     @inlinable
-    public func deleteGlobalCluster(_ input: DeleteGlobalClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlobalClusterResult {
+    public func deleteGlobalCluster(_ input: DeleteGlobalClusterMessage, logger: Logger = .current) async throws -> DeleteGlobalClusterResult {
         try await self.client.execute(
             operation: "DeleteGlobalCluster", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func deleteGlobalCluster(
         globalClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlobalClusterResult {
         let input = DeleteGlobalClusterMessage(
             globalClusterIdentifier: globalClusterIdentifier
@@ -899,7 +899,7 @@ public struct DocDB: AWSService {
     /// Returns a list of certificate authority (CA) certificates provided by Amazon DocumentDB for this Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeCertificates(_ input: DescribeCertificatesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CertificateMessage {
+    public func describeCertificates(_ input: DescribeCertificatesMessage, logger: Logger = .current) async throws -> CertificateMessage {
         try await self.client.execute(
             operation: "DescribeCertificates", 
             path: "/", 
@@ -923,7 +923,7 @@ public struct DocDB: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CertificateMessage {
         let input = DescribeCertificatesMessage(
             certificateIdentifier: certificateIdentifier, 
@@ -937,7 +937,7 @@ public struct DocDB: AWSService {
     /// Returns a list of DBClusterParameterGroup descriptions. If a DBClusterParameterGroupName parameter is specified, the list contains only the description of the specified cluster parameter group.
     @Sendable
     @inlinable
-    public func describeDBClusterParameterGroups(_ input: DescribeDBClusterParameterGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBClusterParameterGroupsMessage {
+    public func describeDBClusterParameterGroups(_ input: DescribeDBClusterParameterGroupsMessage, logger: Logger = .current) async throws -> DBClusterParameterGroupsMessage {
         try await self.client.execute(
             operation: "DescribeDBClusterParameterGroups", 
             path: "/", 
@@ -961,7 +961,7 @@ public struct DocDB: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBClusterParameterGroupsMessage {
         let input = DescribeDBClusterParameterGroupsMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -975,7 +975,7 @@ public struct DocDB: AWSService {
     /// Returns the detailed parameter list for a particular cluster parameter group.
     @Sendable
     @inlinable
-    public func describeDBClusterParameters(_ input: DescribeDBClusterParametersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBClusterParameterGroupDetails {
+    public func describeDBClusterParameters(_ input: DescribeDBClusterParametersMessage, logger: Logger = .current) async throws -> DBClusterParameterGroupDetails {
         try await self.client.execute(
             operation: "DescribeDBClusterParameters", 
             path: "/", 
@@ -1001,7 +1001,7 @@ public struct DocDB: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBClusterParameterGroupDetails {
         let input = DescribeDBClusterParametersMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -1016,7 +1016,7 @@ public struct DocDB: AWSService {
     /// Returns a list of cluster snapshot attribute names and values for a manual DB cluster snapshot. When you share snapshots with other Amazon Web Services accounts, DescribeDBClusterSnapshotAttributes returns the restore attribute and a list of IDs for the Amazon Web Services accounts that are authorized to copy or restore the manual cluster snapshot. If all is included in the list of values for the restore attribute, then the manual cluster snapshot is public and can be copied or restored by all Amazon Web Services accounts.
     @Sendable
     @inlinable
-    public func describeDBClusterSnapshotAttributes(_ input: DescribeDBClusterSnapshotAttributesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBClusterSnapshotAttributesResult {
+    public func describeDBClusterSnapshotAttributes(_ input: DescribeDBClusterSnapshotAttributesMessage, logger: Logger = .current) async throws -> DescribeDBClusterSnapshotAttributesResult {
         try await self.client.execute(
             operation: "DescribeDBClusterSnapshotAttributes", 
             path: "/", 
@@ -1034,7 +1034,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func describeDBClusterSnapshotAttributes(
         dbClusterSnapshotIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDBClusterSnapshotAttributesResult {
         let input = DescribeDBClusterSnapshotAttributesMessage(
             dbClusterSnapshotIdentifier: dbClusterSnapshotIdentifier
@@ -1045,7 +1045,7 @@ public struct DocDB: AWSService {
     /// Returns information about cluster snapshots. This API operation supports pagination.
     @Sendable
     @inlinable
-    public func describeDBClusterSnapshots(_ input: DescribeDBClusterSnapshotsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBClusterSnapshotMessage {
+    public func describeDBClusterSnapshots(_ input: DescribeDBClusterSnapshotsMessage, logger: Logger = .current) async throws -> DBClusterSnapshotMessage {
         try await self.client.execute(
             operation: "DescribeDBClusterSnapshots", 
             path: "/", 
@@ -1077,7 +1077,7 @@ public struct DocDB: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         snapshotType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBClusterSnapshotMessage {
         let input = DescribeDBClusterSnapshotsMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -1095,7 +1095,7 @@ public struct DocDB: AWSService {
     /// Returns information about provisioned Amazon DocumentDB clusters. This API operation supports pagination. For certain management features such as cluster and instance lifecycle management, Amazon DocumentDB leverages operational technology that is shared with Amazon RDS and Amazon Neptune. Use the filterName=engine,Values=docdb filter parameter to return only Amazon DocumentDB clusters.
     @Sendable
     @inlinable
-    public func describeDBClusters(_ input: DescribeDBClustersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBClusterMessage {
+    public func describeDBClusters(_ input: DescribeDBClustersMessage, logger: Logger = .current) async throws -> DBClusterMessage {
         try await self.client.execute(
             operation: "DescribeDBClusters", 
             path: "/", 
@@ -1119,7 +1119,7 @@ public struct DocDB: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBClusterMessage {
         let input = DescribeDBClustersMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -1133,7 +1133,7 @@ public struct DocDB: AWSService {
     /// Returns a list of the available engines.
     @Sendable
     @inlinable
-    public func describeDBEngineVersions(_ input: DescribeDBEngineVersionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBEngineVersionMessage {
+    public func describeDBEngineVersions(_ input: DescribeDBEngineVersionsMessage, logger: Logger = .current) async throws -> DBEngineVersionMessage {
         try await self.client.execute(
             operation: "DescribeDBEngineVersions", 
             path: "/", 
@@ -1167,7 +1167,7 @@ public struct DocDB: AWSService {
         listSupportedTimezones: Bool? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBEngineVersionMessage {
         let input = DescribeDBEngineVersionsMessage(
             dbParameterGroupFamily: dbParameterGroupFamily, 
@@ -1186,7 +1186,7 @@ public struct DocDB: AWSService {
     /// Returns information about provisioned Amazon DocumentDB instances. This API supports pagination.
     @Sendable
     @inlinable
-    public func describeDBInstances(_ input: DescribeDBInstancesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBInstanceMessage {
+    public func describeDBInstances(_ input: DescribeDBInstancesMessage, logger: Logger = .current) async throws -> DBInstanceMessage {
         try await self.client.execute(
             operation: "DescribeDBInstances", 
             path: "/", 
@@ -1210,7 +1210,7 @@ public struct DocDB: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBInstanceMessage {
         let input = DescribeDBInstancesMessage(
             dbInstanceIdentifier: dbInstanceIdentifier, 
@@ -1224,7 +1224,7 @@ public struct DocDB: AWSService {
     /// Returns a list of DBSubnetGroup descriptions. If a DBSubnetGroupName is specified, the list will contain only the descriptions of the specified DBSubnetGroup.
     @Sendable
     @inlinable
-    public func describeDBSubnetGroups(_ input: DescribeDBSubnetGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBSubnetGroupMessage {
+    public func describeDBSubnetGroups(_ input: DescribeDBSubnetGroupsMessage, logger: Logger = .current) async throws -> DBSubnetGroupMessage {
         try await self.client.execute(
             operation: "DescribeDBSubnetGroups", 
             path: "/", 
@@ -1248,7 +1248,7 @@ public struct DocDB: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBSubnetGroupMessage {
         let input = DescribeDBSubnetGroupsMessage(
             dbSubnetGroupName: dbSubnetGroupName, 
@@ -1262,7 +1262,7 @@ public struct DocDB: AWSService {
     /// Returns the default engine and system parameter information for the cluster database engine.
     @Sendable
     @inlinable
-    public func describeEngineDefaultClusterParameters(_ input: DescribeEngineDefaultClusterParametersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEngineDefaultClusterParametersResult {
+    public func describeEngineDefaultClusterParameters(_ input: DescribeEngineDefaultClusterParametersMessage, logger: Logger = .current) async throws -> DescribeEngineDefaultClusterParametersResult {
         try await self.client.execute(
             operation: "DescribeEngineDefaultClusterParameters", 
             path: "/", 
@@ -1286,7 +1286,7 @@ public struct DocDB: AWSService {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEngineDefaultClusterParametersResult {
         let input = DescribeEngineDefaultClusterParametersMessage(
             dbParameterGroupFamily: dbParameterGroupFamily, 
@@ -1300,7 +1300,7 @@ public struct DocDB: AWSService {
     /// Displays a list of categories for all event source types, or, if specified, for a specified source type.
     @Sendable
     @inlinable
-    public func describeEventCategories(_ input: DescribeEventCategoriesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventCategoriesMessage {
+    public func describeEventCategories(_ input: DescribeEventCategoriesMessage, logger: Logger = .current) async throws -> EventCategoriesMessage {
         try await self.client.execute(
             operation: "DescribeEventCategories", 
             path: "/", 
@@ -1320,7 +1320,7 @@ public struct DocDB: AWSService {
     public func describeEventCategories(
         filters: [Filter]? = nil,
         sourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventCategoriesMessage {
         let input = DescribeEventCategoriesMessage(
             filters: filters, 
@@ -1332,7 +1332,7 @@ public struct DocDB: AWSService {
     /// Lists all the subscription descriptions for a customer account. The description for a subscription includes SubscriptionName, SNSTopicARN, CustomerID, SourceType, SourceID, CreationTime, and Status. If you specify a SubscriptionName, lists the description for that subscription.
     @Sendable
     @inlinable
-    public func describeEventSubscriptions(_ input: DescribeEventSubscriptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventSubscriptionsMessage {
+    public func describeEventSubscriptions(_ input: DescribeEventSubscriptionsMessage, logger: Logger = .current) async throws -> EventSubscriptionsMessage {
         try await self.client.execute(
             operation: "DescribeEventSubscriptions", 
             path: "/", 
@@ -1356,7 +1356,7 @@ public struct DocDB: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventSubscriptionsMessage {
         let input = DescribeEventSubscriptionsMessage(
             filters: filters, 
@@ -1370,7 +1370,7 @@ public struct DocDB: AWSService {
     /// Returns events related to instances, security groups, snapshots, and DB parameter groups for the past 14 days. You can obtain events specific to a particular DB instance, security group, snapshot, or parameter group by providing the name as a parameter. By default, the events of the past hour are returned.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventsMessage {
+    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = .current) async throws -> EventsMessage {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -1404,7 +1404,7 @@ public struct DocDB: AWSService {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventsMessage {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -1423,7 +1423,7 @@ public struct DocDB: AWSService {
     /// Returns information about Amazon DocumentDB global  clusters. This API supports pagination.  This action only applies to Amazon DocumentDB clusters.
     @Sendable
     @inlinable
-    public func describeGlobalClusters(_ input: DescribeGlobalClustersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> GlobalClustersMessage {
+    public func describeGlobalClusters(_ input: DescribeGlobalClustersMessage, logger: Logger = .current) async throws -> GlobalClustersMessage {
         try await self.client.execute(
             operation: "DescribeGlobalClusters", 
             path: "/", 
@@ -1447,7 +1447,7 @@ public struct DocDB: AWSService {
         globalClusterIdentifier: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GlobalClustersMessage {
         let input = DescribeGlobalClustersMessage(
             filters: filters, 
@@ -1461,7 +1461,7 @@ public struct DocDB: AWSService {
     /// Returns a list of orderable instance options for the specified engine.
     @Sendable
     @inlinable
-    public func describeOrderableDBInstanceOptions(_ input: DescribeOrderableDBInstanceOptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> OrderableDBInstanceOptionsMessage {
+    public func describeOrderableDBInstanceOptions(_ input: DescribeOrderableDBInstanceOptionsMessage, logger: Logger = .current) async throws -> OrderableDBInstanceOptionsMessage {
         try await self.client.execute(
             operation: "DescribeOrderableDBInstanceOptions", 
             path: "/", 
@@ -1493,7 +1493,7 @@ public struct DocDB: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         vpc: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OrderableDBInstanceOptionsMessage {
         let input = DescribeOrderableDBInstanceOptionsMessage(
             dbInstanceClass: dbInstanceClass, 
@@ -1511,7 +1511,7 @@ public struct DocDB: AWSService {
     /// Returns a list of resources (for example, instances) that have at least one pending maintenance action.
     @Sendable
     @inlinable
-    public func describePendingMaintenanceActions(_ input: DescribePendingMaintenanceActionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> PendingMaintenanceActionsMessage {
+    public func describePendingMaintenanceActions(_ input: DescribePendingMaintenanceActionsMessage, logger: Logger = .current) async throws -> PendingMaintenanceActionsMessage {
         try await self.client.execute(
             operation: "DescribePendingMaintenanceActions", 
             path: "/", 
@@ -1535,7 +1535,7 @@ public struct DocDB: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PendingMaintenanceActionsMessage {
         let input = DescribePendingMaintenanceActionsMessage(
             filters: filters, 
@@ -1549,7 +1549,7 @@ public struct DocDB: AWSService {
     /// Forces a failover for a cluster. A failover for a cluster promotes one of the Amazon DocumentDB replicas (read-only instances) in the cluster to be the primary instance (the cluster writer). If the primary instance fails, Amazon DocumentDB automatically fails over to an Amazon DocumentDB replica, if one exists. You can force a failover when you want to simulate a failure of a primary instance for testing.
     @Sendable
     @inlinable
-    public func failoverDBCluster(_ input: FailoverDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverDBClusterResult {
+    public func failoverDBCluster(_ input: FailoverDBClusterMessage, logger: Logger = .current) async throws -> FailoverDBClusterResult {
         try await self.client.execute(
             operation: "FailoverDBCluster", 
             path: "/", 
@@ -1569,7 +1569,7 @@ public struct DocDB: AWSService {
     public func failoverDBCluster(
         dbClusterIdentifier: String? = nil,
         targetDBInstanceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FailoverDBClusterResult {
         let input = FailoverDBClusterMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -1581,7 +1581,7 @@ public struct DocDB: AWSService {
     /// Promotes the specified secondary DB cluster to be the primary DB cluster in the global cluster when failing over a global cluster occurs. Use this operation to respond to an unplanned event, such as a regional disaster in the primary region.  Failing over can result in a loss of write transaction data that wasn't replicated to the chosen secondary before the failover event occurred.  However, the recovery process that promotes a DB instance on the chosen seconday DB cluster to be the primary writer DB instance guarantees that the data is in a transactionally consistent state.
     @Sendable
     @inlinable
-    public func failoverGlobalCluster(_ input: FailoverGlobalClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverGlobalClusterResult {
+    public func failoverGlobalCluster(_ input: FailoverGlobalClusterMessage, logger: Logger = .current) async throws -> FailoverGlobalClusterResult {
         try await self.client.execute(
             operation: "FailoverGlobalCluster", 
             path: "/", 
@@ -1605,7 +1605,7 @@ public struct DocDB: AWSService {
         globalClusterIdentifier: String? = nil,
         switchover: Bool? = nil,
         targetDbClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FailoverGlobalClusterResult {
         let input = FailoverGlobalClusterMessage(
             allowDataLoss: allowDataLoss, 
@@ -1619,7 +1619,7 @@ public struct DocDB: AWSService {
     /// Lists all tags on an Amazon DocumentDB resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> TagListMessage {
+    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = .current) async throws -> TagListMessage {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1639,7 +1639,7 @@ public struct DocDB: AWSService {
     public func listTagsForResource(
         filters: [Filter]? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagListMessage {
         let input = ListTagsForResourceMessage(
             filters: filters, 
@@ -1651,7 +1651,7 @@ public struct DocDB: AWSService {
     /// Modifies a setting for an Amazon DocumentDB cluster. You can change one or more database configuration parameters by specifying these parameters and the new values in the request.
     @Sendable
     @inlinable
-    public func modifyDBCluster(_ input: ModifyDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBClusterResult {
+    public func modifyDBCluster(_ input: ModifyDBClusterMessage, logger: Logger = .current) async throws -> ModifyDBClusterResult {
         try await self.client.execute(
             operation: "ModifyDBCluster", 
             path: "/", 
@@ -1709,7 +1709,7 @@ public struct DocDB: AWSService {
         serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil,
         storageType: String? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDBClusterResult {
         let input = ModifyDBClusterMessage(
             allowMajorVersionUpgrade: allowMajorVersionUpgrade, 
@@ -1740,7 +1740,7 @@ public struct DocDB: AWSService {
     ///  Modifies the parameters of a cluster parameter group. To modify more than one parameter, submit a list of the following: ParameterName, ParameterValue, and ApplyMethod. A maximum of 20 parameters can be modified in a single request.   Changes to dynamic parameters are applied immediately. Changes to static parameters require a reboot or maintenance window  before the change can take effect.   After you create a cluster parameter group, you should wait at least 5 minutes before creating your first cluster that uses that cluster parameter group as the default parameter group. This allows Amazon DocumentDB to fully complete the create action before the parameter group is used as the default for a new cluster. This step is especially important for parameters that are critical when creating the default database for a cluster, such as the character set for the default database defined by the character_set_database parameter.
     @Sendable
     @inlinable
-    public func modifyDBClusterParameterGroup(_ input: ModifyDBClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBClusterParameterGroupNameMessage {
+    public func modifyDBClusterParameterGroup(_ input: ModifyDBClusterParameterGroupMessage, logger: Logger = .current) async throws -> DBClusterParameterGroupNameMessage {
         try await self.client.execute(
             operation: "ModifyDBClusterParameterGroup", 
             path: "/", 
@@ -1760,7 +1760,7 @@ public struct DocDB: AWSService {
     public func modifyDBClusterParameterGroup(
         dbClusterParameterGroupName: String? = nil,
         parameters: [Parameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBClusterParameterGroupNameMessage {
         let input = ModifyDBClusterParameterGroupMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -1772,7 +1772,7 @@ public struct DocDB: AWSService {
     /// Adds an attribute and values to, or removes an attribute and values from, a manual cluster snapshot. To share a manual cluster snapshot with other Amazon Web Services accounts, specify restore as the AttributeName, and use the ValuesToAdd parameter to add a list of IDs of the Amazon Web Services accounts that are authorized to restore the manual cluster snapshot. Use the value all to make the manual cluster snapshot public, which means that it can be copied or restored by all Amazon Web Services accounts. Do not add the all value for any manual cluster snapshots that contain private information that you don't want available to all Amazon Web Services accounts. If a manual cluster snapshot is encrypted, it can be shared, but only by specifying a list of authorized Amazon Web Services account IDs for the ValuesToAdd parameter. You can't use all as a value for that parameter in this case.
     @Sendable
     @inlinable
-    public func modifyDBClusterSnapshotAttribute(_ input: ModifyDBClusterSnapshotAttributeMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBClusterSnapshotAttributeResult {
+    public func modifyDBClusterSnapshotAttribute(_ input: ModifyDBClusterSnapshotAttributeMessage, logger: Logger = .current) async throws -> ModifyDBClusterSnapshotAttributeResult {
         try await self.client.execute(
             operation: "ModifyDBClusterSnapshotAttribute", 
             path: "/", 
@@ -1796,7 +1796,7 @@ public struct DocDB: AWSService {
         dbClusterSnapshotIdentifier: String? = nil,
         valuesToAdd: [String]? = nil,
         valuesToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDBClusterSnapshotAttributeResult {
         let input = ModifyDBClusterSnapshotAttributeMessage(
             attributeName: attributeName, 
@@ -1810,7 +1810,7 @@ public struct DocDB: AWSService {
     /// Modifies settings for an instance. You can change one or more database configuration parameters by specifying these parameters and the new values in the request.
     @Sendable
     @inlinable
-    public func modifyDBInstance(_ input: ModifyDBInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBInstanceResult {
+    public func modifyDBInstance(_ input: ModifyDBInstanceMessage, logger: Logger = .current) async throws -> ModifyDBInstanceResult {
         try await self.client.execute(
             operation: "ModifyDBInstance", 
             path: "/", 
@@ -1850,7 +1850,7 @@ public struct DocDB: AWSService {
         performanceInsightsKMSKeyId: String? = nil,
         preferredMaintenanceWindow: String? = nil,
         promotionTier: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDBInstanceResult {
         let input = ModifyDBInstanceMessage(
             applyImmediately: applyImmediately, 
@@ -1872,7 +1872,7 @@ public struct DocDB: AWSService {
     /// Modifies an existing subnet group. subnet groups must contain at least one subnet in at least two Availability Zones in the Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func modifyDBSubnetGroup(_ input: ModifyDBSubnetGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBSubnetGroupResult {
+    public func modifyDBSubnetGroup(_ input: ModifyDBSubnetGroupMessage, logger: Logger = .current) async throws -> ModifyDBSubnetGroupResult {
         try await self.client.execute(
             operation: "ModifyDBSubnetGroup", 
             path: "/", 
@@ -1894,7 +1894,7 @@ public struct DocDB: AWSService {
         dbSubnetGroupDescription: String? = nil,
         dbSubnetGroupName: String? = nil,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyDBSubnetGroupResult {
         let input = ModifyDBSubnetGroupMessage(
             dbSubnetGroupDescription: dbSubnetGroupDescription, 
@@ -1907,7 +1907,7 @@ public struct DocDB: AWSService {
     /// Modifies an existing Amazon DocumentDB event notification subscription.
     @Sendable
     @inlinable
-    public func modifyEventSubscription(_ input: ModifyEventSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyEventSubscriptionResult {
+    public func modifyEventSubscription(_ input: ModifyEventSubscriptionMessage, logger: Logger = .current) async throws -> ModifyEventSubscriptionResult {
         try await self.client.execute(
             operation: "ModifyEventSubscription", 
             path: "/", 
@@ -1933,7 +1933,7 @@ public struct DocDB: AWSService {
         snsTopicArn: String? = nil,
         sourceType: String? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyEventSubscriptionResult {
         let input = ModifyEventSubscriptionMessage(
             enabled: enabled, 
@@ -1948,7 +1948,7 @@ public struct DocDB: AWSService {
     /// Modify a setting for an Amazon DocumentDB global cluster. You can change one or more configuration parameters (for example: deletion protection), or the global cluster identifier by specifying these parameters and the new values in the request.  This action only applies to Amazon DocumentDB clusters.
     @Sendable
     @inlinable
-    public func modifyGlobalCluster(_ input: ModifyGlobalClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyGlobalClusterResult {
+    public func modifyGlobalCluster(_ input: ModifyGlobalClusterMessage, logger: Logger = .current) async throws -> ModifyGlobalClusterResult {
         try await self.client.execute(
             operation: "ModifyGlobalCluster", 
             path: "/", 
@@ -1970,7 +1970,7 @@ public struct DocDB: AWSService {
         deletionProtection: Bool? = nil,
         globalClusterIdentifier: String? = nil,
         newGlobalClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyGlobalClusterResult {
         let input = ModifyGlobalClusterMessage(
             deletionProtection: deletionProtection, 
@@ -1983,7 +1983,7 @@ public struct DocDB: AWSService {
     /// You might need to reboot your instance, usually for maintenance reasons. For example, if you make certain changes, or if you change the cluster parameter group that is associated with the instance, you must reboot the instance for the changes to take effect.  Rebooting an instance restarts the database engine service. Rebooting an instance results in a momentary outage, during which the instance status is set to rebooting.
     @Sendable
     @inlinable
-    public func rebootDBInstance(_ input: RebootDBInstanceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootDBInstanceResult {
+    public func rebootDBInstance(_ input: RebootDBInstanceMessage, logger: Logger = .current) async throws -> RebootDBInstanceResult {
         try await self.client.execute(
             operation: "RebootDBInstance", 
             path: "/", 
@@ -2003,7 +2003,7 @@ public struct DocDB: AWSService {
     public func rebootDBInstance(
         dbInstanceIdentifier: String? = nil,
         forceFailover: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootDBInstanceResult {
         let input = RebootDBInstanceMessage(
             dbInstanceIdentifier: dbInstanceIdentifier, 
@@ -2015,7 +2015,7 @@ public struct DocDB: AWSService {
     /// Detaches an Amazon DocumentDB secondary cluster from a global cluster. The cluster becomes a standalone cluster with read-write capability instead of being read-only and receiving data from a primary in a different region.   This action only applies to Amazon DocumentDB clusters.
     @Sendable
     @inlinable
-    public func removeFromGlobalCluster(_ input: RemoveFromGlobalClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveFromGlobalClusterResult {
+    public func removeFromGlobalCluster(_ input: RemoveFromGlobalClusterMessage, logger: Logger = .current) async throws -> RemoveFromGlobalClusterResult {
         try await self.client.execute(
             operation: "RemoveFromGlobalCluster", 
             path: "/", 
@@ -2035,7 +2035,7 @@ public struct DocDB: AWSService {
     public func removeFromGlobalCluster(
         dbClusterIdentifier: String? = nil,
         globalClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveFromGlobalClusterResult {
         let input = RemoveFromGlobalClusterMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -2047,7 +2047,7 @@ public struct DocDB: AWSService {
     /// Removes a source identifier from an existing Amazon DocumentDB event notification subscription.
     @Sendable
     @inlinable
-    public func removeSourceIdentifierFromSubscription(_ input: RemoveSourceIdentifierFromSubscriptionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveSourceIdentifierFromSubscriptionResult {
+    public func removeSourceIdentifierFromSubscription(_ input: RemoveSourceIdentifierFromSubscriptionMessage, logger: Logger = .current) async throws -> RemoveSourceIdentifierFromSubscriptionResult {
         try await self.client.execute(
             operation: "RemoveSourceIdentifierFromSubscription", 
             path: "/", 
@@ -2067,7 +2067,7 @@ public struct DocDB: AWSService {
     public func removeSourceIdentifierFromSubscription(
         sourceIdentifier: String? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveSourceIdentifierFromSubscriptionResult {
         let input = RemoveSourceIdentifierFromSubscriptionMessage(
             sourceIdentifier: sourceIdentifier, 
@@ -2079,7 +2079,7 @@ public struct DocDB: AWSService {
     /// Removes metadata tags from an Amazon DocumentDB resource.
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -2099,7 +2099,7 @@ public struct DocDB: AWSService {
     public func removeTagsFromResource(
         resourceName: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveTagsFromResourceMessage(
             resourceName: resourceName, 
@@ -2111,7 +2111,7 @@ public struct DocDB: AWSService {
     ///  Modifies the parameters of a cluster parameter group to the default value. To reset specific parameters, submit a list of the following: ParameterName and ApplyMethod. To reset the entire cluster parameter group, specify the DBClusterParameterGroupName and ResetAllParameters parameters.  When you reset the entire group, dynamic parameters are updated immediately and static parameters are set to pending-reboot to take effect on the next DB instance reboot.
     @Sendable
     @inlinable
-    public func resetDBClusterParameterGroup(_ input: ResetDBClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DBClusterParameterGroupNameMessage {
+    public func resetDBClusterParameterGroup(_ input: ResetDBClusterParameterGroupMessage, logger: Logger = .current) async throws -> DBClusterParameterGroupNameMessage {
         try await self.client.execute(
             operation: "ResetDBClusterParameterGroup", 
             path: "/", 
@@ -2133,7 +2133,7 @@ public struct DocDB: AWSService {
         dbClusterParameterGroupName: String? = nil,
         parameters: [Parameter]? = nil,
         resetAllParameters: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DBClusterParameterGroupNameMessage {
         let input = ResetDBClusterParameterGroupMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -2146,7 +2146,7 @@ public struct DocDB: AWSService {
     /// Creates a new cluster from a snapshot or cluster snapshot. If a snapshot is specified, the target cluster is created from the source DB snapshot with a default configuration and default security group. If a cluster snapshot is specified, the target cluster is created from the source cluster restore point with the same configuration as the original source DB cluster, except that the new cluster is created with the default security group.
     @Sendable
     @inlinable
-    public func restoreDBClusterFromSnapshot(_ input: RestoreDBClusterFromSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreDBClusterFromSnapshotResult {
+    public func restoreDBClusterFromSnapshot(_ input: RestoreDBClusterFromSnapshotMessage, logger: Logger = .current) async throws -> RestoreDBClusterFromSnapshotResult {
         try await self.client.execute(
             operation: "RestoreDBClusterFromSnapshot", 
             path: "/", 
@@ -2196,7 +2196,7 @@ public struct DocDB: AWSService {
         storageType: String? = nil,
         tags: [Tag]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreDBClusterFromSnapshotResult {
         let input = RestoreDBClusterFromSnapshotMessage(
             availabilityZones: availabilityZones, 
@@ -2223,7 +2223,7 @@ public struct DocDB: AWSService {
     /// Restores a cluster to an arbitrary point in time. Users can restore to any point in time before LatestRestorableTime for up to BackupRetentionPeriod days. The target cluster is created from the source cluster with the same configuration as the original cluster, except that the new cluster is created with the default security group.
     @Sendable
     @inlinable
-    public func restoreDBClusterToPointInTime(_ input: RestoreDBClusterToPointInTimeMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreDBClusterToPointInTimeResult {
+    public func restoreDBClusterToPointInTime(_ input: RestoreDBClusterToPointInTimeMessage, logger: Logger = .current) async throws -> RestoreDBClusterToPointInTimeResult {
         try await self.client.execute(
             operation: "RestoreDBClusterToPointInTime", 
             path: "/", 
@@ -2271,7 +2271,7 @@ public struct DocDB: AWSService {
         tags: [Tag]? = nil,
         useLatestRestorableTime: Bool? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreDBClusterToPointInTimeResult {
         let input = RestoreDBClusterToPointInTimeMessage(
             copyTagsToSnapshot: copyTagsToSnapshot, 
@@ -2297,7 +2297,7 @@ public struct DocDB: AWSService {
     /// Restarts the stopped cluster that is specified by DBClusterIdentifier. For more information, see Stopping and Starting an Amazon DocumentDB Cluster.
     @Sendable
     @inlinable
-    public func startDBCluster(_ input: StartDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDBClusterResult {
+    public func startDBCluster(_ input: StartDBClusterMessage, logger: Logger = .current) async throws -> StartDBClusterResult {
         try await self.client.execute(
             operation: "StartDBCluster", 
             path: "/", 
@@ -2315,7 +2315,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func startDBCluster(
         dbClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDBClusterResult {
         let input = StartDBClusterMessage(
             dbClusterIdentifier: dbClusterIdentifier
@@ -2326,7 +2326,7 @@ public struct DocDB: AWSService {
     /// Stops the running cluster that is specified by DBClusterIdentifier. The cluster must be in the available state. For more information, see Stopping and Starting an Amazon DocumentDB Cluster.
     @Sendable
     @inlinable
-    public func stopDBCluster(_ input: StopDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDBClusterResult {
+    public func stopDBCluster(_ input: StopDBClusterMessage, logger: Logger = .current) async throws -> StopDBClusterResult {
         try await self.client.execute(
             operation: "StopDBCluster", 
             path: "/", 
@@ -2344,7 +2344,7 @@ public struct DocDB: AWSService {
     @inlinable
     public func stopDBCluster(
         dbClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDBClusterResult {
         let input = StopDBClusterMessage(
             dbClusterIdentifier: dbClusterIdentifier
@@ -2355,7 +2355,7 @@ public struct DocDB: AWSService {
     /// Switches over the specified secondary Amazon DocumentDB cluster to be the new primary Amazon DocumentDB cluster in the global database cluster.
     @Sendable
     @inlinable
-    public func switchoverGlobalCluster(_ input: SwitchoverGlobalClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> SwitchoverGlobalClusterResult {
+    public func switchoverGlobalCluster(_ input: SwitchoverGlobalClusterMessage, logger: Logger = .current) async throws -> SwitchoverGlobalClusterResult {
         try await self.client.execute(
             operation: "SwitchoverGlobalCluster", 
             path: "/", 
@@ -2375,7 +2375,7 @@ public struct DocDB: AWSService {
     public func switchoverGlobalCluster(
         globalClusterIdentifier: String? = nil,
         targetDbClusterIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SwitchoverGlobalClusterResult {
         let input = SwitchoverGlobalClusterMessage(
             globalClusterIdentifier: globalClusterIdentifier, 
@@ -2406,7 +2406,7 @@ extension DocDB {
     @inlinable
     public func describeCertificatesPaginator(
         _ input: DescribeCertificatesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCertificatesMessage, CertificateMessage> {
         return .init(
             input: input,
@@ -2428,7 +2428,7 @@ extension DocDB {
         certificateIdentifier: String? = nil,
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCertificatesMessage, CertificateMessage> {
         let input = DescribeCertificatesMessage(
             certificateIdentifier: certificateIdentifier, 
@@ -2446,7 +2446,7 @@ extension DocDB {
     @inlinable
     public func describeDBClusterParameterGroupsPaginator(
         _ input: DescribeDBClusterParameterGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBClusterParameterGroupsMessage, DBClusterParameterGroupsMessage> {
         return .init(
             input: input,
@@ -2468,7 +2468,7 @@ extension DocDB {
         dbClusterParameterGroupName: String? = nil,
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBClusterParameterGroupsMessage, DBClusterParameterGroupsMessage> {
         let input = DescribeDBClusterParameterGroupsMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -2486,7 +2486,7 @@ extension DocDB {
     @inlinable
     public func describeDBClusterParametersPaginator(
         _ input: DescribeDBClusterParametersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBClusterParametersMessage, DBClusterParameterGroupDetails> {
         return .init(
             input: input,
@@ -2510,7 +2510,7 @@ extension DocDB {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBClusterParametersMessage, DBClusterParameterGroupDetails> {
         let input = DescribeDBClusterParametersMessage(
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -2529,7 +2529,7 @@ extension DocDB {
     @inlinable
     public func describeDBClusterSnapshotsPaginator(
         _ input: DescribeDBClusterSnapshotsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBClusterSnapshotsMessage, DBClusterSnapshotMessage> {
         return .init(
             input: input,
@@ -2559,7 +2559,7 @@ extension DocDB {
         includeShared: Bool? = nil,
         maxRecords: Int? = nil,
         snapshotType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBClusterSnapshotsMessage, DBClusterSnapshotMessage> {
         let input = DescribeDBClusterSnapshotsMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -2581,7 +2581,7 @@ extension DocDB {
     @inlinable
     public func describeDBClustersPaginator(
         _ input: DescribeDBClustersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBClustersMessage, DBClusterMessage> {
         return .init(
             input: input,
@@ -2603,7 +2603,7 @@ extension DocDB {
         dbClusterIdentifier: String? = nil,
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBClustersMessage, DBClusterMessage> {
         let input = DescribeDBClustersMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
@@ -2621,7 +2621,7 @@ extension DocDB {
     @inlinable
     public func describeDBEngineVersionsPaginator(
         _ input: DescribeDBEngineVersionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBEngineVersionsMessage, DBEngineVersionMessage> {
         return .init(
             input: input,
@@ -2653,7 +2653,7 @@ extension DocDB {
         listSupportedCharacterSets: Bool? = nil,
         listSupportedTimezones: Bool? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBEngineVersionsMessage, DBEngineVersionMessage> {
         let input = DescribeDBEngineVersionsMessage(
             dbParameterGroupFamily: dbParameterGroupFamily, 
@@ -2676,7 +2676,7 @@ extension DocDB {
     @inlinable
     public func describeDBInstancesPaginator(
         _ input: DescribeDBInstancesMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBInstancesMessage, DBInstanceMessage> {
         return .init(
             input: input,
@@ -2698,7 +2698,7 @@ extension DocDB {
         dbInstanceIdentifier: String? = nil,
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBInstancesMessage, DBInstanceMessage> {
         let input = DescribeDBInstancesMessage(
             dbInstanceIdentifier: dbInstanceIdentifier, 
@@ -2716,7 +2716,7 @@ extension DocDB {
     @inlinable
     public func describeDBSubnetGroupsPaginator(
         _ input: DescribeDBSubnetGroupsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDBSubnetGroupsMessage, DBSubnetGroupMessage> {
         return .init(
             input: input,
@@ -2738,7 +2738,7 @@ extension DocDB {
         dbSubnetGroupName: String? = nil,
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDBSubnetGroupsMessage, DBSubnetGroupMessage> {
         let input = DescribeDBSubnetGroupsMessage(
             dbSubnetGroupName: dbSubnetGroupName, 
@@ -2756,7 +2756,7 @@ extension DocDB {
     @inlinable
     public func describeEventSubscriptionsPaginator(
         _ input: DescribeEventSubscriptionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventSubscriptionsMessage, EventSubscriptionsMessage> {
         return .init(
             input: input,
@@ -2778,7 +2778,7 @@ extension DocDB {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         subscriptionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventSubscriptionsMessage, EventSubscriptionsMessage> {
         let input = DescribeEventSubscriptionsMessage(
             filters: filters, 
@@ -2796,7 +2796,7 @@ extension DocDB {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventsMessage> {
         return .init(
             input: input,
@@ -2828,7 +2828,7 @@ extension DocDB {
         sourceIdentifier: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventsMessage> {
         let input = DescribeEventsMessage(
             duration: duration, 
@@ -2851,7 +2851,7 @@ extension DocDB {
     @inlinable
     public func describeGlobalClustersPaginator(
         _ input: DescribeGlobalClustersMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeGlobalClustersMessage, GlobalClustersMessage> {
         return .init(
             input: input,
@@ -2873,7 +2873,7 @@ extension DocDB {
         filters: [Filter]? = nil,
         globalClusterIdentifier: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeGlobalClustersMessage, GlobalClustersMessage> {
         let input = DescribeGlobalClustersMessage(
             filters: filters, 
@@ -2891,7 +2891,7 @@ extension DocDB {
     @inlinable
     public func describeOrderableDBInstanceOptionsPaginator(
         _ input: DescribeOrderableDBInstanceOptionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrderableDBInstanceOptionsMessage, OrderableDBInstanceOptionsMessage> {
         return .init(
             input: input,
@@ -2921,7 +2921,7 @@ extension DocDB {
         licenseModel: String? = nil,
         maxRecords: Int? = nil,
         vpc: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrderableDBInstanceOptionsMessage, OrderableDBInstanceOptionsMessage> {
         let input = DescribeOrderableDBInstanceOptionsMessage(
             dbInstanceClass: dbInstanceClass, 
@@ -2943,7 +2943,7 @@ extension DocDB {
     @inlinable
     public func describePendingMaintenanceActionsPaginator(
         _ input: DescribePendingMaintenanceActionsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePendingMaintenanceActionsMessage, PendingMaintenanceActionsMessage> {
         return .init(
             input: input,
@@ -2965,7 +2965,7 @@ extension DocDB {
         filters: [Filter]? = nil,
         maxRecords: Int? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePendingMaintenanceActionsMessage, PendingMaintenanceActionsMessage> {
         let input = DescribePendingMaintenanceActionsMessage(
             filters: filters, 
@@ -3164,7 +3164,7 @@ extension DocDB {
     public func waitUntilDBInstanceAvailable(
         _ input: DescribeDBInstancesMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeDBInstancesMessage, _>(
             acceptors: [
@@ -3194,7 +3194,7 @@ extension DocDB {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeDBInstancesMessage(
             dbInstanceIdentifier: dbInstanceIdentifier, 
@@ -3214,7 +3214,7 @@ extension DocDB {
     public func waitUntilDBInstanceDeleted(
         _ input: DescribeDBInstancesMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeDBInstancesMessage, _>(
             acceptors: [
@@ -3244,7 +3244,7 @@ extension DocDB {
         filters: [Filter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeDBInstancesMessage(
             dbInstanceIdentifier: dbInstanceIdentifier, 

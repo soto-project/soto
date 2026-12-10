@@ -118,7 +118,7 @@ public struct ApiGatewayManagementApi: AWSService {
     /// Delete the connection with the provided id.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/@connections/{ConnectionId}", 
@@ -136,7 +136,7 @@ public struct ApiGatewayManagementApi: AWSService {
     @inlinable
     public func deleteConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectionRequest(
             connectionId: connectionId
@@ -147,7 +147,7 @@ public struct ApiGatewayManagementApi: AWSService {
     /// Get information about the connection with the provided id.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionResponse {
+    public func getConnection(_ input: GetConnectionRequest, logger: Logger = .current) async throws -> GetConnectionResponse {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/@connections/{ConnectionId}", 
@@ -165,7 +165,7 @@ public struct ApiGatewayManagementApi: AWSService {
     @inlinable
     public func getConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionResponse {
         let input = GetConnectionRequest(
             connectionId: connectionId
@@ -176,7 +176,7 @@ public struct ApiGatewayManagementApi: AWSService {
     /// Sends the provided data to the specified connection.
     @Sendable
     @inlinable
-    public func postToConnection(_ input: PostToConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func postToConnection(_ input: PostToConnectionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PostToConnection", 
             path: "/@connections/{ConnectionId}", 
@@ -196,7 +196,7 @@ public struct ApiGatewayManagementApi: AWSService {
     public func postToConnection(
         connectionId: String,
         data: AWSHTTPBody? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PostToConnectionRequest(
             connectionId: connectionId, 

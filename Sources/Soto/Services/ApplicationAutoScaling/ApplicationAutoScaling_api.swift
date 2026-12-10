@@ -130,7 +130,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Deletes the specified scaling policy for an Application Auto Scaling scalable target. Deleting a step scaling policy deletes the underlying alarm action, but does not delete the CloudWatch alarm associated with the scaling policy, even if it no longer has an associated action. For more information, see Delete a step scaling policy and Delete a target tracking scaling policy in the Application Auto Scaling User Guide.
     @Sendable
     @inlinable
-    public func deleteScalingPolicy(_ input: DeleteScalingPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScalingPolicyResponse {
+    public func deleteScalingPolicy(_ input: DeleteScalingPolicyRequest, logger: Logger = .current) async throws -> DeleteScalingPolicyResponse {
         try await self.client.execute(
             operation: "DeleteScalingPolicy", 
             path: "/", 
@@ -154,7 +154,7 @@ public struct ApplicationAutoScaling: AWSService {
         resourceId: String,
         scalableDimension: ScalableDimension,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScalingPolicyResponse {
         let input = DeleteScalingPolicyRequest(
             policyName: policyName, 
@@ -168,7 +168,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Deletes the specified scheduled action for an Application Auto Scaling scalable target. For more information, see Delete a scheduled action in the Application Auto Scaling User Guide.
     @Sendable
     @inlinable
-    public func deleteScheduledAction(_ input: DeleteScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduledActionResponse {
+    public func deleteScheduledAction(_ input: DeleteScheduledActionRequest, logger: Logger = .current) async throws -> DeleteScheduledActionResponse {
         try await self.client.execute(
             operation: "DeleteScheduledAction", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct ApplicationAutoScaling: AWSService {
         scalableDimension: ScalableDimension,
         scheduledActionName: String,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduledActionResponse {
         let input = DeleteScheduledActionRequest(
             resourceId: resourceId, 
@@ -206,7 +206,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Deregisters an Application Auto Scaling scalable target when you have finished using it. To see which resources have been registered, use DescribeScalableTargets.   Deregistering a scalable target deletes the scaling policies and the scheduled actions that are associated with it.
     @Sendable
     @inlinable
-    public func deregisterScalableTarget(_ input: DeregisterScalableTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterScalableTargetResponse {
+    public func deregisterScalableTarget(_ input: DeregisterScalableTargetRequest, logger: Logger = .current) async throws -> DeregisterScalableTargetResponse {
         try await self.client.execute(
             operation: "DeregisterScalableTarget", 
             path: "/", 
@@ -228,7 +228,7 @@ public struct ApplicationAutoScaling: AWSService {
         resourceId: String,
         scalableDimension: ScalableDimension,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterScalableTargetResponse {
         let input = DeregisterScalableTargetRequest(
             resourceId: resourceId, 
@@ -241,7 +241,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Gets information about the scalable targets in the specified namespace. You can filter the results using ResourceIds and ScalableDimension.
     @Sendable
     @inlinable
-    public func describeScalableTargets(_ input: DescribeScalableTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScalableTargetsResponse {
+    public func describeScalableTargets(_ input: DescribeScalableTargetsRequest, logger: Logger = .current) async throws -> DescribeScalableTargetsResponse {
         try await self.client.execute(
             operation: "DescribeScalableTargets", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct ApplicationAutoScaling: AWSService {
         resourceIds: [String]? = nil,
         scalableDimension: ScalableDimension? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScalableTargetsResponse {
         let input = DescribeScalableTargetsRequest(
             maxResults: maxResults, 
@@ -282,7 +282,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Provides descriptive information about the scaling activities in the specified namespace from the previous six weeks. You can filter the results using ResourceId and ScalableDimension. For information about viewing scaling activities using the Amazon Web Services CLI, see Scaling activities for Application Auto Scaling.
     @Sendable
     @inlinable
-    public func describeScalingActivities(_ input: DescribeScalingActivitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScalingActivitiesResponse {
+    public func describeScalingActivities(_ input: DescribeScalingActivitiesRequest, logger: Logger = .current) async throws -> DescribeScalingActivitiesResponse {
         try await self.client.execute(
             operation: "DescribeScalingActivities", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct ApplicationAutoScaling: AWSService {
         resourceId: String? = nil,
         scalableDimension: ScalableDimension? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScalingActivitiesResponse {
         let input = DescribeScalingActivitiesRequest(
             includeNotScaledActivities: includeNotScaledActivities, 
@@ -326,7 +326,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Describes the Application Auto Scaling scaling policies for the specified service namespace. You can filter the results using ResourceId, ScalableDimension, and PolicyNames. For more information, see Target tracking scaling policies and Step scaling policies in the Application Auto Scaling User Guide.
     @Sendable
     @inlinable
-    public func describeScalingPolicies(_ input: DescribeScalingPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScalingPoliciesResponse {
+    public func describeScalingPolicies(_ input: DescribeScalingPoliciesRequest, logger: Logger = .current) async throws -> DescribeScalingPoliciesResponse {
         try await self.client.execute(
             operation: "DescribeScalingPolicies", 
             path: "/", 
@@ -354,7 +354,7 @@ public struct ApplicationAutoScaling: AWSService {
         resourceId: String? = nil,
         scalableDimension: ScalableDimension? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScalingPoliciesResponse {
         let input = DescribeScalingPoliciesRequest(
             maxResults: maxResults, 
@@ -370,7 +370,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Describes the Application Auto Scaling scheduled actions for the specified service namespace. You can filter the results using the ResourceId, ScalableDimension, and ScheduledActionNames parameters. For more information, see Scheduled scaling in the Application Auto Scaling User Guide.
     @Sendable
     @inlinable
-    public func describeScheduledActions(_ input: DescribeScheduledActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScheduledActionsResponse {
+    public func describeScheduledActions(_ input: DescribeScheduledActionsRequest, logger: Logger = .current) async throws -> DescribeScheduledActionsResponse {
         try await self.client.execute(
             operation: "DescribeScheduledActions", 
             path: "/", 
@@ -398,7 +398,7 @@ public struct ApplicationAutoScaling: AWSService {
         scalableDimension: ScalableDimension? = nil,
         scheduledActionNames: [String]? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScheduledActionsResponse {
         let input = DescribeScheduledActionsRequest(
             maxResults: maxResults, 
@@ -414,7 +414,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Retrieves the forecast data for a predictive scaling policy. Load forecasts are predictions of the hourly load values using historical load data from CloudWatch and an analysis of historical trends. Capacity forecasts are represented as predicted values for the minimum capacity that is needed on an hourly basis, based on the hourly load forecast. A minimum of 24 hours of data is required to create the initial forecasts. However, having a full 14 days of historical data results in more accurate forecasts.
     @Sendable
     @inlinable
-    public func getPredictiveScalingForecast(_ input: GetPredictiveScalingForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPredictiveScalingForecastResponse {
+    public func getPredictiveScalingForecast(_ input: GetPredictiveScalingForecastRequest, logger: Logger = .current) async throws -> GetPredictiveScalingForecastResponse {
         try await self.client.execute(
             operation: "GetPredictiveScalingForecast", 
             path: "/", 
@@ -442,7 +442,7 @@ public struct ApplicationAutoScaling: AWSService {
         scalableDimension: ScalableDimension,
         serviceNamespace: ServiceNamespace,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPredictiveScalingForecastResponse {
         let input = GetPredictiveScalingForecastRequest(
             endTime: endTime, 
@@ -458,7 +458,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Returns all the tags on the specified Application Auto Scaling scalable target. For general information about tags, including the format and syntax, see Tagging your Amazon Web Services resources in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -476,7 +476,7 @@ public struct ApplicationAutoScaling: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -487,7 +487,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Creates or updates a scaling policy for an Application Auto Scaling scalable target. Each scalable target is identified by a service namespace, resource ID, and scalable dimension. A scaling policy applies to the scalable target identified by those three attributes. You cannot create a scaling policy until you have registered the resource as a scalable target. Multiple scaling policies can be in force at the same time for the same scalable target. You can have one or more target tracking scaling policies, one or more step scaling policies, or both. However, there is a chance that multiple policies could conflict, instructing the scalable target to scale out or in at the same time. Application Auto Scaling gives precedence to the policy that provides the largest capacity for both scale out and scale in. For example, if one policy increases capacity by 3, another policy increases capacity by 200 percent, and the current capacity is 10, Application Auto Scaling uses the policy with the highest calculated capacity (200% of 10 = 20) and scales out to 30.  We recommend caution, however, when using target tracking scaling policies with step scaling policies because conflicts between these policies can cause undesirable behavior. For example, if the step scaling policy initiates a scale-in activity before the target tracking policy is ready to scale in, the scale-in activity will not be blocked. After the scale-in activity completes, the target tracking policy could instruct the scalable target to scale out again.  For more information, see Target tracking scaling policies, Step scaling policies, and Predictive scaling policies  in the Application Auto Scaling User Guide.  If a scalable target is deregistered, the scalable target is no longer available to use scaling policies. Any scaling policies that were specified for the scalable target are deleted.
     @Sendable
     @inlinable
-    public func putScalingPolicy(_ input: PutScalingPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutScalingPolicyResponse {
+    public func putScalingPolicy(_ input: PutScalingPolicyRequest, logger: Logger = .current) async throws -> PutScalingPolicyResponse {
         try await self.client.execute(
             operation: "PutScalingPolicy", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct ApplicationAutoScaling: AWSService {
         serviceNamespace: ServiceNamespace,
         stepScalingPolicyConfiguration: StepScalingPolicyConfiguration? = nil,
         targetTrackingScalingPolicyConfiguration: TargetTrackingScalingPolicyConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutScalingPolicyResponse {
         let input = PutScalingPolicyRequest(
             policyName: policyName, 
@@ -537,7 +537,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Creates or updates a scheduled action for an Application Auto Scaling scalable target.  Each scalable target is identified by a service namespace, resource ID, and scalable dimension. A scheduled action applies to the scalable target identified by those three attributes. You cannot create a scheduled action until you have registered the resource as a scalable target. When you specify start and end times with a recurring schedule using a cron expression or rates, they form the boundaries for when the recurring action starts and stops. To update a scheduled action, specify the parameters that you want to change. If you don't specify start and end times, the old values are deleted. For more information, see Scheduled scaling in the Application Auto Scaling User Guide.  If a scalable target is deregistered, the scalable target is no longer available to run scheduled actions. Any scheduled actions that were specified for the scalable target are deleted.
     @Sendable
     @inlinable
-    public func putScheduledAction(_ input: PutScheduledActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutScheduledActionResponse {
+    public func putScheduledAction(_ input: PutScheduledActionRequest, logger: Logger = .current) async throws -> PutScheduledActionResponse {
         try await self.client.execute(
             operation: "PutScheduledAction", 
             path: "/", 
@@ -571,7 +571,7 @@ public struct ApplicationAutoScaling: AWSService {
         serviceNamespace: ServiceNamespace,
         startTime: Date? = nil,
         timezone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutScheduledActionResponse {
         let input = PutScheduledActionRequest(
             endTime: endTime, 
@@ -590,7 +590,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Registers or updates a scalable target, which is the resource that you want to scale. Scalable targets are uniquely identified by the combination of resource ID, scalable dimension, and namespace, which represents some capacity dimension of the underlying service. When you register a new scalable target, you must specify values for the minimum and maximum capacity. If the specified resource is not active in the target service, this operation does not change the resource's current capacity. Otherwise, it changes the resource's current capacity to a value that is inside of this range. If you add a scaling policy, current capacity is adjustable within the specified range when scaling starts. Application Auto Scaling scaling policies will not scale capacity to values that are outside of the minimum and maximum range. After you register a scalable target, you do not need to register it again to use other Application Auto Scaling operations. To see which resources have been registered, use DescribeScalableTargets. You can also view the scaling policies for a service namespace by using DescribeScalableTargets. If you no longer need a scalable target, you can deregister it by using DeregisterScalableTarget. To update a scalable target, specify the parameters that you want to change. Include the parameters that identify the scalable target: resource ID, scalable dimension, and namespace. Any parameters that you don't specify are not changed by this update request.   If you call the RegisterScalableTarget API operation to create a scalable target, there might be a brief delay until the operation achieves eventual consistency. You might become aware of this brief delay if you get unexpected errors when performing sequential operations. The typical strategy is to retry the request, and some Amazon Web Services SDKs include automatic backoff and retry logic. If you call the RegisterScalableTarget API operation to update an existing scalable target, Application Auto Scaling retrieves the current capacity of the resource. If it's below the minimum capacity or above the maximum capacity, Application Auto Scaling adjusts the capacity of the scalable target to place it within these bounds, even if you don't include the MinCapacity or MaxCapacity request parameters.
     @Sendable
     @inlinable
-    public func registerScalableTarget(_ input: RegisterScalableTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterScalableTargetResponse {
+    public func registerScalableTarget(_ input: RegisterScalableTargetRequest, logger: Logger = .current) async throws -> RegisterScalableTargetResponse {
         try await self.client.execute(
             operation: "RegisterScalableTarget", 
             path: "/", 
@@ -622,7 +622,7 @@ public struct ApplicationAutoScaling: AWSService {
         serviceNamespace: ServiceNamespace,
         suspendedState: SuspendedState? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterScalableTargetResponse {
         let input = RegisterScalableTargetRequest(
             maxCapacity: maxCapacity, 
@@ -640,7 +640,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Adds or edits tags on an Application Auto Scaling scalable target. Each tag consists of a tag key and a tag value, which are both case-sensitive strings. To add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key and a new tag value. You can use this operation to tag an Application Auto Scaling scalable target, but you cannot tag a scaling policy or scheduled action. You can also add tags to an Application Auto Scaling scalable target while creating it (RegisterScalableTarget). For general information about tags, including the format and syntax, see Tagging your Amazon Web Services resources in the Amazon Web Services General Reference. Use tags to control access to a scalable target. For more information, see Tagging support for Application Auto Scaling in the Application Auto Scaling User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -660,7 +660,7 @@ public struct ApplicationAutoScaling: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -672,7 +672,7 @@ public struct ApplicationAutoScaling: AWSService {
     /// Deletes tags from an Application Auto Scaling scalable target. To delete a tag, specify the tag key and the Application Auto Scaling scalable target.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -692,7 +692,7 @@ public struct ApplicationAutoScaling: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -723,7 +723,7 @@ extension ApplicationAutoScaling {
     @inlinable
     public func describeScalableTargetsPaginator(
         _ input: DescribeScalableTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeScalableTargetsRequest, DescribeScalableTargetsResponse> {
         return .init(
             input: input,
@@ -747,7 +747,7 @@ extension ApplicationAutoScaling {
         resourceIds: [String]? = nil,
         scalableDimension: ScalableDimension? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeScalableTargetsRequest, DescribeScalableTargetsResponse> {
         let input = DescribeScalableTargetsRequest(
             maxResults: maxResults, 
@@ -766,7 +766,7 @@ extension ApplicationAutoScaling {
     @inlinable
     public func describeScalingActivitiesPaginator(
         _ input: DescribeScalingActivitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeScalingActivitiesRequest, DescribeScalingActivitiesResponse> {
         return .init(
             input: input,
@@ -792,7 +792,7 @@ extension ApplicationAutoScaling {
         resourceId: String? = nil,
         scalableDimension: ScalableDimension? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeScalingActivitiesRequest, DescribeScalingActivitiesResponse> {
         let input = DescribeScalingActivitiesRequest(
             includeNotScaledActivities: includeNotScaledActivities, 
@@ -812,7 +812,7 @@ extension ApplicationAutoScaling {
     @inlinable
     public func describeScalingPoliciesPaginator(
         _ input: DescribeScalingPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeScalingPoliciesRequest, DescribeScalingPoliciesResponse> {
         return .init(
             input: input,
@@ -838,7 +838,7 @@ extension ApplicationAutoScaling {
         resourceId: String? = nil,
         scalableDimension: ScalableDimension? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeScalingPoliciesRequest, DescribeScalingPoliciesResponse> {
         let input = DescribeScalingPoliciesRequest(
             maxResults: maxResults, 
@@ -858,7 +858,7 @@ extension ApplicationAutoScaling {
     @inlinable
     public func describeScheduledActionsPaginator(
         _ input: DescribeScheduledActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeScheduledActionsRequest, DescribeScheduledActionsResponse> {
         return .init(
             input: input,
@@ -884,7 +884,7 @@ extension ApplicationAutoScaling {
         scalableDimension: ScalableDimension? = nil,
         scheduledActionNames: [String]? = nil,
         serviceNamespace: ServiceNamespace,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeScheduledActionsRequest, DescribeScheduledActionsResponse> {
         let input = DescribeScheduledActionsRequest(
             maxResults: maxResults, 

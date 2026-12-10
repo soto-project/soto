@@ -160,7 +160,7 @@ public struct SageMakerRuntime: AWSService {
     /// After you deploy a model into production using Amazon SageMaker AI hosting services, your client applications use this API to get inferences from the model hosted at the specified endpoint.  For an overview of Amazon SageMaker AI, see How It Works.  Amazon SageMaker AI strips all POST headers except those supported by the API. Amazon SageMaker AI might add additional headers. You should not rely on the behavior of headers outside those enumerated in the request syntax.  Calls to InvokeEndpoint are authenticated by using Amazon Web Services Signature Version 4. For information, see Authenticating Requests (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference. A customer's model containers must respond to requests within 60 seconds. The model itself can have a maximum processing time of 60 seconds before responding to invocations. If your model is going to take 50-60 seconds of processing time, the SDK socket timeout should be set to be 70 seconds.  Endpoints are scoped to an individual account, and are not public. The URL does not contain the account ID, but Amazon SageMaker AI determines the account ID from the authentication token that is supplied by the caller.
     @Sendable
     @inlinable
-    public func invokeEndpoint(_ input: InvokeEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeEndpointOutput {
+    public func invokeEndpoint(_ input: InvokeEndpointInput, logger: Logger = .current) async throws -> InvokeEndpointOutput {
         try await self.client.execute(
             operation: "InvokeEndpoint", 
             path: "/endpoints/{EndpointName}/invocations", 
@@ -202,7 +202,7 @@ public struct SageMakerRuntime: AWSService {
         targetContainerHostname: String? = nil,
         targetModel: String? = nil,
         targetVariant: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeEndpointOutput {
         let input = InvokeEndpointInput(
             accept: accept, 
@@ -225,7 +225,7 @@ public struct SageMakerRuntime: AWSService {
     /// After you deploy a model into production using Amazon SageMaker AI hosting services, your client applications use this API to get inferences from the model hosted at the specified endpoint in an asynchronous manner. Inference requests sent to this API are enqueued for asynchronous processing. The processing of the inference request may or may not complete before you receive a response from this API. The response from this API will not contain the result of the inference request but contain information about where you can locate it. Amazon SageMaker AI strips all POST headers except those supported by the API. Amazon SageMaker AI might add additional headers. You should not rely on the behavior of headers outside those enumerated in the request syntax.  Calls to InvokeEndpointAsync are authenticated by using Amazon Web Services Signature Version 4. For information, see Authenticating Requests (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference.
     @Sendable
     @inlinable
-    public func invokeEndpointAsync(_ input: InvokeEndpointAsyncInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeEndpointAsyncOutput {
+    public func invokeEndpointAsync(_ input: InvokeEndpointAsyncInput, logger: Logger = .current) async throws -> InvokeEndpointAsyncOutput {
         try await self.client.execute(
             operation: "InvokeEndpointAsync", 
             path: "/endpoints/{EndpointName}/async-invocations", 
@@ -263,7 +263,7 @@ public struct SageMakerRuntime: AWSService {
         invocationTimeoutSeconds: Int? = nil,
         requestTTLSeconds: Int? = nil,
         s3OutputPathExtension: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeEndpointAsyncOutput {
         let input = InvokeEndpointAsyncInput(
             accept: accept, 
@@ -284,7 +284,7 @@ public struct SageMakerRuntime: AWSService {
     /// Invokes a model at the specified endpoint to return the inference response as a stream. The inference stream provides the response payload incrementally as a series of parts. Before you can get an inference stream, you must have access to a model that's deployed using Amazon SageMaker AI hosting services, and the container for that model must support inference streaming. For more information that can help you use this API, see the following sections in the Amazon SageMaker AI Developer Guide:   For information about how to add streaming support to a model, see How Containers Serve Requests.   For information about how to process the streaming response, see Invoke real-time endpoints.   Before you can use this operation, your IAM permissions must allow the sagemaker:InvokeEndpoint action. For more information about Amazon SageMaker AI actions for IAM policies, see Actions, resources, and condition keys for Amazon SageMaker AI in the IAM Service Authorization Reference. Amazon SageMaker AI strips all POST headers except those supported by the API. Amazon SageMaker AI might add additional headers. You should not rely on the behavior of headers outside those enumerated in the request syntax.  Calls to InvokeEndpointWithResponseStream are authenticated by using Amazon Web Services Signature Version 4. For information, see Authenticating Requests (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference.
     @Sendable
     @inlinable
-    public func invokeEndpointWithResponseStream(_ input: InvokeEndpointWithResponseStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeEndpointWithResponseStreamOutput {
+    public func invokeEndpointWithResponseStream(_ input: InvokeEndpointWithResponseStreamInput, logger: Logger = .current) async throws -> InvokeEndpointWithResponseStreamOutput {
         try await self.client.execute(
             operation: "InvokeEndpointWithResponseStream", 
             path: "/endpoints/{EndpointName}/invocations-response-stream", 
@@ -322,7 +322,7 @@ public struct SageMakerRuntime: AWSService {
         sessionId: String? = nil,
         targetContainerHostname: String? = nil,
         targetVariant: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeEndpointWithResponseStreamOutput {
         let input = InvokeEndpointWithResponseStreamInput(
             accept: accept, 

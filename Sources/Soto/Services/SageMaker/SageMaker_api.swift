@@ -162,7 +162,7 @@ public struct SageMaker: AWSService {
     /// Creates an association between the source and the destination. A source can be associated with multiple destinations, and a destination can be associated with multiple sources. An association is a lineage tracking entity. For more information, see Amazon SageMaker ML Lineage Tracking.
     @Sendable
     @inlinable
-    public func addAssociation(_ input: AddAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddAssociationResponse {
+    public func addAssociation(_ input: AddAssociationRequest, logger: Logger = .current) async throws -> AddAssociationResponse {
         try await self.client.execute(
             operation: "AddAssociation", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct SageMaker: AWSService {
         associationType: AssociationEdgeType? = nil,
         destinationArn: String? = nil,
         sourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddAssociationResponse {
         let input = AddAssociationRequest(
             associationType: associationType, 
@@ -197,7 +197,7 @@ public struct SageMaker: AWSService {
     /// Adds or overwrites one or more tags for the specified SageMaker resource. You can add tags to notebook instances, training jobs, hyperparameter tuning jobs, batch transform jobs, models, labeling jobs, work teams, endpoint configurations, and endpoints. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see For more information, see Amazon Web Services Tagging Strategies.  Tags that you add to a hyperparameter tuning job by calling this API are also added to any training jobs that the hyperparameter tuning job launches after you call this API, but not to training jobs that the hyperparameter tuning job launched before you called this API. To make sure that the tags associated with a hyperparameter tuning job are also added to all training jobs that the hyperparameter tuning job launches, add the tags when you first create the tuning job by specifying them in the Tags parameter of CreateHyperParameterTuningJob    Tags that you add to a SageMaker Domain or User Profile by calling this API are also added to any Apps that the Domain or User Profile launches after you call this API, but not to Apps that the Domain or User Profile launched before you called this API. To make sure that the tags associated with a Domain or User Profile are also added to all Apps that the Domain or User Profile launches, add the tags when you first create the Domain or User Profile by specifying them in the Tags parameter of CreateDomain or CreateUserProfile.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsOutput {
+    public func addTags(_ input: AddTagsInput, logger: Logger = .current) async throws -> AddTagsOutput {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/", 
@@ -217,7 +217,7 @@ public struct SageMaker: AWSService {
     public func addTags(
         resourceArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsOutput {
         let input = AddTagsInput(
             resourceArn: resourceArn, 
@@ -229,7 +229,7 @@ public struct SageMaker: AWSService {
     /// Associates a trial component with a trial. A trial component can be associated with multiple trials. To disassociate a trial component from a trial, call the DisassociateTrialComponent API.
     @Sendable
     @inlinable
-    public func associateTrialComponent(_ input: AssociateTrialComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTrialComponentResponse {
+    public func associateTrialComponent(_ input: AssociateTrialComponentRequest, logger: Logger = .current) async throws -> AssociateTrialComponentResponse {
         try await self.client.execute(
             operation: "AssociateTrialComponent", 
             path: "/", 
@@ -249,7 +249,7 @@ public struct SageMaker: AWSService {
     public func associateTrialComponent(
         trialComponentName: String? = nil,
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTrialComponentResponse {
         let input = AssociateTrialComponentRequest(
             trialComponentName: trialComponentName, 
@@ -261,7 +261,7 @@ public struct SageMaker: AWSService {
     ///  Attaches an elastic network interface (ENI) to a node in a HyperPod cluster.   To use this operation, you must have the sagemaker:AttachClusterNodeNetworkInterface permission.
     @Sendable
     @inlinable
-    public func attachClusterNodeNetworkInterface(_ input: AttachClusterNodeNetworkInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachClusterNodeNetworkInterfaceResponse {
+    public func attachClusterNodeNetworkInterface(_ input: AttachClusterNodeNetworkInterfaceRequest, logger: Logger = .current) async throws -> AttachClusterNodeNetworkInterfaceResponse {
         try await self.client.execute(
             operation: "AttachClusterNodeNetworkInterface", 
             path: "/", 
@@ -283,7 +283,7 @@ public struct SageMaker: AWSService {
         clusterName: String? = nil,
         networkInterfaceId: String? = nil,
         nodeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachClusterNodeNetworkInterfaceResponse {
         let input = AttachClusterNodeNetworkInterfaceRequest(
             clusterName: clusterName, 
@@ -296,7 +296,7 @@ public struct SageMaker: AWSService {
     ///  Attaches your Amazon Elastic Block Store (Amazon EBS) volume to a node in your EKS orchestrated HyperPod cluster.   This API works with the Amazon Elastic Block Store (Amazon EBS) Container Storage Interface (CSI) driver to manage the lifecycle of persistent storage in your HyperPod EKS clusters.
     @Sendable
     @inlinable
-    public func attachClusterNodeVolume(_ input: AttachClusterNodeVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachClusterNodeVolumeResponse {
+    public func attachClusterNodeVolume(_ input: AttachClusterNodeVolumeRequest, logger: Logger = .current) async throws -> AttachClusterNodeVolumeResponse {
         try await self.client.execute(
             operation: "AttachClusterNodeVolume", 
             path: "/", 
@@ -318,7 +318,7 @@ public struct SageMaker: AWSService {
         clusterArn: String? = nil,
         nodeId: String? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachClusterNodeVolumeResponse {
         let input = AttachClusterNodeVolumeRequest(
             clusterArn: clusterArn, 
@@ -331,7 +331,7 @@ public struct SageMaker: AWSService {
     /// Adds nodes to a HyperPod cluster by incrementing the target count for one or more instance groups. This operation returns a unique NodeLogicalId for each node being added, which can be used to track the provisioning status of the node. This API provides a safer alternative to UpdateCluster for scaling operations by avoiding unintended configuration changes.  This API is only supported for clusters using Continuous as the NodeProvisioningMode.
     @Sendable
     @inlinable
-    public func batchAddClusterNodes(_ input: BatchAddClusterNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAddClusterNodesResponse {
+    public func batchAddClusterNodes(_ input: BatchAddClusterNodesRequest, logger: Logger = .current) async throws -> BatchAddClusterNodesResponse {
         try await self.client.execute(
             operation: "BatchAddClusterNodes", 
             path: "/", 
@@ -353,7 +353,7 @@ public struct SageMaker: AWSService {
         clientToken: String? = nil,
         clusterName: String,
         nodesToAdd: [AddClusterNodeSpecification]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAddClusterNodesResponse {
         let input = BatchAddClusterNodesRequest(
             clientToken: clientToken, 
@@ -366,7 +366,7 @@ public struct SageMaker: AWSService {
     /// Deletes specific nodes within a SageMaker HyperPod cluster. BatchDeleteClusterNodes accepts a cluster name and a list of node IDs.    To safeguard your work, back up your data to Amazon S3 or an FSx for Lustre file system before invoking the API on a worker node group. This will help prevent any potential data loss from the instance root volume. For more information about backup, see Use the backup script provided by SageMaker HyperPod.    If you want to invoke this API on an existing cluster, you'll first need to patch the cluster by running the UpdateClusterSoftware API. For more information about patching a cluster, see Update the SageMaker HyperPod platform software of a cluster.
     @Sendable
     @inlinable
-    public func batchDeleteClusterNodes(_ input: BatchDeleteClusterNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteClusterNodesResponse {
+    public func batchDeleteClusterNodes(_ input: BatchDeleteClusterNodesRequest, logger: Logger = .current) async throws -> BatchDeleteClusterNodesResponse {
         try await self.client.execute(
             operation: "BatchDeleteClusterNodes", 
             path: "/", 
@@ -388,7 +388,7 @@ public struct SageMaker: AWSService {
         clusterName: String? = nil,
         nodeIds: [String]? = nil,
         nodeLogicalIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteClusterNodesResponse {
         let input = BatchDeleteClusterNodesRequest(
             clusterName: clusterName, 
@@ -401,7 +401,7 @@ public struct SageMaker: AWSService {
     /// This action batch describes a list of versioned model packages
     @Sendable
     @inlinable
-    public func batchDescribeModelPackage(_ input: BatchDescribeModelPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDescribeModelPackageOutput {
+    public func batchDescribeModelPackage(_ input: BatchDescribeModelPackageInput, logger: Logger = .current) async throws -> BatchDescribeModelPackageOutput {
         try await self.client.execute(
             operation: "BatchDescribeModelPackage", 
             path: "/", 
@@ -419,7 +419,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func batchDescribeModelPackage(
         modelPackageArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDescribeModelPackageOutput {
         let input = BatchDescribeModelPackageInput(
             modelPackageArnList: modelPackageArnList
@@ -430,7 +430,7 @@ public struct SageMaker: AWSService {
     /// Reboots specific nodes within a SageMaker HyperPod cluster using a soft recovery mechanism. BatchRebootClusterNodes performs a graceful reboot of the specified nodes by calling the Amazon Elastic Compute Cloud RebootInstances API, which attempts to cleanly shut down the operating system before restarting the instance. This operation is useful for recovering from transient issues or applying certain configuration changes that require a restart.    Rebooting a node may cause temporary service interruption for workloads running on that node. Ensure your workloads can handle node restarts or use appropriate scheduling to minimize impact.   You can reboot up to 25 nodes in a single request.   For SageMaker HyperPod clusters using the Slurm workload manager, ensure rebooting nodes will not disrupt critical cluster operations.
     @Sendable
     @inlinable
-    public func batchRebootClusterNodes(_ input: BatchRebootClusterNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchRebootClusterNodesResponse {
+    public func batchRebootClusterNodes(_ input: BatchRebootClusterNodesRequest, logger: Logger = .current) async throws -> BatchRebootClusterNodesResponse {
         try await self.client.execute(
             operation: "BatchRebootClusterNodes", 
             path: "/", 
@@ -452,7 +452,7 @@ public struct SageMaker: AWSService {
         clusterName: String? = nil,
         nodeIds: [String]? = nil,
         nodeLogicalIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchRebootClusterNodesResponse {
         let input = BatchRebootClusterNodesRequest(
             clusterName: clusterName, 
@@ -465,7 +465,7 @@ public struct SageMaker: AWSService {
     /// Replaces specific nodes within a SageMaker HyperPod cluster with new hardware. BatchReplaceClusterNodes terminates the specified instances and provisions new replacement instances with the same configuration but fresh hardware. The Amazon Machine Image (AMI) and instance configuration remain the same. This operation is useful for recovering from hardware failures or persistent issues that cannot be resolved through a reboot.     Data Loss Warning: Replacing nodes destroys all instance volumes, including both root and secondary volumes. All data stored on these volumes will be permanently lost and cannot be recovered.   To safeguard your work, back up your data to Amazon S3 or an FSx for Lustre file system before invoking the API on a worker node group. This will help prevent any potential data loss from the instance root volume. For more information about backup, see Use the backup script provided by SageMaker HyperPod.   If you want to invoke this API on an existing cluster, you'll first need to patch the cluster by running the UpdateClusterSoftware API. For more information about patching a cluster, see Update the SageMaker HyperPod platform software of a cluster.   You can replace up to 25 nodes in a single request.
     @Sendable
     @inlinable
-    public func batchReplaceClusterNodes(_ input: BatchReplaceClusterNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchReplaceClusterNodesResponse {
+    public func batchReplaceClusterNodes(_ input: BatchReplaceClusterNodesRequest, logger: Logger = .current) async throws -> BatchReplaceClusterNodesResponse {
         try await self.client.execute(
             operation: "BatchReplaceClusterNodes", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct SageMaker: AWSService {
         clusterName: String? = nil,
         nodeIds: [String]? = nil,
         nodeLogicalIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchReplaceClusterNodesResponse {
         let input = BatchReplaceClusterNodesRequest(
             clusterName: clusterName, 
@@ -500,7 +500,7 @@ public struct SageMaker: AWSService {
     /// Creates a benchmark job that runs performance benchmarks against inference infrastructure using a predefined AI workload configuration. The benchmark job measures metrics such as latency, throughput, and cost for your generative AI inference endpoints.
     @Sendable
     @inlinable
-    public func createAIBenchmarkJob(_ input: CreateAIBenchmarkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIBenchmarkJobResponse {
+    public func createAIBenchmarkJob(_ input: CreateAIBenchmarkJobRequest, logger: Logger = .current) async throws -> CreateAIBenchmarkJobResponse {
         try await self.client.execute(
             operation: "CreateAIBenchmarkJob", 
             path: "/", 
@@ -530,7 +530,7 @@ public struct SageMaker: AWSService {
         outputConfig: AIBenchmarkOutputConfig? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIBenchmarkJobResponse {
         let input = CreateAIBenchmarkJobRequest(
             aiBenchmarkJobName: aiBenchmarkJobName, 
@@ -547,7 +547,7 @@ public struct SageMaker: AWSService {
     /// Creates a recommendation job that generates intelligent optimization recommendations for generative AI inference deployments. The job analyzes your model, workload configuration, and performance targets to recommend optimal instance types, model optimization techniques (such as quantization and speculative decoding), and deployment configurations.
     @Sendable
     @inlinable
-    public func createAIRecommendationJob(_ input: CreateAIRecommendationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIRecommendationJobResponse {
+    public func createAIRecommendationJob(_ input: CreateAIRecommendationJobRequest, logger: Logger = .current) async throws -> CreateAIRecommendationJobResponse {
         try await self.client.execute(
             operation: "CreateAIRecommendationJob", 
             path: "/", 
@@ -585,7 +585,7 @@ public struct SageMaker: AWSService {
         performanceTarget: AIRecommendationPerformanceTarget? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIRecommendationJobResponse {
         let input = CreateAIRecommendationJobRequest(
             adapterSource: adapterSource, 
@@ -606,7 +606,7 @@ public struct SageMaker: AWSService {
     /// Creates a reusable AI workload configuration that defines datasets, data sources, and benchmark tool settings for consistent performance testing of generative AI inference deployments on Amazon SageMaker AI.
     @Sendable
     @inlinable
-    public func createAIWorkloadConfig(_ input: CreateAIWorkloadConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIWorkloadConfigResponse {
+    public func createAIWorkloadConfig(_ input: CreateAIWorkloadConfigRequest, logger: Logger = .current) async throws -> CreateAIWorkloadConfigResponse {
         try await self.client.execute(
             operation: "CreateAIWorkloadConfig", 
             path: "/", 
@@ -630,7 +630,7 @@ public struct SageMaker: AWSService {
         aiWorkloadConfigs: AIWorkloadConfigs? = nil,
         datasetConfig: AIDatasetConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIWorkloadConfigResponse {
         let input = CreateAIWorkloadConfigRequest(
             aiWorkloadConfigName: aiWorkloadConfigName, 
@@ -644,7 +644,7 @@ public struct SageMaker: AWSService {
     /// Creates an action. An action is a lineage tracking entity that represents an action or activity. For example, a model deployment or an HPO job. Generally, an action involves at least one input or output artifact. For more information, see Amazon SageMaker ML Lineage Tracking.
     @Sendable
     @inlinable
-    public func createAction(_ input: CreateActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateActionResponse {
+    public func createAction(_ input: CreateActionRequest, logger: Logger = .current) async throws -> CreateActionResponse {
         try await self.client.execute(
             operation: "CreateAction", 
             path: "/", 
@@ -676,7 +676,7 @@ public struct SageMaker: AWSService {
         source: ActionSource? = nil,
         status: ActionStatus? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateActionResponse {
         let input = CreateActionRequest(
             actionName: actionName, 
@@ -694,7 +694,7 @@ public struct SageMaker: AWSService {
     /// Create a machine learning algorithm that you can use in SageMaker and list in the Amazon Web Services Marketplace.
     @Sendable
     @inlinable
-    public func createAlgorithm(_ input: CreateAlgorithmInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAlgorithmOutput {
+    public func createAlgorithm(_ input: CreateAlgorithmInput, logger: Logger = .current) async throws -> CreateAlgorithmOutput {
         try await self.client.execute(
             operation: "CreateAlgorithm", 
             path: "/", 
@@ -724,7 +724,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         trainingSpecification: TrainingSpecification? = nil,
         validationSpecification: AlgorithmValidationSpecification? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAlgorithmOutput {
         let input = CreateAlgorithmInput(
             algorithmDescription: algorithmDescription, 
@@ -741,7 +741,7 @@ public struct SageMaker: AWSService {
     /// Creates a running app for the specified UserProfile. This operation is automatically invoked by Amazon SageMaker AI upon access to the associated Domain, and when new kernel configurations are selected by the user. A user may have multiple Apps active simultaneously.
     @Sendable
     @inlinable
-    public func createApp(_ input: CreateAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppResponse {
+    public func createApp(_ input: CreateAppRequest, logger: Logger = .current) async throws -> CreateAppResponse {
         try await self.client.execute(
             operation: "CreateApp", 
             path: "/", 
@@ -773,7 +773,7 @@ public struct SageMaker: AWSService {
         spaceName: String? = nil,
         tags: [Tag]? = nil,
         userProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppResponse {
         let input = CreateAppRequest(
             appName: appName, 
@@ -791,7 +791,7 @@ public struct SageMaker: AWSService {
     /// Creates a configuration for running a SageMaker AI image as a KernelGateway app. The configuration specifies the Amazon Elastic File System storage volume on the image, and a list of the kernels in the image.
     @Sendable
     @inlinable
-    public func createAppImageConfig(_ input: CreateAppImageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppImageConfigResponse {
+    public func createAppImageConfig(_ input: CreateAppImageConfigRequest, logger: Logger = .current) async throws -> CreateAppImageConfigResponse {
         try await self.client.execute(
             operation: "CreateAppImageConfig", 
             path: "/", 
@@ -817,7 +817,7 @@ public struct SageMaker: AWSService {
         jupyterLabAppImageConfig: JupyterLabAppImageConfig? = nil,
         kernelGatewayImageConfig: KernelGatewayImageConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppImageConfigResponse {
         let input = CreateAppImageConfigRequest(
             appImageConfigName: appImageConfigName, 
@@ -832,7 +832,7 @@ public struct SageMaker: AWSService {
     /// Creates an artifact. An artifact is a lineage tracking entity that represents a URI addressable object or data. Some examples are the S3 URI of a dataset and the ECR registry path of an image. For more information, see Amazon SageMaker ML Lineage Tracking.
     @Sendable
     @inlinable
-    public func createArtifact(_ input: CreateArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateArtifactResponse {
+    public func createArtifact(_ input: CreateArtifactRequest, logger: Logger = .current) async throws -> CreateArtifactResponse {
         try await self.client.execute(
             operation: "CreateArtifact", 
             path: "/", 
@@ -860,7 +860,7 @@ public struct SageMaker: AWSService {
         properties: [String: String]? = nil,
         source: ArtifactSource? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateArtifactResponse {
         let input = CreateArtifactRequest(
             artifactName: artifactName, 
@@ -876,7 +876,7 @@ public struct SageMaker: AWSService {
     /// Creates an Autopilot job also referred to as Autopilot experiment or AutoML job. An AutoML job in SageMaker AI is a fully automated process that allows you to build machine learning models with minimal effort and machine learning expertise. When initiating an AutoML job, you provide your data and optionally specify parameters tailored to your use case. SageMaker AI then automates the entire model development lifecycle, including data preprocessing, model training, tuning, and evaluation. AutoML jobs are designed to simplify and accelerate the model building process by automating various tasks and exploring different combinations of machine learning algorithms, data preprocessing techniques, and hyperparameter values. The output of an AutoML job comprises one or more trained models ready for deployment and inference. Additionally, SageMaker AI AutoML jobs generate a candidate model leaderboard, allowing you to select the best-performing model for deployment. For more information about AutoML jobs, see https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html in the SageMaker AI developer guide.  We recommend using the new versions CreateAutoMLJobV2 and DescribeAutoMLJobV2, which offer backward compatibility.  CreateAutoMLJobV2 can manage tabular problem types identical to those of its previous version CreateAutoMLJob, as well as time-series forecasting, non-tabular problem types such as image or text classification, and text generation (LLMs fine-tuning). Find guidelines about how to migrate a CreateAutoMLJob to CreateAutoMLJobV2 in Migrate a CreateAutoMLJob to CreateAutoMLJobV2.  You can find the best-performing model after you run an AutoML job by calling DescribeAutoMLJobV2 (recommended) or DescribeAutoMLJob.
     @Sendable
     @inlinable
-    public func createAutoMLJob(_ input: CreateAutoMLJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutoMLJobResponse {
+    public func createAutoMLJob(_ input: CreateAutoMLJobRequest, logger: Logger = .current) async throws -> CreateAutoMLJobResponse {
         try await self.client.execute(
             operation: "CreateAutoMLJob", 
             path: "/", 
@@ -912,7 +912,7 @@ public struct SageMaker: AWSService {
         problemType: ProblemType? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutoMLJobResponse {
         let input = CreateAutoMLJobRequest(
             autoMLJobConfig: autoMLJobConfig, 
@@ -932,7 +932,7 @@ public struct SageMaker: AWSService {
     /// Creates an Autopilot job also referred to as Autopilot experiment or AutoML job V2. An AutoML job in SageMaker AI is a fully automated process that allows you to build machine learning models with minimal effort and machine learning expertise. When initiating an AutoML job, you provide your data and optionally specify parameters tailored to your use case. SageMaker AI then automates the entire model development lifecycle, including data preprocessing, model training, tuning, and evaluation. AutoML jobs are designed to simplify and accelerate the model building process by automating various tasks and exploring different combinations of machine learning algorithms, data preprocessing techniques, and hyperparameter values. The output of an AutoML job comprises one or more trained models ready for deployment and inference. Additionally, SageMaker AI AutoML jobs generate a candidate model leaderboard, allowing you to select the best-performing model for deployment. For more information about AutoML jobs, see https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html in the SageMaker AI developer guide. AutoML jobs V2 support various problem types such as regression, binary, and multiclass classification with tabular data, text and image classification, time-series forecasting, and fine-tuning of large language models (LLMs) for text generation.   CreateAutoMLJobV2 and DescribeAutoMLJobV2 are new versions of CreateAutoMLJob and DescribeAutoMLJob which offer backward compatibility.  CreateAutoMLJobV2 can manage tabular problem types identical to those of its previous version CreateAutoMLJob, as well as time-series forecasting, non-tabular problem types such as image or text classification, and text generation (LLMs fine-tuning). Find guidelines about how to migrate a CreateAutoMLJob to CreateAutoMLJobV2 in Migrate a CreateAutoMLJob to CreateAutoMLJobV2.  For the list of available problem types supported by CreateAutoMLJobV2, see AutoMLProblemTypeConfig. You can find the best-performing model after you run an AutoML job V2 by calling DescribeAutoMLJobV2.
     @Sendable
     @inlinable
-    public func createAutoMLJobV2(_ input: CreateAutoMLJobV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutoMLJobV2Response {
+    public func createAutoMLJobV2(_ input: CreateAutoMLJobV2Request, logger: Logger = .current) async throws -> CreateAutoMLJobV2Response {
         try await self.client.execute(
             operation: "CreateAutoMLJobV2", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         securityConfig: AutoMLSecurityConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutoMLJobV2Response {
         let input = CreateAutoMLJobV2Request(
             autoMLComputeConfig: autoMLComputeConfig, 
@@ -991,7 +991,7 @@ public struct SageMaker: AWSService {
     /// Creates an Amazon SageMaker HyperPod cluster. SageMaker HyperPod is a capability of SageMaker for creating and managing persistent clusters for developing large machine learning models, such as large language models (LLMs) and diffusion models. To learn more, see Amazon SageMaker HyperPod in the Amazon SageMaker Developer Guide.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -1031,7 +1031,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         tieredStorageConfig: ClusterTieredStorageConfig? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             autoScaling: autoScaling, 
@@ -1053,7 +1053,7 @@ public struct SageMaker: AWSService {
     /// Create cluster policy configuration. This policy is used for task prioritization and fair-share allocation of idle compute. This helps prioritize critical workloads and distributes idle compute across entities.
     @Sendable
     @inlinable
-    public func createClusterSchedulerConfig(_ input: CreateClusterSchedulerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterSchedulerConfigResponse {
+    public func createClusterSchedulerConfig(_ input: CreateClusterSchedulerConfigRequest, logger: Logger = .current) async throws -> CreateClusterSchedulerConfigResponse {
         try await self.client.execute(
             operation: "CreateClusterSchedulerConfig", 
             path: "/", 
@@ -1079,7 +1079,7 @@ public struct SageMaker: AWSService {
         name: String? = nil,
         schedulerConfig: SchedulerConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterSchedulerConfigResponse {
         let input = CreateClusterSchedulerConfigRequest(
             clusterArn: clusterArn, 
@@ -1094,7 +1094,7 @@ public struct SageMaker: AWSService {
     /// Creates a Git repository as a resource in your SageMaker AI account. You can associate the repository with notebook instances so that you can use Git source control for the notebooks you create. The Git repository is a resource in your SageMaker AI account, so it can be associated with more than one notebook instance, and it persists independently from the lifecycle of any notebook instances it is associated with. The repository can be hosted either in Amazon Web Services CodeCommit or in any other Git repository.
     @Sendable
     @inlinable
-    public func createCodeRepository(_ input: CreateCodeRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeRepositoryOutput {
+    public func createCodeRepository(_ input: CreateCodeRepositoryInput, logger: Logger = .current) async throws -> CreateCodeRepositoryOutput {
         try await self.client.execute(
             operation: "CreateCodeRepository", 
             path: "/", 
@@ -1116,7 +1116,7 @@ public struct SageMaker: AWSService {
         codeRepositoryName: String? = nil,
         gitConfig: GitConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeRepositoryOutput {
         let input = CreateCodeRepositoryInput(
             codeRepositoryName: codeRepositoryName, 
@@ -1129,7 +1129,7 @@ public struct SageMaker: AWSService {
     /// Starts a model compilation job. After the model has been compiled, Amazon SageMaker AI saves the resulting model artifacts to an Amazon Simple Storage Service (Amazon S3) bucket that you specify.  If you choose to host your model using Amazon SageMaker AI hosting services, you can use the resulting model artifacts as part of the model. You can also use the artifacts with Amazon Web Services IoT Greengrass. In that case, deploy them as an ML resource. In the request body, you provide the following:   A name for the compilation job    Information about the input model artifacts    The output location for the compiled model and the device (target) that the model runs on    The Amazon Resource Name (ARN) of the IAM role that Amazon SageMaker AI assumes to perform the model compilation job.    You can also provide a Tag to track the model compilation job's resource use and costs. The response body contains the CompilationJobArn for the compiled job. To stop a model compilation job, use StopCompilationJob. To get information about a particular model compilation job, use DescribeCompilationJob. To get information about multiple model compilation jobs, use ListCompilationJobs.
     @Sendable
     @inlinable
-    public func createCompilationJob(_ input: CreateCompilationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCompilationJobResponse {
+    public func createCompilationJob(_ input: CreateCompilationJobRequest, logger: Logger = .current) async throws -> CreateCompilationJobResponse {
         try await self.client.execute(
             operation: "CreateCompilationJob", 
             path: "/", 
@@ -1161,7 +1161,7 @@ public struct SageMaker: AWSService {
         stoppingCondition: StoppingCondition? = nil,
         tags: [Tag]? = nil,
         vpcConfig: NeoVpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCompilationJobResponse {
         let input = CreateCompilationJobRequest(
             compilationJobName: compilationJobName, 
@@ -1179,7 +1179,7 @@ public struct SageMaker: AWSService {
     /// Create compute allocation definition. This defines how compute is allocated, shared, and borrowed for specified entities. Specifically, how to lend and borrow idle compute and assign a fair-share weight to the specified entities.
     @Sendable
     @inlinable
-    public func createComputeQuota(_ input: CreateComputeQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComputeQuotaResponse {
+    public func createComputeQuota(_ input: CreateComputeQuotaRequest, logger: Logger = .current) async throws -> CreateComputeQuotaResponse {
         try await self.client.execute(
             operation: "CreateComputeQuota", 
             path: "/", 
@@ -1209,7 +1209,7 @@ public struct SageMaker: AWSService {
         description: String? = nil,
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComputeQuotaResponse {
         let input = CreateComputeQuotaRequest(
             activationState: activationState, 
@@ -1226,7 +1226,7 @@ public struct SageMaker: AWSService {
     /// Creates a context. A context is a lineage tracking entity that represents a logical grouping of other tracking or experiment entities. Some examples are an endpoint and a model package. For more information, see Amazon SageMaker ML Lineage Tracking.
     @Sendable
     @inlinable
-    public func createContext(_ input: CreateContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContextResponse {
+    public func createContext(_ input: CreateContextRequest, logger: Logger = .current) async throws -> CreateContextResponse {
         try await self.client.execute(
             operation: "CreateContext", 
             path: "/", 
@@ -1254,7 +1254,7 @@ public struct SageMaker: AWSService {
         properties: [String: String]? = nil,
         source: ContextSource? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContextResponse {
         let input = CreateContextRequest(
             contextName: contextName, 
@@ -1270,7 +1270,7 @@ public struct SageMaker: AWSService {
     /// Creates a definition for a job that monitors data quality and drift. For information about model monitor, see Amazon SageMaker AI Model Monitor.
     @Sendable
     @inlinable
-    public func createDataQualityJobDefinition(_ input: CreateDataQualityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataQualityJobDefinitionResponse {
+    public func createDataQualityJobDefinition(_ input: CreateDataQualityJobDefinitionRequest, logger: Logger = .current) async throws -> CreateDataQualityJobDefinitionResponse {
         try await self.client.execute(
             operation: "CreateDataQualityJobDefinition", 
             path: "/", 
@@ -1306,7 +1306,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingCondition: MonitoringStoppingCondition? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataQualityJobDefinitionResponse {
         let input = CreateDataQualityJobDefinitionRequest(
             dataQualityAppSpecification: dataQualityAppSpecification, 
@@ -1326,7 +1326,7 @@ public struct SageMaker: AWSService {
     /// Creates a device fleet.
     @Sendable
     @inlinable
-    public func createDeviceFleet(_ input: CreateDeviceFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createDeviceFleet(_ input: CreateDeviceFleetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateDeviceFleet", 
             path: "/", 
@@ -1354,7 +1354,7 @@ public struct SageMaker: AWSService {
         outputConfig: EdgeOutputConfig? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateDeviceFleetRequest(
             description: description, 
@@ -1370,7 +1370,7 @@ public struct SageMaker: AWSService {
     /// Creates a Domain. A domain consists of an associated Amazon Elastic File System volume, a list of authorized users, and a variety of security, application, policy, and Amazon Virtual Private Cloud (VPC) configurations. Users within a domain can share notebook files and other artifacts with each other.  EFS storage  When a domain is created, an EFS volume is created for use by all of the users within the domain. Each user receives a private home directory within the EFS volume for notebooks, Git repositories, and data files. SageMaker AI uses the Amazon Web Services Key Management Service (Amazon Web Services KMS) to encrypt the EFS volume attached to the domain with an Amazon Web Services managed key by default. For more control, you can specify a customer managed key. For more information, see Protect Data at Rest Using Encryption.  VPC configuration  All traffic between the domain and the Amazon EFS volume is through the specified VPC and subnets. For other traffic, you can specify the AppNetworkAccessType parameter. AppNetworkAccessType corresponds to the network access type that you choose when you onboard to the domain. The following options are available:    PublicInternetOnly - Non-EFS traffic goes through a VPC managed by Amazon SageMaker AI, which allows internet access. This is the default value.    VpcOnly - All traffic is through the specified VPC and subnets. Internet access is disabled by default. To allow internet access, you must specify a NAT gateway. When internet access is disabled, you won't be able to run a Amazon SageMaker AI Studio notebook or to train or host models unless your VPC has an interface endpoint to the SageMaker AI API and runtime or a NAT gateway and your security groups allow outbound connections.    NFS traffic over TCP on port 2049 needs to be allowed in both inbound and outbound rules in order to launch a Amazon SageMaker AI Studio app successfully.  For more information, see Connect Amazon SageMaker AI Studio Notebooks to Resources in a VPC.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResponse {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/", 
@@ -1412,7 +1412,7 @@ public struct SageMaker: AWSService {
         tagPropagation: TagPropagation? = nil,
         tags: [Tag]? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResponse {
         let input = CreateDomainRequest(
             appNetworkAccessType: appNetworkAccessType, 
@@ -1435,7 +1435,7 @@ public struct SageMaker: AWSService {
     /// Creates an edge deployment plan, consisting of multiple stages. Each stage may have a different deployment configuration and devices.
     @Sendable
     @inlinable
-    public func createEdgeDeploymentPlan(_ input: CreateEdgeDeploymentPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEdgeDeploymentPlanResponse {
+    public func createEdgeDeploymentPlan(_ input: CreateEdgeDeploymentPlanRequest, logger: Logger = .current) async throws -> CreateEdgeDeploymentPlanResponse {
         try await self.client.execute(
             operation: "CreateEdgeDeploymentPlan", 
             path: "/", 
@@ -1461,7 +1461,7 @@ public struct SageMaker: AWSService {
         modelConfigs: [EdgeDeploymentModelConfig]? = nil,
         stages: [DeploymentStage]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEdgeDeploymentPlanResponse {
         let input = CreateEdgeDeploymentPlanRequest(
             deviceFleetName: deviceFleetName, 
@@ -1476,7 +1476,7 @@ public struct SageMaker: AWSService {
     /// Creates a new stage in an existing edge deployment plan.
     @Sendable
     @inlinable
-    public func createEdgeDeploymentStage(_ input: CreateEdgeDeploymentStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createEdgeDeploymentStage(_ input: CreateEdgeDeploymentStageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateEdgeDeploymentStage", 
             path: "/", 
@@ -1496,7 +1496,7 @@ public struct SageMaker: AWSService {
     public func createEdgeDeploymentStage(
         edgeDeploymentPlanName: String? = nil,
         stages: [DeploymentStage]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateEdgeDeploymentStageRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -1508,7 +1508,7 @@ public struct SageMaker: AWSService {
     /// Starts a SageMaker Edge Manager model packaging job. Edge Manager will use the model artifacts from the Amazon Simple Storage Service bucket that you specify. After the model has been packaged, Amazon SageMaker saves the resulting artifacts to an S3 bucket that you specify.
     @Sendable
     @inlinable
-    public func createEdgePackagingJob(_ input: CreateEdgePackagingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createEdgePackagingJob(_ input: CreateEdgePackagingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateEdgePackagingJob", 
             path: "/", 
@@ -1540,7 +1540,7 @@ public struct SageMaker: AWSService {
         resourceKey: String? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateEdgePackagingJobRequest(
             compilationJobName: compilationJobName, 
@@ -1558,7 +1558,7 @@ public struct SageMaker: AWSService {
     /// Creates an endpoint using the endpoint configuration specified in the request. SageMaker uses the endpoint to provision resources and deploy models. You create the endpoint configuration with the CreateEndpointConfig API.   Use this API to deploy models using SageMaker hosting services.    You must not delete an EndpointConfig that is in use by an endpoint that is live or while the UpdateEndpoint or CreateEndpoint operations are being performed on the endpoint. To update an endpoint, you must create a new EndpointConfig.  The endpoint name must be unique within an Amazon Web Services Region in your Amazon Web Services account.  When it receives the request, SageMaker creates the endpoint, launches the resources (ML compute instances), and deploys the model(s) on them.   When you call CreateEndpoint, a load call is made to DynamoDB to verify that your endpoint configuration exists. When you read data from a DynamoDB table supporting  Eventually Consistent Reads , the response might not reflect the results of a recently completed write operation. The response might include some stale data. If the dependent entities are not yet in DynamoDB, this causes a validation error. If you repeat your read request after a short time, the response should return the latest data. So retry logic is recommended to handle these possible issues. We also recommend that customers call DescribeEndpointConfig before calling CreateEndpoint to minimize the potential impact of a DynamoDB eventually consistent read.  When SageMaker receives the request, it sets the endpoint status to Creating. After it creates the endpoint, it sets the status to InService. SageMaker can then process incoming requests for inferences. To check the status of an endpoint, use the DescribeEndpoint API. If any of the models hosted at this endpoint get model data from an Amazon S3 location, SageMaker uses Amazon Web Services Security Token Service to download model artifacts from the S3 path you provided. Amazon Web Services STS is activated in your Amazon Web Services account by default. If you previously deactivated Amazon Web Services STS for a region, you need to reactivate Amazon Web Services STS for that region. For more information, see Activating and Deactivating Amazon Web Services STS in an Amazon Web Services Region in the Amazon Web Services Identity and Access Management User Guide.   To add the IAM role policies for using this API operation, go to the IAM console, and choose Roles in the left navigation pane. Search the IAM role that you want to grant access to use the CreateEndpoint and CreateEndpointConfig API operations, add the following policies to the role.    Option 1: For a full SageMaker access, search and attach the AmazonSageMakerFullAccess policy.   Option 2: For granting a limited access to an IAM role, paste the following Action elements manually into the JSON file of the IAM role:   "Action": ["sagemaker:CreateEndpoint", "sagemaker:CreateEndpointConfig"]   "Resource": [   "arn:aws:sagemaker:region:account-id:endpoint/endpointName"   "arn:aws:sagemaker:region:account-id:endpoint-config/endpointConfigName"   ]  For more information, see SageMaker API Permissions: Actions, Permissions, and Resources Reference.
     @Sendable
     @inlinable
-    public func createEndpoint(_ input: CreateEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointOutput {
+    public func createEndpoint(_ input: CreateEndpointInput, logger: Logger = .current) async throws -> CreateEndpointOutput {
         try await self.client.execute(
             operation: "CreateEndpoint", 
             path: "/", 
@@ -1582,7 +1582,7 @@ public struct SageMaker: AWSService {
         endpointConfigName: String? = nil,
         endpointName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointOutput {
         let input = CreateEndpointInput(
             deploymentConfig: deploymentConfig, 
@@ -1596,7 +1596,7 @@ public struct SageMaker: AWSService {
     /// Creates an endpoint configuration that SageMaker hosting services uses to deploy models. In the configuration, you identify one or more models, created using the CreateModel API, to deploy and the resources that you want SageMaker to provision. Then you call the CreateEndpoint API.   Use this API if you want to use SageMaker hosting services to deploy models into production.   In the request, you define a ProductionVariant, for each model that you want to deploy. Each ProductionVariant parameter also describes the resources that you want SageMaker to provision. This includes the number and type of ML compute instances to deploy.  If you are hosting multiple models, you also assign a VariantWeight to specify how much traffic you want to allocate to each model. For example, suppose that you want to host two models, A and B, and you assign traffic weight 2 for model A and 1 for model B. SageMaker distributes two-thirds of the traffic to Model A, and one-third to model B.   When you call CreateEndpoint, a load call is made to DynamoDB to verify that your endpoint configuration exists. When you read data from a DynamoDB table supporting  Eventually Consistent Reads , the response might not reflect the results of a recently completed write operation. The response might include some stale data. If the dependent entities are not yet in DynamoDB, this causes a validation error. If you repeat your read request after a short time, the response should return the latest data. So retry logic is recommended to handle these possible issues. We also recommend that customers call DescribeEndpointConfig before calling CreateEndpoint to minimize the potential impact of a DynamoDB eventually consistent read.
     @Sendable
     @inlinable
-    public func createEndpointConfig(_ input: CreateEndpointConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointConfigOutput {
+    public func createEndpointConfig(_ input: CreateEndpointConfigInput, logger: Logger = .current) async throws -> CreateEndpointConfigOutput {
         try await self.client.execute(
             operation: "CreateEndpointConfig", 
             path: "/", 
@@ -1636,7 +1636,7 @@ public struct SageMaker: AWSService {
         shadowProductionVariants: [ProductionVariant]? = nil,
         tags: [Tag]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointConfigOutput {
         let input = CreateEndpointConfigInput(
             asyncInferenceConfig: asyncInferenceConfig, 
@@ -1658,7 +1658,7 @@ public struct SageMaker: AWSService {
     /// Creates a SageMaker experiment. An experiment is a collection of trials that are observed, compared and evaluated as a group. A trial is a set of steps, called trial components, that produce a machine learning model.  In the Studio UI, trials are referred to as run groups and trial components are referred to as runs.  The goal of an experiment is to determine the components that produce the best model. Multiple trials are performed, each one isolating and measuring the impact of a change to one or more inputs, while keeping the remaining inputs constant. When you use SageMaker Studio or the SageMaker Python SDK, all experiments, trials, and trial components are automatically tracked, logged, and indexed. When you use the Amazon Web Services SDK for Python (Boto), you must use the logging APIs provided by the SDK. You can add tags to experiments, trials, trial components and then use the Search API to search for the tags. To add a description to an experiment, specify the optional Description parameter. To add a description later, or to change the description, call the UpdateExperiment API. To get a list of all your experiments, call the ListExperiments API. To view an experiment's properties, call the DescribeExperiment API. To get a list of all the trials associated with an experiment, call the ListTrials API. To create a trial call the CreateTrial API.
     @Sendable
     @inlinable
-    public func createExperiment(_ input: CreateExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExperimentResponse {
+    public func createExperiment(_ input: CreateExperimentRequest, logger: Logger = .current) async throws -> CreateExperimentResponse {
         try await self.client.execute(
             operation: "CreateExperiment", 
             path: "/", 
@@ -1682,7 +1682,7 @@ public struct SageMaker: AWSService {
         displayName: String? = nil,
         experimentName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExperimentResponse {
         let input = CreateExperimentRequest(
             description: description, 
@@ -1696,7 +1696,7 @@ public struct SageMaker: AWSService {
     /// Create a new FeatureGroup. A FeatureGroup is a group of Features defined in the FeatureStore to describe a Record.  The FeatureGroup defines the schema and features contained in the FeatureGroup. A FeatureGroup definition is composed of a list of Features, a RecordIdentifierFeatureName, an EventTimeFeatureName and configurations for its OnlineStore and OfflineStore. Check Amazon Web Services service quotas to see the FeatureGroups quota for your Amazon Web Services account. Note that it can take approximately 10-15 minutes to provision an OnlineStore FeatureGroup with the InMemory StorageType.  You must include at least one of OnlineStoreConfig and OfflineStoreConfig to create a FeatureGroup.
     @Sendable
     @inlinable
-    public func createFeatureGroup(_ input: CreateFeatureGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFeatureGroupResponse {
+    public func createFeatureGroup(_ input: CreateFeatureGroupRequest, logger: Logger = .current) async throws -> CreateFeatureGroupResponse {
         try await self.client.execute(
             operation: "CreateFeatureGroup", 
             path: "/", 
@@ -1732,7 +1732,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         tags: [Tag]? = nil,
         throughputConfig: ThroughputConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFeatureGroupResponse {
         let input = CreateFeatureGroupRequest(
             description: description, 
@@ -1752,7 +1752,7 @@ public struct SageMaker: AWSService {
     /// Creates a flow definition.
     @Sendable
     @inlinable
-    public func createFlowDefinition(_ input: CreateFlowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowDefinitionResponse {
+    public func createFlowDefinition(_ input: CreateFlowDefinitionRequest, logger: Logger = .current) async throws -> CreateFlowDefinitionResponse {
         try await self.client.execute(
             operation: "CreateFlowDefinition", 
             path: "/", 
@@ -1782,7 +1782,7 @@ public struct SageMaker: AWSService {
         outputConfig: FlowDefinitionOutputConfig? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowDefinitionResponse {
         let input = CreateFlowDefinitionRequest(
             flowDefinitionName: flowDefinitionName, 
@@ -1799,7 +1799,7 @@ public struct SageMaker: AWSService {
     /// Create a hub.
     @Sendable
     @inlinable
-    public func createHub(_ input: CreateHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHubResponse {
+    public func createHub(_ input: CreateHubRequest, logger: Logger = .current) async throws -> CreateHubResponse {
         try await self.client.execute(
             operation: "CreateHub", 
             path: "/", 
@@ -1827,7 +1827,7 @@ public struct SageMaker: AWSService {
         hubSearchKeywords: [String]? = nil,
         s3StorageConfig: HubS3StorageConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHubResponse {
         let input = CreateHubRequest(
             hubDescription: hubDescription, 
@@ -1843,7 +1843,7 @@ public struct SageMaker: AWSService {
     /// Creates presigned URLs for accessing hub content artifacts. This operation generates time-limited, secure URLs that allow direct download of model artifacts and associated files from Amazon SageMaker hub content, including gated models that require end-user license agreement acceptance.
     @Sendable
     @inlinable
-    public func createHubContentPresignedUrls(_ input: CreateHubContentPresignedUrlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHubContentPresignedUrlsResponse {
+    public func createHubContentPresignedUrls(_ input: CreateHubContentPresignedUrlsRequest, logger: Logger = .current) async throws -> CreateHubContentPresignedUrlsResponse {
         try await self.client.execute(
             operation: "CreateHubContentPresignedUrls", 
             path: "/", 
@@ -1873,7 +1873,7 @@ public struct SageMaker: AWSService {
         hubName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHubContentPresignedUrlsResponse {
         let input = CreateHubContentPresignedUrlsRequest(
             accessConfig: accessConfig, 
@@ -1890,7 +1890,7 @@ public struct SageMaker: AWSService {
     /// Create a hub content reference in order to add a model in the JumpStart public hub to a private hub.
     @Sendable
     @inlinable
-    public func createHubContentReference(_ input: CreateHubContentReferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHubContentReferenceResponse {
+    public func createHubContentReference(_ input: CreateHubContentReferenceRequest, logger: Logger = .current) async throws -> CreateHubContentReferenceResponse {
         try await self.client.execute(
             operation: "CreateHubContentReference", 
             path: "/", 
@@ -1916,7 +1916,7 @@ public struct SageMaker: AWSService {
         minVersion: String? = nil,
         sageMakerPublicHubContentArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHubContentReferenceResponse {
         let input = CreateHubContentReferenceRequest(
             hubContentName: hubContentName, 
@@ -1931,7 +1931,7 @@ public struct SageMaker: AWSService {
     /// Defines the settings you will use for the human review workflow user interface. Reviewers will see a three-panel interface with an instruction area, the item to review, and an input area.
     @Sendable
     @inlinable
-    public func createHumanTaskUi(_ input: CreateHumanTaskUiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHumanTaskUiResponse {
+    public func createHumanTaskUi(_ input: CreateHumanTaskUiRequest, logger: Logger = .current) async throws -> CreateHumanTaskUiResponse {
         try await self.client.execute(
             operation: "CreateHumanTaskUi", 
             path: "/", 
@@ -1953,7 +1953,7 @@ public struct SageMaker: AWSService {
         humanTaskUiName: String? = nil,
         tags: [Tag]? = nil,
         uiTemplate: UiTemplate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHumanTaskUiResponse {
         let input = CreateHumanTaskUiRequest(
             humanTaskUiName: humanTaskUiName, 
@@ -1966,7 +1966,7 @@ public struct SageMaker: AWSService {
     /// Starts a hyperparameter tuning job. A hyperparameter tuning job finds the best version of a model by running many training jobs on your dataset using the algorithm you choose and values for hyperparameters within ranges that you specify. It then chooses the hyperparameter values that result in a model that performs the best, as measured by an objective metric that you choose. A hyperparameter tuning job automatically creates Amazon SageMaker experiments, trials, and trial components for each training job that it runs. You can view these entities in Amazon SageMaker Studio. For more information, see View Experiments, Trials, and Trial Components.  Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by any security-sensitive information included in the request hyperparameter variable or plain text fields..
     @Sendable
     @inlinable
-    public func createHyperParameterTuningJob(_ input: CreateHyperParameterTuningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHyperParameterTuningJobResponse {
+    public func createHyperParameterTuningJob(_ input: CreateHyperParameterTuningJobRequest, logger: Logger = .current) async throws -> CreateHyperParameterTuningJobResponse {
         try await self.client.execute(
             operation: "CreateHyperParameterTuningJob", 
             path: "/", 
@@ -1996,7 +1996,7 @@ public struct SageMaker: AWSService {
         trainingJobDefinition: HyperParameterTrainingJobDefinition? = nil,
         trainingJobDefinitions: [HyperParameterTrainingJobDefinition]? = nil,
         warmStartConfig: HyperParameterTuningJobWarmStartConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHyperParameterTuningJobResponse {
         let input = CreateHyperParameterTuningJobRequest(
             autotune: autotune, 
@@ -2013,7 +2013,7 @@ public struct SageMaker: AWSService {
     /// Creates a custom SageMaker AI image. A SageMaker AI image is a set of image versions. Each image version represents a container image stored in Amazon ECR. For more information, see Bring your own SageMaker AI image.
     @Sendable
     @inlinable
-    public func createImage(_ input: CreateImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageResponse {
+    public func createImage(_ input: CreateImageRequest, logger: Logger = .current) async throws -> CreateImageResponse {
         try await self.client.execute(
             operation: "CreateImage", 
             path: "/", 
@@ -2039,7 +2039,7 @@ public struct SageMaker: AWSService {
         imageName: String? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImageResponse {
         let input = CreateImageRequest(
             description: description, 
@@ -2054,7 +2054,7 @@ public struct SageMaker: AWSService {
     /// Creates a version of the SageMaker AI image specified by ImageName. The version represents the Amazon ECR container image specified by BaseImage.
     @Sendable
     @inlinable
-    public func createImageVersion(_ input: CreateImageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageVersionResponse {
+    public func createImageVersion(_ input: CreateImageVersionRequest, logger: Logger = .current) async throws -> CreateImageVersionResponse {
         try await self.client.execute(
             operation: "CreateImageVersion", 
             path: "/", 
@@ -2092,7 +2092,7 @@ public struct SageMaker: AWSService {
         programmingLang: String? = nil,
         releaseNotes: String? = nil,
         vendorGuidance: VendorGuidance? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImageVersionResponse {
         let input = CreateImageVersionRequest(
             aliases: aliases, 
@@ -2113,7 +2113,7 @@ public struct SageMaker: AWSService {
     /// Creates an inference component, which is a SageMaker AI hosting object that you can use to deploy a model to an endpoint. In the inference component settings, you specify the model, the endpoint, and how the model utilizes the resources that the endpoint hosts. You can optimize resource utilization by tailoring how the required CPU cores, accelerators, and memory are allocated. You can deploy multiple inference components to an endpoint, where each inference component contains one model and the resource utilization needs for that individual model. After you deploy an inference component, you can directly invoke the associated model when you use the InvokeEndpoint API action.
     @Sendable
     @inlinable
-    public func createInferenceComponent(_ input: CreateInferenceComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInferenceComponentOutput {
+    public func createInferenceComponent(_ input: CreateInferenceComponentInput, logger: Logger = .current) async throws -> CreateInferenceComponentOutput {
         try await self.client.execute(
             operation: "CreateInferenceComponent", 
             path: "/", 
@@ -2143,7 +2143,7 @@ public struct SageMaker: AWSService {
         specifications: [InferenceComponentSpecification]? = nil,
         tags: [Tag]? = nil,
         variantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInferenceComponentOutput {
         let input = CreateInferenceComponentInput(
             endpointName: endpointName, 
@@ -2160,7 +2160,7 @@ public struct SageMaker: AWSService {
     ///  Creates an inference experiment using the configurations specified in the request.   Use this API to setup and schedule an experiment to compare model variants on a Amazon SageMaker inference endpoint. For more information about inference experiments, see Shadow tests.   Amazon SageMaker begins your experiment at the scheduled time and routes traffic to your endpoint's model variants based on your specified configuration.   While the experiment is in progress or after it has concluded, you can view metrics that compare your model variants. For more information, see View, monitor, and edit shadow tests.
     @Sendable
     @inlinable
-    public func createInferenceExperiment(_ input: CreateInferenceExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInferenceExperimentResponse {
+    public func createInferenceExperiment(_ input: CreateInferenceExperimentRequest, logger: Logger = .current) async throws -> CreateInferenceExperimentResponse {
         try await self.client.execute(
             operation: "CreateInferenceExperiment", 
             path: "/", 
@@ -2198,7 +2198,7 @@ public struct SageMaker: AWSService {
         shadowModeConfig: ShadowModeConfig? = nil,
         tags: [Tag]? = nil,
         type: InferenceExperimentType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInferenceExperimentResponse {
         let input = CreateInferenceExperimentRequest(
             dataStorageConfig: dataStorageConfig, 
@@ -2219,7 +2219,7 @@ public struct SageMaker: AWSService {
     /// Starts a recommendation job. You can create either an instance recommendation or load test job.
     @Sendable
     @inlinable
-    public func createInferenceRecommendationsJob(_ input: CreateInferenceRecommendationsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInferenceRecommendationsJobResponse {
+    public func createInferenceRecommendationsJob(_ input: CreateInferenceRecommendationsJobRequest, logger: Logger = .current) async throws -> CreateInferenceRecommendationsJobResponse {
         try await self.client.execute(
             operation: "CreateInferenceRecommendationsJob", 
             path: "/", 
@@ -2251,7 +2251,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingConditions: RecommendationJobStoppingConditions? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInferenceRecommendationsJobResponse {
         let input = CreateInferenceRecommendationsJobRequest(
             inputConfig: inputConfig, 
@@ -2269,7 +2269,7 @@ public struct SageMaker: AWSService {
     /// Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf. Use the AgentRFT category to fine-tune a model using multi-turn reinforcement learning with reward signals. Use the AgentRFTEvaluation category to evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset and computing metrics such as pass@k and mean reward. Before creating a job, call ListJobSchemaVersions and DescribeJobSchemaVersion to retrieve the configuration schema for your job category. The JobConfigDocument must conform to the schema specified by JobConfigSchemaVersion. The following operations are related to CreateJob:    DescribeJob     ListJobs     StopJob     DeleteJob     ListJobSchemaVersions     DescribeJobSchemaVersion
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/", 
@@ -2297,7 +2297,7 @@ public struct SageMaker: AWSService {
         jobName: String? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             jobCategory: jobCategory, 
@@ -2313,7 +2313,7 @@ public struct SageMaker: AWSService {
     /// Creates a job that uses workers to label the data objects in your input dataset. You can use the labeled data to train machine learning models.  You can select your workforce from one of three providers:   A private workforce that you create. It can include employees, contractors, and outside experts. Use a private workforce when want the data to stay within your organization or when a specific set of skills is required.   One or more vendors that you select from the Amazon Web Services Marketplace. Vendors provide expertise in specific areas.    The Amazon Mechanical Turk workforce. This is the largest workforce, but it should only be used for public data or data that has been stripped of any personally identifiable information.   You can also use automated data labeling to reduce the number of data objects that need to be labeled by a human. Automated data labeling uses active learning to determine if a data object can be labeled by machine or if it needs to be sent to a human worker. For more information, see Using Automated Data Labeling. The data objects to be labeled are contained in an Amazon S3 bucket. You create a manifest file that describes the location of each object. For more information, see Using Input and Output Data. The output can be used as the manifest file for another labeling job or as training data for your machine learning models. You can use this operation to create a static labeling job or a streaming labeling job. A static labeling job stops if all data objects in the input manifest file identified in ManifestS3Uri have been labeled. A streaming labeling job runs perpetually until it is manually stopped, or remains idle for 10 days. You can send new data objects to an active (InProgress) streaming labeling job in real time. To learn how to create a static labeling job, see Create a Labeling Job (API)  in the Amazon SageMaker Developer Guide. To learn how to create a streaming labeling job, see Create a Streaming Labeling Job.
     @Sendable
     @inlinable
-    public func createLabelingJob(_ input: CreateLabelingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLabelingJobResponse {
+    public func createLabelingJob(_ input: CreateLabelingJobRequest, logger: Logger = .current) async throws -> CreateLabelingJobResponse {
         try await self.client.execute(
             operation: "CreateLabelingJob", 
             path: "/", 
@@ -2349,7 +2349,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingConditions: LabelingJobStoppingConditions? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLabelingJobResponse {
         let input = CreateLabelingJobRequest(
             humanTaskConfig: humanTaskConfig, 
@@ -2369,7 +2369,7 @@ public struct SageMaker: AWSService {
     /// Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.
     @Sendable
     @inlinable
-    public func createMlflowApp(_ input: CreateMlflowAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMlflowAppResponse {
+    public func createMlflowApp(_ input: CreateMlflowAppRequest, logger: Logger = .current) async throws -> CreateMlflowAppResponse {
         try await self.client.execute(
             operation: "CreateMlflowApp", 
             path: "/", 
@@ -2403,7 +2403,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         tags: [Tag]? = nil,
         weeklyMaintenanceWindowStart: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMlflowAppResponse {
         let input = CreateMlflowAppRequest(
             accountDefaultStatus: accountDefaultStatus, 
@@ -2422,7 +2422,7 @@ public struct SageMaker: AWSService {
     /// Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store. For more information, see Create an MLflow Tracking Server.
     @Sendable
     @inlinable
-    public func createMlflowTrackingServer(_ input: CreateMlflowTrackingServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMlflowTrackingServerResponse {
+    public func createMlflowTrackingServer(_ input: CreateMlflowTrackingServerRequest, logger: Logger = .current) async throws -> CreateMlflowTrackingServerResponse {
         try await self.client.execute(
             operation: "CreateMlflowTrackingServer", 
             path: "/", 
@@ -2458,7 +2458,7 @@ public struct SageMaker: AWSService {
         trackingServerName: String? = nil,
         trackingServerSize: TrackingServerSize? = nil,
         weeklyMaintenanceWindowStart: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMlflowTrackingServerResponse {
         let input = CreateMlflowTrackingServerRequest(
             artifactStoreUri: artifactStoreUri, 
@@ -2478,7 +2478,7 @@ public struct SageMaker: AWSService {
     /// Creates a model in SageMaker. In the request, you name the model and describe a primary container. For the primary container, you specify the Docker image that contains inference code, artifacts (from prior training), and a custom environment map that the inference code uses when you deploy the model for predictions. Use this API to create a model if you want to use SageMaker hosting services or run a batch transform job. To host your model, you create an endpoint configuration with the CreateEndpointConfig API, and then create an endpoint with the CreateEndpoint API. SageMaker then deploys all of the containers that you defined for the model in the hosting environment.  To run a batch transform using your model, you start a job with the CreateTransformJob API. SageMaker uses your model and your dataset to get inferences which are then saved to a specified S3 location. In the request, you also provide an IAM role that SageMaker can assume to access model artifacts and docker image for deployment on ML compute hosting instances or for batch transform jobs. In addition, you also use the IAM role to manage permissions the inference code needs. For example, if the inference code access any other Amazon Web Services resources, you grant necessary permissions via this role.
     @Sendable
     @inlinable
-    public func createModel(_ input: CreateModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelOutput {
+    public func createModel(_ input: CreateModelInput, logger: Logger = .current) async throws -> CreateModelOutput {
         try await self.client.execute(
             operation: "CreateModel", 
             path: "/", 
@@ -2510,7 +2510,7 @@ public struct SageMaker: AWSService {
         primaryContainer: ContainerDefinition? = nil,
         tags: [Tag]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelOutput {
         let input = CreateModelInput(
             containers: containers, 
@@ -2528,7 +2528,7 @@ public struct SageMaker: AWSService {
     /// Creates the definition for a model bias job.
     @Sendable
     @inlinable
-    public func createModelBiasJobDefinition(_ input: CreateModelBiasJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelBiasJobDefinitionResponse {
+    public func createModelBiasJobDefinition(_ input: CreateModelBiasJobDefinitionRequest, logger: Logger = .current) async throws -> CreateModelBiasJobDefinitionResponse {
         try await self.client.execute(
             operation: "CreateModelBiasJobDefinition", 
             path: "/", 
@@ -2564,7 +2564,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingCondition: MonitoringStoppingCondition? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelBiasJobDefinitionResponse {
         let input = CreateModelBiasJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName, 
@@ -2584,7 +2584,7 @@ public struct SageMaker: AWSService {
     /// Creates an Amazon SageMaker Model Card. For information about how to use model cards, see Amazon SageMaker Model Card.
     @Sendable
     @inlinable
-    public func createModelCard(_ input: CreateModelCardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelCardResponse {
+    public func createModelCard(_ input: CreateModelCardRequest, logger: Logger = .current) async throws -> CreateModelCardResponse {
         try await self.client.execute(
             operation: "CreateModelCard", 
             path: "/", 
@@ -2610,7 +2610,7 @@ public struct SageMaker: AWSService {
         modelCardStatus: ModelCardStatus? = nil,
         securityConfig: ModelCardSecurityConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelCardResponse {
         let input = CreateModelCardRequest(
             content: content, 
@@ -2625,7 +2625,7 @@ public struct SageMaker: AWSService {
     /// Creates an Amazon SageMaker Model Card export job.
     @Sendable
     @inlinable
-    public func createModelCardExportJob(_ input: CreateModelCardExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelCardExportJobResponse {
+    public func createModelCardExportJob(_ input: CreateModelCardExportJobRequest, logger: Logger = .current) async throws -> CreateModelCardExportJobResponse {
         try await self.client.execute(
             operation: "CreateModelCardExportJob", 
             path: "/", 
@@ -2649,7 +2649,7 @@ public struct SageMaker: AWSService {
         modelCardName: String? = nil,
         modelCardVersion: Int? = nil,
         outputConfig: ModelCardExportOutputConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelCardExportJobResponse {
         let input = CreateModelCardExportJobRequest(
             modelCardExportJobName: modelCardExportJobName, 
@@ -2663,7 +2663,7 @@ public struct SageMaker: AWSService {
     /// Creates the definition for a model explainability job.
     @Sendable
     @inlinable
-    public func createModelExplainabilityJobDefinition(_ input: CreateModelExplainabilityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelExplainabilityJobDefinitionResponse {
+    public func createModelExplainabilityJobDefinition(_ input: CreateModelExplainabilityJobDefinitionRequest, logger: Logger = .current) async throws -> CreateModelExplainabilityJobDefinitionResponse {
         try await self.client.execute(
             operation: "CreateModelExplainabilityJobDefinition", 
             path: "/", 
@@ -2699,7 +2699,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingCondition: MonitoringStoppingCondition? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelExplainabilityJobDefinitionResponse {
         let input = CreateModelExplainabilityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName, 
@@ -2719,7 +2719,7 @@ public struct SageMaker: AWSService {
     /// Creates a model package that you can use to create SageMaker models or list on Amazon Web Services Marketplace, or a versioned model that is part of a model group. Buyers can subscribe to model packages listed on Amazon Web Services Marketplace to create models in SageMaker. To create a model package by specifying a Docker container that contains your inference code and the Amazon S3 location of your model artifacts, provide values for InferenceSpecification. To create a model from an algorithm resource that you created or subscribed to in Amazon Web Services Marketplace, provide a value for SourceAlgorithmSpecification.  There are two types of model packages:   Versioned - a model that is part of a model group in the model registry.   Unversioned - a model package that is not part of a model group.
     @Sendable
     @inlinable
-    public func createModelPackage(_ input: CreateModelPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelPackageOutput {
+    public func createModelPackage(_ input: CreateModelPackageInput, logger: Logger = .current) async throws -> CreateModelPackageOutput {
         try await self.client.execute(
             operation: "CreateModelPackage", 
             path: "/", 
@@ -2785,7 +2785,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         task: String? = nil,
         validationSpecification: ModelPackageValidationSpecification? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelPackageOutput {
         let input = CreateModelPackageInput(
             additionalInferenceSpecifications: additionalInferenceSpecifications, 
@@ -2820,7 +2820,7 @@ public struct SageMaker: AWSService {
     /// Creates a model group. A model group contains a group of model versions.
     @Sendable
     @inlinable
-    public func createModelPackageGroup(_ input: CreateModelPackageGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelPackageGroupOutput {
+    public func createModelPackageGroup(_ input: CreateModelPackageGroupInput, logger: Logger = .current) async throws -> CreateModelPackageGroupOutput {
         try await self.client.execute(
             operation: "CreateModelPackageGroup", 
             path: "/", 
@@ -2844,7 +2844,7 @@ public struct SageMaker: AWSService {
         modelPackageGroupDescription: String? = nil,
         modelPackageGroupName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelPackageGroupOutput {
         let input = CreateModelPackageGroupInput(
             managedConfiguration: managedConfiguration, 
@@ -2858,7 +2858,7 @@ public struct SageMaker: AWSService {
     /// Creates a definition for a job that monitors model quality and drift. For information about model monitor, see Amazon SageMaker AI Model Monitor.
     @Sendable
     @inlinable
-    public func createModelQualityJobDefinition(_ input: CreateModelQualityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelQualityJobDefinitionResponse {
+    public func createModelQualityJobDefinition(_ input: CreateModelQualityJobDefinitionRequest, logger: Logger = .current) async throws -> CreateModelQualityJobDefinitionResponse {
         try await self.client.execute(
             operation: "CreateModelQualityJobDefinition", 
             path: "/", 
@@ -2894,7 +2894,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingCondition: MonitoringStoppingCondition? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelQualityJobDefinitionResponse {
         let input = CreateModelQualityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName, 
@@ -2914,7 +2914,7 @@ public struct SageMaker: AWSService {
     /// Creates a schedule that regularly starts Amazon SageMaker AI Processing Jobs to monitor the data captured for an Amazon SageMaker AI Endpoint.
     @Sendable
     @inlinable
-    public func createMonitoringSchedule(_ input: CreateMonitoringScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitoringScheduleResponse {
+    public func createMonitoringSchedule(_ input: CreateMonitoringScheduleRequest, logger: Logger = .current) async throws -> CreateMonitoringScheduleResponse {
         try await self.client.execute(
             operation: "CreateMonitoringSchedule", 
             path: "/", 
@@ -2936,7 +2936,7 @@ public struct SageMaker: AWSService {
         monitoringScheduleConfig: MonitoringScheduleConfig? = nil,
         monitoringScheduleName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitoringScheduleResponse {
         let input = CreateMonitoringScheduleRequest(
             monitoringScheduleConfig: monitoringScheduleConfig, 
@@ -2949,7 +2949,7 @@ public struct SageMaker: AWSService {
     /// Creates an SageMaker AI notebook instance. A notebook instance is a machine learning (ML) compute instance running on a Jupyter notebook.  In a CreateNotebookInstance request, specify the type of ML compute instance that you want to run. SageMaker AI launches the instance, installs common libraries that you can use to explore datasets for model training, and attaches an ML storage volume to the notebook instance.  SageMaker AI also provides a set of example notebooks. Each notebook demonstrates how to use SageMaker AI with a specific algorithm or with a machine learning framework.  After receiving the request, SageMaker AI does the following:   Creates a network interface in the SageMaker AI VPC.   (Option) If you specified SubnetId, SageMaker AI creates a network interface in your own VPC, which is inferred from the subnet ID that you provide in the input. When creating this network interface, SageMaker AI attaches the security group that you specified in the request to the network interface that it creates in your VPC.   Launches an EC2 instance of the type specified in the request in the SageMaker AI VPC. If you specified SubnetId of your VPC, SageMaker AI specifies both network interfaces when launching this instance. This enables inbound traffic from your own VPC to the notebook instance, assuming that the security groups allow it.   After creating the notebook instance, SageMaker AI returns its Amazon Resource Name (ARN). You can't change the name of a notebook instance after you create it. After SageMaker AI creates the notebook instance, you can connect to the Jupyter server and work in Jupyter notebooks. For example, you can write code to explore a dataset that you can use for model training, train a model, host models by creating SageMaker AI endpoints, and validate hosted models.  For more information, see How It Works.
     @Sendable
     @inlinable
-    public func createNotebookInstance(_ input: CreateNotebookInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotebookInstanceOutput {
+    public func createNotebookInstance(_ input: CreateNotebookInstanceInput, logger: Logger = .current) async throws -> CreateNotebookInstanceOutput {
         try await self.client.execute(
             operation: "CreateNotebookInstance", 
             path: "/", 
@@ -2999,7 +2999,7 @@ public struct SageMaker: AWSService {
         subnetId: String? = nil,
         tags: [Tag]? = nil,
         volumeSizeInGB: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotebookInstanceOutput {
         let input = CreateNotebookInstanceInput(
             acceleratorTypes: acceleratorTypes, 
@@ -3026,7 +3026,7 @@ public struct SageMaker: AWSService {
     /// Creates a lifecycle configuration that you can associate with a notebook instance. A lifecycle configuration is a collection of shell scripts that run when you create or start a notebook instance. Each lifecycle configuration script has a limit of 16384 characters. The value of the $PATH environment variable that is available to both scripts is /sbin:bin:/usr/sbin:/usr/bin. View Amazon CloudWatch Logs for notebook instance lifecycle configurations in log group /aws/sagemaker/NotebookInstances in log stream [notebook-instance-name]/[LifecycleConfigHook]. Lifecycle configuration scripts cannot run for longer than 5 minutes. If a script runs for longer than 5 minutes, it fails and the notebook instance is not created or started. For information about notebook instance lifestyle configurations, see Step 2.1: (Optional) Customize a Notebook Instance.  Lifecycle configuration scripts execute with root access and the notebook instance's IAM execution role privileges. Grant this permission only to trusted principals. See Customize a Notebook Instance Using a Lifecycle Configuration Script for security best practices.
     @Sendable
     @inlinable
-    public func createNotebookInstanceLifecycleConfig(_ input: CreateNotebookInstanceLifecycleConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotebookInstanceLifecycleConfigOutput {
+    public func createNotebookInstanceLifecycleConfig(_ input: CreateNotebookInstanceLifecycleConfigInput, logger: Logger = .current) async throws -> CreateNotebookInstanceLifecycleConfigOutput {
         try await self.client.execute(
             operation: "CreateNotebookInstanceLifecycleConfig", 
             path: "/", 
@@ -3050,7 +3050,7 @@ public struct SageMaker: AWSService {
         onCreate: [NotebookInstanceLifecycleHook]? = nil,
         onStart: [NotebookInstanceLifecycleHook]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotebookInstanceLifecycleConfigOutput {
         let input = CreateNotebookInstanceLifecycleConfigInput(
             notebookInstanceLifecycleConfigName: notebookInstanceLifecycleConfigName, 
@@ -3064,7 +3064,7 @@ public struct SageMaker: AWSService {
     /// Creates a job that optimizes a model for inference performance. To create the job, you provide the location of a source model, and you provide the settings for the optimization techniques that you want the job to apply. When the job completes successfully, SageMaker uploads the new optimized model to the output destination that you specify. For more information about how to use this action, and about the supported optimization techniques, see Optimize model inference with Amazon SageMaker.
     @Sendable
     @inlinable
-    public func createOptimizationJob(_ input: CreateOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOptimizationJobResponse {
+    public func createOptimizationJob(_ input: CreateOptimizationJobRequest, logger: Logger = .current) async throws -> CreateOptimizationJobResponse {
         try await self.client.execute(
             operation: "CreateOptimizationJob", 
             path: "/", 
@@ -3104,7 +3104,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         trainingPlanArns: [String]? = nil,
         vpcConfig: OptimizationVpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOptimizationJobResponse {
         let input = CreateOptimizationJobRequest(
             deploymentInstanceType: deploymentInstanceType, 
@@ -3126,7 +3126,7 @@ public struct SageMaker: AWSService {
     /// Creates an Amazon SageMaker Partner AI App.
     @Sendable
     @inlinable
-    public func createPartnerApp(_ input: CreatePartnerAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartnerAppResponse {
+    public func createPartnerApp(_ input: CreatePartnerAppRequest, logger: Logger = .current) async throws -> CreatePartnerAppResponse {
         try await self.client.execute(
             operation: "CreatePartnerApp", 
             path: "/", 
@@ -3168,7 +3168,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         tier: String? = nil,
         type: PartnerAppType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartnerAppResponse {
         let input = CreatePartnerAppRequest(
             applicationConfig: applicationConfig, 
@@ -3191,7 +3191,7 @@ public struct SageMaker: AWSService {
     /// Creates a presigned URL to access an Amazon SageMaker Partner AI App.
     @Sendable
     @inlinable
-    public func createPartnerAppPresignedUrl(_ input: CreatePartnerAppPresignedUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartnerAppPresignedUrlResponse {
+    public func createPartnerAppPresignedUrl(_ input: CreatePartnerAppPresignedUrlRequest, logger: Logger = .current) async throws -> CreatePartnerAppPresignedUrlResponse {
         try await self.client.execute(
             operation: "CreatePartnerAppPresignedUrl", 
             path: "/", 
@@ -3213,7 +3213,7 @@ public struct SageMaker: AWSService {
         arn: String? = nil,
         expiresInSeconds: Int? = nil,
         sessionExpirationDurationInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartnerAppPresignedUrlResponse {
         let input = CreatePartnerAppPresignedUrlRequest(
             arn: arn, 
@@ -3226,7 +3226,7 @@ public struct SageMaker: AWSService {
     /// Creates a pipeline using a JSON pipeline definition.
     @Sendable
     @inlinable
-    public func createPipeline(_ input: CreatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipelineResponse {
+    public func createPipeline(_ input: CreatePipelineRequest, logger: Logger = .current) async throws -> CreatePipelineResponse {
         try await self.client.execute(
             operation: "CreatePipeline", 
             path: "/", 
@@ -3260,7 +3260,7 @@ public struct SageMaker: AWSService {
         pipelineName: String? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipelineResponse {
         let input = CreatePipelineRequest(
             clientRequestToken: clientRequestToken, 
@@ -3279,7 +3279,7 @@ public struct SageMaker: AWSService {
     /// Creates a URL for a specified UserProfile in a Domain. When accessed in a web browser, the user will be automatically signed in to the domain, and granted access to all of the Apps and files associated with the Domain's Amazon Elastic File System volume. This operation can only be called when the authentication mode equals IAM.  The IAM role or user passed to this API defines the permissions to access the app. Once the presigned URL is created, no additional permission is required to access this URL. IAM authorization policies for this API are also enforced for every HTTP request and WebSocket frame that attempts to connect to the app. You can restrict access to this API and to the URL that it returns to a list of IP addresses, Amazon VPCs or Amazon VPC Endpoints that you specify. For more information, see Connect to Amazon SageMaker AI Studio Through an Interface VPC Endpoint .    The URL that you get from a call to CreatePresignedDomainUrl has a default timeout of 5 minutes. You can configure this value using ExpiresInSeconds. If you try to use the URL after the timeout limit expires, you are directed to the Amazon Web Services console sign-in page.   The JupyterLab session default expiration time is 12 hours. You can configure this value using SessionExpirationDurationInSeconds.
     @Sendable
     @inlinable
-    public func createPresignedDomainUrl(_ input: CreatePresignedDomainUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresignedDomainUrlResponse {
+    public func createPresignedDomainUrl(_ input: CreatePresignedDomainUrlRequest, logger: Logger = .current) async throws -> CreatePresignedDomainUrlResponse {
         try await self.client.execute(
             operation: "CreatePresignedDomainUrl", 
             path: "/", 
@@ -3307,7 +3307,7 @@ public struct SageMaker: AWSService {
         sessionExpirationDurationInSeconds: Int? = nil,
         spaceName: String? = nil,
         userProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresignedDomainUrlResponse {
         let input = CreatePresignedDomainUrlRequest(
             domainId: domainId, 
@@ -3323,7 +3323,7 @@ public struct SageMaker: AWSService {
     /// Returns a presigned URL that you can use to connect to the MLflow UI attached to your MLflow App. For more information, see Launch the MLflow UI using a presigned URL.
     @Sendable
     @inlinable
-    public func createPresignedMlflowAppUrl(_ input: CreatePresignedMlflowAppUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresignedMlflowAppUrlResponse {
+    public func createPresignedMlflowAppUrl(_ input: CreatePresignedMlflowAppUrlRequest, logger: Logger = .current) async throws -> CreatePresignedMlflowAppUrlResponse {
         try await self.client.execute(
             operation: "CreatePresignedMlflowAppUrl", 
             path: "/", 
@@ -3345,7 +3345,7 @@ public struct SageMaker: AWSService {
         arn: String? = nil,
         expiresInSeconds: Int? = nil,
         sessionExpirationDurationInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresignedMlflowAppUrlResponse {
         let input = CreatePresignedMlflowAppUrlRequest(
             arn: arn, 
@@ -3358,7 +3358,7 @@ public struct SageMaker: AWSService {
     /// Returns a presigned URL that you can use to connect to the MLflow UI attached to your tracking server. For more information, see Launch the MLflow UI using a presigned URL.
     @Sendable
     @inlinable
-    public func createPresignedMlflowTrackingServerUrl(_ input: CreatePresignedMlflowTrackingServerUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresignedMlflowTrackingServerUrlResponse {
+    public func createPresignedMlflowTrackingServerUrl(_ input: CreatePresignedMlflowTrackingServerUrlRequest, logger: Logger = .current) async throws -> CreatePresignedMlflowTrackingServerUrlResponse {
         try await self.client.execute(
             operation: "CreatePresignedMlflowTrackingServerUrl", 
             path: "/", 
@@ -3380,7 +3380,7 @@ public struct SageMaker: AWSService {
         expiresInSeconds: Int? = nil,
         sessionExpirationDurationInSeconds: Int? = nil,
         trackingServerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresignedMlflowTrackingServerUrlResponse {
         let input = CreatePresignedMlflowTrackingServerUrlRequest(
             expiresInSeconds: expiresInSeconds, 
@@ -3393,7 +3393,7 @@ public struct SageMaker: AWSService {
     /// Returns a URL that you can use to connect to the Jupyter server from a notebook instance. In the SageMaker AI console, when you choose Open next to a notebook instance, SageMaker AI opens a new tab showing the Jupyter server home page from the notebook instance. The console uses this API to get the URL and show the page.  The IAM role or user used to call this API defines the permissions to access the notebook instance. Once the presigned URL is created, no additional permission is required to access this URL. IAM authorization policies for this API are also enforced for every HTTP request and WebSocket frame that attempts to connect to the notebook instance. You can restrict access to this API and to the URL that it returns to a list of IP addresses that you specify. Use the NotIpAddress condition operator and the aws:SourceIP condition context key to specify the list of IP addresses that you want to have access to the notebook instance. For more information, see Limit Access to a Notebook Instance by IP Address.  The URL that you get from a call to CreatePresignedNotebookInstanceUrl is valid only for 5 minutes. If you try to use the URL after the 5-minute limit expires, you are directed to the Amazon Web Services console sign-in page.
     @Sendable
     @inlinable
-    public func createPresignedNotebookInstanceUrl(_ input: CreatePresignedNotebookInstanceUrlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresignedNotebookInstanceUrlOutput {
+    public func createPresignedNotebookInstanceUrl(_ input: CreatePresignedNotebookInstanceUrlInput, logger: Logger = .current) async throws -> CreatePresignedNotebookInstanceUrlOutput {
         try await self.client.execute(
             operation: "CreatePresignedNotebookInstanceUrl", 
             path: "/", 
@@ -3413,7 +3413,7 @@ public struct SageMaker: AWSService {
     public func createPresignedNotebookInstanceUrl(
         notebookInstanceName: String? = nil,
         sessionExpirationDurationInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresignedNotebookInstanceUrlOutput {
         let input = CreatePresignedNotebookInstanceUrlInput(
             notebookInstanceName: notebookInstanceName, 
@@ -3425,7 +3425,7 @@ public struct SageMaker: AWSService {
     /// Creates a processing job.
     @Sendable
     @inlinable
-    public func createProcessingJob(_ input: CreateProcessingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProcessingJobResponse {
+    public func createProcessingJob(_ input: CreateProcessingJobRequest, logger: Logger = .current) async throws -> CreateProcessingJobResponse {
         try await self.client.execute(
             operation: "CreateProcessingJob", 
             path: "/", 
@@ -3463,7 +3463,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         stoppingCondition: ProcessingStoppingCondition? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProcessingJobResponse {
         let input = CreateProcessingJobRequest(
             appSpecification: appSpecification, 
@@ -3484,7 +3484,7 @@ public struct SageMaker: AWSService {
     /// Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectOutput {
+    public func createProject(_ input: CreateProjectInput, logger: Logger = .current) async throws -> CreateProjectOutput {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/", 
@@ -3510,7 +3510,7 @@ public struct SageMaker: AWSService {
         serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil,
         tags: [Tag]? = nil,
         templateProviders: [CreateTemplateProvider]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectOutput {
         let input = CreateProjectInput(
             projectDescription: projectDescription, 
@@ -3525,7 +3525,7 @@ public struct SageMaker: AWSService {
     /// Creates a private space or a space used for real time collaboration in a domain.
     @Sendable
     @inlinable
-    public func createSpace(_ input: CreateSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSpaceResponse {
+    public func createSpace(_ input: CreateSpaceRequest, logger: Logger = .current) async throws -> CreateSpaceResponse {
         try await self.client.execute(
             operation: "CreateSpace", 
             path: "/", 
@@ -3555,7 +3555,7 @@ public struct SageMaker: AWSService {
         spaceSettings: SpaceSettings? = nil,
         spaceSharingSettings: SpaceSharingSettings? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSpaceResponse {
         let input = CreateSpaceRequest(
             domainId: domainId, 
@@ -3572,7 +3572,7 @@ public struct SageMaker: AWSService {
     /// Creates a new Amazon SageMaker AI Studio Lifecycle Configuration.
     @Sendable
     @inlinable
-    public func createStudioLifecycleConfig(_ input: CreateStudioLifecycleConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStudioLifecycleConfigResponse {
+    public func createStudioLifecycleConfig(_ input: CreateStudioLifecycleConfigRequest, logger: Logger = .current) async throws -> CreateStudioLifecycleConfigResponse {
         try await self.client.execute(
             operation: "CreateStudioLifecycleConfig", 
             path: "/", 
@@ -3596,7 +3596,7 @@ public struct SageMaker: AWSService {
         studioLifecycleConfigContent: String? = nil,
         studioLifecycleConfigName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStudioLifecycleConfigResponse {
         let input = CreateStudioLifecycleConfigRequest(
             studioLifecycleConfigAppType: studioLifecycleConfigAppType, 
@@ -3610,7 +3610,7 @@ public struct SageMaker: AWSService {
     /// Starts a model training job. After training completes, SageMaker saves the resulting model artifacts to an Amazon S3 location that you specify.  If you choose to host your model using SageMaker hosting services, you can use the resulting model artifacts as part of the model. You can also use the artifacts in a machine learning service other than SageMaker, provided that you know how to use them for inference.  In the request body, you provide the following:     AlgorithmSpecification - Identifies the training algorithm to use.     HyperParameters - Specify these algorithm-specific parameters to enable the estimation of model parameters during training. Hyperparameters can be tuned to optimize this learning process. For a list of hyperparameters for each training algorithm provided by SageMaker, see Algorithms.   Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.     InputDataConfig - Describes the input required by the training job and the Amazon S3, EFS, or FSx location where it is stored.    OutputDataConfig - Identifies the Amazon S3 bucket where you want SageMaker to save the results of model training.     ResourceConfig - Identifies the resources, ML compute instances, and ML storage volumes to deploy for model training. In distributed training, you specify more than one instance.     EnableManagedSpotTraining - Optimize the cost of training machine learning models by up to 80% by using Amazon EC2 Spot instances. For more information, see Managed Spot Training.     RoleArn - The Amazon Resource Name (ARN) that SageMaker assumes to perform tasks on your behalf during model training. You must grant this role the necessary permissions so that SageMaker can successfully complete model training.     StoppingCondition - To help cap training costs, use MaxRuntimeInSeconds to set a time limit for training. Use MaxWaitTimeInSeconds to specify how long a managed spot training job has to complete.     Environment - The environment variables to set in the Docker container.  Do not include any security-sensitive information including account access IDs, secrets, or tokens in any environment fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request environment variable or plain text fields.     RetryStrategy - The number of times to retry the job when the job fails due to an InternalServerError.    For more information about SageMaker, see How It Works.
     @Sendable
     @inlinable
-    public func createTrainingJob(_ input: CreateTrainingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrainingJobResponse {
+    public func createTrainingJob(_ input: CreateTrainingJobRequest, logger: Logger = .current) async throws -> CreateTrainingJobResponse {
         try await self.client.execute(
             operation: "CreateTrainingJob", 
             path: "/", 
@@ -3682,7 +3682,7 @@ public struct SageMaker: AWSService {
         tensorBoardOutputConfig: TensorBoardOutputConfig? = nil,
         trainingJobName: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrainingJobResponse {
         let input = CreateTrainingJobRequest(
             algorithmSpecification: algorithmSpecification, 
@@ -3720,7 +3720,7 @@ public struct SageMaker: AWSService {
     /// Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary .
     @Sendable
     @inlinable
-    public func createTrainingPlan(_ input: CreateTrainingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrainingPlanResponse {
+    public func createTrainingPlan(_ input: CreateTrainingPlanRequest, logger: Logger = .current) async throws -> CreateTrainingPlanResponse {
         try await self.client.execute(
             operation: "CreateTrainingPlan", 
             path: "/", 
@@ -3744,7 +3744,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         trainingPlanName: String? = nil,
         trainingPlanOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrainingPlanResponse {
         let input = CreateTrainingPlanRequest(
             spareInstanceCountPerUltraServer: spareInstanceCountPerUltraServer, 
@@ -3758,7 +3758,7 @@ public struct SageMaker: AWSService {
     /// Starts a transform job. A transform job uses a trained model to get inferences on a dataset and saves these results to an Amazon S3 location that you specify. To perform batch transformations, you create a transform job and use the data that you have readily available. In the request body, you provide the following:    TransformJobName - Identifies the transform job. The name must be unique within an Amazon Web Services Region in an Amazon Web Services account.    ModelName - Identifies the model to use. ModelName must be the name of an existing Amazon SageMaker model in the same Amazon Web Services Region and Amazon Web Services account. For information on creating a model, see CreateModel.    TransformInput - Describes the dataset to be transformed and the Amazon S3 location where it is stored.    TransformOutput - Identifies the Amazon S3 location where you want Amazon SageMaker to save the results from the transform job.    TransformResources - Identifies the ML compute instances and AMI image versions for the transform job.   For more information about how batch transformation works, see Batch Transform.
     @Sendable
     @inlinable
-    public func createTransformJob(_ input: CreateTransformJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTransformJobResponse {
+    public func createTransformJob(_ input: CreateTransformJobRequest, logger: Logger = .current) async throws -> CreateTransformJobResponse {
         try await self.client.execute(
             operation: "CreateTransformJob", 
             path: "/", 
@@ -3802,7 +3802,7 @@ public struct SageMaker: AWSService {
         transformJobName: String? = nil,
         transformOutput: TransformOutput? = nil,
         transformResources: TransformResources? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTransformJobResponse {
         let input = CreateTransformJobRequest(
             batchStrategy: batchStrategy, 
@@ -3826,7 +3826,7 @@ public struct SageMaker: AWSService {
     /// Creates an SageMaker trial. A trial is a set of steps called trial components that produce a machine learning model. A trial is part of a single SageMaker experiment. When you use SageMaker Studio or the SageMaker Python SDK, all experiments, trials, and trial components are automatically tracked, logged, and indexed. When you use the Amazon Web Services SDK for Python (Boto), you must use the logging APIs provided by the SDK. You can add tags to a trial and then use the Search API to search for the tags. To get a list of all your trials, call the ListTrials API. To view a trial's properties, call the DescribeTrial API. To create a trial component, call the CreateTrialComponent API.
     @Sendable
     @inlinable
-    public func createTrial(_ input: CreateTrialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrialResponse {
+    public func createTrial(_ input: CreateTrialRequest, logger: Logger = .current) async throws -> CreateTrialResponse {
         try await self.client.execute(
             operation: "CreateTrial", 
             path: "/", 
@@ -3852,7 +3852,7 @@ public struct SageMaker: AWSService {
         metadataProperties: MetadataProperties? = nil,
         tags: [Tag]? = nil,
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrialResponse {
         let input = CreateTrialRequest(
             displayName: displayName, 
@@ -3867,7 +3867,7 @@ public struct SageMaker: AWSService {
     /// Creates a trial component, which is a stage of a machine learning trial. A trial is composed of one or more trial components. A trial component can be used in multiple trials. Trial components include pre-processing jobs, training jobs, and batch transform jobs. When you use SageMaker Studio or the SageMaker Python SDK, all experiments, trials, and trial components are automatically tracked, logged, and indexed. When you use the Amazon Web Services SDK for Python (Boto), you must use the logging APIs provided by the SDK. You can add tags to a trial component and then use the Search API to search for the tags.
     @Sendable
     @inlinable
-    public func createTrialComponent(_ input: CreateTrialComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrialComponentResponse {
+    public func createTrialComponent(_ input: CreateTrialComponentRequest, logger: Logger = .current) async throws -> CreateTrialComponentResponse {
         try await self.client.execute(
             operation: "CreateTrialComponent", 
             path: "/", 
@@ -3903,7 +3903,7 @@ public struct SageMaker: AWSService {
         status: TrialComponentStatus? = nil,
         tags: [Tag]? = nil,
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrialComponentResponse {
         let input = CreateTrialComponentRequest(
             displayName: displayName, 
@@ -3923,7 +3923,7 @@ public struct SageMaker: AWSService {
     /// Creates a user profile. A user profile represents a single user within a domain, and is the main way to reference a "person" for the purposes of sharing, reporting, and other user-oriented features. This entity is created when a user onboards to a domain. If an administrator invites a person by email or imports them from IAM Identity Center, a user profile is automatically created. A user profile is the primary holder of settings for an individual user and has a reference to the user's private Amazon Elastic File System home directory.
     @Sendable
     @inlinable
-    public func createUserProfile(_ input: CreateUserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserProfileResponse {
+    public func createUserProfile(_ input: CreateUserProfileRequest, logger: Logger = .current) async throws -> CreateUserProfileResponse {
         try await self.client.execute(
             operation: "CreateUserProfile", 
             path: "/", 
@@ -3951,7 +3951,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         userProfileName: String? = nil,
         userSettings: UserSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserProfileResponse {
         let input = CreateUserProfileRequest(
             domainId: domainId, 
@@ -3967,7 +3967,7 @@ public struct SageMaker: AWSService {
     /// Use this operation to create a workforce. This operation will return an error if a workforce already exists in the Amazon Web Services Region that you specify. You can only create one workforce in each Amazon Web Services Region per Amazon Web Services account. If you want to create a new workforce in an Amazon Web Services Region where a workforce already exists, use the DeleteWorkforce API operation to delete the existing workforce and then use CreateWorkforce to create a new workforce. To create a private workforce using Amazon Cognito, you must specify a Cognito user pool in CognitoConfig. You can also create an Amazon Cognito workforce using the Amazon SageMaker console. For more information, see  Create a Private Workforce (Amazon Cognito). To create a private workforce using your own OIDC Identity Provider (IdP), specify your IdP configuration in OidcConfig. Your OIDC IdP must support groups because groups are used by Ground Truth and Amazon A2I to create work teams. For more information, see  Create a Private Workforce (OIDC IdP).
     @Sendable
     @inlinable
-    public func createWorkforce(_ input: CreateWorkforceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkforceResponse {
+    public func createWorkforce(_ input: CreateWorkforceRequest, logger: Logger = .current) async throws -> CreateWorkforceResponse {
         try await self.client.execute(
             operation: "CreateWorkforce", 
             path: "/", 
@@ -3997,7 +3997,7 @@ public struct SageMaker: AWSService {
         tags: [Tag]? = nil,
         workforceName: String? = nil,
         workforceVpcConfig: WorkforceVpcConfigRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkforceResponse {
         let input = CreateWorkforceRequest(
             cognitoConfig: cognitoConfig, 
@@ -4014,7 +4014,7 @@ public struct SageMaker: AWSService {
     /// Creates a new work team for labeling your data. A work team is defined by one or more Amazon Cognito user pools. You must first create the user pools before you can create a work team. You cannot create more than 25 work teams in an account and region.
     @Sendable
     @inlinable
-    public func createWorkteam(_ input: CreateWorkteamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkteamResponse {
+    public func createWorkteam(_ input: CreateWorkteamRequest, logger: Logger = .current) async throws -> CreateWorkteamResponse {
         try await self.client.execute(
             operation: "CreateWorkteam", 
             path: "/", 
@@ -4044,7 +4044,7 @@ public struct SageMaker: AWSService {
         workerAccessConfiguration: WorkerAccessConfiguration? = nil,
         workforceName: String? = nil,
         workteamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkteamResponse {
         let input = CreateWorkteamRequest(
             description: description, 
@@ -4061,7 +4061,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified AI benchmark job.
     @Sendable
     @inlinable
-    public func deleteAIBenchmarkJob(_ input: DeleteAIBenchmarkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIBenchmarkJobResponse {
+    public func deleteAIBenchmarkJob(_ input: DeleteAIBenchmarkJobRequest, logger: Logger = .current) async throws -> DeleteAIBenchmarkJobResponse {
         try await self.client.execute(
             operation: "DeleteAIBenchmarkJob", 
             path: "/", 
@@ -4079,7 +4079,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteAIBenchmarkJob(
         aiBenchmarkJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIBenchmarkJobResponse {
         let input = DeleteAIBenchmarkJobRequest(
             aiBenchmarkJobName: aiBenchmarkJobName
@@ -4090,7 +4090,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified AI recommendation job.
     @Sendable
     @inlinable
-    public func deleteAIRecommendationJob(_ input: DeleteAIRecommendationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIRecommendationJobResponse {
+    public func deleteAIRecommendationJob(_ input: DeleteAIRecommendationJobRequest, logger: Logger = .current) async throws -> DeleteAIRecommendationJobResponse {
         try await self.client.execute(
             operation: "DeleteAIRecommendationJob", 
             path: "/", 
@@ -4108,7 +4108,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteAIRecommendationJob(
         aiRecommendationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIRecommendationJobResponse {
         let input = DeleteAIRecommendationJobRequest(
             aiRecommendationJobName: aiRecommendationJobName
@@ -4119,7 +4119,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified AI workload configuration. You cannot delete a configuration that is referenced by an active benchmark job.
     @Sendable
     @inlinable
-    public func deleteAIWorkloadConfig(_ input: DeleteAIWorkloadConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIWorkloadConfigResponse {
+    public func deleteAIWorkloadConfig(_ input: DeleteAIWorkloadConfigRequest, logger: Logger = .current) async throws -> DeleteAIWorkloadConfigResponse {
         try await self.client.execute(
             operation: "DeleteAIWorkloadConfig", 
             path: "/", 
@@ -4137,7 +4137,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteAIWorkloadConfig(
         aiWorkloadConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIWorkloadConfigResponse {
         let input = DeleteAIWorkloadConfigRequest(
             aiWorkloadConfigName: aiWorkloadConfigName
@@ -4148,7 +4148,7 @@ public struct SageMaker: AWSService {
     /// Deletes an action.
     @Sendable
     @inlinable
-    public func deleteAction(_ input: DeleteActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteActionResponse {
+    public func deleteAction(_ input: DeleteActionRequest, logger: Logger = .current) async throws -> DeleteActionResponse {
         try await self.client.execute(
             operation: "DeleteAction", 
             path: "/", 
@@ -4166,7 +4166,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteAction(
         actionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteActionResponse {
         let input = DeleteActionRequest(
             actionName: actionName
@@ -4177,7 +4177,7 @@ public struct SageMaker: AWSService {
     /// Removes the specified algorithm from your account.
     @Sendable
     @inlinable
-    public func deleteAlgorithm(_ input: DeleteAlgorithmInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlgorithm(_ input: DeleteAlgorithmInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlgorithm", 
             path: "/", 
@@ -4195,7 +4195,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteAlgorithm(
         algorithmName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAlgorithmInput(
             algorithmName: algorithmName
@@ -4206,7 +4206,7 @@ public struct SageMaker: AWSService {
     /// Used to stop and delete an app.
     @Sendable
     @inlinable
-    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApp", 
             path: "/", 
@@ -4232,7 +4232,7 @@ public struct SageMaker: AWSService {
         domainId: String? = nil,
         spaceName: String? = nil,
         userProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppRequest(
             appName: appName, 
@@ -4247,7 +4247,7 @@ public struct SageMaker: AWSService {
     /// Deletes an AppImageConfig.
     @Sendable
     @inlinable
-    public func deleteAppImageConfig(_ input: DeleteAppImageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAppImageConfig(_ input: DeleteAppImageConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAppImageConfig", 
             path: "/", 
@@ -4265,7 +4265,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteAppImageConfig(
         appImageConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppImageConfigRequest(
             appImageConfigName: appImageConfigName
@@ -4276,7 +4276,7 @@ public struct SageMaker: AWSService {
     /// Deletes an artifact. Either ArtifactArn or Source must be specified.
     @Sendable
     @inlinable
-    public func deleteArtifact(_ input: DeleteArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteArtifactResponse {
+    public func deleteArtifact(_ input: DeleteArtifactRequest, logger: Logger = .current) async throws -> DeleteArtifactResponse {
         try await self.client.execute(
             operation: "DeleteArtifact", 
             path: "/", 
@@ -4296,7 +4296,7 @@ public struct SageMaker: AWSService {
     public func deleteArtifact(
         artifactArn: String? = nil,
         source: ArtifactSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteArtifactResponse {
         let input = DeleteArtifactRequest(
             artifactArn: artifactArn, 
@@ -4308,7 +4308,7 @@ public struct SageMaker: AWSService {
     /// Deletes an association.
     @Sendable
     @inlinable
-    public func deleteAssociation(_ input: DeleteAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssociationResponse {
+    public func deleteAssociation(_ input: DeleteAssociationRequest, logger: Logger = .current) async throws -> DeleteAssociationResponse {
         try await self.client.execute(
             operation: "DeleteAssociation", 
             path: "/", 
@@ -4328,7 +4328,7 @@ public struct SageMaker: AWSService {
     public func deleteAssociation(
         destinationArn: String? = nil,
         sourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssociationResponse {
         let input = DeleteAssociationRequest(
             destinationArn: destinationArn, 
@@ -4340,7 +4340,7 @@ public struct SageMaker: AWSService {
     /// Delete a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/", 
@@ -4358,7 +4358,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteCluster(
         clusterName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterName: clusterName
@@ -4369,7 +4369,7 @@ public struct SageMaker: AWSService {
     /// Deletes the cluster policy of the cluster.
     @Sendable
     @inlinable
-    public func deleteClusterSchedulerConfig(_ input: DeleteClusterSchedulerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteClusterSchedulerConfig(_ input: DeleteClusterSchedulerConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteClusterSchedulerConfig", 
             path: "/", 
@@ -4387,7 +4387,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteClusterSchedulerConfig(
         clusterSchedulerConfigId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteClusterSchedulerConfigRequest(
             clusterSchedulerConfigId: clusterSchedulerConfigId
@@ -4398,7 +4398,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified Git repository from your account.
     @Sendable
     @inlinable
-    public func deleteCodeRepository(_ input: DeleteCodeRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCodeRepository(_ input: DeleteCodeRepositoryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCodeRepository", 
             path: "/", 
@@ -4416,7 +4416,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteCodeRepository(
         codeRepositoryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCodeRepositoryInput(
             codeRepositoryName: codeRepositoryName
@@ -4427,7 +4427,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified compilation job. This action deletes only the compilation job resource in Amazon SageMaker AI. It doesn't delete other resources that are related to that job, such as the model artifacts that the job creates, the compilation logs in CloudWatch, the compiled model, or the IAM role. You can delete a compilation job only if its current status is COMPLETED, FAILED, or STOPPED. If the job status is STARTING or INPROGRESS, stop the job, and then delete it after its status becomes STOPPED.
     @Sendable
     @inlinable
-    public func deleteCompilationJob(_ input: DeleteCompilationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCompilationJob(_ input: DeleteCompilationJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCompilationJob", 
             path: "/", 
@@ -4445,7 +4445,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteCompilationJob(
         compilationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCompilationJobRequest(
             compilationJobName: compilationJobName
@@ -4456,7 +4456,7 @@ public struct SageMaker: AWSService {
     /// Deletes the compute allocation from the cluster.
     @Sendable
     @inlinable
-    public func deleteComputeQuota(_ input: DeleteComputeQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteComputeQuota(_ input: DeleteComputeQuotaRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteComputeQuota", 
             path: "/", 
@@ -4474,7 +4474,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteComputeQuota(
         computeQuotaId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteComputeQuotaRequest(
             computeQuotaId: computeQuotaId
@@ -4485,7 +4485,7 @@ public struct SageMaker: AWSService {
     /// Deletes an context.
     @Sendable
     @inlinable
-    public func deleteContext(_ input: DeleteContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContextResponse {
+    public func deleteContext(_ input: DeleteContextRequest, logger: Logger = .current) async throws -> DeleteContextResponse {
         try await self.client.execute(
             operation: "DeleteContext", 
             path: "/", 
@@ -4503,7 +4503,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteContext(
         contextName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContextResponse {
         let input = DeleteContextRequest(
             contextName: contextName
@@ -4514,7 +4514,7 @@ public struct SageMaker: AWSService {
     /// Deletes a data quality monitoring job definition.
     @Sendable
     @inlinable
-    public func deleteDataQualityJobDefinition(_ input: DeleteDataQualityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataQualityJobDefinition(_ input: DeleteDataQualityJobDefinitionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataQualityJobDefinition", 
             path: "/", 
@@ -4532,7 +4532,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteDataQualityJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDataQualityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -4543,7 +4543,7 @@ public struct SageMaker: AWSService {
     /// Deletes a fleet.
     @Sendable
     @inlinable
-    public func deleteDeviceFleet(_ input: DeleteDeviceFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeviceFleet(_ input: DeleteDeviceFleetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeviceFleet", 
             path: "/", 
@@ -4561,7 +4561,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteDeviceFleet(
         deviceFleetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeviceFleetRequest(
             deviceFleetName: deviceFleetName
@@ -4572,7 +4572,7 @@ public struct SageMaker: AWSService {
     /// Used to delete a domain. If you onboarded with IAM mode, you will need to delete your domain to onboard again using IAM Identity Center. Use with caution. All of the members of the domain will lose access to their EFS volume, including data, notebooks, and other artifacts.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/", 
@@ -4592,7 +4592,7 @@ public struct SageMaker: AWSService {
     public func deleteDomain(
         domainId: String? = nil,
         retentionPolicy: RetentionPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDomainRequest(
             domainId: domainId, 
@@ -4604,7 +4604,7 @@ public struct SageMaker: AWSService {
     /// Deletes an edge deployment plan if (and only if) all the stages in the plan are inactive or there are no stages in the plan.
     @Sendable
     @inlinable
-    public func deleteEdgeDeploymentPlan(_ input: DeleteEdgeDeploymentPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEdgeDeploymentPlan(_ input: DeleteEdgeDeploymentPlanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEdgeDeploymentPlan", 
             path: "/", 
@@ -4622,7 +4622,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteEdgeDeploymentPlan(
         edgeDeploymentPlanName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEdgeDeploymentPlanRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName
@@ -4633,7 +4633,7 @@ public struct SageMaker: AWSService {
     /// Delete a stage in an edge deployment plan if (and only if) the stage is inactive.
     @Sendable
     @inlinable
-    public func deleteEdgeDeploymentStage(_ input: DeleteEdgeDeploymentStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEdgeDeploymentStage(_ input: DeleteEdgeDeploymentStageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEdgeDeploymentStage", 
             path: "/", 
@@ -4653,7 +4653,7 @@ public struct SageMaker: AWSService {
     public func deleteEdgeDeploymentStage(
         edgeDeploymentPlanName: String? = nil,
         stageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEdgeDeploymentStageRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -4665,7 +4665,7 @@ public struct SageMaker: AWSService {
     /// Deletes an endpoint. SageMaker frees up all of the resources that were deployed when the endpoint was created.  SageMaker retires any custom KMS key grants associated with the endpoint, meaning you don't need to use the RevokeGrant API call. When you delete your endpoint, SageMaker asynchronously deletes associated endpoint resources such as KMS key grants. You might still see these resources in your account for a few minutes after deleting your endpoint. Do not delete or revoke the permissions for your  ExecutionRoleArn , otherwise SageMaker cannot delete these resources.
     @Sendable
     @inlinable
-    public func deleteEndpoint(_ input: DeleteEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEndpoint(_ input: DeleteEndpointInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEndpoint", 
             path: "/", 
@@ -4683,7 +4683,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteEndpoint(
         endpointName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEndpointInput(
             endpointName: endpointName
@@ -4694,7 +4694,7 @@ public struct SageMaker: AWSService {
     /// Deletes an endpoint configuration. The DeleteEndpointConfig API deletes only the specified configuration. It does not delete endpoints created using the configuration.  You must not delete an EndpointConfig in use by an endpoint that is live or while the UpdateEndpoint or CreateEndpoint operations are being performed on the endpoint. If you delete the EndpointConfig of an endpoint that is active or being created or updated you may lose visibility into the instance type the endpoint is using. The endpoint must be deleted in order to stop incurring charges.
     @Sendable
     @inlinable
-    public func deleteEndpointConfig(_ input: DeleteEndpointConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEndpointConfig(_ input: DeleteEndpointConfigInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEndpointConfig", 
             path: "/", 
@@ -4712,7 +4712,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteEndpointConfig(
         endpointConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEndpointConfigInput(
             endpointConfigName: endpointConfigName
@@ -4723,7 +4723,7 @@ public struct SageMaker: AWSService {
     /// Deletes an SageMaker experiment. All trials associated with the experiment must be deleted first. Use the ListTrials API to get a list of the trials associated with the experiment.
     @Sendable
     @inlinable
-    public func deleteExperiment(_ input: DeleteExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExperimentResponse {
+    public func deleteExperiment(_ input: DeleteExperimentRequest, logger: Logger = .current) async throws -> DeleteExperimentResponse {
         try await self.client.execute(
             operation: "DeleteExperiment", 
             path: "/", 
@@ -4741,7 +4741,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteExperiment(
         experimentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExperimentResponse {
         let input = DeleteExperimentRequest(
             experimentName: experimentName
@@ -4752,7 +4752,7 @@ public struct SageMaker: AWSService {
     /// Delete the FeatureGroup and any data that was written to the OnlineStore of the FeatureGroup. Data cannot be accessed from the OnlineStore immediately after DeleteFeatureGroup is called.  Data written into the OfflineStore will not be deleted. The Amazon Web Services Glue database and tables that are automatically created for your OfflineStore are not deleted.  Note that it can take approximately 10-15 minutes to delete an OnlineStore FeatureGroup with the InMemory StorageType.
     @Sendable
     @inlinable
-    public func deleteFeatureGroup(_ input: DeleteFeatureGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFeatureGroup(_ input: DeleteFeatureGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFeatureGroup", 
             path: "/", 
@@ -4770,7 +4770,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteFeatureGroup(
         featureGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFeatureGroupRequest(
             featureGroupName: featureGroupName
@@ -4781,7 +4781,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified flow definition.
     @Sendable
     @inlinable
-    public func deleteFlowDefinition(_ input: DeleteFlowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowDefinitionResponse {
+    public func deleteFlowDefinition(_ input: DeleteFlowDefinitionRequest, logger: Logger = .current) async throws -> DeleteFlowDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteFlowDefinition", 
             path: "/", 
@@ -4799,7 +4799,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteFlowDefinition(
         flowDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowDefinitionResponse {
         let input = DeleteFlowDefinitionRequest(
             flowDefinitionName: flowDefinitionName
@@ -4810,7 +4810,7 @@ public struct SageMaker: AWSService {
     /// Delete a hub.
     @Sendable
     @inlinable
-    public func deleteHub(_ input: DeleteHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHub(_ input: DeleteHubRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHub", 
             path: "/", 
@@ -4828,7 +4828,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteHub(
         hubName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHubRequest(
             hubName: hubName
@@ -4839,7 +4839,7 @@ public struct SageMaker: AWSService {
     /// Delete the contents of a hub.
     @Sendable
     @inlinable
-    public func deleteHubContent(_ input: DeleteHubContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHubContent(_ input: DeleteHubContentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHubContent", 
             path: "/", 
@@ -4863,7 +4863,7 @@ public struct SageMaker: AWSService {
         hubContentType: HubContentType? = nil,
         hubContentVersion: String? = nil,
         hubName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHubContentRequest(
             hubContentName: hubContentName, 
@@ -4877,7 +4877,7 @@ public struct SageMaker: AWSService {
     /// Delete a hub content reference in order to remove a model from a private hub.
     @Sendable
     @inlinable
-    public func deleteHubContentReference(_ input: DeleteHubContentReferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHubContentReference(_ input: DeleteHubContentReferenceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHubContentReference", 
             path: "/", 
@@ -4899,7 +4899,7 @@ public struct SageMaker: AWSService {
         hubContentName: String? = nil,
         hubContentType: HubContentType? = nil,
         hubName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHubContentReferenceRequest(
             hubContentName: hubContentName, 
@@ -4912,7 +4912,7 @@ public struct SageMaker: AWSService {
     /// Use this operation to delete a human task user interface (worker task template).  To see a list of human task user interfaces (work task templates) in your account, use ListHumanTaskUis. When you delete a worker task template, it no longer appears when you call ListHumanTaskUis.
     @Sendable
     @inlinable
-    public func deleteHumanTaskUi(_ input: DeleteHumanTaskUiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHumanTaskUiResponse {
+    public func deleteHumanTaskUi(_ input: DeleteHumanTaskUiRequest, logger: Logger = .current) async throws -> DeleteHumanTaskUiResponse {
         try await self.client.execute(
             operation: "DeleteHumanTaskUi", 
             path: "/", 
@@ -4930,7 +4930,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteHumanTaskUi(
         humanTaskUiName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHumanTaskUiResponse {
         let input = DeleteHumanTaskUiRequest(
             humanTaskUiName: humanTaskUiName
@@ -4941,7 +4941,7 @@ public struct SageMaker: AWSService {
     /// Deletes a hyperparameter tuning job. The DeleteHyperParameterTuningJob API deletes only the tuning job entry that was created in SageMaker when you called the CreateHyperParameterTuningJob API. It does not delete training jobs, artifacts, or the IAM role that you specified when creating the model.
     @Sendable
     @inlinable
-    public func deleteHyperParameterTuningJob(_ input: DeleteHyperParameterTuningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHyperParameterTuningJob(_ input: DeleteHyperParameterTuningJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHyperParameterTuningJob", 
             path: "/", 
@@ -4959,7 +4959,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteHyperParameterTuningJob(
         hyperParameterTuningJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHyperParameterTuningJobRequest(
             hyperParameterTuningJobName: hyperParameterTuningJobName
@@ -4970,7 +4970,7 @@ public struct SageMaker: AWSService {
     /// Deletes a SageMaker AI image and all versions of the image. The container images aren't deleted.
     @Sendable
     @inlinable
-    public func deleteImage(_ input: DeleteImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageResponse {
+    public func deleteImage(_ input: DeleteImageRequest, logger: Logger = .current) async throws -> DeleteImageResponse {
         try await self.client.execute(
             operation: "DeleteImage", 
             path: "/", 
@@ -4988,7 +4988,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteImage(
         imageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageResponse {
         let input = DeleteImageRequest(
             imageName: imageName
@@ -4999,7 +4999,7 @@ public struct SageMaker: AWSService {
     /// Deletes a version of a SageMaker AI image. The container image the version represents isn't deleted.
     @Sendable
     @inlinable
-    public func deleteImageVersion(_ input: DeleteImageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageVersionResponse {
+    public func deleteImageVersion(_ input: DeleteImageVersionRequest, logger: Logger = .current) async throws -> DeleteImageVersionResponse {
         try await self.client.execute(
             operation: "DeleteImageVersion", 
             path: "/", 
@@ -5021,7 +5021,7 @@ public struct SageMaker: AWSService {
         alias: String? = nil,
         imageName: String? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageVersionResponse {
         let input = DeleteImageVersionRequest(
             alias: alias, 
@@ -5034,7 +5034,7 @@ public struct SageMaker: AWSService {
     /// Deletes an inference component.
     @Sendable
     @inlinable
-    public func deleteInferenceComponent(_ input: DeleteInferenceComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteInferenceComponent(_ input: DeleteInferenceComponentInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteInferenceComponent", 
             path: "/", 
@@ -5052,7 +5052,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteInferenceComponent(
         inferenceComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteInferenceComponentInput(
             inferenceComponentName: inferenceComponentName
@@ -5063,7 +5063,7 @@ public struct SageMaker: AWSService {
     /// Deletes an inference experiment.   This operation does not delete your endpoint, variants, or any underlying resources. This operation only deletes the metadata of your experiment.
     @Sendable
     @inlinable
-    public func deleteInferenceExperiment(_ input: DeleteInferenceExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInferenceExperimentResponse {
+    public func deleteInferenceExperiment(_ input: DeleteInferenceExperimentRequest, logger: Logger = .current) async throws -> DeleteInferenceExperimentResponse {
         try await self.client.execute(
             operation: "DeleteInferenceExperiment", 
             path: "/", 
@@ -5081,7 +5081,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteInferenceExperiment(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInferenceExperimentResponse {
         let input = DeleteInferenceExperimentRequest(
             name: name
@@ -5092,7 +5092,7 @@ public struct SageMaker: AWSService {
     /// Deletes a job. This operation is idempotent. If the job is currently running, you must stop it before deleting it by calling StopJob. The following operations are related to DeleteJob:    CreateJob     StopJob     DescribeJob
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobResponse {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws -> DeleteJobResponse {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/", 
@@ -5112,7 +5112,7 @@ public struct SageMaker: AWSService {
     public func deleteJob(
         jobCategory: JobCategory? = nil,
         jobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobResponse {
         let input = DeleteJobRequest(
             jobCategory: jobCategory, 
@@ -5124,7 +5124,7 @@ public struct SageMaker: AWSService {
     /// Deletes an MLflow App.
     @Sendable
     @inlinable
-    public func deleteMlflowApp(_ input: DeleteMlflowAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMlflowAppResponse {
+    public func deleteMlflowApp(_ input: DeleteMlflowAppRequest, logger: Logger = .current) async throws -> DeleteMlflowAppResponse {
         try await self.client.execute(
             operation: "DeleteMlflowApp", 
             path: "/", 
@@ -5142,7 +5142,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteMlflowApp(
         arn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMlflowAppResponse {
         let input = DeleteMlflowAppRequest(
             arn: arn
@@ -5153,7 +5153,7 @@ public struct SageMaker: AWSService {
     /// Deletes an MLflow Tracking Server. For more information, see Clean up MLflow resources.
     @Sendable
     @inlinable
-    public func deleteMlflowTrackingServer(_ input: DeleteMlflowTrackingServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMlflowTrackingServerResponse {
+    public func deleteMlflowTrackingServer(_ input: DeleteMlflowTrackingServerRequest, logger: Logger = .current) async throws -> DeleteMlflowTrackingServerResponse {
         try await self.client.execute(
             operation: "DeleteMlflowTrackingServer", 
             path: "/", 
@@ -5171,7 +5171,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteMlflowTrackingServer(
         trackingServerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMlflowTrackingServerResponse {
         let input = DeleteMlflowTrackingServerRequest(
             trackingServerName: trackingServerName
@@ -5182,7 +5182,7 @@ public struct SageMaker: AWSService {
     /// Deletes a model. The DeleteModel API deletes only the model entry that was created in SageMaker when you called the CreateModel API. It does not delete model artifacts, inference code, or the IAM role that you specified when creating the model.
     @Sendable
     @inlinable
-    public func deleteModel(_ input: DeleteModelInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModel(_ input: DeleteModelInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModel", 
             path: "/", 
@@ -5200,7 +5200,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModel(
         modelName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelInput(
             modelName: modelName
@@ -5211,7 +5211,7 @@ public struct SageMaker: AWSService {
     /// Deletes an Amazon SageMaker AI model bias job definition.
     @Sendable
     @inlinable
-    public func deleteModelBiasJobDefinition(_ input: DeleteModelBiasJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelBiasJobDefinition(_ input: DeleteModelBiasJobDefinitionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelBiasJobDefinition", 
             path: "/", 
@@ -5229,7 +5229,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelBiasJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelBiasJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -5240,7 +5240,7 @@ public struct SageMaker: AWSService {
     /// Deletes an Amazon SageMaker Model Card.
     @Sendable
     @inlinable
-    public func deleteModelCard(_ input: DeleteModelCardRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelCard(_ input: DeleteModelCardRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelCard", 
             path: "/", 
@@ -5258,7 +5258,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelCard(
         modelCardName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelCardRequest(
             modelCardName: modelCardName
@@ -5269,7 +5269,7 @@ public struct SageMaker: AWSService {
     /// Deletes an Amazon SageMaker AI model explainability job definition.
     @Sendable
     @inlinable
-    public func deleteModelExplainabilityJobDefinition(_ input: DeleteModelExplainabilityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelExplainabilityJobDefinition(_ input: DeleteModelExplainabilityJobDefinitionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelExplainabilityJobDefinition", 
             path: "/", 
@@ -5287,7 +5287,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelExplainabilityJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelExplainabilityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -5298,7 +5298,7 @@ public struct SageMaker: AWSService {
     /// Deletes a model package. A model package is used to create SageMaker models or list on Amazon Web Services Marketplace. Buyers can subscribe to model packages listed on Amazon Web Services Marketplace to create models in SageMaker.
     @Sendable
     @inlinable
-    public func deleteModelPackage(_ input: DeleteModelPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelPackage(_ input: DeleteModelPackageInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelPackage", 
             path: "/", 
@@ -5316,7 +5316,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelPackage(
         modelPackageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelPackageInput(
             modelPackageName: modelPackageName
@@ -5327,7 +5327,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified model group.
     @Sendable
     @inlinable
-    public func deleteModelPackageGroup(_ input: DeleteModelPackageGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelPackageGroup(_ input: DeleteModelPackageGroupInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelPackageGroup", 
             path: "/", 
@@ -5345,7 +5345,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelPackageGroup(
         modelPackageGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelPackageGroupInput(
             modelPackageGroupName: modelPackageGroupName
@@ -5356,7 +5356,7 @@ public struct SageMaker: AWSService {
     /// Deletes a model group resource policy.
     @Sendable
     @inlinable
-    public func deleteModelPackageGroupPolicy(_ input: DeleteModelPackageGroupPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelPackageGroupPolicy(_ input: DeleteModelPackageGroupPolicyInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelPackageGroupPolicy", 
             path: "/", 
@@ -5374,7 +5374,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelPackageGroupPolicy(
         modelPackageGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelPackageGroupPolicyInput(
             modelPackageGroupName: modelPackageGroupName
@@ -5385,7 +5385,7 @@ public struct SageMaker: AWSService {
     /// Deletes the secified model quality monitoring job definition.
     @Sendable
     @inlinable
-    public func deleteModelQualityJobDefinition(_ input: DeleteModelQualityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModelQualityJobDefinition(_ input: DeleteModelQualityJobDefinitionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModelQualityJobDefinition", 
             path: "/", 
@@ -5403,7 +5403,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteModelQualityJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelQualityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -5414,7 +5414,7 @@ public struct SageMaker: AWSService {
     /// Deletes a monitoring schedule. Also stops the schedule had not already been stopped. This does not delete the job execution history of the monitoring schedule.
     @Sendable
     @inlinable
-    public func deleteMonitoringSchedule(_ input: DeleteMonitoringScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMonitoringSchedule(_ input: DeleteMonitoringScheduleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMonitoringSchedule", 
             path: "/", 
@@ -5432,7 +5432,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteMonitoringSchedule(
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMonitoringScheduleRequest(
             monitoringScheduleName: monitoringScheduleName
@@ -5443,7 +5443,7 @@ public struct SageMaker: AWSService {
     ///  Deletes an SageMaker AI notebook instance. Before you can delete a notebook instance, you must call the StopNotebookInstance API.   When you delete a notebook instance, you lose all of your data. SageMaker AI removes the ML compute instance, and deletes the ML storage volume and the network interface associated with the notebook instance.
     @Sendable
     @inlinable
-    public func deleteNotebookInstance(_ input: DeleteNotebookInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteNotebookInstance(_ input: DeleteNotebookInstanceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteNotebookInstance", 
             path: "/", 
@@ -5461,7 +5461,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteNotebookInstance(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -5472,7 +5472,7 @@ public struct SageMaker: AWSService {
     /// Deletes a notebook instance lifecycle configuration.
     @Sendable
     @inlinable
-    public func deleteNotebookInstanceLifecycleConfig(_ input: DeleteNotebookInstanceLifecycleConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteNotebookInstanceLifecycleConfig(_ input: DeleteNotebookInstanceLifecycleConfigInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteNotebookInstanceLifecycleConfig", 
             path: "/", 
@@ -5490,7 +5490,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteNotebookInstanceLifecycleConfig(
         notebookInstanceLifecycleConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteNotebookInstanceLifecycleConfigInput(
             notebookInstanceLifecycleConfigName: notebookInstanceLifecycleConfigName
@@ -5501,7 +5501,7 @@ public struct SageMaker: AWSService {
     /// Deletes an optimization job.
     @Sendable
     @inlinable
-    public func deleteOptimizationJob(_ input: DeleteOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOptimizationJob(_ input: DeleteOptimizationJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOptimizationJob", 
             path: "/", 
@@ -5519,7 +5519,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteOptimizationJob(
         optimizationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOptimizationJobRequest(
             optimizationJobName: optimizationJobName
@@ -5530,7 +5530,7 @@ public struct SageMaker: AWSService {
     /// Deletes a SageMaker Partner AI App.
     @Sendable
     @inlinable
-    public func deletePartnerApp(_ input: DeletePartnerAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePartnerAppResponse {
+    public func deletePartnerApp(_ input: DeletePartnerAppRequest, logger: Logger = .current) async throws -> DeletePartnerAppResponse {
         try await self.client.execute(
             operation: "DeletePartnerApp", 
             path: "/", 
@@ -5550,7 +5550,7 @@ public struct SageMaker: AWSService {
     public func deletePartnerApp(
         arn: String? = nil,
         clientToken: String? = DeletePartnerAppRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePartnerAppResponse {
         let input = DeletePartnerAppRequest(
             arn: arn, 
@@ -5562,7 +5562,7 @@ public struct SageMaker: AWSService {
     /// Deletes a pipeline if there are no running instances of the pipeline. To delete a pipeline, you must stop all running instances of the pipeline using the StopPipelineExecution API. When you delete a pipeline, all instances of the pipeline are deleted.
     @Sendable
     @inlinable
-    public func deletePipeline(_ input: DeletePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePipelineResponse {
+    public func deletePipeline(_ input: DeletePipelineRequest, logger: Logger = .current) async throws -> DeletePipelineResponse {
         try await self.client.execute(
             operation: "DeletePipeline", 
             path: "/", 
@@ -5582,7 +5582,7 @@ public struct SageMaker: AWSService {
     public func deletePipeline(
         clientRequestToken: String? = nil,
         pipelineName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePipelineResponse {
         let input = DeletePipelineRequest(
             clientRequestToken: clientRequestToken, 
@@ -5594,7 +5594,7 @@ public struct SageMaker: AWSService {
     /// Deletes a processing job. After Amazon SageMaker deletes a processing job, all of the metadata for the processing job is lost. You can delete only processing jobs that are in a terminal state (Stopped, Failed, or Completed). You cannot delete a job that is in the InProgress or Stopping state. After deleting the job, you can reuse its name to create another processing job.
     @Sendable
     @inlinable
-    public func deleteProcessingJob(_ input: DeleteProcessingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProcessingJob(_ input: DeleteProcessingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProcessingJob", 
             path: "/", 
@@ -5612,7 +5612,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteProcessingJob(
         processingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProcessingJobRequest(
             processingJobName: processingJobName
@@ -5623,7 +5623,7 @@ public struct SageMaker: AWSService {
     /// Delete the specified project.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProject(_ input: DeleteProjectInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/", 
@@ -5641,7 +5641,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteProject(
         projectName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProjectInput(
             projectName: projectName
@@ -5652,7 +5652,7 @@ public struct SageMaker: AWSService {
     /// Used to delete a space.
     @Sendable
     @inlinable
-    public func deleteSpace(_ input: DeleteSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSpace(_ input: DeleteSpaceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSpace", 
             path: "/", 
@@ -5672,7 +5672,7 @@ public struct SageMaker: AWSService {
     public func deleteSpace(
         domainId: String? = nil,
         spaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSpaceRequest(
             domainId: domainId, 
@@ -5684,7 +5684,7 @@ public struct SageMaker: AWSService {
     /// Deletes the Amazon SageMaker AI Studio Lifecycle Configuration. In order to delete the Lifecycle Configuration, there must be no running apps using the Lifecycle Configuration. You must also remove the Lifecycle Configuration from UserSettings in all Domains and UserProfiles.
     @Sendable
     @inlinable
-    public func deleteStudioLifecycleConfig(_ input: DeleteStudioLifecycleConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStudioLifecycleConfig(_ input: DeleteStudioLifecycleConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStudioLifecycleConfig", 
             path: "/", 
@@ -5702,7 +5702,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteStudioLifecycleConfig(
         studioLifecycleConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStudioLifecycleConfigRequest(
             studioLifecycleConfigName: studioLifecycleConfigName
@@ -5713,7 +5713,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified tags from an SageMaker resource. To list a resource's tags, use the ListTags API.   When you call this API to delete tags from a hyperparameter tuning job, the deleted tags are not removed from training jobs that the hyperparameter tuning job launched before you called this API.   When you call this API to delete tags from a SageMaker Domain or User Profile, the deleted tags are not removed from Apps that the SageMaker Domain or User Profile launched before you called this API.
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTagsOutput {
+    public func deleteTags(_ input: DeleteTagsInput, logger: Logger = .current) async throws -> DeleteTagsOutput {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/", 
@@ -5733,7 +5733,7 @@ public struct SageMaker: AWSService {
     public func deleteTags(
         resourceArn: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTagsOutput {
         let input = DeleteTagsInput(
             resourceArn: resourceArn, 
@@ -5745,7 +5745,7 @@ public struct SageMaker: AWSService {
     /// Deletes a training job. After SageMaker deletes a training job, all of the metadata for the training job is lost. You can delete only training jobs that are in a terminal state (Stopped, Failed, or Completed) and don't retain an Available managed warm pool. You cannot delete a job that is in the InProgress or Stopping state. After deleting the job, you can reuse its name to create another training job.
     @Sendable
     @inlinable
-    public func deleteTrainingJob(_ input: DeleteTrainingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTrainingJob(_ input: DeleteTrainingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTrainingJob", 
             path: "/", 
@@ -5763,7 +5763,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteTrainingJob(
         trainingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTrainingJobRequest(
             trainingJobName: trainingJobName
@@ -5774,7 +5774,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified trial. All trial components that make up the trial must be deleted first. Use the DescribeTrialComponent API to get the list of trial components.
     @Sendable
     @inlinable
-    public func deleteTrial(_ input: DeleteTrialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrialResponse {
+    public func deleteTrial(_ input: DeleteTrialRequest, logger: Logger = .current) async throws -> DeleteTrialResponse {
         try await self.client.execute(
             operation: "DeleteTrial", 
             path: "/", 
@@ -5792,7 +5792,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteTrial(
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrialResponse {
         let input = DeleteTrialRequest(
             trialName: trialName
@@ -5803,7 +5803,7 @@ public struct SageMaker: AWSService {
     /// Deletes the specified trial component. A trial component must be disassociated from all trials before the trial component can be deleted. To disassociate a trial component from a trial, call the DisassociateTrialComponent API.
     @Sendable
     @inlinable
-    public func deleteTrialComponent(_ input: DeleteTrialComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrialComponentResponse {
+    public func deleteTrialComponent(_ input: DeleteTrialComponentRequest, logger: Logger = .current) async throws -> DeleteTrialComponentResponse {
         try await self.client.execute(
             operation: "DeleteTrialComponent", 
             path: "/", 
@@ -5821,7 +5821,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteTrialComponent(
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrialComponentResponse {
         let input = DeleteTrialComponentRequest(
             trialComponentName: trialComponentName
@@ -5832,7 +5832,7 @@ public struct SageMaker: AWSService {
     /// Deletes a user profile. When a user profile is deleted, the user loses access to their EFS volume, including data, notebooks, and other artifacts.
     @Sendable
     @inlinable
-    public func deleteUserProfile(_ input: DeleteUserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUserProfile(_ input: DeleteUserProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUserProfile", 
             path: "/", 
@@ -5852,7 +5852,7 @@ public struct SageMaker: AWSService {
     public func deleteUserProfile(
         domainId: String? = nil,
         userProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserProfileRequest(
             domainId: domainId, 
@@ -5864,7 +5864,7 @@ public struct SageMaker: AWSService {
     /// Use this operation to delete a workforce. If you want to create a new workforce in an Amazon Web Services Region where a workforce already exists, use this operation to delete the existing workforce and then use CreateWorkforce to create a new workforce.  If a private workforce contains one or more work teams, you must use the DeleteWorkteam operation to delete all work teams before you delete the workforce. If you try to delete a workforce that contains one or more work teams, you will receive a ResourceInUse error.
     @Sendable
     @inlinable
-    public func deleteWorkforce(_ input: DeleteWorkforceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkforceResponse {
+    public func deleteWorkforce(_ input: DeleteWorkforceRequest, logger: Logger = .current) async throws -> DeleteWorkforceResponse {
         try await self.client.execute(
             operation: "DeleteWorkforce", 
             path: "/", 
@@ -5882,7 +5882,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteWorkforce(
         workforceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkforceResponse {
         let input = DeleteWorkforceRequest(
             workforceName: workforceName
@@ -5893,7 +5893,7 @@ public struct SageMaker: AWSService {
     /// Deletes an existing work team. This operation can't be undone.
     @Sendable
     @inlinable
-    public func deleteWorkteam(_ input: DeleteWorkteamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkteamResponse {
+    public func deleteWorkteam(_ input: DeleteWorkteamRequest, logger: Logger = .current) async throws -> DeleteWorkteamResponse {
         try await self.client.execute(
             operation: "DeleteWorkteam", 
             path: "/", 
@@ -5911,7 +5911,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func deleteWorkteam(
         workteamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkteamResponse {
         let input = DeleteWorkteamRequest(
             workteamName: workteamName
@@ -5922,7 +5922,7 @@ public struct SageMaker: AWSService {
     /// Deregisters the specified devices. After you deregister a device, you will need to re-register the devices.
     @Sendable
     @inlinable
-    public func deregisterDevices(_ input: DeregisterDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deregisterDevices(_ input: DeregisterDevicesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeregisterDevices", 
             path: "/", 
@@ -5942,7 +5942,7 @@ public struct SageMaker: AWSService {
     public func deregisterDevices(
         deviceFleetName: String? = nil,
         deviceNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeregisterDevicesRequest(
             deviceFleetName: deviceFleetName, 
@@ -5954,7 +5954,7 @@ public struct SageMaker: AWSService {
     /// Returns details of an AI benchmark job, including its status, configuration, target endpoint, and timing information.
     @Sendable
     @inlinable
-    public func describeAIBenchmarkJob(_ input: DescribeAIBenchmarkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAIBenchmarkJobResponse {
+    public func describeAIBenchmarkJob(_ input: DescribeAIBenchmarkJobRequest, logger: Logger = .current) async throws -> DescribeAIBenchmarkJobResponse {
         try await self.client.execute(
             operation: "DescribeAIBenchmarkJob", 
             path: "/", 
@@ -5972,7 +5972,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAIBenchmarkJob(
         aiBenchmarkJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAIBenchmarkJobResponse {
         let input = DescribeAIBenchmarkJobRequest(
             aiBenchmarkJobName: aiBenchmarkJobName
@@ -5983,7 +5983,7 @@ public struct SageMaker: AWSService {
     /// Returns details of an AI recommendation job, including its status, model source, performance targets, optimization recommendations, and deployment configurations.
     @Sendable
     @inlinable
-    public func describeAIRecommendationJob(_ input: DescribeAIRecommendationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAIRecommendationJobResponse {
+    public func describeAIRecommendationJob(_ input: DescribeAIRecommendationJobRequest, logger: Logger = .current) async throws -> DescribeAIRecommendationJobResponse {
         try await self.client.execute(
             operation: "DescribeAIRecommendationJob", 
             path: "/", 
@@ -6001,7 +6001,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAIRecommendationJob(
         aiRecommendationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAIRecommendationJobResponse {
         let input = DescribeAIRecommendationJobRequest(
             aiRecommendationJobName: aiRecommendationJobName
@@ -6012,7 +6012,7 @@ public struct SageMaker: AWSService {
     /// Returns details of an AI workload configuration, including the dataset configuration, benchmark tool settings, tags, and creation time.
     @Sendable
     @inlinable
-    public func describeAIWorkloadConfig(_ input: DescribeAIWorkloadConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAIWorkloadConfigResponse {
+    public func describeAIWorkloadConfig(_ input: DescribeAIWorkloadConfigRequest, logger: Logger = .current) async throws -> DescribeAIWorkloadConfigResponse {
         try await self.client.execute(
             operation: "DescribeAIWorkloadConfig", 
             path: "/", 
@@ -6030,7 +6030,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAIWorkloadConfig(
         aiWorkloadConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAIWorkloadConfigResponse {
         let input = DescribeAIWorkloadConfigRequest(
             aiWorkloadConfigName: aiWorkloadConfigName
@@ -6041,7 +6041,7 @@ public struct SageMaker: AWSService {
     /// Describes an action.
     @Sendable
     @inlinable
-    public func describeAction(_ input: DescribeActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActionResponse {
+    public func describeAction(_ input: DescribeActionRequest, logger: Logger = .current) async throws -> DescribeActionResponse {
         try await self.client.execute(
             operation: "DescribeAction", 
             path: "/", 
@@ -6059,7 +6059,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAction(
         actionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActionResponse {
         let input = DescribeActionRequest(
             actionName: actionName
@@ -6070,7 +6070,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of the specified algorithm that is in your account.
     @Sendable
     @inlinable
-    public func describeAlgorithm(_ input: DescribeAlgorithmInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAlgorithmOutput {
+    public func describeAlgorithm(_ input: DescribeAlgorithmInput, logger: Logger = .current) async throws -> DescribeAlgorithmOutput {
         try await self.client.execute(
             operation: "DescribeAlgorithm", 
             path: "/", 
@@ -6088,7 +6088,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAlgorithm(
         algorithmName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAlgorithmOutput {
         let input = DescribeAlgorithmInput(
             algorithmName: algorithmName
@@ -6099,7 +6099,7 @@ public struct SageMaker: AWSService {
     /// Describes the app.
     @Sendable
     @inlinable
-    public func describeApp(_ input: DescribeAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppResponse {
+    public func describeApp(_ input: DescribeAppRequest, logger: Logger = .current) async throws -> DescribeAppResponse {
         try await self.client.execute(
             operation: "DescribeApp", 
             path: "/", 
@@ -6125,7 +6125,7 @@ public struct SageMaker: AWSService {
         domainId: String? = nil,
         spaceName: String? = nil,
         userProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppResponse {
         let input = DescribeAppRequest(
             appName: appName, 
@@ -6140,7 +6140,7 @@ public struct SageMaker: AWSService {
     /// Describes an AppImageConfig.
     @Sendable
     @inlinable
-    public func describeAppImageConfig(_ input: DescribeAppImageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppImageConfigResponse {
+    public func describeAppImageConfig(_ input: DescribeAppImageConfigRequest, logger: Logger = .current) async throws -> DescribeAppImageConfigResponse {
         try await self.client.execute(
             operation: "DescribeAppImageConfig", 
             path: "/", 
@@ -6158,7 +6158,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAppImageConfig(
         appImageConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppImageConfigResponse {
         let input = DescribeAppImageConfigRequest(
             appImageConfigName: appImageConfigName
@@ -6169,7 +6169,7 @@ public struct SageMaker: AWSService {
     /// Describes an artifact.
     @Sendable
     @inlinable
-    public func describeArtifact(_ input: DescribeArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeArtifactResponse {
+    public func describeArtifact(_ input: DescribeArtifactRequest, logger: Logger = .current) async throws -> DescribeArtifactResponse {
         try await self.client.execute(
             operation: "DescribeArtifact", 
             path: "/", 
@@ -6187,7 +6187,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeArtifact(
         artifactArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeArtifactResponse {
         let input = DescribeArtifactRequest(
             artifactArn: artifactArn
@@ -6198,7 +6198,7 @@ public struct SageMaker: AWSService {
     /// Returns information about an AutoML job created by calling CreateAutoMLJob.  AutoML jobs created by calling CreateAutoMLJobV2 cannot be described by DescribeAutoMLJob.
     @Sendable
     @inlinable
-    public func describeAutoMLJob(_ input: DescribeAutoMLJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutoMLJobResponse {
+    public func describeAutoMLJob(_ input: DescribeAutoMLJobRequest, logger: Logger = .current) async throws -> DescribeAutoMLJobResponse {
         try await self.client.execute(
             operation: "DescribeAutoMLJob", 
             path: "/", 
@@ -6216,7 +6216,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAutoMLJob(
         autoMLJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutoMLJobResponse {
         let input = DescribeAutoMLJobRequest(
             autoMLJobName: autoMLJobName
@@ -6227,7 +6227,7 @@ public struct SageMaker: AWSService {
     /// Returns information about an AutoML job created by calling CreateAutoMLJobV2 or CreateAutoMLJob.
     @Sendable
     @inlinable
-    public func describeAutoMLJobV2(_ input: DescribeAutoMLJobV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutoMLJobV2Response {
+    public func describeAutoMLJobV2(_ input: DescribeAutoMLJobV2Request, logger: Logger = .current) async throws -> DescribeAutoMLJobV2Response {
         try await self.client.execute(
             operation: "DescribeAutoMLJobV2", 
             path: "/", 
@@ -6245,7 +6245,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeAutoMLJobV2(
         autoMLJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutoMLJobV2Response {
         let input = DescribeAutoMLJobV2Request(
             autoMLJobName: autoMLJobName
@@ -6256,7 +6256,7 @@ public struct SageMaker: AWSService {
     /// Retrieves information of a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterResponse {
+    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = .current) async throws -> DescribeClusterResponse {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/", 
@@ -6274,7 +6274,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeCluster(
         clusterName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterResponse {
         let input = DescribeClusterRequest(
             clusterName: clusterName
@@ -6285,7 +6285,7 @@ public struct SageMaker: AWSService {
     /// Retrieves detailed information about a specific event for a given HyperPod cluster. This functionality is only supported when the NodeProvisioningMode is set to Continuous.
     @Sendable
     @inlinable
-    public func describeClusterEvent(_ input: DescribeClusterEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterEventResponse {
+    public func describeClusterEvent(_ input: DescribeClusterEventRequest, logger: Logger = .current) async throws -> DescribeClusterEventResponse {
         try await self.client.execute(
             operation: "DescribeClusterEvent", 
             path: "/", 
@@ -6305,7 +6305,7 @@ public struct SageMaker: AWSService {
     public func describeClusterEvent(
         clusterName: String? = nil,
         eventId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterEventResponse {
         let input = DescribeClusterEventRequest(
             clusterName: clusterName, 
@@ -6317,7 +6317,7 @@ public struct SageMaker: AWSService {
     /// Retrieves information of a node (also called a instance interchangeably) of a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
-    public func describeClusterNode(_ input: DescribeClusterNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterNodeResponse {
+    public func describeClusterNode(_ input: DescribeClusterNodeRequest, logger: Logger = .current) async throws -> DescribeClusterNodeResponse {
         try await self.client.execute(
             operation: "DescribeClusterNode", 
             path: "/", 
@@ -6339,7 +6339,7 @@ public struct SageMaker: AWSService {
         clusterName: String? = nil,
         nodeId: String? = nil,
         nodeLogicalId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterNodeResponse {
         let input = DescribeClusterNodeRequest(
             clusterName: clusterName, 
@@ -6352,7 +6352,7 @@ public struct SageMaker: AWSService {
     /// Description of the cluster policy. This policy is used for task prioritization and fair-share allocation. This helps prioritize critical workloads and distributes idle compute across entities.
     @Sendable
     @inlinable
-    public func describeClusterSchedulerConfig(_ input: DescribeClusterSchedulerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterSchedulerConfigResponse {
+    public func describeClusterSchedulerConfig(_ input: DescribeClusterSchedulerConfigRequest, logger: Logger = .current) async throws -> DescribeClusterSchedulerConfigResponse {
         try await self.client.execute(
             operation: "DescribeClusterSchedulerConfig", 
             path: "/", 
@@ -6372,7 +6372,7 @@ public struct SageMaker: AWSService {
     public func describeClusterSchedulerConfig(
         clusterSchedulerConfigId: String? = nil,
         clusterSchedulerConfigVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterSchedulerConfigResponse {
         let input = DescribeClusterSchedulerConfigRequest(
             clusterSchedulerConfigId: clusterSchedulerConfigId, 
@@ -6384,7 +6384,7 @@ public struct SageMaker: AWSService {
     /// Gets details about the specified Git repository.
     @Sendable
     @inlinable
-    public func describeCodeRepository(_ input: DescribeCodeRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCodeRepositoryOutput {
+    public func describeCodeRepository(_ input: DescribeCodeRepositoryInput, logger: Logger = .current) async throws -> DescribeCodeRepositoryOutput {
         try await self.client.execute(
             operation: "DescribeCodeRepository", 
             path: "/", 
@@ -6402,7 +6402,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeCodeRepository(
         codeRepositoryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCodeRepositoryOutput {
         let input = DescribeCodeRepositoryInput(
             codeRepositoryName: codeRepositoryName
@@ -6413,7 +6413,7 @@ public struct SageMaker: AWSService {
     /// Returns information about a model compilation job. To create a model compilation job, use CreateCompilationJob. To get information about multiple model compilation jobs, use ListCompilationJobs.
     @Sendable
     @inlinable
-    public func describeCompilationJob(_ input: DescribeCompilationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCompilationJobResponse {
+    public func describeCompilationJob(_ input: DescribeCompilationJobRequest, logger: Logger = .current) async throws -> DescribeCompilationJobResponse {
         try await self.client.execute(
             operation: "DescribeCompilationJob", 
             path: "/", 
@@ -6431,7 +6431,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeCompilationJob(
         compilationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCompilationJobResponse {
         let input = DescribeCompilationJobRequest(
             compilationJobName: compilationJobName
@@ -6442,7 +6442,7 @@ public struct SageMaker: AWSService {
     /// Description of the compute allocation definition.
     @Sendable
     @inlinable
-    public func describeComputeQuota(_ input: DescribeComputeQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComputeQuotaResponse {
+    public func describeComputeQuota(_ input: DescribeComputeQuotaRequest, logger: Logger = .current) async throws -> DescribeComputeQuotaResponse {
         try await self.client.execute(
             operation: "DescribeComputeQuota", 
             path: "/", 
@@ -6462,7 +6462,7 @@ public struct SageMaker: AWSService {
     public func describeComputeQuota(
         computeQuotaId: String? = nil,
         computeQuotaVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComputeQuotaResponse {
         let input = DescribeComputeQuotaRequest(
             computeQuotaId: computeQuotaId, 
@@ -6474,7 +6474,7 @@ public struct SageMaker: AWSService {
     /// Describes a context.
     @Sendable
     @inlinable
-    public func describeContext(_ input: DescribeContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContextResponse {
+    public func describeContext(_ input: DescribeContextRequest, logger: Logger = .current) async throws -> DescribeContextResponse {
         try await self.client.execute(
             operation: "DescribeContext", 
             path: "/", 
@@ -6492,7 +6492,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeContext(
         contextName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContextResponse {
         let input = DescribeContextRequest(
             contextName: contextName
@@ -6503,7 +6503,7 @@ public struct SageMaker: AWSService {
     /// Gets the details of a data quality monitoring job definition.
     @Sendable
     @inlinable
-    public func describeDataQualityJobDefinition(_ input: DescribeDataQualityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataQualityJobDefinitionResponse {
+    public func describeDataQualityJobDefinition(_ input: DescribeDataQualityJobDefinitionRequest, logger: Logger = .current) async throws -> DescribeDataQualityJobDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeDataQualityJobDefinition", 
             path: "/", 
@@ -6521,7 +6521,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeDataQualityJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataQualityJobDefinitionResponse {
         let input = DescribeDataQualityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -6532,7 +6532,7 @@ public struct SageMaker: AWSService {
     /// Describes the device.
     @Sendable
     @inlinable
-    public func describeDevice(_ input: DescribeDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeviceResponse {
+    public func describeDevice(_ input: DescribeDeviceRequest, logger: Logger = .current) async throws -> DescribeDeviceResponse {
         try await self.client.execute(
             operation: "DescribeDevice", 
             path: "/", 
@@ -6554,7 +6554,7 @@ public struct SageMaker: AWSService {
         deviceFleetName: String? = nil,
         deviceName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeviceResponse {
         let input = DescribeDeviceRequest(
             deviceFleetName: deviceFleetName, 
@@ -6567,7 +6567,7 @@ public struct SageMaker: AWSService {
     /// A description of the fleet the device belongs to.
     @Sendable
     @inlinable
-    public func describeDeviceFleet(_ input: DescribeDeviceFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeviceFleetResponse {
+    public func describeDeviceFleet(_ input: DescribeDeviceFleetRequest, logger: Logger = .current) async throws -> DescribeDeviceFleetResponse {
         try await self.client.execute(
             operation: "DescribeDeviceFleet", 
             path: "/", 
@@ -6585,7 +6585,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeDeviceFleet(
         deviceFleetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeviceFleetResponse {
         let input = DescribeDeviceFleetRequest(
             deviceFleetName: deviceFleetName
@@ -6596,7 +6596,7 @@ public struct SageMaker: AWSService {
     /// The description of the domain.
     @Sendable
     @inlinable
-    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainResponse {
+    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = .current) async throws -> DescribeDomainResponse {
         try await self.client.execute(
             operation: "DescribeDomain", 
             path: "/", 
@@ -6614,7 +6614,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeDomain(
         domainId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainResponse {
         let input = DescribeDomainRequest(
             domainId: domainId
@@ -6625,7 +6625,7 @@ public struct SageMaker: AWSService {
     /// Describes an edge deployment plan with deployment status per stage.
     @Sendable
     @inlinable
-    public func describeEdgeDeploymentPlan(_ input: DescribeEdgeDeploymentPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEdgeDeploymentPlanResponse {
+    public func describeEdgeDeploymentPlan(_ input: DescribeEdgeDeploymentPlanRequest, logger: Logger = .current) async throws -> DescribeEdgeDeploymentPlanResponse {
         try await self.client.execute(
             operation: "DescribeEdgeDeploymentPlan", 
             path: "/", 
@@ -6647,7 +6647,7 @@ public struct SageMaker: AWSService {
         edgeDeploymentPlanName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEdgeDeploymentPlanResponse {
         let input = DescribeEdgeDeploymentPlanRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -6660,7 +6660,7 @@ public struct SageMaker: AWSService {
     /// A description of edge packaging jobs.
     @Sendable
     @inlinable
-    public func describeEdgePackagingJob(_ input: DescribeEdgePackagingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEdgePackagingJobResponse {
+    public func describeEdgePackagingJob(_ input: DescribeEdgePackagingJobRequest, logger: Logger = .current) async throws -> DescribeEdgePackagingJobResponse {
         try await self.client.execute(
             operation: "DescribeEdgePackagingJob", 
             path: "/", 
@@ -6678,7 +6678,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeEdgePackagingJob(
         edgePackagingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEdgePackagingJobResponse {
         let input = DescribeEdgePackagingJobRequest(
             edgePackagingJobName: edgePackagingJobName
@@ -6689,7 +6689,7 @@ public struct SageMaker: AWSService {
     /// Returns the description of an endpoint.
     @Sendable
     @inlinable
-    public func describeEndpoint(_ input: DescribeEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointOutput {
+    public func describeEndpoint(_ input: DescribeEndpointInput, logger: Logger = .current) async throws -> DescribeEndpointOutput {
         try await self.client.execute(
             operation: "DescribeEndpoint", 
             path: "/", 
@@ -6707,7 +6707,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeEndpoint(
         endpointName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointOutput {
         let input = DescribeEndpointInput(
             endpointName: endpointName
@@ -6718,7 +6718,7 @@ public struct SageMaker: AWSService {
     /// Returns the description of an endpoint configuration created using the CreateEndpointConfig API.
     @Sendable
     @inlinable
-    public func describeEndpointConfig(_ input: DescribeEndpointConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointConfigOutput {
+    public func describeEndpointConfig(_ input: DescribeEndpointConfigInput, logger: Logger = .current) async throws -> DescribeEndpointConfigOutput {
         try await self.client.execute(
             operation: "DescribeEndpointConfig", 
             path: "/", 
@@ -6736,7 +6736,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeEndpointConfig(
         endpointConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointConfigOutput {
         let input = DescribeEndpointConfigInput(
             endpointConfigName: endpointConfigName
@@ -6747,7 +6747,7 @@ public struct SageMaker: AWSService {
     /// Provides a list of an experiment's properties.
     @Sendable
     @inlinable
-    public func describeExperiment(_ input: DescribeExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExperimentResponse {
+    public func describeExperiment(_ input: DescribeExperimentRequest, logger: Logger = .current) async throws -> DescribeExperimentResponse {
         try await self.client.execute(
             operation: "DescribeExperiment", 
             path: "/", 
@@ -6765,7 +6765,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeExperiment(
         experimentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExperimentResponse {
         let input = DescribeExperimentRequest(
             experimentName: experimentName
@@ -6776,7 +6776,7 @@ public struct SageMaker: AWSService {
     /// Use this operation to describe a FeatureGroup. The response includes information on the creation time, FeatureGroup name, the unique identifier for each FeatureGroup, and more.
     @Sendable
     @inlinable
-    public func describeFeatureGroup(_ input: DescribeFeatureGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFeatureGroupResponse {
+    public func describeFeatureGroup(_ input: DescribeFeatureGroupRequest, logger: Logger = .current) async throws -> DescribeFeatureGroupResponse {
         try await self.client.execute(
             operation: "DescribeFeatureGroup", 
             path: "/", 
@@ -6796,7 +6796,7 @@ public struct SageMaker: AWSService {
     public func describeFeatureGroup(
         featureGroupName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFeatureGroupResponse {
         let input = DescribeFeatureGroupRequest(
             featureGroupName: featureGroupName, 
@@ -6808,7 +6808,7 @@ public struct SageMaker: AWSService {
     /// Shows the metadata for a feature within a feature group.
     @Sendable
     @inlinable
-    public func describeFeatureMetadata(_ input: DescribeFeatureMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFeatureMetadataResponse {
+    public func describeFeatureMetadata(_ input: DescribeFeatureMetadataRequest, logger: Logger = .current) async throws -> DescribeFeatureMetadataResponse {
         try await self.client.execute(
             operation: "DescribeFeatureMetadata", 
             path: "/", 
@@ -6828,7 +6828,7 @@ public struct SageMaker: AWSService {
     public func describeFeatureMetadata(
         featureGroupName: String? = nil,
         featureName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFeatureMetadataResponse {
         let input = DescribeFeatureMetadataRequest(
             featureGroupName: featureGroupName, 
@@ -6840,7 +6840,7 @@ public struct SageMaker: AWSService {
     /// Returns information about the specified flow definition.
     @Sendable
     @inlinable
-    public func describeFlowDefinition(_ input: DescribeFlowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowDefinitionResponse {
+    public func describeFlowDefinition(_ input: DescribeFlowDefinitionRequest, logger: Logger = .current) async throws -> DescribeFlowDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeFlowDefinition", 
             path: "/", 
@@ -6858,7 +6858,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeFlowDefinition(
         flowDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowDefinitionResponse {
         let input = DescribeFlowDefinitionRequest(
             flowDefinitionName: flowDefinitionName
@@ -6869,7 +6869,7 @@ public struct SageMaker: AWSService {
     /// Describes a hub.
     @Sendable
     @inlinable
-    public func describeHub(_ input: DescribeHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHubResponse {
+    public func describeHub(_ input: DescribeHubRequest, logger: Logger = .current) async throws -> DescribeHubResponse {
         try await self.client.execute(
             operation: "DescribeHub", 
             path: "/", 
@@ -6887,7 +6887,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeHub(
         hubName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHubResponse {
         let input = DescribeHubRequest(
             hubName: hubName
@@ -6898,7 +6898,7 @@ public struct SageMaker: AWSService {
     /// Describe the content of a hub.
     @Sendable
     @inlinable
-    public func describeHubContent(_ input: DescribeHubContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHubContentResponse {
+    public func describeHubContent(_ input: DescribeHubContentRequest, logger: Logger = .current) async throws -> DescribeHubContentResponse {
         try await self.client.execute(
             operation: "DescribeHubContent", 
             path: "/", 
@@ -6922,7 +6922,7 @@ public struct SageMaker: AWSService {
         hubContentType: HubContentType? = nil,
         hubContentVersion: String? = nil,
         hubName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHubContentResponse {
         let input = DescribeHubContentRequest(
             hubContentName: hubContentName, 
@@ -6936,7 +6936,7 @@ public struct SageMaker: AWSService {
     /// Returns information about the requested human task user interface (worker task template).
     @Sendable
     @inlinable
-    public func describeHumanTaskUi(_ input: DescribeHumanTaskUiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHumanTaskUiResponse {
+    public func describeHumanTaskUi(_ input: DescribeHumanTaskUiRequest, logger: Logger = .current) async throws -> DescribeHumanTaskUiResponse {
         try await self.client.execute(
             operation: "DescribeHumanTaskUi", 
             path: "/", 
@@ -6954,7 +6954,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeHumanTaskUi(
         humanTaskUiName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHumanTaskUiResponse {
         let input = DescribeHumanTaskUiRequest(
             humanTaskUiName: humanTaskUiName
@@ -6965,7 +6965,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of a hyperparameter tuning job, depending on the fields selected. These fields can include the name, Amazon Resource Name (ARN), job status of your tuning job and more.
     @Sendable
     @inlinable
-    public func describeHyperParameterTuningJob(_ input: DescribeHyperParameterTuningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHyperParameterTuningJobResponse {
+    public func describeHyperParameterTuningJob(_ input: DescribeHyperParameterTuningJobRequest, logger: Logger = .current) async throws -> DescribeHyperParameterTuningJobResponse {
         try await self.client.execute(
             operation: "DescribeHyperParameterTuningJob", 
             path: "/", 
@@ -6983,7 +6983,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeHyperParameterTuningJob(
         hyperParameterTuningJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHyperParameterTuningJobResponse {
         let input = DescribeHyperParameterTuningJobRequest(
             hyperParameterTuningJobName: hyperParameterTuningJobName
@@ -6994,7 +6994,7 @@ public struct SageMaker: AWSService {
     /// Describes a SageMaker AI image.
     @Sendable
     @inlinable
-    public func describeImage(_ input: DescribeImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageResponse {
+    public func describeImage(_ input: DescribeImageRequest, logger: Logger = .current) async throws -> DescribeImageResponse {
         try await self.client.execute(
             operation: "DescribeImage", 
             path: "/", 
@@ -7012,7 +7012,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeImage(
         imageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageResponse {
         let input = DescribeImageRequest(
             imageName: imageName
@@ -7023,7 +7023,7 @@ public struct SageMaker: AWSService {
     /// Describes a version of a SageMaker AI image.
     @Sendable
     @inlinable
-    public func describeImageVersion(_ input: DescribeImageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageVersionResponse {
+    public func describeImageVersion(_ input: DescribeImageVersionRequest, logger: Logger = .current) async throws -> DescribeImageVersionResponse {
         try await self.client.execute(
             operation: "DescribeImageVersion", 
             path: "/", 
@@ -7045,7 +7045,7 @@ public struct SageMaker: AWSService {
         alias: String? = nil,
         imageName: String? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageVersionResponse {
         let input = DescribeImageVersionRequest(
             alias: alias, 
@@ -7058,7 +7058,7 @@ public struct SageMaker: AWSService {
     /// Returns information about an inference component.
     @Sendable
     @inlinable
-    public func describeInferenceComponent(_ input: DescribeInferenceComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInferenceComponentOutput {
+    public func describeInferenceComponent(_ input: DescribeInferenceComponentInput, logger: Logger = .current) async throws -> DescribeInferenceComponentOutput {
         try await self.client.execute(
             operation: "DescribeInferenceComponent", 
             path: "/", 
@@ -7076,7 +7076,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeInferenceComponent(
         inferenceComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInferenceComponentOutput {
         let input = DescribeInferenceComponentInput(
             inferenceComponentName: inferenceComponentName
@@ -7087,7 +7087,7 @@ public struct SageMaker: AWSService {
     /// Returns details about an inference experiment.
     @Sendable
     @inlinable
-    public func describeInferenceExperiment(_ input: DescribeInferenceExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInferenceExperimentResponse {
+    public func describeInferenceExperiment(_ input: DescribeInferenceExperimentRequest, logger: Logger = .current) async throws -> DescribeInferenceExperimentResponse {
         try await self.client.execute(
             operation: "DescribeInferenceExperiment", 
             path: "/", 
@@ -7105,7 +7105,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeInferenceExperiment(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInferenceExperimentResponse {
         let input = DescribeInferenceExperimentRequest(
             name: name
@@ -7116,7 +7116,7 @@ public struct SageMaker: AWSService {
     /// Provides the results of the Inference Recommender job. One or more recommendation jobs are returned.
     @Sendable
     @inlinable
-    public func describeInferenceRecommendationsJob(_ input: DescribeInferenceRecommendationsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInferenceRecommendationsJobResponse {
+    public func describeInferenceRecommendationsJob(_ input: DescribeInferenceRecommendationsJobRequest, logger: Logger = .current) async throws -> DescribeInferenceRecommendationsJobResponse {
         try await self.client.execute(
             operation: "DescribeInferenceRecommendationsJob", 
             path: "/", 
@@ -7134,7 +7134,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeInferenceRecommendationsJob(
         jobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInferenceRecommendationsJobResponse {
         let input = DescribeInferenceRecommendationsJobRequest(
             jobName: jobName
@@ -7145,7 +7145,7 @@ public struct SageMaker: AWSService {
     /// Returns detailed information about a job, including its current status, secondary status, configuration, and timestamps. Use SecondaryStatus for granular progress tracking and SecondaryStatusTransitions to see the full history of status changes with timestamps. The following operations are related to DescribeJob:    CreateJob     ListJobs     StopJob     DeleteJob
     @Sendable
     @inlinable
-    public func describeJob(_ input: DescribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobResponse {
+    public func describeJob(_ input: DescribeJobRequest, logger: Logger = .current) async throws -> DescribeJobResponse {
         try await self.client.execute(
             operation: "DescribeJob", 
             path: "/", 
@@ -7165,7 +7165,7 @@ public struct SageMaker: AWSService {
     public func describeJob(
         jobCategory: JobCategory? = nil,
         jobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobResponse {
         let input = DescribeJobRequest(
             jobCategory: jobCategory, 
@@ -7177,7 +7177,7 @@ public struct SageMaker: AWSService {
     /// Returns the JSON schema for a specified job category and schema version. Use this schema to validate your JobConfigDocument before calling CreateJob. If you don't specify a schema version, the latest version is returned. The schema defines required fields, allowed values, and constraints for the job configuration. The following operations are related to DescribeJobSchemaVersion:    ListJobSchemaVersions     CreateJob
     @Sendable
     @inlinable
-    public func describeJobSchemaVersion(_ input: DescribeJobSchemaVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobSchemaVersionResponse {
+    public func describeJobSchemaVersion(_ input: DescribeJobSchemaVersionRequest, logger: Logger = .current) async throws -> DescribeJobSchemaVersionResponse {
         try await self.client.execute(
             operation: "DescribeJobSchemaVersion", 
             path: "/", 
@@ -7197,7 +7197,7 @@ public struct SageMaker: AWSService {
     public func describeJobSchemaVersion(
         jobCategory: JobCategory? = nil,
         jobConfigSchemaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobSchemaVersionResponse {
         let input = DescribeJobSchemaVersionRequest(
             jobCategory: jobCategory, 
@@ -7209,7 +7209,7 @@ public struct SageMaker: AWSService {
     /// Gets information about a labeling job.
     @Sendable
     @inlinable
-    public func describeLabelingJob(_ input: DescribeLabelingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLabelingJobResponse {
+    public func describeLabelingJob(_ input: DescribeLabelingJobRequest, logger: Logger = .current) async throws -> DescribeLabelingJobResponse {
         try await self.client.execute(
             operation: "DescribeLabelingJob", 
             path: "/", 
@@ -7227,7 +7227,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeLabelingJob(
         labelingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLabelingJobResponse {
         let input = DescribeLabelingJobRequest(
             labelingJobName: labelingJobName
@@ -7238,7 +7238,7 @@ public struct SageMaker: AWSService {
     /// Provides a list of properties for the requested lineage group. For more information, see  Cross-Account Lineage Tracking  in the Amazon SageMaker Developer Guide.
     @Sendable
     @inlinable
-    public func describeLineageGroup(_ input: DescribeLineageGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLineageGroupResponse {
+    public func describeLineageGroup(_ input: DescribeLineageGroupRequest, logger: Logger = .current) async throws -> DescribeLineageGroupResponse {
         try await self.client.execute(
             operation: "DescribeLineageGroup", 
             path: "/", 
@@ -7256,7 +7256,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeLineageGroup(
         lineageGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLineageGroupResponse {
         let input = DescribeLineageGroupRequest(
             lineageGroupName: lineageGroupName
@@ -7267,7 +7267,7 @@ public struct SageMaker: AWSService {
     /// Returns information about an MLflow App.
     @Sendable
     @inlinable
-    public func describeMlflowApp(_ input: DescribeMlflowAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMlflowAppResponse {
+    public func describeMlflowApp(_ input: DescribeMlflowAppRequest, logger: Logger = .current) async throws -> DescribeMlflowAppResponse {
         try await self.client.execute(
             operation: "DescribeMlflowApp", 
             path: "/", 
@@ -7285,7 +7285,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeMlflowApp(
         arn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMlflowAppResponse {
         let input = DescribeMlflowAppRequest(
             arn: arn
@@ -7296,7 +7296,7 @@ public struct SageMaker: AWSService {
     /// Returns information about an MLflow Tracking Server.
     @Sendable
     @inlinable
-    public func describeMlflowTrackingServer(_ input: DescribeMlflowTrackingServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMlflowTrackingServerResponse {
+    public func describeMlflowTrackingServer(_ input: DescribeMlflowTrackingServerRequest, logger: Logger = .current) async throws -> DescribeMlflowTrackingServerResponse {
         try await self.client.execute(
             operation: "DescribeMlflowTrackingServer", 
             path: "/", 
@@ -7314,7 +7314,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeMlflowTrackingServer(
         trackingServerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMlflowTrackingServerResponse {
         let input = DescribeMlflowTrackingServerRequest(
             trackingServerName: trackingServerName
@@ -7325,7 +7325,7 @@ public struct SageMaker: AWSService {
     /// Describes a model that you created using the CreateModel API.
     @Sendable
     @inlinable
-    public func describeModel(_ input: DescribeModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelOutput {
+    public func describeModel(_ input: DescribeModelInput, logger: Logger = .current) async throws -> DescribeModelOutput {
         try await self.client.execute(
             operation: "DescribeModel", 
             path: "/", 
@@ -7343,7 +7343,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeModel(
         modelName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelOutput {
         let input = DescribeModelInput(
             modelName: modelName
@@ -7354,7 +7354,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of a model bias job definition.
     @Sendable
     @inlinable
-    public func describeModelBiasJobDefinition(_ input: DescribeModelBiasJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelBiasJobDefinitionResponse {
+    public func describeModelBiasJobDefinition(_ input: DescribeModelBiasJobDefinitionRequest, logger: Logger = .current) async throws -> DescribeModelBiasJobDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeModelBiasJobDefinition", 
             path: "/", 
@@ -7372,7 +7372,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeModelBiasJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelBiasJobDefinitionResponse {
         let input = DescribeModelBiasJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -7383,7 +7383,7 @@ public struct SageMaker: AWSService {
     /// Describes the content, creation time, and security configuration of an Amazon SageMaker Model Card.  To retrieve only metadata about a model card without requiring kms:Decrypt permission on the associated customer-managed Amazon Web Services KMS key, set IncludedData to MetadataOnly. The default is AllData, which returns the full model card Content and requires kms:Decrypt permission when a customer-managed key is configured.
     @Sendable
     @inlinable
-    public func describeModelCard(_ input: DescribeModelCardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelCardResponse {
+    public func describeModelCard(_ input: DescribeModelCardRequest, logger: Logger = .current) async throws -> DescribeModelCardResponse {
         try await self.client.execute(
             operation: "DescribeModelCard", 
             path: "/", 
@@ -7405,7 +7405,7 @@ public struct SageMaker: AWSService {
         includedData: IncludedData? = nil,
         modelCardName: String? = nil,
         modelCardVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelCardResponse {
         let input = DescribeModelCardRequest(
             includedData: includedData, 
@@ -7418,7 +7418,7 @@ public struct SageMaker: AWSService {
     /// Describes an Amazon SageMaker Model Card export job.
     @Sendable
     @inlinable
-    public func describeModelCardExportJob(_ input: DescribeModelCardExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelCardExportJobResponse {
+    public func describeModelCardExportJob(_ input: DescribeModelCardExportJobRequest, logger: Logger = .current) async throws -> DescribeModelCardExportJobResponse {
         try await self.client.execute(
             operation: "DescribeModelCardExportJob", 
             path: "/", 
@@ -7436,7 +7436,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeModelCardExportJob(
         modelCardExportJobArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelCardExportJobResponse {
         let input = DescribeModelCardExportJobRequest(
             modelCardExportJobArn: modelCardExportJobArn
@@ -7447,7 +7447,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of a model explainability job definition.
     @Sendable
     @inlinable
-    public func describeModelExplainabilityJobDefinition(_ input: DescribeModelExplainabilityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelExplainabilityJobDefinitionResponse {
+    public func describeModelExplainabilityJobDefinition(_ input: DescribeModelExplainabilityJobDefinitionRequest, logger: Logger = .current) async throws -> DescribeModelExplainabilityJobDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeModelExplainabilityJobDefinition", 
             path: "/", 
@@ -7465,7 +7465,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeModelExplainabilityJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelExplainabilityJobDefinitionResponse {
         let input = DescribeModelExplainabilityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -7476,7 +7476,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of the specified model package, which is used to create SageMaker models or list them on Amazon Web Services Marketplace.  If you provided a KMS Key ID when you created your model package, you will see the KMS Decrypt API call in your CloudTrail logs when you use this API. To call this operation without requiring kms:Decrypt permission on the customer-managed key, set IncludedData to MetadataOnly; the response is returned with the embedded ModelCard.ModelCardContent field sanitized.  To create models in SageMaker, buyers can subscribe to model packages listed on Amazon Web Services Marketplace.
     @Sendable
     @inlinable
-    public func describeModelPackage(_ input: DescribeModelPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelPackageOutput {
+    public func describeModelPackage(_ input: DescribeModelPackageInput, logger: Logger = .current) async throws -> DescribeModelPackageOutput {
         try await self.client.execute(
             operation: "DescribeModelPackage", 
             path: "/", 
@@ -7496,7 +7496,7 @@ public struct SageMaker: AWSService {
     public func describeModelPackage(
         includedData: IncludedData? = nil,
         modelPackageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelPackageOutput {
         let input = DescribeModelPackageInput(
             includedData: includedData, 
@@ -7508,7 +7508,7 @@ public struct SageMaker: AWSService {
     /// Gets a description for the specified model group.
     @Sendable
     @inlinable
-    public func describeModelPackageGroup(_ input: DescribeModelPackageGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelPackageGroupOutput {
+    public func describeModelPackageGroup(_ input: DescribeModelPackageGroupInput, logger: Logger = .current) async throws -> DescribeModelPackageGroupOutput {
         try await self.client.execute(
             operation: "DescribeModelPackageGroup", 
             path: "/", 
@@ -7526,7 +7526,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeModelPackageGroup(
         modelPackageGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelPackageGroupOutput {
         let input = DescribeModelPackageGroupInput(
             modelPackageGroupName: modelPackageGroupName
@@ -7537,7 +7537,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of a model quality job definition.
     @Sendable
     @inlinable
-    public func describeModelQualityJobDefinition(_ input: DescribeModelQualityJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelQualityJobDefinitionResponse {
+    public func describeModelQualityJobDefinition(_ input: DescribeModelQualityJobDefinitionRequest, logger: Logger = .current) async throws -> DescribeModelQualityJobDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeModelQualityJobDefinition", 
             path: "/", 
@@ -7555,7 +7555,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeModelQualityJobDefinition(
         jobDefinitionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelQualityJobDefinitionResponse {
         let input = DescribeModelQualityJobDefinitionRequest(
             jobDefinitionName: jobDefinitionName
@@ -7566,7 +7566,7 @@ public struct SageMaker: AWSService {
     /// Describes the schedule for a monitoring job.
     @Sendable
     @inlinable
-    public func describeMonitoringSchedule(_ input: DescribeMonitoringScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMonitoringScheduleResponse {
+    public func describeMonitoringSchedule(_ input: DescribeMonitoringScheduleRequest, logger: Logger = .current) async throws -> DescribeMonitoringScheduleResponse {
         try await self.client.execute(
             operation: "DescribeMonitoringSchedule", 
             path: "/", 
@@ -7584,7 +7584,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeMonitoringSchedule(
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMonitoringScheduleResponse {
         let input = DescribeMonitoringScheduleRequest(
             monitoringScheduleName: monitoringScheduleName
@@ -7595,7 +7595,7 @@ public struct SageMaker: AWSService {
     /// Returns information about a notebook instance.
     @Sendable
     @inlinable
-    public func describeNotebookInstance(_ input: DescribeNotebookInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotebookInstanceOutput {
+    public func describeNotebookInstance(_ input: DescribeNotebookInstanceInput, logger: Logger = .current) async throws -> DescribeNotebookInstanceOutput {
         try await self.client.execute(
             operation: "DescribeNotebookInstance", 
             path: "/", 
@@ -7613,7 +7613,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeNotebookInstance(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotebookInstanceOutput {
         let input = DescribeNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -7624,7 +7624,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of a notebook instance lifecycle configuration. For information about notebook instance lifestyle configurations, see Step 2.1: (Optional) Customize a Notebook Instance.
     @Sendable
     @inlinable
-    public func describeNotebookInstanceLifecycleConfig(_ input: DescribeNotebookInstanceLifecycleConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotebookInstanceLifecycleConfigOutput {
+    public func describeNotebookInstanceLifecycleConfig(_ input: DescribeNotebookInstanceLifecycleConfigInput, logger: Logger = .current) async throws -> DescribeNotebookInstanceLifecycleConfigOutput {
         try await self.client.execute(
             operation: "DescribeNotebookInstanceLifecycleConfig", 
             path: "/", 
@@ -7642,7 +7642,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeNotebookInstanceLifecycleConfig(
         notebookInstanceLifecycleConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotebookInstanceLifecycleConfigOutput {
         let input = DescribeNotebookInstanceLifecycleConfigInput(
             notebookInstanceLifecycleConfigName: notebookInstanceLifecycleConfigName
@@ -7653,7 +7653,7 @@ public struct SageMaker: AWSService {
     /// Provides the properties of the specified optimization job.
     @Sendable
     @inlinable
-    public func describeOptimizationJob(_ input: DescribeOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOptimizationJobResponse {
+    public func describeOptimizationJob(_ input: DescribeOptimizationJobRequest, logger: Logger = .current) async throws -> DescribeOptimizationJobResponse {
         try await self.client.execute(
             operation: "DescribeOptimizationJob", 
             path: "/", 
@@ -7671,7 +7671,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeOptimizationJob(
         optimizationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOptimizationJobResponse {
         let input = DescribeOptimizationJobRequest(
             optimizationJobName: optimizationJobName
@@ -7682,7 +7682,7 @@ public struct SageMaker: AWSService {
     /// Gets information about a SageMaker Partner AI App.
     @Sendable
     @inlinable
-    public func describePartnerApp(_ input: DescribePartnerAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePartnerAppResponse {
+    public func describePartnerApp(_ input: DescribePartnerAppRequest, logger: Logger = .current) async throws -> DescribePartnerAppResponse {
         try await self.client.execute(
             operation: "DescribePartnerApp", 
             path: "/", 
@@ -7702,7 +7702,7 @@ public struct SageMaker: AWSService {
     public func describePartnerApp(
         arn: String? = nil,
         includeAvailableUpgrade: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePartnerAppResponse {
         let input = DescribePartnerAppRequest(
             arn: arn, 
@@ -7714,7 +7714,7 @@ public struct SageMaker: AWSService {
     /// Describes the details of a pipeline.
     @Sendable
     @inlinable
-    public func describePipeline(_ input: DescribePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipelineResponse {
+    public func describePipeline(_ input: DescribePipelineRequest, logger: Logger = .current) async throws -> DescribePipelineResponse {
         try await self.client.execute(
             operation: "DescribePipeline", 
             path: "/", 
@@ -7734,7 +7734,7 @@ public struct SageMaker: AWSService {
     public func describePipeline(
         pipelineName: String? = nil,
         pipelineVersionId: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipelineResponse {
         let input = DescribePipelineRequest(
             pipelineName: pipelineName, 
@@ -7746,7 +7746,7 @@ public struct SageMaker: AWSService {
     /// Describes the details of an execution's pipeline definition.
     @Sendable
     @inlinable
-    public func describePipelineDefinitionForExecution(_ input: DescribePipelineDefinitionForExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipelineDefinitionForExecutionResponse {
+    public func describePipelineDefinitionForExecution(_ input: DescribePipelineDefinitionForExecutionRequest, logger: Logger = .current) async throws -> DescribePipelineDefinitionForExecutionResponse {
         try await self.client.execute(
             operation: "DescribePipelineDefinitionForExecution", 
             path: "/", 
@@ -7764,7 +7764,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describePipelineDefinitionForExecution(
         pipelineExecutionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipelineDefinitionForExecutionResponse {
         let input = DescribePipelineDefinitionForExecutionRequest(
             pipelineExecutionArn: pipelineExecutionArn
@@ -7775,7 +7775,7 @@ public struct SageMaker: AWSService {
     /// Describes the details of a pipeline execution.
     @Sendable
     @inlinable
-    public func describePipelineExecution(_ input: DescribePipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePipelineExecutionResponse {
+    public func describePipelineExecution(_ input: DescribePipelineExecutionRequest, logger: Logger = .current) async throws -> DescribePipelineExecutionResponse {
         try await self.client.execute(
             operation: "DescribePipelineExecution", 
             path: "/", 
@@ -7793,7 +7793,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describePipelineExecution(
         pipelineExecutionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePipelineExecutionResponse {
         let input = DescribePipelineExecutionRequest(
             pipelineExecutionArn: pipelineExecutionArn
@@ -7804,7 +7804,7 @@ public struct SageMaker: AWSService {
     /// Returns a description of a processing job.
     @Sendable
     @inlinable
-    public func describeProcessingJob(_ input: DescribeProcessingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProcessingJobResponse {
+    public func describeProcessingJob(_ input: DescribeProcessingJobRequest, logger: Logger = .current) async throws -> DescribeProcessingJobResponse {
         try await self.client.execute(
             operation: "DescribeProcessingJob", 
             path: "/", 
@@ -7822,7 +7822,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeProcessingJob(
         processingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProcessingJobResponse {
         let input = DescribeProcessingJobRequest(
             processingJobName: processingJobName
@@ -7833,7 +7833,7 @@ public struct SageMaker: AWSService {
     /// Describes the details of a project.
     @Sendable
     @inlinable
-    public func describeProject(_ input: DescribeProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProjectOutput {
+    public func describeProject(_ input: DescribeProjectInput, logger: Logger = .current) async throws -> DescribeProjectOutput {
         try await self.client.execute(
             operation: "DescribeProject", 
             path: "/", 
@@ -7851,7 +7851,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeProject(
         projectName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProjectOutput {
         let input = DescribeProjectInput(
             projectName: projectName
@@ -7862,7 +7862,7 @@ public struct SageMaker: AWSService {
     /// Retrieves details about a reserved capacity.
     @Sendable
     @inlinable
-    public func describeReservedCapacity(_ input: DescribeReservedCapacityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedCapacityResponse {
+    public func describeReservedCapacity(_ input: DescribeReservedCapacityRequest, logger: Logger = .current) async throws -> DescribeReservedCapacityResponse {
         try await self.client.execute(
             operation: "DescribeReservedCapacity", 
             path: "/", 
@@ -7880,7 +7880,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeReservedCapacity(
         reservedCapacityArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedCapacityResponse {
         let input = DescribeReservedCapacityRequest(
             reservedCapacityArn: reservedCapacityArn
@@ -7891,7 +7891,7 @@ public struct SageMaker: AWSService {
     /// Describes the space.
     @Sendable
     @inlinable
-    public func describeSpace(_ input: DescribeSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSpaceResponse {
+    public func describeSpace(_ input: DescribeSpaceRequest, logger: Logger = .current) async throws -> DescribeSpaceResponse {
         try await self.client.execute(
             operation: "DescribeSpace", 
             path: "/", 
@@ -7911,7 +7911,7 @@ public struct SageMaker: AWSService {
     public func describeSpace(
         domainId: String? = nil,
         spaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSpaceResponse {
         let input = DescribeSpaceRequest(
             domainId: domainId, 
@@ -7923,7 +7923,7 @@ public struct SageMaker: AWSService {
     /// Describes the Amazon SageMaker AI Studio Lifecycle Configuration.
     @Sendable
     @inlinable
-    public func describeStudioLifecycleConfig(_ input: DescribeStudioLifecycleConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStudioLifecycleConfigResponse {
+    public func describeStudioLifecycleConfig(_ input: DescribeStudioLifecycleConfigRequest, logger: Logger = .current) async throws -> DescribeStudioLifecycleConfigResponse {
         try await self.client.execute(
             operation: "DescribeStudioLifecycleConfig", 
             path: "/", 
@@ -7941,7 +7941,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeStudioLifecycleConfig(
         studioLifecycleConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStudioLifecycleConfigResponse {
         let input = DescribeStudioLifecycleConfigRequest(
             studioLifecycleConfigName: studioLifecycleConfigName
@@ -7952,7 +7952,7 @@ public struct SageMaker: AWSService {
     /// Gets information about a work team provided by a vendor. It returns details about the subscription with a vendor in the Amazon Web Services Marketplace.
     @Sendable
     @inlinable
-    public func describeSubscribedWorkteam(_ input: DescribeSubscribedWorkteamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSubscribedWorkteamResponse {
+    public func describeSubscribedWorkteam(_ input: DescribeSubscribedWorkteamRequest, logger: Logger = .current) async throws -> DescribeSubscribedWorkteamResponse {
         try await self.client.execute(
             operation: "DescribeSubscribedWorkteam", 
             path: "/", 
@@ -7970,7 +7970,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeSubscribedWorkteam(
         workteamArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSubscribedWorkteamResponse {
         let input = DescribeSubscribedWorkteamRequest(
             workteamArn: workteamArn
@@ -7981,7 +7981,7 @@ public struct SageMaker: AWSService {
     /// Returns information about a training job.  Some of the attributes below only appear if the training job successfully starts. If the training job fails, TrainingJobStatus is Failed and, depending on the FailureReason, attributes like TrainingStartTime, TrainingTimeInSeconds, TrainingEndTime, and BillableTimeInSeconds may not be present in the response.
     @Sendable
     @inlinable
-    public func describeTrainingJob(_ input: DescribeTrainingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrainingJobResponse {
+    public func describeTrainingJob(_ input: DescribeTrainingJobRequest, logger: Logger = .current) async throws -> DescribeTrainingJobResponse {
         try await self.client.execute(
             operation: "DescribeTrainingJob", 
             path: "/", 
@@ -7999,7 +7999,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeTrainingJob(
         trainingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrainingJobResponse {
         let input = DescribeTrainingJobRequest(
             trainingJobName: trainingJobName
@@ -8010,7 +8010,7 @@ public struct SageMaker: AWSService {
     /// Retrieves detailed information about a specific training plan.
     @Sendable
     @inlinable
-    public func describeTrainingPlan(_ input: DescribeTrainingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrainingPlanResponse {
+    public func describeTrainingPlan(_ input: DescribeTrainingPlanRequest, logger: Logger = .current) async throws -> DescribeTrainingPlanResponse {
         try await self.client.execute(
             operation: "DescribeTrainingPlan", 
             path: "/", 
@@ -8028,7 +8028,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeTrainingPlan(
         trainingPlanName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrainingPlanResponse {
         let input = DescribeTrainingPlanRequest(
             trainingPlanName: trainingPlanName
@@ -8039,7 +8039,7 @@ public struct SageMaker: AWSService {
     /// Retrieves the extension history for a specified training plan. The response includes details about each extension, such as the offering ID, start and end dates, status, payment status, and cost information.
     @Sendable
     @inlinable
-    public func describeTrainingPlanExtensionHistory(_ input: DescribeTrainingPlanExtensionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrainingPlanExtensionHistoryResponse {
+    public func describeTrainingPlanExtensionHistory(_ input: DescribeTrainingPlanExtensionHistoryRequest, logger: Logger = .current) async throws -> DescribeTrainingPlanExtensionHistoryResponse {
         try await self.client.execute(
             operation: "DescribeTrainingPlanExtensionHistory", 
             path: "/", 
@@ -8061,7 +8061,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         trainingPlanArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrainingPlanExtensionHistoryResponse {
         let input = DescribeTrainingPlanExtensionHistoryRequest(
             maxResults: maxResults, 
@@ -8074,7 +8074,7 @@ public struct SageMaker: AWSService {
     /// Returns information about a transform job.
     @Sendable
     @inlinable
-    public func describeTransformJob(_ input: DescribeTransformJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTransformJobResponse {
+    public func describeTransformJob(_ input: DescribeTransformJobRequest, logger: Logger = .current) async throws -> DescribeTransformJobResponse {
         try await self.client.execute(
             operation: "DescribeTransformJob", 
             path: "/", 
@@ -8092,7 +8092,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeTransformJob(
         transformJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTransformJobResponse {
         let input = DescribeTransformJobRequest(
             transformJobName: transformJobName
@@ -8103,7 +8103,7 @@ public struct SageMaker: AWSService {
     /// Provides a list of a trial's properties.
     @Sendable
     @inlinable
-    public func describeTrial(_ input: DescribeTrialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrialResponse {
+    public func describeTrial(_ input: DescribeTrialRequest, logger: Logger = .current) async throws -> DescribeTrialResponse {
         try await self.client.execute(
             operation: "DescribeTrial", 
             path: "/", 
@@ -8121,7 +8121,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeTrial(
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrialResponse {
         let input = DescribeTrialRequest(
             trialName: trialName
@@ -8132,7 +8132,7 @@ public struct SageMaker: AWSService {
     /// Provides a list of a trials component's properties.
     @Sendable
     @inlinable
-    public func describeTrialComponent(_ input: DescribeTrialComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrialComponentResponse {
+    public func describeTrialComponent(_ input: DescribeTrialComponentRequest, logger: Logger = .current) async throws -> DescribeTrialComponentResponse {
         try await self.client.execute(
             operation: "DescribeTrialComponent", 
             path: "/", 
@@ -8150,7 +8150,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeTrialComponent(
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrialComponentResponse {
         let input = DescribeTrialComponentRequest(
             trialComponentName: trialComponentName
@@ -8161,7 +8161,7 @@ public struct SageMaker: AWSService {
     /// Describes a user profile. For more information, see CreateUserProfile.
     @Sendable
     @inlinable
-    public func describeUserProfile(_ input: DescribeUserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserProfileResponse {
+    public func describeUserProfile(_ input: DescribeUserProfileRequest, logger: Logger = .current) async throws -> DescribeUserProfileResponse {
         try await self.client.execute(
             operation: "DescribeUserProfile", 
             path: "/", 
@@ -8181,7 +8181,7 @@ public struct SageMaker: AWSService {
     public func describeUserProfile(
         domainId: String? = nil,
         userProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserProfileResponse {
         let input = DescribeUserProfileRequest(
             domainId: domainId, 
@@ -8193,7 +8193,7 @@ public struct SageMaker: AWSService {
     /// Lists private workforce information, including workforce name, Amazon Resource Name (ARN), and, if applicable, allowed IP address ranges (CIDRs). Allowable IP address ranges are the IP addresses that workers can use to access tasks.   This operation applies only to private workforces.
     @Sendable
     @inlinable
-    public func describeWorkforce(_ input: DescribeWorkforceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkforceResponse {
+    public func describeWorkforce(_ input: DescribeWorkforceRequest, logger: Logger = .current) async throws -> DescribeWorkforceResponse {
         try await self.client.execute(
             operation: "DescribeWorkforce", 
             path: "/", 
@@ -8211,7 +8211,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeWorkforce(
         workforceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkforceResponse {
         let input = DescribeWorkforceRequest(
             workforceName: workforceName
@@ -8222,7 +8222,7 @@ public struct SageMaker: AWSService {
     /// Gets information about a specific work team. You can see information such as the creation date, the last updated date, membership information, and the work team's Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func describeWorkteam(_ input: DescribeWorkteamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkteamResponse {
+    public func describeWorkteam(_ input: DescribeWorkteamRequest, logger: Logger = .current) async throws -> DescribeWorkteamResponse {
         try await self.client.execute(
             operation: "DescribeWorkteam", 
             path: "/", 
@@ -8240,7 +8240,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func describeWorkteam(
         workteamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkteamResponse {
         let input = DescribeWorkteamRequest(
             workteamName: workteamName
@@ -8251,7 +8251,7 @@ public struct SageMaker: AWSService {
     ///  Detaches your Amazon Elastic Block Store (Amazon EBS) volume from a node in your EKS orchestrated SageMaker HyperPod cluster.  This API works with the Amazon Elastic Block Store (Amazon EBS) Container Storage Interface (CSI) driver to manage the lifecycle of persistent storage in your HyperPod EKS clusters.
     @Sendable
     @inlinable
-    public func detachClusterNodeVolume(_ input: DetachClusterNodeVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachClusterNodeVolumeResponse {
+    public func detachClusterNodeVolume(_ input: DetachClusterNodeVolumeRequest, logger: Logger = .current) async throws -> DetachClusterNodeVolumeResponse {
         try await self.client.execute(
             operation: "DetachClusterNodeVolume", 
             path: "/", 
@@ -8273,7 +8273,7 @@ public struct SageMaker: AWSService {
         clusterArn: String? = nil,
         nodeId: String? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachClusterNodeVolumeResponse {
         let input = DetachClusterNodeVolumeRequest(
             clusterArn: clusterArn, 
@@ -8286,7 +8286,7 @@ public struct SageMaker: AWSService {
     /// Disables using Service Catalog in SageMaker. Service Catalog is used to create SageMaker projects.
     @Sendable
     @inlinable
-    public func disableSagemakerServicecatalogPortfolio(logger: Logger = AWSClient.loggingDisabled) async throws -> DisableSagemakerServicecatalogPortfolioOutput {
+    public func disableSagemakerServicecatalogPortfolio(logger: Logger = .current) async throws -> DisableSagemakerServicecatalogPortfolioOutput {
         try await self.client.execute(
             operation: "DisableSagemakerServicecatalogPortfolio", 
             path: "/", 
@@ -8299,7 +8299,7 @@ public struct SageMaker: AWSService {
     /// Disassociates a trial component from a trial. This doesn't effect other trials the component is associated with. Before you can delete a component, you must disassociate the component from all trials it is associated with. To associate a trial component with a trial, call the AssociateTrialComponent API. To get a list of the trials a component is associated with, use the Search API. Specify ExperimentTrialComponent for the Resource parameter. The list appears in the response under Results.TrialComponent.Parents.
     @Sendable
     @inlinable
-    public func disassociateTrialComponent(_ input: DisassociateTrialComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTrialComponentResponse {
+    public func disassociateTrialComponent(_ input: DisassociateTrialComponentRequest, logger: Logger = .current) async throws -> DisassociateTrialComponentResponse {
         try await self.client.execute(
             operation: "DisassociateTrialComponent", 
             path: "/", 
@@ -8319,7 +8319,7 @@ public struct SageMaker: AWSService {
     public func disassociateTrialComponent(
         trialComponentName: String? = nil,
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateTrialComponentResponse {
         let input = DisassociateTrialComponentRequest(
             trialComponentName: trialComponentName, 
@@ -8331,7 +8331,7 @@ public struct SageMaker: AWSService {
     /// Enables using Service Catalog in SageMaker. Service Catalog is used to create SageMaker projects.
     @Sendable
     @inlinable
-    public func enableSagemakerServicecatalogPortfolio(logger: Logger = AWSClient.loggingDisabled) async throws -> EnableSagemakerServicecatalogPortfolioOutput {
+    public func enableSagemakerServicecatalogPortfolio(logger: Logger = .current) async throws -> EnableSagemakerServicecatalogPortfolioOutput {
         try await self.client.execute(
             operation: "EnableSagemakerServicecatalogPortfolio", 
             path: "/", 
@@ -8344,7 +8344,7 @@ public struct SageMaker: AWSService {
     /// Extends an existing training plan by purchasing an extension offering. This allows you to add additional compute capacity time to your training plan without creating a new plan or reconfiguring your workloads. To find available extension offerings, use the  SearchTrainingPlanOfferings  API with the TrainingPlanArn parameter. To view the history of extensions for a training plan, use the  DescribeTrainingPlanExtensionHistory  API.
     @Sendable
     @inlinable
-    public func extendTrainingPlan(_ input: ExtendTrainingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtendTrainingPlanResponse {
+    public func extendTrainingPlan(_ input: ExtendTrainingPlanRequest, logger: Logger = .current) async throws -> ExtendTrainingPlanResponse {
         try await self.client.execute(
             operation: "ExtendTrainingPlan", 
             path: "/", 
@@ -8362,7 +8362,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func extendTrainingPlan(
         trainingPlanExtensionOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtendTrainingPlanResponse {
         let input = ExtendTrainingPlanRequest(
             trainingPlanExtensionOfferingId: trainingPlanExtensionOfferingId
@@ -8373,7 +8373,7 @@ public struct SageMaker: AWSService {
     /// Describes a fleet.
     @Sendable
     @inlinable
-    public func getDeviceFleetReport(_ input: GetDeviceFleetReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceFleetReportResponse {
+    public func getDeviceFleetReport(_ input: GetDeviceFleetReportRequest, logger: Logger = .current) async throws -> GetDeviceFleetReportResponse {
         try await self.client.execute(
             operation: "GetDeviceFleetReport", 
             path: "/", 
@@ -8391,7 +8391,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func getDeviceFleetReport(
         deviceFleetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceFleetReportResponse {
         let input = GetDeviceFleetReportRequest(
             deviceFleetName: deviceFleetName
@@ -8402,7 +8402,7 @@ public struct SageMaker: AWSService {
     /// The resource policy for the lineage group.
     @Sendable
     @inlinable
-    public func getLineageGroupPolicy(_ input: GetLineageGroupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLineageGroupPolicyResponse {
+    public func getLineageGroupPolicy(_ input: GetLineageGroupPolicyRequest, logger: Logger = .current) async throws -> GetLineageGroupPolicyResponse {
         try await self.client.execute(
             operation: "GetLineageGroupPolicy", 
             path: "/", 
@@ -8420,7 +8420,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func getLineageGroupPolicy(
         lineageGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLineageGroupPolicyResponse {
         let input = GetLineageGroupPolicyRequest(
             lineageGroupName: lineageGroupName
@@ -8431,7 +8431,7 @@ public struct SageMaker: AWSService {
     /// Gets a resource policy that manages access for a model group. For information about resource policies, see Identity-based policies and resource-based policies in the Amazon Web Services Identity and Access Management User Guide..
     @Sendable
     @inlinable
-    public func getModelPackageGroupPolicy(_ input: GetModelPackageGroupPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelPackageGroupPolicyOutput {
+    public func getModelPackageGroupPolicy(_ input: GetModelPackageGroupPolicyInput, logger: Logger = .current) async throws -> GetModelPackageGroupPolicyOutput {
         try await self.client.execute(
             operation: "GetModelPackageGroupPolicy", 
             path: "/", 
@@ -8449,7 +8449,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func getModelPackageGroupPolicy(
         modelPackageGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelPackageGroupPolicyOutput {
         let input = GetModelPackageGroupPolicyInput(
             modelPackageGroupName: modelPackageGroupName
@@ -8460,7 +8460,7 @@ public struct SageMaker: AWSService {
     /// Gets the status of Service Catalog in SageMaker. Service Catalog is used to create SageMaker projects.
     @Sendable
     @inlinable
-    public func getSagemakerServicecatalogPortfolioStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSagemakerServicecatalogPortfolioStatusOutput {
+    public func getSagemakerServicecatalogPortfolioStatus(logger: Logger = .current) async throws -> GetSagemakerServicecatalogPortfolioStatusOutput {
         try await self.client.execute(
             operation: "GetSagemakerServicecatalogPortfolioStatus", 
             path: "/", 
@@ -8473,7 +8473,7 @@ public struct SageMaker: AWSService {
     /// Starts an Amazon SageMaker Inference Recommender autoscaling recommendation job. Returns recommendations for autoscaling policies that you can apply to your SageMaker endpoint.
     @Sendable
     @inlinable
-    public func getScalingConfigurationRecommendation(_ input: GetScalingConfigurationRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScalingConfigurationRecommendationResponse {
+    public func getScalingConfigurationRecommendation(_ input: GetScalingConfigurationRecommendationRequest, logger: Logger = .current) async throws -> GetScalingConfigurationRecommendationResponse {
         try await self.client.execute(
             operation: "GetScalingConfigurationRecommendation", 
             path: "/", 
@@ -8499,7 +8499,7 @@ public struct SageMaker: AWSService {
         recommendationId: String? = nil,
         scalingPolicyObjective: ScalingPolicyObjective? = nil,
         targetCpuUtilizationPerCore: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScalingConfigurationRecommendationResponse {
         let input = GetScalingConfigurationRecommendationRequest(
             endpointName: endpointName, 
@@ -8514,7 +8514,7 @@ public struct SageMaker: AWSService {
     /// An auto-complete API for the search functionality in the SageMaker console. It returns suggestions of possible matches for the property name to use in Search queries. Provides suggestions for HyperParameters, Tags, and Metrics.
     @Sendable
     @inlinable
-    public func getSearchSuggestions(_ input: GetSearchSuggestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSearchSuggestionsResponse {
+    public func getSearchSuggestions(_ input: GetSearchSuggestionsRequest, logger: Logger = .current) async throws -> GetSearchSuggestionsResponse {
         try await self.client.execute(
             operation: "GetSearchSuggestions", 
             path: "/", 
@@ -8534,7 +8534,7 @@ public struct SageMaker: AWSService {
     public func getSearchSuggestions(
         resource: ResourceType? = nil,
         suggestionQuery: SuggestionQuery? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSearchSuggestionsResponse {
         let input = GetSearchSuggestionsRequest(
             resource: resource, 
@@ -8546,7 +8546,7 @@ public struct SageMaker: AWSService {
     /// Import hub content.
     @Sendable
     @inlinable
-    public func importHubContent(_ input: ImportHubContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportHubContentResponse {
+    public func importHubContent(_ input: ImportHubContentRequest, logger: Logger = .current) async throws -> ImportHubContentResponse {
         try await self.client.execute(
             operation: "ImportHubContent", 
             path: "/", 
@@ -8586,7 +8586,7 @@ public struct SageMaker: AWSService {
         hubName: String? = nil,
         supportStatus: HubContentSupportStatus? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportHubContentResponse {
         let input = ImportHubContentRequest(
             documentSchemaVersion: documentSchemaVersion, 
@@ -8608,7 +8608,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of AI benchmark jobs in your account. You can filter the results by name, status, and creation time, and sort the results. The response is paginated.
     @Sendable
     @inlinable
-    public func listAIBenchmarkJobs(_ input: ListAIBenchmarkJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIBenchmarkJobsResponse {
+    public func listAIBenchmarkJobs(_ input: ListAIBenchmarkJobsRequest, logger: Logger = .current) async throws -> ListAIBenchmarkJobsResponse {
         try await self.client.execute(
             operation: "ListAIBenchmarkJobs", 
             path: "/", 
@@ -8640,7 +8640,7 @@ public struct SageMaker: AWSService {
         sortBy: ListAIBenchmarkJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: AIBenchmarkJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIBenchmarkJobsResponse {
         let input = ListAIBenchmarkJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -8658,7 +8658,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of AI recommendation jobs in your account. You can filter the results by name, status, and creation time, and sort the results. The response is paginated.
     @Sendable
     @inlinable
-    public func listAIRecommendationJobs(_ input: ListAIRecommendationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIRecommendationJobsResponse {
+    public func listAIRecommendationJobs(_ input: ListAIRecommendationJobsRequest, logger: Logger = .current) async throws -> ListAIRecommendationJobsResponse {
         try await self.client.execute(
             operation: "ListAIRecommendationJobs", 
             path: "/", 
@@ -8690,7 +8690,7 @@ public struct SageMaker: AWSService {
         sortBy: ListAIRecommendationJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: AIRecommendationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIRecommendationJobsResponse {
         let input = ListAIRecommendationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -8708,7 +8708,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of AI workload configurations in your account. You can filter the results by name and creation time, and sort the results. The response is paginated.
     @Sendable
     @inlinable
-    public func listAIWorkloadConfigs(_ input: ListAIWorkloadConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIWorkloadConfigsResponse {
+    public func listAIWorkloadConfigs(_ input: ListAIWorkloadConfigsRequest, logger: Logger = .current) async throws -> ListAIWorkloadConfigsResponse {
         try await self.client.execute(
             operation: "ListAIWorkloadConfigs", 
             path: "/", 
@@ -8738,7 +8738,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ListAIWorkloadConfigsSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIWorkloadConfigsResponse {
         let input = ListAIWorkloadConfigsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -8755,7 +8755,7 @@ public struct SageMaker: AWSService {
     /// Lists the actions in your account and their properties.
     @Sendable
     @inlinable
-    public func listActions(_ input: ListActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionsResponse {
+    public func listActions(_ input: ListActionsRequest, logger: Logger = .current) async throws -> ListActionsResponse {
         try await self.client.execute(
             operation: "ListActions", 
             path: "/", 
@@ -8787,7 +8787,7 @@ public struct SageMaker: AWSService {
         sortBy: SortActionsBy? = nil,
         sortOrder: SortOrder? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionsResponse {
         let input = ListActionsRequest(
             actionType: actionType, 
@@ -8805,7 +8805,7 @@ public struct SageMaker: AWSService {
     /// Lists the machine learning algorithms that have been created.
     @Sendable
     @inlinable
-    public func listAlgorithms(_ input: ListAlgorithmsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAlgorithmsOutput {
+    public func listAlgorithms(_ input: ListAlgorithmsInput, logger: Logger = .current) async throws -> ListAlgorithmsOutput {
         try await self.client.execute(
             operation: "ListAlgorithms", 
             path: "/", 
@@ -8835,7 +8835,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: AlgorithmSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAlgorithmsOutput {
         let input = ListAlgorithmsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -8852,7 +8852,7 @@ public struct SageMaker: AWSService {
     /// Lists the aliases of a specified image or image version.
     @Sendable
     @inlinable
-    public func listAliases(_ input: ListAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAliasesResponse {
+    public func listAliases(_ input: ListAliasesRequest, logger: Logger = .current) async throws -> ListAliasesResponse {
         try await self.client.execute(
             operation: "ListAliases", 
             path: "/", 
@@ -8878,7 +8878,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAliasesResponse {
         let input = ListAliasesRequest(
             alias: alias, 
@@ -8893,7 +8893,7 @@ public struct SageMaker: AWSService {
     /// Lists the AppImageConfigs in your account and their properties. The list can be filtered by creation time or modified time, and whether the AppImageConfig name contains a specified string.
     @Sendable
     @inlinable
-    public func listAppImageConfigs(_ input: ListAppImageConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppImageConfigsResponse {
+    public func listAppImageConfigs(_ input: ListAppImageConfigsRequest, logger: Logger = .current) async throws -> ListAppImageConfigsResponse {
         try await self.client.execute(
             operation: "ListAppImageConfigs", 
             path: "/", 
@@ -8927,7 +8927,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: AppImageConfigSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppImageConfigsResponse {
         let input = ListAppImageConfigsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -8946,7 +8946,7 @@ public struct SageMaker: AWSService {
     /// Lists apps.
     @Sendable
     @inlinable
-    public func listApps(_ input: ListAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppsResponse {
+    public func listApps(_ input: ListAppsRequest, logger: Logger = .current) async throws -> ListAppsResponse {
         try await self.client.execute(
             operation: "ListApps", 
             path: "/", 
@@ -8976,7 +8976,7 @@ public struct SageMaker: AWSService {
         sortOrder: SortOrder? = nil,
         spaceNameEquals: String? = nil,
         userProfileNameEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppsResponse {
         let input = ListAppsRequest(
             domainIdEquals: domainIdEquals, 
@@ -8993,7 +8993,7 @@ public struct SageMaker: AWSService {
     /// Lists the artifacts in your account and their properties.
     @Sendable
     @inlinable
-    public func listArtifacts(_ input: ListArtifactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArtifactsResponse {
+    public func listArtifacts(_ input: ListArtifactsRequest, logger: Logger = .current) async throws -> ListArtifactsResponse {
         try await self.client.execute(
             operation: "ListArtifacts", 
             path: "/", 
@@ -9025,7 +9025,7 @@ public struct SageMaker: AWSService {
         sortBy: SortArtifactsBy? = nil,
         sortOrder: SortOrder? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArtifactsResponse {
         let input = ListArtifactsRequest(
             artifactType: artifactType, 
@@ -9043,7 +9043,7 @@ public struct SageMaker: AWSService {
     /// Lists the associations in your account and their properties.
     @Sendable
     @inlinable
-    public func listAssociations(_ input: ListAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociationsResponse {
+    public func listAssociations(_ input: ListAssociationsRequest, logger: Logger = .current) async throws -> ListAssociationsResponse {
         try await self.client.execute(
             operation: "ListAssociations", 
             path: "/", 
@@ -9081,7 +9081,7 @@ public struct SageMaker: AWSService {
         sortOrder: SortOrder? = nil,
         sourceArn: String? = nil,
         sourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociationsResponse {
         let input = ListAssociationsRequest(
             associationType: associationType, 
@@ -9102,7 +9102,7 @@ public struct SageMaker: AWSService {
     /// Request a list of jobs.
     @Sendable
     @inlinable
-    public func listAutoMLJobs(_ input: ListAutoMLJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutoMLJobsResponse {
+    public func listAutoMLJobs(_ input: ListAutoMLJobsRequest, logger: Logger = .current) async throws -> ListAutoMLJobsResponse {
         try await self.client.execute(
             operation: "ListAutoMLJobs", 
             path: "/", 
@@ -9138,7 +9138,7 @@ public struct SageMaker: AWSService {
         sortBy: AutoMLSortBy? = nil,
         sortOrder: AutoMLSortOrder? = nil,
         statusEquals: AutoMLJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutoMLJobsResponse {
         let input = ListAutoMLJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9158,7 +9158,7 @@ public struct SageMaker: AWSService {
     /// List the candidates created for the job.
     @Sendable
     @inlinable
-    public func listCandidatesForAutoMLJob(_ input: ListCandidatesForAutoMLJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCandidatesForAutoMLJobResponse {
+    public func listCandidatesForAutoMLJob(_ input: ListCandidatesForAutoMLJobRequest, logger: Logger = .current) async throws -> ListCandidatesForAutoMLJobResponse {
         try await self.client.execute(
             operation: "ListCandidatesForAutoMLJob", 
             path: "/", 
@@ -9188,7 +9188,7 @@ public struct SageMaker: AWSService {
         sortBy: CandidateSortBy? = nil,
         sortOrder: AutoMLSortOrder? = nil,
         statusEquals: CandidateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCandidatesForAutoMLJobResponse {
         let input = ListCandidatesForAutoMLJobRequest(
             autoMLJobName: autoMLJobName, 
@@ -9205,7 +9205,7 @@ public struct SageMaker: AWSService {
     /// Retrieves a list of event summaries for a specified HyperPod cluster. The operation supports filtering, sorting, and pagination of results. This functionality is only supported when the NodeProvisioningMode is set to Continuous.
     @Sendable
     @inlinable
-    public func listClusterEvents(_ input: ListClusterEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterEventsResponse {
+    public func listClusterEvents(_ input: ListClusterEventsRequest, logger: Logger = .current) async throws -> ListClusterEventsResponse {
         try await self.client.execute(
             operation: "ListClusterEvents", 
             path: "/", 
@@ -9241,7 +9241,7 @@ public struct SageMaker: AWSService {
         resourceType: ClusterEventResourceType? = nil,
         sortBy: EventSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterEventsResponse {
         let input = ListClusterEventsRequest(
             clusterName: clusterName, 
@@ -9261,7 +9261,7 @@ public struct SageMaker: AWSService {
     /// Retrieves the list of instances (also called nodes interchangeably) in a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
-    public func listClusterNodes(_ input: ListClusterNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterNodesResponse {
+    public func listClusterNodes(_ input: ListClusterNodesRequest, logger: Logger = .current) async throws -> ListClusterNodesResponse {
         try await self.client.execute(
             operation: "ListClusterNodes", 
             path: "/", 
@@ -9295,7 +9295,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ClusterSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterNodesResponse {
         let input = ListClusterNodesRequest(
             clusterName: clusterName, 
@@ -9314,7 +9314,7 @@ public struct SageMaker: AWSService {
     /// List the cluster policy configurations.
     @Sendable
     @inlinable
-    public func listClusterSchedulerConfigs(_ input: ListClusterSchedulerConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterSchedulerConfigsResponse {
+    public func listClusterSchedulerConfigs(_ input: ListClusterSchedulerConfigsRequest, logger: Logger = .current) async throws -> ListClusterSchedulerConfigsResponse {
         try await self.client.execute(
             operation: "ListClusterSchedulerConfigs", 
             path: "/", 
@@ -9348,7 +9348,7 @@ public struct SageMaker: AWSService {
         sortBy: SortClusterSchedulerConfigBy? = nil,
         sortOrder: SortOrder? = nil,
         status: SchedulerResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterSchedulerConfigsResponse {
         let input = ListClusterSchedulerConfigsRequest(
             clusterArn: clusterArn, 
@@ -9367,7 +9367,7 @@ public struct SageMaker: AWSService {
     /// Retrieves the list of SageMaker HyperPod clusters.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResponse {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResponse {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/", 
@@ -9399,7 +9399,7 @@ public struct SageMaker: AWSService {
         sortBy: ClusterSortBy? = nil,
         sortOrder: SortOrder? = nil,
         trainingPlanArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResponse {
         let input = ListClustersRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9417,7 +9417,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of the Git repositories in your account.
     @Sendable
     @inlinable
-    public func listCodeRepositories(_ input: ListCodeRepositoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeRepositoriesOutput {
+    public func listCodeRepositories(_ input: ListCodeRepositoriesInput, logger: Logger = .current) async throws -> ListCodeRepositoriesOutput {
         try await self.client.execute(
             operation: "ListCodeRepositories", 
             path: "/", 
@@ -9451,7 +9451,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: CodeRepositorySortBy? = nil,
         sortOrder: CodeRepositorySortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeRepositoriesOutput {
         let input = ListCodeRepositoriesInput(
             creationTimeAfter: creationTimeAfter, 
@@ -9470,7 +9470,7 @@ public struct SageMaker: AWSService {
     /// Lists model compilation jobs that satisfy various filters. To create a model compilation job, use CreateCompilationJob. To get information about a particular model compilation job you have created, use DescribeCompilationJob.
     @Sendable
     @inlinable
-    public func listCompilationJobs(_ input: ListCompilationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCompilationJobsResponse {
+    public func listCompilationJobs(_ input: ListCompilationJobsRequest, logger: Logger = .current) async throws -> ListCompilationJobsResponse {
         try await self.client.execute(
             operation: "ListCompilationJobs", 
             path: "/", 
@@ -9506,7 +9506,7 @@ public struct SageMaker: AWSService {
         sortBy: ListCompilationJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: CompilationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCompilationJobsResponse {
         let input = ListCompilationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9526,7 +9526,7 @@ public struct SageMaker: AWSService {
     /// List the resource allocation definitions.
     @Sendable
     @inlinable
-    public func listComputeQuotas(_ input: ListComputeQuotasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComputeQuotasResponse {
+    public func listComputeQuotas(_ input: ListComputeQuotasRequest, logger: Logger = .current) async throws -> ListComputeQuotasResponse {
         try await self.client.execute(
             operation: "ListComputeQuotas", 
             path: "/", 
@@ -9560,7 +9560,7 @@ public struct SageMaker: AWSService {
         sortBy: SortQuotaBy? = nil,
         sortOrder: SortOrder? = nil,
         status: SchedulerResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComputeQuotasResponse {
         let input = ListComputeQuotasRequest(
             clusterArn: clusterArn, 
@@ -9579,7 +9579,7 @@ public struct SageMaker: AWSService {
     /// Lists the contexts in your account and their properties.
     @Sendable
     @inlinable
-    public func listContexts(_ input: ListContextsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContextsResponse {
+    public func listContexts(_ input: ListContextsRequest, logger: Logger = .current) async throws -> ListContextsResponse {
         try await self.client.execute(
             operation: "ListContexts", 
             path: "/", 
@@ -9611,7 +9611,7 @@ public struct SageMaker: AWSService {
         sortBy: SortContextsBy? = nil,
         sortOrder: SortOrder? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContextsResponse {
         let input = ListContextsRequest(
             contextType: contextType, 
@@ -9629,7 +9629,7 @@ public struct SageMaker: AWSService {
     /// Lists the data quality job definitions in your account.
     @Sendable
     @inlinable
-    public func listDataQualityJobDefinitions(_ input: ListDataQualityJobDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityJobDefinitionsResponse {
+    public func listDataQualityJobDefinitions(_ input: ListDataQualityJobDefinitionsRequest, logger: Logger = .current) async throws -> ListDataQualityJobDefinitionsResponse {
         try await self.client.execute(
             operation: "ListDataQualityJobDefinitions", 
             path: "/", 
@@ -9661,7 +9661,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityJobDefinitionsResponse {
         let input = ListDataQualityJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9679,7 +9679,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of devices in the fleet.
     @Sendable
     @inlinable
-    public func listDeviceFleets(_ input: ListDeviceFleetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeviceFleetsResponse {
+    public func listDeviceFleets(_ input: ListDeviceFleetsRequest, logger: Logger = .current) async throws -> ListDeviceFleetsResponse {
         try await self.client.execute(
             operation: "ListDeviceFleets", 
             path: "/", 
@@ -9713,7 +9713,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ListDeviceFleetsSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeviceFleetsResponse {
         let input = ListDeviceFleetsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9732,7 +9732,7 @@ public struct SageMaker: AWSService {
     /// A list of devices.
     @Sendable
     @inlinable
-    public func listDevices(_ input: ListDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesResponse {
+    public func listDevices(_ input: ListDevicesRequest, logger: Logger = .current) async throws -> ListDevicesResponse {
         try await self.client.execute(
             operation: "ListDevices", 
             path: "/", 
@@ -9758,7 +9758,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         modelName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesResponse {
         let input = ListDevicesRequest(
             deviceFleetName: deviceFleetName, 
@@ -9773,7 +9773,7 @@ public struct SageMaker: AWSService {
     /// Lists the domains.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResponse {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResponse {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/", 
@@ -9793,7 +9793,7 @@ public struct SageMaker: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResponse {
         let input = ListDomainsRequest(
             maxResults: maxResults, 
@@ -9805,7 +9805,7 @@ public struct SageMaker: AWSService {
     /// Lists all edge deployment plans.
     @Sendable
     @inlinable
-    public func listEdgeDeploymentPlans(_ input: ListEdgeDeploymentPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEdgeDeploymentPlansResponse {
+    public func listEdgeDeploymentPlans(_ input: ListEdgeDeploymentPlansRequest, logger: Logger = .current) async throws -> ListEdgeDeploymentPlansResponse {
         try await self.client.execute(
             operation: "ListEdgeDeploymentPlans", 
             path: "/", 
@@ -9841,7 +9841,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ListEdgeDeploymentPlansSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEdgeDeploymentPlansResponse {
         let input = ListEdgeDeploymentPlansRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9861,7 +9861,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of edge packaging jobs.
     @Sendable
     @inlinable
-    public func listEdgePackagingJobs(_ input: ListEdgePackagingJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEdgePackagingJobsResponse {
+    public func listEdgePackagingJobs(_ input: ListEdgePackagingJobsRequest, logger: Logger = .current) async throws -> ListEdgePackagingJobsResponse {
         try await self.client.execute(
             operation: "ListEdgePackagingJobs", 
             path: "/", 
@@ -9899,7 +9899,7 @@ public struct SageMaker: AWSService {
         sortBy: ListEdgePackagingJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: EdgePackagingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEdgePackagingJobsResponse {
         let input = ListEdgePackagingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -9920,7 +9920,7 @@ public struct SageMaker: AWSService {
     /// Lists endpoint configurations.
     @Sendable
     @inlinable
-    public func listEndpointConfigs(_ input: ListEndpointConfigsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEndpointConfigsOutput {
+    public func listEndpointConfigs(_ input: ListEndpointConfigsInput, logger: Logger = .current) async throws -> ListEndpointConfigsOutput {
         try await self.client.execute(
             operation: "ListEndpointConfigs", 
             path: "/", 
@@ -9950,7 +9950,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: EndpointConfigSortKey? = nil,
         sortOrder: OrderKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEndpointConfigsOutput {
         let input = ListEndpointConfigsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -9967,7 +9967,7 @@ public struct SageMaker: AWSService {
     /// Lists endpoints.
     @Sendable
     @inlinable
-    public func listEndpoints(_ input: ListEndpointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEndpointsOutput {
+    public func listEndpoints(_ input: ListEndpointsInput, logger: Logger = .current) async throws -> ListEndpointsOutput {
         try await self.client.execute(
             operation: "ListEndpoints", 
             path: "/", 
@@ -10003,7 +10003,7 @@ public struct SageMaker: AWSService {
         sortBy: EndpointSortKey? = nil,
         sortOrder: OrderKey? = nil,
         statusEquals: EndpointStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEndpointsOutput {
         let input = ListEndpointsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -10023,7 +10023,7 @@ public struct SageMaker: AWSService {
     /// Lists all the experiments in your account. The list can be filtered to show only experiments that were created in a specific time range. The list can be sorted by experiment name or creation time.
     @Sendable
     @inlinable
-    public func listExperiments(_ input: ListExperimentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperimentsResponse {
+    public func listExperiments(_ input: ListExperimentsRequest, logger: Logger = .current) async throws -> ListExperimentsResponse {
         try await self.client.execute(
             operation: "ListExperiments", 
             path: "/", 
@@ -10051,7 +10051,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: SortExperimentsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperimentsResponse {
         let input = ListExperimentsRequest(
             createdAfter: createdAfter, 
@@ -10067,7 +10067,7 @@ public struct SageMaker: AWSService {
     /// List FeatureGroups based on given filter and order.
     @Sendable
     @inlinable
-    public func listFeatureGroups(_ input: ListFeatureGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFeatureGroupsResponse {
+    public func listFeatureGroups(_ input: ListFeatureGroupsRequest, logger: Logger = .current) async throws -> ListFeatureGroupsResponse {
         try await self.client.execute(
             operation: "ListFeatureGroups", 
             path: "/", 
@@ -10101,7 +10101,7 @@ public struct SageMaker: AWSService {
         offlineStoreStatusEquals: OfflineStoreStatusValue? = nil,
         sortBy: FeatureGroupSortBy? = nil,
         sortOrder: FeatureGroupSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFeatureGroupsResponse {
         let input = ListFeatureGroupsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10120,7 +10120,7 @@ public struct SageMaker: AWSService {
     /// Returns information about the flow definitions in your account.
     @Sendable
     @inlinable
-    public func listFlowDefinitions(_ input: ListFlowDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowDefinitionsResponse {
+    public func listFlowDefinitions(_ input: ListFlowDefinitionsRequest, logger: Logger = .current) async throws -> ListFlowDefinitionsResponse {
         try await self.client.execute(
             operation: "ListFlowDefinitions", 
             path: "/", 
@@ -10146,7 +10146,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowDefinitionsResponse {
         let input = ListFlowDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10161,7 +10161,7 @@ public struct SageMaker: AWSService {
     /// List hub content versions.
     @Sendable
     @inlinable
-    public func listHubContentVersions(_ input: ListHubContentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHubContentVersionsResponse {
+    public func listHubContentVersions(_ input: ListHubContentVersionsRequest, logger: Logger = .current) async throws -> ListHubContentVersionsResponse {
         try await self.client.execute(
             operation: "ListHubContentVersions", 
             path: "/", 
@@ -10199,7 +10199,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: HubContentSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHubContentVersionsResponse {
         let input = ListHubContentVersionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10220,7 +10220,7 @@ public struct SageMaker: AWSService {
     /// List the contents of a hub.
     @Sendable
     @inlinable
-    public func listHubContents(_ input: ListHubContentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHubContentsResponse {
+    public func listHubContents(_ input: ListHubContentsRequest, logger: Logger = .current) async throws -> ListHubContentsResponse {
         try await self.client.execute(
             operation: "ListHubContents", 
             path: "/", 
@@ -10256,7 +10256,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: HubContentSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHubContentsResponse {
         let input = ListHubContentsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10276,7 +10276,7 @@ public struct SageMaker: AWSService {
     /// List all existing hubs.
     @Sendable
     @inlinable
-    public func listHubs(_ input: ListHubsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHubsResponse {
+    public func listHubs(_ input: ListHubsRequest, logger: Logger = .current) async throws -> ListHubsResponse {
         try await self.client.execute(
             operation: "ListHubs", 
             path: "/", 
@@ -10310,7 +10310,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: HubSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHubsResponse {
         let input = ListHubsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10329,7 +10329,7 @@ public struct SageMaker: AWSService {
     /// Returns information about the human task user interfaces in your account.
     @Sendable
     @inlinable
-    public func listHumanTaskUis(_ input: ListHumanTaskUisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHumanTaskUisResponse {
+    public func listHumanTaskUis(_ input: ListHumanTaskUisRequest, logger: Logger = .current) async throws -> ListHumanTaskUisResponse {
         try await self.client.execute(
             operation: "ListHumanTaskUis", 
             path: "/", 
@@ -10355,7 +10355,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHumanTaskUisResponse {
         let input = ListHumanTaskUisRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10370,7 +10370,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of HyperParameterTuningJobSummary objects that describe the hyperparameter tuning jobs launched in your account.
     @Sendable
     @inlinable
-    public func listHyperParameterTuningJobs(_ input: ListHyperParameterTuningJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHyperParameterTuningJobsResponse {
+    public func listHyperParameterTuningJobs(_ input: ListHyperParameterTuningJobsRequest, logger: Logger = .current) async throws -> ListHyperParameterTuningJobsResponse {
         try await self.client.execute(
             operation: "ListHyperParameterTuningJobs", 
             path: "/", 
@@ -10406,7 +10406,7 @@ public struct SageMaker: AWSService {
         sortBy: HyperParameterTuningJobSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: HyperParameterTuningJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHyperParameterTuningJobsResponse {
         let input = ListHyperParameterTuningJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10426,7 +10426,7 @@ public struct SageMaker: AWSService {
     /// Lists the versions of a specified image and their properties. The list can be filtered by creation time or modified time.
     @Sendable
     @inlinable
-    public func listImageVersions(_ input: ListImageVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageVersionsResponse {
+    public func listImageVersions(_ input: ListImageVersionsRequest, logger: Logger = .current) async throws -> ListImageVersionsResponse {
         try await self.client.execute(
             operation: "ListImageVersions", 
             path: "/", 
@@ -10460,7 +10460,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ImageVersionSortBy? = nil,
         sortOrder: ImageVersionSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageVersionsResponse {
         let input = ListImageVersionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10479,7 +10479,7 @@ public struct SageMaker: AWSService {
     /// Lists the images in your account and their properties. The list can be filtered by creation time or modified time, and whether the image name contains a specified string.
     @Sendable
     @inlinable
-    public func listImages(_ input: ListImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImagesResponse {
+    public func listImages(_ input: ListImagesRequest, logger: Logger = .current) async throws -> ListImagesResponse {
         try await self.client.execute(
             operation: "ListImages", 
             path: "/", 
@@ -10513,7 +10513,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ImageSortBy? = nil,
         sortOrder: ImageSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImagesResponse {
         let input = ListImagesRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10532,7 +10532,7 @@ public struct SageMaker: AWSService {
     /// Lists the inference components in your account and their properties.
     @Sendable
     @inlinable
-    public func listInferenceComponents(_ input: ListInferenceComponentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceComponentsOutput {
+    public func listInferenceComponents(_ input: ListInferenceComponentsInput, logger: Logger = .current) async throws -> ListInferenceComponentsOutput {
         try await self.client.execute(
             operation: "ListInferenceComponents", 
             path: "/", 
@@ -10572,7 +10572,7 @@ public struct SageMaker: AWSService {
         sortOrder: OrderKey? = nil,
         statusEquals: InferenceComponentStatus? = nil,
         variantNameEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceComponentsOutput {
         let input = ListInferenceComponentsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -10594,7 +10594,7 @@ public struct SageMaker: AWSService {
     /// Returns the list of all inference experiments.
     @Sendable
     @inlinable
-    public func listInferenceExperiments(_ input: ListInferenceExperimentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceExperimentsResponse {
+    public func listInferenceExperiments(_ input: ListInferenceExperimentsRequest, logger: Logger = .current) async throws -> ListInferenceExperimentsResponse {
         try await self.client.execute(
             operation: "ListInferenceExperiments", 
             path: "/", 
@@ -10632,7 +10632,7 @@ public struct SageMaker: AWSService {
         sortOrder: SortOrder? = nil,
         statusEquals: InferenceExperimentStatus? = nil,
         type: InferenceExperimentType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceExperimentsResponse {
         let input = ListInferenceExperimentsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10653,7 +10653,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of the subtasks for an Inference Recommender job. The supported subtasks are benchmarks, which evaluate the performance of your model on different instance types.
     @Sendable
     @inlinable
-    public func listInferenceRecommendationsJobSteps(_ input: ListInferenceRecommendationsJobStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceRecommendationsJobStepsResponse {
+    public func listInferenceRecommendationsJobSteps(_ input: ListInferenceRecommendationsJobStepsRequest, logger: Logger = .current) async throws -> ListInferenceRecommendationsJobStepsResponse {
         try await self.client.execute(
             operation: "ListInferenceRecommendationsJobSteps", 
             path: "/", 
@@ -10679,7 +10679,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         status: RecommendationJobStatus? = nil,
         stepType: RecommendationStepType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceRecommendationsJobStepsResponse {
         let input = ListInferenceRecommendationsJobStepsRequest(
             jobName: jobName, 
@@ -10694,7 +10694,7 @@ public struct SageMaker: AWSService {
     /// Lists recommendation jobs that satisfy various filters.
     @Sendable
     @inlinable
-    public func listInferenceRecommendationsJobs(_ input: ListInferenceRecommendationsJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceRecommendationsJobsResponse {
+    public func listInferenceRecommendationsJobs(_ input: ListInferenceRecommendationsJobsRequest, logger: Logger = .current) async throws -> ListInferenceRecommendationsJobsResponse {
         try await self.client.execute(
             operation: "ListInferenceRecommendationsJobs", 
             path: "/", 
@@ -10734,7 +10734,7 @@ public struct SageMaker: AWSService {
         sortBy: ListInferenceRecommendationsJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: RecommendationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceRecommendationsJobsResponse {
         let input = ListInferenceRecommendationsJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10756,7 +10756,7 @@ public struct SageMaker: AWSService {
     /// Lists available configuration schema versions for a specified job category. Use the schema versions with DescribeJobSchemaVersion to retrieve the full schema document. The following operations are related to ListJobSchemaVersions:    DescribeJobSchemaVersion     CreateJob
     @Sendable
     @inlinable
-    public func listJobSchemaVersions(_ input: ListJobSchemaVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobSchemaVersionsResponse {
+    public func listJobSchemaVersions(_ input: ListJobSchemaVersionsRequest, logger: Logger = .current) async throws -> ListJobSchemaVersionsResponse {
         try await self.client.execute(
             operation: "ListJobSchemaVersions", 
             path: "/", 
@@ -10778,7 +10778,7 @@ public struct SageMaker: AWSService {
         jobCategory: JobCategory? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobSchemaVersionsResponse {
         let input = ListJobSchemaVersionsRequest(
             jobCategory: jobCategory, 
@@ -10791,7 +10791,7 @@ public struct SageMaker: AWSService {
     /// Lists jobs in a specified category. You can filter results by creation time, last modified time, name, and status. Results are sorted by the field you specify in SortBy. Use pagination to retrieve large result sets efficiently. The following operations are related to ListJobs:    CreateJob     DescribeJob
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/", 
@@ -10829,7 +10829,7 @@ public struct SageMaker: AWSService {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10850,7 +10850,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of labeling jobs.
     @Sendable
     @inlinable
-    public func listLabelingJobs(_ input: ListLabelingJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLabelingJobsResponse {
+    public func listLabelingJobs(_ input: ListLabelingJobsRequest, logger: Logger = .current) async throws -> ListLabelingJobsResponse {
         try await self.client.execute(
             operation: "ListLabelingJobs", 
             path: "/", 
@@ -10886,7 +10886,7 @@ public struct SageMaker: AWSService {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: LabelingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLabelingJobsResponse {
         let input = ListLabelingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10906,7 +10906,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of labeling jobs assigned to a specified work team.
     @Sendable
     @inlinable
-    public func listLabelingJobsForWorkteam(_ input: ListLabelingJobsForWorkteamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLabelingJobsForWorkteamResponse {
+    public func listLabelingJobsForWorkteam(_ input: ListLabelingJobsForWorkteamRequest, logger: Logger = .current) async throws -> ListLabelingJobsForWorkteamResponse {
         try await self.client.execute(
             operation: "ListLabelingJobsForWorkteam", 
             path: "/", 
@@ -10938,7 +10938,7 @@ public struct SageMaker: AWSService {
         sortBy: ListLabelingJobsForWorkteamSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
         workteamArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLabelingJobsForWorkteamResponse {
         let input = ListLabelingJobsForWorkteamRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -10956,7 +10956,7 @@ public struct SageMaker: AWSService {
     /// A list of lineage groups shared with your Amazon Web Services account. For more information, see  Cross-Account Lineage Tracking  in the Amazon SageMaker Developer Guide.
     @Sendable
     @inlinable
-    public func listLineageGroups(_ input: ListLineageGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLineageGroupsResponse {
+    public func listLineageGroups(_ input: ListLineageGroupsRequest, logger: Logger = .current) async throws -> ListLineageGroupsResponse {
         try await self.client.execute(
             operation: "ListLineageGroups", 
             path: "/", 
@@ -10984,7 +10984,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: SortLineageGroupsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLineageGroupsResponse {
         let input = ListLineageGroupsRequest(
             createdAfter: createdAfter, 
@@ -11000,7 +11000,7 @@ public struct SageMaker: AWSService {
     /// Lists all MLflow Apps
     @Sendable
     @inlinable
-    public func listMlflowApps(_ input: ListMlflowAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMlflowAppsResponse {
+    public func listMlflowApps(_ input: ListMlflowAppsRequest, logger: Logger = .current) async throws -> ListMlflowAppsResponse {
         try await self.client.execute(
             operation: "ListMlflowApps", 
             path: "/", 
@@ -11036,7 +11036,7 @@ public struct SageMaker: AWSService {
         sortBy: SortMlflowAppBy? = nil,
         sortOrder: SortOrder? = nil,
         status: MlflowAppStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMlflowAppsResponse {
         let input = ListMlflowAppsRequest(
             accountDefaultStatus: accountDefaultStatus, 
@@ -11056,7 +11056,7 @@ public struct SageMaker: AWSService {
     /// Lists all MLflow Tracking Servers.
     @Sendable
     @inlinable
-    public func listMlflowTrackingServers(_ input: ListMlflowTrackingServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMlflowTrackingServersResponse {
+    public func listMlflowTrackingServers(_ input: ListMlflowTrackingServersRequest, logger: Logger = .current) async throws -> ListMlflowTrackingServersResponse {
         try await self.client.execute(
             operation: "ListMlflowTrackingServers", 
             path: "/", 
@@ -11088,7 +11088,7 @@ public struct SageMaker: AWSService {
         sortBy: SortTrackingServerBy? = nil,
         sortOrder: SortOrder? = nil,
         trackingServerStatus: TrackingServerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMlflowTrackingServersResponse {
         let input = ListMlflowTrackingServersRequest(
             createdAfter: createdAfter, 
@@ -11106,7 +11106,7 @@ public struct SageMaker: AWSService {
     /// Lists model bias jobs definitions that satisfy various filters.
     @Sendable
     @inlinable
-    public func listModelBiasJobDefinitions(_ input: ListModelBiasJobDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelBiasJobDefinitionsResponse {
+    public func listModelBiasJobDefinitions(_ input: ListModelBiasJobDefinitionsRequest, logger: Logger = .current) async throws -> ListModelBiasJobDefinitionsResponse {
         try await self.client.execute(
             operation: "ListModelBiasJobDefinitions", 
             path: "/", 
@@ -11138,7 +11138,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelBiasJobDefinitionsResponse {
         let input = ListModelBiasJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11156,7 +11156,7 @@ public struct SageMaker: AWSService {
     /// List the export jobs for the Amazon SageMaker Model Card.
     @Sendable
     @inlinable
-    public func listModelCardExportJobs(_ input: ListModelCardExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelCardExportJobsResponse {
+    public func listModelCardExportJobs(_ input: ListModelCardExportJobsRequest, logger: Logger = .current) async throws -> ListModelCardExportJobsResponse {
         try await self.client.execute(
             operation: "ListModelCardExportJobs", 
             path: "/", 
@@ -11192,7 +11192,7 @@ public struct SageMaker: AWSService {
         sortBy: ModelCardExportJobSortBy? = nil,
         sortOrder: ModelCardExportJobSortOrder? = nil,
         statusEquals: ModelCardExportJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelCardExportJobsResponse {
         let input = ListModelCardExportJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11212,7 +11212,7 @@ public struct SageMaker: AWSService {
     /// List existing versions of an Amazon SageMaker Model Card.
     @Sendable
     @inlinable
-    public func listModelCardVersions(_ input: ListModelCardVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelCardVersionsResponse {
+    public func listModelCardVersions(_ input: ListModelCardVersionsRequest, logger: Logger = .current) async throws -> ListModelCardVersionsResponse {
         try await self.client.execute(
             operation: "ListModelCardVersions", 
             path: "/", 
@@ -11244,7 +11244,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ModelCardVersionSortBy? = nil,
         sortOrder: ModelCardSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelCardVersionsResponse {
         let input = ListModelCardVersionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11262,7 +11262,7 @@ public struct SageMaker: AWSService {
     /// List existing model cards.
     @Sendable
     @inlinable
-    public func listModelCards(_ input: ListModelCardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelCardsResponse {
+    public func listModelCards(_ input: ListModelCardsRequest, logger: Logger = .current) async throws -> ListModelCardsResponse {
         try await self.client.execute(
             operation: "ListModelCards", 
             path: "/", 
@@ -11294,7 +11294,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ModelCardSortBy? = nil,
         sortOrder: ModelCardSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelCardsResponse {
         let input = ListModelCardsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11312,7 +11312,7 @@ public struct SageMaker: AWSService {
     /// Lists model explainability job definitions that satisfy various filters.
     @Sendable
     @inlinable
-    public func listModelExplainabilityJobDefinitions(_ input: ListModelExplainabilityJobDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelExplainabilityJobDefinitionsResponse {
+    public func listModelExplainabilityJobDefinitions(_ input: ListModelExplainabilityJobDefinitionsRequest, logger: Logger = .current) async throws -> ListModelExplainabilityJobDefinitionsResponse {
         try await self.client.execute(
             operation: "ListModelExplainabilityJobDefinitions", 
             path: "/", 
@@ -11344,7 +11344,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelExplainabilityJobDefinitionsResponse {
         let input = ListModelExplainabilityJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11362,7 +11362,7 @@ public struct SageMaker: AWSService {
     /// Lists the domain, framework, task, and model name of standard machine learning models found in common model zoos.
     @Sendable
     @inlinable
-    public func listModelMetadata(_ input: ListModelMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelMetadataResponse {
+    public func listModelMetadata(_ input: ListModelMetadataRequest, logger: Logger = .current) async throws -> ListModelMetadataResponse {
         try await self.client.execute(
             operation: "ListModelMetadata", 
             path: "/", 
@@ -11384,7 +11384,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: ModelMetadataSearchExpression? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelMetadataResponse {
         let input = ListModelMetadataRequest(
             maxResults: maxResults, 
@@ -11397,7 +11397,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of the model groups in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listModelPackageGroups(_ input: ListModelPackageGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelPackageGroupsOutput {
+    public func listModelPackageGroups(_ input: ListModelPackageGroupsInput, logger: Logger = .current) async throws -> ListModelPackageGroupsOutput {
         try await self.client.execute(
             operation: "ListModelPackageGroups", 
             path: "/", 
@@ -11429,7 +11429,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ModelPackageGroupSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelPackageGroupsOutput {
         let input = ListModelPackageGroupsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -11447,7 +11447,7 @@ public struct SageMaker: AWSService {
     /// Lists the model packages that have been created.
     @Sendable
     @inlinable
-    public func listModelPackages(_ input: ListModelPackagesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelPackagesOutput {
+    public func listModelPackages(_ input: ListModelPackagesInput, logger: Logger = .current) async throws -> ListModelPackagesOutput {
         try await self.client.execute(
             operation: "ListModelPackages", 
             path: "/", 
@@ -11483,7 +11483,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ModelPackageSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelPackagesOutput {
         let input = ListModelPackagesInput(
             creationTimeAfter: creationTimeAfter, 
@@ -11503,7 +11503,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of model quality monitoring job definitions in your account.
     @Sendable
     @inlinable
-    public func listModelQualityJobDefinitions(_ input: ListModelQualityJobDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelQualityJobDefinitionsResponse {
+    public func listModelQualityJobDefinitions(_ input: ListModelQualityJobDefinitionsRequest, logger: Logger = .current) async throws -> ListModelQualityJobDefinitionsResponse {
         try await self.client.execute(
             operation: "ListModelQualityJobDefinitions", 
             path: "/", 
@@ -11535,7 +11535,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelQualityJobDefinitionsResponse {
         let input = ListModelQualityJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11553,7 +11553,7 @@ public struct SageMaker: AWSService {
     /// Lists models created with the CreateModel API.
     @Sendable
     @inlinable
-    public func listModels(_ input: ListModelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelsOutput {
+    public func listModels(_ input: ListModelsInput, logger: Logger = .current) async throws -> ListModelsOutput {
         try await self.client.execute(
             operation: "ListModels", 
             path: "/", 
@@ -11583,7 +11583,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ModelSortKey? = nil,
         sortOrder: OrderKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelsOutput {
         let input = ListModelsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -11600,7 +11600,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of past alerts in a model monitoring schedule.
     @Sendable
     @inlinable
-    public func listMonitoringAlertHistory(_ input: ListMonitoringAlertHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitoringAlertHistoryResponse {
+    public func listMonitoringAlertHistory(_ input: ListMonitoringAlertHistoryRequest, logger: Logger = .current) async throws -> ListMonitoringAlertHistoryResponse {
         try await self.client.execute(
             operation: "ListMonitoringAlertHistory", 
             path: "/", 
@@ -11634,7 +11634,7 @@ public struct SageMaker: AWSService {
         sortBy: MonitoringAlertHistorySortKey? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: MonitoringAlertStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitoringAlertHistoryResponse {
         let input = ListMonitoringAlertHistoryRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11653,7 +11653,7 @@ public struct SageMaker: AWSService {
     /// Gets the alerts for a single monitoring schedule.
     @Sendable
     @inlinable
-    public func listMonitoringAlerts(_ input: ListMonitoringAlertsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitoringAlertsResponse {
+    public func listMonitoringAlerts(_ input: ListMonitoringAlertsRequest, logger: Logger = .current) async throws -> ListMonitoringAlertsResponse {
         try await self.client.execute(
             operation: "ListMonitoringAlerts", 
             path: "/", 
@@ -11675,7 +11675,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         monitoringScheduleName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitoringAlertsResponse {
         let input = ListMonitoringAlertsRequest(
             maxResults: maxResults, 
@@ -11688,7 +11688,7 @@ public struct SageMaker: AWSService {
     /// Returns list of all monitoring job executions.
     @Sendable
     @inlinable
-    public func listMonitoringExecutions(_ input: ListMonitoringExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitoringExecutionsResponse {
+    public func listMonitoringExecutions(_ input: ListMonitoringExecutionsRequest, logger: Logger = .current) async throws -> ListMonitoringExecutionsResponse {
         try await self.client.execute(
             operation: "ListMonitoringExecutions", 
             path: "/", 
@@ -11734,7 +11734,7 @@ public struct SageMaker: AWSService {
         sortBy: MonitoringExecutionSortKey? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitoringExecutionsResponse {
         let input = ListMonitoringExecutionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11759,7 +11759,7 @@ public struct SageMaker: AWSService {
     /// Returns list of all monitoring schedules.
     @Sendable
     @inlinable
-    public func listMonitoringSchedules(_ input: ListMonitoringSchedulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitoringSchedulesResponse {
+    public func listMonitoringSchedules(_ input: ListMonitoringSchedulesRequest, logger: Logger = .current) async throws -> ListMonitoringSchedulesResponse {
         try await self.client.execute(
             operation: "ListMonitoringSchedules", 
             path: "/", 
@@ -11801,7 +11801,7 @@ public struct SageMaker: AWSService {
         sortBy: MonitoringScheduleSortKey? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ScheduleStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitoringSchedulesResponse {
         let input = ListMonitoringSchedulesRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -11824,7 +11824,7 @@ public struct SageMaker: AWSService {
     /// Lists notebook instance lifestyle configurations created with the CreateNotebookInstanceLifecycleConfig API.
     @Sendable
     @inlinable
-    public func listNotebookInstanceLifecycleConfigs(_ input: ListNotebookInstanceLifecycleConfigsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebookInstanceLifecycleConfigsOutput {
+    public func listNotebookInstanceLifecycleConfigs(_ input: ListNotebookInstanceLifecycleConfigsInput, logger: Logger = .current) async throws -> ListNotebookInstanceLifecycleConfigsOutput {
         try await self.client.execute(
             operation: "ListNotebookInstanceLifecycleConfigs", 
             path: "/", 
@@ -11858,7 +11858,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: NotebookInstanceLifecycleConfigSortKey? = nil,
         sortOrder: NotebookInstanceLifecycleConfigSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebookInstanceLifecycleConfigsOutput {
         let input = ListNotebookInstanceLifecycleConfigsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -11877,7 +11877,7 @@ public struct SageMaker: AWSService {
     /// Returns a list of the SageMaker AI notebook instances in the requester's account in an Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listNotebookInstances(_ input: ListNotebookInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebookInstancesOutput {
+    public func listNotebookInstances(_ input: ListNotebookInstancesInput, logger: Logger = .current) async throws -> ListNotebookInstancesOutput {
         try await self.client.execute(
             operation: "ListNotebookInstances", 
             path: "/", 
@@ -11919,7 +11919,7 @@ public struct SageMaker: AWSService {
         sortBy: NotebookInstanceSortKey? = nil,
         sortOrder: NotebookInstanceSortOrder? = nil,
         statusEquals: NotebookInstanceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebookInstancesOutput {
         let input = ListNotebookInstancesInput(
             additionalCodeRepositoryEquals: additionalCodeRepositoryEquals, 
@@ -11942,7 +11942,7 @@ public struct SageMaker: AWSService {
     /// Lists the optimization jobs in your account and their properties.
     @Sendable
     @inlinable
-    public func listOptimizationJobs(_ input: ListOptimizationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOptimizationJobsResponse {
+    public func listOptimizationJobs(_ input: ListOptimizationJobsRequest, logger: Logger = .current) async throws -> ListOptimizationJobsResponse {
         try await self.client.execute(
             operation: "ListOptimizationJobs", 
             path: "/", 
@@ -11980,7 +11980,7 @@ public struct SageMaker: AWSService {
         sortBy: ListOptimizationJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: OptimizationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOptimizationJobsResponse {
         let input = ListOptimizationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -12001,7 +12001,7 @@ public struct SageMaker: AWSService {
     /// Lists all of the SageMaker Partner AI Apps in an account.
     @Sendable
     @inlinable
-    public func listPartnerApps(_ input: ListPartnerAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartnerAppsResponse {
+    public func listPartnerApps(_ input: ListPartnerAppsRequest, logger: Logger = .current) async throws -> ListPartnerAppsResponse {
         try await self.client.execute(
             operation: "ListPartnerApps", 
             path: "/", 
@@ -12021,7 +12021,7 @@ public struct SageMaker: AWSService {
     public func listPartnerApps(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPartnerAppsResponse {
         let input = ListPartnerAppsRequest(
             maxResults: maxResults, 
@@ -12033,7 +12033,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of PipeLineExecutionStep objects.
     @Sendable
     @inlinable
-    public func listPipelineExecutionSteps(_ input: ListPipelineExecutionStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineExecutionStepsResponse {
+    public func listPipelineExecutionSteps(_ input: ListPipelineExecutionStepsRequest, logger: Logger = .current) async throws -> ListPipelineExecutionStepsResponse {
         try await self.client.execute(
             operation: "ListPipelineExecutionSteps", 
             path: "/", 
@@ -12057,7 +12057,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         pipelineExecutionArn: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineExecutionStepsResponse {
         let input = ListPipelineExecutionStepsRequest(
             maxResults: maxResults, 
@@ -12071,7 +12071,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of the pipeline executions.
     @Sendable
     @inlinable
-    public func listPipelineExecutions(_ input: ListPipelineExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineExecutionsResponse {
+    public func listPipelineExecutions(_ input: ListPipelineExecutionsRequest, logger: Logger = .current) async throws -> ListPipelineExecutionsResponse {
         try await self.client.execute(
             operation: "ListPipelineExecutions", 
             path: "/", 
@@ -12101,7 +12101,7 @@ public struct SageMaker: AWSService {
         pipelineName: String? = nil,
         sortBy: SortPipelineExecutionsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineExecutionsResponse {
         let input = ListPipelineExecutionsRequest(
             createdAfter: createdAfter, 
@@ -12118,7 +12118,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of parameters for a pipeline execution.
     @Sendable
     @inlinable
-    public func listPipelineParametersForExecution(_ input: ListPipelineParametersForExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineParametersForExecutionResponse {
+    public func listPipelineParametersForExecution(_ input: ListPipelineParametersForExecutionRequest, logger: Logger = .current) async throws -> ListPipelineParametersForExecutionResponse {
         try await self.client.execute(
             operation: "ListPipelineParametersForExecution", 
             path: "/", 
@@ -12140,7 +12140,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineExecutionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineParametersForExecutionResponse {
         let input = ListPipelineParametersForExecutionRequest(
             maxResults: maxResults, 
@@ -12153,7 +12153,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of all versions of the pipeline.
     @Sendable
     @inlinable
-    public func listPipelineVersions(_ input: ListPipelineVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineVersionsResponse {
+    public func listPipelineVersions(_ input: ListPipelineVersionsRequest, logger: Logger = .current) async throws -> ListPipelineVersionsResponse {
         try await self.client.execute(
             operation: "ListPipelineVersions", 
             path: "/", 
@@ -12181,7 +12181,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         pipelineName: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineVersionsResponse {
         let input = ListPipelineVersionsRequest(
             createdAfter: createdAfter, 
@@ -12197,7 +12197,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of pipelines.
     @Sendable
     @inlinable
-    public func listPipelines(_ input: ListPipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelinesResponse {
+    public func listPipelines(_ input: ListPipelinesRequest, logger: Logger = .current) async throws -> ListPipelinesResponse {
         try await self.client.execute(
             operation: "ListPipelines", 
             path: "/", 
@@ -12227,7 +12227,7 @@ public struct SageMaker: AWSService {
         pipelineNamePrefix: String? = nil,
         sortBy: SortPipelinesBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelinesResponse {
         let input = ListPipelinesRequest(
             createdAfter: createdAfter, 
@@ -12244,7 +12244,7 @@ public struct SageMaker: AWSService {
     /// Lists processing jobs that satisfy various filters.
     @Sendable
     @inlinable
-    public func listProcessingJobs(_ input: ListProcessingJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProcessingJobsResponse {
+    public func listProcessingJobs(_ input: ListProcessingJobsRequest, logger: Logger = .current) async throws -> ListProcessingJobsResponse {
         try await self.client.execute(
             operation: "ListProcessingJobs", 
             path: "/", 
@@ -12280,7 +12280,7 @@ public struct SageMaker: AWSService {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ProcessingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProcessingJobsResponse {
         let input = ListProcessingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -12300,7 +12300,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of the projects in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsOutput {
+    public func listProjects(_ input: ListProjectsInput, logger: Logger = .current) async throws -> ListProjectsOutput {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/", 
@@ -12330,7 +12330,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ProjectSortBy? = nil,
         sortOrder: ProjectSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsOutput {
         let input = ListProjectsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -12347,7 +12347,7 @@ public struct SageMaker: AWSService {
     ///  Lists Amazon SageMaker Catalogs based on given filters and orders. The maximum number of ResourceCatalogs viewable is 1000.
     @Sendable
     @inlinable
-    public func listResourceCatalogs(_ input: ListResourceCatalogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceCatalogsResponse {
+    public func listResourceCatalogs(_ input: ListResourceCatalogsRequest, logger: Logger = .current) async throws -> ListResourceCatalogsResponse {
         try await self.client.execute(
             operation: "ListResourceCatalogs", 
             path: "/", 
@@ -12377,7 +12377,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ResourceCatalogSortBy? = nil,
         sortOrder: ResourceCatalogSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceCatalogsResponse {
         let input = ListResourceCatalogsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -12394,7 +12394,7 @@ public struct SageMaker: AWSService {
     /// Lists spaces.
     @Sendable
     @inlinable
-    public func listSpaces(_ input: ListSpacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpacesResponse {
+    public func listSpaces(_ input: ListSpacesRequest, logger: Logger = .current) async throws -> ListSpacesResponse {
         try await self.client.execute(
             operation: "ListSpaces", 
             path: "/", 
@@ -12422,7 +12422,7 @@ public struct SageMaker: AWSService {
         sortBy: SpaceSortKey? = nil,
         sortOrder: SortOrder? = nil,
         spaceNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpacesResponse {
         let input = ListSpacesRequest(
             domainIdEquals: domainIdEquals, 
@@ -12438,7 +12438,7 @@ public struct SageMaker: AWSService {
     /// Lists devices allocated to the stage, containing detailed device information and deployment status.
     @Sendable
     @inlinable
-    public func listStageDevices(_ input: ListStageDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStageDevicesResponse {
+    public func listStageDevices(_ input: ListStageDevicesRequest, logger: Logger = .current) async throws -> ListStageDevicesResponse {
         try await self.client.execute(
             operation: "ListStageDevices", 
             path: "/", 
@@ -12464,7 +12464,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStageDevicesResponse {
         let input = ListStageDevicesRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -12479,7 +12479,7 @@ public struct SageMaker: AWSService {
     /// Lists the Amazon SageMaker AI Studio Lifecycle Configurations in your Amazon Web Services Account.
     @Sendable
     @inlinable
-    public func listStudioLifecycleConfigs(_ input: ListStudioLifecycleConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStudioLifecycleConfigsResponse {
+    public func listStudioLifecycleConfigs(_ input: ListStudioLifecycleConfigsRequest, logger: Logger = .current) async throws -> ListStudioLifecycleConfigsResponse {
         try await self.client.execute(
             operation: "ListStudioLifecycleConfigs", 
             path: "/", 
@@ -12515,7 +12515,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: StudioLifecycleConfigSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStudioLifecycleConfigsResponse {
         let input = ListStudioLifecycleConfigsRequest(
             appTypeEquals: appTypeEquals, 
@@ -12535,7 +12535,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of the work teams that you are subscribed to in the Amazon Web Services Marketplace. The list may be empty if no work team satisfies the filter specified in the NameContains parameter.
     @Sendable
     @inlinable
-    public func listSubscribedWorkteams(_ input: ListSubscribedWorkteamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscribedWorkteamsResponse {
+    public func listSubscribedWorkteams(_ input: ListSubscribedWorkteamsRequest, logger: Logger = .current) async throws -> ListSubscribedWorkteamsResponse {
         try await self.client.execute(
             operation: "ListSubscribedWorkteams", 
             path: "/", 
@@ -12557,7 +12557,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscribedWorkteamsResponse {
         let input = ListSubscribedWorkteamsRequest(
             maxResults: maxResults, 
@@ -12570,7 +12570,7 @@ public struct SageMaker: AWSService {
     /// Returns the tags for the specified SageMaker resource.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsOutput {
+    public func listTags(_ input: ListTagsInput, logger: Logger = .current) async throws -> ListTagsOutput {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/", 
@@ -12592,7 +12592,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsOutput {
         let input = ListTagsInput(
             maxResults: maxResults, 
@@ -12605,7 +12605,7 @@ public struct SageMaker: AWSService {
     /// Lists training jobs.  When StatusEquals and MaxResults are set at the same time, the MaxResults number of training jobs are first retrieved ignoring the StatusEquals parameter and then they are filtered by the StatusEquals parameter, which is returned as a response. For example, if ListTrainingJobs is invoked with the following parameters:  { ... MaxResults: 100, StatusEquals: InProgress ... }  First, 100 trainings jobs with any status, including those other than InProgress, are selected (sorted according to the creation time, from the most current to the oldest). Next, those with a status of InProgress are returned. You can quickly test the API using the following Amazon Web Services CLI code.  aws sagemaker list-training-jobs --max-results 100 --status-equals InProgress
     @Sendable
     @inlinable
-    public func listTrainingJobs(_ input: ListTrainingJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainingJobsResponse {
+    public func listTrainingJobs(_ input: ListTrainingJobsRequest, logger: Logger = .current) async throws -> ListTrainingJobsResponse {
         try await self.client.execute(
             operation: "ListTrainingJobs", 
             path: "/", 
@@ -12645,7 +12645,7 @@ public struct SageMaker: AWSService {
         statusEquals: TrainingJobStatus? = nil,
         trainingPlanArnEquals: String? = nil,
         warmPoolStatusEquals: WarmPoolResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainingJobsResponse {
         let input = ListTrainingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -12667,7 +12667,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of TrainingJobSummary objects that describe the training jobs that a hyperparameter tuning job launched.
     @Sendable
     @inlinable
-    public func listTrainingJobsForHyperParameterTuningJob(_ input: ListTrainingJobsForHyperParameterTuningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainingJobsForHyperParameterTuningJobResponse {
+    public func listTrainingJobsForHyperParameterTuningJob(_ input: ListTrainingJobsForHyperParameterTuningJobRequest, logger: Logger = .current) async throws -> ListTrainingJobsForHyperParameterTuningJobResponse {
         try await self.client.execute(
             operation: "ListTrainingJobsForHyperParameterTuningJob", 
             path: "/", 
@@ -12695,7 +12695,7 @@ public struct SageMaker: AWSService {
         sortBy: TrainingJobSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: TrainingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainingJobsForHyperParameterTuningJobResponse {
         let input = ListTrainingJobsForHyperParameterTuningJobRequest(
             hyperParameterTuningJobName: hyperParameterTuningJobName, 
@@ -12711,7 +12711,7 @@ public struct SageMaker: AWSService {
     /// Retrieves a list of training plans for the current account.
     @Sendable
     @inlinable
-    public func listTrainingPlans(_ input: ListTrainingPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainingPlansResponse {
+    public func listTrainingPlans(_ input: ListTrainingPlansRequest, logger: Logger = .current) async throws -> ListTrainingPlansResponse {
         try await self.client.execute(
             operation: "ListTrainingPlans", 
             path: "/", 
@@ -12741,7 +12741,7 @@ public struct SageMaker: AWSService {
         sortOrder: TrainingPlanSortOrder? = nil,
         startTimeAfter: Date? = nil,
         startTimeBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainingPlansResponse {
         let input = ListTrainingPlansRequest(
             filters: filters, 
@@ -12758,7 +12758,7 @@ public struct SageMaker: AWSService {
     /// Lists transform jobs.
     @Sendable
     @inlinable
-    public func listTransformJobs(_ input: ListTransformJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTransformJobsResponse {
+    public func listTransformJobs(_ input: ListTransformJobsRequest, logger: Logger = .current) async throws -> ListTransformJobsResponse {
         try await self.client.execute(
             operation: "ListTransformJobs", 
             path: "/", 
@@ -12794,7 +12794,7 @@ public struct SageMaker: AWSService {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: TransformJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTransformJobsResponse {
         let input = ListTransformJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -12814,7 +12814,7 @@ public struct SageMaker: AWSService {
     /// Lists the trial components in your account. You can sort the list by trial component name or creation time. You can filter the list to show only components that were created in a specific time range. You can also filter on one of the following:    ExperimentName     SourceArn     TrialName
     @Sendable
     @inlinable
-    public func listTrialComponents(_ input: ListTrialComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrialComponentsResponse {
+    public func listTrialComponents(_ input: ListTrialComponentsRequest, logger: Logger = .current) async throws -> ListTrialComponentsResponse {
         try await self.client.execute(
             operation: "ListTrialComponents", 
             path: "/", 
@@ -12848,7 +12848,7 @@ public struct SageMaker: AWSService {
         sortOrder: SortOrder? = nil,
         sourceArn: String? = nil,
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrialComponentsResponse {
         let input = ListTrialComponentsRequest(
             createdAfter: createdAfter, 
@@ -12867,7 +12867,7 @@ public struct SageMaker: AWSService {
     /// Lists the trials in your account. Specify an experiment name to limit the list to the trials that are part of that experiment. Specify a trial component name to limit the list to the trials that associated with that trial component. The list can be filtered to show only trials that were created in a specific time range. The list can be sorted by trial name or creation time.
     @Sendable
     @inlinable
-    public func listTrials(_ input: ListTrialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrialsResponse {
+    public func listTrials(_ input: ListTrialsRequest, logger: Logger = .current) async throws -> ListTrialsResponse {
         try await self.client.execute(
             operation: "ListTrials", 
             path: "/", 
@@ -12899,7 +12899,7 @@ public struct SageMaker: AWSService {
         sortBy: SortTrialsBy? = nil,
         sortOrder: SortOrder? = nil,
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrialsResponse {
         let input = ListTrialsRequest(
             createdAfter: createdAfter, 
@@ -12917,7 +12917,7 @@ public struct SageMaker: AWSService {
     /// Lists all UltraServers that are part of a specified reserved capacity.
     @Sendable
     @inlinable
-    public func listUltraServersByReservedCapacity(_ input: ListUltraServersByReservedCapacityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUltraServersByReservedCapacityResponse {
+    public func listUltraServersByReservedCapacity(_ input: ListUltraServersByReservedCapacityRequest, logger: Logger = .current) async throws -> ListUltraServersByReservedCapacityResponse {
         try await self.client.execute(
             operation: "ListUltraServersByReservedCapacity", 
             path: "/", 
@@ -12939,7 +12939,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reservedCapacityArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUltraServersByReservedCapacityResponse {
         let input = ListUltraServersByReservedCapacityRequest(
             maxResults: maxResults, 
@@ -12952,7 +12952,7 @@ public struct SageMaker: AWSService {
     /// Lists user profiles.
     @Sendable
     @inlinable
-    public func listUserProfiles(_ input: ListUserProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserProfilesResponse {
+    public func listUserProfiles(_ input: ListUserProfilesRequest, logger: Logger = .current) async throws -> ListUserProfilesResponse {
         try await self.client.execute(
             operation: "ListUserProfiles", 
             path: "/", 
@@ -12980,7 +12980,7 @@ public struct SageMaker: AWSService {
         sortBy: UserProfileSortKey? = nil,
         sortOrder: SortOrder? = nil,
         userProfileNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserProfilesResponse {
         let input = ListUserProfilesRequest(
             domainIdEquals: domainIdEquals, 
@@ -12996,7 +12996,7 @@ public struct SageMaker: AWSService {
     /// Use this operation to list all private and vendor workforces in an Amazon Web Services Region. Note that you can only have one private workforce per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listWorkforces(_ input: ListWorkforcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkforcesResponse {
+    public func listWorkforces(_ input: ListWorkforcesRequest, logger: Logger = .current) async throws -> ListWorkforcesResponse {
         try await self.client.execute(
             operation: "ListWorkforces", 
             path: "/", 
@@ -13022,7 +13022,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ListWorkforcesSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkforcesResponse {
         let input = ListWorkforcesRequest(
             maxResults: maxResults, 
@@ -13037,7 +13037,7 @@ public struct SageMaker: AWSService {
     /// Gets a list of private work teams that you have defined in a region. The list may be empty if no work team satisfies the filter specified in the NameContains parameter.
     @Sendable
     @inlinable
-    public func listWorkteams(_ input: ListWorkteamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkteamsResponse {
+    public func listWorkteams(_ input: ListWorkteamsRequest, logger: Logger = .current) async throws -> ListWorkteamsResponse {
         try await self.client.execute(
             operation: "ListWorkteams", 
             path: "/", 
@@ -13063,7 +13063,7 @@ public struct SageMaker: AWSService {
         nextToken: String? = nil,
         sortBy: ListWorkteamsSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkteamsResponse {
         let input = ListWorkteamsRequest(
             maxResults: maxResults, 
@@ -13078,7 +13078,7 @@ public struct SageMaker: AWSService {
     /// Adds a resouce policy to control access to a model group. For information about resoure policies, see Identity-based policies and resource-based policies in the Amazon Web Services Identity and Access Management User Guide..
     @Sendable
     @inlinable
-    public func putModelPackageGroupPolicy(_ input: PutModelPackageGroupPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutModelPackageGroupPolicyOutput {
+    public func putModelPackageGroupPolicy(_ input: PutModelPackageGroupPolicyInput, logger: Logger = .current) async throws -> PutModelPackageGroupPolicyOutput {
         try await self.client.execute(
             operation: "PutModelPackageGroupPolicy", 
             path: "/", 
@@ -13098,7 +13098,7 @@ public struct SageMaker: AWSService {
     public func putModelPackageGroupPolicy(
         modelPackageGroupName: String? = nil,
         resourcePolicy: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutModelPackageGroupPolicyOutput {
         let input = PutModelPackageGroupPolicyInput(
             modelPackageGroupName: modelPackageGroupName, 
@@ -13110,7 +13110,7 @@ public struct SageMaker: AWSService {
     /// Use this action to inspect your lineage and discover relationships between entities. For more information, see  Querying Lineage Entities in the Amazon SageMaker Developer Guide.
     @Sendable
     @inlinable
-    public func queryLineage(_ input: QueryLineageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryLineageResponse {
+    public func queryLineage(_ input: QueryLineageRequest, logger: Logger = .current) async throws -> QueryLineageResponse {
         try await self.client.execute(
             operation: "QueryLineage", 
             path: "/", 
@@ -13140,7 +13140,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryLineageResponse {
         let input = QueryLineageRequest(
             direction: direction, 
@@ -13157,7 +13157,7 @@ public struct SageMaker: AWSService {
     /// Register devices.
     @Sendable
     @inlinable
-    public func registerDevices(_ input: RegisterDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerDevices(_ input: RegisterDevicesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterDevices", 
             path: "/", 
@@ -13179,7 +13179,7 @@ public struct SageMaker: AWSService {
         deviceFleetName: String? = nil,
         devices: [Device]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterDevicesRequest(
             deviceFleetName: deviceFleetName, 
@@ -13192,7 +13192,7 @@ public struct SageMaker: AWSService {
     /// Renders the UI template so that you can preview the worker's experience.
     @Sendable
     @inlinable
-    public func renderUiTemplate(_ input: RenderUiTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RenderUiTemplateResponse {
+    public func renderUiTemplate(_ input: RenderUiTemplateRequest, logger: Logger = .current) async throws -> RenderUiTemplateResponse {
         try await self.client.execute(
             operation: "RenderUiTemplate", 
             path: "/", 
@@ -13216,7 +13216,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         task: RenderableTask? = nil,
         uiTemplate: UiTemplate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RenderUiTemplateResponse {
         let input = RenderUiTemplateRequest(
             humanTaskUiArn: humanTaskUiArn, 
@@ -13230,7 +13230,7 @@ public struct SageMaker: AWSService {
     /// Retry the execution of the pipeline.
     @Sendable
     @inlinable
-    public func retryPipelineExecution(_ input: RetryPipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryPipelineExecutionResponse {
+    public func retryPipelineExecution(_ input: RetryPipelineExecutionRequest, logger: Logger = .current) async throws -> RetryPipelineExecutionResponse {
         try await self.client.execute(
             operation: "RetryPipelineExecution", 
             path: "/", 
@@ -13252,7 +13252,7 @@ public struct SageMaker: AWSService {
         clientRequestToken: String? = nil,
         parallelismConfiguration: ParallelismConfiguration? = nil,
         pipelineExecutionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryPipelineExecutionResponse {
         let input = RetryPipelineExecutionRequest(
             clientRequestToken: clientRequestToken, 
@@ -13265,7 +13265,7 @@ public struct SageMaker: AWSService {
     /// Finds SageMaker resources that match a search query. Matching resources are returned as a list of SearchRecord objects in the response. You can sort the search results by any resource property in a ascending or descending order. You can query against the following value types: numeric, text, Boolean, and timestamp.  The Search API may provide access to otherwise restricted data. See Amazon SageMaker API Permissions: Actions, Permissions, and Resources Reference for more information.
     @Sendable
     @inlinable
-    public func search(_ input: SearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchResponse {
+    public func search(_ input: SearchRequest, logger: Logger = .current) async throws -> SearchResponse {
         try await self.client.execute(
             operation: "Search", 
             path: "/", 
@@ -13297,7 +13297,7 @@ public struct SageMaker: AWSService {
         sortBy: String? = nil,
         sortOrder: SearchSortOrder? = nil,
         visibilityConditions: [VisibilityConditions]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchResponse {
         let input = SearchRequest(
             crossAccountFilterOption: crossAccountFilterOption, 
@@ -13315,7 +13315,7 @@ public struct SageMaker: AWSService {
     /// Searches for available training plan offerings based on specified criteria.    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration).    And then, they create a plan that best matches their needs using the ID of the plan offering they want to use.    For more information about how to reserve GPU capacity for your SageMaker training jobs or SageMaker HyperPod clusters using Amazon SageMaker Training Plan , see  CreateTrainingPlan .
     @Sendable
     @inlinable
-    public func searchTrainingPlanOfferings(_ input: SearchTrainingPlanOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTrainingPlanOfferingsResponse {
+    public func searchTrainingPlanOfferings(_ input: SearchTrainingPlanOfferingsRequest, logger: Logger = .current) async throws -> SearchTrainingPlanOfferingsResponse {
         try await self.client.execute(
             operation: "SearchTrainingPlanOfferings", 
             path: "/", 
@@ -13349,7 +13349,7 @@ public struct SageMaker: AWSService {
         trainingPlanArn: String? = nil,
         ultraServerCount: Int? = nil,
         ultraServerType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTrainingPlanOfferingsResponse {
         let input = SearchTrainingPlanOfferingsRequest(
             durationHours: durationHours, 
@@ -13368,7 +13368,7 @@ public struct SageMaker: AWSService {
     /// Notifies the pipeline that the execution of a callback step failed, along with a message describing why. When a callback step is run, the pipeline generates a callback token and includes the token in a message sent to Amazon Simple Queue Service (Amazon SQS).
     @Sendable
     @inlinable
-    public func sendPipelineExecutionStepFailure(_ input: SendPipelineExecutionStepFailureRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendPipelineExecutionStepFailureResponse {
+    public func sendPipelineExecutionStepFailure(_ input: SendPipelineExecutionStepFailureRequest, logger: Logger = .current) async throws -> SendPipelineExecutionStepFailureResponse {
         try await self.client.execute(
             operation: "SendPipelineExecutionStepFailure", 
             path: "/", 
@@ -13390,7 +13390,7 @@ public struct SageMaker: AWSService {
         callbackToken: String? = nil,
         clientRequestToken: String? = SendPipelineExecutionStepFailureRequest.idempotencyToken(),
         failureReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendPipelineExecutionStepFailureResponse {
         let input = SendPipelineExecutionStepFailureRequest(
             callbackToken: callbackToken, 
@@ -13403,7 +13403,7 @@ public struct SageMaker: AWSService {
     /// Notifies the pipeline that the execution of a callback step succeeded and provides a list of the step's output parameters. When a callback step is run, the pipeline generates a callback token and includes the token in a message sent to Amazon Simple Queue Service (Amazon SQS).
     @Sendable
     @inlinable
-    public func sendPipelineExecutionStepSuccess(_ input: SendPipelineExecutionStepSuccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendPipelineExecutionStepSuccessResponse {
+    public func sendPipelineExecutionStepSuccess(_ input: SendPipelineExecutionStepSuccessRequest, logger: Logger = .current) async throws -> SendPipelineExecutionStepSuccessResponse {
         try await self.client.execute(
             operation: "SendPipelineExecutionStepSuccess", 
             path: "/", 
@@ -13425,7 +13425,7 @@ public struct SageMaker: AWSService {
         callbackToken: String? = nil,
         clientRequestToken: String? = SendPipelineExecutionStepSuccessRequest.idempotencyToken(),
         outputParameters: [OutputParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendPipelineExecutionStepSuccessResponse {
         let input = SendPipelineExecutionStepSuccessRequest(
             callbackToken: callbackToken, 
@@ -13438,7 +13438,7 @@ public struct SageMaker: AWSService {
     /// Start deep health checks for a SageMaker HyperPod cluster. You can use DescribeClusterNode API to track progress of the deep health checks. The unhealthy nodes will be automatically rebooted or replaced. Please see  Resilience-related Kubernetes labels by SageMaker HyperPod for details.
     @Sendable
     @inlinable
-    public func startClusterHealthCheck(_ input: StartClusterHealthCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartClusterHealthCheckResponse {
+    public func startClusterHealthCheck(_ input: StartClusterHealthCheckRequest, logger: Logger = .current) async throws -> StartClusterHealthCheckResponse {
         try await self.client.execute(
             operation: "StartClusterHealthCheck", 
             path: "/", 
@@ -13458,7 +13458,7 @@ public struct SageMaker: AWSService {
     public func startClusterHealthCheck(
         clusterName: String,
         deepHealthCheckConfigurations: [InstanceGroupHealthCheckConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartClusterHealthCheckResponse {
         let input = StartClusterHealthCheckRequest(
             clusterName: clusterName, 
@@ -13470,7 +13470,7 @@ public struct SageMaker: AWSService {
     /// Starts a stage in an edge deployment plan.
     @Sendable
     @inlinable
-    public func startEdgeDeploymentStage(_ input: StartEdgeDeploymentStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startEdgeDeploymentStage(_ input: StartEdgeDeploymentStageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartEdgeDeploymentStage", 
             path: "/", 
@@ -13490,7 +13490,7 @@ public struct SageMaker: AWSService {
     public func startEdgeDeploymentStage(
         edgeDeploymentPlanName: String? = nil,
         stageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartEdgeDeploymentStageRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -13502,7 +13502,7 @@ public struct SageMaker: AWSService {
     /// Starts an inference experiment.
     @Sendable
     @inlinable
-    public func startInferenceExperiment(_ input: StartInferenceExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInferenceExperimentResponse {
+    public func startInferenceExperiment(_ input: StartInferenceExperimentRequest, logger: Logger = .current) async throws -> StartInferenceExperimentResponse {
         try await self.client.execute(
             operation: "StartInferenceExperiment", 
             path: "/", 
@@ -13520,7 +13520,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func startInferenceExperiment(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInferenceExperimentResponse {
         let input = StartInferenceExperimentRequest(
             name: name
@@ -13531,7 +13531,7 @@ public struct SageMaker: AWSService {
     /// Programmatically start an MLflow Tracking Server.
     @Sendable
     @inlinable
-    public func startMlflowTrackingServer(_ input: StartMlflowTrackingServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMlflowTrackingServerResponse {
+    public func startMlflowTrackingServer(_ input: StartMlflowTrackingServerRequest, logger: Logger = .current) async throws -> StartMlflowTrackingServerResponse {
         try await self.client.execute(
             operation: "StartMlflowTrackingServer", 
             path: "/", 
@@ -13549,7 +13549,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func startMlflowTrackingServer(
         trackingServerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMlflowTrackingServerResponse {
         let input = StartMlflowTrackingServerRequest(
             trackingServerName: trackingServerName
@@ -13560,7 +13560,7 @@ public struct SageMaker: AWSService {
     /// Starts a previously stopped monitoring schedule.  By default, when you successfully create a new schedule, the status of a monitoring schedule is scheduled.
     @Sendable
     @inlinable
-    public func startMonitoringSchedule(_ input: StartMonitoringScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startMonitoringSchedule(_ input: StartMonitoringScheduleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartMonitoringSchedule", 
             path: "/", 
@@ -13578,7 +13578,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func startMonitoringSchedule(
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartMonitoringScheduleRequest(
             monitoringScheduleName: monitoringScheduleName
@@ -13589,7 +13589,7 @@ public struct SageMaker: AWSService {
     /// Launches an ML compute instance with the latest version of the libraries and attaches your ML storage volume. After configuring the notebook instance, SageMaker AI sets the notebook instance status to InService. A notebook instance's status must be InService before you can connect to your Jupyter notebook.
     @Sendable
     @inlinable
-    public func startNotebookInstance(_ input: StartNotebookInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startNotebookInstance(_ input: StartNotebookInstanceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartNotebookInstance", 
             path: "/", 
@@ -13607,7 +13607,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func startNotebookInstance(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -13618,7 +13618,7 @@ public struct SageMaker: AWSService {
     /// Starts a pipeline execution.
     @Sendable
     @inlinable
-    public func startPipelineExecution(_ input: StartPipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPipelineExecutionResponse {
+    public func startPipelineExecution(_ input: StartPipelineExecutionRequest, logger: Logger = .current) async throws -> StartPipelineExecutionResponse {
         try await self.client.execute(
             operation: "StartPipelineExecution", 
             path: "/", 
@@ -13652,7 +13652,7 @@ public struct SageMaker: AWSService {
         pipelineParameters: [Parameter]? = nil,
         pipelineVersionId: Int64? = nil,
         selectiveExecutionConfig: SelectiveExecutionConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPipelineExecutionResponse {
         let input = StartPipelineExecutionRequest(
             clientRequestToken: clientRequestToken, 
@@ -13671,7 +13671,7 @@ public struct SageMaker: AWSService {
     /// Initiates a remote connection session between a local integrated development environments (IDEs) and a remote SageMaker space.
     @Sendable
     @inlinable
-    public func startSession(_ input: StartSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSessionResponse {
+    public func startSession(_ input: StartSessionRequest, logger: Logger = .current) async throws -> StartSessionResponse {
         try await self.client.execute(
             operation: "StartSession", 
             path: "/", 
@@ -13689,7 +13689,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func startSession(
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSessionResponse {
         let input = StartSessionRequest(
             resourceIdentifier: resourceIdentifier
@@ -13700,7 +13700,7 @@ public struct SageMaker: AWSService {
     /// Stops a running AI benchmark job.
     @Sendable
     @inlinable
-    public func stopAIBenchmarkJob(_ input: StopAIBenchmarkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAIBenchmarkJobResponse {
+    public func stopAIBenchmarkJob(_ input: StopAIBenchmarkJobRequest, logger: Logger = .current) async throws -> StopAIBenchmarkJobResponse {
         try await self.client.execute(
             operation: "StopAIBenchmarkJob", 
             path: "/", 
@@ -13718,7 +13718,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopAIBenchmarkJob(
         aiBenchmarkJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAIBenchmarkJobResponse {
         let input = StopAIBenchmarkJobRequest(
             aiBenchmarkJobName: aiBenchmarkJobName
@@ -13729,7 +13729,7 @@ public struct SageMaker: AWSService {
     /// Stops a running AI recommendation job.
     @Sendable
     @inlinable
-    public func stopAIRecommendationJob(_ input: StopAIRecommendationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAIRecommendationJobResponse {
+    public func stopAIRecommendationJob(_ input: StopAIRecommendationJobRequest, logger: Logger = .current) async throws -> StopAIRecommendationJobResponse {
         try await self.client.execute(
             operation: "StopAIRecommendationJob", 
             path: "/", 
@@ -13747,7 +13747,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopAIRecommendationJob(
         aiRecommendationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAIRecommendationJobResponse {
         let input = StopAIRecommendationJobRequest(
             aiRecommendationJobName: aiRecommendationJobName
@@ -13758,7 +13758,7 @@ public struct SageMaker: AWSService {
     /// A method for forcing a running job to shut down.
     @Sendable
     @inlinable
-    public func stopAutoMLJob(_ input: StopAutoMLJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopAutoMLJob(_ input: StopAutoMLJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopAutoMLJob", 
             path: "/", 
@@ -13776,7 +13776,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopAutoMLJob(
         autoMLJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopAutoMLJobRequest(
             autoMLJobName: autoMLJobName
@@ -13787,7 +13787,7 @@ public struct SageMaker: AWSService {
     /// Stops a model compilation job.  To stop a job, Amazon SageMaker AI sends the algorithm the SIGTERM signal. This gracefully shuts the job down. If the job hasn't stopped, it sends the SIGKILL signal. When it receives a StopCompilationJob request, Amazon SageMaker AI changes the CompilationJobStatus of the job to Stopping. After Amazon SageMaker stops the job, it sets the CompilationJobStatus to Stopped.
     @Sendable
     @inlinable
-    public func stopCompilationJob(_ input: StopCompilationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopCompilationJob(_ input: StopCompilationJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopCompilationJob", 
             path: "/", 
@@ -13805,7 +13805,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopCompilationJob(
         compilationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopCompilationJobRequest(
             compilationJobName: compilationJobName
@@ -13816,7 +13816,7 @@ public struct SageMaker: AWSService {
     /// Stops a stage in an edge deployment plan.
     @Sendable
     @inlinable
-    public func stopEdgeDeploymentStage(_ input: StopEdgeDeploymentStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopEdgeDeploymentStage(_ input: StopEdgeDeploymentStageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopEdgeDeploymentStage", 
             path: "/", 
@@ -13836,7 +13836,7 @@ public struct SageMaker: AWSService {
     public func stopEdgeDeploymentStage(
         edgeDeploymentPlanName: String? = nil,
         stageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopEdgeDeploymentStageRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -13848,7 +13848,7 @@ public struct SageMaker: AWSService {
     /// Request to stop an edge packaging job.
     @Sendable
     @inlinable
-    public func stopEdgePackagingJob(_ input: StopEdgePackagingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopEdgePackagingJob(_ input: StopEdgePackagingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopEdgePackagingJob", 
             path: "/", 
@@ -13866,7 +13866,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopEdgePackagingJob(
         edgePackagingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopEdgePackagingJobRequest(
             edgePackagingJobName: edgePackagingJobName
@@ -13877,7 +13877,7 @@ public struct SageMaker: AWSService {
     /// Stops a running hyperparameter tuning job and all running training jobs that the tuning job launched. All model artifacts output from the training jobs are stored in Amazon Simple Storage Service (Amazon S3). All data that the training jobs write to Amazon CloudWatch Logs are still available in CloudWatch. After the tuning job moves to the Stopped state, it releases all reserved resources for the tuning job.
     @Sendable
     @inlinable
-    public func stopHyperParameterTuningJob(_ input: StopHyperParameterTuningJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopHyperParameterTuningJob(_ input: StopHyperParameterTuningJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopHyperParameterTuningJob", 
             path: "/", 
@@ -13895,7 +13895,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopHyperParameterTuningJob(
         hyperParameterTuningJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopHyperParameterTuningJobRequest(
             hyperParameterTuningJobName: hyperParameterTuningJobName
@@ -13906,7 +13906,7 @@ public struct SageMaker: AWSService {
     /// Stops an inference experiment.
     @Sendable
     @inlinable
-    public func stopInferenceExperiment(_ input: StopInferenceExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopInferenceExperimentResponse {
+    public func stopInferenceExperiment(_ input: StopInferenceExperimentRequest, logger: Logger = .current) async throws -> StopInferenceExperimentResponse {
         try await self.client.execute(
             operation: "StopInferenceExperiment", 
             path: "/", 
@@ -13932,7 +13932,7 @@ public struct SageMaker: AWSService {
         modelVariantActions: [String: ModelVariantAction]? = nil,
         name: String? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopInferenceExperimentResponse {
         let input = StopInferenceExperimentRequest(
             desiredModelVariants: desiredModelVariants, 
@@ -13947,7 +13947,7 @@ public struct SageMaker: AWSService {
     /// Stops an Inference Recommender job.
     @Sendable
     @inlinable
-    public func stopInferenceRecommendationsJob(_ input: StopInferenceRecommendationsJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopInferenceRecommendationsJob(_ input: StopInferenceRecommendationsJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopInferenceRecommendationsJob", 
             path: "/", 
@@ -13965,7 +13965,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopInferenceRecommendationsJob(
         jobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopInferenceRecommendationsJobRequest(
             jobName: jobName
@@ -13976,7 +13976,7 @@ public struct SageMaker: AWSService {
     /// Stops a running job. When you call StopJob, Amazon SageMaker sets the job status to Stopping. After the job stops, the status changes to Stopped. Partial results may be available in the output location if the job was in progress. To delete a stopped job, call DeleteJob. The following operations are related to StopJob:    CreateJob     DescribeJob     DeleteJob
     @Sendable
     @inlinable
-    public func stopJob(_ input: StopJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopJobResponse {
+    public func stopJob(_ input: StopJobRequest, logger: Logger = .current) async throws -> StopJobResponse {
         try await self.client.execute(
             operation: "StopJob", 
             path: "/", 
@@ -13996,7 +13996,7 @@ public struct SageMaker: AWSService {
     public func stopJob(
         jobCategory: JobCategory? = nil,
         jobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopJobResponse {
         let input = StopJobRequest(
             jobCategory: jobCategory, 
@@ -14008,7 +14008,7 @@ public struct SageMaker: AWSService {
     /// Stops a running labeling job. A job that is stopped cannot be restarted. Any results obtained before the job is stopped are placed in the Amazon S3 output bucket.
     @Sendable
     @inlinable
-    public func stopLabelingJob(_ input: StopLabelingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopLabelingJob(_ input: StopLabelingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopLabelingJob", 
             path: "/", 
@@ -14026,7 +14026,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopLabelingJob(
         labelingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopLabelingJobRequest(
             labelingJobName: labelingJobName
@@ -14037,7 +14037,7 @@ public struct SageMaker: AWSService {
     /// Programmatically stop an MLflow Tracking Server.
     @Sendable
     @inlinable
-    public func stopMlflowTrackingServer(_ input: StopMlflowTrackingServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopMlflowTrackingServerResponse {
+    public func stopMlflowTrackingServer(_ input: StopMlflowTrackingServerRequest, logger: Logger = .current) async throws -> StopMlflowTrackingServerResponse {
         try await self.client.execute(
             operation: "StopMlflowTrackingServer", 
             path: "/", 
@@ -14055,7 +14055,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopMlflowTrackingServer(
         trackingServerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopMlflowTrackingServerResponse {
         let input = StopMlflowTrackingServerRequest(
             trackingServerName: trackingServerName
@@ -14066,7 +14066,7 @@ public struct SageMaker: AWSService {
     /// Stops a previously started monitoring schedule.
     @Sendable
     @inlinable
-    public func stopMonitoringSchedule(_ input: StopMonitoringScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopMonitoringSchedule(_ input: StopMonitoringScheduleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopMonitoringSchedule", 
             path: "/", 
@@ -14084,7 +14084,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopMonitoringSchedule(
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopMonitoringScheduleRequest(
             monitoringScheduleName: monitoringScheduleName
@@ -14095,7 +14095,7 @@ public struct SageMaker: AWSService {
     /// Terminates the ML compute instance. Before terminating the instance, SageMaker AI disconnects the ML storage volume from it. SageMaker AI preserves the ML storage volume. SageMaker AI stops charging you for the ML compute instance when you call StopNotebookInstance. To access data on the ML storage volume for a notebook instance that has been terminated, call the StartNotebookInstance API. StartNotebookInstance launches another ML compute instance, configures it, and attaches the preserved ML storage volume so you can continue your work.
     @Sendable
     @inlinable
-    public func stopNotebookInstance(_ input: StopNotebookInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopNotebookInstance(_ input: StopNotebookInstanceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopNotebookInstance", 
             path: "/", 
@@ -14113,7 +14113,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopNotebookInstance(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -14124,7 +14124,7 @@ public struct SageMaker: AWSService {
     /// Ends a running inference optimization job.
     @Sendable
     @inlinable
-    public func stopOptimizationJob(_ input: StopOptimizationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopOptimizationJob(_ input: StopOptimizationJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopOptimizationJob", 
             path: "/", 
@@ -14142,7 +14142,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopOptimizationJob(
         optimizationJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopOptimizationJobRequest(
             optimizationJobName: optimizationJobName
@@ -14153,7 +14153,7 @@ public struct SageMaker: AWSService {
     /// Stops a pipeline execution.  Callback Step  A pipeline execution won't stop while a callback step is running. When you call StopPipelineExecution on a pipeline execution with a running callback step, SageMaker Pipelines sends an additional Amazon SQS message to the specified SQS queue. The body of the SQS message contains a "Status" field which is set to "Stopping". You should add logic to your Amazon SQS message consumer to take any needed action (for example, resource cleanup) upon receipt of the message followed by a call to SendPipelineExecutionStepSuccess or SendPipelineExecutionStepFailure. Only when SageMaker Pipelines receives one of these calls will it stop the pipeline execution.  Lambda Step  A pipeline execution can't be stopped while a lambda step is running because the Lambda function invoked by the lambda step can't be stopped. If you attempt to stop the execution while the Lambda function is running, the pipeline waits for the Lambda function to finish or until the timeout is hit, whichever occurs first, and then stops. If the Lambda function finishes, the pipeline execution status is Stopped. If the timeout is hit the pipeline execution status is Failed.
     @Sendable
     @inlinable
-    public func stopPipelineExecution(_ input: StopPipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPipelineExecutionResponse {
+    public func stopPipelineExecution(_ input: StopPipelineExecutionRequest, logger: Logger = .current) async throws -> StopPipelineExecutionResponse {
         try await self.client.execute(
             operation: "StopPipelineExecution", 
             path: "/", 
@@ -14173,7 +14173,7 @@ public struct SageMaker: AWSService {
     public func stopPipelineExecution(
         clientRequestToken: String? = nil,
         pipelineExecutionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPipelineExecutionResponse {
         let input = StopPipelineExecutionRequest(
             clientRequestToken: clientRequestToken, 
@@ -14185,7 +14185,7 @@ public struct SageMaker: AWSService {
     /// Stops a processing job.
     @Sendable
     @inlinable
-    public func stopProcessingJob(_ input: StopProcessingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopProcessingJob(_ input: StopProcessingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopProcessingJob", 
             path: "/", 
@@ -14203,7 +14203,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopProcessingJob(
         processingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopProcessingJobRequest(
             processingJobName: processingJobName
@@ -14214,7 +14214,7 @@ public struct SageMaker: AWSService {
     /// Stops a training job. To stop a job, SageMaker sends the algorithm the SIGTERM signal, which delays job termination for 120 seconds. Algorithms might use this 120-second window to save the model artifacts, so the results of the training is not lost.  When it receives a StopTrainingJob request, SageMaker changes the status of the job to Stopping. After SageMaker stops the job, it sets the status to Stopped.
     @Sendable
     @inlinable
-    public func stopTrainingJob(_ input: StopTrainingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopTrainingJob(_ input: StopTrainingJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopTrainingJob", 
             path: "/", 
@@ -14232,7 +14232,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopTrainingJob(
         trainingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopTrainingJobRequest(
             trainingJobName: trainingJobName
@@ -14243,7 +14243,7 @@ public struct SageMaker: AWSService {
     /// Stops a batch transform job. When Amazon SageMaker receives a StopTransformJob request, the status of the job changes to Stopping. After Amazon SageMaker stops the job, the status is set to Stopped. When you stop a batch transform job before it is completed, Amazon SageMaker doesn't store the job's output in Amazon S3.
     @Sendable
     @inlinable
-    public func stopTransformJob(_ input: StopTransformJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopTransformJob(_ input: StopTransformJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopTransformJob", 
             path: "/", 
@@ -14261,7 +14261,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func stopTransformJob(
         transformJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopTransformJobRequest(
             transformJobName: transformJobName
@@ -14272,7 +14272,7 @@ public struct SageMaker: AWSService {
     /// Updates an action.
     @Sendable
     @inlinable
-    public func updateAction(_ input: UpdateActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionResponse {
+    public func updateAction(_ input: UpdateActionRequest, logger: Logger = .current) async throws -> UpdateActionResponse {
         try await self.client.execute(
             operation: "UpdateAction", 
             path: "/", 
@@ -14298,7 +14298,7 @@ public struct SageMaker: AWSService {
         properties: [String: String]? = nil,
         propertiesToRemove: [String]? = nil,
         status: ActionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionResponse {
         let input = UpdateActionRequest(
             actionName: actionName, 
@@ -14313,7 +14313,7 @@ public struct SageMaker: AWSService {
     /// Updates the properties of an AppImageConfig.
     @Sendable
     @inlinable
-    public func updateAppImageConfig(_ input: UpdateAppImageConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppImageConfigResponse {
+    public func updateAppImageConfig(_ input: UpdateAppImageConfigRequest, logger: Logger = .current) async throws -> UpdateAppImageConfigResponse {
         try await self.client.execute(
             operation: "UpdateAppImageConfig", 
             path: "/", 
@@ -14337,7 +14337,7 @@ public struct SageMaker: AWSService {
         codeEditorAppImageConfig: CodeEditorAppImageConfig? = nil,
         jupyterLabAppImageConfig: JupyterLabAppImageConfig? = nil,
         kernelGatewayImageConfig: KernelGatewayImageConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppImageConfigResponse {
         let input = UpdateAppImageConfigRequest(
             appImageConfigName: appImageConfigName, 
@@ -14351,7 +14351,7 @@ public struct SageMaker: AWSService {
     /// Updates an artifact.
     @Sendable
     @inlinable
-    public func updateArtifact(_ input: UpdateArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateArtifactResponse {
+    public func updateArtifact(_ input: UpdateArtifactRequest, logger: Logger = .current) async throws -> UpdateArtifactResponse {
         try await self.client.execute(
             operation: "UpdateArtifact", 
             path: "/", 
@@ -14375,7 +14375,7 @@ public struct SageMaker: AWSService {
         artifactName: String? = nil,
         properties: [String: String]? = nil,
         propertiesToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateArtifactResponse {
         let input = UpdateArtifactRequest(
             artifactArn: artifactArn, 
@@ -14389,7 +14389,7 @@ public struct SageMaker: AWSService {
     /// Updates a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResponse {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResponse {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/", 
@@ -14427,7 +14427,7 @@ public struct SageMaker: AWSService {
         restrictedInstanceGroups: [ClusterRestrictedInstanceGroupSpecification]? = nil,
         restrictedInstanceGroupsConfig: ClusterRestrictedInstanceGroupsConfig? = nil,
         tieredStorageConfig: ClusterTieredStorageConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResponse {
         let input = UpdateClusterRequest(
             autoScaling: autoScaling, 
@@ -14448,7 +14448,7 @@ public struct SageMaker: AWSService {
     /// Update the cluster policy configuration.
     @Sendable
     @inlinable
-    public func updateClusterSchedulerConfig(_ input: UpdateClusterSchedulerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterSchedulerConfigResponse {
+    public func updateClusterSchedulerConfig(_ input: UpdateClusterSchedulerConfigRequest, logger: Logger = .current) async throws -> UpdateClusterSchedulerConfigResponse {
         try await self.client.execute(
             operation: "UpdateClusterSchedulerConfig", 
             path: "/", 
@@ -14472,7 +14472,7 @@ public struct SageMaker: AWSService {
         description: String? = nil,
         schedulerConfig: SchedulerConfig? = nil,
         targetVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterSchedulerConfigResponse {
         let input = UpdateClusterSchedulerConfigRequest(
             clusterSchedulerConfigId: clusterSchedulerConfigId, 
@@ -14486,7 +14486,7 @@ public struct SageMaker: AWSService {
     /// Updates the platform software of a SageMaker HyperPod cluster for security patching. To learn how to use this API, see Update the SageMaker HyperPod platform software of a cluster.  The UpgradeClusterSoftware API call may impact your SageMaker HyperPod cluster uptime and availability. Plan accordingly to mitigate potential disruptions to your workloads.
     @Sendable
     @inlinable
-    public func updateClusterSoftware(_ input: UpdateClusterSoftwareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterSoftwareResponse {
+    public func updateClusterSoftware(_ input: UpdateClusterSoftwareRequest, logger: Logger = .current) async throws -> UpdateClusterSoftwareResponse {
         try await self.client.execute(
             operation: "UpdateClusterSoftware", 
             path: "/", 
@@ -14510,7 +14510,7 @@ public struct SageMaker: AWSService {
         deploymentConfig: DeploymentConfiguration? = nil,
         imageId: String? = nil,
         instanceGroups: [UpdateClusterSoftwareInstanceGroupSpecification]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterSoftwareResponse {
         let input = UpdateClusterSoftwareRequest(
             clusterName: clusterName, 
@@ -14524,7 +14524,7 @@ public struct SageMaker: AWSService {
     /// Updates the specified Git repository with the specified values.
     @Sendable
     @inlinable
-    public func updateCodeRepository(_ input: UpdateCodeRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCodeRepositoryOutput {
+    public func updateCodeRepository(_ input: UpdateCodeRepositoryInput, logger: Logger = .current) async throws -> UpdateCodeRepositoryOutput {
         try await self.client.execute(
             operation: "UpdateCodeRepository", 
             path: "/", 
@@ -14544,7 +14544,7 @@ public struct SageMaker: AWSService {
     public func updateCodeRepository(
         codeRepositoryName: String? = nil,
         gitConfig: GitConfigForUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCodeRepositoryOutput {
         let input = UpdateCodeRepositoryInput(
             codeRepositoryName: codeRepositoryName, 
@@ -14556,7 +14556,7 @@ public struct SageMaker: AWSService {
     /// Update the compute allocation definition.
     @Sendable
     @inlinable
-    public func updateComputeQuota(_ input: UpdateComputeQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComputeQuotaResponse {
+    public func updateComputeQuota(_ input: UpdateComputeQuotaRequest, logger: Logger = .current) async throws -> UpdateComputeQuotaResponse {
         try await self.client.execute(
             operation: "UpdateComputeQuota", 
             path: "/", 
@@ -14584,7 +14584,7 @@ public struct SageMaker: AWSService {
         computeQuotaTarget: ComputeQuotaTarget? = nil,
         description: String? = nil,
         targetVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComputeQuotaResponse {
         let input = UpdateComputeQuotaRequest(
             activationState: activationState, 
@@ -14600,7 +14600,7 @@ public struct SageMaker: AWSService {
     /// Updates a context.
     @Sendable
     @inlinable
-    public func updateContext(_ input: UpdateContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContextResponse {
+    public func updateContext(_ input: UpdateContextRequest, logger: Logger = .current) async throws -> UpdateContextResponse {
         try await self.client.execute(
             operation: "UpdateContext", 
             path: "/", 
@@ -14624,7 +14624,7 @@ public struct SageMaker: AWSService {
         description: String? = nil,
         properties: [String: String]? = nil,
         propertiesToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContextResponse {
         let input = UpdateContextRequest(
             contextName: contextName, 
@@ -14638,7 +14638,7 @@ public struct SageMaker: AWSService {
     /// Updates a fleet of devices.
     @Sendable
     @inlinable
-    public func updateDeviceFleet(_ input: UpdateDeviceFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDeviceFleet(_ input: UpdateDeviceFleetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDeviceFleet", 
             path: "/", 
@@ -14664,7 +14664,7 @@ public struct SageMaker: AWSService {
         enableIotRoleAlias: Bool? = nil,
         outputConfig: EdgeOutputConfig? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDeviceFleetRequest(
             description: description, 
@@ -14679,7 +14679,7 @@ public struct SageMaker: AWSService {
     /// Updates one or more devices in a fleet.
     @Sendable
     @inlinable
-    public func updateDevices(_ input: UpdateDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDevices(_ input: UpdateDevicesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDevices", 
             path: "/", 
@@ -14699,7 +14699,7 @@ public struct SageMaker: AWSService {
     public func updateDevices(
         deviceFleetName: String? = nil,
         devices: [Device]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDevicesRequest(
             deviceFleetName: deviceFleetName, 
@@ -14711,7 +14711,7 @@ public struct SageMaker: AWSService {
     /// Updates the default settings for new user profiles in the domain.
     @Sendable
     @inlinable
-    public func updateDomain(_ input: UpdateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainResponse {
+    public func updateDomain(_ input: UpdateDomainRequest, logger: Logger = .current) async throws -> UpdateDomainResponse {
         try await self.client.execute(
             operation: "UpdateDomain", 
             path: "/", 
@@ -14747,7 +14747,7 @@ public struct SageMaker: AWSService {
         subnetIds: [String]? = nil,
         tagPropagation: TagPropagation? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainResponse {
         let input = UpdateDomainRequest(
             appNetworkAccessType: appNetworkAccessType, 
@@ -14767,7 +14767,7 @@ public struct SageMaker: AWSService {
     /// Deploys the EndpointConfig specified in the request to a new fleet of instances. SageMaker shifts endpoint traffic to the new instances with the updated endpoint configuration and then deletes the old instances using the previous EndpointConfig (there is no availability loss). For more information about how to control the update and traffic shifting process, see  Update models in production. When SageMaker receives the request, it sets the endpoint status to Updating. After updating the endpoint, it sets the status to InService. To check the status of an endpoint, use the DescribeEndpoint API.   You must not delete an EndpointConfig in use by an endpoint that is live or while the UpdateEndpoint or CreateEndpoint operations are being performed on the endpoint. To update an endpoint, you must create a new EndpointConfig. If you delete the EndpointConfig of an endpoint that is active or being created or updated you may lose visibility into the instance type the endpoint is using. The endpoint must be deleted in order to stop incurring charges.
     @Sendable
     @inlinable
-    public func updateEndpoint(_ input: UpdateEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointOutput {
+    public func updateEndpoint(_ input: UpdateEndpointInput, logger: Logger = .current) async throws -> UpdateEndpointOutput {
         try await self.client.execute(
             operation: "UpdateEndpoint", 
             path: "/", 
@@ -14795,7 +14795,7 @@ public struct SageMaker: AWSService {
         excludeRetainedVariantProperties: [VariantProperty]? = nil,
         retainAllVariantProperties: Bool? = nil,
         retainDeploymentConfig: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointOutput {
         let input = UpdateEndpointInput(
             deploymentConfig: deploymentConfig, 
@@ -14811,7 +14811,7 @@ public struct SageMaker: AWSService {
     /// Updates variant weight of one or more variants associated with an existing endpoint, or capacity of one variant associated with an existing endpoint. When it receives the request, SageMaker sets the endpoint status to Updating. After updating the endpoint, it sets the status to InService. To check the status of an endpoint, use the DescribeEndpoint API.
     @Sendable
     @inlinable
-    public func updateEndpointWeightsAndCapacities(_ input: UpdateEndpointWeightsAndCapacitiesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointWeightsAndCapacitiesOutput {
+    public func updateEndpointWeightsAndCapacities(_ input: UpdateEndpointWeightsAndCapacitiesInput, logger: Logger = .current) async throws -> UpdateEndpointWeightsAndCapacitiesOutput {
         try await self.client.execute(
             operation: "UpdateEndpointWeightsAndCapacities", 
             path: "/", 
@@ -14831,7 +14831,7 @@ public struct SageMaker: AWSService {
     public func updateEndpointWeightsAndCapacities(
         desiredWeightsAndCapacities: [DesiredWeightAndCapacity]? = nil,
         endpointName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointWeightsAndCapacitiesOutput {
         let input = UpdateEndpointWeightsAndCapacitiesInput(
             desiredWeightsAndCapacities: desiredWeightsAndCapacities, 
@@ -14843,7 +14843,7 @@ public struct SageMaker: AWSService {
     /// Adds, updates, or removes the description of an experiment. Updates the display name of an experiment.
     @Sendable
     @inlinable
-    public func updateExperiment(_ input: UpdateExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExperimentResponse {
+    public func updateExperiment(_ input: UpdateExperimentRequest, logger: Logger = .current) async throws -> UpdateExperimentResponse {
         try await self.client.execute(
             operation: "UpdateExperiment", 
             path: "/", 
@@ -14865,7 +14865,7 @@ public struct SageMaker: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         experimentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExperimentResponse {
         let input = UpdateExperimentRequest(
             description: description, 
@@ -14878,7 +14878,7 @@ public struct SageMaker: AWSService {
     /// Updates the feature group by either adding features or updating the online store configuration. Use one of the following request parameters at a time while using the UpdateFeatureGroup API. You can add features for your feature group using the FeatureAdditions request parameter. Features cannot be removed from a feature group. You can update the online store configuration by using the OnlineStoreConfig request parameter. If a TtlDuration is specified, the default TtlDuration applies for all records added to the feature group after the feature group is updated. If a record level TtlDuration exists from using the PutRecord API, the record level TtlDuration applies to that record instead of the default TtlDuration. To remove the default TtlDuration from an existing feature group, use the UpdateFeatureGroup API and set the TtlDuration Unit and Value to null.
     @Sendable
     @inlinable
-    public func updateFeatureGroup(_ input: UpdateFeatureGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFeatureGroupResponse {
+    public func updateFeatureGroup(_ input: UpdateFeatureGroupRequest, logger: Logger = .current) async throws -> UpdateFeatureGroupResponse {
         try await self.client.execute(
             operation: "UpdateFeatureGroup", 
             path: "/", 
@@ -14902,7 +14902,7 @@ public struct SageMaker: AWSService {
         featureGroupName: String? = nil,
         onlineStoreConfig: OnlineStoreConfigUpdate? = nil,
         throughputConfig: ThroughputConfigUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFeatureGroupResponse {
         let input = UpdateFeatureGroupRequest(
             featureAdditions: featureAdditions, 
@@ -14916,7 +14916,7 @@ public struct SageMaker: AWSService {
     /// Updates the description and parameters of the feature group.
     @Sendable
     @inlinable
-    public func updateFeatureMetadata(_ input: UpdateFeatureMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateFeatureMetadata(_ input: UpdateFeatureMetadataRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateFeatureMetadata", 
             path: "/", 
@@ -14942,7 +14942,7 @@ public struct SageMaker: AWSService {
         featureName: String? = nil,
         parameterAdditions: [FeatureParameter]? = nil,
         parameterRemovals: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateFeatureMetadataRequest(
             description: description, 
@@ -14957,7 +14957,7 @@ public struct SageMaker: AWSService {
     /// Update a hub.
     @Sendable
     @inlinable
-    public func updateHub(_ input: UpdateHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHubResponse {
+    public func updateHub(_ input: UpdateHubRequest, logger: Logger = .current) async throws -> UpdateHubResponse {
         try await self.client.execute(
             operation: "UpdateHub", 
             path: "/", 
@@ -14981,7 +14981,7 @@ public struct SageMaker: AWSService {
         hubDisplayName: String? = nil,
         hubName: String? = nil,
         hubSearchKeywords: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHubResponse {
         let input = UpdateHubRequest(
             hubDescription: hubDescription, 
@@ -14995,7 +14995,7 @@ public struct SageMaker: AWSService {
     /// Updates SageMaker hub content (either a Model or Notebook resource). You can update the metadata that describes the resource. In addition to the required request fields, specify at least one of the following fields to update:    HubContentDescription     HubContentDisplayName     HubContentMarkdown     HubContentSearchKeywords     SupportStatus    For more information about hubs, see Private curated hubs for foundation model access control in JumpStart.  If you want to update a ModelReference resource in your hub, use the UpdateHubContentResource API instead.
     @Sendable
     @inlinable
-    public func updateHubContent(_ input: UpdateHubContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHubContentResponse {
+    public func updateHubContent(_ input: UpdateHubContentRequest, logger: Logger = .current) async throws -> UpdateHubContentResponse {
         try await self.client.execute(
             operation: "UpdateHubContent", 
             path: "/", 
@@ -15029,7 +15029,7 @@ public struct SageMaker: AWSService {
         hubContentVersion: String? = nil,
         hubName: String? = nil,
         supportStatus: HubContentSupportStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHubContentResponse {
         let input = UpdateHubContentRequest(
             hubContentDescription: hubContentDescription, 
@@ -15048,7 +15048,7 @@ public struct SageMaker: AWSService {
     /// Updates the contents of a SageMaker hub for a ModelReference resource. A ModelReference allows you to access public SageMaker JumpStart models from within your private hub. When using this API, you can update the MinVersion field for additional flexibility in the model version. You shouldn't update any additional fields when using this API, because the metadata in your private hub should match the public JumpStart model's metadata.  If you want to update a Model or Notebook resource in your hub, use the UpdateHubContent API instead.  For more information about adding model references to your hub, see  Add models to a private hub.
     @Sendable
     @inlinable
-    public func updateHubContentReference(_ input: UpdateHubContentReferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHubContentReferenceResponse {
+    public func updateHubContentReference(_ input: UpdateHubContentReferenceRequest, logger: Logger = .current) async throws -> UpdateHubContentReferenceResponse {
         try await self.client.execute(
             operation: "UpdateHubContentReference", 
             path: "/", 
@@ -15072,7 +15072,7 @@ public struct SageMaker: AWSService {
         hubContentType: HubContentType? = nil,
         hubName: String? = nil,
         minVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHubContentReferenceResponse {
         let input = UpdateHubContentReferenceRequest(
             hubContentName: hubContentName, 
@@ -15086,7 +15086,7 @@ public struct SageMaker: AWSService {
     /// Updates the properties of a SageMaker AI image. To change the image's tags, use the AddTags and DeleteTags APIs.
     @Sendable
     @inlinable
-    public func updateImage(_ input: UpdateImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImageResponse {
+    public func updateImage(_ input: UpdateImageRequest, logger: Logger = .current) async throws -> UpdateImageResponse {
         try await self.client.execute(
             operation: "UpdateImage", 
             path: "/", 
@@ -15112,7 +15112,7 @@ public struct SageMaker: AWSService {
         displayName: String? = nil,
         imageName: String? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImageResponse {
         let input = UpdateImageRequest(
             deleteProperties: deleteProperties, 
@@ -15127,7 +15127,7 @@ public struct SageMaker: AWSService {
     /// Updates the properties of a SageMaker AI image version.
     @Sendable
     @inlinable
-    public func updateImageVersion(_ input: UpdateImageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImageVersionResponse {
+    public func updateImageVersion(_ input: UpdateImageVersionRequest, logger: Logger = .current) async throws -> UpdateImageVersionResponse {
         try await self.client.execute(
             operation: "UpdateImageVersion", 
             path: "/", 
@@ -15167,7 +15167,7 @@ public struct SageMaker: AWSService {
         releaseNotes: String? = nil,
         vendorGuidance: VendorGuidance? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImageVersionResponse {
         let input = UpdateImageVersionRequest(
             alias: alias, 
@@ -15189,7 +15189,7 @@ public struct SageMaker: AWSService {
     /// Updates an inference component.
     @Sendable
     @inlinable
-    public func updateInferenceComponent(_ input: UpdateInferenceComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInferenceComponentOutput {
+    public func updateInferenceComponent(_ input: UpdateInferenceComponentInput, logger: Logger = .current) async throws -> UpdateInferenceComponentOutput {
         try await self.client.execute(
             operation: "UpdateInferenceComponent", 
             path: "/", 
@@ -15215,7 +15215,7 @@ public struct SageMaker: AWSService {
         runtimeConfig: InferenceComponentRuntimeConfig? = nil,
         specification: InferenceComponentSpecification? = nil,
         specifications: [InferenceComponentSpecification]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInferenceComponentOutput {
         let input = UpdateInferenceComponentInput(
             deploymentConfig: deploymentConfig, 
@@ -15230,7 +15230,7 @@ public struct SageMaker: AWSService {
     /// Runtime settings for a model that is deployed with an inference component.
     @Sendable
     @inlinable
-    public func updateInferenceComponentRuntimeConfig(_ input: UpdateInferenceComponentRuntimeConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInferenceComponentRuntimeConfigOutput {
+    public func updateInferenceComponentRuntimeConfig(_ input: UpdateInferenceComponentRuntimeConfigInput, logger: Logger = .current) async throws -> UpdateInferenceComponentRuntimeConfigOutput {
         try await self.client.execute(
             operation: "UpdateInferenceComponentRuntimeConfig", 
             path: "/", 
@@ -15250,7 +15250,7 @@ public struct SageMaker: AWSService {
     public func updateInferenceComponentRuntimeConfig(
         desiredRuntimeConfig: InferenceComponentRuntimeConfig? = nil,
         inferenceComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInferenceComponentRuntimeConfigOutput {
         let input = UpdateInferenceComponentRuntimeConfigInput(
             desiredRuntimeConfig: desiredRuntimeConfig, 
@@ -15262,7 +15262,7 @@ public struct SageMaker: AWSService {
     ///  Updates an inference experiment that you created. The status of the inference experiment has to be either Created, Running. For more information on the status of an inference experiment, see DescribeInferenceExperiment.
     @Sendable
     @inlinable
-    public func updateInferenceExperiment(_ input: UpdateInferenceExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInferenceExperimentResponse {
+    public func updateInferenceExperiment(_ input: UpdateInferenceExperimentRequest, logger: Logger = .current) async throws -> UpdateInferenceExperimentResponse {
         try await self.client.execute(
             operation: "UpdateInferenceExperiment", 
             path: "/", 
@@ -15290,7 +15290,7 @@ public struct SageMaker: AWSService {
         name: String? = nil,
         schedule: InferenceExperimentSchedule? = nil,
         shadowModeConfig: ShadowModeConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInferenceExperimentResponse {
         let input = UpdateInferenceExperimentRequest(
             dataStorageConfig: dataStorageConfig, 
@@ -15306,7 +15306,7 @@ public struct SageMaker: AWSService {
     /// Updates an MLflow App.
     @Sendable
     @inlinable
-    public func updateMlflowApp(_ input: UpdateMlflowAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMlflowAppResponse {
+    public func updateMlflowApp(_ input: UpdateMlflowAppRequest, logger: Logger = .current) async throws -> UpdateMlflowAppResponse {
         try await self.client.execute(
             operation: "UpdateMlflowApp", 
             path: "/", 
@@ -15336,7 +15336,7 @@ public struct SageMaker: AWSService {
         modelRegistrationMode: ModelRegistrationMode? = nil,
         name: String? = nil,
         weeklyMaintenanceWindowStart: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMlflowAppResponse {
         let input = UpdateMlflowAppRequest(
             accountDefaultStatus: accountDefaultStatus, 
@@ -15353,7 +15353,7 @@ public struct SageMaker: AWSService {
     /// Updates properties of an existing MLflow Tracking Server.
     @Sendable
     @inlinable
-    public func updateMlflowTrackingServer(_ input: UpdateMlflowTrackingServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMlflowTrackingServerResponse {
+    public func updateMlflowTrackingServer(_ input: UpdateMlflowTrackingServerRequest, logger: Logger = .current) async throws -> UpdateMlflowTrackingServerResponse {
         try await self.client.execute(
             operation: "UpdateMlflowTrackingServer", 
             path: "/", 
@@ -15383,7 +15383,7 @@ public struct SageMaker: AWSService {
         trackingServerName: String? = nil,
         trackingServerSize: TrackingServerSize? = nil,
         weeklyMaintenanceWindowStart: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMlflowTrackingServerResponse {
         let input = UpdateMlflowTrackingServerRequest(
             artifactStoreUri: artifactStoreUri, 
@@ -15400,7 +15400,7 @@ public struct SageMaker: AWSService {
     /// Update an Amazon SageMaker Model Card.  You cannot update both model card content and model card status in a single call.
     @Sendable
     @inlinable
-    public func updateModelCard(_ input: UpdateModelCardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateModelCardResponse {
+    public func updateModelCard(_ input: UpdateModelCardRequest, logger: Logger = .current) async throws -> UpdateModelCardResponse {
         try await self.client.execute(
             operation: "UpdateModelCard", 
             path: "/", 
@@ -15422,7 +15422,7 @@ public struct SageMaker: AWSService {
         content: String? = nil,
         modelCardName: String? = nil,
         modelCardStatus: ModelCardStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateModelCardResponse {
         let input = UpdateModelCardRequest(
             content: content, 
@@ -15435,7 +15435,7 @@ public struct SageMaker: AWSService {
     /// Updates a versioned model.
     @Sendable
     @inlinable
-    public func updateModelPackage(_ input: UpdateModelPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateModelPackageOutput {
+    public func updateModelPackage(_ input: UpdateModelPackageInput, logger: Logger = .current) async throws -> UpdateModelPackageOutput {
         try await self.client.execute(
             operation: "UpdateModelPackage", 
             path: "/", 
@@ -15475,7 +15475,7 @@ public struct SageMaker: AWSService {
         modelPackageArn: String? = nil,
         modelPackageRegistrationType: ModelPackageRegistrationType? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateModelPackageOutput {
         let input = UpdateModelPackageInput(
             additionalInferenceSpecificationsToAdd: additionalInferenceSpecificationsToAdd, 
@@ -15497,7 +15497,7 @@ public struct SageMaker: AWSService {
     /// Update the parameters of a model monitor alert.
     @Sendable
     @inlinable
-    public func updateMonitoringAlert(_ input: UpdateMonitoringAlertRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitoringAlertResponse {
+    public func updateMonitoringAlert(_ input: UpdateMonitoringAlertRequest, logger: Logger = .current) async throws -> UpdateMonitoringAlertResponse {
         try await self.client.execute(
             operation: "UpdateMonitoringAlert", 
             path: "/", 
@@ -15521,7 +15521,7 @@ public struct SageMaker: AWSService {
         evaluationPeriod: Int? = nil,
         monitoringAlertName: String? = nil,
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitoringAlertResponse {
         let input = UpdateMonitoringAlertRequest(
             datapointsToAlert: datapointsToAlert, 
@@ -15535,7 +15535,7 @@ public struct SageMaker: AWSService {
     /// Updates a previously created schedule.
     @Sendable
     @inlinable
-    public func updateMonitoringSchedule(_ input: UpdateMonitoringScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitoringScheduleResponse {
+    public func updateMonitoringSchedule(_ input: UpdateMonitoringScheduleRequest, logger: Logger = .current) async throws -> UpdateMonitoringScheduleResponse {
         try await self.client.execute(
             operation: "UpdateMonitoringSchedule", 
             path: "/", 
@@ -15555,7 +15555,7 @@ public struct SageMaker: AWSService {
     public func updateMonitoringSchedule(
         monitoringScheduleConfig: MonitoringScheduleConfig? = nil,
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitoringScheduleResponse {
         let input = UpdateMonitoringScheduleRequest(
             monitoringScheduleConfig: monitoringScheduleConfig, 
@@ -15567,7 +15567,7 @@ public struct SageMaker: AWSService {
     /// Updates a notebook instance. NotebookInstance updates include upgrading or downgrading the ML compute instance used for your notebook instance to accommodate changes in your workload requirements.  This API can attach lifecycle configurations to notebook instances. Lifecycle configuration scripts execute with root access and the notebook instance's IAM execution role privileges. Principals with this permission and access to lifecycle configurations can execute code with the execution role's credentials. See Customize a Notebook Instance Using a Lifecycle Configuration Script for security best practices.
     @Sendable
     @inlinable
-    public func updateNotebookInstance(_ input: UpdateNotebookInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotebookInstanceOutput {
+    public func updateNotebookInstance(_ input: UpdateNotebookInstanceInput, logger: Logger = .current) async throws -> UpdateNotebookInstanceOutput {
         try await self.client.execute(
             operation: "UpdateNotebookInstance", 
             path: "/", 
@@ -15615,7 +15615,7 @@ public struct SageMaker: AWSService {
         roleArn: String? = nil,
         rootAccess: RootAccess? = nil,
         volumeSizeInGB: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotebookInstanceOutput {
         let input = UpdateNotebookInstanceInput(
             acceleratorTypes: acceleratorTypes, 
@@ -15641,7 +15641,7 @@ public struct SageMaker: AWSService {
     /// Updates a notebook instance lifecycle configuration created with the CreateNotebookInstanceLifecycleConfig API.  Updates to lifecycle configurations affect all notebook instances using that configuration upon their next start. Lifecycle configuration scripts execute with root access and the notebook instance's IAM execution role privileges. Grant this permission only to trusted principals. See Customize a Notebook Instance Using a Lifecycle Configuration Script for security best practices.
     @Sendable
     @inlinable
-    public func updateNotebookInstanceLifecycleConfig(_ input: UpdateNotebookInstanceLifecycleConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotebookInstanceLifecycleConfigOutput {
+    public func updateNotebookInstanceLifecycleConfig(_ input: UpdateNotebookInstanceLifecycleConfigInput, logger: Logger = .current) async throws -> UpdateNotebookInstanceLifecycleConfigOutput {
         try await self.client.execute(
             operation: "UpdateNotebookInstanceLifecycleConfig", 
             path: "/", 
@@ -15663,7 +15663,7 @@ public struct SageMaker: AWSService {
         notebookInstanceLifecycleConfigName: String? = nil,
         onCreate: [NotebookInstanceLifecycleHook]? = nil,
         onStart: [NotebookInstanceLifecycleHook]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotebookInstanceLifecycleConfigOutput {
         let input = UpdateNotebookInstanceLifecycleConfigInput(
             notebookInstanceLifecycleConfigName: notebookInstanceLifecycleConfigName, 
@@ -15676,7 +15676,7 @@ public struct SageMaker: AWSService {
     /// Updates all of the SageMaker Partner AI Apps in an account.
     @Sendable
     @inlinable
-    public func updatePartnerApp(_ input: UpdatePartnerAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePartnerAppResponse {
+    public func updatePartnerApp(_ input: UpdatePartnerAppRequest, logger: Logger = .current) async throws -> UpdatePartnerAppResponse {
         try await self.client.execute(
             operation: "UpdatePartnerApp", 
             path: "/", 
@@ -15714,7 +15714,7 @@ public struct SageMaker: AWSService {
         maintenanceConfig: PartnerAppMaintenanceConfig? = nil,
         tags: [Tag]? = nil,
         tier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePartnerAppResponse {
         let input = UpdatePartnerAppRequest(
             applicationConfig: applicationConfig, 
@@ -15735,7 +15735,7 @@ public struct SageMaker: AWSService {
     /// Updates a pipeline.
     @Sendable
     @inlinable
-    public func updatePipeline(_ input: UpdatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipelineResponse {
+    public func updatePipeline(_ input: UpdatePipelineRequest, logger: Logger = .current) async throws -> UpdatePipelineResponse {
         try await self.client.execute(
             operation: "UpdatePipeline", 
             path: "/", 
@@ -15765,7 +15765,7 @@ public struct SageMaker: AWSService {
         pipelineDisplayName: String? = nil,
         pipelineName: String? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipelineResponse {
         let input = UpdatePipelineRequest(
             parallelismConfiguration: parallelismConfiguration, 
@@ -15782,7 +15782,7 @@ public struct SageMaker: AWSService {
     /// Updates a pipeline execution.
     @Sendable
     @inlinable
-    public func updatePipelineExecution(_ input: UpdatePipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipelineExecutionResponse {
+    public func updatePipelineExecution(_ input: UpdatePipelineExecutionRequest, logger: Logger = .current) async throws -> UpdatePipelineExecutionResponse {
         try await self.client.execute(
             operation: "UpdatePipelineExecution", 
             path: "/", 
@@ -15806,7 +15806,7 @@ public struct SageMaker: AWSService {
         pipelineExecutionArn: String? = nil,
         pipelineExecutionDescription: String? = nil,
         pipelineExecutionDisplayName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipelineExecutionResponse {
         let input = UpdatePipelineExecutionRequest(
             parallelismConfiguration: parallelismConfiguration, 
@@ -15820,7 +15820,7 @@ public struct SageMaker: AWSService {
     /// Updates a pipeline version.
     @Sendable
     @inlinable
-    public func updatePipelineVersion(_ input: UpdatePipelineVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipelineVersionResponse {
+    public func updatePipelineVersion(_ input: UpdatePipelineVersionRequest, logger: Logger = .current) async throws -> UpdatePipelineVersionResponse {
         try await self.client.execute(
             operation: "UpdatePipelineVersion", 
             path: "/", 
@@ -15844,7 +15844,7 @@ public struct SageMaker: AWSService {
         pipelineVersionDescription: String? = nil,
         pipelineVersionDisplayName: String? = nil,
         pipelineVersionId: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipelineVersionResponse {
         let input = UpdatePipelineVersionRequest(
             pipelineArn: pipelineArn, 
@@ -15858,7 +15858,7 @@ public struct SageMaker: AWSService {
     /// Updates a machine learning (ML) project that is created from a template that sets up an ML pipeline from training to deploying an approved model.  You must not update a project that is in use. If you update the ServiceCatalogProvisioningUpdateDetails of a project that is active or being created, or updated, you may lose resources already created by the project.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectOutput {
+    public func updateProject(_ input: UpdateProjectInput, logger: Logger = .current) async throws -> UpdateProjectOutput {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/", 
@@ -15884,7 +15884,7 @@ public struct SageMaker: AWSService {
         serviceCatalogProvisioningUpdateDetails: ServiceCatalogProvisioningUpdateDetails? = nil,
         tags: [Tag]? = nil,
         templateProvidersToUpdate: [UpdateTemplateProvider]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectOutput {
         let input = UpdateProjectInput(
             projectDescription: projectDescription, 
@@ -15899,7 +15899,7 @@ public struct SageMaker: AWSService {
     /// Updates the settings of a space.  You can't edit the app type of a space in the SpaceSettings.
     @Sendable
     @inlinable
-    public func updateSpace(_ input: UpdateSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpaceResponse {
+    public func updateSpace(_ input: UpdateSpaceRequest, logger: Logger = .current) async throws -> UpdateSpaceResponse {
         try await self.client.execute(
             operation: "UpdateSpace", 
             path: "/", 
@@ -15923,7 +15923,7 @@ public struct SageMaker: AWSService {
         spaceDisplayName: String? = nil,
         spaceName: String? = nil,
         spaceSettings: SpaceSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpaceResponse {
         let input = UpdateSpaceRequest(
             domainId: domainId, 
@@ -15937,7 +15937,7 @@ public struct SageMaker: AWSService {
     /// Update a model training job to request a new Debugger profiling configuration or to change warm pool retention length.
     @Sendable
     @inlinable
-    public func updateTrainingJob(_ input: UpdateTrainingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrainingJobResponse {
+    public func updateTrainingJob(_ input: UpdateTrainingJobRequest, logger: Logger = .current) async throws -> UpdateTrainingJobResponse {
         try await self.client.execute(
             operation: "UpdateTrainingJob", 
             path: "/", 
@@ -15963,7 +15963,7 @@ public struct SageMaker: AWSService {
         remoteDebugConfig: RemoteDebugConfigForUpdate? = nil,
         resourceConfig: ResourceConfigForUpdate? = nil,
         trainingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrainingJobResponse {
         let input = UpdateTrainingJobRequest(
             profilerConfig: profilerConfig, 
@@ -15978,7 +15978,7 @@ public struct SageMaker: AWSService {
     /// Updates the display name of a trial.
     @Sendable
     @inlinable
-    public func updateTrial(_ input: UpdateTrialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrialResponse {
+    public func updateTrial(_ input: UpdateTrialRequest, logger: Logger = .current) async throws -> UpdateTrialResponse {
         try await self.client.execute(
             operation: "UpdateTrial", 
             path: "/", 
@@ -15998,7 +15998,7 @@ public struct SageMaker: AWSService {
     public func updateTrial(
         displayName: String? = nil,
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrialResponse {
         let input = UpdateTrialRequest(
             displayName: displayName, 
@@ -16010,7 +16010,7 @@ public struct SageMaker: AWSService {
     /// Updates one or more properties of a trial component.
     @Sendable
     @inlinable
-    public func updateTrialComponent(_ input: UpdateTrialComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrialComponentResponse {
+    public func updateTrialComponent(_ input: UpdateTrialComponentRequest, logger: Logger = .current) async throws -> UpdateTrialComponentResponse {
         try await self.client.execute(
             operation: "UpdateTrialComponent", 
             path: "/", 
@@ -16048,7 +16048,7 @@ public struct SageMaker: AWSService {
         startTime: Date? = nil,
         status: TrialComponentStatus? = nil,
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrialComponentResponse {
         let input = UpdateTrialComponentRequest(
             displayName: displayName, 
@@ -16069,7 +16069,7 @@ public struct SageMaker: AWSService {
     /// Updates a user profile.
     @Sendable
     @inlinable
-    public func updateUserProfile(_ input: UpdateUserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserProfileResponse {
+    public func updateUserProfile(_ input: UpdateUserProfileRequest, logger: Logger = .current) async throws -> UpdateUserProfileResponse {
         try await self.client.execute(
             operation: "UpdateUserProfile", 
             path: "/", 
@@ -16091,7 +16091,7 @@ public struct SageMaker: AWSService {
         domainId: String? = nil,
         userProfileName: String? = nil,
         userSettings: UserSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserProfileResponse {
         let input = UpdateUserProfileRequest(
             domainId: domainId, 
@@ -16104,7 +16104,7 @@ public struct SageMaker: AWSService {
     /// Use this operation to update your workforce. You can use this operation to require that workers use specific IP addresses to work on tasks and to update your OpenID Connect (OIDC) Identity Provider (IdP) workforce configuration. The worker portal is now supported in VPC and public internet.  Use SourceIpConfig to restrict worker access to tasks to a specific range of IP addresses. You specify allowed IP addresses by creating a list of up to ten CIDRs. By default, a workforce isn't restricted to specific IP addresses. If you specify a range of IP addresses, workers who attempt to access tasks using any IP address outside the specified range are denied and get a Not Found error message on the worker portal. To restrict public internet access for all workers, configure the SourceIpConfig CIDR value. For example, when using SourceIpConfig with an IpAddressType of IPv4, you can restrict access to the IPv4 CIDR block "10.0.0.0/16". When using an IpAddressType of dualstack, you can specify both the IPv4 and IPv6 CIDR blocks, such as "10.0.0.0/16" for IPv4 only, "2001:db8:1234:1a00::/56" for IPv6 only, or "10.0.0.0/16" and "2001:db8:1234:1a00::/56" for dual stack.  Amazon SageMaker does not support Source Ip restriction for worker portals in VPC.  Use OidcConfig to update the configuration of a workforce created using your own OIDC IdP.   You can only update your OIDC IdP configuration when there are no work teams associated with your workforce. You can delete work teams using the DeleteWorkteam operation.  After restricting access to a range of IP addresses or updating your OIDC IdP configuration with this operation, you can view details about your update workforce using the DescribeWorkforce operation.  This operation only applies to private workforces.
     @Sendable
     @inlinable
-    public func updateWorkforce(_ input: UpdateWorkforceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkforceResponse {
+    public func updateWorkforce(_ input: UpdateWorkforceRequest, logger: Logger = .current) async throws -> UpdateWorkforceResponse {
         try await self.client.execute(
             operation: "UpdateWorkforce", 
             path: "/", 
@@ -16130,7 +16130,7 @@ public struct SageMaker: AWSService {
         sourceIpConfig: SourceIpConfig? = nil,
         workforceName: String? = nil,
         workforceVpcConfig: WorkforceVpcConfigRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkforceResponse {
         let input = UpdateWorkforceRequest(
             ipAddressType: ipAddressType, 
@@ -16145,7 +16145,7 @@ public struct SageMaker: AWSService {
     /// Updates an existing work team with new member definitions or description.
     @Sendable
     @inlinable
-    public func updateWorkteam(_ input: UpdateWorkteamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkteamResponse {
+    public func updateWorkteam(_ input: UpdateWorkteamRequest, logger: Logger = .current) async throws -> UpdateWorkteamResponse {
         try await self.client.execute(
             operation: "UpdateWorkteam", 
             path: "/", 
@@ -16171,7 +16171,7 @@ public struct SageMaker: AWSService {
         notificationConfiguration: NotificationConfiguration? = nil,
         workerAccessConfiguration: WorkerAccessConfiguration? = nil,
         workteamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkteamResponse {
         let input = UpdateWorkteamRequest(
             description: description, 
@@ -16205,7 +16205,7 @@ extension SageMaker {
     @inlinable
     public func createHubContentPresignedUrlsPaginator(
         _ input: CreateHubContentPresignedUrlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<CreateHubContentPresignedUrlsRequest, CreateHubContentPresignedUrlsResponse> {
         return .init(
             input: input,
@@ -16233,7 +16233,7 @@ extension SageMaker {
         hubContentVersion: String? = nil,
         hubName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<CreateHubContentPresignedUrlsRequest, CreateHubContentPresignedUrlsResponse> {
         let input = CreateHubContentPresignedUrlsRequest(
             accessConfig: accessConfig, 
@@ -16254,7 +16254,7 @@ extension SageMaker {
     @inlinable
     public func describeTrainingPlanExtensionHistoryPaginator(
         _ input: DescribeTrainingPlanExtensionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTrainingPlanExtensionHistoryRequest, DescribeTrainingPlanExtensionHistoryResponse> {
         return .init(
             input: input,
@@ -16274,7 +16274,7 @@ extension SageMaker {
     public func describeTrainingPlanExtensionHistoryPaginator(
         maxResults: Int? = nil,
         trainingPlanArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTrainingPlanExtensionHistoryRequest, DescribeTrainingPlanExtensionHistoryResponse> {
         let input = DescribeTrainingPlanExtensionHistoryRequest(
             maxResults: maxResults, 
@@ -16291,7 +16291,7 @@ extension SageMaker {
     @inlinable
     public func listAIBenchmarkJobsPaginator(
         _ input: ListAIBenchmarkJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIBenchmarkJobsRequest, ListAIBenchmarkJobsResponse> {
         return .init(
             input: input,
@@ -16321,7 +16321,7 @@ extension SageMaker {
         sortBy: ListAIBenchmarkJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: AIBenchmarkJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIBenchmarkJobsRequest, ListAIBenchmarkJobsResponse> {
         let input = ListAIBenchmarkJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -16343,7 +16343,7 @@ extension SageMaker {
     @inlinable
     public func listAIRecommendationJobsPaginator(
         _ input: ListAIRecommendationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIRecommendationJobsRequest, ListAIRecommendationJobsResponse> {
         return .init(
             input: input,
@@ -16373,7 +16373,7 @@ extension SageMaker {
         sortBy: ListAIRecommendationJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: AIRecommendationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIRecommendationJobsRequest, ListAIRecommendationJobsResponse> {
         let input = ListAIRecommendationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -16395,7 +16395,7 @@ extension SageMaker {
     @inlinable
     public func listAIWorkloadConfigsPaginator(
         _ input: ListAIWorkloadConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIWorkloadConfigsRequest, ListAIWorkloadConfigsResponse> {
         return .init(
             input: input,
@@ -16423,7 +16423,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ListAIWorkloadConfigsSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIWorkloadConfigsRequest, ListAIWorkloadConfigsResponse> {
         let input = ListAIWorkloadConfigsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -16444,7 +16444,7 @@ extension SageMaker {
     @inlinable
     public func listActionsPaginator(
         _ input: ListActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionsRequest, ListActionsResponse> {
         return .init(
             input: input,
@@ -16474,7 +16474,7 @@ extension SageMaker {
         sortBy: SortActionsBy? = nil,
         sortOrder: SortOrder? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionsRequest, ListActionsResponse> {
         let input = ListActionsRequest(
             actionType: actionType, 
@@ -16496,7 +16496,7 @@ extension SageMaker {
     @inlinable
     public func listAlgorithmsPaginator(
         _ input: ListAlgorithmsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAlgorithmsInput, ListAlgorithmsOutput> {
         return .init(
             input: input,
@@ -16524,7 +16524,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: AlgorithmSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAlgorithmsInput, ListAlgorithmsOutput> {
         let input = ListAlgorithmsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -16545,7 +16545,7 @@ extension SageMaker {
     @inlinable
     public func listAliasesPaginator(
         _ input: ListAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAliasesRequest, ListAliasesResponse> {
         return .init(
             input: input,
@@ -16569,7 +16569,7 @@ extension SageMaker {
         imageName: String? = nil,
         maxResults: Int? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAliasesRequest, ListAliasesResponse> {
         let input = ListAliasesRequest(
             alias: alias, 
@@ -16588,7 +16588,7 @@ extension SageMaker {
     @inlinable
     public func listAppImageConfigsPaginator(
         _ input: ListAppImageConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppImageConfigsRequest, ListAppImageConfigsResponse> {
         return .init(
             input: input,
@@ -16620,7 +16620,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: AppImageConfigSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppImageConfigsRequest, ListAppImageConfigsResponse> {
         let input = ListAppImageConfigsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -16643,7 +16643,7 @@ extension SageMaker {
     @inlinable
     public func listAppsPaginator(
         _ input: ListAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResponse> {
         return .init(
             input: input,
@@ -16671,7 +16671,7 @@ extension SageMaker {
         sortOrder: SortOrder? = nil,
         spaceNameEquals: String? = nil,
         userProfileNameEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResponse> {
         let input = ListAppsRequest(
             domainIdEquals: domainIdEquals, 
@@ -16692,7 +16692,7 @@ extension SageMaker {
     @inlinable
     public func listArtifactsPaginator(
         _ input: ListArtifactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListArtifactsRequest, ListArtifactsResponse> {
         return .init(
             input: input,
@@ -16722,7 +16722,7 @@ extension SageMaker {
         sortBy: SortArtifactsBy? = nil,
         sortOrder: SortOrder? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListArtifactsRequest, ListArtifactsResponse> {
         let input = ListArtifactsRequest(
             artifactType: artifactType, 
@@ -16744,7 +16744,7 @@ extension SageMaker {
     @inlinable
     public func listAssociationsPaginator(
         _ input: ListAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociationsRequest, ListAssociationsResponse> {
         return .init(
             input: input,
@@ -16780,7 +16780,7 @@ extension SageMaker {
         sortOrder: SortOrder? = nil,
         sourceArn: String? = nil,
         sourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociationsRequest, ListAssociationsResponse> {
         let input = ListAssociationsRequest(
             associationType: associationType, 
@@ -16805,7 +16805,7 @@ extension SageMaker {
     @inlinable
     public func listAutoMLJobsPaginator(
         _ input: ListAutoMLJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutoMLJobsRequest, ListAutoMLJobsResponse> {
         return .init(
             input: input,
@@ -16839,7 +16839,7 @@ extension SageMaker {
         sortBy: AutoMLSortBy? = nil,
         sortOrder: AutoMLSortOrder? = nil,
         statusEquals: AutoMLJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutoMLJobsRequest, ListAutoMLJobsResponse> {
         let input = ListAutoMLJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -16863,7 +16863,7 @@ extension SageMaker {
     @inlinable
     public func listCandidatesForAutoMLJobPaginator(
         _ input: ListCandidatesForAutoMLJobRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCandidatesForAutoMLJobRequest, ListCandidatesForAutoMLJobResponse> {
         return .init(
             input: input,
@@ -16891,7 +16891,7 @@ extension SageMaker {
         sortBy: CandidateSortBy? = nil,
         sortOrder: AutoMLSortOrder? = nil,
         statusEquals: CandidateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCandidatesForAutoMLJobRequest, ListCandidatesForAutoMLJobResponse> {
         let input = ListCandidatesForAutoMLJobRequest(
             autoMLJobName: autoMLJobName, 
@@ -16912,7 +16912,7 @@ extension SageMaker {
     @inlinable
     public func listClusterEventsPaginator(
         _ input: ListClusterEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterEventsRequest, ListClusterEventsResponse> {
         return .init(
             input: input,
@@ -16946,7 +16946,7 @@ extension SageMaker {
         resourceType: ClusterEventResourceType? = nil,
         sortBy: EventSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterEventsRequest, ListClusterEventsResponse> {
         let input = ListClusterEventsRequest(
             clusterName: clusterName, 
@@ -16970,7 +16970,7 @@ extension SageMaker {
     @inlinable
     public func listClusterNodesPaginator(
         _ input: ListClusterNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterNodesRequest, ListClusterNodesResponse> {
         return .init(
             input: input,
@@ -17002,7 +17002,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         sortBy: ClusterSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterNodesRequest, ListClusterNodesResponse> {
         let input = ListClusterNodesRequest(
             clusterName: clusterName, 
@@ -17025,7 +17025,7 @@ extension SageMaker {
     @inlinable
     public func listClusterSchedulerConfigsPaginator(
         _ input: ListClusterSchedulerConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterSchedulerConfigsRequest, ListClusterSchedulerConfigsResponse> {
         return .init(
             input: input,
@@ -17057,7 +17057,7 @@ extension SageMaker {
         sortBy: SortClusterSchedulerConfigBy? = nil,
         sortOrder: SortOrder? = nil,
         status: SchedulerResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterSchedulerConfigsRequest, ListClusterSchedulerConfigsResponse> {
         let input = ListClusterSchedulerConfigsRequest(
             clusterArn: clusterArn, 
@@ -17080,7 +17080,7 @@ extension SageMaker {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         return .init(
             input: input,
@@ -17110,7 +17110,7 @@ extension SageMaker {
         sortBy: ClusterSortBy? = nil,
         sortOrder: SortOrder? = nil,
         trainingPlanArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         let input = ListClustersRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17132,7 +17132,7 @@ extension SageMaker {
     @inlinable
     public func listCodeRepositoriesPaginator(
         _ input: ListCodeRepositoriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodeRepositoriesInput, ListCodeRepositoriesOutput> {
         return .init(
             input: input,
@@ -17164,7 +17164,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: CodeRepositorySortBy? = nil,
         sortOrder: CodeRepositorySortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodeRepositoriesInput, ListCodeRepositoriesOutput> {
         let input = ListCodeRepositoriesInput(
             creationTimeAfter: creationTimeAfter, 
@@ -17187,7 +17187,7 @@ extension SageMaker {
     @inlinable
     public func listCompilationJobsPaginator(
         _ input: ListCompilationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCompilationJobsRequest, ListCompilationJobsResponse> {
         return .init(
             input: input,
@@ -17221,7 +17221,7 @@ extension SageMaker {
         sortBy: ListCompilationJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: CompilationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCompilationJobsRequest, ListCompilationJobsResponse> {
         let input = ListCompilationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17245,7 +17245,7 @@ extension SageMaker {
     @inlinable
     public func listComputeQuotasPaginator(
         _ input: ListComputeQuotasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComputeQuotasRequest, ListComputeQuotasResponse> {
         return .init(
             input: input,
@@ -17277,7 +17277,7 @@ extension SageMaker {
         sortBy: SortQuotaBy? = nil,
         sortOrder: SortOrder? = nil,
         status: SchedulerResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComputeQuotasRequest, ListComputeQuotasResponse> {
         let input = ListComputeQuotasRequest(
             clusterArn: clusterArn, 
@@ -17300,7 +17300,7 @@ extension SageMaker {
     @inlinable
     public func listContextsPaginator(
         _ input: ListContextsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContextsRequest, ListContextsResponse> {
         return .init(
             input: input,
@@ -17330,7 +17330,7 @@ extension SageMaker {
         sortBy: SortContextsBy? = nil,
         sortOrder: SortOrder? = nil,
         sourceUri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContextsRequest, ListContextsResponse> {
         let input = ListContextsRequest(
             contextType: contextType, 
@@ -17352,7 +17352,7 @@ extension SageMaker {
     @inlinable
     public func listDataQualityJobDefinitionsPaginator(
         _ input: ListDataQualityJobDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataQualityJobDefinitionsRequest, ListDataQualityJobDefinitionsResponse> {
         return .init(
             input: input,
@@ -17382,7 +17382,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataQualityJobDefinitionsRequest, ListDataQualityJobDefinitionsResponse> {
         let input = ListDataQualityJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17404,7 +17404,7 @@ extension SageMaker {
     @inlinable
     public func listDeviceFleetsPaginator(
         _ input: ListDeviceFleetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeviceFleetsRequest, ListDeviceFleetsResponse> {
         return .init(
             input: input,
@@ -17436,7 +17436,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ListDeviceFleetsSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeviceFleetsRequest, ListDeviceFleetsResponse> {
         let input = ListDeviceFleetsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17459,7 +17459,7 @@ extension SageMaker {
     @inlinable
     public func listDevicesPaginator(
         _ input: ListDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicesRequest, ListDevicesResponse> {
         return .init(
             input: input,
@@ -17483,7 +17483,7 @@ extension SageMaker {
         latestHeartbeatAfter: Date? = nil,
         maxResults: Int? = nil,
         modelName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicesRequest, ListDevicesResponse> {
         let input = ListDevicesRequest(
             deviceFleetName: deviceFleetName, 
@@ -17502,7 +17502,7 @@ extension SageMaker {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         return .init(
             input: input,
@@ -17520,7 +17520,7 @@ extension SageMaker {
     @inlinable
     public func listDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         let input = ListDomainsRequest(
             maxResults: maxResults
@@ -17536,7 +17536,7 @@ extension SageMaker {
     @inlinable
     public func listEdgeDeploymentPlansPaginator(
         _ input: ListEdgeDeploymentPlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEdgeDeploymentPlansRequest, ListEdgeDeploymentPlansResponse> {
         return .init(
             input: input,
@@ -17570,7 +17570,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ListEdgeDeploymentPlansSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEdgeDeploymentPlansRequest, ListEdgeDeploymentPlansResponse> {
         let input = ListEdgeDeploymentPlansRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17594,7 +17594,7 @@ extension SageMaker {
     @inlinable
     public func listEdgePackagingJobsPaginator(
         _ input: ListEdgePackagingJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEdgePackagingJobsRequest, ListEdgePackagingJobsResponse> {
         return .init(
             input: input,
@@ -17630,7 +17630,7 @@ extension SageMaker {
         sortBy: ListEdgePackagingJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: EdgePackagingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEdgePackagingJobsRequest, ListEdgePackagingJobsResponse> {
         let input = ListEdgePackagingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17655,7 +17655,7 @@ extension SageMaker {
     @inlinable
     public func listEndpointConfigsPaginator(
         _ input: ListEndpointConfigsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEndpointConfigsInput, ListEndpointConfigsOutput> {
         return .init(
             input: input,
@@ -17683,7 +17683,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: EndpointConfigSortKey? = nil,
         sortOrder: OrderKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEndpointConfigsInput, ListEndpointConfigsOutput> {
         let input = ListEndpointConfigsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -17704,7 +17704,7 @@ extension SageMaker {
     @inlinable
     public func listEndpointsPaginator(
         _ input: ListEndpointsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEndpointsInput, ListEndpointsOutput> {
         return .init(
             input: input,
@@ -17738,7 +17738,7 @@ extension SageMaker {
         sortBy: EndpointSortKey? = nil,
         sortOrder: OrderKey? = nil,
         statusEquals: EndpointStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEndpointsInput, ListEndpointsOutput> {
         let input = ListEndpointsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -17762,7 +17762,7 @@ extension SageMaker {
     @inlinable
     public func listExperimentsPaginator(
         _ input: ListExperimentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentsRequest, ListExperimentsResponse> {
         return .init(
             input: input,
@@ -17788,7 +17788,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         sortBy: SortExperimentsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentsRequest, ListExperimentsResponse> {
         let input = ListExperimentsRequest(
             createdAfter: createdAfter, 
@@ -17808,7 +17808,7 @@ extension SageMaker {
     @inlinable
     public func listFeatureGroupsPaginator(
         _ input: ListFeatureGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFeatureGroupsRequest, ListFeatureGroupsResponse> {
         return .init(
             input: input,
@@ -17840,7 +17840,7 @@ extension SageMaker {
         offlineStoreStatusEquals: OfflineStoreStatusValue? = nil,
         sortBy: FeatureGroupSortBy? = nil,
         sortOrder: FeatureGroupSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFeatureGroupsRequest, ListFeatureGroupsResponse> {
         let input = ListFeatureGroupsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17863,7 +17863,7 @@ extension SageMaker {
     @inlinable
     public func listFlowDefinitionsPaginator(
         _ input: ListFlowDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowDefinitionsRequest, ListFlowDefinitionsResponse> {
         return .init(
             input: input,
@@ -17887,7 +17887,7 @@ extension SageMaker {
         creationTimeBefore: Date? = nil,
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowDefinitionsRequest, ListFlowDefinitionsResponse> {
         let input = ListFlowDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17906,7 +17906,7 @@ extension SageMaker {
     @inlinable
     public func listHumanTaskUisPaginator(
         _ input: ListHumanTaskUisRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHumanTaskUisRequest, ListHumanTaskUisResponse> {
         return .init(
             input: input,
@@ -17930,7 +17930,7 @@ extension SageMaker {
         creationTimeBefore: Date? = nil,
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHumanTaskUisRequest, ListHumanTaskUisResponse> {
         let input = ListHumanTaskUisRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -17949,7 +17949,7 @@ extension SageMaker {
     @inlinable
     public func listHyperParameterTuningJobsPaginator(
         _ input: ListHyperParameterTuningJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHyperParameterTuningJobsRequest, ListHyperParameterTuningJobsResponse> {
         return .init(
             input: input,
@@ -17983,7 +17983,7 @@ extension SageMaker {
         sortBy: HyperParameterTuningJobSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: HyperParameterTuningJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHyperParameterTuningJobsRequest, ListHyperParameterTuningJobsResponse> {
         let input = ListHyperParameterTuningJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18007,7 +18007,7 @@ extension SageMaker {
     @inlinable
     public func listImageVersionsPaginator(
         _ input: ListImageVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImageVersionsRequest, ListImageVersionsResponse> {
         return .init(
             input: input,
@@ -18039,7 +18039,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         sortBy: ImageVersionSortBy? = nil,
         sortOrder: ImageVersionSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImageVersionsRequest, ListImageVersionsResponse> {
         let input = ListImageVersionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18062,7 +18062,7 @@ extension SageMaker {
     @inlinable
     public func listImagesPaginator(
         _ input: ListImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImagesRequest, ListImagesResponse> {
         return .init(
             input: input,
@@ -18094,7 +18094,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ImageSortBy? = nil,
         sortOrder: ImageSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImagesRequest, ListImagesResponse> {
         let input = ListImagesRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18117,7 +18117,7 @@ extension SageMaker {
     @inlinable
     public func listInferenceComponentsPaginator(
         _ input: ListInferenceComponentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceComponentsInput, ListInferenceComponentsOutput> {
         return .init(
             input: input,
@@ -18155,7 +18155,7 @@ extension SageMaker {
         sortOrder: OrderKey? = nil,
         statusEquals: InferenceComponentStatus? = nil,
         variantNameEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceComponentsInput, ListInferenceComponentsOutput> {
         let input = ListInferenceComponentsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -18181,7 +18181,7 @@ extension SageMaker {
     @inlinable
     public func listInferenceExperimentsPaginator(
         _ input: ListInferenceExperimentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceExperimentsRequest, ListInferenceExperimentsResponse> {
         return .init(
             input: input,
@@ -18217,7 +18217,7 @@ extension SageMaker {
         sortOrder: SortOrder? = nil,
         statusEquals: InferenceExperimentStatus? = nil,
         type: InferenceExperimentType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceExperimentsRequest, ListInferenceExperimentsResponse> {
         let input = ListInferenceExperimentsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18242,7 +18242,7 @@ extension SageMaker {
     @inlinable
     public func listInferenceRecommendationsJobStepsPaginator(
         _ input: ListInferenceRecommendationsJobStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceRecommendationsJobStepsRequest, ListInferenceRecommendationsJobStepsResponse> {
         return .init(
             input: input,
@@ -18266,7 +18266,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         status: RecommendationJobStatus? = nil,
         stepType: RecommendationStepType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceRecommendationsJobStepsRequest, ListInferenceRecommendationsJobStepsResponse> {
         let input = ListInferenceRecommendationsJobStepsRequest(
             jobName: jobName, 
@@ -18285,7 +18285,7 @@ extension SageMaker {
     @inlinable
     public func listInferenceRecommendationsJobsPaginator(
         _ input: ListInferenceRecommendationsJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceRecommendationsJobsRequest, ListInferenceRecommendationsJobsResponse> {
         return .init(
             input: input,
@@ -18323,7 +18323,7 @@ extension SageMaker {
         sortBy: ListInferenceRecommendationsJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: RecommendationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceRecommendationsJobsRequest, ListInferenceRecommendationsJobsResponse> {
         let input = ListInferenceRecommendationsJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18349,7 +18349,7 @@ extension SageMaker {
     @inlinable
     public func listJobSchemaVersionsPaginator(
         _ input: ListJobSchemaVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobSchemaVersionsRequest, ListJobSchemaVersionsResponse> {
         return .init(
             input: input,
@@ -18369,7 +18369,7 @@ extension SageMaker {
     public func listJobSchemaVersionsPaginator(
         jobCategory: JobCategory? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobSchemaVersionsRequest, ListJobSchemaVersionsResponse> {
         let input = ListJobSchemaVersionsRequest(
             jobCategory: jobCategory, 
@@ -18386,7 +18386,7 @@ extension SageMaker {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -18422,7 +18422,7 @@ extension SageMaker {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: JobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18447,7 +18447,7 @@ extension SageMaker {
     @inlinable
     public func listLabelingJobsPaginator(
         _ input: ListLabelingJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLabelingJobsRequest, ListLabelingJobsResponse> {
         return .init(
             input: input,
@@ -18481,7 +18481,7 @@ extension SageMaker {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: LabelingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLabelingJobsRequest, ListLabelingJobsResponse> {
         let input = ListLabelingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18505,7 +18505,7 @@ extension SageMaker {
     @inlinable
     public func listLabelingJobsForWorkteamPaginator(
         _ input: ListLabelingJobsForWorkteamRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLabelingJobsForWorkteamRequest, ListLabelingJobsForWorkteamResponse> {
         return .init(
             input: input,
@@ -18535,7 +18535,7 @@ extension SageMaker {
         sortBy: ListLabelingJobsForWorkteamSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
         workteamArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLabelingJobsForWorkteamRequest, ListLabelingJobsForWorkteamResponse> {
         let input = ListLabelingJobsForWorkteamRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18557,7 +18557,7 @@ extension SageMaker {
     @inlinable
     public func listLineageGroupsPaginator(
         _ input: ListLineageGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLineageGroupsRequest, ListLineageGroupsResponse> {
         return .init(
             input: input,
@@ -18583,7 +18583,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         sortBy: SortLineageGroupsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLineageGroupsRequest, ListLineageGroupsResponse> {
         let input = ListLineageGroupsRequest(
             createdAfter: createdAfter, 
@@ -18603,7 +18603,7 @@ extension SageMaker {
     @inlinable
     public func listMlflowAppsPaginator(
         _ input: ListMlflowAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMlflowAppsRequest, ListMlflowAppsResponse> {
         return .init(
             input: input,
@@ -18637,7 +18637,7 @@ extension SageMaker {
         sortBy: SortMlflowAppBy? = nil,
         sortOrder: SortOrder? = nil,
         status: MlflowAppStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMlflowAppsRequest, ListMlflowAppsResponse> {
         let input = ListMlflowAppsRequest(
             accountDefaultStatus: accountDefaultStatus, 
@@ -18661,7 +18661,7 @@ extension SageMaker {
     @inlinable
     public func listMlflowTrackingServersPaginator(
         _ input: ListMlflowTrackingServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMlflowTrackingServersRequest, ListMlflowTrackingServersResponse> {
         return .init(
             input: input,
@@ -18691,7 +18691,7 @@ extension SageMaker {
         sortBy: SortTrackingServerBy? = nil,
         sortOrder: SortOrder? = nil,
         trackingServerStatus: TrackingServerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMlflowTrackingServersRequest, ListMlflowTrackingServersResponse> {
         let input = ListMlflowTrackingServersRequest(
             createdAfter: createdAfter, 
@@ -18713,7 +18713,7 @@ extension SageMaker {
     @inlinable
     public func listModelBiasJobDefinitionsPaginator(
         _ input: ListModelBiasJobDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelBiasJobDefinitionsRequest, ListModelBiasJobDefinitionsResponse> {
         return .init(
             input: input,
@@ -18743,7 +18743,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelBiasJobDefinitionsRequest, ListModelBiasJobDefinitionsResponse> {
         let input = ListModelBiasJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18765,7 +18765,7 @@ extension SageMaker {
     @inlinable
     public func listModelCardExportJobsPaginator(
         _ input: ListModelCardExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelCardExportJobsRequest, ListModelCardExportJobsResponse> {
         return .init(
             input: input,
@@ -18799,7 +18799,7 @@ extension SageMaker {
         sortBy: ModelCardExportJobSortBy? = nil,
         sortOrder: ModelCardExportJobSortOrder? = nil,
         statusEquals: ModelCardExportJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelCardExportJobsRequest, ListModelCardExportJobsResponse> {
         let input = ListModelCardExportJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18823,7 +18823,7 @@ extension SageMaker {
     @inlinable
     public func listModelCardVersionsPaginator(
         _ input: ListModelCardVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelCardVersionsRequest, ListModelCardVersionsResponse> {
         return .init(
             input: input,
@@ -18853,7 +18853,7 @@ extension SageMaker {
         modelCardStatus: ModelCardStatus? = nil,
         sortBy: ModelCardVersionSortBy? = nil,
         sortOrder: ModelCardSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelCardVersionsRequest, ListModelCardVersionsResponse> {
         let input = ListModelCardVersionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18875,7 +18875,7 @@ extension SageMaker {
     @inlinable
     public func listModelCardsPaginator(
         _ input: ListModelCardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelCardsRequest, ListModelCardsResponse> {
         return .init(
             input: input,
@@ -18905,7 +18905,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ModelCardSortBy? = nil,
         sortOrder: ModelCardSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelCardsRequest, ListModelCardsResponse> {
         let input = ListModelCardsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18927,7 +18927,7 @@ extension SageMaker {
     @inlinable
     public func listModelExplainabilityJobDefinitionsPaginator(
         _ input: ListModelExplainabilityJobDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelExplainabilityJobDefinitionsRequest, ListModelExplainabilityJobDefinitionsResponse> {
         return .init(
             input: input,
@@ -18957,7 +18957,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelExplainabilityJobDefinitionsRequest, ListModelExplainabilityJobDefinitionsResponse> {
         let input = ListModelExplainabilityJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -18979,7 +18979,7 @@ extension SageMaker {
     @inlinable
     public func listModelMetadataPaginator(
         _ input: ListModelMetadataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelMetadataRequest, ListModelMetadataResponse> {
         return .init(
             input: input,
@@ -18999,7 +18999,7 @@ extension SageMaker {
     public func listModelMetadataPaginator(
         maxResults: Int? = nil,
         searchExpression: ModelMetadataSearchExpression? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelMetadataRequest, ListModelMetadataResponse> {
         let input = ListModelMetadataRequest(
             maxResults: maxResults, 
@@ -19016,7 +19016,7 @@ extension SageMaker {
     @inlinable
     public func listModelPackageGroupsPaginator(
         _ input: ListModelPackageGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelPackageGroupsInput, ListModelPackageGroupsOutput> {
         return .init(
             input: input,
@@ -19046,7 +19046,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ModelPackageGroupSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelPackageGroupsInput, ListModelPackageGroupsOutput> {
         let input = ListModelPackageGroupsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -19068,7 +19068,7 @@ extension SageMaker {
     @inlinable
     public func listModelPackagesPaginator(
         _ input: ListModelPackagesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelPackagesInput, ListModelPackagesOutput> {
         return .init(
             input: input,
@@ -19102,7 +19102,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ModelPackageSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelPackagesInput, ListModelPackagesOutput> {
         let input = ListModelPackagesInput(
             creationTimeAfter: creationTimeAfter, 
@@ -19126,7 +19126,7 @@ extension SageMaker {
     @inlinable
     public func listModelQualityJobDefinitionsPaginator(
         _ input: ListModelQualityJobDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelQualityJobDefinitionsRequest, ListModelQualityJobDefinitionsResponse> {
         return .init(
             input: input,
@@ -19156,7 +19156,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: MonitoringJobDefinitionSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelQualityJobDefinitionsRequest, ListModelQualityJobDefinitionsResponse> {
         let input = ListModelQualityJobDefinitionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -19178,7 +19178,7 @@ extension SageMaker {
     @inlinable
     public func listModelsPaginator(
         _ input: ListModelsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelsInput, ListModelsOutput> {
         return .init(
             input: input,
@@ -19206,7 +19206,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ModelSortKey? = nil,
         sortOrder: OrderKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelsInput, ListModelsOutput> {
         let input = ListModelsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -19227,7 +19227,7 @@ extension SageMaker {
     @inlinable
     public func listMonitoringAlertHistoryPaginator(
         _ input: ListMonitoringAlertHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitoringAlertHistoryRequest, ListMonitoringAlertHistoryResponse> {
         return .init(
             input: input,
@@ -19259,7 +19259,7 @@ extension SageMaker {
         sortBy: MonitoringAlertHistorySortKey? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: MonitoringAlertStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitoringAlertHistoryRequest, ListMonitoringAlertHistoryResponse> {
         let input = ListMonitoringAlertHistoryRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -19282,7 +19282,7 @@ extension SageMaker {
     @inlinable
     public func listMonitoringAlertsPaginator(
         _ input: ListMonitoringAlertsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitoringAlertsRequest, ListMonitoringAlertsResponse> {
         return .init(
             input: input,
@@ -19302,7 +19302,7 @@ extension SageMaker {
     public func listMonitoringAlertsPaginator(
         maxResults: Int? = nil,
         monitoringScheduleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitoringAlertsRequest, ListMonitoringAlertsResponse> {
         let input = ListMonitoringAlertsRequest(
             maxResults: maxResults, 
@@ -19319,7 +19319,7 @@ extension SageMaker {
     @inlinable
     public func listMonitoringExecutionsPaginator(
         _ input: ListMonitoringExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitoringExecutionsRequest, ListMonitoringExecutionsResponse> {
         return .init(
             input: input,
@@ -19363,7 +19363,7 @@ extension SageMaker {
         sortBy: MonitoringExecutionSortKey? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitoringExecutionsRequest, ListMonitoringExecutionsResponse> {
         let input = ListMonitoringExecutionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -19392,7 +19392,7 @@ extension SageMaker {
     @inlinable
     public func listMonitoringSchedulesPaginator(
         _ input: ListMonitoringSchedulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitoringSchedulesRequest, ListMonitoringSchedulesResponse> {
         return .init(
             input: input,
@@ -19432,7 +19432,7 @@ extension SageMaker {
         sortBy: MonitoringScheduleSortKey? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ScheduleStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitoringSchedulesRequest, ListMonitoringSchedulesResponse> {
         let input = ListMonitoringSchedulesRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -19459,7 +19459,7 @@ extension SageMaker {
     @inlinable
     public func listNotebookInstanceLifecycleConfigsPaginator(
         _ input: ListNotebookInstanceLifecycleConfigsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotebookInstanceLifecycleConfigsInput, ListNotebookInstanceLifecycleConfigsOutput> {
         return .init(
             input: input,
@@ -19491,7 +19491,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: NotebookInstanceLifecycleConfigSortKey? = nil,
         sortOrder: NotebookInstanceLifecycleConfigSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotebookInstanceLifecycleConfigsInput, ListNotebookInstanceLifecycleConfigsOutput> {
         let input = ListNotebookInstanceLifecycleConfigsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -19514,7 +19514,7 @@ extension SageMaker {
     @inlinable
     public func listNotebookInstancesPaginator(
         _ input: ListNotebookInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotebookInstancesInput, ListNotebookInstancesOutput> {
         return .init(
             input: input,
@@ -19554,7 +19554,7 @@ extension SageMaker {
         sortBy: NotebookInstanceSortKey? = nil,
         sortOrder: NotebookInstanceSortOrder? = nil,
         statusEquals: NotebookInstanceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotebookInstancesInput, ListNotebookInstancesOutput> {
         let input = ListNotebookInstancesInput(
             additionalCodeRepositoryEquals: additionalCodeRepositoryEquals, 
@@ -19581,7 +19581,7 @@ extension SageMaker {
     @inlinable
     public func listOptimizationJobsPaginator(
         _ input: ListOptimizationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOptimizationJobsRequest, ListOptimizationJobsResponse> {
         return .init(
             input: input,
@@ -19617,7 +19617,7 @@ extension SageMaker {
         sortBy: ListOptimizationJobsSortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: OptimizationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOptimizationJobsRequest, ListOptimizationJobsResponse> {
         let input = ListOptimizationJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -19642,7 +19642,7 @@ extension SageMaker {
     @inlinable
     public func listPartnerAppsPaginator(
         _ input: ListPartnerAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPartnerAppsRequest, ListPartnerAppsResponse> {
         return .init(
             input: input,
@@ -19660,7 +19660,7 @@ extension SageMaker {
     @inlinable
     public func listPartnerAppsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPartnerAppsRequest, ListPartnerAppsResponse> {
         let input = ListPartnerAppsRequest(
             maxResults: maxResults
@@ -19676,7 +19676,7 @@ extension SageMaker {
     @inlinable
     public func listPipelineExecutionStepsPaginator(
         _ input: ListPipelineExecutionStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionStepsRequest, ListPipelineExecutionStepsResponse> {
         return .init(
             input: input,
@@ -19698,7 +19698,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         pipelineExecutionArn: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionStepsRequest, ListPipelineExecutionStepsResponse> {
         let input = ListPipelineExecutionStepsRequest(
             maxResults: maxResults, 
@@ -19716,7 +19716,7 @@ extension SageMaker {
     @inlinable
     public func listPipelineExecutionsPaginator(
         _ input: ListPipelineExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionsRequest, ListPipelineExecutionsResponse> {
         return .init(
             input: input,
@@ -19744,7 +19744,7 @@ extension SageMaker {
         pipelineName: String? = nil,
         sortBy: SortPipelineExecutionsBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineExecutionsRequest, ListPipelineExecutionsResponse> {
         let input = ListPipelineExecutionsRequest(
             createdAfter: createdAfter, 
@@ -19765,7 +19765,7 @@ extension SageMaker {
     @inlinable
     public func listPipelineParametersForExecutionPaginator(
         _ input: ListPipelineParametersForExecutionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineParametersForExecutionRequest, ListPipelineParametersForExecutionResponse> {
         return .init(
             input: input,
@@ -19785,7 +19785,7 @@ extension SageMaker {
     public func listPipelineParametersForExecutionPaginator(
         maxResults: Int? = nil,
         pipelineExecutionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineParametersForExecutionRequest, ListPipelineParametersForExecutionResponse> {
         let input = ListPipelineParametersForExecutionRequest(
             maxResults: maxResults, 
@@ -19802,7 +19802,7 @@ extension SageMaker {
     @inlinable
     public func listPipelineVersionsPaginator(
         _ input: ListPipelineVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineVersionsRequest, ListPipelineVersionsResponse> {
         return .init(
             input: input,
@@ -19828,7 +19828,7 @@ extension SageMaker {
         maxResults: Int? = nil,
         pipelineName: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineVersionsRequest, ListPipelineVersionsResponse> {
         let input = ListPipelineVersionsRequest(
             createdAfter: createdAfter, 
@@ -19848,7 +19848,7 @@ extension SageMaker {
     @inlinable
     public func listPipelinesPaginator(
         _ input: ListPipelinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelinesRequest, ListPipelinesResponse> {
         return .init(
             input: input,
@@ -19876,7 +19876,7 @@ extension SageMaker {
         pipelineNamePrefix: String? = nil,
         sortBy: SortPipelinesBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelinesRequest, ListPipelinesResponse> {
         let input = ListPipelinesRequest(
             createdAfter: createdAfter, 
@@ -19897,7 +19897,7 @@ extension SageMaker {
     @inlinable
     public func listProcessingJobsPaginator(
         _ input: ListProcessingJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProcessingJobsRequest, ListProcessingJobsResponse> {
         return .init(
             input: input,
@@ -19931,7 +19931,7 @@ extension SageMaker {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: ProcessingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProcessingJobsRequest, ListProcessingJobsResponse> {
         let input = ListProcessingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -19955,7 +19955,7 @@ extension SageMaker {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsInput, ListProjectsOutput> {
         return .init(
             input: input,
@@ -19983,7 +19983,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ProjectSortBy? = nil,
         sortOrder: ProjectSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsInput, ListProjectsOutput> {
         let input = ListProjectsInput(
             creationTimeAfter: creationTimeAfter, 
@@ -20004,7 +20004,7 @@ extension SageMaker {
     @inlinable
     public func listResourceCatalogsPaginator(
         _ input: ListResourceCatalogsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceCatalogsRequest, ListResourceCatalogsResponse> {
         return .init(
             input: input,
@@ -20032,7 +20032,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ResourceCatalogSortBy? = nil,
         sortOrder: ResourceCatalogSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceCatalogsRequest, ListResourceCatalogsResponse> {
         let input = ListResourceCatalogsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -20053,7 +20053,7 @@ extension SageMaker {
     @inlinable
     public func listSpacesPaginator(
         _ input: ListSpacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpacesRequest, ListSpacesResponse> {
         return .init(
             input: input,
@@ -20079,7 +20079,7 @@ extension SageMaker {
         sortBy: SpaceSortKey? = nil,
         sortOrder: SortOrder? = nil,
         spaceNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpacesRequest, ListSpacesResponse> {
         let input = ListSpacesRequest(
             domainIdEquals: domainIdEquals, 
@@ -20099,7 +20099,7 @@ extension SageMaker {
     @inlinable
     public func listStageDevicesPaginator(
         _ input: ListStageDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStageDevicesRequest, ListStageDevicesResponse> {
         return .init(
             input: input,
@@ -20123,7 +20123,7 @@ extension SageMaker {
         excludeDevicesDeployedInOtherStage: Bool? = nil,
         maxResults: Int? = nil,
         stageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStageDevicesRequest, ListStageDevicesResponse> {
         let input = ListStageDevicesRequest(
             edgeDeploymentPlanName: edgeDeploymentPlanName, 
@@ -20142,7 +20142,7 @@ extension SageMaker {
     @inlinable
     public func listStudioLifecycleConfigsPaginator(
         _ input: ListStudioLifecycleConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStudioLifecycleConfigsRequest, ListStudioLifecycleConfigsResponse> {
         return .init(
             input: input,
@@ -20176,7 +20176,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: StudioLifecycleConfigSortKey? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStudioLifecycleConfigsRequest, ListStudioLifecycleConfigsResponse> {
         let input = ListStudioLifecycleConfigsRequest(
             appTypeEquals: appTypeEquals, 
@@ -20200,7 +20200,7 @@ extension SageMaker {
     @inlinable
     public func listSubscribedWorkteamsPaginator(
         _ input: ListSubscribedWorkteamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscribedWorkteamsRequest, ListSubscribedWorkteamsResponse> {
         return .init(
             input: input,
@@ -20220,7 +20220,7 @@ extension SageMaker {
     public func listSubscribedWorkteamsPaginator(
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscribedWorkteamsRequest, ListSubscribedWorkteamsResponse> {
         let input = ListSubscribedWorkteamsRequest(
             maxResults: maxResults, 
@@ -20237,7 +20237,7 @@ extension SageMaker {
     @inlinable
     public func listTagsPaginator(
         _ input: ListTagsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsInput, ListTagsOutput> {
         return .init(
             input: input,
@@ -20257,7 +20257,7 @@ extension SageMaker {
     public func listTagsPaginator(
         maxResults: Int? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsInput, ListTagsOutput> {
         let input = ListTagsInput(
             maxResults: maxResults, 
@@ -20274,7 +20274,7 @@ extension SageMaker {
     @inlinable
     public func listTrainingJobsPaginator(
         _ input: ListTrainingJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainingJobsRequest, ListTrainingJobsResponse> {
         return .init(
             input: input,
@@ -20312,7 +20312,7 @@ extension SageMaker {
         statusEquals: TrainingJobStatus? = nil,
         trainingPlanArnEquals: String? = nil,
         warmPoolStatusEquals: WarmPoolResourceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainingJobsRequest, ListTrainingJobsResponse> {
         let input = ListTrainingJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -20338,7 +20338,7 @@ extension SageMaker {
     @inlinable
     public func listTrainingJobsForHyperParameterTuningJobPaginator(
         _ input: ListTrainingJobsForHyperParameterTuningJobRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainingJobsForHyperParameterTuningJobRequest, ListTrainingJobsForHyperParameterTuningJobResponse> {
         return .init(
             input: input,
@@ -20364,7 +20364,7 @@ extension SageMaker {
         sortBy: TrainingJobSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: TrainingJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainingJobsForHyperParameterTuningJobRequest, ListTrainingJobsForHyperParameterTuningJobResponse> {
         let input = ListTrainingJobsForHyperParameterTuningJobRequest(
             hyperParameterTuningJobName: hyperParameterTuningJobName, 
@@ -20384,7 +20384,7 @@ extension SageMaker {
     @inlinable
     public func listTrainingPlansPaginator(
         _ input: ListTrainingPlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainingPlansRequest, ListTrainingPlansResponse> {
         return .init(
             input: input,
@@ -20412,7 +20412,7 @@ extension SageMaker {
         sortOrder: TrainingPlanSortOrder? = nil,
         startTimeAfter: Date? = nil,
         startTimeBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainingPlansRequest, ListTrainingPlansResponse> {
         let input = ListTrainingPlansRequest(
             filters: filters, 
@@ -20433,7 +20433,7 @@ extension SageMaker {
     @inlinable
     public func listTransformJobsPaginator(
         _ input: ListTransformJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTransformJobsRequest, ListTransformJobsResponse> {
         return .init(
             input: input,
@@ -20467,7 +20467,7 @@ extension SageMaker {
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: TransformJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTransformJobsRequest, ListTransformJobsResponse> {
         let input = ListTransformJobsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -20491,7 +20491,7 @@ extension SageMaker {
     @inlinable
     public func listTrialComponentsPaginator(
         _ input: ListTrialComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrialComponentsRequest, ListTrialComponentsResponse> {
         return .init(
             input: input,
@@ -20523,7 +20523,7 @@ extension SageMaker {
         sortOrder: SortOrder? = nil,
         sourceArn: String? = nil,
         trialName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrialComponentsRequest, ListTrialComponentsResponse> {
         let input = ListTrialComponentsRequest(
             createdAfter: createdAfter, 
@@ -20546,7 +20546,7 @@ extension SageMaker {
     @inlinable
     public func listTrialsPaginator(
         _ input: ListTrialsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrialsRequest, ListTrialsResponse> {
         return .init(
             input: input,
@@ -20576,7 +20576,7 @@ extension SageMaker {
         sortBy: SortTrialsBy? = nil,
         sortOrder: SortOrder? = nil,
         trialComponentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrialsRequest, ListTrialsResponse> {
         let input = ListTrialsRequest(
             createdAfter: createdAfter, 
@@ -20598,7 +20598,7 @@ extension SageMaker {
     @inlinable
     public func listUltraServersByReservedCapacityPaginator(
         _ input: ListUltraServersByReservedCapacityRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUltraServersByReservedCapacityRequest, ListUltraServersByReservedCapacityResponse> {
         return .init(
             input: input,
@@ -20618,7 +20618,7 @@ extension SageMaker {
     public func listUltraServersByReservedCapacityPaginator(
         maxResults: Int? = nil,
         reservedCapacityArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUltraServersByReservedCapacityRequest, ListUltraServersByReservedCapacityResponse> {
         let input = ListUltraServersByReservedCapacityRequest(
             maxResults: maxResults, 
@@ -20635,7 +20635,7 @@ extension SageMaker {
     @inlinable
     public func listUserProfilesPaginator(
         _ input: ListUserProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserProfilesRequest, ListUserProfilesResponse> {
         return .init(
             input: input,
@@ -20661,7 +20661,7 @@ extension SageMaker {
         sortBy: UserProfileSortKey? = nil,
         sortOrder: SortOrder? = nil,
         userProfileNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserProfilesRequest, ListUserProfilesResponse> {
         let input = ListUserProfilesRequest(
             domainIdEquals: domainIdEquals, 
@@ -20681,7 +20681,7 @@ extension SageMaker {
     @inlinable
     public func listWorkforcesPaginator(
         _ input: ListWorkforcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkforcesRequest, ListWorkforcesResponse> {
         return .init(
             input: input,
@@ -20705,7 +20705,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ListWorkforcesSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkforcesRequest, ListWorkforcesResponse> {
         let input = ListWorkforcesRequest(
             maxResults: maxResults, 
@@ -20724,7 +20724,7 @@ extension SageMaker {
     @inlinable
     public func listWorkteamsPaginator(
         _ input: ListWorkteamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkteamsRequest, ListWorkteamsResponse> {
         return .init(
             input: input,
@@ -20748,7 +20748,7 @@ extension SageMaker {
         nameContains: String? = nil,
         sortBy: ListWorkteamsSortByOptions? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkteamsRequest, ListWorkteamsResponse> {
         let input = ListWorkteamsRequest(
             maxResults: maxResults, 
@@ -20767,7 +20767,7 @@ extension SageMaker {
     @inlinable
     public func queryLineagePaginator(
         _ input: QueryLineageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryLineageRequest, QueryLineageResponse> {
         return .init(
             input: input,
@@ -20795,7 +20795,7 @@ extension SageMaker {
         maxDepth: Int? = nil,
         maxResults: Int? = nil,
         startArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryLineageRequest, QueryLineageResponse> {
         let input = QueryLineageRequest(
             direction: direction, 
@@ -20816,7 +20816,7 @@ extension SageMaker {
     @inlinable
     public func searchPaginator(
         _ input: SearchRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchRequest, SearchResponse> {
         return .init(
             input: input,
@@ -20846,7 +20846,7 @@ extension SageMaker {
         sortBy: String? = nil,
         sortOrder: SearchSortOrder? = nil,
         visibilityConditions: [VisibilityConditions]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchRequest, SearchResponse> {
         let input = SearchRequest(
             crossAccountFilterOption: crossAccountFilterOption, 
@@ -22307,7 +22307,7 @@ extension SageMaker {
     public func waitUntilEndpointDeleted(
         _ input: DescribeEndpointInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEndpointInput, _>(
             acceptors: [
@@ -22328,7 +22328,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilEndpointDeleted(
         endpointName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEndpointInput(
             endpointName: endpointName
@@ -22345,7 +22345,7 @@ extension SageMaker {
     public func waitUntilEndpointInService(
         _ input: DescribeEndpointInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEndpointInput, _>(
             acceptors: [
@@ -22367,7 +22367,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilEndpointInService(
         endpointName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEndpointInput(
             endpointName: endpointName
@@ -22384,7 +22384,7 @@ extension SageMaker {
     public func waitUntilImageCreated(
         _ input: DescribeImageRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageRequest, _>(
             acceptors: [
@@ -22406,7 +22406,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilImageCreated(
         imageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImageRequest(
             imageName: imageName
@@ -22423,7 +22423,7 @@ extension SageMaker {
     public func waitUntilImageDeleted(
         _ input: DescribeImageRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageRequest, _>(
             acceptors: [
@@ -22445,7 +22445,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilImageDeleted(
         imageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImageRequest(
             imageName: imageName
@@ -22462,7 +22462,7 @@ extension SageMaker {
     public func waitUntilImageUpdated(
         _ input: DescribeImageRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageRequest, _>(
             acceptors: [
@@ -22484,7 +22484,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilImageUpdated(
         imageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImageRequest(
             imageName: imageName
@@ -22501,7 +22501,7 @@ extension SageMaker {
     public func waitUntilImageVersionCreated(
         _ input: DescribeImageVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageVersionRequest, _>(
             acceptors: [
@@ -22527,7 +22527,7 @@ extension SageMaker {
         alias: String? = nil,
         imageName: String? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImageVersionRequest(
             alias: alias, 
@@ -22546,7 +22546,7 @@ extension SageMaker {
     public func waitUntilImageVersionDeleted(
         _ input: DescribeImageVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageVersionRequest, _>(
             acceptors: [
@@ -22572,7 +22572,7 @@ extension SageMaker {
         alias: String? = nil,
         imageName: String? = nil,
         version: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeImageVersionRequest(
             alias: alias, 
@@ -22591,7 +22591,7 @@ extension SageMaker {
     public func waitUntilNotebookInstanceDeleted(
         _ input: DescribeNotebookInstanceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNotebookInstanceInput, _>(
             acceptors: [
@@ -22612,7 +22612,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilNotebookInstanceDeleted(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -22629,7 +22629,7 @@ extension SageMaker {
     public func waitUntilNotebookInstanceInService(
         _ input: DescribeNotebookInstanceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNotebookInstanceInput, _>(
             acceptors: [
@@ -22650,7 +22650,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilNotebookInstanceInService(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -22667,7 +22667,7 @@ extension SageMaker {
     public func waitUntilNotebookInstanceStopped(
         _ input: DescribeNotebookInstanceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNotebookInstanceInput, _>(
             acceptors: [
@@ -22688,7 +22688,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilNotebookInstanceStopped(
         notebookInstanceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNotebookInstanceInput(
             notebookInstanceName: notebookInstanceName
@@ -22705,7 +22705,7 @@ extension SageMaker {
     public func waitUntilProcessingJobCompletedOrStopped(
         _ input: DescribeProcessingJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeProcessingJobRequest, _>(
             acceptors: [
@@ -22728,7 +22728,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilProcessingJobCompletedOrStopped(
         processingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeProcessingJobRequest(
             processingJobName: processingJobName
@@ -22745,7 +22745,7 @@ extension SageMaker {
     public func waitUntilTrainingJobCompletedOrStopped(
         _ input: DescribeTrainingJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeTrainingJobRequest, _>(
             acceptors: [
@@ -22768,7 +22768,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilTrainingJobCompletedOrStopped(
         trainingJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeTrainingJobRequest(
             trainingJobName: trainingJobName
@@ -22785,7 +22785,7 @@ extension SageMaker {
     public func waitUntilTransformJobCompletedOrStopped(
         _ input: DescribeTransformJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeTransformJobRequest, _>(
             acceptors: [
@@ -22808,7 +22808,7 @@ extension SageMaker {
     @inlinable
     public func waitUntilTransformJobCompletedOrStopped(
         transformJobName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeTransformJobRequest(
             transformJobName: transformJobName

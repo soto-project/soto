@@ -129,7 +129,7 @@ public struct AppStream: AWSService {
     /// Associates the specified app block builder with the specified app block.
     @Sendable
     @inlinable
-    public func associateAppBlockBuilderAppBlock(_ input: AssociateAppBlockBuilderAppBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAppBlockBuilderAppBlockResult {
+    public func associateAppBlockBuilderAppBlock(_ input: AssociateAppBlockBuilderAppBlockRequest, logger: Logger = .current) async throws -> AssociateAppBlockBuilderAppBlockResult {
         try await self.client.execute(
             operation: "AssociateAppBlockBuilderAppBlock", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct AppStream: AWSService {
     public func associateAppBlockBuilderAppBlock(
         appBlockArn: String? = nil,
         appBlockBuilderName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAppBlockBuilderAppBlockResult {
         let input = AssociateAppBlockBuilderAppBlockRequest(
             appBlockArn: appBlockArn, 
@@ -161,7 +161,7 @@ public struct AppStream: AWSService {
     /// Associates the specified application with the specified fleet. This is only supported for Elastic fleets.
     @Sendable
     @inlinable
-    public func associateApplicationFleet(_ input: AssociateApplicationFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateApplicationFleetResult {
+    public func associateApplicationFleet(_ input: AssociateApplicationFleetRequest, logger: Logger = .current) async throws -> AssociateApplicationFleetResult {
         try await self.client.execute(
             operation: "AssociateApplicationFleet", 
             path: "/", 
@@ -181,7 +181,7 @@ public struct AppStream: AWSService {
     public func associateApplicationFleet(
         applicationArn: String? = nil,
         fleetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateApplicationFleetResult {
         let input = AssociateApplicationFleetRequest(
             applicationArn: applicationArn, 
@@ -193,7 +193,7 @@ public struct AppStream: AWSService {
     /// Associates an application to entitle.
     @Sendable
     @inlinable
-    public func associateApplicationToEntitlement(_ input: AssociateApplicationToEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateApplicationToEntitlementResult {
+    public func associateApplicationToEntitlement(_ input: AssociateApplicationToEntitlementRequest, logger: Logger = .current) async throws -> AssociateApplicationToEntitlementResult {
         try await self.client.execute(
             operation: "AssociateApplicationToEntitlement", 
             path: "/", 
@@ -215,7 +215,7 @@ public struct AppStream: AWSService {
         applicationIdentifier: String? = nil,
         entitlementName: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateApplicationToEntitlementResult {
         let input = AssociateApplicationToEntitlementRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -228,7 +228,7 @@ public struct AppStream: AWSService {
     /// Associates the specified fleet with the specified stack.
     @Sendable
     @inlinable
-    public func associateFleet(_ input: AssociateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFleetResult {
+    public func associateFleet(_ input: AssociateFleetRequest, logger: Logger = .current) async throws -> AssociateFleetResult {
         try await self.client.execute(
             operation: "AssociateFleet", 
             path: "/", 
@@ -248,7 +248,7 @@ public struct AppStream: AWSService {
     public func associateFleet(
         fleetName: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFleetResult {
         let input = AssociateFleetRequest(
             fleetName: fleetName, 
@@ -260,7 +260,7 @@ public struct AppStream: AWSService {
     /// Associates license included application(s) with an existing image builder instance.
     @Sendable
     @inlinable
-    public func associateSoftwareToImageBuilder(_ input: AssociateSoftwareToImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSoftwareToImageBuilderResult {
+    public func associateSoftwareToImageBuilder(_ input: AssociateSoftwareToImageBuilderRequest, logger: Logger = .current) async throws -> AssociateSoftwareToImageBuilderResult {
         try await self.client.execute(
             operation: "AssociateSoftwareToImageBuilder", 
             path: "/", 
@@ -280,7 +280,7 @@ public struct AppStream: AWSService {
     public func associateSoftwareToImageBuilder(
         imageBuilderName: String? = nil,
         softwareNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSoftwareToImageBuilderResult {
         let input = AssociateSoftwareToImageBuilderRequest(
             imageBuilderName: imageBuilderName, 
@@ -292,7 +292,7 @@ public struct AppStream: AWSService {
     /// Associates the specified users with the specified stacks. Users in a user pool cannot be assigned to stacks with fleets that are joined to an Active Directory domain.
     @Sendable
     @inlinable
-    public func batchAssociateUserStack(_ input: BatchAssociateUserStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateUserStackResult {
+    public func batchAssociateUserStack(_ input: BatchAssociateUserStackRequest, logger: Logger = .current) async throws -> BatchAssociateUserStackResult {
         try await self.client.execute(
             operation: "BatchAssociateUserStack", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func batchAssociateUserStack(
         userStackAssociations: [UserStackAssociation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateUserStackResult {
         let input = BatchAssociateUserStackRequest(
             userStackAssociations: userStackAssociations
@@ -321,7 +321,7 @@ public struct AppStream: AWSService {
     /// Disassociates the specified users from the specified stacks.
     @Sendable
     @inlinable
-    public func batchDisassociateUserStack(_ input: BatchDisassociateUserStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateUserStackResult {
+    public func batchDisassociateUserStack(_ input: BatchDisassociateUserStackRequest, logger: Logger = .current) async throws -> BatchDisassociateUserStackResult {
         try await self.client.execute(
             operation: "BatchDisassociateUserStack", 
             path: "/", 
@@ -339,7 +339,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func batchDisassociateUserStack(
         userStackAssociations: [UserStackAssociation]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateUserStackResult {
         let input = BatchDisassociateUserStackRequest(
             userStackAssociations: userStackAssociations
@@ -350,7 +350,7 @@ public struct AppStream: AWSService {
     /// Copies the image within the same region or to a new region within the same AWS account. Note that any tags you added to the image will not be copied.
     @Sendable
     @inlinable
-    public func copyImage(_ input: CopyImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyImageResponse {
+    public func copyImage(_ input: CopyImageRequest, logger: Logger = .current) async throws -> CopyImageResponse {
         try await self.client.execute(
             operation: "CopyImage", 
             path: "/", 
@@ -374,7 +374,7 @@ public struct AppStream: AWSService {
         destinationImageName: String? = nil,
         destinationRegion: String? = nil,
         sourceImageName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyImageResponse {
         let input = CopyImageRequest(
             destinationImageDescription: destinationImageDescription, 
@@ -388,7 +388,7 @@ public struct AppStream: AWSService {
     /// Creates an app block. App blocks are a WorkSpaces Applications resource that stores the details about the virtual hard disk in an S3 bucket. It also stores the setup script with details about how to mount the virtual hard disk. The virtual hard disk includes the application binaries and other files necessary to launch your applications. Multiple applications can be assigned to a single app block. This is only supported for Elastic fleets.
     @Sendable
     @inlinable
-    public func createAppBlock(_ input: CreateAppBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppBlockResult {
+    public func createAppBlock(_ input: CreateAppBlockRequest, logger: Logger = .current) async throws -> CreateAppBlockResult {
         try await self.client.execute(
             operation: "CreateAppBlock", 
             path: "/", 
@@ -420,7 +420,7 @@ public struct AppStream: AWSService {
         setupScriptDetails: ScriptDetails? = nil,
         sourceS3Location: S3Location? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppBlockResult {
         let input = CreateAppBlockRequest(
             description: description, 
@@ -438,7 +438,7 @@ public struct AppStream: AWSService {
     /// Creates an app block builder.
     @Sendable
     @inlinable
-    public func createAppBlockBuilder(_ input: CreateAppBlockBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppBlockBuilderResult {
+    public func createAppBlockBuilder(_ input: CreateAppBlockBuilderRequest, logger: Logger = .current) async throws -> CreateAppBlockBuilderResult {
         try await self.client.execute(
             operation: "CreateAppBlockBuilder", 
             path: "/", 
@@ -476,7 +476,7 @@ public struct AppStream: AWSService {
         platform: AppBlockBuilderPlatformType? = nil,
         tags: [String: String]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppBlockBuilderResult {
         let input = CreateAppBlockBuilderRequest(
             accessEndpoints: accessEndpoints, 
@@ -497,7 +497,7 @@ public struct AppStream: AWSService {
     /// Creates a URL to start a create app block builder streaming session.
     @Sendable
     @inlinable
-    public func createAppBlockBuilderStreamingURL(_ input: CreateAppBlockBuilderStreamingURLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAppBlockBuilderStreamingURLResult {
+    public func createAppBlockBuilderStreamingURL(_ input: CreateAppBlockBuilderStreamingURLRequest, logger: Logger = .current) async throws -> CreateAppBlockBuilderStreamingURLResult {
         try await self.client.execute(
             operation: "CreateAppBlockBuilderStreamingURL", 
             path: "/", 
@@ -517,7 +517,7 @@ public struct AppStream: AWSService {
     public func createAppBlockBuilderStreamingURL(
         appBlockBuilderName: String? = nil,
         validity: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAppBlockBuilderStreamingURLResult {
         let input = CreateAppBlockBuilderStreamingURLRequest(
             appBlockBuilderName: appBlockBuilderName, 
@@ -529,7 +529,7 @@ public struct AppStream: AWSService {
     /// Creates an application. Applications are a WorkSpaces Applications resource that stores the details about how to launch applications on Elastic fleet streaming instances. An application consists of the launch details, icon, and display name. Applications are associated with an app block that contains the application binaries and other files. The applications assigned to an Elastic fleet are the applications users can launch.  This is only supported for Elastic fleets.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResult {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResult {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -567,7 +567,7 @@ public struct AppStream: AWSService {
         platforms: [PlatformType]? = nil,
         tags: [String: String]? = nil,
         workingDirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResult {
         let input = CreateApplicationRequest(
             appBlockArn: appBlockArn, 
@@ -588,7 +588,7 @@ public struct AppStream: AWSService {
     /// Creates a Directory Config object in WorkSpaces Applications. This object includes the configuration information required to join fleets and image builders to Microsoft Active Directory domains.
     @Sendable
     @inlinable
-    public func createDirectoryConfig(_ input: CreateDirectoryConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectoryConfigResult {
+    public func createDirectoryConfig(_ input: CreateDirectoryConfigRequest, logger: Logger = .current) async throws -> CreateDirectoryConfigResult {
         try await self.client.execute(
             operation: "CreateDirectoryConfig", 
             path: "/", 
@@ -612,7 +612,7 @@ public struct AppStream: AWSService {
         directoryName: String? = nil,
         organizationalUnitDistinguishedNames: [String]? = nil,
         serviceAccountCredentials: ServiceAccountCredentials? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectoryConfigResult {
         let input = CreateDirectoryConfigRequest(
             certificateBasedAuthProperties: certificateBasedAuthProperties, 
@@ -626,7 +626,7 @@ public struct AppStream: AWSService {
     /// Creates a new entitlement. Entitlements control access to specific applications within a stack, based on user attributes. Entitlements apply to SAML 2.0 federated user identities. WorkSpaces Applications user pool and streaming URL users are entitled to all applications in a stack. Entitlements don't apply to the desktop stream view application, or to applications managed by a dynamic app provider using the Dynamic Application Framework.
     @Sendable
     @inlinable
-    public func createEntitlement(_ input: CreateEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEntitlementResult {
+    public func createEntitlement(_ input: CreateEntitlementRequest, logger: Logger = .current) async throws -> CreateEntitlementResult {
         try await self.client.execute(
             operation: "CreateEntitlement", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct AppStream: AWSService {
         description: String? = nil,
         name: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEntitlementResult {
         let input = CreateEntitlementRequest(
             appVisibility: appVisibility, 
@@ -667,7 +667,7 @@ public struct AppStream: AWSService {
     /// Creates a task to export a WorkSpaces Applications image to an EC2 AMI. This allows you to use your customized WorkSpaces Applications images with other AWS services or for backup purposes.
     @Sendable
     @inlinable
-    public func createExportImageTask(_ input: CreateExportImageTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportImageTaskResult {
+    public func createExportImageTask(_ input: CreateExportImageTaskRequest, logger: Logger = .current) async throws -> CreateExportImageTaskResult {
         try await self.client.execute(
             operation: "CreateExportImageTask", 
             path: "/", 
@@ -693,7 +693,7 @@ public struct AppStream: AWSService {
         iamRoleArn: String? = nil,
         imageName: String? = nil,
         tagSpecifications: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExportImageTaskResult {
         let input = CreateExportImageTaskRequest(
             amiDescription: amiDescription, 
@@ -708,7 +708,7 @@ public struct AppStream: AWSService {
     /// Creates a fleet. A fleet consists of streaming instances that your users access for their applications and desktops.
     @Sendable
     @inlinable
-    public func createFleet(_ input: CreateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFleetResult {
+    public func createFleet(_ input: CreateFleetRequest, logger: Logger = .current) async throws -> CreateFleetResult {
         try await self.client.execute(
             operation: "CreateFleet", 
             path: "/", 
@@ -772,7 +772,7 @@ public struct AppStream: AWSService {
         tags: [String: String]? = nil,
         usbDeviceFilterStrings: [String]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFleetResult {
         let input = CreateFleetRequest(
             computeCapacity: computeCapacity, 
@@ -806,7 +806,7 @@ public struct AppStream: AWSService {
     /// Creates an image builder. An image builder is a virtual machine that is used to create an image. The initial state of the builder is PENDING. When it is ready, the state is RUNNING.
     @Sendable
     @inlinable
-    public func createImageBuilder(_ input: CreateImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageBuilderResult {
+    public func createImageBuilder(_ input: CreateImageBuilderRequest, logger: Logger = .current) async throws -> CreateImageBuilderResult {
         try await self.client.execute(
             operation: "CreateImageBuilder", 
             path: "/", 
@@ -856,7 +856,7 @@ public struct AppStream: AWSService {
         softwaresToUninstall: [String]? = nil,
         tags: [String: String]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImageBuilderResult {
         let input = CreateImageBuilderRequest(
             accessEndpoints: accessEndpoints, 
@@ -883,7 +883,7 @@ public struct AppStream: AWSService {
     /// Creates a URL to start an image builder streaming session.
     @Sendable
     @inlinable
-    public func createImageBuilderStreamingURL(_ input: CreateImageBuilderStreamingURLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageBuilderStreamingURLResult {
+    public func createImageBuilderStreamingURL(_ input: CreateImageBuilderStreamingURLRequest, logger: Logger = .current) async throws -> CreateImageBuilderStreamingURLResult {
         try await self.client.execute(
             operation: "CreateImageBuilderStreamingURL", 
             path: "/", 
@@ -903,7 +903,7 @@ public struct AppStream: AWSService {
     public func createImageBuilderStreamingURL(
         name: String? = nil,
         validity: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImageBuilderStreamingURLResult {
         let input = CreateImageBuilderStreamingURLRequest(
             name: name, 
@@ -915,7 +915,7 @@ public struct AppStream: AWSService {
     /// Creates a custom WorkSpaces Applications image by importing an EC2 AMI. This allows you to use your own customized AMI to create WorkSpaces Applications images that support additional instance types beyond the standard stream.* instances.
     @Sendable
     @inlinable
-    public func createImportedImage(_ input: CreateImportedImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImportedImageResult {
+    public func createImportedImage(_ input: CreateImportedImageRequest, logger: Logger = .current) async throws -> CreateImportedImageResult {
         try await self.client.execute(
             operation: "CreateImportedImage", 
             path: "/", 
@@ -953,7 +953,7 @@ public struct AppStream: AWSService {
         sourceAmiId: String? = nil,
         tags: [String: String]? = nil,
         workspaceImageId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImportedImageResult {
         let input = CreateImportedImageRequest(
             agentSoftwareVersion: agentSoftwareVersion, 
@@ -974,7 +974,7 @@ public struct AppStream: AWSService {
     /// Creates a stack to start streaming applications to users. A stack consists of an associated fleet, user access policies, and storage configurations.
     @Sendable
     @inlinable
-    public func createStack(_ input: CreateStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStackResult {
+    public func createStack(_ input: CreateStackRequest, logger: Logger = .current) async throws -> CreateStackResult {
         try await self.client.execute(
             operation: "CreateStack", 
             path: "/", 
@@ -1018,7 +1018,7 @@ public struct AppStream: AWSService {
         streamingExperienceSettings: StreamingExperienceSettings? = nil,
         tags: [String: String]? = nil,
         userSettings: [UserSetting]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStackResult {
         let input = CreateStackRequest(
             accessEndpoints: accessEndpoints, 
@@ -1042,7 +1042,7 @@ public struct AppStream: AWSService {
     /// Creates a temporary URL to start an WorkSpaces Applications streaming session for the specified user. A streaming URL enables application streaming to be tested without user setup.
     @Sendable
     @inlinable
-    public func createStreamingURL(_ input: CreateStreamingURLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamingURLResult {
+    public func createStreamingURL(_ input: CreateStreamingURLRequest, logger: Logger = .current) async throws -> CreateStreamingURLResult {
         try await self.client.execute(
             operation: "CreateStreamingURL", 
             path: "/", 
@@ -1070,7 +1070,7 @@ public struct AppStream: AWSService {
         stackName: String? = nil,
         userId: String? = nil,
         validity: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamingURLResult {
         let input = CreateStreamingURLRequest(
             applicationId: applicationId, 
@@ -1086,7 +1086,7 @@ public struct AppStream: AWSService {
     /// Creates custom branding that customizes the appearance of the streaming application catalog page.
     @Sendable
     @inlinable
-    public func createThemeForStack(_ input: CreateThemeForStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThemeForStackResult {
+    public func createThemeForStack(_ input: CreateThemeForStackRequest, logger: Logger = .current) async throws -> CreateThemeForStackResult {
         try await self.client.execute(
             operation: "CreateThemeForStack", 
             path: "/", 
@@ -1114,7 +1114,7 @@ public struct AppStream: AWSService {
         stackName: String? = nil,
         themeStyling: ThemeStyling? = nil,
         titleText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThemeForStackResult {
         let input = CreateThemeForStackRequest(
             faviconS3Location: faviconS3Location, 
@@ -1130,7 +1130,7 @@ public struct AppStream: AWSService {
     /// Creates a new image with the latest Windows operating system updates, driver updates, and WorkSpaces Applications agent software. For more information, see the "Update an Image by Using Managed WorkSpaces Applications Image Updates" section in Administer Your WorkSpaces Applications Images, in the Amazon WorkSpaces Applications Administration Guide.
     @Sendable
     @inlinable
-    public func createUpdatedImage(_ input: CreateUpdatedImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUpdatedImageResult {
+    public func createUpdatedImage(_ input: CreateUpdatedImageRequest, logger: Logger = .current) async throws -> CreateUpdatedImageResult {
         try await self.client.execute(
             operation: "CreateUpdatedImage", 
             path: "/", 
@@ -1158,7 +1158,7 @@ public struct AppStream: AWSService {
         newImageDisplayName: String? = nil,
         newImageName: String? = nil,
         newImageTags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUpdatedImageResult {
         let input = CreateUpdatedImageRequest(
             dryRun: dryRun, 
@@ -1174,7 +1174,7 @@ public struct AppStream: AWSService {
     /// Creates a usage report subscription. Usage reports are generated daily.
     @Sendable
     @inlinable
-    public func createUsageReportSubscription(logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUsageReportSubscriptionResult {
+    public func createUsageReportSubscription(logger: Logger = .current) async throws -> CreateUsageReportSubscriptionResult {
         try await self.client.execute(
             operation: "CreateUsageReportSubscription", 
             path: "/", 
@@ -1187,7 +1187,7 @@ public struct AppStream: AWSService {
     /// Creates a new user in the user pool.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResult {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResult {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -1213,7 +1213,7 @@ public struct AppStream: AWSService {
         lastName: String? = nil,
         messageAction: MessageAction? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResult {
         let input = CreateUserRequest(
             authenticationType: authenticationType, 
@@ -1228,7 +1228,7 @@ public struct AppStream: AWSService {
     /// Deletes an app block.
     @Sendable
     @inlinable
-    public func deleteAppBlock(_ input: DeleteAppBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppBlockResult {
+    public func deleteAppBlock(_ input: DeleteAppBlockRequest, logger: Logger = .current) async throws -> DeleteAppBlockResult {
         try await self.client.execute(
             operation: "DeleteAppBlock", 
             path: "/", 
@@ -1246,7 +1246,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteAppBlock(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppBlockResult {
         let input = DeleteAppBlockRequest(
             name: name
@@ -1257,7 +1257,7 @@ public struct AppStream: AWSService {
     /// Deletes an app block builder. An app block builder can only be deleted when it has no association with an app block.
     @Sendable
     @inlinable
-    public func deleteAppBlockBuilder(_ input: DeleteAppBlockBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppBlockBuilderResult {
+    public func deleteAppBlockBuilder(_ input: DeleteAppBlockBuilderRequest, logger: Logger = .current) async throws -> DeleteAppBlockBuilderResult {
         try await self.client.execute(
             operation: "DeleteAppBlockBuilder", 
             path: "/", 
@@ -1275,7 +1275,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteAppBlockBuilder(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppBlockBuilderResult {
         let input = DeleteAppBlockBuilderRequest(
             name: name
@@ -1286,7 +1286,7 @@ public struct AppStream: AWSService {
     /// Deletes an application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResult {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResult {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -1304,7 +1304,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteApplication(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResult {
         let input = DeleteApplicationRequest(
             name: name
@@ -1315,7 +1315,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified Directory Config object from WorkSpaces Applications. This object includes the information required to join streaming instances to an Active Directory domain.
     @Sendable
     @inlinable
-    public func deleteDirectoryConfig(_ input: DeleteDirectoryConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDirectoryConfigResult {
+    public func deleteDirectoryConfig(_ input: DeleteDirectoryConfigRequest, logger: Logger = .current) async throws -> DeleteDirectoryConfigResult {
         try await self.client.execute(
             operation: "DeleteDirectoryConfig", 
             path: "/", 
@@ -1333,7 +1333,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteDirectoryConfig(
         directoryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDirectoryConfigResult {
         let input = DeleteDirectoryConfigRequest(
             directoryName: directoryName
@@ -1344,7 +1344,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified entitlement.
     @Sendable
     @inlinable
-    public func deleteEntitlement(_ input: DeleteEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEntitlementResult {
+    public func deleteEntitlement(_ input: DeleteEntitlementRequest, logger: Logger = .current) async throws -> DeleteEntitlementResult {
         try await self.client.execute(
             operation: "DeleteEntitlement", 
             path: "/", 
@@ -1364,7 +1364,7 @@ public struct AppStream: AWSService {
     public func deleteEntitlement(
         name: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEntitlementResult {
         let input = DeleteEntitlementRequest(
             name: name, 
@@ -1376,7 +1376,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified fleet.
     @Sendable
     @inlinable
-    public func deleteFleet(_ input: DeleteFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFleetResult {
+    public func deleteFleet(_ input: DeleteFleetRequest, logger: Logger = .current) async throws -> DeleteFleetResult {
         try await self.client.execute(
             operation: "DeleteFleet", 
             path: "/", 
@@ -1394,7 +1394,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteFleet(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFleetResult {
         let input = DeleteFleetRequest(
             name: name
@@ -1405,7 +1405,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified image. You cannot delete an image when it is in use.   After you delete an image, you cannot provision new capacity using the image.
     @Sendable
     @inlinable
-    public func deleteImage(_ input: DeleteImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageResult {
+    public func deleteImage(_ input: DeleteImageRequest, logger: Logger = .current) async throws -> DeleteImageResult {
         try await self.client.execute(
             operation: "DeleteImage", 
             path: "/", 
@@ -1423,7 +1423,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteImage(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageResult {
         let input = DeleteImageRequest(
             name: name
@@ -1434,7 +1434,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified image builder and releases the capacity.
     @Sendable
     @inlinable
-    public func deleteImageBuilder(_ input: DeleteImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageBuilderResult {
+    public func deleteImageBuilder(_ input: DeleteImageBuilderRequest, logger: Logger = .current) async throws -> DeleteImageBuilderResult {
         try await self.client.execute(
             operation: "DeleteImageBuilder", 
             path: "/", 
@@ -1452,7 +1452,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteImageBuilder(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageBuilderResult {
         let input = DeleteImageBuilderRequest(
             name: name
@@ -1463,7 +1463,7 @@ public struct AppStream: AWSService {
     /// Deletes permissions for the specified private image. After you delete permissions for an image, AWS accounts to which you previously granted these permissions can no longer use the image.
     @Sendable
     @inlinable
-    public func deleteImagePermissions(_ input: DeleteImagePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImagePermissionsResult {
+    public func deleteImagePermissions(_ input: DeleteImagePermissionsRequest, logger: Logger = .current) async throws -> DeleteImagePermissionsResult {
         try await self.client.execute(
             operation: "DeleteImagePermissions", 
             path: "/", 
@@ -1483,7 +1483,7 @@ public struct AppStream: AWSService {
     public func deleteImagePermissions(
         name: String? = nil,
         sharedAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImagePermissionsResult {
         let input = DeleteImagePermissionsRequest(
             name: name, 
@@ -1495,7 +1495,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified stack. After the stack is deleted, the application streaming environment provided by the stack is no longer available to users. Also, any reservations made for application streaming sessions for the stack are released.
     @Sendable
     @inlinable
-    public func deleteStack(_ input: DeleteStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStackResult {
+    public func deleteStack(_ input: DeleteStackRequest, logger: Logger = .current) async throws -> DeleteStackResult {
         try await self.client.execute(
             operation: "DeleteStack", 
             path: "/", 
@@ -1513,7 +1513,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteStack(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStackResult {
         let input = DeleteStackRequest(
             name: name
@@ -1524,7 +1524,7 @@ public struct AppStream: AWSService {
     /// Deletes custom branding that customizes the appearance of the streaming application catalog page.
     @Sendable
     @inlinable
-    public func deleteThemeForStack(_ input: DeleteThemeForStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThemeForStackResult {
+    public func deleteThemeForStack(_ input: DeleteThemeForStackRequest, logger: Logger = .current) async throws -> DeleteThemeForStackResult {
         try await self.client.execute(
             operation: "DeleteThemeForStack", 
             path: "/", 
@@ -1542,7 +1542,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func deleteThemeForStack(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThemeForStackResult {
         let input = DeleteThemeForStackRequest(
             stackName: stackName
@@ -1553,7 +1553,7 @@ public struct AppStream: AWSService {
     /// Disables usage report generation.
     @Sendable
     @inlinable
-    public func deleteUsageReportSubscription(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUsageReportSubscriptionResult {
+    public func deleteUsageReportSubscription(logger: Logger = .current) async throws -> DeleteUsageReportSubscriptionResult {
         try await self.client.execute(
             operation: "DeleteUsageReportSubscription", 
             path: "/", 
@@ -1566,7 +1566,7 @@ public struct AppStream: AWSService {
     /// Deletes a user from the user pool.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResult {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResult {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -1586,7 +1586,7 @@ public struct AppStream: AWSService {
     public func deleteUser(
         authenticationType: AuthenticationType? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResult {
         let input = DeleteUserRequest(
             authenticationType: authenticationType, 
@@ -1598,7 +1598,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more app block builder associations.
     @Sendable
     @inlinable
-    public func describeAppBlockBuilderAppBlockAssociations(_ input: DescribeAppBlockBuilderAppBlockAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppBlockBuilderAppBlockAssociationsResult {
+    public func describeAppBlockBuilderAppBlockAssociations(_ input: DescribeAppBlockBuilderAppBlockAssociationsRequest, logger: Logger = .current) async throws -> DescribeAppBlockBuilderAppBlockAssociationsResult {
         try await self.client.execute(
             operation: "DescribeAppBlockBuilderAppBlockAssociations", 
             path: "/", 
@@ -1622,7 +1622,7 @@ public struct AppStream: AWSService {
         appBlockBuilderName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppBlockBuilderAppBlockAssociationsResult {
         let input = DescribeAppBlockBuilderAppBlockAssociationsRequest(
             appBlockArn: appBlockArn, 
@@ -1636,7 +1636,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more app block builders.
     @Sendable
     @inlinable
-    public func describeAppBlockBuilders(_ input: DescribeAppBlockBuildersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppBlockBuildersResult {
+    public func describeAppBlockBuilders(_ input: DescribeAppBlockBuildersRequest, logger: Logger = .current) async throws -> DescribeAppBlockBuildersResult {
         try await self.client.execute(
             operation: "DescribeAppBlockBuilders", 
             path: "/", 
@@ -1658,7 +1658,7 @@ public struct AppStream: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppBlockBuildersResult {
         let input = DescribeAppBlockBuildersRequest(
             maxResults: maxResults, 
@@ -1671,7 +1671,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more app blocks.
     @Sendable
     @inlinable
-    public func describeAppBlocks(_ input: DescribeAppBlocksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppBlocksResult {
+    public func describeAppBlocks(_ input: DescribeAppBlocksRequest, logger: Logger = .current) async throws -> DescribeAppBlocksResult {
         try await self.client.execute(
             operation: "DescribeAppBlocks", 
             path: "/", 
@@ -1693,7 +1693,7 @@ public struct AppStream: AWSService {
         arns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppBlocksResult {
         let input = DescribeAppBlocksRequest(
             arns: arns, 
@@ -1706,7 +1706,7 @@ public struct AppStream: AWSService {
     /// Retrieves license included application usage information.
     @Sendable
     @inlinable
-    public func describeAppLicenseUsage(_ input: DescribeAppLicenseUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppLicenseUsageResult {
+    public func describeAppLicenseUsage(_ input: DescribeAppLicenseUsageRequest, logger: Logger = .current) async throws -> DescribeAppLicenseUsageResult {
         try await self.client.execute(
             operation: "DescribeAppLicenseUsage", 
             path: "/", 
@@ -1728,7 +1728,7 @@ public struct AppStream: AWSService {
         billingPeriod: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppLicenseUsageResult {
         let input = DescribeAppLicenseUsageRequest(
             billingPeriod: billingPeriod, 
@@ -1741,7 +1741,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more application fleet associations. Either ApplicationArn or FleetName must be specified.
     @Sendable
     @inlinable
-    public func describeApplicationFleetAssociations(_ input: DescribeApplicationFleetAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationFleetAssociationsResult {
+    public func describeApplicationFleetAssociations(_ input: DescribeApplicationFleetAssociationsRequest, logger: Logger = .current) async throws -> DescribeApplicationFleetAssociationsResult {
         try await self.client.execute(
             operation: "DescribeApplicationFleetAssociations", 
             path: "/", 
@@ -1765,7 +1765,7 @@ public struct AppStream: AWSService {
         fleetName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationFleetAssociationsResult {
         let input = DescribeApplicationFleetAssociationsRequest(
             applicationArn: applicationArn, 
@@ -1779,7 +1779,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more applications.
     @Sendable
     @inlinable
-    public func describeApplications(_ input: DescribeApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationsResult {
+    public func describeApplications(_ input: DescribeApplicationsRequest, logger: Logger = .current) async throws -> DescribeApplicationsResult {
         try await self.client.execute(
             operation: "DescribeApplications", 
             path: "/", 
@@ -1801,7 +1801,7 @@ public struct AppStream: AWSService {
         arns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationsResult {
         let input = DescribeApplicationsRequest(
             arns: arns, 
@@ -1814,7 +1814,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more specified Directory Config objects for WorkSpaces Applications, if the names for these objects are provided. Otherwise, all Directory Config objects in the account are described. These objects include the configuration information required to join fleets and image builders to Microsoft Active Directory domains.   Although the response syntax in this topic includes the account password, this password is not returned in the actual response.
     @Sendable
     @inlinable
-    public func describeDirectoryConfigs(_ input: DescribeDirectoryConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectoryConfigsResult {
+    public func describeDirectoryConfigs(_ input: DescribeDirectoryConfigsRequest, logger: Logger = .current) async throws -> DescribeDirectoryConfigsResult {
         try await self.client.execute(
             operation: "DescribeDirectoryConfigs", 
             path: "/", 
@@ -1836,7 +1836,7 @@ public struct AppStream: AWSService {
         directoryNames: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectoryConfigsResult {
         let input = DescribeDirectoryConfigsRequest(
             directoryNames: directoryNames, 
@@ -1849,7 +1849,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one of more entitlements.
     @Sendable
     @inlinable
-    public func describeEntitlements(_ input: DescribeEntitlementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntitlementsResult {
+    public func describeEntitlements(_ input: DescribeEntitlementsRequest, logger: Logger = .current) async throws -> DescribeEntitlementsResult {
         try await self.client.execute(
             operation: "DescribeEntitlements", 
             path: "/", 
@@ -1873,7 +1873,7 @@ public struct AppStream: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntitlementsResult {
         let input = DescribeEntitlementsRequest(
             maxResults: maxResults, 
@@ -1887,7 +1887,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more specified fleets, if the fleet names are provided. Otherwise, all fleets in the account are described.
     @Sendable
     @inlinable
-    public func describeFleets(_ input: DescribeFleetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetsResult {
+    public func describeFleets(_ input: DescribeFleetsRequest, logger: Logger = .current) async throws -> DescribeFleetsResult {
         try await self.client.execute(
             operation: "DescribeFleets", 
             path: "/", 
@@ -1907,7 +1907,7 @@ public struct AppStream: AWSService {
     public func describeFleets(
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetsResult {
         let input = DescribeFleetsRequest(
             names: names, 
@@ -1919,7 +1919,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more specified image builders, if the image builder names are provided. Otherwise, all image builders in the account are described.
     @Sendable
     @inlinable
-    public func describeImageBuilders(_ input: DescribeImageBuildersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageBuildersResult {
+    public func describeImageBuilders(_ input: DescribeImageBuildersRequest, logger: Logger = .current) async throws -> DescribeImageBuildersResult {
         try await self.client.execute(
             operation: "DescribeImageBuilders", 
             path: "/", 
@@ -1941,7 +1941,7 @@ public struct AppStream: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageBuildersResult {
         let input = DescribeImageBuildersRequest(
             maxResults: maxResults, 
@@ -1954,7 +1954,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes the permissions for shared AWS account IDs on a private image that you own.
     @Sendable
     @inlinable
-    public func describeImagePermissions(_ input: DescribeImagePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImagePermissionsResult {
+    public func describeImagePermissions(_ input: DescribeImagePermissionsRequest, logger: Logger = .current) async throws -> DescribeImagePermissionsResult {
         try await self.client.execute(
             operation: "DescribeImagePermissions", 
             path: "/", 
@@ -1978,7 +1978,7 @@ public struct AppStream: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         sharedAwsAccountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImagePermissionsResult {
         let input = DescribeImagePermissionsRequest(
             maxResults: maxResults, 
@@ -1992,7 +1992,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more specified images, if the image names or image ARNs are provided. Otherwise, all images in the account are described.
     @Sendable
     @inlinable
-    public func describeImages(_ input: DescribeImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImagesResult {
+    public func describeImages(_ input: DescribeImagesRequest, logger: Logger = .current) async throws -> DescribeImagesResult {
         try await self.client.execute(
             operation: "DescribeImages", 
             path: "/", 
@@ -2018,7 +2018,7 @@ public struct AppStream: AWSService {
         names: [String]? = nil,
         nextToken: String? = nil,
         type: VisibilityType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImagesResult {
         let input = DescribeImagesRequest(
             arns: arns, 
@@ -2033,7 +2033,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes the streaming sessions for a specified stack and fleet. If a UserId is provided for the stack and fleet, only streaming sessions for that user are described. If an authentication type is not provided,  the default is to authenticate users using a streaming URL.
     @Sendable
     @inlinable
-    public func describeSessions(_ input: DescribeSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSessionsResult {
+    public func describeSessions(_ input: DescribeSessionsRequest, logger: Logger = .current) async throws -> DescribeSessionsResult {
         try await self.client.execute(
             operation: "DescribeSessions", 
             path: "/", 
@@ -2063,7 +2063,7 @@ public struct AppStream: AWSService {
         nextToken: String? = nil,
         stackName: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSessionsResult {
         let input = DescribeSessionsRequest(
             authenticationType: authenticationType, 
@@ -2080,7 +2080,7 @@ public struct AppStream: AWSService {
     /// Retrieves license included application associations for a specified resource.
     @Sendable
     @inlinable
-    public func describeSoftwareAssociations(_ input: DescribeSoftwareAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSoftwareAssociationsResult {
+    public func describeSoftwareAssociations(_ input: DescribeSoftwareAssociationsRequest, logger: Logger = .current) async throws -> DescribeSoftwareAssociationsResult {
         try await self.client.execute(
             operation: "DescribeSoftwareAssociations", 
             path: "/", 
@@ -2102,7 +2102,7 @@ public struct AppStream: AWSService {
         associatedResource: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSoftwareAssociationsResult {
         let input = DescribeSoftwareAssociationsRequest(
             associatedResource: associatedResource, 
@@ -2115,7 +2115,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more specified stacks, if the stack names are provided. Otherwise, all stacks in the account are described.
     @Sendable
     @inlinable
-    public func describeStacks(_ input: DescribeStacksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStacksResult {
+    public func describeStacks(_ input: DescribeStacksRequest, logger: Logger = .current) async throws -> DescribeStacksResult {
         try await self.client.execute(
             operation: "DescribeStacks", 
             path: "/", 
@@ -2135,7 +2135,7 @@ public struct AppStream: AWSService {
     public func describeStacks(
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStacksResult {
         let input = DescribeStacksRequest(
             names: names, 
@@ -2147,7 +2147,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes the theme for a specified stack. A theme is custom branding that customizes the appearance of the streaming application catalog page.
     @Sendable
     @inlinable
-    public func describeThemeForStack(_ input: DescribeThemeForStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThemeForStackResult {
+    public func describeThemeForStack(_ input: DescribeThemeForStackRequest, logger: Logger = .current) async throws -> DescribeThemeForStackResult {
         try await self.client.execute(
             operation: "DescribeThemeForStack", 
             path: "/", 
@@ -2165,7 +2165,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func describeThemeForStack(
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThemeForStackResult {
         let input = DescribeThemeForStackRequest(
             stackName: stackName
@@ -2176,7 +2176,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more usage report subscriptions.
     @Sendable
     @inlinable
-    public func describeUsageReportSubscriptions(_ input: DescribeUsageReportSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUsageReportSubscriptionsResult {
+    public func describeUsageReportSubscriptions(_ input: DescribeUsageReportSubscriptionsRequest, logger: Logger = .current) async throws -> DescribeUsageReportSubscriptionsResult {
         try await self.client.execute(
             operation: "DescribeUsageReportSubscriptions", 
             path: "/", 
@@ -2196,7 +2196,7 @@ public struct AppStream: AWSService {
     public func describeUsageReportSubscriptions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUsageReportSubscriptionsResult {
         let input = DescribeUsageReportSubscriptionsRequest(
             maxResults: maxResults, 
@@ -2208,7 +2208,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes the UserStackAssociation objects. You must specify either or both of the following:   The stack name   The user name (email address of the user associated with the stack) and the authentication type for the user
     @Sendable
     @inlinable
-    public func describeUserStackAssociations(_ input: DescribeUserStackAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserStackAssociationsResult {
+    public func describeUserStackAssociations(_ input: DescribeUserStackAssociationsRequest, logger: Logger = .current) async throws -> DescribeUserStackAssociationsResult {
         try await self.client.execute(
             operation: "DescribeUserStackAssociations", 
             path: "/", 
@@ -2234,7 +2234,7 @@ public struct AppStream: AWSService {
         nextToken: String? = nil,
         stackName: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserStackAssociationsResult {
         let input = DescribeUserStackAssociationsRequest(
             authenticationType: authenticationType, 
@@ -2249,7 +2249,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list that describes one or more specified users in the user pool.
     @Sendable
     @inlinable
-    public func describeUsers(_ input: DescribeUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUsersResult {
+    public func describeUsers(_ input: DescribeUsersRequest, logger: Logger = .current) async throws -> DescribeUsersResult {
         try await self.client.execute(
             operation: "DescribeUsers", 
             path: "/", 
@@ -2271,7 +2271,7 @@ public struct AppStream: AWSService {
         authenticationType: AuthenticationType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUsersResult {
         let input = DescribeUsersRequest(
             authenticationType: authenticationType, 
@@ -2284,7 +2284,7 @@ public struct AppStream: AWSService {
     /// Disables the specified user in the user pool. Users can't sign in to WorkSpaces Applications until they are re-enabled. This action does not delete the user.
     @Sendable
     @inlinable
-    public func disableUser(_ input: DisableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableUserResult {
+    public func disableUser(_ input: DisableUserRequest, logger: Logger = .current) async throws -> DisableUserResult {
         try await self.client.execute(
             operation: "DisableUser", 
             path: "/", 
@@ -2304,7 +2304,7 @@ public struct AppStream: AWSService {
     public func disableUser(
         authenticationType: AuthenticationType? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableUserResult {
         let input = DisableUserRequest(
             authenticationType: authenticationType, 
@@ -2316,7 +2316,7 @@ public struct AppStream: AWSService {
     /// Disassociates a specified app block builder from a specified app block.
     @Sendable
     @inlinable
-    public func disassociateAppBlockBuilderAppBlock(_ input: DisassociateAppBlockBuilderAppBlockRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAppBlockBuilderAppBlockResult {
+    public func disassociateAppBlockBuilderAppBlock(_ input: DisassociateAppBlockBuilderAppBlockRequest, logger: Logger = .current) async throws -> DisassociateAppBlockBuilderAppBlockResult {
         try await self.client.execute(
             operation: "DisassociateAppBlockBuilderAppBlock", 
             path: "/", 
@@ -2336,7 +2336,7 @@ public struct AppStream: AWSService {
     public func disassociateAppBlockBuilderAppBlock(
         appBlockArn: String? = nil,
         appBlockBuilderName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAppBlockBuilderAppBlockResult {
         let input = DisassociateAppBlockBuilderAppBlockRequest(
             appBlockArn: appBlockArn, 
@@ -2348,7 +2348,7 @@ public struct AppStream: AWSService {
     /// Disassociates the specified application from the fleet.
     @Sendable
     @inlinable
-    public func disassociateApplicationFleet(_ input: DisassociateApplicationFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateApplicationFleetResult {
+    public func disassociateApplicationFleet(_ input: DisassociateApplicationFleetRequest, logger: Logger = .current) async throws -> DisassociateApplicationFleetResult {
         try await self.client.execute(
             operation: "DisassociateApplicationFleet", 
             path: "/", 
@@ -2368,7 +2368,7 @@ public struct AppStream: AWSService {
     public func disassociateApplicationFleet(
         applicationArn: String? = nil,
         fleetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateApplicationFleetResult {
         let input = DisassociateApplicationFleetRequest(
             applicationArn: applicationArn, 
@@ -2380,7 +2380,7 @@ public struct AppStream: AWSService {
     /// Deletes the specified application from the specified entitlement.
     @Sendable
     @inlinable
-    public func disassociateApplicationFromEntitlement(_ input: DisassociateApplicationFromEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateApplicationFromEntitlementResult {
+    public func disassociateApplicationFromEntitlement(_ input: DisassociateApplicationFromEntitlementRequest, logger: Logger = .current) async throws -> DisassociateApplicationFromEntitlementResult {
         try await self.client.execute(
             operation: "DisassociateApplicationFromEntitlement", 
             path: "/", 
@@ -2402,7 +2402,7 @@ public struct AppStream: AWSService {
         applicationIdentifier: String? = nil,
         entitlementName: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateApplicationFromEntitlementResult {
         let input = DisassociateApplicationFromEntitlementRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -2415,7 +2415,7 @@ public struct AppStream: AWSService {
     /// Disassociates the specified fleet from the specified stack.
     @Sendable
     @inlinable
-    public func disassociateFleet(_ input: DisassociateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFleetResult {
+    public func disassociateFleet(_ input: DisassociateFleetRequest, logger: Logger = .current) async throws -> DisassociateFleetResult {
         try await self.client.execute(
             operation: "DisassociateFleet", 
             path: "/", 
@@ -2435,7 +2435,7 @@ public struct AppStream: AWSService {
     public func disassociateFleet(
         fleetName: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFleetResult {
         let input = DisassociateFleetRequest(
             fleetName: fleetName, 
@@ -2447,7 +2447,7 @@ public struct AppStream: AWSService {
     /// Removes license included application(s) association(s) from an image builder instance.
     @Sendable
     @inlinable
-    public func disassociateSoftwareFromImageBuilder(_ input: DisassociateSoftwareFromImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSoftwareFromImageBuilderResult {
+    public func disassociateSoftwareFromImageBuilder(_ input: DisassociateSoftwareFromImageBuilderRequest, logger: Logger = .current) async throws -> DisassociateSoftwareFromImageBuilderResult {
         try await self.client.execute(
             operation: "DisassociateSoftwareFromImageBuilder", 
             path: "/", 
@@ -2467,7 +2467,7 @@ public struct AppStream: AWSService {
     public func disassociateSoftwareFromImageBuilder(
         imageBuilderName: String? = nil,
         softwareNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSoftwareFromImageBuilderResult {
         let input = DisassociateSoftwareFromImageBuilderRequest(
             imageBuilderName: imageBuilderName, 
@@ -2479,7 +2479,7 @@ public struct AppStream: AWSService {
     /// Drains the instance hosting the specified streaming session. The instance stops accepting new sessions while existing sessions continue uninterrupted. Once all sessions end, the instance is reclaimed and replaced. This only applies to multi-session fleets.
     @Sendable
     @inlinable
-    public func drainSessionInstance(_ input: DrainSessionInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DrainSessionInstanceResult {
+    public func drainSessionInstance(_ input: DrainSessionInstanceRequest, logger: Logger = .current) async throws -> DrainSessionInstanceResult {
         try await self.client.execute(
             operation: "DrainSessionInstance", 
             path: "/", 
@@ -2497,7 +2497,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func drainSessionInstance(
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DrainSessionInstanceResult {
         let input = DrainSessionInstanceRequest(
             sessionId: sessionId
@@ -2508,7 +2508,7 @@ public struct AppStream: AWSService {
     /// Enables a user in the user pool. After being enabled, users can sign in to WorkSpaces Applications and open applications from the stacks to which they are assigned.
     @Sendable
     @inlinable
-    public func enableUser(_ input: EnableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableUserResult {
+    public func enableUser(_ input: EnableUserRequest, logger: Logger = .current) async throws -> EnableUserResult {
         try await self.client.execute(
             operation: "EnableUser", 
             path: "/", 
@@ -2528,7 +2528,7 @@ public struct AppStream: AWSService {
     public func enableUser(
         authenticationType: AuthenticationType? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableUserResult {
         let input = EnableUserRequest(
             authenticationType: authenticationType, 
@@ -2540,7 +2540,7 @@ public struct AppStream: AWSService {
     /// Immediately stops the specified streaming session.
     @Sendable
     @inlinable
-    public func expireSession(_ input: ExpireSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExpireSessionResult {
+    public func expireSession(_ input: ExpireSessionRequest, logger: Logger = .current) async throws -> ExpireSessionResult {
         try await self.client.execute(
             operation: "ExpireSession", 
             path: "/", 
@@ -2558,7 +2558,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func expireSession(
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExpireSessionResult {
         let input = ExpireSessionRequest(
             sessionId: sessionId
@@ -2569,7 +2569,7 @@ public struct AppStream: AWSService {
     /// Retrieves information about an export image task, including its current state, progress, and any error details.
     @Sendable
     @inlinable
-    public func getExportImageTask(_ input: GetExportImageTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportImageTaskResult {
+    public func getExportImageTask(_ input: GetExportImageTaskRequest, logger: Logger = .current) async throws -> GetExportImageTaskResult {
         try await self.client.execute(
             operation: "GetExportImageTask", 
             path: "/", 
@@ -2587,7 +2587,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func getExportImageTask(
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportImageTaskResult {
         let input = GetExportImageTaskRequest(
             taskId: taskId
@@ -2598,7 +2598,7 @@ public struct AppStream: AWSService {
     /// Retrieves the name of the fleet that is associated with the specified stack.
     @Sendable
     @inlinable
-    public func listAssociatedFleets(_ input: ListAssociatedFleetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedFleetsResult {
+    public func listAssociatedFleets(_ input: ListAssociatedFleetsRequest, logger: Logger = .current) async throws -> ListAssociatedFleetsResult {
         try await self.client.execute(
             operation: "ListAssociatedFleets", 
             path: "/", 
@@ -2618,7 +2618,7 @@ public struct AppStream: AWSService {
     public func listAssociatedFleets(
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedFleetsResult {
         let input = ListAssociatedFleetsRequest(
             nextToken: nextToken, 
@@ -2630,7 +2630,7 @@ public struct AppStream: AWSService {
     /// Retrieves the name of the stack with which the specified fleet is associated.
     @Sendable
     @inlinable
-    public func listAssociatedStacks(_ input: ListAssociatedStacksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedStacksResult {
+    public func listAssociatedStacks(_ input: ListAssociatedStacksRequest, logger: Logger = .current) async throws -> ListAssociatedStacksResult {
         try await self.client.execute(
             operation: "ListAssociatedStacks", 
             path: "/", 
@@ -2650,7 +2650,7 @@ public struct AppStream: AWSService {
     public func listAssociatedStacks(
         fleetName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedStacksResult {
         let input = ListAssociatedStacksRequest(
             fleetName: fleetName, 
@@ -2662,7 +2662,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list of entitled applications.
     @Sendable
     @inlinable
-    public func listEntitledApplications(_ input: ListEntitledApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitledApplicationsResult {
+    public func listEntitledApplications(_ input: ListEntitledApplicationsRequest, logger: Logger = .current) async throws -> ListEntitledApplicationsResult {
         try await self.client.execute(
             operation: "ListEntitledApplications", 
             path: "/", 
@@ -2686,7 +2686,7 @@ public struct AppStream: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitledApplicationsResult {
         let input = ListEntitledApplicationsRequest(
             entitlementName: entitlementName, 
@@ -2700,7 +2700,7 @@ public struct AppStream: AWSService {
     /// Lists export image tasks, with optional filtering and pagination. Use this operation to monitor the status of multiple export operations.
     @Sendable
     @inlinable
-    public func listExportImageTasks(_ input: ListExportImageTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportImageTasksResult {
+    public func listExportImageTasks(_ input: ListExportImageTasksRequest, logger: Logger = .current) async throws -> ListExportImageTasksResult {
         try await self.client.execute(
             operation: "ListExportImageTasks", 
             path: "/", 
@@ -2722,7 +2722,7 @@ public struct AppStream: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportImageTasksResult {
         let input = ListExportImageTasksRequest(
             filters: filters, 
@@ -2735,7 +2735,7 @@ public struct AppStream: AWSService {
     /// Retrieves a list of all tags for the specified WorkSpaces Applications resource. You can tag WorkSpaces Applications image builders, images, fleets, and stacks. For more information about tags, see Tagging Your Resources in the Amazon WorkSpaces Applications Administration Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2753,7 +2753,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2764,7 +2764,7 @@ public struct AppStream: AWSService {
     /// Starts an app block builder. An app block builder can only be started when it's associated with an app block. Starting an app block builder starts a new instance, which is equivalent to an elastic fleet instance with application builder assistance functionality.
     @Sendable
     @inlinable
-    public func startAppBlockBuilder(_ input: StartAppBlockBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAppBlockBuilderResult {
+    public func startAppBlockBuilder(_ input: StartAppBlockBuilderRequest, logger: Logger = .current) async throws -> StartAppBlockBuilderResult {
         try await self.client.execute(
             operation: "StartAppBlockBuilder", 
             path: "/", 
@@ -2782,7 +2782,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func startAppBlockBuilder(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAppBlockBuilderResult {
         let input = StartAppBlockBuilderRequest(
             name: name
@@ -2793,7 +2793,7 @@ public struct AppStream: AWSService {
     /// Starts the specified fleet.
     @Sendable
     @inlinable
-    public func startFleet(_ input: StartFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFleetResult {
+    public func startFleet(_ input: StartFleetRequest, logger: Logger = .current) async throws -> StartFleetResult {
         try await self.client.execute(
             operation: "StartFleet", 
             path: "/", 
@@ -2811,7 +2811,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func startFleet(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFleetResult {
         let input = StartFleetRequest(
             name: name
@@ -2822,7 +2822,7 @@ public struct AppStream: AWSService {
     /// Starts the specified image builder.
     @Sendable
     @inlinable
-    public func startImageBuilder(_ input: StartImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImageBuilderResult {
+    public func startImageBuilder(_ input: StartImageBuilderRequest, logger: Logger = .current) async throws -> StartImageBuilderResult {
         try await self.client.execute(
             operation: "StartImageBuilder", 
             path: "/", 
@@ -2842,7 +2842,7 @@ public struct AppStream: AWSService {
     public func startImageBuilder(
         appstreamAgentVersion: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImageBuilderResult {
         let input = StartImageBuilderRequest(
             appstreamAgentVersion: appstreamAgentVersion, 
@@ -2854,7 +2854,7 @@ public struct AppStream: AWSService {
     /// Initiates license included applications deployment to an image builder instance.
     @Sendable
     @inlinable
-    public func startSoftwareDeploymentToImageBuilder(_ input: StartSoftwareDeploymentToImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSoftwareDeploymentToImageBuilderResult {
+    public func startSoftwareDeploymentToImageBuilder(_ input: StartSoftwareDeploymentToImageBuilderRequest, logger: Logger = .current) async throws -> StartSoftwareDeploymentToImageBuilderResult {
         try await self.client.execute(
             operation: "StartSoftwareDeploymentToImageBuilder", 
             path: "/", 
@@ -2874,7 +2874,7 @@ public struct AppStream: AWSService {
     public func startSoftwareDeploymentToImageBuilder(
         imageBuilderName: String? = nil,
         retryFailedDeployments: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSoftwareDeploymentToImageBuilderResult {
         let input = StartSoftwareDeploymentToImageBuilderRequest(
             imageBuilderName: imageBuilderName, 
@@ -2886,7 +2886,7 @@ public struct AppStream: AWSService {
     /// Stops an app block builder. Stopping an app block builder terminates the instance, and the instance state is not persisted.
     @Sendable
     @inlinable
-    public func stopAppBlockBuilder(_ input: StopAppBlockBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAppBlockBuilderResult {
+    public func stopAppBlockBuilder(_ input: StopAppBlockBuilderRequest, logger: Logger = .current) async throws -> StopAppBlockBuilderResult {
         try await self.client.execute(
             operation: "StopAppBlockBuilder", 
             path: "/", 
@@ -2904,7 +2904,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func stopAppBlockBuilder(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAppBlockBuilderResult {
         let input = StopAppBlockBuilderRequest(
             name: name
@@ -2915,7 +2915,7 @@ public struct AppStream: AWSService {
     /// Stops the specified fleet.
     @Sendable
     @inlinable
-    public func stopFleet(_ input: StopFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopFleetResult {
+    public func stopFleet(_ input: StopFleetRequest, logger: Logger = .current) async throws -> StopFleetResult {
         try await self.client.execute(
             operation: "StopFleet", 
             path: "/", 
@@ -2933,7 +2933,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func stopFleet(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopFleetResult {
         let input = StopFleetRequest(
             name: name
@@ -2944,7 +2944,7 @@ public struct AppStream: AWSService {
     /// Stops the specified image builder.
     @Sendable
     @inlinable
-    public func stopImageBuilder(_ input: StopImageBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopImageBuilderResult {
+    public func stopImageBuilder(_ input: StopImageBuilderRequest, logger: Logger = .current) async throws -> StopImageBuilderResult {
         try await self.client.execute(
             operation: "StopImageBuilder", 
             path: "/", 
@@ -2962,7 +2962,7 @@ public struct AppStream: AWSService {
     @inlinable
     public func stopImageBuilder(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopImageBuilderResult {
         let input = StopImageBuilderRequest(
             name: name
@@ -2973,7 +2973,7 @@ public struct AppStream: AWSService {
     /// Adds or overwrites one or more tags for the specified WorkSpaces Applications resource. You can tag WorkSpaces Applications image builders, images, fleets, and stacks. Each tag consists of a key and an optional value. If a resource already has a tag with the same key,  this operation updates its value. To list the current tags for your resources, use ListTagsForResource. To disassociate tags from your resources, use UntagResource. For more information about tags, see Tagging Your Resources in the Amazon WorkSpaces Applications Administration Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2993,7 +2993,7 @@ public struct AppStream: AWSService {
     public func tagResource(
         resourceArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3005,7 +3005,7 @@ public struct AppStream: AWSService {
     /// Disassociates one or more specified tags from the specified WorkSpaces Applications resource. To list the current tags for your resources, use ListTagsForResource. For more information about tags, see Tagging Your Resources in the Amazon WorkSpaces Applications Administration Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -3025,7 +3025,7 @@ public struct AppStream: AWSService {
     public func untagResource(
         resourceArn: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3037,7 +3037,7 @@ public struct AppStream: AWSService {
     /// Updates an app block builder. If the app block builder is in the STARTING or STOPPING state, you can't update it. If the app block builder is in the RUNNING state, you can only update the DisplayName and Description. If the app block builder is in the STOPPED state, you can update any attribute except the Name.
     @Sendable
     @inlinable
-    public func updateAppBlockBuilder(_ input: UpdateAppBlockBuilderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppBlockBuilderResult {
+    public func updateAppBlockBuilder(_ input: UpdateAppBlockBuilderRequest, logger: Logger = .current) async throws -> UpdateAppBlockBuilderResult {
         try await self.client.execute(
             operation: "UpdateAppBlockBuilder", 
             path: "/", 
@@ -3075,7 +3075,7 @@ public struct AppStream: AWSService {
         name: String? = nil,
         platform: PlatformType? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppBlockBuilderResult {
         let input = UpdateAppBlockBuilderRequest(
             accessEndpoints: accessEndpoints, 
@@ -3096,7 +3096,7 @@ public struct AppStream: AWSService {
     /// Updates the specified application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResult {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResult {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -3130,7 +3130,7 @@ public struct AppStream: AWSService {
         launchPath: String? = nil,
         name: String? = nil,
         workingDirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResult {
         let input = UpdateApplicationRequest(
             appBlockArn: appBlockArn, 
@@ -3149,7 +3149,7 @@ public struct AppStream: AWSService {
     /// Updates the specified Directory Config object in WorkSpaces Applications. This object includes the configuration information required to join fleets and image builders to Microsoft Active Directory domains.
     @Sendable
     @inlinable
-    public func updateDirectoryConfig(_ input: UpdateDirectoryConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDirectoryConfigResult {
+    public func updateDirectoryConfig(_ input: UpdateDirectoryConfigRequest, logger: Logger = .current) async throws -> UpdateDirectoryConfigResult {
         try await self.client.execute(
             operation: "UpdateDirectoryConfig", 
             path: "/", 
@@ -3173,7 +3173,7 @@ public struct AppStream: AWSService {
         directoryName: String? = nil,
         organizationalUnitDistinguishedNames: [String]? = nil,
         serviceAccountCredentials: ServiceAccountCredentials? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDirectoryConfigResult {
         let input = UpdateDirectoryConfigRequest(
             certificateBasedAuthProperties: certificateBasedAuthProperties, 
@@ -3187,7 +3187,7 @@ public struct AppStream: AWSService {
     /// Updates the specified entitlement.
     @Sendable
     @inlinable
-    public func updateEntitlement(_ input: UpdateEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEntitlementResult {
+    public func updateEntitlement(_ input: UpdateEntitlementRequest, logger: Logger = .current) async throws -> UpdateEntitlementResult {
         try await self.client.execute(
             operation: "UpdateEntitlement", 
             path: "/", 
@@ -3213,7 +3213,7 @@ public struct AppStream: AWSService {
         description: String? = nil,
         name: String? = nil,
         stackName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEntitlementResult {
         let input = UpdateEntitlementRequest(
             appVisibility: appVisibility, 
@@ -3228,7 +3228,7 @@ public struct AppStream: AWSService {
     /// Updates the specified fleet. If the fleet is in the STOPPED state, you can update any attribute except the fleet name. If the fleet is in the RUNNING state, you can update the following based on the fleet type:   Always-On and On-Demand fleet types You can update the  DisplayName, ComputeCapacity, ImageARN, ImageName, IdleDisconnectTimeoutInSeconds, and DisconnectTimeoutInSeconds attributes.   Elastic fleet type You can update the  DisplayName, IdleDisconnectTimeoutInSeconds, DisconnectTimeoutInSeconds, MaxConcurrentSessions, SessionScriptS3Location and UsbDeviceFilterStrings attributes.   If the fleet is in the STARTING or STOPPED state, you can't update it.
     @Sendable
     @inlinable
-    public func updateFleet(_ input: UpdateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFleetResult {
+    public func updateFleet(_ input: UpdateFleetRequest, logger: Logger = .current) async throws -> UpdateFleetResult {
         try await self.client.execute(
             operation: "UpdateFleet", 
             path: "/", 
@@ -3290,7 +3290,7 @@ public struct AppStream: AWSService {
         streamView: StreamView? = nil,
         usbDeviceFilterStrings: [String]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFleetResult {
         let input = UpdateFleetRequest(
             attributesToDelete: attributesToDelete, 
@@ -3323,7 +3323,7 @@ public struct AppStream: AWSService {
     /// Adds or updates permissions for the specified private image.
     @Sendable
     @inlinable
-    public func updateImagePermissions(_ input: UpdateImagePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImagePermissionsResult {
+    public func updateImagePermissions(_ input: UpdateImagePermissionsRequest, logger: Logger = .current) async throws -> UpdateImagePermissionsResult {
         try await self.client.execute(
             operation: "UpdateImagePermissions", 
             path: "/", 
@@ -3345,7 +3345,7 @@ public struct AppStream: AWSService {
         imagePermissions: ImagePermissions? = nil,
         name: String? = nil,
         sharedAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImagePermissionsResult {
         let input = UpdateImagePermissionsRequest(
             imagePermissions: imagePermissions, 
@@ -3358,7 +3358,7 @@ public struct AppStream: AWSService {
     /// Updates the specified fields for the specified stack.
     @Sendable
     @inlinable
-    public func updateStack(_ input: UpdateStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStackResult {
+    public func updateStack(_ input: UpdateStackRequest, logger: Logger = .current) async throws -> UpdateStackResult {
         try await self.client.execute(
             operation: "UpdateStack", 
             path: "/", 
@@ -3402,7 +3402,7 @@ public struct AppStream: AWSService {
         storageConnectors: [StorageConnector]? = nil,
         streamingExperienceSettings: StreamingExperienceSettings? = nil,
         userSettings: [UserSetting]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStackResult {
         let input = UpdateStackRequest(
             accessEndpoints: accessEndpoints, 
@@ -3426,7 +3426,7 @@ public struct AppStream: AWSService {
     /// Updates custom branding that customizes the appearance of the streaming application catalog page.
     @Sendable
     @inlinable
-    public func updateThemeForStack(_ input: UpdateThemeForStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThemeForStackResult {
+    public func updateThemeForStack(_ input: UpdateThemeForStackRequest, logger: Logger = .current) async throws -> UpdateThemeForStackResult {
         try await self.client.execute(
             operation: "UpdateThemeForStack", 
             path: "/", 
@@ -3458,7 +3458,7 @@ public struct AppStream: AWSService {
         state: ThemeState? = nil,
         themeStyling: ThemeStyling? = nil,
         titleText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThemeForStackResult {
         let input = UpdateThemeForStackRequest(
             attributesToDelete: attributesToDelete, 
@@ -3495,7 +3495,7 @@ extension AppStream {
     @inlinable
     public func describeAppBlockBuilderAppBlockAssociationsPaginator(
         _ input: DescribeAppBlockBuilderAppBlockAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAppBlockBuilderAppBlockAssociationsRequest, DescribeAppBlockBuilderAppBlockAssociationsResult> {
         return .init(
             input: input,
@@ -3517,7 +3517,7 @@ extension AppStream {
         appBlockArn: String? = nil,
         appBlockBuilderName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAppBlockBuilderAppBlockAssociationsRequest, DescribeAppBlockBuilderAppBlockAssociationsResult> {
         let input = DescribeAppBlockBuilderAppBlockAssociationsRequest(
             appBlockArn: appBlockArn, 
@@ -3535,7 +3535,7 @@ extension AppStream {
     @inlinable
     public func describeAppBlockBuildersPaginator(
         _ input: DescribeAppBlockBuildersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAppBlockBuildersRequest, DescribeAppBlockBuildersResult> {
         return .init(
             input: input,
@@ -3555,7 +3555,7 @@ extension AppStream {
     public func describeAppBlockBuildersPaginator(
         maxResults: Int? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAppBlockBuildersRequest, DescribeAppBlockBuildersResult> {
         let input = DescribeAppBlockBuildersRequest(
             maxResults: maxResults, 
@@ -3572,7 +3572,7 @@ extension AppStream {
     @inlinable
     public func describeImagePermissionsPaginator(
         _ input: DescribeImagePermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeImagePermissionsRequest, DescribeImagePermissionsResult> {
         return .init(
             input: input,
@@ -3594,7 +3594,7 @@ extension AppStream {
         maxResults: Int? = nil,
         name: String? = nil,
         sharedAwsAccountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeImagePermissionsRequest, DescribeImagePermissionsResult> {
         let input = DescribeImagePermissionsRequest(
             maxResults: maxResults, 
@@ -3612,7 +3612,7 @@ extension AppStream {
     @inlinable
     public func describeImagesPaginator(
         _ input: DescribeImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeImagesRequest, DescribeImagesResult> {
         return .init(
             input: input,
@@ -3636,7 +3636,7 @@ extension AppStream {
         maxResults: Int? = nil,
         names: [String]? = nil,
         type: VisibilityType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeImagesRequest, DescribeImagesResult> {
         let input = DescribeImagesRequest(
             arns: arns, 
@@ -3709,7 +3709,7 @@ extension AppStream {
     public func waitUntilFleetStarted(
         _ input: DescribeFleetsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFleetsRequest, _>(
             acceptors: [
@@ -3732,7 +3732,7 @@ extension AppStream {
     public func waitUntilFleetStarted(
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFleetsRequest(
             names: names, 
@@ -3750,7 +3750,7 @@ extension AppStream {
     public func waitUntilFleetStopped(
         _ input: DescribeFleetsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFleetsRequest, _>(
             acceptors: [
@@ -3773,7 +3773,7 @@ extension AppStream {
     public func waitUntilFleetStopped(
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFleetsRequest(
             names: names, 

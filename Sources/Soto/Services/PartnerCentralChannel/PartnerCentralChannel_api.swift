@@ -119,7 +119,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Accepts a pending channel handshake request from another AWS account.
     @Sendable
     @inlinable
-    public func acceptChannelHandshake(_ input: AcceptChannelHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptChannelHandshakeResponse {
+    public func acceptChannelHandshake(_ input: AcceptChannelHandshakeRequest, logger: Logger = .current) async throws -> AcceptChannelHandshakeResponse {
         try await self.client.execute(
             operation: "AcceptChannelHandshake", 
             path: "/AcceptChannelHandshake", 
@@ -139,7 +139,7 @@ public struct PartnerCentralChannel: AWSService {
     public func acceptChannelHandshake(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptChannelHandshakeResponse {
         let input = AcceptChannelHandshakeRequest(
             catalog: catalog, 
@@ -151,7 +151,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Cancels a pending channel handshake request.
     @Sendable
     @inlinable
-    public func cancelChannelHandshake(_ input: CancelChannelHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelChannelHandshakeResponse {
+    public func cancelChannelHandshake(_ input: CancelChannelHandshakeRequest, logger: Logger = .current) async throws -> CancelChannelHandshakeResponse {
         try await self.client.execute(
             operation: "CancelChannelHandshake", 
             path: "/CancelChannelHandshake", 
@@ -171,7 +171,7 @@ public struct PartnerCentralChannel: AWSService {
     public func cancelChannelHandshake(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelChannelHandshakeResponse {
         let input = CancelChannelHandshakeRequest(
             catalog: catalog, 
@@ -183,7 +183,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Creates a new channel handshake request to establish a partnership with another AWS account.
     @Sendable
     @inlinable
-    public func createChannelHandshake(_ input: CreateChannelHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelHandshakeResponse {
+    public func createChannelHandshake(_ input: CreateChannelHandshakeRequest, logger: Logger = .current) async throws -> CreateChannelHandshakeResponse {
         try await self.client.execute(
             operation: "CreateChannelHandshake", 
             path: "/CreateChannelHandshake", 
@@ -211,7 +211,7 @@ public struct PartnerCentralChannel: AWSService {
         handshakeType: HandshakeType,
         payload: ChannelHandshakePayload? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelHandshakeResponse {
         let input = CreateChannelHandshakeRequest(
             associatedResourceIdentifier: associatedResourceIdentifier, 
@@ -227,7 +227,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Creates a new program management account for managing partner relationships.
     @Sendable
     @inlinable
-    public func createProgramManagementAccount(_ input: CreateProgramManagementAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProgramManagementAccountResponse {
+    public func createProgramManagementAccount(_ input: CreateProgramManagementAccountRequest, logger: Logger = .current) async throws -> CreateProgramManagementAccountResponse {
         try await self.client.execute(
             operation: "CreateProgramManagementAccount", 
             path: "/CreateProgramManagementAccount", 
@@ -255,7 +255,7 @@ public struct PartnerCentralChannel: AWSService {
         displayName: String,
         program: Program,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProgramManagementAccountResponse {
         let input = CreateProgramManagementAccountRequest(
             accountId: accountId, 
@@ -271,7 +271,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Creates a new partner relationship between accounts.
     @Sendable
     @inlinable
-    public func createRelationship(_ input: CreateRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelationshipResponse {
+    public func createRelationship(_ input: CreateRelationshipRequest, logger: Logger = .current) async throws -> CreateRelationshipResponse {
         try await self.client.execute(
             operation: "CreateRelationship", 
             path: "/CreateRelationship", 
@@ -307,7 +307,7 @@ public struct PartnerCentralChannel: AWSService {
         resaleAccountModel: ResaleAccountModel? = nil,
         sector: Sector,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRelationshipResponse {
         let input = CreateRelationshipRequest(
             associatedAccountId: associatedAccountId, 
@@ -327,7 +327,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Deletes a program management account.
     @Sendable
     @inlinable
-    public func deleteProgramManagementAccount(_ input: DeleteProgramManagementAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProgramManagementAccountResponse {
+    public func deleteProgramManagementAccount(_ input: DeleteProgramManagementAccountRequest, logger: Logger = .current) async throws -> DeleteProgramManagementAccountResponse {
         try await self.client.execute(
             operation: "DeleteProgramManagementAccount", 
             path: "/DeleteProgramManagementAccount", 
@@ -349,7 +349,7 @@ public struct PartnerCentralChannel: AWSService {
         catalog: String,
         clientToken: String? = DeleteProgramManagementAccountRequest.idempotencyToken(),
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProgramManagementAccountResponse {
         let input = DeleteProgramManagementAccountRequest(
             catalog: catalog, 
@@ -362,7 +362,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Deletes a partner relationship.
     @Sendable
     @inlinable
-    public func deleteRelationship(_ input: DeleteRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRelationshipResponse {
+    public func deleteRelationship(_ input: DeleteRelationshipRequest, logger: Logger = .current) async throws -> DeleteRelationshipResponse {
         try await self.client.execute(
             operation: "DeleteRelationship", 
             path: "/DeleteRelationship", 
@@ -386,7 +386,7 @@ public struct PartnerCentralChannel: AWSService {
         clientToken: String? = DeleteRelationshipRequest.idempotencyToken(),
         identifier: String,
         programManagementAccountIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRelationshipResponse {
         let input = DeleteRelationshipRequest(
             catalog: catalog, 
@@ -400,7 +400,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Retrieves details of a specific partner relationship.
     @Sendable
     @inlinable
-    public func getRelationship(_ input: GetRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationshipResponse {
+    public func getRelationship(_ input: GetRelationshipRequest, logger: Logger = .current) async throws -> GetRelationshipResponse {
         try await self.client.execute(
             operation: "GetRelationship", 
             path: "/GetRelationship", 
@@ -422,7 +422,7 @@ public struct PartnerCentralChannel: AWSService {
         catalog: String,
         identifier: String,
         programManagementAccountIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationshipResponse {
         let input = GetRelationshipRequest(
             catalog: catalog, 
@@ -435,7 +435,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Lists channel handshakes based on specified criteria.
     @Sendable
     @inlinable
-    public func listChannelHandshakes(_ input: ListChannelHandshakesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelHandshakesResponse {
+    public func listChannelHandshakes(_ input: ListChannelHandshakesRequest, logger: Logger = .current) async throws -> ListChannelHandshakesResponse {
         try await self.client.execute(
             operation: "ListChannelHandshakes", 
             path: "/ListChannelHandshakes", 
@@ -469,7 +469,7 @@ public struct PartnerCentralChannel: AWSService {
         nextToken: String? = nil,
         participantType: ParticipantType,
         statuses: [HandshakeStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelHandshakesResponse {
         let input = ListChannelHandshakesRequest(
             associatedResourceIdentifiers: associatedResourceIdentifiers, 
@@ -488,7 +488,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Lists program management accounts based on specified criteria.
     @Sendable
     @inlinable
-    public func listProgramManagementAccounts(_ input: ListProgramManagementAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProgramManagementAccountsResponse {
+    public func listProgramManagementAccounts(_ input: ListProgramManagementAccountsRequest, logger: Logger = .current) async throws -> ListProgramManagementAccountsResponse {
         try await self.client.execute(
             operation: "ListProgramManagementAccounts", 
             path: "/ListProgramManagementAccounts", 
@@ -520,7 +520,7 @@ public struct PartnerCentralChannel: AWSService {
         programs: [Program]? = nil,
         sort: ListProgramManagementAccountsSortBase? = nil,
         statuses: [ProgramManagementAccountStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProgramManagementAccountsResponse {
         let input = ListProgramManagementAccountsRequest(
             accountIds: accountIds, 
@@ -538,7 +538,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Lists partner relationships based on specified criteria.
     @Sendable
     @inlinable
-    public func listRelationships(_ input: ListRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRelationshipsResponse {
+    public func listRelationships(_ input: ListRelationshipsRequest, logger: Logger = .current) async throws -> ListRelationshipsResponse {
         try await self.client.execute(
             operation: "ListRelationships", 
             path: "/ListRelationships", 
@@ -570,7 +570,7 @@ public struct PartnerCentralChannel: AWSService {
         nextToken: String? = nil,
         programManagementAccountIdentifiers: [String]? = nil,
         sort: ListRelationshipsSortBase? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRelationshipsResponse {
         let input = ListRelationshipsRequest(
             associatedAccountIds: associatedAccountIds, 
@@ -588,7 +588,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Lists tags associated with a specific resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -606,7 +606,7 @@ public struct PartnerCentralChannel: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -617,7 +617,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Rejects a pending channel handshake request.
     @Sendable
     @inlinable
-    public func rejectChannelHandshake(_ input: RejectChannelHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectChannelHandshakeResponse {
+    public func rejectChannelHandshake(_ input: RejectChannelHandshakeRequest, logger: Logger = .current) async throws -> RejectChannelHandshakeResponse {
         try await self.client.execute(
             operation: "RejectChannelHandshake", 
             path: "/RejectChannelHandshake", 
@@ -637,7 +637,7 @@ public struct PartnerCentralChannel: AWSService {
     public func rejectChannelHandshake(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectChannelHandshakeResponse {
         let input = RejectChannelHandshakeRequest(
             catalog: catalog, 
@@ -649,7 +649,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Adds or updates tags for a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -669,7 +669,7 @@ public struct PartnerCentralChannel: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -681,7 +681,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Removes tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -701,7 +701,7 @@ public struct PartnerCentralChannel: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -713,7 +713,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Updates the properties of a program management account.
     @Sendable
     @inlinable
-    public func updateProgramManagementAccount(_ input: UpdateProgramManagementAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProgramManagementAccountResponse {
+    public func updateProgramManagementAccount(_ input: UpdateProgramManagementAccountRequest, logger: Logger = .current) async throws -> UpdateProgramManagementAccountResponse {
         try await self.client.execute(
             operation: "UpdateProgramManagementAccount", 
             path: "/UpdateProgramManagementAccount", 
@@ -737,7 +737,7 @@ public struct PartnerCentralChannel: AWSService {
         displayName: String? = nil,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProgramManagementAccountResponse {
         let input = UpdateProgramManagementAccountRequest(
             catalog: catalog, 
@@ -751,7 +751,7 @@ public struct PartnerCentralChannel: AWSService {
     /// Updates the properties of a partner relationship.
     @Sendable
     @inlinable
-    public func updateRelationship(_ input: UpdateRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelationshipResponse {
+    public func updateRelationship(_ input: UpdateRelationshipRequest, logger: Logger = .current) async throws -> UpdateRelationshipResponse {
         try await self.client.execute(
             operation: "UpdateRelationship", 
             path: "/UpdateRelationship", 
@@ -779,7 +779,7 @@ public struct PartnerCentralChannel: AWSService {
         programManagementAccountIdentifier: String,
         requestedSupportPlan: SupportPlan? = nil,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRelationshipResponse {
         let input = UpdateRelationshipRequest(
             catalog: catalog, 
@@ -814,7 +814,7 @@ extension PartnerCentralChannel {
     @inlinable
     public func listChannelHandshakesPaginator(
         _ input: ListChannelHandshakesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelHandshakesRequest, ListChannelHandshakesResponse> {
         return .init(
             input: input,
@@ -846,7 +846,7 @@ extension PartnerCentralChannel {
         maxResults: Int? = nil,
         participantType: ParticipantType,
         statuses: [HandshakeStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelHandshakesRequest, ListChannelHandshakesResponse> {
         let input = ListChannelHandshakesRequest(
             associatedResourceIdentifiers: associatedResourceIdentifiers, 
@@ -869,7 +869,7 @@ extension PartnerCentralChannel {
     @inlinable
     public func listProgramManagementAccountsPaginator(
         _ input: ListProgramManagementAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProgramManagementAccountsRequest, ListProgramManagementAccountsResponse> {
         return .init(
             input: input,
@@ -899,7 +899,7 @@ extension PartnerCentralChannel {
         programs: [Program]? = nil,
         sort: ListProgramManagementAccountsSortBase? = nil,
         statuses: [ProgramManagementAccountStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProgramManagementAccountsRequest, ListProgramManagementAccountsResponse> {
         let input = ListProgramManagementAccountsRequest(
             accountIds: accountIds, 
@@ -921,7 +921,7 @@ extension PartnerCentralChannel {
     @inlinable
     public func listRelationshipsPaginator(
         _ input: ListRelationshipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRelationshipsRequest, ListRelationshipsResponse> {
         return .init(
             input: input,
@@ -951,7 +951,7 @@ extension PartnerCentralChannel {
         maxResults: Int? = nil,
         programManagementAccountIdentifiers: [String]? = nil,
         sort: ListRelationshipsSortBase? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRelationshipsRequest, ListRelationshipsResponse> {
         let input = ListRelationshipsRequest(
             associatedAccountIds: associatedAccountIds, 

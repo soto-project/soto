@@ -122,7 +122,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Create a new cluster. A cluster is a set of redundant Regional endpoints against which you can run API calls to update or get the state of one or more routing controls. Each cluster has a name, status, Amazon Resource Name (ARN), and an array of the five cluster endpoints (one for each supported Amazon Web Services Region) that you can use with API calls to the cluster data plane.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/cluster", 
@@ -146,7 +146,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         clusterName: String? = nil,
         networkType: NetworkType? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             clientToken: clientToken, 
@@ -160,7 +160,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Creates a new control panel. A control panel represents a group of routing controls that can be changed together in a single transaction. You can use a control panel to centrally view the operational status of applications across your organization, and trigger multi-app failovers in a single transaction, for example, to fail over an Availability Zone or Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func createControlPanel(_ input: CreateControlPanelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateControlPanelResponse {
+    public func createControlPanel(_ input: CreateControlPanelRequest, logger: Logger = .current) async throws -> CreateControlPanelResponse {
         try await self.client.execute(
             operation: "CreateControlPanel", 
             path: "/controlpanel", 
@@ -184,7 +184,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         clusterArn: String? = nil,
         controlPanelName: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateControlPanelResponse {
         let input = CreateControlPanelRequest(
             clientToken: clientToken, 
@@ -198,7 +198,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Creates a new routing control. A routing control has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control traffic routing. To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.
     @Sendable
     @inlinable
-    public func createRoutingControl(_ input: CreateRoutingControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoutingControlResponse {
+    public func createRoutingControl(_ input: CreateRoutingControlRequest, logger: Logger = .current) async throws -> CreateRoutingControlResponse {
         try await self.client.execute(
             operation: "CreateRoutingControl", 
             path: "/routingcontrol", 
@@ -222,7 +222,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         clusterArn: String? = nil,
         controlPanelArn: String? = nil,
         routingControlName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoutingControlResponse {
         let input = CreateRoutingControlRequest(
             clientToken: clientToken, 
@@ -236,7 +236,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Creates a safety rule in a control panel. Safety rules let you add safeguards around changing routing control states, and for enabling and disabling routing controls, to help prevent unexpected outcomes. There are two types of safety rules: assertion rules and gating rules. Assertion rule: An assertion rule enforces that, when you change a routing control state, that a certain criteria is met. For example, the criteria might be that at least one routing control state is On after the transaction so that traffic continues to flow to at least one cell for the application. This ensures that you avoid a fail-open scenario. Gating rule: A gating rule lets you configure a gating routing control as an overall "on/off" switch for a group of routing controls. Or, you can configure more complex gating scenarios, for example by configuring multiple gating routing controls. For more information, see Safety rules in the Amazon Route 53 Application Recovery Controller Developer Guide.
     @Sendable
     @inlinable
-    public func createSafetyRule(_ input: CreateSafetyRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSafetyRuleResponse {
+    public func createSafetyRule(_ input: CreateSafetyRuleRequest, logger: Logger = .current) async throws -> CreateSafetyRuleResponse {
         try await self.client.execute(
             operation: "CreateSafetyRule", 
             path: "/safetyrule", 
@@ -260,7 +260,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         clientToken: String? = CreateSafetyRuleRequest.idempotencyToken(),
         gatingRule: NewGatingRule? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSafetyRuleResponse {
         let input = CreateSafetyRuleRequest(
             assertionRule: assertionRule, 
@@ -274,7 +274,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Delete a cluster.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/cluster/{ClusterArn}", 
@@ -292,7 +292,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func deleteCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterArn: clusterArn
@@ -303,7 +303,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Deletes a control panel.
     @Sendable
     @inlinable
-    public func deleteControlPanel(_ input: DeleteControlPanelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteControlPanelResponse {
+    public func deleteControlPanel(_ input: DeleteControlPanelRequest, logger: Logger = .current) async throws -> DeleteControlPanelResponse {
         try await self.client.execute(
             operation: "DeleteControlPanel", 
             path: "/controlpanel/{ControlPanelArn}", 
@@ -321,7 +321,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func deleteControlPanel(
         controlPanelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteControlPanelResponse {
         let input = DeleteControlPanelRequest(
             controlPanelArn: controlPanelArn
@@ -332,7 +332,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Deletes a routing control.
     @Sendable
     @inlinable
-    public func deleteRoutingControl(_ input: DeleteRoutingControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRoutingControlResponse {
+    public func deleteRoutingControl(_ input: DeleteRoutingControlRequest, logger: Logger = .current) async throws -> DeleteRoutingControlResponse {
         try await self.client.execute(
             operation: "DeleteRoutingControl", 
             path: "/routingcontrol/{RoutingControlArn}", 
@@ -350,7 +350,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func deleteRoutingControl(
         routingControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRoutingControlResponse {
         let input = DeleteRoutingControlRequest(
             routingControlArn: routingControlArn
@@ -361,7 +361,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Deletes a safety rule./&gt;
     @Sendable
     @inlinable
-    public func deleteSafetyRule(_ input: DeleteSafetyRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSafetyRuleResponse {
+    public func deleteSafetyRule(_ input: DeleteSafetyRuleRequest, logger: Logger = .current) async throws -> DeleteSafetyRuleResponse {
         try await self.client.execute(
             operation: "DeleteSafetyRule", 
             path: "/safetyrule/{SafetyRuleArn}", 
@@ -379,7 +379,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func deleteSafetyRule(
         safetyRuleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSafetyRuleResponse {
         let input = DeleteSafetyRuleRequest(
             safetyRuleArn: safetyRuleArn
@@ -390,7 +390,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Display the details about a cluster. The response includes the cluster name, endpoints, status, and Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterResponse {
+    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = .current) async throws -> DescribeClusterResponse {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/cluster/{ClusterArn}", 
@@ -408,7 +408,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func describeCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterResponse {
         let input = DescribeClusterRequest(
             clusterArn: clusterArn
@@ -419,7 +419,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Displays details about a control panel.
     @Sendable
     @inlinable
-    public func describeControlPanel(_ input: DescribeControlPanelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeControlPanelResponse {
+    public func describeControlPanel(_ input: DescribeControlPanelRequest, logger: Logger = .current) async throws -> DescribeControlPanelResponse {
         try await self.client.execute(
             operation: "DescribeControlPanel", 
             path: "/controlpanel/{ControlPanelArn}", 
@@ -437,7 +437,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func describeControlPanel(
         controlPanelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeControlPanelResponse {
         let input = DescribeControlPanelRequest(
             controlPanelArn: controlPanelArn
@@ -448,7 +448,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Displays details about a routing control. A routing control has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control routing. To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.
     @Sendable
     @inlinable
-    public func describeRoutingControl(_ input: DescribeRoutingControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRoutingControlResponse {
+    public func describeRoutingControl(_ input: DescribeRoutingControlRequest, logger: Logger = .current) async throws -> DescribeRoutingControlResponse {
         try await self.client.execute(
             operation: "DescribeRoutingControl", 
             path: "/routingcontrol/{RoutingControlArn}", 
@@ -466,7 +466,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func describeRoutingControl(
         routingControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRoutingControlResponse {
         let input = DescribeRoutingControlRequest(
             routingControlArn: routingControlArn
@@ -477,7 +477,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Returns information about a safety rule.
     @Sendable
     @inlinable
-    public func describeSafetyRule(_ input: DescribeSafetyRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSafetyRuleResponse {
+    public func describeSafetyRule(_ input: DescribeSafetyRuleRequest, logger: Logger = .current) async throws -> DescribeSafetyRuleResponse {
         try await self.client.execute(
             operation: "DescribeSafetyRule", 
             path: "/safetyrule/{SafetyRuleArn}", 
@@ -495,7 +495,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func describeSafetyRule(
         safetyRuleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSafetyRuleResponse {
         let input = DescribeSafetyRuleRequest(
             safetyRuleArn: safetyRuleArn
@@ -506,7 +506,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Get information about the resource policy for a cluster.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resourcePolicy/{ResourceArn}", 
@@ -524,7 +524,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -535,7 +535,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Returns an array of all Amazon Route 53 health checks associated with a specific routing control.
     @Sendable
     @inlinable
-    public func listAssociatedRoute53HealthChecks(_ input: ListAssociatedRoute53HealthChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedRoute53HealthChecksResponse {
+    public func listAssociatedRoute53HealthChecks(_ input: ListAssociatedRoute53HealthChecksRequest, logger: Logger = .current) async throws -> ListAssociatedRoute53HealthChecksResponse {
         try await self.client.execute(
             operation: "ListAssociatedRoute53HealthChecks", 
             path: "/routingcontrol/{RoutingControlArn}/associatedRoute53HealthChecks", 
@@ -557,7 +557,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         routingControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedRoute53HealthChecksResponse {
         let input = ListAssociatedRoute53HealthChecksRequest(
             maxResults: maxResults, 
@@ -570,7 +570,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Returns an array of all the clusters in an account.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResponse {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResponse {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/cluster", 
@@ -590,7 +590,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func listClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResponse {
         let input = ListClustersRequest(
             maxResults: maxResults, 
@@ -602,7 +602,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Returns an array of control panels in an account or in a cluster.
     @Sendable
     @inlinable
-    public func listControlPanels(_ input: ListControlPanelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlPanelsResponse {
+    public func listControlPanels(_ input: ListControlPanelsRequest, logger: Logger = .current) async throws -> ListControlPanelsResponse {
         try await self.client.execute(
             operation: "ListControlPanels", 
             path: "/controlpanels", 
@@ -624,7 +624,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         clusterArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlPanelsResponse {
         let input = ListControlPanelsRequest(
             clusterArn: clusterArn, 
@@ -637,7 +637,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Returns an array of routing controls for a control panel. A routing control is an Amazon Route 53 Application Recovery Controller construct that has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control routing.
     @Sendable
     @inlinable
-    public func listRoutingControls(_ input: ListRoutingControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoutingControlsResponse {
+    public func listRoutingControls(_ input: ListRoutingControlsRequest, logger: Logger = .current) async throws -> ListRoutingControlsResponse {
         try await self.client.execute(
             operation: "ListRoutingControls", 
             path: "/controlpanel/{ControlPanelArn}/routingcontrols", 
@@ -659,7 +659,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         controlPanelArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoutingControlsResponse {
         let input = ListRoutingControlsRequest(
             controlPanelArn: controlPanelArn, 
@@ -672,7 +672,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// List the safety rules (the assertion rules and gating rules) that you've defined for the routing controls in a control panel.
     @Sendable
     @inlinable
-    public func listSafetyRules(_ input: ListSafetyRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSafetyRulesResponse {
+    public func listSafetyRules(_ input: ListSafetyRulesRequest, logger: Logger = .current) async throws -> ListSafetyRulesResponse {
         try await self.client.execute(
             operation: "ListSafetyRules", 
             path: "/controlpanel/{ControlPanelArn}/safetyrules", 
@@ -694,7 +694,7 @@ public struct Route53RecoveryControlConfig: AWSService {
         controlPanelArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSafetyRulesResponse {
         let input = ListSafetyRulesRequest(
             controlPanelArn: controlPanelArn, 
@@ -707,7 +707,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Lists the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -725,7 +725,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -736,7 +736,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Adds a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -756,7 +756,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -768,7 +768,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -788,7 +788,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -800,7 +800,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Updates an existing cluster. You can only update the network type of a cluster.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResponse {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResponse {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/cluster", 
@@ -820,7 +820,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func updateCluster(
         clusterArn: String? = nil,
         networkType: NetworkType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResponse {
         let input = UpdateClusterRequest(
             clusterArn: clusterArn, 
@@ -832,7 +832,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Updates a control panel. The only update you can make to a control panel is to change the name of the control panel.
     @Sendable
     @inlinable
-    public func updateControlPanel(_ input: UpdateControlPanelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateControlPanelResponse {
+    public func updateControlPanel(_ input: UpdateControlPanelRequest, logger: Logger = .current) async throws -> UpdateControlPanelResponse {
         try await self.client.execute(
             operation: "UpdateControlPanel", 
             path: "/controlpanel", 
@@ -852,7 +852,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func updateControlPanel(
         controlPanelArn: String? = nil,
         controlPanelName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateControlPanelResponse {
         let input = UpdateControlPanelRequest(
             controlPanelArn: controlPanelArn, 
@@ -864,7 +864,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Updates a routing control. You can only update the name of the routing control. To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.
     @Sendable
     @inlinable
-    public func updateRoutingControl(_ input: UpdateRoutingControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoutingControlResponse {
+    public func updateRoutingControl(_ input: UpdateRoutingControlRequest, logger: Logger = .current) async throws -> UpdateRoutingControlResponse {
         try await self.client.execute(
             operation: "UpdateRoutingControl", 
             path: "/routingcontrol", 
@@ -884,7 +884,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func updateRoutingControl(
         routingControlArn: String? = nil,
         routingControlName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRoutingControlResponse {
         let input = UpdateRoutingControlRequest(
             routingControlArn: routingControlArn, 
@@ -896,7 +896,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     /// Update a safety rule (an assertion rule or gating rule). You can only update the name and the waiting period for a safety rule. To make other updates, delete the safety rule and create a new one.
     @Sendable
     @inlinable
-    public func updateSafetyRule(_ input: UpdateSafetyRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSafetyRuleResponse {
+    public func updateSafetyRule(_ input: UpdateSafetyRuleRequest, logger: Logger = .current) async throws -> UpdateSafetyRuleResponse {
         try await self.client.execute(
             operation: "UpdateSafetyRule", 
             path: "/safetyrule", 
@@ -916,7 +916,7 @@ public struct Route53RecoveryControlConfig: AWSService {
     public func updateSafetyRule(
         assertionRuleUpdate: AssertionRuleUpdate? = nil,
         gatingRuleUpdate: GatingRuleUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSafetyRuleResponse {
         let input = UpdateSafetyRuleRequest(
             assertionRuleUpdate: assertionRuleUpdate, 
@@ -947,7 +947,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func listAssociatedRoute53HealthChecksPaginator(
         _ input: ListAssociatedRoute53HealthChecksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedRoute53HealthChecksRequest, ListAssociatedRoute53HealthChecksResponse> {
         return .init(
             input: input,
@@ -967,7 +967,7 @@ extension Route53RecoveryControlConfig {
     public func listAssociatedRoute53HealthChecksPaginator(
         maxResults: Int? = nil,
         routingControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedRoute53HealthChecksRequest, ListAssociatedRoute53HealthChecksResponse> {
         let input = ListAssociatedRoute53HealthChecksRequest(
             maxResults: maxResults, 
@@ -984,7 +984,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         return .init(
             input: input,
@@ -1002,7 +1002,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func listClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         let input = ListClustersRequest(
             maxResults: maxResults
@@ -1018,7 +1018,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func listControlPanelsPaginator(
         _ input: ListControlPanelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlPanelsRequest, ListControlPanelsResponse> {
         return .init(
             input: input,
@@ -1038,7 +1038,7 @@ extension Route53RecoveryControlConfig {
     public func listControlPanelsPaginator(
         clusterArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlPanelsRequest, ListControlPanelsResponse> {
         let input = ListControlPanelsRequest(
             clusterArn: clusterArn, 
@@ -1055,7 +1055,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func listRoutingControlsPaginator(
         _ input: ListRoutingControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoutingControlsRequest, ListRoutingControlsResponse> {
         return .init(
             input: input,
@@ -1075,7 +1075,7 @@ extension Route53RecoveryControlConfig {
     public func listRoutingControlsPaginator(
         controlPanelArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoutingControlsRequest, ListRoutingControlsResponse> {
         let input = ListRoutingControlsRequest(
             controlPanelArn: controlPanelArn, 
@@ -1092,7 +1092,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func listSafetyRulesPaginator(
         _ input: ListSafetyRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSafetyRulesRequest, ListSafetyRulesResponse> {
         return .init(
             input: input,
@@ -1112,7 +1112,7 @@ extension Route53RecoveryControlConfig {
     public func listSafetyRulesPaginator(
         controlPanelArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSafetyRulesRequest, ListSafetyRulesResponse> {
         let input = ListSafetyRulesRequest(
             controlPanelArn: controlPanelArn, 
@@ -1189,7 +1189,7 @@ extension Route53RecoveryControlConfig {
     public func waitUntilClusterCreated(
         _ input: DescribeClusterRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterRequest, _>(
             acceptors: [
@@ -1210,7 +1210,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func waitUntilClusterCreated(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterRequest(
             clusterArn: clusterArn
@@ -1227,7 +1227,7 @@ extension Route53RecoveryControlConfig {
     public func waitUntilClusterDeleted(
         _ input: DescribeClusterRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterRequest, _>(
             acceptors: [
@@ -1248,7 +1248,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func waitUntilClusterDeleted(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterRequest(
             clusterArn: clusterArn
@@ -1265,7 +1265,7 @@ extension Route53RecoveryControlConfig {
     public func waitUntilControlPanelCreated(
         _ input: DescribeControlPanelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeControlPanelRequest, _>(
             acceptors: [
@@ -1286,7 +1286,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func waitUntilControlPanelCreated(
         controlPanelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeControlPanelRequest(
             controlPanelArn: controlPanelArn
@@ -1303,7 +1303,7 @@ extension Route53RecoveryControlConfig {
     public func waitUntilControlPanelDeleted(
         _ input: DescribeControlPanelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeControlPanelRequest, _>(
             acceptors: [
@@ -1324,7 +1324,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func waitUntilControlPanelDeleted(
         controlPanelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeControlPanelRequest(
             controlPanelArn: controlPanelArn
@@ -1341,7 +1341,7 @@ extension Route53RecoveryControlConfig {
     public func waitUntilRoutingControlCreated(
         _ input: DescribeRoutingControlRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeRoutingControlRequest, _>(
             acceptors: [
@@ -1362,7 +1362,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func waitUntilRoutingControlCreated(
         routingControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeRoutingControlRequest(
             routingControlArn: routingControlArn
@@ -1379,7 +1379,7 @@ extension Route53RecoveryControlConfig {
     public func waitUntilRoutingControlDeleted(
         _ input: DescribeRoutingControlRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeRoutingControlRequest, _>(
             acceptors: [
@@ -1400,7 +1400,7 @@ extension Route53RecoveryControlConfig {
     @inlinable
     public func waitUntilRoutingControlDeleted(
         routingControlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeRoutingControlRequest(
             routingControlArn: routingControlArn

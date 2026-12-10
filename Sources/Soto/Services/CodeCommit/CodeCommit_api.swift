@@ -132,7 +132,7 @@ public struct CodeCommit: AWSService {
     /// Creates an association between an approval rule template and a specified repository. Then, the next time a pull request is created in the repository where the destination reference (if specified) matches the destination reference (branch) for the pull request, an approval rule that matches the template conditions is automatically created for that pull request. If no destination references are specified in the template, an approval rule that matches the template contents is created for all pull requests in that repository.
     @Sendable
     @inlinable
-    public func associateApprovalRuleTemplateWithRepository(_ input: AssociateApprovalRuleTemplateWithRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateApprovalRuleTemplateWithRepository(_ input: AssociateApprovalRuleTemplateWithRepositoryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateApprovalRuleTemplateWithRepository", 
             path: "/", 
@@ -152,7 +152,7 @@ public struct CodeCommit: AWSService {
     public func associateApprovalRuleTemplateWithRepository(
         approvalRuleTemplateName: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateApprovalRuleTemplateWithRepositoryInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 
@@ -164,7 +164,7 @@ public struct CodeCommit: AWSService {
     /// Creates an association between an approval rule template and one or more specified repositories.
     @Sendable
     @inlinable
-    public func batchAssociateApprovalRuleTemplateWithRepositories(_ input: BatchAssociateApprovalRuleTemplateWithRepositoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateApprovalRuleTemplateWithRepositoriesOutput {
+    public func batchAssociateApprovalRuleTemplateWithRepositories(_ input: BatchAssociateApprovalRuleTemplateWithRepositoriesInput, logger: Logger = .current) async throws -> BatchAssociateApprovalRuleTemplateWithRepositoriesOutput {
         try await self.client.execute(
             operation: "BatchAssociateApprovalRuleTemplateWithRepositories", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct CodeCommit: AWSService {
     public func batchAssociateApprovalRuleTemplateWithRepositories(
         approvalRuleTemplateName: String,
         repositoryNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateApprovalRuleTemplateWithRepositoriesOutput {
         let input = BatchAssociateApprovalRuleTemplateWithRepositoriesInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 
@@ -196,7 +196,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about one or more merge conflicts in the attempted merge of two commit specifiers using the squash or three-way merge strategy.
     @Sendable
     @inlinable
-    public func batchDescribeMergeConflicts(_ input: BatchDescribeMergeConflictsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDescribeMergeConflictsOutput {
+    public func batchDescribeMergeConflicts(_ input: BatchDescribeMergeConflictsInput, logger: Logger = .current) async throws -> BatchDescribeMergeConflictsOutput {
         try await self.client.execute(
             operation: "BatchDescribeMergeConflicts", 
             path: "/", 
@@ -232,7 +232,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDescribeMergeConflictsOutput {
         let input = BatchDescribeMergeConflictsInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -252,7 +252,7 @@ public struct CodeCommit: AWSService {
     /// Removes the association between an approval rule template and one or more specified repositories.
     @Sendable
     @inlinable
-    public func batchDisassociateApprovalRuleTemplateFromRepositories(_ input: BatchDisassociateApprovalRuleTemplateFromRepositoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput {
+    public func batchDisassociateApprovalRuleTemplateFromRepositories(_ input: BatchDisassociateApprovalRuleTemplateFromRepositoriesInput, logger: Logger = .current) async throws -> BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput {
         try await self.client.execute(
             operation: "BatchDisassociateApprovalRuleTemplateFromRepositories", 
             path: "/", 
@@ -272,7 +272,7 @@ public struct CodeCommit: AWSService {
     public func batchDisassociateApprovalRuleTemplateFromRepositories(
         approvalRuleTemplateName: String,
         repositoryNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput {
         let input = BatchDisassociateApprovalRuleTemplateFromRepositoriesInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 
@@ -284,7 +284,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about the contents of one or more commits in a repository.
     @Sendable
     @inlinable
-    public func batchGetCommits(_ input: BatchGetCommitsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCommitsOutput {
+    public func batchGetCommits(_ input: BatchGetCommitsInput, logger: Logger = .current) async throws -> BatchGetCommitsOutput {
         try await self.client.execute(
             operation: "BatchGetCommits", 
             path: "/", 
@@ -304,7 +304,7 @@ public struct CodeCommit: AWSService {
     public func batchGetCommits(
         commitIds: [String],
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCommitsOutput {
         let input = BatchGetCommitsInput(
             commitIds: commitIds, 
@@ -316,7 +316,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about one or more repositories.  The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.
     @Sendable
     @inlinable
-    public func batchGetRepositories(_ input: BatchGetRepositoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRepositoriesOutput {
+    public func batchGetRepositories(_ input: BatchGetRepositoriesInput, logger: Logger = .current) async throws -> BatchGetRepositoriesOutput {
         try await self.client.execute(
             operation: "BatchGetRepositories", 
             path: "/", 
@@ -334,7 +334,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func batchGetRepositories(
         repositoryNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRepositoriesOutput {
         let input = BatchGetRepositoriesInput(
             repositoryNames: repositoryNames
@@ -345,7 +345,7 @@ public struct CodeCommit: AWSService {
     /// Creates a template for approval rules that can then be associated with one or more repositories in your Amazon Web Services account. When you associate a template with a repository,  CodeCommit creates an approval rule that matches the conditions of the template for all pull requests that meet the conditions of the template. For more information, see AssociateApprovalRuleTemplateWithRepository.
     @Sendable
     @inlinable
-    public func createApprovalRuleTemplate(_ input: CreateApprovalRuleTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApprovalRuleTemplateOutput {
+    public func createApprovalRuleTemplate(_ input: CreateApprovalRuleTemplateInput, logger: Logger = .current) async throws -> CreateApprovalRuleTemplateOutput {
         try await self.client.execute(
             operation: "CreateApprovalRuleTemplate", 
             path: "/", 
@@ -367,7 +367,7 @@ public struct CodeCommit: AWSService {
         approvalRuleTemplateContent: String,
         approvalRuleTemplateDescription: String? = nil,
         approvalRuleTemplateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApprovalRuleTemplateOutput {
         let input = CreateApprovalRuleTemplateInput(
             approvalRuleTemplateContent: approvalRuleTemplateContent, 
@@ -380,7 +380,7 @@ public struct CodeCommit: AWSService {
     /// Creates a branch in a repository and points the branch to a commit.  Calling the create branch operation does not set a repository's default branch. To do this, call the update default branch operation.
     @Sendable
     @inlinable
-    public func createBranch(_ input: CreateBranchInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createBranch(_ input: CreateBranchInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateBranch", 
             path: "/", 
@@ -402,7 +402,7 @@ public struct CodeCommit: AWSService {
         branchName: String,
         commitId: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateBranchInput(
             branchName: branchName, 
@@ -415,7 +415,7 @@ public struct CodeCommit: AWSService {
     /// Creates a commit for a repository on the tip of a specified branch.
     @Sendable
     @inlinable
-    public func createCommit(_ input: CreateCommitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCommitOutput {
+    public func createCommit(_ input: CreateCommitInput, logger: Logger = .current) async throws -> CreateCommitOutput {
         try await self.client.execute(
             operation: "CreateCommit", 
             path: "/", 
@@ -451,7 +451,7 @@ public struct CodeCommit: AWSService {
         putFiles: [PutFileEntry]? = nil,
         repositoryName: String,
         setFileModes: [SetFileModeEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCommitOutput {
         let input = CreateCommitInput(
             authorName: authorName, 
@@ -471,7 +471,7 @@ public struct CodeCommit: AWSService {
     /// Creates a pull request in the specified repository.
     @Sendable
     @inlinable
-    public func createPullRequest(_ input: CreatePullRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePullRequestOutput {
+    public func createPullRequest(_ input: CreatePullRequestInput, logger: Logger = .current) async throws -> CreatePullRequestOutput {
         try await self.client.execute(
             operation: "CreatePullRequest", 
             path: "/", 
@@ -495,7 +495,7 @@ public struct CodeCommit: AWSService {
         description: String? = nil,
         targets: [Target],
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePullRequestOutput {
         let input = CreatePullRequestInput(
             clientRequestToken: clientRequestToken, 
@@ -509,7 +509,7 @@ public struct CodeCommit: AWSService {
     /// Creates an approval rule for a pull request.
     @Sendable
     @inlinable
-    public func createPullRequestApprovalRule(_ input: CreatePullRequestApprovalRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePullRequestApprovalRuleOutput {
+    public func createPullRequestApprovalRule(_ input: CreatePullRequestApprovalRuleInput, logger: Logger = .current) async throws -> CreatePullRequestApprovalRuleOutput {
         try await self.client.execute(
             operation: "CreatePullRequestApprovalRule", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct CodeCommit: AWSService {
         approvalRuleContent: String,
         approvalRuleName: String,
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePullRequestApprovalRuleOutput {
         let input = CreatePullRequestApprovalRuleInput(
             approvalRuleContent: approvalRuleContent, 
@@ -544,7 +544,7 @@ public struct CodeCommit: AWSService {
     /// Creates a new, empty repository.
     @Sendable
     @inlinable
-    public func createRepository(_ input: CreateRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryOutput {
+    public func createRepository(_ input: CreateRepositoryInput, logger: Logger = .current) async throws -> CreateRepositoryOutput {
         try await self.client.execute(
             operation: "CreateRepository", 
             path: "/", 
@@ -568,7 +568,7 @@ public struct CodeCommit: AWSService {
         repositoryDescription: String? = nil,
         repositoryName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRepositoryOutput {
         let input = CreateRepositoryInput(
             kmsKeyId: kmsKeyId, 
@@ -582,7 +582,7 @@ public struct CodeCommit: AWSService {
     /// Creates an unreferenced commit that represents the result of merging two branches using a specified merge strategy. This can help you determine the outcome of a potential merge. This API cannot be used with the fast-forward merge strategy because that strategy does not create a merge commit.  This unreferenced merge commit  can only be accessed using the GetCommit API or through git commands such as git fetch. To retrieve this commit, you must specify its commit ID or otherwise reference it.
     @Sendable
     @inlinable
-    public func createUnreferencedMergeCommit(_ input: CreateUnreferencedMergeCommitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUnreferencedMergeCommitOutput {
+    public func createUnreferencedMergeCommit(_ input: CreateUnreferencedMergeCommitInput, logger: Logger = .current) async throws -> CreateUnreferencedMergeCommitOutput {
         try await self.client.execute(
             operation: "CreateUnreferencedMergeCommit", 
             path: "/", 
@@ -620,7 +620,7 @@ public struct CodeCommit: AWSService {
         mergeOption: MergeOptionTypeEnum,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUnreferencedMergeCommitOutput {
         let input = CreateUnreferencedMergeCommitInput(
             authorName: authorName, 
@@ -641,7 +641,7 @@ public struct CodeCommit: AWSService {
     /// Deletes a specified approval rule template. Deleting a template does not remove approval rules on pull requests already created with the template.
     @Sendable
     @inlinable
-    public func deleteApprovalRuleTemplate(_ input: DeleteApprovalRuleTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApprovalRuleTemplateOutput {
+    public func deleteApprovalRuleTemplate(_ input: DeleteApprovalRuleTemplateInput, logger: Logger = .current) async throws -> DeleteApprovalRuleTemplateOutput {
         try await self.client.execute(
             operation: "DeleteApprovalRuleTemplate", 
             path: "/", 
@@ -659,7 +659,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func deleteApprovalRuleTemplate(
         approvalRuleTemplateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApprovalRuleTemplateOutput {
         let input = DeleteApprovalRuleTemplateInput(
             approvalRuleTemplateName: approvalRuleTemplateName
@@ -670,7 +670,7 @@ public struct CodeCommit: AWSService {
     /// Deletes a branch from a repository, unless that branch is the default branch for the repository.
     @Sendable
     @inlinable
-    public func deleteBranch(_ input: DeleteBranchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBranchOutput {
+    public func deleteBranch(_ input: DeleteBranchInput, logger: Logger = .current) async throws -> DeleteBranchOutput {
         try await self.client.execute(
             operation: "DeleteBranch", 
             path: "/", 
@@ -690,7 +690,7 @@ public struct CodeCommit: AWSService {
     public func deleteBranch(
         branchName: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBranchOutput {
         let input = DeleteBranchInput(
             branchName: branchName, 
@@ -702,7 +702,7 @@ public struct CodeCommit: AWSService {
     /// Deletes the content of a comment made on a change, file, or commit in a repository.
     @Sendable
     @inlinable
-    public func deleteCommentContent(_ input: DeleteCommentContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCommentContentOutput {
+    public func deleteCommentContent(_ input: DeleteCommentContentInput, logger: Logger = .current) async throws -> DeleteCommentContentOutput {
         try await self.client.execute(
             operation: "DeleteCommentContent", 
             path: "/", 
@@ -720,7 +720,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func deleteCommentContent(
         commentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCommentContentOutput {
         let input = DeleteCommentContentInput(
             commentId: commentId
@@ -731,7 +731,7 @@ public struct CodeCommit: AWSService {
     /// Deletes a specified file from a specified branch. A commit is created on the branch that contains the revision. The file still exists in the commits earlier to the commit that contains the deletion.
     @Sendable
     @inlinable
-    public func deleteFile(_ input: DeleteFileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFileOutput {
+    public func deleteFile(_ input: DeleteFileInput, logger: Logger = .current) async throws -> DeleteFileOutput {
         try await self.client.execute(
             operation: "DeleteFile", 
             path: "/", 
@@ -763,7 +763,7 @@ public struct CodeCommit: AWSService {
         name: String? = nil,
         parentCommitId: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFileOutput {
         let input = DeleteFileInput(
             branchName: branchName, 
@@ -781,7 +781,7 @@ public struct CodeCommit: AWSService {
     /// Deletes an approval rule from a specified pull request. Approval rules can be deleted from a pull request only if the pull request is open, and if the  approval rule was created specifically for a pull request and not generated from an approval rule template associated with the repository where the  pull request was created. You cannot delete an approval rule from a merged or closed pull request.
     @Sendable
     @inlinable
-    public func deletePullRequestApprovalRule(_ input: DeletePullRequestApprovalRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePullRequestApprovalRuleOutput {
+    public func deletePullRequestApprovalRule(_ input: DeletePullRequestApprovalRuleInput, logger: Logger = .current) async throws -> DeletePullRequestApprovalRuleOutput {
         try await self.client.execute(
             operation: "DeletePullRequestApprovalRule", 
             path: "/", 
@@ -801,7 +801,7 @@ public struct CodeCommit: AWSService {
     public func deletePullRequestApprovalRule(
         approvalRuleName: String,
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePullRequestApprovalRuleOutput {
         let input = DeletePullRequestApprovalRuleInput(
             approvalRuleName: approvalRuleName, 
@@ -813,7 +813,7 @@ public struct CodeCommit: AWSService {
     /// Deletes a repository. If a specified repository was already deleted, a null repository ID is returned.  Deleting a repository also deletes all associated objects and metadata. After a repository is deleted, all future push calls to the deleted repository fail.
     @Sendable
     @inlinable
-    public func deleteRepository(_ input: DeleteRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryOutput {
+    public func deleteRepository(_ input: DeleteRepositoryInput, logger: Logger = .current) async throws -> DeleteRepositoryOutput {
         try await self.client.execute(
             operation: "DeleteRepository", 
             path: "/", 
@@ -831,7 +831,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func deleteRepository(
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryOutput {
         let input = DeleteRepositoryInput(
             repositoryName: repositoryName
@@ -842,7 +842,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about one or more merge conflicts in the attempted merge of two commit specifiers using the squash or three-way merge strategy. If the merge option for the attempted merge is specified as FAST_FORWARD_MERGE, an exception is thrown.
     @Sendable
     @inlinable
-    public func describeMergeConflicts(_ input: DescribeMergeConflictsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMergeConflictsOutput {
+    public func describeMergeConflicts(_ input: DescribeMergeConflictsInput, logger: Logger = .current) async throws -> DescribeMergeConflictsOutput {
         try await self.client.execute(
             operation: "DescribeMergeConflicts", 
             path: "/", 
@@ -876,7 +876,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMergeConflictsOutput {
         let input = DescribeMergeConflictsInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -895,7 +895,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about one or more pull request events.
     @Sendable
     @inlinable
-    public func describePullRequestEvents(_ input: DescribePullRequestEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePullRequestEventsOutput {
+    public func describePullRequestEvents(_ input: DescribePullRequestEventsInput, logger: Logger = .current) async throws -> DescribePullRequestEventsOutput {
         try await self.client.execute(
             operation: "DescribePullRequestEvents", 
             path: "/", 
@@ -921,7 +921,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         pullRequestEventType: PullRequestEventType? = nil,
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePullRequestEventsOutput {
         let input = DescribePullRequestEventsInput(
             actorArn: actorArn, 
@@ -936,7 +936,7 @@ public struct CodeCommit: AWSService {
     /// Removes the association between a template and a repository so that approval rules based on the template are not automatically created when pull requests are created in the specified repository. This does not delete any approval rules previously created for pull requests through the template association.
     @Sendable
     @inlinable
-    public func disassociateApprovalRuleTemplateFromRepository(_ input: DisassociateApprovalRuleTemplateFromRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateApprovalRuleTemplateFromRepository(_ input: DisassociateApprovalRuleTemplateFromRepositoryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateApprovalRuleTemplateFromRepository", 
             path: "/", 
@@ -956,7 +956,7 @@ public struct CodeCommit: AWSService {
     public func disassociateApprovalRuleTemplateFromRepository(
         approvalRuleTemplateName: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateApprovalRuleTemplateFromRepositoryInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 
@@ -968,7 +968,7 @@ public struct CodeCommit: AWSService {
     /// Evaluates whether a pull request has met all the conditions specified in its associated approval rules.
     @Sendable
     @inlinable
-    public func evaluatePullRequestApprovalRules(_ input: EvaluatePullRequestApprovalRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EvaluatePullRequestApprovalRulesOutput {
+    public func evaluatePullRequestApprovalRules(_ input: EvaluatePullRequestApprovalRulesInput, logger: Logger = .current) async throws -> EvaluatePullRequestApprovalRulesOutput {
         try await self.client.execute(
             operation: "EvaluatePullRequestApprovalRules", 
             path: "/", 
@@ -988,7 +988,7 @@ public struct CodeCommit: AWSService {
     public func evaluatePullRequestApprovalRules(
         pullRequestId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvaluatePullRequestApprovalRulesOutput {
         let input = EvaluatePullRequestApprovalRulesInput(
             pullRequestId: pullRequestId, 
@@ -1000,7 +1000,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about a specified approval rule template.
     @Sendable
     @inlinable
-    public func getApprovalRuleTemplate(_ input: GetApprovalRuleTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApprovalRuleTemplateOutput {
+    public func getApprovalRuleTemplate(_ input: GetApprovalRuleTemplateInput, logger: Logger = .current) async throws -> GetApprovalRuleTemplateOutput {
         try await self.client.execute(
             operation: "GetApprovalRuleTemplate", 
             path: "/", 
@@ -1018,7 +1018,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func getApprovalRuleTemplate(
         approvalRuleTemplateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApprovalRuleTemplateOutput {
         let input = GetApprovalRuleTemplateInput(
             approvalRuleTemplateName: approvalRuleTemplateName
@@ -1029,7 +1029,7 @@ public struct CodeCommit: AWSService {
     /// Returns the base-64 encoded content of an individual blob in a repository.
     @Sendable
     @inlinable
-    public func getBlob(_ input: GetBlobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlobOutput {
+    public func getBlob(_ input: GetBlobInput, logger: Logger = .current) async throws -> GetBlobOutput {
         try await self.client.execute(
             operation: "GetBlob", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct CodeCommit: AWSService {
     public func getBlob(
         blobId: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlobOutput {
         let input = GetBlobInput(
             blobId: blobId, 
@@ -1061,7 +1061,7 @@ public struct CodeCommit: AWSService {
     /// Returns a structured, line-level diff between two blob versions in a repository. The diff is returned as an ordered list of hunks, where each hunk represents a contiguous run of changed lines together with any surrounding unchanged context lines. Results are paginated. Use MaxResults and NextToken to retrieve additional pages. For the typical usage workflow, see GetDifferences.
     @Sendable
     @inlinable
-    public func getBlobDifferences(_ input: GetBlobDifferencesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlobDifferencesOutput {
+    public func getBlobDifferences(_ input: GetBlobDifferencesInput, logger: Logger = .current) async throws -> GetBlobDifferencesOutput {
         try await self.client.execute(
             operation: "GetBlobDifferences", 
             path: "/", 
@@ -1091,7 +1091,7 @@ public struct CodeCommit: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlobDifferencesOutput {
         let input = GetBlobDifferencesInput(
             afterBlobId: afterBlobId, 
@@ -1108,7 +1108,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about a repository branch, including its name and the last commit ID.
     @Sendable
     @inlinable
-    public func getBranch(_ input: GetBranchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBranchOutput {
+    public func getBranch(_ input: GetBranchInput, logger: Logger = .current) async throws -> GetBranchOutput {
         try await self.client.execute(
             operation: "GetBranch", 
             path: "/", 
@@ -1128,7 +1128,7 @@ public struct CodeCommit: AWSService {
     public func getBranch(
         branchName: String? = nil,
         repositoryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBranchOutput {
         let input = GetBranchInput(
             branchName: branchName, 
@@ -1140,7 +1140,7 @@ public struct CodeCommit: AWSService {
     /// Returns the content of a comment made on a change, file, or commit in a repository.   Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of  reactions from active identities, use GetCommentReactions.
     @Sendable
     @inlinable
-    public func getComment(_ input: GetCommentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommentOutput {
+    public func getComment(_ input: GetCommentInput, logger: Logger = .current) async throws -> GetCommentOutput {
         try await self.client.execute(
             operation: "GetComment", 
             path: "/", 
@@ -1158,7 +1158,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func getComment(
         commentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommentOutput {
         let input = GetCommentInput(
             commentId: commentId
@@ -1169,7 +1169,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about reactions to a specified comment ID. Reactions from users who have been deleted will not be included in the count.
     @Sendable
     @inlinable
-    public func getCommentReactions(_ input: GetCommentReactionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommentReactionsOutput {
+    public func getCommentReactions(_ input: GetCommentReactionsInput, logger: Logger = .current) async throws -> GetCommentReactionsOutput {
         try await self.client.execute(
             operation: "GetCommentReactions", 
             path: "/", 
@@ -1193,7 +1193,7 @@ public struct CodeCommit: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reactionUserArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommentReactionsOutput {
         let input = GetCommentReactionsInput(
             commentId: commentId, 
@@ -1207,7 +1207,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about comments made on the comparison between two commits.  Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of  reactions from active identities, use GetCommentReactions.
     @Sendable
     @inlinable
-    public func getCommentsForComparedCommit(_ input: GetCommentsForComparedCommitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommentsForComparedCommitOutput {
+    public func getCommentsForComparedCommit(_ input: GetCommentsForComparedCommitInput, logger: Logger = .current) async throws -> GetCommentsForComparedCommitOutput {
         try await self.client.execute(
             operation: "GetCommentsForComparedCommit", 
             path: "/", 
@@ -1233,7 +1233,7 @@ public struct CodeCommit: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommentsForComparedCommitOutput {
         let input = GetCommentsForComparedCommitInput(
             afterCommitId: afterCommitId, 
@@ -1248,7 +1248,7 @@ public struct CodeCommit: AWSService {
     /// Returns comments made on a pull request.  Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of  reactions from active identities, use GetCommentReactions.
     @Sendable
     @inlinable
-    public func getCommentsForPullRequest(_ input: GetCommentsForPullRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommentsForPullRequestOutput {
+    public func getCommentsForPullRequest(_ input: GetCommentsForPullRequestInput, logger: Logger = .current) async throws -> GetCommentsForPullRequestOutput {
         try await self.client.execute(
             operation: "GetCommentsForPullRequest", 
             path: "/", 
@@ -1276,7 +1276,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         pullRequestId: String,
         repositoryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommentsForPullRequestOutput {
         let input = GetCommentsForPullRequestInput(
             afterCommitId: afterCommitId, 
@@ -1292,7 +1292,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about a commit, including commit message and committer information.
     @Sendable
     @inlinable
-    public func getCommit(_ input: GetCommitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommitOutput {
+    public func getCommit(_ input: GetCommitInput, logger: Logger = .current) async throws -> GetCommitOutput {
         try await self.client.execute(
             operation: "GetCommit", 
             path: "/", 
@@ -1312,7 +1312,7 @@ public struct CodeCommit: AWSService {
     public func getCommit(
         commitId: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommitOutput {
         let input = GetCommitInput(
             commitId: commitId, 
@@ -1324,7 +1324,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about the differences in a valid commit specifier (such as a branch, tag, HEAD, commit ID, or other fully qualified reference). Results can be limited to a specified path. For line-level diff details, pass the beforeBlob.blobId and afterBlob.blobId values from a Difference object to GetBlobDifferences.
     @Sendable
     @inlinable
-    public func getDifferences(_ input: GetDifferencesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDifferencesOutput {
+    public func getDifferences(_ input: GetDifferencesInput, logger: Logger = .current) async throws -> GetDifferencesOutput {
         try await self.client.execute(
             operation: "GetDifferences", 
             path: "/", 
@@ -1354,7 +1354,7 @@ public struct CodeCommit: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDifferencesOutput {
         let input = GetDifferencesInput(
             afterCommitSpecifier: afterCommitSpecifier, 
@@ -1371,7 +1371,7 @@ public struct CodeCommit: AWSService {
     /// Returns the base-64 encoded contents of a specified file and its metadata.
     @Sendable
     @inlinable
-    public func getFile(_ input: GetFileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFileOutput {
+    public func getFile(_ input: GetFileInput, logger: Logger = .current) async throws -> GetFileOutput {
         try await self.client.execute(
             operation: "GetFile", 
             path: "/", 
@@ -1393,7 +1393,7 @@ public struct CodeCommit: AWSService {
         commitSpecifier: String? = nil,
         filePath: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFileOutput {
         let input = GetFileInput(
             commitSpecifier: commitSpecifier, 
@@ -1406,7 +1406,7 @@ public struct CodeCommit: AWSService {
     /// Returns the contents of a specified folder in a repository.
     @Sendable
     @inlinable
-    public func getFolder(_ input: GetFolderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFolderOutput {
+    public func getFolder(_ input: GetFolderInput, logger: Logger = .current) async throws -> GetFolderOutput {
         try await self.client.execute(
             operation: "GetFolder", 
             path: "/", 
@@ -1428,7 +1428,7 @@ public struct CodeCommit: AWSService {
         commitSpecifier: String? = nil,
         folderPath: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFolderOutput {
         let input = GetFolderInput(
             commitSpecifier: commitSpecifier, 
@@ -1441,7 +1441,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about a specified merge commit.
     @Sendable
     @inlinable
-    public func getMergeCommit(_ input: GetMergeCommitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMergeCommitOutput {
+    public func getMergeCommit(_ input: GetMergeCommitInput, logger: Logger = .current) async throws -> GetMergeCommitOutput {
         try await self.client.execute(
             operation: "GetMergeCommit", 
             path: "/", 
@@ -1467,7 +1467,7 @@ public struct CodeCommit: AWSService {
         destinationCommitSpecifier: String,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMergeCommitOutput {
         let input = GetMergeCommitInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -1482,7 +1482,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about merge conflicts between the before and after commit IDs for a pull request in a repository.
     @Sendable
     @inlinable
-    public func getMergeConflicts(_ input: GetMergeConflictsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMergeConflictsOutput {
+    public func getMergeConflicts(_ input: GetMergeConflictsInput, logger: Logger = .current) async throws -> GetMergeConflictsOutput {
         try await self.client.execute(
             operation: "GetMergeConflicts", 
             path: "/", 
@@ -1514,7 +1514,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMergeConflictsOutput {
         let input = GetMergeConflictsInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -1532,7 +1532,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about the merge options available for merging two specified branches. For details about why a merge option is not available, use GetMergeConflicts or DescribeMergeConflicts.
     @Sendable
     @inlinable
-    public func getMergeOptions(_ input: GetMergeOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMergeOptionsOutput {
+    public func getMergeOptions(_ input: GetMergeOptionsInput, logger: Logger = .current) async throws -> GetMergeOptionsOutput {
         try await self.client.execute(
             operation: "GetMergeOptions", 
             path: "/", 
@@ -1558,7 +1558,7 @@ public struct CodeCommit: AWSService {
         destinationCommitSpecifier: String,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMergeOptionsOutput {
         let input = GetMergeOptionsInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -1573,7 +1573,7 @@ public struct CodeCommit: AWSService {
     /// Gets information about a pull request in a specified repository.
     @Sendable
     @inlinable
-    public func getPullRequest(_ input: GetPullRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPullRequestOutput {
+    public func getPullRequest(_ input: GetPullRequestInput, logger: Logger = .current) async throws -> GetPullRequestOutput {
         try await self.client.execute(
             operation: "GetPullRequest", 
             path: "/", 
@@ -1591,7 +1591,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func getPullRequest(
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPullRequestOutput {
         let input = GetPullRequestInput(
             pullRequestId: pullRequestId
@@ -1602,7 +1602,7 @@ public struct CodeCommit: AWSService {
     /// Gets information about the approval states for a specified pull request. Approval states only apply to pull requests that have one or more approval rules applied to them.
     @Sendable
     @inlinable
-    public func getPullRequestApprovalStates(_ input: GetPullRequestApprovalStatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPullRequestApprovalStatesOutput {
+    public func getPullRequestApprovalStates(_ input: GetPullRequestApprovalStatesInput, logger: Logger = .current) async throws -> GetPullRequestApprovalStatesOutput {
         try await self.client.execute(
             operation: "GetPullRequestApprovalStates", 
             path: "/", 
@@ -1622,7 +1622,7 @@ public struct CodeCommit: AWSService {
     public func getPullRequestApprovalStates(
         pullRequestId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPullRequestApprovalStatesOutput {
         let input = GetPullRequestApprovalStatesInput(
             pullRequestId: pullRequestId, 
@@ -1634,7 +1634,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about whether approval rules have been set aside (overridden) for a  pull request, and if so, the Amazon Resource Name (ARN) of the user or identity that overrode the rules and their requirements for the pull request.
     @Sendable
     @inlinable
-    public func getPullRequestOverrideState(_ input: GetPullRequestOverrideStateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPullRequestOverrideStateOutput {
+    public func getPullRequestOverrideState(_ input: GetPullRequestOverrideStateInput, logger: Logger = .current) async throws -> GetPullRequestOverrideStateOutput {
         try await self.client.execute(
             operation: "GetPullRequestOverrideState", 
             path: "/", 
@@ -1654,7 +1654,7 @@ public struct CodeCommit: AWSService {
     public func getPullRequestOverrideState(
         pullRequestId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPullRequestOverrideStateOutput {
         let input = GetPullRequestOverrideStateInput(
             pullRequestId: pullRequestId, 
@@ -1666,7 +1666,7 @@ public struct CodeCommit: AWSService {
     /// Returns information about a repository.  The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.
     @Sendable
     @inlinable
-    public func getRepository(_ input: GetRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryOutput {
+    public func getRepository(_ input: GetRepositoryInput, logger: Logger = .current) async throws -> GetRepositoryOutput {
         try await self.client.execute(
             operation: "GetRepository", 
             path: "/", 
@@ -1684,7 +1684,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func getRepository(
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryOutput {
         let input = GetRepositoryInput(
             repositoryName: repositoryName
@@ -1695,7 +1695,7 @@ public struct CodeCommit: AWSService {
     /// Gets information about triggers configured for a repository.
     @Sendable
     @inlinable
-    public func getRepositoryTriggers(_ input: GetRepositoryTriggersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryTriggersOutput {
+    public func getRepositoryTriggers(_ input: GetRepositoryTriggersInput, logger: Logger = .current) async throws -> GetRepositoryTriggersOutput {
         try await self.client.execute(
             operation: "GetRepositoryTriggers", 
             path: "/", 
@@ -1713,7 +1713,7 @@ public struct CodeCommit: AWSService {
     @inlinable
     public func getRepositoryTriggers(
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryTriggersOutput {
         let input = GetRepositoryTriggersInput(
             repositoryName: repositoryName
@@ -1724,7 +1724,7 @@ public struct CodeCommit: AWSService {
     /// Lists all approval rule templates in the specified Amazon Web Services Region in your Amazon Web Services account. If an Amazon Web Services Region is not specified, the Amazon Web Services Region where you are signed in is used.
     @Sendable
     @inlinable
-    public func listApprovalRuleTemplates(_ input: ListApprovalRuleTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApprovalRuleTemplatesOutput {
+    public func listApprovalRuleTemplates(_ input: ListApprovalRuleTemplatesInput, logger: Logger = .current) async throws -> ListApprovalRuleTemplatesOutput {
         try await self.client.execute(
             operation: "ListApprovalRuleTemplates", 
             path: "/", 
@@ -1744,7 +1744,7 @@ public struct CodeCommit: AWSService {
     public func listApprovalRuleTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApprovalRuleTemplatesOutput {
         let input = ListApprovalRuleTemplatesInput(
             maxResults: maxResults, 
@@ -1756,7 +1756,7 @@ public struct CodeCommit: AWSService {
     /// Lists all approval rule templates that are associated with a specified repository.
     @Sendable
     @inlinable
-    public func listAssociatedApprovalRuleTemplatesForRepository(_ input: ListAssociatedApprovalRuleTemplatesForRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedApprovalRuleTemplatesForRepositoryOutput {
+    public func listAssociatedApprovalRuleTemplatesForRepository(_ input: ListAssociatedApprovalRuleTemplatesForRepositoryInput, logger: Logger = .current) async throws -> ListAssociatedApprovalRuleTemplatesForRepositoryOutput {
         try await self.client.execute(
             operation: "ListAssociatedApprovalRuleTemplatesForRepository", 
             path: "/", 
@@ -1778,7 +1778,7 @@ public struct CodeCommit: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedApprovalRuleTemplatesForRepositoryOutput {
         let input = ListAssociatedApprovalRuleTemplatesForRepositoryInput(
             maxResults: maxResults, 
@@ -1791,7 +1791,7 @@ public struct CodeCommit: AWSService {
     /// Gets information about one or more branches in a repository.
     @Sendable
     @inlinable
-    public func listBranches(_ input: ListBranchesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBranchesOutput {
+    public func listBranches(_ input: ListBranchesInput, logger: Logger = .current) async throws -> ListBranchesOutput {
         try await self.client.execute(
             operation: "ListBranches", 
             path: "/", 
@@ -1811,7 +1811,7 @@ public struct CodeCommit: AWSService {
     public func listBranches(
         nextToken: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBranchesOutput {
         let input = ListBranchesInput(
             nextToken: nextToken, 
@@ -1823,7 +1823,7 @@ public struct CodeCommit: AWSService {
     /// Retrieves a list of commits and changes to a specified file.
     @Sendable
     @inlinable
-    public func listFileCommitHistory(_ input: ListFileCommitHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFileCommitHistoryResponse {
+    public func listFileCommitHistory(_ input: ListFileCommitHistoryRequest, logger: Logger = .current) async throws -> ListFileCommitHistoryResponse {
         try await self.client.execute(
             operation: "ListFileCommitHistory", 
             path: "/", 
@@ -1849,7 +1849,7 @@ public struct CodeCommit: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFileCommitHistoryResponse {
         let input = ListFileCommitHistoryRequest(
             commitSpecifier: commitSpecifier, 
@@ -1864,7 +1864,7 @@ public struct CodeCommit: AWSService {
     /// Returns a list of pull requests for a specified repository. The return list can be refined by pull request  status or pull request author ARN.
     @Sendable
     @inlinable
-    public func listPullRequests(_ input: ListPullRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPullRequestsOutput {
+    public func listPullRequests(_ input: ListPullRequestsInput, logger: Logger = .current) async throws -> ListPullRequestsOutput {
         try await self.client.execute(
             operation: "ListPullRequests", 
             path: "/", 
@@ -1890,7 +1890,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         pullRequestStatus: PullRequestStatusEnum? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPullRequestsOutput {
         let input = ListPullRequestsInput(
             authorArn: authorArn, 
@@ -1905,7 +1905,7 @@ public struct CodeCommit: AWSService {
     /// Gets information about one or more repositories.
     @Sendable
     @inlinable
-    public func listRepositories(_ input: ListRepositoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoriesOutput {
+    public func listRepositories(_ input: ListRepositoriesInput, logger: Logger = .current) async throws -> ListRepositoriesOutput {
         try await self.client.execute(
             operation: "ListRepositories", 
             path: "/", 
@@ -1927,7 +1927,7 @@ public struct CodeCommit: AWSService {
         nextToken: String? = nil,
         order: OrderEnum? = nil,
         sortBy: SortByEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoriesOutput {
         let input = ListRepositoriesInput(
             nextToken: nextToken, 
@@ -1940,7 +1940,7 @@ public struct CodeCommit: AWSService {
     /// Lists all repositories associated with the specified approval rule template.
     @Sendable
     @inlinable
-    public func listRepositoriesForApprovalRuleTemplate(_ input: ListRepositoriesForApprovalRuleTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoriesForApprovalRuleTemplateOutput {
+    public func listRepositoriesForApprovalRuleTemplate(_ input: ListRepositoriesForApprovalRuleTemplateInput, logger: Logger = .current) async throws -> ListRepositoriesForApprovalRuleTemplateOutput {
         try await self.client.execute(
             operation: "ListRepositoriesForApprovalRuleTemplate", 
             path: "/", 
@@ -1962,7 +1962,7 @@ public struct CodeCommit: AWSService {
         approvalRuleTemplateName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoriesForApprovalRuleTemplateOutput {
         let input = ListRepositoriesForApprovalRuleTemplateInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 
@@ -1975,7 +1975,7 @@ public struct CodeCommit: AWSService {
     /// Gets information about Amazon Web Servicestags for a specified Amazon Resource Name (ARN) in CodeCommit. For a list of valid resources in CodeCommit, see CodeCommit Resources and Operations in the CodeCommit User Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1995,7 +1995,7 @@ public struct CodeCommit: AWSService {
     public func listTagsForResource(
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             nextToken: nextToken, 
@@ -2007,7 +2007,7 @@ public struct CodeCommit: AWSService {
     /// Merges two branches using the fast-forward merge strategy.
     @Sendable
     @inlinable
-    public func mergeBranchesByFastForward(_ input: MergeBranchesByFastForwardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> MergeBranchesByFastForwardOutput {
+    public func mergeBranchesByFastForward(_ input: MergeBranchesByFastForwardInput, logger: Logger = .current) async throws -> MergeBranchesByFastForwardOutput {
         try await self.client.execute(
             operation: "MergeBranchesByFastForward", 
             path: "/", 
@@ -2031,7 +2031,7 @@ public struct CodeCommit: AWSService {
         repositoryName: String,
         sourceCommitSpecifier: String,
         targetBranch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergeBranchesByFastForwardOutput {
         let input = MergeBranchesByFastForwardInput(
             destinationCommitSpecifier: destinationCommitSpecifier, 
@@ -2045,7 +2045,7 @@ public struct CodeCommit: AWSService {
     /// Merges two branches using the squash merge strategy.
     @Sendable
     @inlinable
-    public func mergeBranchesBySquash(_ input: MergeBranchesBySquashInput, logger: Logger = AWSClient.loggingDisabled) async throws -> MergeBranchesBySquashOutput {
+    public func mergeBranchesBySquash(_ input: MergeBranchesBySquashInput, logger: Logger = .current) async throws -> MergeBranchesBySquashOutput {
         try await self.client.execute(
             operation: "MergeBranchesBySquash", 
             path: "/", 
@@ -2083,7 +2083,7 @@ public struct CodeCommit: AWSService {
         repositoryName: String,
         sourceCommitSpecifier: String,
         targetBranch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergeBranchesBySquashOutput {
         let input = MergeBranchesBySquashInput(
             authorName: authorName, 
@@ -2104,7 +2104,7 @@ public struct CodeCommit: AWSService {
     /// Merges two specified branches using the three-way merge strategy.
     @Sendable
     @inlinable
-    public func mergeBranchesByThreeWay(_ input: MergeBranchesByThreeWayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> MergeBranchesByThreeWayOutput {
+    public func mergeBranchesByThreeWay(_ input: MergeBranchesByThreeWayInput, logger: Logger = .current) async throws -> MergeBranchesByThreeWayOutput {
         try await self.client.execute(
             operation: "MergeBranchesByThreeWay", 
             path: "/", 
@@ -2142,7 +2142,7 @@ public struct CodeCommit: AWSService {
         repositoryName: String,
         sourceCommitSpecifier: String,
         targetBranch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergeBranchesByThreeWayOutput {
         let input = MergeBranchesByThreeWayInput(
             authorName: authorName, 
@@ -2163,7 +2163,7 @@ public struct CodeCommit: AWSService {
     /// Attempts to merge the source commit of a pull request into the specified destination branch for that pull request at the specified commit using the fast-forward merge strategy. If the merge is successful, it closes the pull request.
     @Sendable
     @inlinable
-    public func mergePullRequestByFastForward(_ input: MergePullRequestByFastForwardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> MergePullRequestByFastForwardOutput {
+    public func mergePullRequestByFastForward(_ input: MergePullRequestByFastForwardInput, logger: Logger = .current) async throws -> MergePullRequestByFastForwardOutput {
         try await self.client.execute(
             operation: "MergePullRequestByFastForward", 
             path: "/", 
@@ -2185,7 +2185,7 @@ public struct CodeCommit: AWSService {
         pullRequestId: String,
         repositoryName: String,
         sourceCommitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergePullRequestByFastForwardOutput {
         let input = MergePullRequestByFastForwardInput(
             pullRequestId: pullRequestId, 
@@ -2198,7 +2198,7 @@ public struct CodeCommit: AWSService {
     /// Attempts to merge the source commit of a pull request into the specified destination branch for that pull request at the specified commit using the squash merge strategy. If the merge is successful, it closes the pull request.
     @Sendable
     @inlinable
-    public func mergePullRequestBySquash(_ input: MergePullRequestBySquashInput, logger: Logger = AWSClient.loggingDisabled) async throws -> MergePullRequestBySquashOutput {
+    public func mergePullRequestBySquash(_ input: MergePullRequestBySquashInput, logger: Logger = .current) async throws -> MergePullRequestBySquashOutput {
         try await self.client.execute(
             operation: "MergePullRequestBySquash", 
             path: "/", 
@@ -2234,7 +2234,7 @@ public struct CodeCommit: AWSService {
         pullRequestId: String,
         repositoryName: String,
         sourceCommitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergePullRequestBySquashOutput {
         let input = MergePullRequestBySquashInput(
             authorName: authorName, 
@@ -2254,7 +2254,7 @@ public struct CodeCommit: AWSService {
     /// Attempts to merge the source commit of a pull request into the specified destination branch for that pull request at the specified commit using the three-way merge strategy. If the merge is successful, it closes the pull request.
     @Sendable
     @inlinable
-    public func mergePullRequestByThreeWay(_ input: MergePullRequestByThreeWayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> MergePullRequestByThreeWayOutput {
+    public func mergePullRequestByThreeWay(_ input: MergePullRequestByThreeWayInput, logger: Logger = .current) async throws -> MergePullRequestByThreeWayOutput {
         try await self.client.execute(
             operation: "MergePullRequestByThreeWay", 
             path: "/", 
@@ -2290,7 +2290,7 @@ public struct CodeCommit: AWSService {
         pullRequestId: String,
         repositoryName: String,
         sourceCommitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergePullRequestByThreeWayOutput {
         let input = MergePullRequestByThreeWayInput(
             authorName: authorName, 
@@ -2310,7 +2310,7 @@ public struct CodeCommit: AWSService {
     /// Sets aside (overrides) all approval rule requirements for a specified pull request.
     @Sendable
     @inlinable
-    public func overridePullRequestApprovalRules(_ input: OverridePullRequestApprovalRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func overridePullRequestApprovalRules(_ input: OverridePullRequestApprovalRulesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "OverridePullRequestApprovalRules", 
             path: "/", 
@@ -2332,7 +2332,7 @@ public struct CodeCommit: AWSService {
         overrideStatus: OverrideStatus,
         pullRequestId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = OverridePullRequestApprovalRulesInput(
             overrideStatus: overrideStatus, 
@@ -2345,7 +2345,7 @@ public struct CodeCommit: AWSService {
     /// Posts a comment on the comparison between two commits.
     @Sendable
     @inlinable
-    public func postCommentForComparedCommit(_ input: PostCommentForComparedCommitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PostCommentForComparedCommitOutput {
+    public func postCommentForComparedCommit(_ input: PostCommentForComparedCommitInput, logger: Logger = .current) async throws -> PostCommentForComparedCommitOutput {
         try await self.client.execute(
             operation: "PostCommentForComparedCommit", 
             path: "/", 
@@ -2373,7 +2373,7 @@ public struct CodeCommit: AWSService {
         content: String,
         location: Location? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostCommentForComparedCommitOutput {
         let input = PostCommentForComparedCommitInput(
             afterCommitId: afterCommitId, 
@@ -2389,7 +2389,7 @@ public struct CodeCommit: AWSService {
     /// Posts a comment on a pull request.
     @Sendable
     @inlinable
-    public func postCommentForPullRequest(_ input: PostCommentForPullRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PostCommentForPullRequestOutput {
+    public func postCommentForPullRequest(_ input: PostCommentForPullRequestInput, logger: Logger = .current) async throws -> PostCommentForPullRequestOutput {
         try await self.client.execute(
             operation: "PostCommentForPullRequest", 
             path: "/", 
@@ -2419,7 +2419,7 @@ public struct CodeCommit: AWSService {
         location: Location? = nil,
         pullRequestId: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostCommentForPullRequestOutput {
         let input = PostCommentForPullRequestInput(
             afterCommitId: afterCommitId, 
@@ -2436,7 +2436,7 @@ public struct CodeCommit: AWSService {
     /// Posts a comment in reply to an existing comment on a comparison between commits or a pull request.
     @Sendable
     @inlinable
-    public func postCommentReply(_ input: PostCommentReplyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PostCommentReplyOutput {
+    public func postCommentReply(_ input: PostCommentReplyInput, logger: Logger = .current) async throws -> PostCommentReplyOutput {
         try await self.client.execute(
             operation: "PostCommentReply", 
             path: "/", 
@@ -2458,7 +2458,7 @@ public struct CodeCommit: AWSService {
         clientRequestToken: String? = PostCommentReplyInput.idempotencyToken(),
         content: String,
         inReplyTo: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostCommentReplyOutput {
         let input = PostCommentReplyInput(
             clientRequestToken: clientRequestToken, 
@@ -2471,7 +2471,7 @@ public struct CodeCommit: AWSService {
     /// Adds or updates a reaction to a specified comment for the user whose identity is used to make the request. You can only add or update a reaction for yourself. You cannot add, modify, or delete a reaction for another user.
     @Sendable
     @inlinable
-    public func putCommentReaction(_ input: PutCommentReactionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putCommentReaction(_ input: PutCommentReactionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutCommentReaction", 
             path: "/", 
@@ -2491,7 +2491,7 @@ public struct CodeCommit: AWSService {
     public func putCommentReaction(
         commentId: String,
         reactionValue: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutCommentReactionInput(
             commentId: commentId, 
@@ -2503,7 +2503,7 @@ public struct CodeCommit: AWSService {
     /// Adds or updates a file in a branch in an CodeCommit repository, and generates a commit for the addition in the specified branch.
     @Sendable
     @inlinable
-    public func putFile(_ input: PutFileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFileOutput {
+    public func putFile(_ input: PutFileInput, logger: Logger = .current) async throws -> PutFileOutput {
         try await self.client.execute(
             operation: "PutFile", 
             path: "/", 
@@ -2537,7 +2537,7 @@ public struct CodeCommit: AWSService {
         name: String? = nil,
         parentCommitId: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFileOutput {
         let input = PutFileInput(
             branchName: branchName, 
@@ -2556,7 +2556,7 @@ public struct CodeCommit: AWSService {
     /// Replaces all triggers for a repository. Used to create or delete triggers.
     @Sendable
     @inlinable
-    public func putRepositoryTriggers(_ input: PutRepositoryTriggersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRepositoryTriggersOutput {
+    public func putRepositoryTriggers(_ input: PutRepositoryTriggersInput, logger: Logger = .current) async throws -> PutRepositoryTriggersOutput {
         try await self.client.execute(
             operation: "PutRepositoryTriggers", 
             path: "/", 
@@ -2576,7 +2576,7 @@ public struct CodeCommit: AWSService {
     public func putRepositoryTriggers(
         repositoryName: String,
         triggers: [RepositoryTrigger],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRepositoryTriggersOutput {
         let input = PutRepositoryTriggersInput(
             repositoryName: repositoryName, 
@@ -2588,7 +2588,7 @@ public struct CodeCommit: AWSService {
     /// Adds or updates tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see CodeCommit Resources and Operations in the CodeCommit User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2608,7 +2608,7 @@ public struct CodeCommit: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -2620,7 +2620,7 @@ public struct CodeCommit: AWSService {
     /// Tests the functionality of repository triggers by sending information to the trigger target. If real data is available in the repository, the test sends data from the last commit. If no data is available, sample data is generated.
     @Sendable
     @inlinable
-    public func testRepositoryTriggers(_ input: TestRepositoryTriggersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TestRepositoryTriggersOutput {
+    public func testRepositoryTriggers(_ input: TestRepositoryTriggersInput, logger: Logger = .current) async throws -> TestRepositoryTriggersOutput {
         try await self.client.execute(
             operation: "TestRepositoryTriggers", 
             path: "/", 
@@ -2640,7 +2640,7 @@ public struct CodeCommit: AWSService {
     public func testRepositoryTriggers(
         repositoryName: String,
         triggers: [RepositoryTrigger],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestRepositoryTriggersOutput {
         let input = TestRepositoryTriggersInput(
             repositoryName: repositoryName, 
@@ -2652,7 +2652,7 @@ public struct CodeCommit: AWSService {
     /// Removes tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see CodeCommit Resources and Operations in the CodeCommit User Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2672,7 +2672,7 @@ public struct CodeCommit: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -2684,7 +2684,7 @@ public struct CodeCommit: AWSService {
     /// Updates the content of an approval rule template. You can change the number of required approvals, the membership of the approval rule, and whether an approval pool is defined.
     @Sendable
     @inlinable
-    public func updateApprovalRuleTemplateContent(_ input: UpdateApprovalRuleTemplateContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApprovalRuleTemplateContentOutput {
+    public func updateApprovalRuleTemplateContent(_ input: UpdateApprovalRuleTemplateContentInput, logger: Logger = .current) async throws -> UpdateApprovalRuleTemplateContentOutput {
         try await self.client.execute(
             operation: "UpdateApprovalRuleTemplateContent", 
             path: "/", 
@@ -2706,7 +2706,7 @@ public struct CodeCommit: AWSService {
         approvalRuleTemplateName: String,
         existingRuleContentSha256: String? = nil,
         newRuleContent: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApprovalRuleTemplateContentOutput {
         let input = UpdateApprovalRuleTemplateContentInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 
@@ -2719,7 +2719,7 @@ public struct CodeCommit: AWSService {
     /// Updates the description for a specified approval rule template.
     @Sendable
     @inlinable
-    public func updateApprovalRuleTemplateDescription(_ input: UpdateApprovalRuleTemplateDescriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApprovalRuleTemplateDescriptionOutput {
+    public func updateApprovalRuleTemplateDescription(_ input: UpdateApprovalRuleTemplateDescriptionInput, logger: Logger = .current) async throws -> UpdateApprovalRuleTemplateDescriptionOutput {
         try await self.client.execute(
             operation: "UpdateApprovalRuleTemplateDescription", 
             path: "/", 
@@ -2739,7 +2739,7 @@ public struct CodeCommit: AWSService {
     public func updateApprovalRuleTemplateDescription(
         approvalRuleTemplateDescription: String,
         approvalRuleTemplateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApprovalRuleTemplateDescriptionOutput {
         let input = UpdateApprovalRuleTemplateDescriptionInput(
             approvalRuleTemplateDescription: approvalRuleTemplateDescription, 
@@ -2751,7 +2751,7 @@ public struct CodeCommit: AWSService {
     /// Updates the name of a specified approval rule template.
     @Sendable
     @inlinable
-    public func updateApprovalRuleTemplateName(_ input: UpdateApprovalRuleTemplateNameInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApprovalRuleTemplateNameOutput {
+    public func updateApprovalRuleTemplateName(_ input: UpdateApprovalRuleTemplateNameInput, logger: Logger = .current) async throws -> UpdateApprovalRuleTemplateNameOutput {
         try await self.client.execute(
             operation: "UpdateApprovalRuleTemplateName", 
             path: "/", 
@@ -2771,7 +2771,7 @@ public struct CodeCommit: AWSService {
     public func updateApprovalRuleTemplateName(
         newApprovalRuleTemplateName: String,
         oldApprovalRuleTemplateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApprovalRuleTemplateNameOutput {
         let input = UpdateApprovalRuleTemplateNameInput(
             newApprovalRuleTemplateName: newApprovalRuleTemplateName, 
@@ -2783,7 +2783,7 @@ public struct CodeCommit: AWSService {
     /// Replaces the contents of a comment.
     @Sendable
     @inlinable
-    public func updateComment(_ input: UpdateCommentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCommentOutput {
+    public func updateComment(_ input: UpdateCommentInput, logger: Logger = .current) async throws -> UpdateCommentOutput {
         try await self.client.execute(
             operation: "UpdateComment", 
             path: "/", 
@@ -2803,7 +2803,7 @@ public struct CodeCommit: AWSService {
     public func updateComment(
         commentId: String,
         content: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCommentOutput {
         let input = UpdateCommentInput(
             commentId: commentId, 
@@ -2815,7 +2815,7 @@ public struct CodeCommit: AWSService {
     /// Sets or changes the default branch name for the specified repository.  If you use this operation to change the default branch name to the current default branch name, a success message is returned even though the default branch did not change.
     @Sendable
     @inlinable
-    public func updateDefaultBranch(_ input: UpdateDefaultBranchInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDefaultBranch(_ input: UpdateDefaultBranchInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDefaultBranch", 
             path: "/", 
@@ -2835,7 +2835,7 @@ public struct CodeCommit: AWSService {
     public func updateDefaultBranch(
         defaultBranchName: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDefaultBranchInput(
             defaultBranchName: defaultBranchName, 
@@ -2847,7 +2847,7 @@ public struct CodeCommit: AWSService {
     /// Updates the structure of an approval rule created specifically for a pull request. For example, you can change the number of required approvers and  the approval pool for approvers.
     @Sendable
     @inlinable
-    public func updatePullRequestApprovalRuleContent(_ input: UpdatePullRequestApprovalRuleContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePullRequestApprovalRuleContentOutput {
+    public func updatePullRequestApprovalRuleContent(_ input: UpdatePullRequestApprovalRuleContentInput, logger: Logger = .current) async throws -> UpdatePullRequestApprovalRuleContentOutput {
         try await self.client.execute(
             operation: "UpdatePullRequestApprovalRuleContent", 
             path: "/", 
@@ -2871,7 +2871,7 @@ public struct CodeCommit: AWSService {
         existingRuleContentSha256: String? = nil,
         newRuleContent: String,
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePullRequestApprovalRuleContentOutput {
         let input = UpdatePullRequestApprovalRuleContentInput(
             approvalRuleName: approvalRuleName, 
@@ -2885,7 +2885,7 @@ public struct CodeCommit: AWSService {
     /// Updates the state of a user's approval on a pull request. The user is derived from the signed-in account when the request is made.
     @Sendable
     @inlinable
-    public func updatePullRequestApprovalState(_ input: UpdatePullRequestApprovalStateInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updatePullRequestApprovalState(_ input: UpdatePullRequestApprovalStateInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdatePullRequestApprovalState", 
             path: "/", 
@@ -2907,7 +2907,7 @@ public struct CodeCommit: AWSService {
         approvalState: ApprovalState,
         pullRequestId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdatePullRequestApprovalStateInput(
             approvalState: approvalState, 
@@ -2920,7 +2920,7 @@ public struct CodeCommit: AWSService {
     /// Replaces the contents of the description of a pull request.
     @Sendable
     @inlinable
-    public func updatePullRequestDescription(_ input: UpdatePullRequestDescriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePullRequestDescriptionOutput {
+    public func updatePullRequestDescription(_ input: UpdatePullRequestDescriptionInput, logger: Logger = .current) async throws -> UpdatePullRequestDescriptionOutput {
         try await self.client.execute(
             operation: "UpdatePullRequestDescription", 
             path: "/", 
@@ -2940,7 +2940,7 @@ public struct CodeCommit: AWSService {
     public func updatePullRequestDescription(
         description: String,
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePullRequestDescriptionOutput {
         let input = UpdatePullRequestDescriptionInput(
             description: description, 
@@ -2952,7 +2952,7 @@ public struct CodeCommit: AWSService {
     /// Updates the status of a pull request.
     @Sendable
     @inlinable
-    public func updatePullRequestStatus(_ input: UpdatePullRequestStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePullRequestStatusOutput {
+    public func updatePullRequestStatus(_ input: UpdatePullRequestStatusInput, logger: Logger = .current) async throws -> UpdatePullRequestStatusOutput {
         try await self.client.execute(
             operation: "UpdatePullRequestStatus", 
             path: "/", 
@@ -2972,7 +2972,7 @@ public struct CodeCommit: AWSService {
     public func updatePullRequestStatus(
         pullRequestId: String,
         pullRequestStatus: PullRequestStatusEnum,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePullRequestStatusOutput {
         let input = UpdatePullRequestStatusInput(
             pullRequestId: pullRequestId, 
@@ -2984,7 +2984,7 @@ public struct CodeCommit: AWSService {
     /// Replaces the title of a pull request.
     @Sendable
     @inlinable
-    public func updatePullRequestTitle(_ input: UpdatePullRequestTitleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePullRequestTitleOutput {
+    public func updatePullRequestTitle(_ input: UpdatePullRequestTitleInput, logger: Logger = .current) async throws -> UpdatePullRequestTitleOutput {
         try await self.client.execute(
             operation: "UpdatePullRequestTitle", 
             path: "/", 
@@ -3004,7 +3004,7 @@ public struct CodeCommit: AWSService {
     public func updatePullRequestTitle(
         pullRequestId: String,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePullRequestTitleOutput {
         let input = UpdatePullRequestTitleInput(
             pullRequestId: pullRequestId, 
@@ -3016,7 +3016,7 @@ public struct CodeCommit: AWSService {
     /// Sets or changes the comment or description for a repository.  The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.
     @Sendable
     @inlinable
-    public func updateRepositoryDescription(_ input: UpdateRepositoryDescriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRepositoryDescription(_ input: UpdateRepositoryDescriptionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRepositoryDescription", 
             path: "/", 
@@ -3036,7 +3036,7 @@ public struct CodeCommit: AWSService {
     public func updateRepositoryDescription(
         repositoryDescription: String? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRepositoryDescriptionInput(
             repositoryDescription: repositoryDescription, 
@@ -3048,7 +3048,7 @@ public struct CodeCommit: AWSService {
     /// Updates the Key Management Service encryption key used to encrypt and decrypt a CodeCommit repository.
     @Sendable
     @inlinable
-    public func updateRepositoryEncryptionKey(_ input: UpdateRepositoryEncryptionKeyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRepositoryEncryptionKeyOutput {
+    public func updateRepositoryEncryptionKey(_ input: UpdateRepositoryEncryptionKeyInput, logger: Logger = .current) async throws -> UpdateRepositoryEncryptionKeyOutput {
         try await self.client.execute(
             operation: "UpdateRepositoryEncryptionKey", 
             path: "/", 
@@ -3068,7 +3068,7 @@ public struct CodeCommit: AWSService {
     public func updateRepositoryEncryptionKey(
         kmsKeyId: String,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRepositoryEncryptionKeyOutput {
         let input = UpdateRepositoryEncryptionKeyInput(
             kmsKeyId: kmsKeyId, 
@@ -3080,7 +3080,7 @@ public struct CodeCommit: AWSService {
     /// Renames a repository. The repository name must be unique across the calling Amazon Web Services account.  Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. The suffix .git is prohibited. For more information about the limits on repository names, see Quotas in the CodeCommit User Guide.
     @Sendable
     @inlinable
-    public func updateRepositoryName(_ input: UpdateRepositoryNameInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRepositoryName(_ input: UpdateRepositoryNameInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRepositoryName", 
             path: "/", 
@@ -3100,7 +3100,7 @@ public struct CodeCommit: AWSService {
     public func updateRepositoryName(
         newName: String,
         oldName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRepositoryNameInput(
             newName: newName, 
@@ -3131,7 +3131,7 @@ extension CodeCommit {
     @inlinable
     public func describeMergeConflictsPaginator(
         _ input: DescribeMergeConflictsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMergeConflictsInput, DescribeMergeConflictsOutput> {
         return .init(
             input: input,
@@ -3163,7 +3163,7 @@ extension CodeCommit {
         mergeOption: MergeOptionTypeEnum,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMergeConflictsInput, DescribeMergeConflictsOutput> {
         let input = DescribeMergeConflictsInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -3186,7 +3186,7 @@ extension CodeCommit {
     @inlinable
     public func describePullRequestEventsPaginator(
         _ input: DescribePullRequestEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePullRequestEventsInput, DescribePullRequestEventsOutput> {
         return .init(
             input: input,
@@ -3210,7 +3210,7 @@ extension CodeCommit {
         maxResults: Int? = nil,
         pullRequestEventType: PullRequestEventType? = nil,
         pullRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePullRequestEventsInput, DescribePullRequestEventsOutput> {
         let input = DescribePullRequestEventsInput(
             actorArn: actorArn, 
@@ -3229,7 +3229,7 @@ extension CodeCommit {
     @inlinable
     public func getBlobDifferencesPaginator(
         _ input: GetBlobDifferencesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBlobDifferencesInput, GetBlobDifferencesOutput> {
         return .init(
             input: input,
@@ -3257,7 +3257,7 @@ extension CodeCommit {
         ignoreWhitespace: Bool? = nil,
         maxResults: Int? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBlobDifferencesInput, GetBlobDifferencesOutput> {
         let input = GetBlobDifferencesInput(
             afterBlobId: afterBlobId, 
@@ -3278,7 +3278,7 @@ extension CodeCommit {
     @inlinable
     public func getCommentReactionsPaginator(
         _ input: GetCommentReactionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCommentReactionsInput, GetCommentReactionsOutput> {
         return .init(
             input: input,
@@ -3300,7 +3300,7 @@ extension CodeCommit {
         commentId: String,
         maxResults: Int? = nil,
         reactionUserArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCommentReactionsInput, GetCommentReactionsOutput> {
         let input = GetCommentReactionsInput(
             commentId: commentId, 
@@ -3318,7 +3318,7 @@ extension CodeCommit {
     @inlinable
     public func getCommentsForComparedCommitPaginator(
         _ input: GetCommentsForComparedCommitInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCommentsForComparedCommitInput, GetCommentsForComparedCommitOutput> {
         return .init(
             input: input,
@@ -3342,7 +3342,7 @@ extension CodeCommit {
         beforeCommitId: String? = nil,
         maxResults: Int? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCommentsForComparedCommitInput, GetCommentsForComparedCommitOutput> {
         let input = GetCommentsForComparedCommitInput(
             afterCommitId: afterCommitId, 
@@ -3361,7 +3361,7 @@ extension CodeCommit {
     @inlinable
     public func getCommentsForPullRequestPaginator(
         _ input: GetCommentsForPullRequestInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCommentsForPullRequestInput, GetCommentsForPullRequestOutput> {
         return .init(
             input: input,
@@ -3387,7 +3387,7 @@ extension CodeCommit {
         maxResults: Int? = nil,
         pullRequestId: String,
         repositoryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCommentsForPullRequestInput, GetCommentsForPullRequestOutput> {
         let input = GetCommentsForPullRequestInput(
             afterCommitId: afterCommitId, 
@@ -3407,7 +3407,7 @@ extension CodeCommit {
     @inlinable
     public func getDifferencesPaginator(
         _ input: GetDifferencesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDifferencesInput, GetDifferencesOutput> {
         return .init(
             input: input,
@@ -3435,7 +3435,7 @@ extension CodeCommit {
         beforePath: String? = nil,
         maxResults: Int? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDifferencesInput, GetDifferencesOutput> {
         let input = GetDifferencesInput(
             afterCommitSpecifier: afterCommitSpecifier, 
@@ -3456,7 +3456,7 @@ extension CodeCommit {
     @inlinable
     public func getMergeConflictsPaginator(
         _ input: GetMergeConflictsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMergeConflictsInput, GetMergeConflictsOutput> {
         return .init(
             input: input,
@@ -3486,7 +3486,7 @@ extension CodeCommit {
         mergeOption: MergeOptionTypeEnum,
         repositoryName: String,
         sourceCommitSpecifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMergeConflictsInput, GetMergeConflictsOutput> {
         let input = GetMergeConflictsInput(
             conflictDetailLevel: conflictDetailLevel, 
@@ -3508,7 +3508,7 @@ extension CodeCommit {
     @inlinable
     public func listApprovalRuleTemplatesPaginator(
         _ input: ListApprovalRuleTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApprovalRuleTemplatesInput, ListApprovalRuleTemplatesOutput> {
         return .init(
             input: input,
@@ -3526,7 +3526,7 @@ extension CodeCommit {
     @inlinable
     public func listApprovalRuleTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApprovalRuleTemplatesInput, ListApprovalRuleTemplatesOutput> {
         let input = ListApprovalRuleTemplatesInput(
             maxResults: maxResults
@@ -3542,7 +3542,7 @@ extension CodeCommit {
     @inlinable
     public func listAssociatedApprovalRuleTemplatesForRepositoryPaginator(
         _ input: ListAssociatedApprovalRuleTemplatesForRepositoryInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedApprovalRuleTemplatesForRepositoryInput, ListAssociatedApprovalRuleTemplatesForRepositoryOutput> {
         return .init(
             input: input,
@@ -3562,7 +3562,7 @@ extension CodeCommit {
     public func listAssociatedApprovalRuleTemplatesForRepositoryPaginator(
         maxResults: Int? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedApprovalRuleTemplatesForRepositoryInput, ListAssociatedApprovalRuleTemplatesForRepositoryOutput> {
         let input = ListAssociatedApprovalRuleTemplatesForRepositoryInput(
             maxResults: maxResults, 
@@ -3579,7 +3579,7 @@ extension CodeCommit {
     @inlinable
     public func listBranchesPaginator(
         _ input: ListBranchesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBranchesInput, ListBranchesOutput> {
         return .init(
             input: input,
@@ -3597,7 +3597,7 @@ extension CodeCommit {
     @inlinable
     public func listBranchesPaginator(
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBranchesInput, ListBranchesOutput> {
         let input = ListBranchesInput(
             repositoryName: repositoryName
@@ -3613,7 +3613,7 @@ extension CodeCommit {
     @inlinable
     public func listFileCommitHistoryPaginator(
         _ input: ListFileCommitHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFileCommitHistoryRequest, ListFileCommitHistoryResponse> {
         return .init(
             input: input,
@@ -3637,7 +3637,7 @@ extension CodeCommit {
         filePath: String,
         maxResults: Int? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFileCommitHistoryRequest, ListFileCommitHistoryResponse> {
         let input = ListFileCommitHistoryRequest(
             commitSpecifier: commitSpecifier, 
@@ -3656,7 +3656,7 @@ extension CodeCommit {
     @inlinable
     public func listPullRequestsPaginator(
         _ input: ListPullRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPullRequestsInput, ListPullRequestsOutput> {
         return .init(
             input: input,
@@ -3680,7 +3680,7 @@ extension CodeCommit {
         maxResults: Int? = nil,
         pullRequestStatus: PullRequestStatusEnum? = nil,
         repositoryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPullRequestsInput, ListPullRequestsOutput> {
         let input = ListPullRequestsInput(
             authorArn: authorArn, 
@@ -3699,7 +3699,7 @@ extension CodeCommit {
     @inlinable
     public func listRepositoriesPaginator(
         _ input: ListRepositoriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoriesInput, ListRepositoriesOutput> {
         return .init(
             input: input,
@@ -3719,7 +3719,7 @@ extension CodeCommit {
     public func listRepositoriesPaginator(
         order: OrderEnum? = nil,
         sortBy: SortByEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoriesInput, ListRepositoriesOutput> {
         let input = ListRepositoriesInput(
             order: order, 
@@ -3736,7 +3736,7 @@ extension CodeCommit {
     @inlinable
     public func listRepositoriesForApprovalRuleTemplatePaginator(
         _ input: ListRepositoriesForApprovalRuleTemplateInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoriesForApprovalRuleTemplateInput, ListRepositoriesForApprovalRuleTemplateOutput> {
         return .init(
             input: input,
@@ -3756,7 +3756,7 @@ extension CodeCommit {
     public func listRepositoriesForApprovalRuleTemplatePaginator(
         approvalRuleTemplateName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoriesForApprovalRuleTemplateInput, ListRepositoriesForApprovalRuleTemplateOutput> {
         let input = ListRepositoriesForApprovalRuleTemplateInput(
             approvalRuleTemplateName: approvalRuleTemplateName, 

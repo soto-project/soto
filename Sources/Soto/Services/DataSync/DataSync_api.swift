@@ -182,7 +182,7 @@ public struct DataSync: AWSService {
     /// Stops an DataSync task execution that's in progress. The transfer of some files are abruptly interrupted. File contents that're transferred to the destination might be incomplete or inconsistent with the source files. However, if you start a new task execution using the same task and allow it to finish, file content on the destination will be complete and consistent. This applies to other unexpected failures that interrupt a task execution. In all of these cases, DataSync successfully completes the transfer when you start the next task execution.
     @Sendable
     @inlinable
-    public func cancelTaskExecution(_ input: CancelTaskExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelTaskExecutionResponse {
+    public func cancelTaskExecution(_ input: CancelTaskExecutionRequest, logger: Logger = .current) async throws -> CancelTaskExecutionResponse {
         try await self.client.execute(
             operation: "CancelTaskExecution", 
             path: "/", 
@@ -200,7 +200,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func cancelTaskExecution(
         taskExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelTaskExecutionResponse {
         let input = CancelTaskExecutionRequest(
             taskExecutionArn: taskExecutionArn
@@ -211,7 +211,7 @@ public struct DataSync: AWSService {
     /// Activates an DataSync agent that you deploy in your storage environment. The activation process associates the agent with your Amazon Web Services account. If you haven't deployed an agent yet, see Do I need a DataSync agent?
     @Sendable
     @inlinable
-    public func createAgent(_ input: CreateAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentResponse {
+    public func createAgent(_ input: CreateAgentRequest, logger: Logger = .current) async throws -> CreateAgentResponse {
         try await self.client.execute(
             operation: "CreateAgent", 
             path: "/", 
@@ -239,7 +239,7 @@ public struct DataSync: AWSService {
         subnetArns: [String]? = nil,
         tags: [TagListEntry]? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentResponse {
         let input = CreateAgentRequest(
             activationKey: activationKey, 
@@ -255,7 +255,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for a Microsoft Azure Blob Storage container. DataSync can use this location as a transfer source or destination. You can make transfers with or without a DataSync agent that connects to your container. Before you begin, make sure you know how DataSync accesses Azure Blob Storage and works with access tiers and blob types.
     @Sendable
     @inlinable
-    public func createLocationAzureBlob(_ input: CreateLocationAzureBlobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationAzureBlobResponse {
+    public func createLocationAzureBlob(_ input: CreateLocationAzureBlobRequest, logger: Logger = .current) async throws -> CreateLocationAzureBlobResponse {
         try await self.client.execute(
             operation: "CreateLocationAzureBlob", 
             path: "/", 
@@ -291,7 +291,7 @@ public struct DataSync: AWSService {
         sasConfiguration: AzureBlobSasConfiguration? = nil,
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationAzureBlobResponse {
         let input = CreateLocationAzureBlobRequest(
             accessTier: accessTier, 
@@ -311,7 +311,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an Amazon EFS file system. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses Amazon EFS file systems.
     @Sendable
     @inlinable
-    public func createLocationEfs(_ input: CreateLocationEfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationEfsResponse {
+    public func createLocationEfs(_ input: CreateLocationEfsRequest, logger: Logger = .current) async throws -> CreateLocationEfsResponse {
         try await self.client.execute(
             operation: "CreateLocationEfs", 
             path: "/", 
@@ -341,7 +341,7 @@ public struct DataSync: AWSService {
         inTransitEncryption: EfsInTransitEncryption? = nil,
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationEfsResponse {
         let input = CreateLocationEfsRequest(
             accessPointArn: accessPointArn, 
@@ -358,7 +358,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an Amazon FSx for Lustre file system. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses FSx for Lustre file systems.
     @Sendable
     @inlinable
-    public func createLocationFsxLustre(_ input: CreateLocationFsxLustreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationFsxLustreResponse {
+    public func createLocationFsxLustre(_ input: CreateLocationFsxLustreRequest, logger: Logger = .current) async throws -> CreateLocationFsxLustreResponse {
         try await self.client.execute(
             operation: "CreateLocationFsxLustre", 
             path: "/", 
@@ -382,7 +382,7 @@ public struct DataSync: AWSService {
         securityGroupArns: [String],
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationFsxLustreResponse {
         let input = CreateLocationFsxLustreRequest(
             fsxFilesystemArn: fsxFilesystemArn, 
@@ -396,7 +396,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an Amazon FSx for NetApp ONTAP file system. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses FSx for ONTAP file systems.
     @Sendable
     @inlinable
-    public func createLocationFsxOntap(_ input: CreateLocationFsxOntapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationFsxOntapResponse {
+    public func createLocationFsxOntap(_ input: CreateLocationFsxOntapRequest, logger: Logger = .current) async throws -> CreateLocationFsxOntapResponse {
         try await self.client.execute(
             operation: "CreateLocationFsxOntap", 
             path: "/", 
@@ -422,7 +422,7 @@ public struct DataSync: AWSService {
         storageVirtualMachineArn: String,
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationFsxOntapResponse {
         let input = CreateLocationFsxOntapRequest(
             protocol: `protocol`, 
@@ -437,7 +437,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an Amazon FSx for OpenZFS file system. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses FSx for OpenZFS file systems.  Request parameters related to SMB aren't supported with the CreateLocationFsxOpenZfs operation.
     @Sendable
     @inlinable
-    public func createLocationFsxOpenZfs(_ input: CreateLocationFsxOpenZfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationFsxOpenZfsResponse {
+    public func createLocationFsxOpenZfs(_ input: CreateLocationFsxOpenZfsRequest, logger: Logger = .current) async throws -> CreateLocationFsxOpenZfsResponse {
         try await self.client.execute(
             operation: "CreateLocationFsxOpenZfs", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct DataSync: AWSService {
         securityGroupArns: [String],
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationFsxOpenZfsResponse {
         let input = CreateLocationFsxOpenZfsRequest(
             fsxFilesystemArn: fsxFilesystemArn, 
@@ -478,7 +478,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an Amazon FSx for Windows File Server file system. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses FSx for Windows File Server file systems.
     @Sendable
     @inlinable
-    public func createLocationFsxWindows(_ input: CreateLocationFsxWindowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationFsxWindowsResponse {
+    public func createLocationFsxWindows(_ input: CreateLocationFsxWindowsRequest, logger: Logger = .current) async throws -> CreateLocationFsxWindowsResponse {
         try await self.client.execute(
             operation: "CreateLocationFsxWindows", 
             path: "/", 
@@ -512,7 +512,7 @@ public struct DataSync: AWSService {
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
         user: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationFsxWindowsResponse {
         let input = CreateLocationFsxWindowsRequest(
             cmkSecretConfig: cmkSecretConfig, 
@@ -531,7 +531,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for a Hadoop Distributed File System (HDFS). DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses HDFS clusters.
     @Sendable
     @inlinable
-    public func createLocationHdfs(_ input: CreateLocationHdfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationHdfsResponse {
+    public func createLocationHdfs(_ input: CreateLocationHdfsRequest, logger: Logger = .current) async throws -> CreateLocationHdfsResponse {
         try await self.client.execute(
             operation: "CreateLocationHdfs", 
             path: "/", 
@@ -577,7 +577,7 @@ public struct DataSync: AWSService {
         simpleUser: String? = nil,
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationHdfsResponse {
         let input = CreateLocationHdfsRequest(
             agentArns: agentArns, 
@@ -602,7 +602,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for a Network File System (NFS) file server. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses NFS file servers.
     @Sendable
     @inlinable
-    public func createLocationNfs(_ input: CreateLocationNfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationNfsResponse {
+    public func createLocationNfs(_ input: CreateLocationNfsRequest, logger: Logger = .current) async throws -> CreateLocationNfsResponse {
         try await self.client.execute(
             operation: "CreateLocationNfs", 
             path: "/", 
@@ -628,7 +628,7 @@ public struct DataSync: AWSService {
         serverHostname: String,
         subdirectory: String,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationNfsResponse {
         let input = CreateLocationNfsRequest(
             mountOptions: mountOptions, 
@@ -643,7 +643,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an object storage system. DataSync can use this location as a source or destination for transferring data. You can make transfers with or without a DataSync agent. Before you begin, make sure that you understand the prerequisites for DataSync to work with object storage systems.
     @Sendable
     @inlinable
-    public func createLocationObjectStorage(_ input: CreateLocationObjectStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationObjectStorageResponse {
+    public func createLocationObjectStorage(_ input: CreateLocationObjectStorageRequest, logger: Logger = .current) async throws -> CreateLocationObjectStorageResponse {
         try await self.client.execute(
             operation: "CreateLocationObjectStorage", 
             path: "/", 
@@ -683,7 +683,7 @@ public struct DataSync: AWSService {
         serverProtocol: ObjectStorageServerProtocol? = nil,
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationObjectStorageResponse {
         let input = CreateLocationObjectStorageRequest(
             accessKey: accessKey, 
@@ -705,7 +705,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for an Amazon S3 bucket. DataSync can use this location as a source or destination for transferring data.  Before you begin, make sure that you read the following topics:    Storage class considerations with Amazon S3 locations     Evaluating S3 request costs when using DataSync     For more information, see Configuring transfers with Amazon S3.
     @Sendable
     @inlinable
-    public func createLocationS3(_ input: CreateLocationS3Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationS3Response {
+    public func createLocationS3(_ input: CreateLocationS3Request, logger: Logger = .current) async throws -> CreateLocationS3Response {
         try await self.client.execute(
             operation: "CreateLocationS3", 
             path: "/", 
@@ -733,7 +733,7 @@ public struct DataSync: AWSService {
         s3StorageClass: S3StorageClass? = nil,
         subdirectory: String? = nil,
         tags: [TagListEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationS3Response {
         let input = CreateLocationS3Request(
             agentArns: agentArns, 
@@ -749,7 +749,7 @@ public struct DataSync: AWSService {
     /// Creates a transfer location for a Server Message Block (SMB) file server. DataSync can use this location as a source or destination for transferring data. Before you begin, make sure that you understand how DataSync accesses SMB file servers. For more information, see Providing DataSync access to SMB file servers.
     @Sendable
     @inlinable
-    public func createLocationSmb(_ input: CreateLocationSmbRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocationSmbResponse {
+    public func createLocationSmb(_ input: CreateLocationSmbRequest, logger: Logger = .current) async throws -> CreateLocationSmbResponse {
         try await self.client.execute(
             operation: "CreateLocationSmb", 
             path: "/", 
@@ -795,7 +795,7 @@ public struct DataSync: AWSService {
         subdirectory: String,
         tags: [TagListEntry]? = nil,
         user: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLocationSmbResponse {
         let input = CreateLocationSmbRequest(
             agentArns: agentArns, 
@@ -820,7 +820,7 @@ public struct DataSync: AWSService {
     /// Configures a task, which defines where and how DataSync transfers your data. A task includes a source location, destination location, and transfer options (such as bandwidth limits, scheduling, and more).  If you're planning to transfer data to or from an Amazon S3 location, review how DataSync can affect your S3 request charges and the DataSync pricing page before you begin.
     @Sendable
     @inlinable
-    public func createTask(_ input: CreateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTaskResponse {
+    public func createTask(_ input: CreateTaskRequest, logger: Logger = .current) async throws -> CreateTaskResponse {
         try await self.client.execute(
             operation: "CreateTask", 
             path: "/", 
@@ -860,7 +860,7 @@ public struct DataSync: AWSService {
         tags: [TagListEntry]? = nil,
         taskMode: TaskMode? = nil,
         taskReportConfig: TaskReportConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTaskResponse {
         let input = CreateTaskRequest(
             cloudWatchLogGroupArn: cloudWatchLogGroupArn, 
@@ -882,7 +882,7 @@ public struct DataSync: AWSService {
     /// Removes an DataSync agent resource from your Amazon Web Services account. Keep in mind that this operation (which can't be undone) doesn't remove the agent's virtual machine (VM) or Amazon EC2 instance from your storage environment. For next steps, you can delete the VM or instance from your storage environment or reuse it to activate a new agent.
     @Sendable
     @inlinable
-    public func deleteAgent(_ input: DeleteAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentResponse {
+    public func deleteAgent(_ input: DeleteAgentRequest, logger: Logger = .current) async throws -> DeleteAgentResponse {
         try await self.client.execute(
             operation: "DeleteAgent", 
             path: "/", 
@@ -900,7 +900,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func deleteAgent(
         agentArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentResponse {
         let input = DeleteAgentRequest(
             agentArn: agentArn
@@ -911,7 +911,7 @@ public struct DataSync: AWSService {
     /// Deletes a transfer location resource from DataSync.
     @Sendable
     @inlinable
-    public func deleteLocation(_ input: DeleteLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLocationResponse {
+    public func deleteLocation(_ input: DeleteLocationRequest, logger: Logger = .current) async throws -> DeleteLocationResponse {
         try await self.client.execute(
             operation: "DeleteLocation", 
             path: "/", 
@@ -929,7 +929,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func deleteLocation(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLocationResponse {
         let input = DeleteLocationRequest(
             locationArn: locationArn
@@ -940,7 +940,7 @@ public struct DataSync: AWSService {
     /// Deletes a transfer task resource from DataSync.
     @Sendable
     @inlinable
-    public func deleteTask(_ input: DeleteTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTaskResponse {
+    public func deleteTask(_ input: DeleteTaskRequest, logger: Logger = .current) async throws -> DeleteTaskResponse {
         try await self.client.execute(
             operation: "DeleteTask", 
             path: "/", 
@@ -958,7 +958,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func deleteTask(
         taskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTaskResponse {
         let input = DeleteTaskRequest(
             taskArn: taskArn
@@ -969,7 +969,7 @@ public struct DataSync: AWSService {
     /// Returns information about an DataSync agent, such as its name, service endpoint type, and status.
     @Sendable
     @inlinable
-    public func describeAgent(_ input: DescribeAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgentResponse {
+    public func describeAgent(_ input: DescribeAgentRequest, logger: Logger = .current) async throws -> DescribeAgentResponse {
         try await self.client.execute(
             operation: "DescribeAgent", 
             path: "/", 
@@ -987,7 +987,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeAgent(
         agentArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgentResponse {
         let input = DescribeAgentRequest(
             agentArn: agentArn
@@ -998,7 +998,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for Microsoft Azure Blob Storage is configured.
     @Sendable
     @inlinable
-    public func describeLocationAzureBlob(_ input: DescribeLocationAzureBlobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationAzureBlobResponse {
+    public func describeLocationAzureBlob(_ input: DescribeLocationAzureBlobRequest, logger: Logger = .current) async throws -> DescribeLocationAzureBlobResponse {
         try await self.client.execute(
             operation: "DescribeLocationAzureBlob", 
             path: "/", 
@@ -1016,7 +1016,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationAzureBlob(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationAzureBlobResponse {
         let input = DescribeLocationAzureBlobRequest(
             locationArn: locationArn
@@ -1027,7 +1027,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an Amazon EFS file system is configured.
     @Sendable
     @inlinable
-    public func describeLocationEfs(_ input: DescribeLocationEfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationEfsResponse {
+    public func describeLocationEfs(_ input: DescribeLocationEfsRequest, logger: Logger = .current) async throws -> DescribeLocationEfsResponse {
         try await self.client.execute(
             operation: "DescribeLocationEfs", 
             path: "/", 
@@ -1045,7 +1045,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationEfs(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationEfsResponse {
         let input = DescribeLocationEfsRequest(
             locationArn: locationArn
@@ -1056,7 +1056,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an Amazon FSx for Lustre file system is configured.
     @Sendable
     @inlinable
-    public func describeLocationFsxLustre(_ input: DescribeLocationFsxLustreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationFsxLustreResponse {
+    public func describeLocationFsxLustre(_ input: DescribeLocationFsxLustreRequest, logger: Logger = .current) async throws -> DescribeLocationFsxLustreResponse {
         try await self.client.execute(
             operation: "DescribeLocationFsxLustre", 
             path: "/", 
@@ -1074,7 +1074,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationFsxLustre(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationFsxLustreResponse {
         let input = DescribeLocationFsxLustreRequest(
             locationArn: locationArn
@@ -1085,7 +1085,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an Amazon FSx for NetApp ONTAP file system is configured.  If your location uses SMB, the DescribeLocationFsxOntap operation doesn't actually return a Password.
     @Sendable
     @inlinable
-    public func describeLocationFsxOntap(_ input: DescribeLocationFsxOntapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationFsxOntapResponse {
+    public func describeLocationFsxOntap(_ input: DescribeLocationFsxOntapRequest, logger: Logger = .current) async throws -> DescribeLocationFsxOntapResponse {
         try await self.client.execute(
             operation: "DescribeLocationFsxOntap", 
             path: "/", 
@@ -1103,7 +1103,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationFsxOntap(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationFsxOntapResponse {
         let input = DescribeLocationFsxOntapRequest(
             locationArn: locationArn
@@ -1114,7 +1114,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an Amazon FSx for OpenZFS file system is configured.  Response elements related to SMB aren't supported with the DescribeLocationFsxOpenZfs operation.
     @Sendable
     @inlinable
-    public func describeLocationFsxOpenZfs(_ input: DescribeLocationFsxOpenZfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationFsxOpenZfsResponse {
+    public func describeLocationFsxOpenZfs(_ input: DescribeLocationFsxOpenZfsRequest, logger: Logger = .current) async throws -> DescribeLocationFsxOpenZfsResponse {
         try await self.client.execute(
             operation: "DescribeLocationFsxOpenZfs", 
             path: "/", 
@@ -1132,7 +1132,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationFsxOpenZfs(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationFsxOpenZfsResponse {
         let input = DescribeLocationFsxOpenZfsRequest(
             locationArn: locationArn
@@ -1143,7 +1143,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an Amazon FSx for Windows File Server file system is configured.
     @Sendable
     @inlinable
-    public func describeLocationFsxWindows(_ input: DescribeLocationFsxWindowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationFsxWindowsResponse {
+    public func describeLocationFsxWindows(_ input: DescribeLocationFsxWindowsRequest, logger: Logger = .current) async throws -> DescribeLocationFsxWindowsResponse {
         try await self.client.execute(
             operation: "DescribeLocationFsxWindows", 
             path: "/", 
@@ -1161,7 +1161,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationFsxWindows(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationFsxWindowsResponse {
         let input = DescribeLocationFsxWindowsRequest(
             locationArn: locationArn
@@ -1172,7 +1172,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for a Hadoop Distributed File System (HDFS) is configured.
     @Sendable
     @inlinable
-    public func describeLocationHdfs(_ input: DescribeLocationHdfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationHdfsResponse {
+    public func describeLocationHdfs(_ input: DescribeLocationHdfsRequest, logger: Logger = .current) async throws -> DescribeLocationHdfsResponse {
         try await self.client.execute(
             operation: "DescribeLocationHdfs", 
             path: "/", 
@@ -1190,7 +1190,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationHdfs(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationHdfsResponse {
         let input = DescribeLocationHdfsRequest(
             locationArn: locationArn
@@ -1201,7 +1201,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for a Network File System (NFS) file server is configured.
     @Sendable
     @inlinable
-    public func describeLocationNfs(_ input: DescribeLocationNfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationNfsResponse {
+    public func describeLocationNfs(_ input: DescribeLocationNfsRequest, logger: Logger = .current) async throws -> DescribeLocationNfsResponse {
         try await self.client.execute(
             operation: "DescribeLocationNfs", 
             path: "/", 
@@ -1219,7 +1219,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationNfs(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationNfsResponse {
         let input = DescribeLocationNfsRequest(
             locationArn: locationArn
@@ -1230,7 +1230,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an object storage system is configured.
     @Sendable
     @inlinable
-    public func describeLocationObjectStorage(_ input: DescribeLocationObjectStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationObjectStorageResponse {
+    public func describeLocationObjectStorage(_ input: DescribeLocationObjectStorageRequest, logger: Logger = .current) async throws -> DescribeLocationObjectStorageResponse {
         try await self.client.execute(
             operation: "DescribeLocationObjectStorage", 
             path: "/", 
@@ -1248,7 +1248,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationObjectStorage(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationObjectStorageResponse {
         let input = DescribeLocationObjectStorageRequest(
             locationArn: locationArn
@@ -1259,7 +1259,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for an S3 bucket is configured.
     @Sendable
     @inlinable
-    public func describeLocationS3(_ input: DescribeLocationS3Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationS3Response {
+    public func describeLocationS3(_ input: DescribeLocationS3Request, logger: Logger = .current) async throws -> DescribeLocationS3Response {
         try await self.client.execute(
             operation: "DescribeLocationS3", 
             path: "/", 
@@ -1277,7 +1277,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationS3(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationS3Response {
         let input = DescribeLocationS3Request(
             locationArn: locationArn
@@ -1288,7 +1288,7 @@ public struct DataSync: AWSService {
     /// Provides details about how an DataSync transfer location for a Server Message Block (SMB) file server is configured.
     @Sendable
     @inlinable
-    public func describeLocationSmb(_ input: DescribeLocationSmbRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLocationSmbResponse {
+    public func describeLocationSmb(_ input: DescribeLocationSmbRequest, logger: Logger = .current) async throws -> DescribeLocationSmbResponse {
         try await self.client.execute(
             operation: "DescribeLocationSmb", 
             path: "/", 
@@ -1306,7 +1306,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeLocationSmb(
         locationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLocationSmbResponse {
         let input = DescribeLocationSmbRequest(
             locationArn: locationArn
@@ -1317,7 +1317,7 @@ public struct DataSync: AWSService {
     /// Provides information about a task, which defines where and how DataSync transfers your data.
     @Sendable
     @inlinable
-    public func describeTask(_ input: DescribeTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTaskResponse {
+    public func describeTask(_ input: DescribeTaskRequest, logger: Logger = .current) async throws -> DescribeTaskResponse {
         try await self.client.execute(
             operation: "DescribeTask", 
             path: "/", 
@@ -1335,7 +1335,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeTask(
         taskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTaskResponse {
         let input = DescribeTaskRequest(
             taskArn: taskArn
@@ -1346,7 +1346,7 @@ public struct DataSync: AWSService {
     /// Provides information about an execution of your DataSync task. You can use this operation to help monitor the progress of an ongoing data transfer or check the results of the transfer.  Some DescribeTaskExecution response elements are only relevant to a specific task mode. For information, see Understanding task mode differences and Understanding data transfer performance counters.
     @Sendable
     @inlinable
-    public func describeTaskExecution(_ input: DescribeTaskExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTaskExecutionResponse {
+    public func describeTaskExecution(_ input: DescribeTaskExecutionRequest, logger: Logger = .current) async throws -> DescribeTaskExecutionResponse {
         try await self.client.execute(
             operation: "DescribeTaskExecution", 
             path: "/", 
@@ -1364,7 +1364,7 @@ public struct DataSync: AWSService {
     @inlinable
     public func describeTaskExecution(
         taskExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTaskExecutionResponse {
         let input = DescribeTaskExecutionRequest(
             taskExecutionArn: taskExecutionArn
@@ -1375,7 +1375,7 @@ public struct DataSync: AWSService {
     /// Returns a list of DataSync agents that belong to an Amazon Web Services account in the Amazon Web Services Region specified in the request. With pagination, you can reduce the number of agents returned in a response. If you get a truncated list of agents in a response, the response contains a marker that you can specify in your next request to fetch the next page of agents.  ListAgents is eventually consistent. This means the result of running the operation might not reflect that you just created or deleted an agent. For example, if you create an agent with CreateAgent and then immediately run ListAgents, that agent might not show up in the list right away. In situations like this, you can always confirm whether an agent has been created (or deleted) by using DescribeAgent.
     @Sendable
     @inlinable
-    public func listAgents(_ input: ListAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentsResponse {
+    public func listAgents(_ input: ListAgentsRequest, logger: Logger = .current) async throws -> ListAgentsResponse {
         try await self.client.execute(
             operation: "ListAgents", 
             path: "/", 
@@ -1395,7 +1395,7 @@ public struct DataSync: AWSService {
     public func listAgents(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentsResponse {
         let input = ListAgentsRequest(
             maxResults: maxResults, 
@@ -1407,7 +1407,7 @@ public struct DataSync: AWSService {
     /// Returns a list of source and destination locations. If you have more locations than are returned in a response (that is, the response returns only a truncated list of your agents), the response contains a token that you can specify in your next request to fetch the next page of locations.
     @Sendable
     @inlinable
-    public func listLocations(_ input: ListLocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLocationsResponse {
+    public func listLocations(_ input: ListLocationsRequest, logger: Logger = .current) async throws -> ListLocationsResponse {
         try await self.client.execute(
             operation: "ListLocations", 
             path: "/", 
@@ -1429,7 +1429,7 @@ public struct DataSync: AWSService {
         filters: [LocationFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLocationsResponse {
         let input = ListLocationsRequest(
             filters: filters, 
@@ -1442,7 +1442,7 @@ public struct DataSync: AWSService {
     /// Returns all the tags associated with an Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1464,7 +1464,7 @@ public struct DataSync: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -1477,7 +1477,7 @@ public struct DataSync: AWSService {
     /// Returns a list of executions for an DataSync transfer task.
     @Sendable
     @inlinable
-    public func listTaskExecutions(_ input: ListTaskExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTaskExecutionsResponse {
+    public func listTaskExecutions(_ input: ListTaskExecutionsRequest, logger: Logger = .current) async throws -> ListTaskExecutionsResponse {
         try await self.client.execute(
             operation: "ListTaskExecutions", 
             path: "/", 
@@ -1499,7 +1499,7 @@ public struct DataSync: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         taskArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTaskExecutionsResponse {
         let input = ListTaskExecutionsRequest(
             maxResults: maxResults, 
@@ -1512,7 +1512,7 @@ public struct DataSync: AWSService {
     /// Returns a list of the DataSync tasks you created.
     @Sendable
     @inlinable
-    public func listTasks(_ input: ListTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTasksResponse {
+    public func listTasks(_ input: ListTasksRequest, logger: Logger = .current) async throws -> ListTasksResponse {
         try await self.client.execute(
             operation: "ListTasks", 
             path: "/", 
@@ -1534,7 +1534,7 @@ public struct DataSync: AWSService {
         filters: [TaskFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTasksResponse {
         let input = ListTasksRequest(
             filters: filters, 
@@ -1547,7 +1547,7 @@ public struct DataSync: AWSService {
     /// Starts an DataSync transfer task. For each task, you can only run one task execution at a time. There are several steps to a task execution. For more information, see Task execution statuses.  If you're planning to transfer data to or from an Amazon S3 location, review how DataSync can affect your S3 request charges and the DataSync pricing page before you begin.
     @Sendable
     @inlinable
-    public func startTaskExecution(_ input: StartTaskExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTaskExecutionResponse {
+    public func startTaskExecution(_ input: StartTaskExecutionRequest, logger: Logger = .current) async throws -> StartTaskExecutionResponse {
         try await self.client.execute(
             operation: "StartTaskExecution", 
             path: "/", 
@@ -1577,7 +1577,7 @@ public struct DataSync: AWSService {
         tags: [TagListEntry]? = nil,
         taskArn: String,
         taskReportConfig: TaskReportConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTaskExecutionResponse {
         let input = StartTaskExecutionRequest(
             excludes: excludes, 
@@ -1594,7 +1594,7 @@ public struct DataSync: AWSService {
     /// Applies a tag to an Amazon Web Services resource. Tags are key-value pairs that can help you manage, filter, and search for your resources. These include DataSync resources, such as locations, tasks, and task executions.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1614,7 +1614,7 @@ public struct DataSync: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [TagListEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1626,7 +1626,7 @@ public struct DataSync: AWSService {
     /// Removes tags from an Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1646,7 +1646,7 @@ public struct DataSync: AWSService {
     public func untagResource(
         keys: [String],
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             keys: keys, 
@@ -1658,7 +1658,7 @@ public struct DataSync: AWSService {
     /// Updates the name of an DataSync agent.
     @Sendable
     @inlinable
-    public func updateAgent(_ input: UpdateAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentResponse {
+    public func updateAgent(_ input: UpdateAgentRequest, logger: Logger = .current) async throws -> UpdateAgentResponse {
         try await self.client.execute(
             operation: "UpdateAgent", 
             path: "/", 
@@ -1678,7 +1678,7 @@ public struct DataSync: AWSService {
     public func updateAgent(
         agentArn: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentResponse {
         let input = UpdateAgentRequest(
             agentArn: agentArn, 
@@ -1690,7 +1690,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configurations of the Microsoft Azure Blob Storage transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with Azure Blob Storage.
     @Sendable
     @inlinable
-    public func updateLocationAzureBlob(_ input: UpdateLocationAzureBlobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationAzureBlobResponse {
+    public func updateLocationAzureBlob(_ input: UpdateLocationAzureBlobRequest, logger: Logger = .current) async throws -> UpdateLocationAzureBlobResponse {
         try await self.client.execute(
             operation: "UpdateLocationAzureBlob", 
             path: "/", 
@@ -1724,7 +1724,7 @@ public struct DataSync: AWSService {
         locationArn: String,
         sasConfiguration: AzureBlobSasConfiguration? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationAzureBlobResponse {
         let input = UpdateLocationAzureBlobRequest(
             accessTier: accessTier, 
@@ -1743,7 +1743,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Amazon EFS transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with Amazon EFS.
     @Sendable
     @inlinable
-    public func updateLocationEfs(_ input: UpdateLocationEfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationEfsResponse {
+    public func updateLocationEfs(_ input: UpdateLocationEfsRequest, logger: Logger = .current) async throws -> UpdateLocationEfsResponse {
         try await self.client.execute(
             operation: "UpdateLocationEfs", 
             path: "/", 
@@ -1769,7 +1769,7 @@ public struct DataSync: AWSService {
         inTransitEncryption: EfsInTransitEncryption? = nil,
         locationArn: String,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationEfsResponse {
         let input = UpdateLocationEfsRequest(
             accessPointArn: accessPointArn, 
@@ -1784,7 +1784,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Amazon FSx for Lustre transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with FSx for Lustre.
     @Sendable
     @inlinable
-    public func updateLocationFsxLustre(_ input: UpdateLocationFsxLustreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationFsxLustreResponse {
+    public func updateLocationFsxLustre(_ input: UpdateLocationFsxLustreRequest, logger: Logger = .current) async throws -> UpdateLocationFsxLustreResponse {
         try await self.client.execute(
             operation: "UpdateLocationFsxLustre", 
             path: "/", 
@@ -1804,7 +1804,7 @@ public struct DataSync: AWSService {
     public func updateLocationFsxLustre(
         locationArn: String,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationFsxLustreResponse {
         let input = UpdateLocationFsxLustreRequest(
             locationArn: locationArn, 
@@ -1816,7 +1816,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Amazon FSx for NetApp ONTAP transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with FSx for ONTAP.
     @Sendable
     @inlinable
-    public func updateLocationFsxOntap(_ input: UpdateLocationFsxOntapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationFsxOntapResponse {
+    public func updateLocationFsxOntap(_ input: UpdateLocationFsxOntapRequest, logger: Logger = .current) async throws -> UpdateLocationFsxOntapResponse {
         try await self.client.execute(
             operation: "UpdateLocationFsxOntap", 
             path: "/", 
@@ -1838,7 +1838,7 @@ public struct DataSync: AWSService {
         locationArn: String,
         protocol: FsxUpdateProtocol? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationFsxOntapResponse {
         let input = UpdateLocationFsxOntapRequest(
             locationArn: locationArn, 
@@ -1851,7 +1851,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Amazon FSx for OpenZFS transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with FSx for OpenZFS.  Request parameters related to SMB aren't supported with the UpdateLocationFsxOpenZfs operation.
     @Sendable
     @inlinable
-    public func updateLocationFsxOpenZfs(_ input: UpdateLocationFsxOpenZfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationFsxOpenZfsResponse {
+    public func updateLocationFsxOpenZfs(_ input: UpdateLocationFsxOpenZfsRequest, logger: Logger = .current) async throws -> UpdateLocationFsxOpenZfsResponse {
         try await self.client.execute(
             operation: "UpdateLocationFsxOpenZfs", 
             path: "/", 
@@ -1873,7 +1873,7 @@ public struct DataSync: AWSService {
         locationArn: String,
         protocol: FsxProtocol? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationFsxOpenZfsResponse {
         let input = UpdateLocationFsxOpenZfsRequest(
             locationArn: locationArn, 
@@ -1886,7 +1886,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Amazon FSx for Windows File Server transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with FSx for Windows File Server.
     @Sendable
     @inlinable
-    public func updateLocationFsxWindows(_ input: UpdateLocationFsxWindowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationFsxWindowsResponse {
+    public func updateLocationFsxWindows(_ input: UpdateLocationFsxWindowsRequest, logger: Logger = .current) async throws -> UpdateLocationFsxWindowsResponse {
         try await self.client.execute(
             operation: "UpdateLocationFsxWindows", 
             path: "/", 
@@ -1916,7 +1916,7 @@ public struct DataSync: AWSService {
         password: String? = nil,
         subdirectory: String? = nil,
         user: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationFsxWindowsResponse {
         let input = UpdateLocationFsxWindowsRequest(
             cmkSecretConfig: cmkSecretConfig, 
@@ -1933,7 +1933,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Hadoop Distributed File System (HDFS) transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with an HDFS cluster.
     @Sendable
     @inlinable
-    public func updateLocationHdfs(_ input: UpdateLocationHdfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationHdfsResponse {
+    public func updateLocationHdfs(_ input: UpdateLocationHdfsRequest, logger: Logger = .current) async throws -> UpdateLocationHdfsResponse {
         try await self.client.execute(
             operation: "UpdateLocationHdfs", 
             path: "/", 
@@ -1979,7 +1979,7 @@ public struct DataSync: AWSService {
         replicationFactor: Int? = nil,
         simpleUser: String? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationHdfsResponse {
         let input = UpdateLocationHdfsRequest(
             agentArns: agentArns, 
@@ -2004,7 +2004,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Network File System (NFS) transfer location that you're using with DataSync. For more information, see Configuring transfers with an NFS file server.
     @Sendable
     @inlinable
-    public func updateLocationNfs(_ input: UpdateLocationNfsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationNfsResponse {
+    public func updateLocationNfs(_ input: UpdateLocationNfsRequest, logger: Logger = .current) async throws -> UpdateLocationNfsResponse {
         try await self.client.execute(
             operation: "UpdateLocationNfs", 
             path: "/", 
@@ -2030,7 +2030,7 @@ public struct DataSync: AWSService {
         onPremConfig: OnPremConfig? = nil,
         serverHostname: String? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationNfsResponse {
         let input = UpdateLocationNfsRequest(
             locationArn: locationArn, 
@@ -2045,7 +2045,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the object storage transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with an object storage system.
     @Sendable
     @inlinable
-    public func updateLocationObjectStorage(_ input: UpdateLocationObjectStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationObjectStorageResponse {
+    public func updateLocationObjectStorage(_ input: UpdateLocationObjectStorageRequest, logger: Logger = .current) async throws -> UpdateLocationObjectStorageResponse {
         try await self.client.execute(
             operation: "UpdateLocationObjectStorage", 
             path: "/", 
@@ -2083,7 +2083,7 @@ public struct DataSync: AWSService {
         serverPort: Int? = nil,
         serverProtocol: ObjectStorageServerProtocol? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationObjectStorageResponse {
         let input = UpdateLocationObjectStorageRequest(
             accessKey: accessKey, 
@@ -2104,7 +2104,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Amazon S3 transfer location that you're using with DataSync.  Before you begin, make sure that you read the following topics:    Storage class considerations with Amazon S3 locations     Evaluating S3 request costs when using DataSync
     @Sendable
     @inlinable
-    public func updateLocationS3(_ input: UpdateLocationS3Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationS3Response {
+    public func updateLocationS3(_ input: UpdateLocationS3Request, logger: Logger = .current) async throws -> UpdateLocationS3Response {
         try await self.client.execute(
             operation: "UpdateLocationS3", 
             path: "/", 
@@ -2128,7 +2128,7 @@ public struct DataSync: AWSService {
         s3Config: S3Config? = nil,
         s3StorageClass: S3StorageClass? = nil,
         subdirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationS3Response {
         let input = UpdateLocationS3Request(
             locationArn: locationArn, 
@@ -2142,7 +2142,7 @@ public struct DataSync: AWSService {
     /// Modifies the following configuration parameters of the Server Message Block (SMB) transfer location that you're using with DataSync. For more information, see Configuring DataSync transfers with an SMB file server.
     @Sendable
     @inlinable
-    public func updateLocationSmb(_ input: UpdateLocationSmbRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLocationSmbResponse {
+    public func updateLocationSmb(_ input: UpdateLocationSmbRequest, logger: Logger = .current) async throws -> UpdateLocationSmbResponse {
         try await self.client.execute(
             operation: "UpdateLocationSmb", 
             path: "/", 
@@ -2188,7 +2188,7 @@ public struct DataSync: AWSService {
         serverHostname: String? = nil,
         subdirectory: String? = nil,
         user: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLocationSmbResponse {
         let input = UpdateLocationSmbRequest(
             agentArns: agentArns, 
@@ -2213,7 +2213,7 @@ public struct DataSync: AWSService {
     /// Updates the configuration of a task, which defines where and how DataSync transfers your data.
     @Sendable
     @inlinable
-    public func updateTask(_ input: UpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTaskResponse {
+    public func updateTask(_ input: UpdateTaskRequest, logger: Logger = .current) async throws -> UpdateTaskResponse {
         try await self.client.execute(
             operation: "UpdateTask", 
             path: "/", 
@@ -2247,7 +2247,7 @@ public struct DataSync: AWSService {
         schedule: TaskSchedule? = nil,
         taskArn: String,
         taskReportConfig: TaskReportConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTaskResponse {
         let input = UpdateTaskRequest(
             cloudWatchLogGroupArn: cloudWatchLogGroupArn, 
@@ -2266,7 +2266,7 @@ public struct DataSync: AWSService {
     /// Updates the configuration of a running DataSync task execution.  Currently, the only Option that you can modify with UpdateTaskExecution is  BytesPerSecond , which throttles bandwidth for a running or queued task execution.
     @Sendable
     @inlinable
-    public func updateTaskExecution(_ input: UpdateTaskExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTaskExecutionResponse {
+    public func updateTaskExecution(_ input: UpdateTaskExecutionRequest, logger: Logger = .current) async throws -> UpdateTaskExecutionResponse {
         try await self.client.execute(
             operation: "UpdateTaskExecution", 
             path: "/", 
@@ -2286,7 +2286,7 @@ public struct DataSync: AWSService {
     public func updateTaskExecution(
         options: Options,
         taskExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTaskExecutionResponse {
         let input = UpdateTaskExecutionRequest(
             options: options, 
@@ -2317,7 +2317,7 @@ extension DataSync {
     @inlinable
     public func listAgentsPaginator(
         _ input: ListAgentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentsRequest, ListAgentsResponse> {
         return .init(
             input: input,
@@ -2335,7 +2335,7 @@ extension DataSync {
     @inlinable
     public func listAgentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentsRequest, ListAgentsResponse> {
         let input = ListAgentsRequest(
             maxResults: maxResults
@@ -2351,7 +2351,7 @@ extension DataSync {
     @inlinable
     public func listLocationsPaginator(
         _ input: ListLocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLocationsRequest, ListLocationsResponse> {
         return .init(
             input: input,
@@ -2371,7 +2371,7 @@ extension DataSync {
     public func listLocationsPaginator(
         filters: [LocationFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLocationsRequest, ListLocationsResponse> {
         let input = ListLocationsRequest(
             filters: filters, 
@@ -2388,7 +2388,7 @@ extension DataSync {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -2408,7 +2408,7 @@ extension DataSync {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -2425,7 +2425,7 @@ extension DataSync {
     @inlinable
     public func listTaskExecutionsPaginator(
         _ input: ListTaskExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTaskExecutionsRequest, ListTaskExecutionsResponse> {
         return .init(
             input: input,
@@ -2445,7 +2445,7 @@ extension DataSync {
     public func listTaskExecutionsPaginator(
         maxResults: Int? = nil,
         taskArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTaskExecutionsRequest, ListTaskExecutionsResponse> {
         let input = ListTaskExecutionsRequest(
             maxResults: maxResults, 
@@ -2462,7 +2462,7 @@ extension DataSync {
     @inlinable
     public func listTasksPaginator(
         _ input: ListTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTasksRequest, ListTasksResponse> {
         return .init(
             input: input,
@@ -2482,7 +2482,7 @@ extension DataSync {
     public func listTasksPaginator(
         filters: [TaskFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTasksRequest, ListTasksResponse> {
         let input = ListTasksRequest(
             filters: filters, 

@@ -130,7 +130,7 @@ public struct IoT: AWSService {
     /// Accepts a pending certificate transfer. The default state of the certificate is INACTIVE. To check for pending certificate transfers, call ListCertificates to enumerate your certificates. Requires permission to access the AcceptCertificateTransfer action.
     @Sendable
     @inlinable
-    public func acceptCertificateTransfer(_ input: AcceptCertificateTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func acceptCertificateTransfer(_ input: AcceptCertificateTransferRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AcceptCertificateTransfer", 
             path: "/accept-certificate-transfer/{certificateId}", 
@@ -150,7 +150,7 @@ public struct IoT: AWSService {
     public func acceptCertificateTransfer(
         certificateId: String,
         setAsActive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AcceptCertificateTransferRequest(
             certificateId: certificateId, 
@@ -162,7 +162,7 @@ public struct IoT: AWSService {
     /// Adds a thing to a billing group. Requires permission to access the AddThingToBillingGroup action.
     @Sendable
     @inlinable
-    public func addThingToBillingGroup(_ input: AddThingToBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddThingToBillingGroupResponse {
+    public func addThingToBillingGroup(_ input: AddThingToBillingGroupRequest, logger: Logger = .current) async throws -> AddThingToBillingGroupResponse {
         try await self.client.execute(
             operation: "AddThingToBillingGroup", 
             path: "/billing-groups/addThingToBillingGroup", 
@@ -186,7 +186,7 @@ public struct IoT: AWSService {
         billingGroupName: String? = nil,
         thingArn: String? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddThingToBillingGroupResponse {
         let input = AddThingToBillingGroupRequest(
             billingGroupArn: billingGroupArn, 
@@ -200,7 +200,7 @@ public struct IoT: AWSService {
     /// Adds a thing to a thing group. Requires permission to access the AddThingToThingGroup action.
     @Sendable
     @inlinable
-    public func addThingToThingGroup(_ input: AddThingToThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddThingToThingGroupResponse {
+    public func addThingToThingGroup(_ input: AddThingToThingGroupRequest, logger: Logger = .current) async throws -> AddThingToThingGroupResponse {
         try await self.client.execute(
             operation: "AddThingToThingGroup", 
             path: "/thing-groups/addThingToThingGroup", 
@@ -226,7 +226,7 @@ public struct IoT: AWSService {
         thingGroupArn: String? = nil,
         thingGroupName: String? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddThingToThingGroupResponse {
         let input = AddThingToThingGroupRequest(
             overrideDynamicGroups: overrideDynamicGroups, 
@@ -241,7 +241,7 @@ public struct IoT: AWSService {
     /// Associates the selected software bill of materials (SBOM) with a specific software package version. Requires permission to access the AssociateSbomWithPackageVersion action.
     @Sendable
     @inlinable
-    public func associateSbomWithPackageVersion(_ input: AssociateSbomWithPackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSbomWithPackageVersionResponse {
+    public func associateSbomWithPackageVersion(_ input: AssociateSbomWithPackageVersionRequest, logger: Logger = .current) async throws -> AssociateSbomWithPackageVersionResponse {
         try await self.client.execute(
             operation: "AssociateSbomWithPackageVersion", 
             path: "/packages/{packageName}/versions/{versionName}/sbom", 
@@ -265,7 +265,7 @@ public struct IoT: AWSService {
         packageName: String,
         sbom: Sbom,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSbomWithPackageVersionResponse {
         let input = AssociateSbomWithPackageVersionRequest(
             clientToken: clientToken, 
@@ -279,7 +279,7 @@ public struct IoT: AWSService {
     /// Associates a group with a continuous job. The following criteria must be met:    The job must have been created with the targetSelection field set to "CONTINUOUS".   The job status must currently be "IN_PROGRESS".   The total number of targets associated with a job must not exceed 100.   Requires permission to access the AssociateTargetsWithJob action.
     @Sendable
     @inlinable
-    public func associateTargetsWithJob(_ input: AssociateTargetsWithJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTargetsWithJobResponse {
+    public func associateTargetsWithJob(_ input: AssociateTargetsWithJobRequest, logger: Logger = .current) async throws -> AssociateTargetsWithJobResponse {
         try await self.client.execute(
             operation: "AssociateTargetsWithJob", 
             path: "/jobs/{jobId}/targets", 
@@ -303,7 +303,7 @@ public struct IoT: AWSService {
         jobId: String,
         namespaceId: String? = nil,
         targets: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTargetsWithJobResponse {
         let input = AssociateTargetsWithJobRequest(
             comment: comment, 
@@ -317,7 +317,7 @@ public struct IoT: AWSService {
     /// Attaches the specified policy to the specified principal (certificate or other credential). Requires permission to access the AttachPolicy action.
     @Sendable
     @inlinable
-    public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AttachPolicy", 
             path: "/target-policies/{policyName}", 
@@ -337,7 +337,7 @@ public struct IoT: AWSService {
     public func attachPolicy(
         policyName: String,
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AttachPolicyRequest(
             policyName: policyName, 
@@ -349,7 +349,7 @@ public struct IoT: AWSService {
     /// Attaches the specified policy to the specified principal (certificate or other credential).  Note: This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use AttachPolicy instead. Requires permission to access the AttachPrincipalPolicy action.
     @Sendable
     @inlinable
-    public func attachPrincipalPolicy(_ input: AttachPrincipalPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func attachPrincipalPolicy(_ input: AttachPrincipalPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AttachPrincipalPolicy", 
             path: "/principal-policies/{policyName}", 
@@ -369,7 +369,7 @@ public struct IoT: AWSService {
     public func attachPrincipalPolicy(
         policyName: String,
         principal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AttachPrincipalPolicyRequest(
             policyName: policyName, 
@@ -381,7 +381,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Associates a Device Defender security profile with a thing group or this account. Each  thing group or account can have up to five security profiles associated with it. Requires permission to access the AttachSecurityProfile action.
     @Sendable
     @inlinable
-    public func attachSecurityProfile(_ input: AttachSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachSecurityProfileResponse {
+    public func attachSecurityProfile(_ input: AttachSecurityProfileRequest, logger: Logger = .current) async throws -> AttachSecurityProfileResponse {
         try await self.client.execute(
             operation: "AttachSecurityProfile", 
             path: "/security-profiles/{securityProfileName}/targets", 
@@ -401,7 +401,7 @@ public struct IoT: AWSService {
     public func attachSecurityProfile(
         securityProfileName: String,
         securityProfileTargetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachSecurityProfileResponse {
         let input = AttachSecurityProfileRequest(
             securityProfileName: securityProfileName, 
@@ -414,7 +414,7 @@ public struct IoT: AWSService {
     /// 			certificates, Amazon Cognito identities or federated identities. Requires permission to access the AttachThingPrincipal action.
     @Sendable
     @inlinable
-    public func attachThingPrincipal(_ input: AttachThingPrincipalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachThingPrincipalResponse {
+    public func attachThingPrincipal(_ input: AttachThingPrincipalRequest, logger: Logger = .current) async throws -> AttachThingPrincipalResponse {
         try await self.client.execute(
             operation: "AttachThingPrincipal", 
             path: "/things/{thingName}/principals", 
@@ -437,7 +437,7 @@ public struct IoT: AWSService {
         principal: String,
         thingName: String,
         thingPrincipalType: ThingPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachThingPrincipalResponse {
         let input = AttachThingPrincipalRequest(
             principal: principal, 
@@ -450,7 +450,7 @@ public struct IoT: AWSService {
     /// Cancels a mitigation action task that is in progress. If the task is not in progress, an InvalidRequestException occurs. Requires permission to access the CancelAuditMitigationActionsTask action.
     @Sendable
     @inlinable
-    public func cancelAuditMitigationActionsTask(_ input: CancelAuditMitigationActionsTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAuditMitigationActionsTaskResponse {
+    public func cancelAuditMitigationActionsTask(_ input: CancelAuditMitigationActionsTaskRequest, logger: Logger = .current) async throws -> CancelAuditMitigationActionsTaskResponse {
         try await self.client.execute(
             operation: "CancelAuditMitigationActionsTask", 
             path: "/audit/mitigationactions/tasks/{taskId}/cancel", 
@@ -468,7 +468,7 @@ public struct IoT: AWSService {
     @inlinable
     public func cancelAuditMitigationActionsTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAuditMitigationActionsTaskResponse {
         let input = CancelAuditMitigationActionsTaskRequest(
             taskId: taskId
@@ -479,7 +479,7 @@ public struct IoT: AWSService {
     /// Cancels an audit that is in progress. The audit can be either scheduled or on demand. If the audit isn't in progress, an "InvalidRequestException" occurs. Requires permission to access the CancelAuditTask action.
     @Sendable
     @inlinable
-    public func cancelAuditTask(_ input: CancelAuditTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAuditTaskResponse {
+    public func cancelAuditTask(_ input: CancelAuditTaskRequest, logger: Logger = .current) async throws -> CancelAuditTaskResponse {
         try await self.client.execute(
             operation: "CancelAuditTask", 
             path: "/audit/tasks/{taskId}/cancel", 
@@ -497,7 +497,7 @@ public struct IoT: AWSService {
     @inlinable
     public func cancelAuditTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAuditTaskResponse {
         let input = CancelAuditTaskRequest(
             taskId: taskId
@@ -508,7 +508,7 @@ public struct IoT: AWSService {
     /// Cancels a pending transfer for the specified certificate.  Note Only the transfer source account can use this operation to cancel a transfer. (Transfer destinations can use RejectCertificateTransfer instead.) After transfer, IoT returns the certificate to the source account in the INACTIVE state. After the destination account has accepted the transfer, the transfer cannot be cancelled. After a certificate transfer is cancelled, the status of the certificate changes from PENDING_TRANSFER to INACTIVE. Requires permission to access the CancelCertificateTransfer action.
     @Sendable
     @inlinable
-    public func cancelCertificateTransfer(_ input: CancelCertificateTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelCertificateTransfer(_ input: CancelCertificateTransferRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelCertificateTransfer", 
             path: "/cancel-certificate-transfer/{certificateId}", 
@@ -526,7 +526,7 @@ public struct IoT: AWSService {
     @inlinable
     public func cancelCertificateTransfer(
         certificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelCertificateTransferRequest(
             certificateId: certificateId
@@ -537,7 +537,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Cancels a Device Defender ML Detect mitigation action.  Requires permission to access the CancelDetectMitigationActionsTask action.
     @Sendable
     @inlinable
-    public func cancelDetectMitigationActionsTask(_ input: CancelDetectMitigationActionsTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDetectMitigationActionsTaskResponse {
+    public func cancelDetectMitigationActionsTask(_ input: CancelDetectMitigationActionsTaskRequest, logger: Logger = .current) async throws -> CancelDetectMitigationActionsTaskResponse {
         try await self.client.execute(
             operation: "CancelDetectMitigationActionsTask", 
             path: "/detect/mitigationactions/tasks/{taskId}/cancel", 
@@ -555,7 +555,7 @@ public struct IoT: AWSService {
     @inlinable
     public func cancelDetectMitigationActionsTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDetectMitigationActionsTaskResponse {
         let input = CancelDetectMitigationActionsTaskRequest(
             taskId: taskId
@@ -566,7 +566,7 @@ public struct IoT: AWSService {
     /// Cancels a job. Requires permission to access the CancelJob action.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobResponse {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws -> CancelJobResponse {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/jobs/{jobId}/cancel", 
@@ -590,7 +590,7 @@ public struct IoT: AWSService {
         force: Bool? = nil,
         jobId: String,
         reasonCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobResponse {
         let input = CancelJobRequest(
             comment: comment, 
@@ -604,7 +604,7 @@ public struct IoT: AWSService {
     /// Cancels the execution of a job for a given thing. Requires permission to access the CancelJobExecution action.
     @Sendable
     @inlinable
-    public func cancelJobExecution(_ input: CancelJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelJobExecution(_ input: CancelJobExecutionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelJobExecution", 
             path: "/things/{thingName}/jobs/{jobId}/cancel", 
@@ -630,7 +630,7 @@ public struct IoT: AWSService {
         jobId: String,
         statusDetails: [String: String]? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelJobExecutionRequest(
             expectedVersion: expectedVersion, 
@@ -645,7 +645,7 @@ public struct IoT: AWSService {
     /// Clears the default authorizer. Requires permission to access the ClearDefaultAuthorizer action.
     @Sendable
     @inlinable
-    public func clearDefaultAuthorizer(logger: Logger = AWSClient.loggingDisabled) async throws -> ClearDefaultAuthorizerResponse {
+    public func clearDefaultAuthorizer(logger: Logger = .current) async throws -> ClearDefaultAuthorizerResponse {
         try await self.client.execute(
             operation: "ClearDefaultAuthorizer", 
             path: "/default-authorizer", 
@@ -658,7 +658,7 @@ public struct IoT: AWSService {
     /// Confirms a topic rule destination. When you create a rule requiring a destination, IoT sends a confirmation message to the endpoint or base address you specify. The message includes a token which you pass back when calling ConfirmTopicRuleDestination to confirm that you own or have access to the endpoint. Requires permission to access the ConfirmTopicRuleDestination action.
     @Sendable
     @inlinable
-    public func confirmTopicRuleDestination(_ input: ConfirmTopicRuleDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmTopicRuleDestinationResponse {
+    public func confirmTopicRuleDestination(_ input: ConfirmTopicRuleDestinationRequest, logger: Logger = .current) async throws -> ConfirmTopicRuleDestinationResponse {
         try await self.client.execute(
             operation: "ConfirmTopicRuleDestination", 
             path: "/confirmdestination/{confirmationToken+}", 
@@ -676,7 +676,7 @@ public struct IoT: AWSService {
     @inlinable
     public func confirmTopicRuleDestination(
         confirmationToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmTopicRuleDestinationResponse {
         let input = ConfirmTopicRuleDestinationRequest(
             confirmationToken: confirmationToken
@@ -687,7 +687,7 @@ public struct IoT: AWSService {
     ///  Creates a Device Defender audit suppression.  Requires permission to access the CreateAuditSuppression action.
     @Sendable
     @inlinable
-    public func createAuditSuppression(_ input: CreateAuditSuppressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAuditSuppressionResponse {
+    public func createAuditSuppression(_ input: CreateAuditSuppressionRequest, logger: Logger = .current) async throws -> CreateAuditSuppressionResponse {
         try await self.client.execute(
             operation: "CreateAuditSuppression", 
             path: "/audit/suppressions/create", 
@@ -715,7 +715,7 @@ public struct IoT: AWSService {
         expirationDate: Date? = nil,
         resourceIdentifier: ResourceIdentifier,
         suppressIndefinitely: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAuditSuppressionResponse {
         let input = CreateAuditSuppressionRequest(
             checkName: checkName, 
@@ -731,7 +731,7 @@ public struct IoT: AWSService {
     /// Creates an authorizer. Requires permission to access the CreateAuthorizer action.
     @Sendable
     @inlinable
-    public func createAuthorizer(_ input: CreateAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAuthorizerResponse {
+    public func createAuthorizer(_ input: CreateAuthorizerRequest, logger: Logger = .current) async throws -> CreateAuthorizerResponse {
         try await self.client.execute(
             operation: "CreateAuthorizer", 
             path: "/authorizer/{authorizerName}", 
@@ -763,7 +763,7 @@ public struct IoT: AWSService {
         tags: [Tag]? = nil,
         tokenKeyName: String? = nil,
         tokenSigningPublicKeys: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAuthorizerResponse {
         let input = CreateAuthorizerRequest(
             authorizerFunctionArn: authorizerFunctionArn, 
@@ -783,7 +783,7 @@ public struct IoT: AWSService {
     /// 			the same billing group name but different configuration a ResourceAlreadyExistsException is thrown. Requires permission to access the CreateBillingGroup action.
     @Sendable
     @inlinable
-    public func createBillingGroup(_ input: CreateBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBillingGroupResponse {
+    public func createBillingGroup(_ input: CreateBillingGroupRequest, logger: Logger = .current) async throws -> CreateBillingGroupResponse {
         try await self.client.execute(
             operation: "CreateBillingGroup", 
             path: "/billing-groups/{billingGroupName}", 
@@ -807,7 +807,7 @@ public struct IoT: AWSService {
         billingGroupName: String,
         billingGroupProperties: BillingGroupProperties? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBillingGroupResponse {
         let input = CreateBillingGroupRequest(
             billingGroupName: billingGroupName, 
@@ -820,7 +820,7 @@ public struct IoT: AWSService {
     /// Creates an X.509 certificate using the specified certificate signing request.  Requires permission to access the CreateCertificateFromCsr action.   The CSR must include a public key that is either an RSA key with a length of at least 2048 bits or an ECC key from NIST P-256, NIST P-384, or NIST P-521 curves. For supported certificates, consult  Certificate signing algorithms supported by IoT.    Reusing the same certificate signing request (CSR) results in a distinct certificate.  You can create multiple certificates in a batch by creating a directory, copying multiple .csr files into that directory, and then specifying that directory on the command line. The following commands show how to create a batch of certificates given a batch of CSRs. In the following commands, we assume that a set of CSRs are located inside of the directory my-csr-directory: On Linux and OS X, the command is:   $ ls my-csr-directory/ | xargs -I {} aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/{}  This command lists all of the CSRs in my-csr-directory and pipes each CSR file name to the aws iot create-certificate-from-csr Amazon Web Services CLI command to create a certificate for the corresponding CSR.  You can also run the aws iot create-certificate-from-csr part of the command in parallel to speed up the certificate creation process:  $ ls my-csr-directory/ | xargs -P 10 -I {} aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/{}   On Windows PowerShell, the command to create certificates for all CSRs in my-csr-directory is:  > ls -Name my-csr-directory | %{aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/$_}   On a Windows command prompt, the command to create certificates for all CSRs in my-csr-directory is:  > forfiles /p my-csr-directory /c "cmd /c aws iot create-certificate-from-csr --certificate-signing-request file://@path"
     @Sendable
     @inlinable
-    public func createCertificateFromCsr(_ input: CreateCertificateFromCsrRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateFromCsrResponse {
+    public func createCertificateFromCsr(_ input: CreateCertificateFromCsrRequest, logger: Logger = .current) async throws -> CreateCertificateFromCsrResponse {
         try await self.client.execute(
             operation: "CreateCertificateFromCsr", 
             path: "/certificates", 
@@ -840,7 +840,7 @@ public struct IoT: AWSService {
     public func createCertificateFromCsr(
         certificateSigningRequest: String,
         setAsActive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCertificateFromCsrResponse {
         let input = CreateCertificateFromCsrRequest(
             certificateSigningRequest: certificateSigningRequest, 
@@ -852,7 +852,7 @@ public struct IoT: AWSService {
     /// Creates an Amazon Web Services IoT Core certificate provider. You can use Amazon Web Services IoT Core certificate provider to customize how to sign a certificate signing request (CSR) in IoT fleet provisioning. For more information, see Customizing certificate signing using Amazon Web Services IoT Core certificate provider from Amazon Web Services IoT Core Developer Guide. Requires permission to access the CreateCertificateProvider action.  After you create a certificate provider, the behavior of  CreateCertificateFromCsr API for fleet provisioning will change and all API calls to CreateCertificateFromCsr will invoke the certificate provider to create the certificates. It can take up to a few minutes for this behavior to change after a certificate provider is created.
     @Sendable
     @inlinable
-    public func createCertificateProvider(_ input: CreateCertificateProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateProviderResponse {
+    public func createCertificateProvider(_ input: CreateCertificateProviderRequest, logger: Logger = .current) async throws -> CreateCertificateProviderResponse {
         try await self.client.execute(
             operation: "CreateCertificateProvider", 
             path: "/certificate-providers/{certificateProviderName}", 
@@ -878,7 +878,7 @@ public struct IoT: AWSService {
         clientToken: String? = CreateCertificateProviderRequest.idempotencyToken(),
         lambdaFunctionArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCertificateProviderResponse {
         let input = CreateCertificateProviderRequest(
             accountDefaultForOperations: accountDefaultForOperations, 
@@ -893,7 +893,7 @@ public struct IoT: AWSService {
     /// Creates a command. A command contains reusable configurations that can be applied before they are sent to the devices.
     @Sendable
     @inlinable
-    public func createCommand(_ input: CreateCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCommandResponse {
+    public func createCommand(_ input: CreateCommandRequest, logger: Logger = .current) async throws -> CreateCommandResponse {
         try await self.client.execute(
             operation: "CreateCommand", 
             path: "/commands/{commandId}", 
@@ -929,7 +929,7 @@ public struct IoT: AWSService {
         preprocessor: CommandPreprocessor? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCommandResponse {
         let input = CreateCommandRequest(
             commandId: commandId, 
@@ -949,7 +949,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Use this API to define a Custom Metric published by your devices to Device Defender.  Requires permission to access the CreateCustomMetric action.
     @Sendable
     @inlinable
-    public func createCustomMetric(_ input: CreateCustomMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomMetricResponse {
+    public func createCustomMetric(_ input: CreateCustomMetricRequest, logger: Logger = .current) async throws -> CreateCustomMetricResponse {
         try await self.client.execute(
             operation: "CreateCustomMetric", 
             path: "/custom-metric/{metricName}", 
@@ -975,7 +975,7 @@ public struct IoT: AWSService {
         metricName: String,
         metricType: CustomMetricType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomMetricResponse {
         let input = CreateCustomMetricRequest(
             clientRequestToken: clientRequestToken, 
@@ -990,7 +990,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Create a dimension that you can use to limit the scope of a metric used in a security profile for IoT Device Defender.  For example, using a TOPIC_FILTER dimension, you can narrow down the scope of the metric only to MQTT topics whose name match the pattern specified in the dimension. Requires permission to access the CreateDimension action.
     @Sendable
     @inlinable
-    public func createDimension(_ input: CreateDimensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDimensionResponse {
+    public func createDimension(_ input: CreateDimensionRequest, logger: Logger = .current) async throws -> CreateDimensionResponse {
         try await self.client.execute(
             operation: "CreateDimension", 
             path: "/dimensions/{name}", 
@@ -1016,7 +1016,7 @@ public struct IoT: AWSService {
         stringValues: [String],
         tags: [Tag]? = nil,
         type: DimensionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDimensionResponse {
         let input = CreateDimensionRequest(
             clientRequestToken: clientRequestToken, 
@@ -1031,7 +1031,7 @@ public struct IoT: AWSService {
     /// Creates a domain configuration. Requires permission to access the CreateDomainConfiguration action.
     @Sendable
     @inlinable
-    public func createDomainConfiguration(_ input: CreateDomainConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainConfigurationResponse {
+    public func createDomainConfiguration(_ input: CreateDomainConfigurationRequest, logger: Logger = .current) async throws -> CreateDomainConfigurationResponse {
         try await self.client.execute(
             operation: "CreateDomainConfiguration", 
             path: "/domainConfigurations/{domainConfigurationName}", 
@@ -1071,7 +1071,7 @@ public struct IoT: AWSService {
         tags: [Tag]? = nil,
         tlsConfig: TlsConfig? = nil,
         validationCertificateArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainConfigurationResponse {
         let input = CreateDomainConfigurationRequest(
             applicationProtocol: applicationProtocol, 
@@ -1093,7 +1093,7 @@ public struct IoT: AWSService {
     /// Creates a dynamic thing group. Requires permission to access the CreateDynamicThingGroup action.
     @Sendable
     @inlinable
-    public func createDynamicThingGroup(_ input: CreateDynamicThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDynamicThingGroupResponse {
+    public func createDynamicThingGroup(_ input: CreateDynamicThingGroupRequest, logger: Logger = .current) async throws -> CreateDynamicThingGroupResponse {
         try await self.client.execute(
             operation: "CreateDynamicThingGroup", 
             path: "/dynamic-thing-groups/{thingGroupName}", 
@@ -1121,7 +1121,7 @@ public struct IoT: AWSService {
         tags: [Tag]? = nil,
         thingGroupName: String,
         thingGroupProperties: ThingGroupProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDynamicThingGroupResponse {
         let input = CreateDynamicThingGroupRequest(
             indexName: indexName, 
@@ -1137,7 +1137,7 @@ public struct IoT: AWSService {
     /// Creates a fleet metric. Requires permission to access the CreateFleetMetric action.
     @Sendable
     @inlinable
-    public func createFleetMetric(_ input: CreateFleetMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFleetMetricResponse {
+    public func createFleetMetric(_ input: CreateFleetMetricRequest, logger: Logger = .current) async throws -> CreateFleetMetricResponse {
         try await self.client.execute(
             operation: "CreateFleetMetric", 
             path: "/fleet-metric/{metricName}", 
@@ -1173,7 +1173,7 @@ public struct IoT: AWSService {
         queryVersion: String? = nil,
         tags: [Tag]? = nil,
         unit: FleetMetricUnit? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFleetMetricResponse {
         let input = CreateFleetMetricRequest(
             aggregationField: aggregationField, 
@@ -1193,7 +1193,7 @@ public struct IoT: AWSService {
     /// Creates a job. Requires permission to access the CreateJob action.
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/jobs/{jobId}", 
@@ -1243,7 +1243,7 @@ public struct IoT: AWSService {
         targets: [String],
         targetSelection: TargetSelection? = nil,
         timeoutConfig: TimeoutConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             abortConfig: abortConfig, 
@@ -1270,7 +1270,7 @@ public struct IoT: AWSService {
     /// Creates a job template. Requires permission to access the CreateJobTemplate action.
     @Sendable
     @inlinable
-    public func createJobTemplate(_ input: CreateJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobTemplateResponse {
+    public func createJobTemplate(_ input: CreateJobTemplateRequest, logger: Logger = .current) async throws -> CreateJobTemplateResponse {
         try await self.client.execute(
             operation: "CreateJobTemplate", 
             path: "/job-templates/{jobTemplateId}", 
@@ -1312,7 +1312,7 @@ public struct IoT: AWSService {
         presignedUrlConfig: PresignedUrlConfig? = nil,
         tags: [Tag]? = nil,
         timeoutConfig: TimeoutConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobTemplateResponse {
         let input = CreateJobTemplateRequest(
             abortConfig: abortConfig, 
@@ -1335,7 +1335,7 @@ public struct IoT: AWSService {
     /// Creates a 2048-bit RSA key pair and issues an X.509 certificate using the issued public key. You can also call CreateKeysAndCertificate over MQTT from a device, for more information, see Provisioning MQTT API.  Note This is the only time IoT issues the private key for this certificate, so it is important to keep it in a secure location. Requires permission to access the CreateKeysAndCertificate action.
     @Sendable
     @inlinable
-    public func createKeysAndCertificate(_ input: CreateKeysAndCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeysAndCertificateResponse {
+    public func createKeysAndCertificate(_ input: CreateKeysAndCertificateRequest, logger: Logger = .current) async throws -> CreateKeysAndCertificateResponse {
         try await self.client.execute(
             operation: "CreateKeysAndCertificate", 
             path: "/keys-and-certificate", 
@@ -1353,7 +1353,7 @@ public struct IoT: AWSService {
     @inlinable
     public func createKeysAndCertificate(
         setAsActive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeysAndCertificateResponse {
         let input = CreateKeysAndCertificateRequest(
             setAsActive: setAsActive
@@ -1364,7 +1364,7 @@ public struct IoT: AWSService {
     /// Defines an action that can be applied to audit findings by using StartAuditMitigationActionsTask. Only certain types of mitigation actions can be applied to specific check names.  For more information, see Mitigation actions. Each mitigation action can apply only one type of change. Requires permission to access the CreateMitigationAction action.
     @Sendable
     @inlinable
-    public func createMitigationAction(_ input: CreateMitigationActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMitigationActionResponse {
+    public func createMitigationAction(_ input: CreateMitigationActionRequest, logger: Logger = .current) async throws -> CreateMitigationActionResponse {
         try await self.client.execute(
             operation: "CreateMitigationAction", 
             path: "/mitigationactions/actions/{actionName}", 
@@ -1388,7 +1388,7 @@ public struct IoT: AWSService {
         actionParams: MitigationActionParams,
         roleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMitigationActionResponse {
         let input = CreateMitigationActionRequest(
             actionName: actionName, 
@@ -1402,7 +1402,7 @@ public struct IoT: AWSService {
     /// Creates an IoT OTA update on a target group of things or groups. Requires permission to access the CreateOTAUpdate action.
     @Sendable
     @inlinable
-    public func createOTAUpdate(_ input: CreateOTAUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOTAUpdateResponse {
+    public func createOTAUpdate(_ input: CreateOTAUpdateRequest, logger: Logger = .current) async throws -> CreateOTAUpdateResponse {
         try await self.client.execute(
             operation: "CreateOTAUpdate", 
             path: "/otaUpdates/{otaUpdateId}", 
@@ -1444,7 +1444,7 @@ public struct IoT: AWSService {
         tags: [Tag]? = nil,
         targets: [String],
         targetSelection: TargetSelection? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOTAUpdateResponse {
         let input = CreateOTAUpdateRequest(
             additionalParameters: additionalParameters, 
@@ -1467,7 +1467,7 @@ public struct IoT: AWSService {
     /// Creates an IoT software package that can be deployed to your fleet. Requires permission to access the CreatePackage and GetIndexingConfiguration actions.
     @Sendable
     @inlinable
-    public func createPackage(_ input: CreatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackageResponse {
+    public func createPackage(_ input: CreatePackageRequest, logger: Logger = .current) async throws -> CreatePackageResponse {
         try await self.client.execute(
             operation: "CreatePackage", 
             path: "/packages/{packageName}", 
@@ -1491,7 +1491,7 @@ public struct IoT: AWSService {
         description: String? = nil,
         packageName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackageResponse {
         let input = CreatePackageRequest(
             clientToken: clientToken, 
@@ -1505,7 +1505,7 @@ public struct IoT: AWSService {
     /// Creates a new version for an existing IoT software package. Requires permission to access the CreatePackageVersion and GetIndexingConfiguration actions.
     @Sendable
     @inlinable
-    public func createPackageVersion(_ input: CreatePackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackageVersionResponse {
+    public func createPackageVersion(_ input: CreatePackageVersionRequest, logger: Logger = .current) async throws -> CreatePackageVersionResponse {
         try await self.client.execute(
             operation: "CreatePackageVersion", 
             path: "/packages/{packageName}/versions/{versionName}", 
@@ -1537,7 +1537,7 @@ public struct IoT: AWSService {
         recipe: String? = nil,
         tags: [String: String]? = nil,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackageVersionResponse {
         let input = CreatePackageVersionRequest(
             artifact: artifact, 
@@ -1555,7 +1555,7 @@ public struct IoT: AWSService {
     /// Creates an IoT policy. The created policy is the default version for the policy. This operation creates a policy version with a version identifier of 1 and sets 1 as the policy's default version. Requires permission to access the CreatePolicy action.
     @Sendable
     @inlinable
-    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyResponse {
+    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = .current) async throws -> CreatePolicyResponse {
         try await self.client.execute(
             operation: "CreatePolicy", 
             path: "/policies/{policyName}", 
@@ -1577,7 +1577,7 @@ public struct IoT: AWSService {
         policyDocument: String,
         policyName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyResponse {
         let input = CreatePolicyRequest(
             policyDocument: policyDocument, 
@@ -1590,7 +1590,7 @@ public struct IoT: AWSService {
     /// Creates a new version of the specified IoT policy. To update a policy, create a new policy version. A managed policy can have up to five versions. If the policy has five versions, you must use DeletePolicyVersion to delete an existing version before you create a new one. Optionally, you can set the new version as the policy's default version. The default version is the operative version (that is, the version that is in effect for the certificates to which the policy is attached). Requires permission to access the CreatePolicyVersion action.
     @Sendable
     @inlinable
-    public func createPolicyVersion(_ input: CreatePolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyVersionResponse {
+    public func createPolicyVersion(_ input: CreatePolicyVersionRequest, logger: Logger = .current) async throws -> CreatePolicyVersionResponse {
         try await self.client.execute(
             operation: "CreatePolicyVersion", 
             path: "/policies/{policyName}/version", 
@@ -1612,7 +1612,7 @@ public struct IoT: AWSService {
         policyDocument: String,
         policyName: String,
         setAsDefault: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyVersionResponse {
         let input = CreatePolicyVersionRequest(
             policyDocument: policyDocument, 
@@ -1625,7 +1625,7 @@ public struct IoT: AWSService {
     /// Creates a provisioning claim. Requires permission to access the CreateProvisioningClaim action.
     @Sendable
     @inlinable
-    public func createProvisioningClaim(_ input: CreateProvisioningClaimRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisioningClaimResponse {
+    public func createProvisioningClaim(_ input: CreateProvisioningClaimRequest, logger: Logger = .current) async throws -> CreateProvisioningClaimResponse {
         try await self.client.execute(
             operation: "CreateProvisioningClaim", 
             path: "/provisioning-templates/{templateName}/provisioning-claim", 
@@ -1643,7 +1643,7 @@ public struct IoT: AWSService {
     @inlinable
     public func createProvisioningClaim(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisioningClaimResponse {
         let input = CreateProvisioningClaimRequest(
             templateName: templateName
@@ -1654,7 +1654,7 @@ public struct IoT: AWSService {
     /// Creates a provisioning template. Requires permission to access the CreateProvisioningTemplate action.
     @Sendable
     @inlinable
-    public func createProvisioningTemplate(_ input: CreateProvisioningTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisioningTemplateResponse {
+    public func createProvisioningTemplate(_ input: CreateProvisioningTemplateRequest, logger: Logger = .current) async throws -> CreateProvisioningTemplateResponse {
         try await self.client.execute(
             operation: "CreateProvisioningTemplate", 
             path: "/provisioning-templates", 
@@ -1686,7 +1686,7 @@ public struct IoT: AWSService {
         templateBody: String,
         templateName: String,
         type: TemplateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisioningTemplateResponse {
         let input = CreateProvisioningTemplateRequest(
             description: description, 
@@ -1704,7 +1704,7 @@ public struct IoT: AWSService {
     /// Creates a new version of a provisioning template. Requires permission to access the CreateProvisioningTemplateVersion action.
     @Sendable
     @inlinable
-    public func createProvisioningTemplateVersion(_ input: CreateProvisioningTemplateVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisioningTemplateVersionResponse {
+    public func createProvisioningTemplateVersion(_ input: CreateProvisioningTemplateVersionRequest, logger: Logger = .current) async throws -> CreateProvisioningTemplateVersionResponse {
         try await self.client.execute(
             operation: "CreateProvisioningTemplateVersion", 
             path: "/provisioning-templates/{templateName}/versions", 
@@ -1726,7 +1726,7 @@ public struct IoT: AWSService {
         setAsDefault: Bool? = nil,
         templateBody: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisioningTemplateVersionResponse {
         let input = CreateProvisioningTemplateVersionRequest(
             setAsDefault: setAsDefault, 
@@ -1739,7 +1739,7 @@ public struct IoT: AWSService {
     /// Creates a role alias. Requires permission to access the CreateRoleAlias action.  The value of  credentialDurationSeconds must be less than or equal to the maximum session  duration of the IAM role that the role alias references. For more information, see   Modifying a role maximum session duration (Amazon Web Services API) from the Amazon Web Services Identity and Access Management User Guide.
     @Sendable
     @inlinable
-    public func createRoleAlias(_ input: CreateRoleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoleAliasResponse {
+    public func createRoleAlias(_ input: CreateRoleAliasRequest, logger: Logger = .current) async throws -> CreateRoleAliasResponse {
         try await self.client.execute(
             operation: "CreateRoleAlias", 
             path: "/role-aliases/{roleAlias}", 
@@ -1763,7 +1763,7 @@ public struct IoT: AWSService {
         roleAlias: String,
         roleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoleAliasResponse {
         let input = CreateRoleAliasRequest(
             credentialDurationSeconds: credentialDurationSeconds, 
@@ -1777,7 +1777,7 @@ public struct IoT: AWSService {
     /// Creates a scheduled audit that is run at a specified  time interval. Requires permission to access the CreateScheduledAudit action.
     @Sendable
     @inlinable
-    public func createScheduledAudit(_ input: CreateScheduledAuditRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduledAuditResponse {
+    public func createScheduledAudit(_ input: CreateScheduledAuditRequest, logger: Logger = .current) async throws -> CreateScheduledAuditResponse {
         try await self.client.execute(
             operation: "CreateScheduledAudit", 
             path: "/audit/scheduledaudits/{scheduledAuditName}", 
@@ -1805,7 +1805,7 @@ public struct IoT: AWSService {
         scheduledAuditName: String,
         tags: [Tag]? = nil,
         targetCheckNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduledAuditResponse {
         let input = CreateScheduledAuditRequest(
             dayOfMonth: dayOfMonth, 
@@ -1821,7 +1821,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Creates a Device Defender security profile. Requires permission to access the CreateSecurityProfile action.
     @Sendable
     @inlinable
-    public func createSecurityProfile(_ input: CreateSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityProfileResponse {
+    public func createSecurityProfile(_ input: CreateSecurityProfileRequest, logger: Logger = .current) async throws -> CreateSecurityProfileResponse {
         try await self.client.execute(
             operation: "CreateSecurityProfile", 
             path: "/security-profiles/{securityProfileName}", 
@@ -1851,7 +1851,7 @@ public struct IoT: AWSService {
         securityProfileDescription: String? = nil,
         securityProfileName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityProfileResponse {
         let input = CreateSecurityProfileRequest(
             additionalMetricsToRetainV2: additionalMetricsToRetainV2, 
@@ -1868,7 +1868,7 @@ public struct IoT: AWSService {
     /// Creates a stream for delivering one or more large files in chunks over MQTT. A stream transports data bytes in chunks or blocks packaged as MQTT messages from a source like S3. You can have one or more files associated with a stream. Requires permission to access the CreateStream action.
     @Sendable
     @inlinable
-    public func createStream(_ input: CreateStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamResponse {
+    public func createStream(_ input: CreateStreamRequest, logger: Logger = .current) async throws -> CreateStreamResponse {
         try await self.client.execute(
             operation: "CreateStream", 
             path: "/streams/{streamId}", 
@@ -1894,7 +1894,7 @@ public struct IoT: AWSService {
         roleArn: String,
         streamId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamResponse {
         let input = CreateStreamRequest(
             description: description, 
@@ -1913,7 +1913,7 @@ public struct IoT: AWSService {
     /// 				information about authorizing control plane actions.  Requires permission to access the CreateThing action.
     @Sendable
     @inlinable
-    public func createThing(_ input: CreateThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThingResponse {
+    public func createThing(_ input: CreateThingRequest, logger: Logger = .current) async throws -> CreateThingResponse {
         try await self.client.execute(
             operation: "CreateThing", 
             path: "/things/{thingName}", 
@@ -1941,7 +1941,7 @@ public struct IoT: AWSService {
         billingGroupName: String? = nil,
         thingName: String,
         thingTypeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThingResponse {
         let input = CreateThingRequest(
             attributePayload: attributePayload, 
@@ -1958,7 +1958,7 @@ public struct IoT: AWSService {
     /// 			  Requires permission to access the CreateThingGroup action.
     @Sendable
     @inlinable
-    public func createThingGroup(_ input: CreateThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThingGroupResponse {
+    public func createThingGroup(_ input: CreateThingGroupRequest, logger: Logger = .current) async throws -> CreateThingGroupResponse {
         try await self.client.execute(
             operation: "CreateThingGroup", 
             path: "/thing-groups/{thingGroupName}", 
@@ -1985,7 +1985,7 @@ public struct IoT: AWSService {
         tags: [Tag]? = nil,
         thingGroupName: String,
         thingGroupProperties: ThingGroupProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThingGroupResponse {
         let input = CreateThingGroupRequest(
             parentGroupName: parentGroupName, 
@@ -2002,7 +2002,7 @@ public struct IoT: AWSService {
     /// 		 Requires permission to access the CreateThingType action.
     @Sendable
     @inlinable
-    public func createThingType(_ input: CreateThingTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThingTypeResponse {
+    public func createThingType(_ input: CreateThingTypeRequest, logger: Logger = .current) async throws -> CreateThingTypeResponse {
         try await self.client.execute(
             operation: "CreateThingType", 
             path: "/thing-types/{thingTypeName}", 
@@ -2027,7 +2027,7 @@ public struct IoT: AWSService {
         tags: [Tag]? = nil,
         thingTypeName: String,
         thingTypeProperties: ThingTypeProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThingTypeResponse {
         let input = CreateThingTypeRequest(
             tags: tags, 
@@ -2040,7 +2040,7 @@ public struct IoT: AWSService {
     /// Creates a rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule. Requires permission to access the CreateTopicRule action.
     @Sendable
     @inlinable
-    public func createTopicRule(_ input: CreateTopicRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createTopicRule(_ input: CreateTopicRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateTopicRule", 
             path: "/rules/{ruleName}", 
@@ -2062,7 +2062,7 @@ public struct IoT: AWSService {
         ruleName: String,
         tags: String? = nil,
         topicRulePayload: TopicRulePayload,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateTopicRuleRequest(
             ruleName: ruleName, 
@@ -2075,7 +2075,7 @@ public struct IoT: AWSService {
     /// Creates a topic rule destination. The destination must be confirmed prior to use. Requires permission to access the CreateTopicRuleDestination action.
     @Sendable
     @inlinable
-    public func createTopicRuleDestination(_ input: CreateTopicRuleDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTopicRuleDestinationResponse {
+    public func createTopicRuleDestination(_ input: CreateTopicRuleDestinationRequest, logger: Logger = .current) async throws -> CreateTopicRuleDestinationResponse {
         try await self.client.execute(
             operation: "CreateTopicRuleDestination", 
             path: "/destinations", 
@@ -2093,7 +2093,7 @@ public struct IoT: AWSService {
     @inlinable
     public func createTopicRuleDestination(
         destinationConfiguration: TopicRuleDestinationConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTopicRuleDestinationResponse {
         let input = CreateTopicRuleDestinationRequest(
             destinationConfiguration: destinationConfiguration
@@ -2104,7 +2104,7 @@ public struct IoT: AWSService {
     /// Restores the default settings for Device Defender audits for this account. Any configuration data you entered is deleted and all audit checks are reset to  disabled.   Requires permission to access the DeleteAccountAuditConfiguration action.
     @Sendable
     @inlinable
-    public func deleteAccountAuditConfiguration(_ input: DeleteAccountAuditConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountAuditConfigurationResponse {
+    public func deleteAccountAuditConfiguration(_ input: DeleteAccountAuditConfigurationRequest, logger: Logger = .current) async throws -> DeleteAccountAuditConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteAccountAuditConfiguration", 
             path: "/audit/configuration", 
@@ -2122,7 +2122,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteAccountAuditConfiguration(
         deleteScheduledAudits: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountAuditConfigurationResponse {
         let input = DeleteAccountAuditConfigurationRequest(
             deleteScheduledAudits: deleteScheduledAudits
@@ -2133,7 +2133,7 @@ public struct IoT: AWSService {
     ///  Deletes a Device Defender audit suppression.  Requires permission to access the DeleteAuditSuppression action.
     @Sendable
     @inlinable
-    public func deleteAuditSuppression(_ input: DeleteAuditSuppressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAuditSuppressionResponse {
+    public func deleteAuditSuppression(_ input: DeleteAuditSuppressionRequest, logger: Logger = .current) async throws -> DeleteAuditSuppressionResponse {
         try await self.client.execute(
             operation: "DeleteAuditSuppression", 
             path: "/audit/suppressions/delete", 
@@ -2153,7 +2153,7 @@ public struct IoT: AWSService {
     public func deleteAuditSuppression(
         checkName: String,
         resourceIdentifier: ResourceIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAuditSuppressionResponse {
         let input = DeleteAuditSuppressionRequest(
             checkName: checkName, 
@@ -2165,7 +2165,7 @@ public struct IoT: AWSService {
     /// Deletes an authorizer. Requires permission to access the DeleteAuthorizer action.
     @Sendable
     @inlinable
-    public func deleteAuthorizer(_ input: DeleteAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAuthorizerResponse {
+    public func deleteAuthorizer(_ input: DeleteAuthorizerRequest, logger: Logger = .current) async throws -> DeleteAuthorizerResponse {
         try await self.client.execute(
             operation: "DeleteAuthorizer", 
             path: "/authorizer/{authorizerName}", 
@@ -2183,7 +2183,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteAuthorizer(
         authorizerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAuthorizerResponse {
         let input = DeleteAuthorizerRequest(
             authorizerName: authorizerName
@@ -2194,7 +2194,7 @@ public struct IoT: AWSService {
     /// Deletes the billing group. Requires permission to access the DeleteBillingGroup action.
     @Sendable
     @inlinable
-    public func deleteBillingGroup(_ input: DeleteBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBillingGroupResponse {
+    public func deleteBillingGroup(_ input: DeleteBillingGroupRequest, logger: Logger = .current) async throws -> DeleteBillingGroupResponse {
         try await self.client.execute(
             operation: "DeleteBillingGroup", 
             path: "/billing-groups/{billingGroupName}", 
@@ -2214,7 +2214,7 @@ public struct IoT: AWSService {
     public func deleteBillingGroup(
         billingGroupName: String,
         expectedVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBillingGroupResponse {
         let input = DeleteBillingGroupRequest(
             billingGroupName: billingGroupName, 
@@ -2226,7 +2226,7 @@ public struct IoT: AWSService {
     /// Deletes a registered CA certificate. Requires permission to access the DeleteCACertificate action.
     @Sendable
     @inlinable
-    public func deleteCACertificate(_ input: DeleteCACertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCACertificateResponse {
+    public func deleteCACertificate(_ input: DeleteCACertificateRequest, logger: Logger = .current) async throws -> DeleteCACertificateResponse {
         try await self.client.execute(
             operation: "DeleteCACertificate", 
             path: "/cacertificate/{certificateId}", 
@@ -2244,7 +2244,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteCACertificate(
         certificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCACertificateResponse {
         let input = DeleteCACertificateRequest(
             certificateId: certificateId
@@ -2255,7 +2255,7 @@ public struct IoT: AWSService {
     /// Deletes the specified certificate. A certificate cannot be deleted if it has a policy or IoT thing attached to it or if its status is set to ACTIVE. To delete a certificate, first use the DetachPolicy action to detach all policies. Next, use the UpdateCertificate action to set the certificate to the INACTIVE status. Requires permission to access the DeleteCertificate action.
     @Sendable
     @inlinable
-    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCertificate", 
             path: "/certificates/{certificateId}", 
@@ -2275,7 +2275,7 @@ public struct IoT: AWSService {
     public func deleteCertificate(
         certificateId: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCertificateRequest(
             certificateId: certificateId, 
@@ -2287,7 +2287,7 @@ public struct IoT: AWSService {
     /// Deletes a certificate provider. Requires permission to access the DeleteCertificateProvider action.  If you delete the certificate provider resource, the behavior of CreateCertificateFromCsr will resume, and IoT will create certificates signed by IoT from a certificate signing request (CSR).
     @Sendable
     @inlinable
-    public func deleteCertificateProvider(_ input: DeleteCertificateProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCertificateProviderResponse {
+    public func deleteCertificateProvider(_ input: DeleteCertificateProviderRequest, logger: Logger = .current) async throws -> DeleteCertificateProviderResponse {
         try await self.client.execute(
             operation: "DeleteCertificateProvider", 
             path: "/certificate-providers/{certificateProviderName}", 
@@ -2305,7 +2305,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteCertificateProvider(
         certificateProviderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCertificateProviderResponse {
         let input = DeleteCertificateProviderRequest(
             certificateProviderName: certificateProviderName
@@ -2316,7 +2316,7 @@ public struct IoT: AWSService {
     /// Delete a command resource.
     @Sendable
     @inlinable
-    public func deleteCommand(_ input: DeleteCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCommandResponse {
+    public func deleteCommand(_ input: DeleteCommandRequest, logger: Logger = .current) async throws -> DeleteCommandResponse {
         try await self.client.execute(
             operation: "DeleteCommand", 
             path: "/commands/{commandId}", 
@@ -2334,7 +2334,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteCommand(
         commandId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCommandResponse {
         let input = DeleteCommandRequest(
             commandId: commandId
@@ -2345,7 +2345,7 @@ public struct IoT: AWSService {
     /// Delete a command execution.  Only command executions that enter a terminal state can be deleted from your account.
     @Sendable
     @inlinable
-    public func deleteCommandExecution(_ input: DeleteCommandExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCommandExecutionResponse {
+    public func deleteCommandExecution(_ input: DeleteCommandExecutionRequest, logger: Logger = .current) async throws -> DeleteCommandExecutionResponse {
         try await self.client.execute(
             operation: "DeleteCommandExecution", 
             path: "/command-executions/{executionId}", 
@@ -2365,7 +2365,7 @@ public struct IoT: AWSService {
     public func deleteCommandExecution(
         executionId: String,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCommandExecutionResponse {
         let input = DeleteCommandExecutionRequest(
             executionId: executionId, 
@@ -2377,7 +2377,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Deletes a Device Defender detect custom metric.  Requires permission to access the DeleteCustomMetric action.  Before you can delete a custom metric, you must first remove the custom metric from all security profiles it's a part of. The security profile associated with the custom metric can be found using the ListSecurityProfiles API with metricName set to your custom metric name.
     @Sendable
     @inlinable
-    public func deleteCustomMetric(_ input: DeleteCustomMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomMetricResponse {
+    public func deleteCustomMetric(_ input: DeleteCustomMetricRequest, logger: Logger = .current) async throws -> DeleteCustomMetricResponse {
         try await self.client.execute(
             operation: "DeleteCustomMetric", 
             path: "/custom-metric/{metricName}", 
@@ -2395,7 +2395,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteCustomMetric(
         metricName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomMetricResponse {
         let input = DeleteCustomMetricRequest(
             metricName: metricName
@@ -2406,7 +2406,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Removes the specified dimension from your Amazon Web Services accounts. Requires permission to access the DeleteDimension action.
     @Sendable
     @inlinable
-    public func deleteDimension(_ input: DeleteDimensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDimensionResponse {
+    public func deleteDimension(_ input: DeleteDimensionRequest, logger: Logger = .current) async throws -> DeleteDimensionResponse {
         try await self.client.execute(
             operation: "DeleteDimension", 
             path: "/dimensions/{name}", 
@@ -2424,7 +2424,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteDimension(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDimensionResponse {
         let input = DeleteDimensionRequest(
             name: name
@@ -2435,7 +2435,7 @@ public struct IoT: AWSService {
     /// Deletes the specified domain configuration. Requires permission to access the DeleteDomainConfiguration action.
     @Sendable
     @inlinable
-    public func deleteDomainConfiguration(_ input: DeleteDomainConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainConfigurationResponse {
+    public func deleteDomainConfiguration(_ input: DeleteDomainConfigurationRequest, logger: Logger = .current) async throws -> DeleteDomainConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteDomainConfiguration", 
             path: "/domainConfigurations/{domainConfigurationName}", 
@@ -2453,7 +2453,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteDomainConfiguration(
         domainConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainConfigurationResponse {
         let input = DeleteDomainConfigurationRequest(
             domainConfigurationName: domainConfigurationName
@@ -2464,7 +2464,7 @@ public struct IoT: AWSService {
     /// Deletes a dynamic thing group. Requires permission to access the DeleteDynamicThingGroup action.
     @Sendable
     @inlinable
-    public func deleteDynamicThingGroup(_ input: DeleteDynamicThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDynamicThingGroupResponse {
+    public func deleteDynamicThingGroup(_ input: DeleteDynamicThingGroupRequest, logger: Logger = .current) async throws -> DeleteDynamicThingGroupResponse {
         try await self.client.execute(
             operation: "DeleteDynamicThingGroup", 
             path: "/dynamic-thing-groups/{thingGroupName}", 
@@ -2484,7 +2484,7 @@ public struct IoT: AWSService {
     public func deleteDynamicThingGroup(
         expectedVersion: Int64? = nil,
         thingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDynamicThingGroupResponse {
         let input = DeleteDynamicThingGroupRequest(
             expectedVersion: expectedVersion, 
@@ -2496,7 +2496,7 @@ public struct IoT: AWSService {
     /// Deletes the specified fleet metric.  Returns successfully with no error if the deletion is successful or you specify a fleet metric that doesn't exist. Requires permission to access the DeleteFleetMetric action.
     @Sendable
     @inlinable
-    public func deleteFleetMetric(_ input: DeleteFleetMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFleetMetric(_ input: DeleteFleetMetricRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFleetMetric", 
             path: "/fleet-metric/{metricName}", 
@@ -2516,7 +2516,7 @@ public struct IoT: AWSService {
     public func deleteFleetMetric(
         expectedVersion: Int64? = nil,
         metricName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFleetMetricRequest(
             expectedVersion: expectedVersion, 
@@ -2528,7 +2528,7 @@ public struct IoT: AWSService {
     /// Deletes a job and its related job executions. Deleting a job may take time, depending on the number of job executions created for the job and various other factors. While the job is being deleted, the status of the job will be shown as "DELETION_IN_PROGRESS". Attempting to delete or cancel a job whose status is already "DELETION_IN_PROGRESS" will result in an error. Only 10 jobs may have status "DELETION_IN_PROGRESS" at the same time, or a LimitExceededException will occur. Requires permission to access the DeleteJob action.
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/jobs/{jobId}", 
@@ -2550,7 +2550,7 @@ public struct IoT: AWSService {
         force: Bool? = nil,
         jobId: String,
         namespaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteJobRequest(
             force: force, 
@@ -2563,7 +2563,7 @@ public struct IoT: AWSService {
     /// Deletes a job execution. Requires permission to access the DeleteJobExecution action.
     @Sendable
     @inlinable
-    public func deleteJobExecution(_ input: DeleteJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteJobExecution(_ input: DeleteJobExecutionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteJobExecution", 
             path: "/things/{thingName}/jobs/{jobId}/executionNumber/{executionNumber}", 
@@ -2589,7 +2589,7 @@ public struct IoT: AWSService {
         jobId: String,
         namespaceId: String? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteJobExecutionRequest(
             executionNumber: executionNumber, 
@@ -2604,7 +2604,7 @@ public struct IoT: AWSService {
     /// Deletes the specified job template.
     @Sendable
     @inlinable
-    public func deleteJobTemplate(_ input: DeleteJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteJobTemplate(_ input: DeleteJobTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteJobTemplate", 
             path: "/job-templates/{jobTemplateId}", 
@@ -2622,7 +2622,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteJobTemplate(
         jobTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteJobTemplateRequest(
             jobTemplateId: jobTemplateId
@@ -2633,7 +2633,7 @@ public struct IoT: AWSService {
     /// Deletes a defined mitigation action from your Amazon Web Services accounts. Requires permission to access the DeleteMitigationAction action.
     @Sendable
     @inlinable
-    public func deleteMitigationAction(_ input: DeleteMitigationActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMitigationActionResponse {
+    public func deleteMitigationAction(_ input: DeleteMitigationActionRequest, logger: Logger = .current) async throws -> DeleteMitigationActionResponse {
         try await self.client.execute(
             operation: "DeleteMitigationAction", 
             path: "/mitigationactions/actions/{actionName}", 
@@ -2651,7 +2651,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteMitigationAction(
         actionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMitigationActionResponse {
         let input = DeleteMitigationActionRequest(
             actionName: actionName
@@ -2662,7 +2662,7 @@ public struct IoT: AWSService {
     /// Delete an OTA update. Requires permission to access the DeleteOTAUpdate action.
     @Sendable
     @inlinable
-    public func deleteOTAUpdate(_ input: DeleteOTAUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOTAUpdateResponse {
+    public func deleteOTAUpdate(_ input: DeleteOTAUpdateRequest, logger: Logger = .current) async throws -> DeleteOTAUpdateResponse {
         try await self.client.execute(
             operation: "DeleteOTAUpdate", 
             path: "/otaUpdates/{otaUpdateId}", 
@@ -2684,7 +2684,7 @@ public struct IoT: AWSService {
         deleteStream: Bool? = nil,
         forceDeleteAWSJob: Bool? = nil,
         otaUpdateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOTAUpdateResponse {
         let input = DeleteOTAUpdateRequest(
             deleteStream: deleteStream, 
@@ -2697,7 +2697,7 @@ public struct IoT: AWSService {
     /// Deletes a specific version from a software package.  Note: All package versions must be deleted before deleting the software package. Requires permission to access the DeletePackageVersion action.
     @Sendable
     @inlinable
-    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageResponse {
+    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = .current) async throws -> DeletePackageResponse {
         try await self.client.execute(
             operation: "DeletePackage", 
             path: "/packages/{packageName}", 
@@ -2717,7 +2717,7 @@ public struct IoT: AWSService {
     public func deletePackage(
         clientToken: String? = DeletePackageRequest.idempotencyToken(),
         packageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageResponse {
         let input = DeletePackageRequest(
             clientToken: clientToken, 
@@ -2729,7 +2729,7 @@ public struct IoT: AWSService {
     /// Deletes a specific version from a software package.  Note: If a package version is designated as default, you must remove the designation from the software package using the UpdatePackage action.
     @Sendable
     @inlinable
-    public func deletePackageVersion(_ input: DeletePackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageVersionResponse {
+    public func deletePackageVersion(_ input: DeletePackageVersionRequest, logger: Logger = .current) async throws -> DeletePackageVersionResponse {
         try await self.client.execute(
             operation: "DeletePackageVersion", 
             path: "/packages/{packageName}/versions/{versionName}", 
@@ -2751,7 +2751,7 @@ public struct IoT: AWSService {
         clientToken: String? = DeletePackageVersionRequest.idempotencyToken(),
         packageName: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageVersionResponse {
         let input = DeletePackageVersionRequest(
             clientToken: clientToken, 
@@ -2764,7 +2764,7 @@ public struct IoT: AWSService {
     /// Deletes the specified policy. A policy cannot be deleted if it has non-default versions or it is attached to any certificate. To delete a policy, use the DeletePolicyVersion action to delete all non-default versions of the policy; use the DetachPolicy action to detach the policy from any certificate; and then use the DeletePolicy action to delete the policy. When a policy is deleted using DeletePolicy, its default version is deleted with it.  Because of the distributed nature of Amazon Web Services, it can take up to five minutes after a policy is detached before it's ready to be deleted.  Requires permission to access the DeletePolicy action.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/policies/{policyName}", 
@@ -2782,7 +2782,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deletePolicy(
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePolicyRequest(
             policyName: policyName
@@ -2793,7 +2793,7 @@ public struct IoT: AWSService {
     /// Deletes the specified version of the specified policy. You cannot delete the default version of a policy using this action. To delete the default version of a policy, use DeletePolicy. To find out which version of a policy is marked as the default version, use ListPolicyVersions. Requires permission to access the DeletePolicyVersion action.
     @Sendable
     @inlinable
-    public func deletePolicyVersion(_ input: DeletePolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePolicyVersion(_ input: DeletePolicyVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePolicyVersion", 
             path: "/policies/{policyName}/version/{policyVersionId}", 
@@ -2813,7 +2813,7 @@ public struct IoT: AWSService {
     public func deletePolicyVersion(
         policyName: String,
         policyVersionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePolicyVersionRequest(
             policyName: policyName, 
@@ -2825,7 +2825,7 @@ public struct IoT: AWSService {
     /// Deletes a provisioning template. Requires permission to access the DeleteProvisioningTemplate action.
     @Sendable
     @inlinable
-    public func deleteProvisioningTemplate(_ input: DeleteProvisioningTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProvisioningTemplateResponse {
+    public func deleteProvisioningTemplate(_ input: DeleteProvisioningTemplateRequest, logger: Logger = .current) async throws -> DeleteProvisioningTemplateResponse {
         try await self.client.execute(
             operation: "DeleteProvisioningTemplate", 
             path: "/provisioning-templates/{templateName}", 
@@ -2843,7 +2843,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteProvisioningTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProvisioningTemplateResponse {
         let input = DeleteProvisioningTemplateRequest(
             templateName: templateName
@@ -2854,7 +2854,7 @@ public struct IoT: AWSService {
     /// Deletes a provisioning template version. Requires permission to access the DeleteProvisioningTemplateVersion action.
     @Sendable
     @inlinable
-    public func deleteProvisioningTemplateVersion(_ input: DeleteProvisioningTemplateVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProvisioningTemplateVersionResponse {
+    public func deleteProvisioningTemplateVersion(_ input: DeleteProvisioningTemplateVersionRequest, logger: Logger = .current) async throws -> DeleteProvisioningTemplateVersionResponse {
         try await self.client.execute(
             operation: "DeleteProvisioningTemplateVersion", 
             path: "/provisioning-templates/{templateName}/versions/{versionId}", 
@@ -2874,7 +2874,7 @@ public struct IoT: AWSService {
     public func deleteProvisioningTemplateVersion(
         templateName: String,
         versionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProvisioningTemplateVersionResponse {
         let input = DeleteProvisioningTemplateVersionRequest(
             templateName: templateName, 
@@ -2886,7 +2886,7 @@ public struct IoT: AWSService {
     /// Deletes a CA certificate registration code. Requires permission to access the DeleteRegistrationCode action.
     @Sendable
     @inlinable
-    public func deleteRegistrationCode(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistrationCodeResponse {
+    public func deleteRegistrationCode(logger: Logger = .current) async throws -> DeleteRegistrationCodeResponse {
         try await self.client.execute(
             operation: "DeleteRegistrationCode", 
             path: "/registrationcode", 
@@ -2899,7 +2899,7 @@ public struct IoT: AWSService {
     /// Deletes a role alias Requires permission to access the DeleteRoleAlias action.
     @Sendable
     @inlinable
-    public func deleteRoleAlias(_ input: DeleteRoleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRoleAliasResponse {
+    public func deleteRoleAlias(_ input: DeleteRoleAliasRequest, logger: Logger = .current) async throws -> DeleteRoleAliasResponse {
         try await self.client.execute(
             operation: "DeleteRoleAlias", 
             path: "/role-aliases/{roleAlias}", 
@@ -2917,7 +2917,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteRoleAlias(
         roleAlias: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRoleAliasResponse {
         let input = DeleteRoleAliasRequest(
             roleAlias: roleAlias
@@ -2928,7 +2928,7 @@ public struct IoT: AWSService {
     /// Deletes a scheduled audit. Requires permission to access the DeleteScheduledAudit action.
     @Sendable
     @inlinable
-    public func deleteScheduledAudit(_ input: DeleteScheduledAuditRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduledAuditResponse {
+    public func deleteScheduledAudit(_ input: DeleteScheduledAuditRequest, logger: Logger = .current) async throws -> DeleteScheduledAuditResponse {
         try await self.client.execute(
             operation: "DeleteScheduledAudit", 
             path: "/audit/scheduledaudits/{scheduledAuditName}", 
@@ -2946,7 +2946,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteScheduledAudit(
         scheduledAuditName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduledAuditResponse {
         let input = DeleteScheduledAuditRequest(
             scheduledAuditName: scheduledAuditName
@@ -2957,7 +2957,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Deletes a Device Defender security profile. Requires permission to access the DeleteSecurityProfile action.
     @Sendable
     @inlinable
-    public func deleteSecurityProfile(_ input: DeleteSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityProfileResponse {
+    public func deleteSecurityProfile(_ input: DeleteSecurityProfileRequest, logger: Logger = .current) async throws -> DeleteSecurityProfileResponse {
         try await self.client.execute(
             operation: "DeleteSecurityProfile", 
             path: "/security-profiles/{securityProfileName}", 
@@ -2977,7 +2977,7 @@ public struct IoT: AWSService {
     public func deleteSecurityProfile(
         expectedVersion: Int64? = nil,
         securityProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityProfileResponse {
         let input = DeleteSecurityProfileRequest(
             expectedVersion: expectedVersion, 
@@ -2989,7 +2989,7 @@ public struct IoT: AWSService {
     /// Deletes a stream. Requires permission to access the DeleteStream action.
     @Sendable
     @inlinable
-    public func deleteStream(_ input: DeleteStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStreamResponse {
+    public func deleteStream(_ input: DeleteStreamRequest, logger: Logger = .current) async throws -> DeleteStreamResponse {
         try await self.client.execute(
             operation: "DeleteStream", 
             path: "/streams/{streamId}", 
@@ -3007,7 +3007,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteStream(
         streamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStreamResponse {
         let input = DeleteStreamRequest(
             streamId: streamId
@@ -3019,7 +3019,7 @@ public struct IoT: AWSService {
     /// 			successful or you specify a thing that doesn't exist. Requires permission to access the DeleteThing action.
     @Sendable
     @inlinable
-    public func deleteThing(_ input: DeleteThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThingResponse {
+    public func deleteThing(_ input: DeleteThingRequest, logger: Logger = .current) async throws -> DeleteThingResponse {
         try await self.client.execute(
             operation: "DeleteThing", 
             path: "/things/{thingName}", 
@@ -3040,7 +3040,7 @@ public struct IoT: AWSService {
     public func deleteThing(
         expectedVersion: Int64? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThingResponse {
         let input = DeleteThingRequest(
             expectedVersion: expectedVersion, 
@@ -3052,7 +3052,7 @@ public struct IoT: AWSService {
     /// Deletes a thing group. Requires permission to access the DeleteThingGroup action.
     @Sendable
     @inlinable
-    public func deleteThingGroup(_ input: DeleteThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThingGroupResponse {
+    public func deleteThingGroup(_ input: DeleteThingGroupRequest, logger: Logger = .current) async throws -> DeleteThingGroupResponse {
         try await self.client.execute(
             operation: "DeleteThingGroup", 
             path: "/thing-groups/{thingGroupName}", 
@@ -3072,7 +3072,7 @@ public struct IoT: AWSService {
     public func deleteThingGroup(
         expectedVersion: Int64? = nil,
         thingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThingGroupResponse {
         let input = DeleteThingGroupRequest(
             expectedVersion: expectedVersion, 
@@ -3086,7 +3086,7 @@ public struct IoT: AWSService {
     /// 			finally use DeleteThingType to delete the thing type. Requires permission to access the DeleteThingType action.
     @Sendable
     @inlinable
-    public func deleteThingType(_ input: DeleteThingTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThingTypeResponse {
+    public func deleteThingType(_ input: DeleteThingTypeRequest, logger: Logger = .current) async throws -> DeleteThingTypeResponse {
         try await self.client.execute(
             operation: "DeleteThingType", 
             path: "/thing-types/{thingTypeName}", 
@@ -3106,7 +3106,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteThingType(
         thingTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThingTypeResponse {
         let input = DeleteThingTypeRequest(
             thingTypeName: thingTypeName
@@ -3117,7 +3117,7 @@ public struct IoT: AWSService {
     /// Deletes the rule. Requires permission to access the DeleteTopicRule action.
     @Sendable
     @inlinable
-    public func deleteTopicRule(_ input: DeleteTopicRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTopicRule(_ input: DeleteTopicRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTopicRule", 
             path: "/rules/{ruleName}", 
@@ -3135,7 +3135,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteTopicRule(
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTopicRuleRequest(
             ruleName: ruleName
@@ -3146,7 +3146,7 @@ public struct IoT: AWSService {
     /// Deletes a topic rule destination. Requires permission to access the DeleteTopicRuleDestination action.
     @Sendable
     @inlinable
-    public func deleteTopicRuleDestination(_ input: DeleteTopicRuleDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTopicRuleDestinationResponse {
+    public func deleteTopicRuleDestination(_ input: DeleteTopicRuleDestinationRequest, logger: Logger = .current) async throws -> DeleteTopicRuleDestinationResponse {
         try await self.client.execute(
             operation: "DeleteTopicRuleDestination", 
             path: "/destinations/{arn+}", 
@@ -3164,7 +3164,7 @@ public struct IoT: AWSService {
     @inlinable
     public func deleteTopicRuleDestination(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTopicRuleDestinationResponse {
         let input = DeleteTopicRuleDestinationRequest(
             arn: arn
@@ -3175,7 +3175,7 @@ public struct IoT: AWSService {
     /// Deletes a logging level. Requires permission to access the DeleteV2LoggingLevel action.
     @Sendable
     @inlinable
-    public func deleteV2LoggingLevel(_ input: DeleteV2LoggingLevelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteV2LoggingLevel(_ input: DeleteV2LoggingLevelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteV2LoggingLevel", 
             path: "/v2LoggingLevel", 
@@ -3195,7 +3195,7 @@ public struct IoT: AWSService {
     public func deleteV2LoggingLevel(
         targetName: String,
         targetType: LogTargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteV2LoggingLevelRequest(
             targetName: targetName, 
@@ -3208,7 +3208,7 @@ public struct IoT: AWSService {
     /// 			type. Requires permission to access the DeprecateThingType action.
     @Sendable
     @inlinable
-    public func deprecateThingType(_ input: DeprecateThingTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeprecateThingTypeResponse {
+    public func deprecateThingType(_ input: DeprecateThingTypeRequest, logger: Logger = .current) async throws -> DeprecateThingTypeResponse {
         try await self.client.execute(
             operation: "DeprecateThingType", 
             path: "/thing-types/{thingTypeName}/deprecate", 
@@ -3229,7 +3229,7 @@ public struct IoT: AWSService {
     public func deprecateThingType(
         thingTypeName: String,
         undoDeprecate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeprecateThingTypeResponse {
         let input = DeprecateThingTypeRequest(
             thingTypeName: thingTypeName, 
@@ -3241,7 +3241,7 @@ public struct IoT: AWSService {
     /// Gets information about the Device Defender audit settings for this account. Settings include how audit notifications are sent and which audit checks are enabled or disabled. Requires permission to access the DescribeAccountAuditConfiguration action.
     @Sendable
     @inlinable
-    public func describeAccountAuditConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountAuditConfigurationResponse {
+    public func describeAccountAuditConfiguration(logger: Logger = .current) async throws -> DescribeAccountAuditConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeAccountAuditConfiguration", 
             path: "/audit/configuration", 
@@ -3254,7 +3254,7 @@ public struct IoT: AWSService {
     /// Gets information about a single audit finding. Properties include the reason for noncompliance, the severity of the issue, and the start time when the audit that returned the finding. Requires permission to access the DescribeAuditFinding action.
     @Sendable
     @inlinable
-    public func describeAuditFinding(_ input: DescribeAuditFindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuditFindingResponse {
+    public func describeAuditFinding(_ input: DescribeAuditFindingRequest, logger: Logger = .current) async throws -> DescribeAuditFindingResponse {
         try await self.client.execute(
             operation: "DescribeAuditFinding", 
             path: "/audit/findings/{findingId}", 
@@ -3272,7 +3272,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeAuditFinding(
         findingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuditFindingResponse {
         let input = DescribeAuditFindingRequest(
             findingId: findingId
@@ -3283,7 +3283,7 @@ public struct IoT: AWSService {
     /// Gets information about an audit mitigation task that is used to apply mitigation actions to a set of audit findings. Properties include the actions being applied, the audit checks to which they're being applied, the task status, and aggregated task statistics.
     @Sendable
     @inlinable
-    public func describeAuditMitigationActionsTask(_ input: DescribeAuditMitigationActionsTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuditMitigationActionsTaskResponse {
+    public func describeAuditMitigationActionsTask(_ input: DescribeAuditMitigationActionsTaskRequest, logger: Logger = .current) async throws -> DescribeAuditMitigationActionsTaskResponse {
         try await self.client.execute(
             operation: "DescribeAuditMitigationActionsTask", 
             path: "/audit/mitigationactions/tasks/{taskId}", 
@@ -3301,7 +3301,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeAuditMitigationActionsTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuditMitigationActionsTaskResponse {
         let input = DescribeAuditMitigationActionsTaskRequest(
             taskId: taskId
@@ -3312,7 +3312,7 @@ public struct IoT: AWSService {
     ///  Gets information about a Device Defender audit suppression.
     @Sendable
     @inlinable
-    public func describeAuditSuppression(_ input: DescribeAuditSuppressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuditSuppressionResponse {
+    public func describeAuditSuppression(_ input: DescribeAuditSuppressionRequest, logger: Logger = .current) async throws -> DescribeAuditSuppressionResponse {
         try await self.client.execute(
             operation: "DescribeAuditSuppression", 
             path: "/audit/suppressions/describe", 
@@ -3332,7 +3332,7 @@ public struct IoT: AWSService {
     public func describeAuditSuppression(
         checkName: String,
         resourceIdentifier: ResourceIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuditSuppressionResponse {
         let input = DescribeAuditSuppressionRequest(
             checkName: checkName, 
@@ -3344,7 +3344,7 @@ public struct IoT: AWSService {
     /// Gets information about a Device Defender audit. Requires permission to access the DescribeAuditTask action.
     @Sendable
     @inlinable
-    public func describeAuditTask(_ input: DescribeAuditTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuditTaskResponse {
+    public func describeAuditTask(_ input: DescribeAuditTaskRequest, logger: Logger = .current) async throws -> DescribeAuditTaskResponse {
         try await self.client.execute(
             operation: "DescribeAuditTask", 
             path: "/audit/tasks/{taskId}", 
@@ -3362,7 +3362,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeAuditTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuditTaskResponse {
         let input = DescribeAuditTaskRequest(
             taskId: taskId
@@ -3373,7 +3373,7 @@ public struct IoT: AWSService {
     /// Describes an authorizer. Requires permission to access the DescribeAuthorizer action.
     @Sendable
     @inlinable
-    public func describeAuthorizer(_ input: DescribeAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAuthorizerResponse {
+    public func describeAuthorizer(_ input: DescribeAuthorizerRequest, logger: Logger = .current) async throws -> DescribeAuthorizerResponse {
         try await self.client.execute(
             operation: "DescribeAuthorizer", 
             path: "/authorizer/{authorizerName}", 
@@ -3391,7 +3391,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeAuthorizer(
         authorizerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAuthorizerResponse {
         let input = DescribeAuthorizerRequest(
             authorizerName: authorizerName
@@ -3402,7 +3402,7 @@ public struct IoT: AWSService {
     /// Returns information about a billing group. Requires permission to access the DescribeBillingGroup action.
     @Sendable
     @inlinable
-    public func describeBillingGroup(_ input: DescribeBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBillingGroupResponse {
+    public func describeBillingGroup(_ input: DescribeBillingGroupRequest, logger: Logger = .current) async throws -> DescribeBillingGroupResponse {
         try await self.client.execute(
             operation: "DescribeBillingGroup", 
             path: "/billing-groups/{billingGroupName}", 
@@ -3420,7 +3420,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeBillingGroup(
         billingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBillingGroupResponse {
         let input = DescribeBillingGroupRequest(
             billingGroupName: billingGroupName
@@ -3431,7 +3431,7 @@ public struct IoT: AWSService {
     /// Describes a registered CA certificate. Requires permission to access the DescribeCACertificate action.
     @Sendable
     @inlinable
-    public func describeCACertificate(_ input: DescribeCACertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCACertificateResponse {
+    public func describeCACertificate(_ input: DescribeCACertificateRequest, logger: Logger = .current) async throws -> DescribeCACertificateResponse {
         try await self.client.execute(
             operation: "DescribeCACertificate", 
             path: "/cacertificate/{certificateId}", 
@@ -3449,7 +3449,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeCACertificate(
         certificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCACertificateResponse {
         let input = DescribeCACertificateRequest(
             certificateId: certificateId
@@ -3460,7 +3460,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified certificate. Requires permission to access the DescribeCertificate action.
     @Sendable
     @inlinable
-    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateResponse {
+    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = .current) async throws -> DescribeCertificateResponse {
         try await self.client.execute(
             operation: "DescribeCertificate", 
             path: "/certificates/{certificateId}", 
@@ -3478,7 +3478,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeCertificate(
         certificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateResponse {
         let input = DescribeCertificateRequest(
             certificateId: certificateId
@@ -3489,7 +3489,7 @@ public struct IoT: AWSService {
     /// Describes a certificate provider. Requires permission to access the DescribeCertificateProvider action.
     @Sendable
     @inlinable
-    public func describeCertificateProvider(_ input: DescribeCertificateProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateProviderResponse {
+    public func describeCertificateProvider(_ input: DescribeCertificateProviderRequest, logger: Logger = .current) async throws -> DescribeCertificateProviderResponse {
         try await self.client.execute(
             operation: "DescribeCertificateProvider", 
             path: "/certificate-providers/{certificateProviderName}", 
@@ -3507,7 +3507,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeCertificateProvider(
         certificateProviderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateProviderResponse {
         let input = DescribeCertificateProviderRequest(
             certificateProviderName: certificateProviderName
@@ -3518,7 +3518,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Gets information about a Device Defender detect custom metric.  Requires permission to access the DescribeCustomMetric action.
     @Sendable
     @inlinable
-    public func describeCustomMetric(_ input: DescribeCustomMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomMetricResponse {
+    public func describeCustomMetric(_ input: DescribeCustomMetricRequest, logger: Logger = .current) async throws -> DescribeCustomMetricResponse {
         try await self.client.execute(
             operation: "DescribeCustomMetric", 
             path: "/custom-metric/{metricName}", 
@@ -3536,7 +3536,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeCustomMetric(
         metricName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomMetricResponse {
         let input = DescribeCustomMetricRequest(
             metricName: metricName
@@ -3547,7 +3547,7 @@ public struct IoT: AWSService {
     /// Describes the default authorizer. Requires permission to access the DescribeDefaultAuthorizer action.
     @Sendable
     @inlinable
-    public func describeDefaultAuthorizer(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDefaultAuthorizerResponse {
+    public func describeDefaultAuthorizer(logger: Logger = .current) async throws -> DescribeDefaultAuthorizerResponse {
         try await self.client.execute(
             operation: "DescribeDefaultAuthorizer", 
             path: "/default-authorizer", 
@@ -3560,7 +3560,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Gets information about a Device Defender ML Detect mitigation action.  Requires permission to access the DescribeDetectMitigationActionsTask action.
     @Sendable
     @inlinable
-    public func describeDetectMitigationActionsTask(_ input: DescribeDetectMitigationActionsTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDetectMitigationActionsTaskResponse {
+    public func describeDetectMitigationActionsTask(_ input: DescribeDetectMitigationActionsTaskRequest, logger: Logger = .current) async throws -> DescribeDetectMitigationActionsTaskResponse {
         try await self.client.execute(
             operation: "DescribeDetectMitigationActionsTask", 
             path: "/detect/mitigationactions/tasks/{taskId}", 
@@ -3578,7 +3578,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeDetectMitigationActionsTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDetectMitigationActionsTaskResponse {
         let input = DescribeDetectMitigationActionsTaskRequest(
             taskId: taskId
@@ -3589,7 +3589,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Provides details about a dimension that is defined in your Amazon Web Services accounts. Requires permission to access the DescribeDimension action.
     @Sendable
     @inlinable
-    public func describeDimension(_ input: DescribeDimensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDimensionResponse {
+    public func describeDimension(_ input: DescribeDimensionRequest, logger: Logger = .current) async throws -> DescribeDimensionResponse {
         try await self.client.execute(
             operation: "DescribeDimension", 
             path: "/dimensions/{name}", 
@@ -3607,7 +3607,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeDimension(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDimensionResponse {
         let input = DescribeDimensionRequest(
             name: name
@@ -3618,7 +3618,7 @@ public struct IoT: AWSService {
     /// Gets summary information about a domain configuration. Requires permission to access the DescribeDomainConfiguration action.
     @Sendable
     @inlinable
-    public func describeDomainConfiguration(_ input: DescribeDomainConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainConfigurationResponse {
+    public func describeDomainConfiguration(_ input: DescribeDomainConfigurationRequest, logger: Logger = .current) async throws -> DescribeDomainConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeDomainConfiguration", 
             path: "/domainConfigurations/{domainConfigurationName}", 
@@ -3636,7 +3636,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeDomainConfiguration(
         domainConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainConfigurationResponse {
         let input = DescribeDomainConfigurationRequest(
             domainConfigurationName: domainConfigurationName
@@ -3647,7 +3647,7 @@ public struct IoT: AWSService {
     /// Retrieves the encryption configuration for resources and data of your Amazon Web Services account in Amazon Web Services IoT Core. For more information, see Data encryption at rest in the Amazon Web Services IoT Core Developer Guide.
     @Sendable
     @inlinable
-    public func describeEncryptionConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEncryptionConfigurationResponse {
+    public func describeEncryptionConfiguration(logger: Logger = .current) async throws -> DescribeEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeEncryptionConfiguration", 
             path: "/encryption-configuration", 
@@ -3660,7 +3660,7 @@ public struct IoT: AWSService {
     /// Returns or creates a unique endpoint specific to the Amazon Web Services account making the call.  The first time DescribeEndpoint is called, an endpoint is created. All subsequent calls to DescribeEndpoint return the same endpoint.  Requires permission to access the DescribeEndpoint action.
     @Sendable
     @inlinable
-    public func describeEndpoint(_ input: DescribeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointResponse {
+    public func describeEndpoint(_ input: DescribeEndpointRequest, logger: Logger = .current) async throws -> DescribeEndpointResponse {
         try await self.client.execute(
             operation: "DescribeEndpoint", 
             path: "/endpoint", 
@@ -3678,7 +3678,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeEndpoint(
         endpointType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointResponse {
         let input = DescribeEndpointRequest(
             endpointType: endpointType
@@ -3689,7 +3689,7 @@ public struct IoT: AWSService {
     /// Describes event configurations. Requires permission to access the DescribeEventConfigurations action.
     @Sendable
     @inlinable
-    public func describeEventConfigurations(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventConfigurationsResponse {
+    public func describeEventConfigurations(logger: Logger = .current) async throws -> DescribeEventConfigurationsResponse {
         try await self.client.execute(
             operation: "DescribeEventConfigurations", 
             path: "/event-configurations", 
@@ -3702,7 +3702,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified fleet metric. Requires permission to access the DescribeFleetMetric action.
     @Sendable
     @inlinable
-    public func describeFleetMetric(_ input: DescribeFleetMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFleetMetricResponse {
+    public func describeFleetMetric(_ input: DescribeFleetMetricRequest, logger: Logger = .current) async throws -> DescribeFleetMetricResponse {
         try await self.client.execute(
             operation: "DescribeFleetMetric", 
             path: "/fleet-metric/{metricName}", 
@@ -3720,7 +3720,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeFleetMetric(
         metricName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFleetMetricResponse {
         let input = DescribeFleetMetricRequest(
             metricName: metricName
@@ -3731,7 +3731,7 @@ public struct IoT: AWSService {
     /// Describes a search index. Requires permission to access the DescribeIndex action.
     @Sendable
     @inlinable
-    public func describeIndex(_ input: DescribeIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIndexResponse {
+    public func describeIndex(_ input: DescribeIndexRequest, logger: Logger = .current) async throws -> DescribeIndexResponse {
         try await self.client.execute(
             operation: "DescribeIndex", 
             path: "/indices/{indexName}", 
@@ -3749,7 +3749,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeIndex(
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIndexResponse {
         let input = DescribeIndexRequest(
             indexName: indexName
@@ -3760,7 +3760,7 @@ public struct IoT: AWSService {
     /// Describes a job. Requires permission to access the DescribeJob action.
     @Sendable
     @inlinable
-    public func describeJob(_ input: DescribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobResponse {
+    public func describeJob(_ input: DescribeJobRequest, logger: Logger = .current) async throws -> DescribeJobResponse {
         try await self.client.execute(
             operation: "DescribeJob", 
             path: "/jobs/{jobId}", 
@@ -3780,7 +3780,7 @@ public struct IoT: AWSService {
     public func describeJob(
         beforeSubstitution: Bool? = nil,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobResponse {
         let input = DescribeJobRequest(
             beforeSubstitution: beforeSubstitution, 
@@ -3792,7 +3792,7 @@ public struct IoT: AWSService {
     /// Describes a job execution. Requires permission to access the DescribeJobExecution action.
     @Sendable
     @inlinable
-    public func describeJobExecution(_ input: DescribeJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobExecutionResponse {
+    public func describeJobExecution(_ input: DescribeJobExecutionRequest, logger: Logger = .current) async throws -> DescribeJobExecutionResponse {
         try await self.client.execute(
             operation: "DescribeJobExecution", 
             path: "/things/{thingName}/jobs/{jobId}", 
@@ -3814,7 +3814,7 @@ public struct IoT: AWSService {
         executionNumber: Int64? = nil,
         jobId: String,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobExecutionResponse {
         let input = DescribeJobExecutionRequest(
             executionNumber: executionNumber, 
@@ -3827,7 +3827,7 @@ public struct IoT: AWSService {
     /// Returns information about a job template.
     @Sendable
     @inlinable
-    public func describeJobTemplate(_ input: DescribeJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobTemplateResponse {
+    public func describeJobTemplate(_ input: DescribeJobTemplateRequest, logger: Logger = .current) async throws -> DescribeJobTemplateResponse {
         try await self.client.execute(
             operation: "DescribeJobTemplate", 
             path: "/job-templates/{jobTemplateId}", 
@@ -3845,7 +3845,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeJobTemplate(
         jobTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobTemplateResponse {
         let input = DescribeJobTemplateRequest(
             jobTemplateId: jobTemplateId
@@ -3856,7 +3856,7 @@ public struct IoT: AWSService {
     /// View details of a managed job template.
     @Sendable
     @inlinable
-    public func describeManagedJobTemplate(_ input: DescribeManagedJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeManagedJobTemplateResponse {
+    public func describeManagedJobTemplate(_ input: DescribeManagedJobTemplateRequest, logger: Logger = .current) async throws -> DescribeManagedJobTemplateResponse {
         try await self.client.execute(
             operation: "DescribeManagedJobTemplate", 
             path: "/managed-job-templates/{templateName}", 
@@ -3876,7 +3876,7 @@ public struct IoT: AWSService {
     public func describeManagedJobTemplate(
         templateName: String,
         templateVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeManagedJobTemplateResponse {
         let input = DescribeManagedJobTemplateRequest(
             templateName: templateName, 
@@ -3888,7 +3888,7 @@ public struct IoT: AWSService {
     /// Gets information about a mitigation action. Requires permission to access the DescribeMitigationAction action.
     @Sendable
     @inlinable
-    public func describeMitigationAction(_ input: DescribeMitigationActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMitigationActionResponse {
+    public func describeMitigationAction(_ input: DescribeMitigationActionRequest, logger: Logger = .current) async throws -> DescribeMitigationActionResponse {
         try await self.client.execute(
             operation: "DescribeMitigationAction", 
             path: "/mitigationactions/actions/{actionName}", 
@@ -3906,7 +3906,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeMitigationAction(
         actionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMitigationActionResponse {
         let input = DescribeMitigationActionRequest(
             actionName: actionName
@@ -3917,7 +3917,7 @@ public struct IoT: AWSService {
     /// Returns information about a provisioning template. Requires permission to access the DescribeProvisioningTemplate action.
     @Sendable
     @inlinable
-    public func describeProvisioningTemplate(_ input: DescribeProvisioningTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProvisioningTemplateResponse {
+    public func describeProvisioningTemplate(_ input: DescribeProvisioningTemplateRequest, logger: Logger = .current) async throws -> DescribeProvisioningTemplateResponse {
         try await self.client.execute(
             operation: "DescribeProvisioningTemplate", 
             path: "/provisioning-templates/{templateName}", 
@@ -3935,7 +3935,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeProvisioningTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProvisioningTemplateResponse {
         let input = DescribeProvisioningTemplateRequest(
             templateName: templateName
@@ -3946,7 +3946,7 @@ public struct IoT: AWSService {
     /// Returns information about a provisioning template version. Requires permission to access the DescribeProvisioningTemplateVersion action.
     @Sendable
     @inlinable
-    public func describeProvisioningTemplateVersion(_ input: DescribeProvisioningTemplateVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProvisioningTemplateVersionResponse {
+    public func describeProvisioningTemplateVersion(_ input: DescribeProvisioningTemplateVersionRequest, logger: Logger = .current) async throws -> DescribeProvisioningTemplateVersionResponse {
         try await self.client.execute(
             operation: "DescribeProvisioningTemplateVersion", 
             path: "/provisioning-templates/{templateName}/versions/{versionId}", 
@@ -3966,7 +3966,7 @@ public struct IoT: AWSService {
     public func describeProvisioningTemplateVersion(
         templateName: String,
         versionId: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProvisioningTemplateVersionResponse {
         let input = DescribeProvisioningTemplateVersionRequest(
             templateName: templateName, 
@@ -3978,7 +3978,7 @@ public struct IoT: AWSService {
     /// Describes a role alias. Requires permission to access the DescribeRoleAlias action.
     @Sendable
     @inlinable
-    public func describeRoleAlias(_ input: DescribeRoleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRoleAliasResponse {
+    public func describeRoleAlias(_ input: DescribeRoleAliasRequest, logger: Logger = .current) async throws -> DescribeRoleAliasResponse {
         try await self.client.execute(
             operation: "DescribeRoleAlias", 
             path: "/role-aliases/{roleAlias}", 
@@ -3996,7 +3996,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeRoleAlias(
         roleAlias: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRoleAliasResponse {
         let input = DescribeRoleAliasRequest(
             roleAlias: roleAlias
@@ -4007,7 +4007,7 @@ public struct IoT: AWSService {
     /// Gets information about a scheduled audit. Requires permission to access the DescribeScheduledAudit action.
     @Sendable
     @inlinable
-    public func describeScheduledAudit(_ input: DescribeScheduledAuditRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScheduledAuditResponse {
+    public func describeScheduledAudit(_ input: DescribeScheduledAuditRequest, logger: Logger = .current) async throws -> DescribeScheduledAuditResponse {
         try await self.client.execute(
             operation: "DescribeScheduledAudit", 
             path: "/audit/scheduledaudits/{scheduledAuditName}", 
@@ -4025,7 +4025,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeScheduledAudit(
         scheduledAuditName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScheduledAuditResponse {
         let input = DescribeScheduledAuditRequest(
             scheduledAuditName: scheduledAuditName
@@ -4036,7 +4036,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Gets information about a Device Defender security profile. Requires permission to access the DescribeSecurityProfile action.
     @Sendable
     @inlinable
-    public func describeSecurityProfile(_ input: DescribeSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecurityProfileResponse {
+    public func describeSecurityProfile(_ input: DescribeSecurityProfileRequest, logger: Logger = .current) async throws -> DescribeSecurityProfileResponse {
         try await self.client.execute(
             operation: "DescribeSecurityProfile", 
             path: "/security-profiles/{securityProfileName}", 
@@ -4054,7 +4054,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeSecurityProfile(
         securityProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSecurityProfileResponse {
         let input = DescribeSecurityProfileRequest(
             securityProfileName: securityProfileName
@@ -4065,7 +4065,7 @@ public struct IoT: AWSService {
     /// Gets information about a stream. Requires permission to access the DescribeStream action.
     @Sendable
     @inlinable
-    public func describeStream(_ input: DescribeStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStreamResponse {
+    public func describeStream(_ input: DescribeStreamRequest, logger: Logger = .current) async throws -> DescribeStreamResponse {
         try await self.client.execute(
             operation: "DescribeStream", 
             path: "/streams/{streamId}", 
@@ -4083,7 +4083,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeStream(
         streamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStreamResponse {
         let input = DescribeStreamRequest(
             streamId: streamId
@@ -4094,7 +4094,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified thing. Requires permission to access the DescribeThing action.
     @Sendable
     @inlinable
-    public func describeThing(_ input: DescribeThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThingResponse {
+    public func describeThing(_ input: DescribeThingRequest, logger: Logger = .current) async throws -> DescribeThingResponse {
         try await self.client.execute(
             operation: "DescribeThing", 
             path: "/things/{thingName}", 
@@ -4112,7 +4112,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeThing(
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThingResponse {
         let input = DescribeThingRequest(
             thingName: thingName
@@ -4123,7 +4123,7 @@ public struct IoT: AWSService {
     /// Describe a thing group. Requires permission to access the DescribeThingGroup action.
     @Sendable
     @inlinable
-    public func describeThingGroup(_ input: DescribeThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThingGroupResponse {
+    public func describeThingGroup(_ input: DescribeThingGroupRequest, logger: Logger = .current) async throws -> DescribeThingGroupResponse {
         try await self.client.execute(
             operation: "DescribeThingGroup", 
             path: "/thing-groups/{thingGroupName}", 
@@ -4141,7 +4141,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeThingGroup(
         thingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThingGroupResponse {
         let input = DescribeThingGroupRequest(
             thingGroupName: thingGroupName
@@ -4152,7 +4152,7 @@ public struct IoT: AWSService {
     /// Describes a bulk thing provisioning task. Requires permission to access the DescribeThingRegistrationTask action.
     @Sendable
     @inlinable
-    public func describeThingRegistrationTask(_ input: DescribeThingRegistrationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThingRegistrationTaskResponse {
+    public func describeThingRegistrationTask(_ input: DescribeThingRegistrationTaskRequest, logger: Logger = .current) async throws -> DescribeThingRegistrationTaskResponse {
         try await self.client.execute(
             operation: "DescribeThingRegistrationTask", 
             path: "/thing-registration-tasks/{taskId}", 
@@ -4170,7 +4170,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeThingRegistrationTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThingRegistrationTaskResponse {
         let input = DescribeThingRegistrationTaskRequest(
             taskId: taskId
@@ -4181,7 +4181,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified thing type. Requires permission to access the DescribeThingType action.
     @Sendable
     @inlinable
-    public func describeThingType(_ input: DescribeThingTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThingTypeResponse {
+    public func describeThingType(_ input: DescribeThingTypeRequest, logger: Logger = .current) async throws -> DescribeThingTypeResponse {
         try await self.client.execute(
             operation: "DescribeThingType", 
             path: "/thing-types/{thingTypeName}", 
@@ -4199,7 +4199,7 @@ public struct IoT: AWSService {
     @inlinable
     public func describeThingType(
         thingTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThingTypeResponse {
         let input = DescribeThingTypeRequest(
             thingTypeName: thingTypeName
@@ -4210,7 +4210,7 @@ public struct IoT: AWSService {
     /// Detaches a policy from the specified target.  Because of the distributed nature of Amazon Web Services, it can take up to five minutes after a policy is detached before it's ready to be deleted.  Requires permission to access the DetachPolicy action.
     @Sendable
     @inlinable
-    public func detachPolicy(_ input: DetachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func detachPolicy(_ input: DetachPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DetachPolicy", 
             path: "/target-policies/{policyName}", 
@@ -4230,7 +4230,7 @@ public struct IoT: AWSService {
     public func detachPolicy(
         policyName: String,
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DetachPolicyRequest(
             policyName: policyName, 
@@ -4242,7 +4242,7 @@ public struct IoT: AWSService {
     /// Removes the specified policy from the specified certificate.  Note: This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use DetachPolicy instead. Requires permission to access the DetachPrincipalPolicy action.
     @Sendable
     @inlinable
-    public func detachPrincipalPolicy(_ input: DetachPrincipalPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func detachPrincipalPolicy(_ input: DetachPrincipalPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DetachPrincipalPolicy", 
             path: "/principal-policies/{policyName}", 
@@ -4262,7 +4262,7 @@ public struct IoT: AWSService {
     public func detachPrincipalPolicy(
         policyName: String,
         principal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DetachPrincipalPolicyRequest(
             policyName: policyName, 
@@ -4274,7 +4274,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Disassociates a Device Defender security profile from a thing group or from this account. Requires permission to access the DetachSecurityProfile action.
     @Sendable
     @inlinable
-    public func detachSecurityProfile(_ input: DetachSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachSecurityProfileResponse {
+    public func detachSecurityProfile(_ input: DetachSecurityProfileRequest, logger: Logger = .current) async throws -> DetachSecurityProfileResponse {
         try await self.client.execute(
             operation: "DetachSecurityProfile", 
             path: "/security-profiles/{securityProfileName}/targets", 
@@ -4294,7 +4294,7 @@ public struct IoT: AWSService {
     public func detachSecurityProfile(
         securityProfileName: String,
         securityProfileTargetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachSecurityProfileResponse {
         let input = DetachSecurityProfileRequest(
             securityProfileName: securityProfileName, 
@@ -4309,7 +4309,7 @@ public struct IoT: AWSService {
     /// 				propagate.  Requires permission to access the DetachThingPrincipal action.
     @Sendable
     @inlinable
-    public func detachThingPrincipal(_ input: DetachThingPrincipalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachThingPrincipalResponse {
+    public func detachThingPrincipal(_ input: DetachThingPrincipalRequest, logger: Logger = .current) async throws -> DetachThingPrincipalResponse {
         try await self.client.execute(
             operation: "DetachThingPrincipal", 
             path: "/things/{thingName}/principals", 
@@ -4332,7 +4332,7 @@ public struct IoT: AWSService {
     public func detachThingPrincipal(
         principal: String,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachThingPrincipalResponse {
         let input = DetachThingPrincipalRequest(
             principal: principal, 
@@ -4344,7 +4344,7 @@ public struct IoT: AWSService {
     /// Disables the rule. Requires permission to access the DisableTopicRule action.
     @Sendable
     @inlinable
-    public func disableTopicRule(_ input: DisableTopicRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableTopicRule(_ input: DisableTopicRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableTopicRule", 
             path: "/rules/{ruleName}/disable", 
@@ -4362,7 +4362,7 @@ public struct IoT: AWSService {
     @inlinable
     public func disableTopicRule(
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableTopicRuleRequest(
             ruleName: ruleName
@@ -4373,7 +4373,7 @@ public struct IoT: AWSService {
     /// Disassociates the selected software bill of materials (SBOM) from a specific software package version. Requires permission to access the DisassociateSbomWithPackageVersion action.
     @Sendable
     @inlinable
-    public func disassociateSbomFromPackageVersion(_ input: DisassociateSbomFromPackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSbomFromPackageVersionResponse {
+    public func disassociateSbomFromPackageVersion(_ input: DisassociateSbomFromPackageVersionRequest, logger: Logger = .current) async throws -> DisassociateSbomFromPackageVersionResponse {
         try await self.client.execute(
             operation: "DisassociateSbomFromPackageVersion", 
             path: "/packages/{packageName}/versions/{versionName}/sbom", 
@@ -4395,7 +4395,7 @@ public struct IoT: AWSService {
         clientToken: String? = DisassociateSbomFromPackageVersionRequest.idempotencyToken(),
         packageName: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSbomFromPackageVersionResponse {
         let input = DisassociateSbomFromPackageVersionRequest(
             clientToken: clientToken, 
@@ -4408,7 +4408,7 @@ public struct IoT: AWSService {
     /// Enables the rule. Requires permission to access the EnableTopicRule action.
     @Sendable
     @inlinable
-    public func enableTopicRule(_ input: EnableTopicRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableTopicRule(_ input: EnableTopicRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableTopicRule", 
             path: "/rules/{ruleName}/enable", 
@@ -4426,7 +4426,7 @@ public struct IoT: AWSService {
     @inlinable
     public func enableTopicRule(
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableTopicRuleRequest(
             ruleName: ruleName
@@ -4437,7 +4437,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Returns a Device Defender's ML Detect Security Profile training model's status.  Requires permission to access the GetBehaviorModelTrainingSummaries action.
     @Sendable
     @inlinable
-    public func getBehaviorModelTrainingSummaries(_ input: GetBehaviorModelTrainingSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBehaviorModelTrainingSummariesResponse {
+    public func getBehaviorModelTrainingSummaries(_ input: GetBehaviorModelTrainingSummariesRequest, logger: Logger = .current) async throws -> GetBehaviorModelTrainingSummariesResponse {
         try await self.client.execute(
             operation: "GetBehaviorModelTrainingSummaries", 
             path: "/behavior-model-training/summaries", 
@@ -4459,7 +4459,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBehaviorModelTrainingSummariesResponse {
         let input = GetBehaviorModelTrainingSummariesRequest(
             maxResults: maxResults, 
@@ -4472,7 +4472,7 @@ public struct IoT: AWSService {
     /// Aggregates on indexed data with search queries pertaining to particular fields.  Requires permission to access the GetBucketsAggregation action.
     @Sendable
     @inlinable
-    public func getBucketsAggregation(_ input: GetBucketsAggregationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketsAggregationResponse {
+    public func getBucketsAggregation(_ input: GetBucketsAggregationRequest, logger: Logger = .current) async throws -> GetBucketsAggregationResponse {
         try await self.client.execute(
             operation: "GetBucketsAggregation", 
             path: "/indices/buckets", 
@@ -4498,7 +4498,7 @@ public struct IoT: AWSService {
         indexName: String? = nil,
         queryString: String,
         queryVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketsAggregationResponse {
         let input = GetBucketsAggregationRequest(
             aggregationField: aggregationField, 
@@ -4513,7 +4513,7 @@ public struct IoT: AWSService {
     /// Returns the approximate count of unique values that match the query. Requires permission to access the GetCardinality action.
     @Sendable
     @inlinable
-    public func getCardinality(_ input: GetCardinalityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCardinalityResponse {
+    public func getCardinality(_ input: GetCardinalityRequest, logger: Logger = .current) async throws -> GetCardinalityResponse {
         try await self.client.execute(
             operation: "GetCardinality", 
             path: "/indices/cardinality", 
@@ -4537,7 +4537,7 @@ public struct IoT: AWSService {
         indexName: String? = nil,
         queryString: String,
         queryVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCardinalityResponse {
         let input = GetCardinalityRequest(
             aggregationField: aggregationField, 
@@ -4551,7 +4551,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified command.
     @Sendable
     @inlinable
-    public func getCommand(_ input: GetCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommandResponse {
+    public func getCommand(_ input: GetCommandRequest, logger: Logger = .current) async throws -> GetCommandResponse {
         try await self.client.execute(
             operation: "GetCommand", 
             path: "/commands/{commandId}", 
@@ -4569,7 +4569,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getCommand(
         commandId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommandResponse {
         let input = GetCommandRequest(
             commandId: commandId
@@ -4580,7 +4580,7 @@ public struct IoT: AWSService {
     /// Gets information about the specific command execution on a single device.
     @Sendable
     @inlinable
-    public func getCommandExecution(_ input: GetCommandExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommandExecutionResponse {
+    public func getCommandExecution(_ input: GetCommandExecutionRequest, logger: Logger = .current) async throws -> GetCommandExecutionResponse {
         try await self.client.execute(
             operation: "GetCommandExecution", 
             path: "/command-executions/{executionId}", 
@@ -4602,7 +4602,7 @@ public struct IoT: AWSService {
         executionId: String,
         includeResult: Bool? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommandExecutionResponse {
         let input = GetCommandExecutionRequest(
             executionId: executionId, 
@@ -4615,7 +4615,7 @@ public struct IoT: AWSService {
     /// Gets a list of the policies that have an effect on the authorization behavior of the specified device when it connects to the IoT device gateway. Requires permission to access the GetEffectivePolicies action.
     @Sendable
     @inlinable
-    public func getEffectivePolicies(_ input: GetEffectivePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEffectivePoliciesResponse {
+    public func getEffectivePolicies(_ input: GetEffectivePoliciesRequest, logger: Logger = .current) async throws -> GetEffectivePoliciesResponse {
         try await self.client.execute(
             operation: "GetEffectivePolicies", 
             path: "/effective-policies", 
@@ -4637,7 +4637,7 @@ public struct IoT: AWSService {
         cognitoIdentityPoolId: String? = nil,
         principal: String? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEffectivePoliciesResponse {
         let input = GetEffectivePoliciesRequest(
             cognitoIdentityPoolId: cognitoIdentityPoolId, 
@@ -4650,7 +4650,7 @@ public struct IoT: AWSService {
     /// Gets the indexing configuration. Requires permission to access the GetIndexingConfiguration action.
     @Sendable
     @inlinable
-    public func getIndexingConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexingConfigurationResponse {
+    public func getIndexingConfiguration(logger: Logger = .current) async throws -> GetIndexingConfigurationResponse {
         try await self.client.execute(
             operation: "GetIndexingConfiguration", 
             path: "/indexing/config", 
@@ -4663,7 +4663,7 @@ public struct IoT: AWSService {
     /// Gets a job document. Requires permission to access the GetJobDocument action.
     @Sendable
     @inlinable
-    public func getJobDocument(_ input: GetJobDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobDocumentResponse {
+    public func getJobDocument(_ input: GetJobDocumentRequest, logger: Logger = .current) async throws -> GetJobDocumentResponse {
         try await self.client.execute(
             operation: "GetJobDocument", 
             path: "/jobs/{jobId}/job-document", 
@@ -4683,7 +4683,7 @@ public struct IoT: AWSService {
     public func getJobDocument(
         beforeSubstitution: Bool? = nil,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobDocumentResponse {
         let input = GetJobDocumentRequest(
             beforeSubstitution: beforeSubstitution, 
@@ -4695,7 +4695,7 @@ public struct IoT: AWSService {
     /// Gets the logging options. NOTE: use of this command is not recommended. Use GetV2LoggingOptions instead. Requires permission to access the GetLoggingOptions action.
     @Sendable
     @inlinable
-    public func getLoggingOptions(logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoggingOptionsResponse {
+    public func getLoggingOptions(logger: Logger = .current) async throws -> GetLoggingOptionsResponse {
         try await self.client.execute(
             operation: "GetLoggingOptions", 
             path: "/loggingOptions", 
@@ -4708,7 +4708,7 @@ public struct IoT: AWSService {
     /// Gets an OTA update. Requires permission to access the GetOTAUpdate action.
     @Sendable
     @inlinable
-    public func getOTAUpdate(_ input: GetOTAUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOTAUpdateResponse {
+    public func getOTAUpdate(_ input: GetOTAUpdateRequest, logger: Logger = .current) async throws -> GetOTAUpdateResponse {
         try await self.client.execute(
             operation: "GetOTAUpdate", 
             path: "/otaUpdates/{otaUpdateId}", 
@@ -4726,7 +4726,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getOTAUpdate(
         otaUpdateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOTAUpdateResponse {
         let input = GetOTAUpdateRequest(
             otaUpdateId: otaUpdateId
@@ -4737,7 +4737,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified software package. Requires permission to access the GetPackage action.
     @Sendable
     @inlinable
-    public func getPackage(_ input: GetPackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageResponse {
+    public func getPackage(_ input: GetPackageRequest, logger: Logger = .current) async throws -> GetPackageResponse {
         try await self.client.execute(
             operation: "GetPackage", 
             path: "/packages/{packageName}", 
@@ -4755,7 +4755,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getPackage(
         packageName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPackageResponse {
         let input = GetPackageRequest(
             packageName: packageName
@@ -4766,7 +4766,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified software package's configuration. Requires permission to access the GetPackageConfiguration action.
     @Sendable
     @inlinable
-    public func getPackageConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageConfigurationResponse {
+    public func getPackageConfiguration(logger: Logger = .current) async throws -> GetPackageConfigurationResponse {
         try await self.client.execute(
             operation: "GetPackageConfiguration", 
             path: "/package-configuration", 
@@ -4779,7 +4779,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified package version.  Requires permission to access the GetPackageVersion action.
     @Sendable
     @inlinable
-    public func getPackageVersion(_ input: GetPackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageVersionResponse {
+    public func getPackageVersion(_ input: GetPackageVersionRequest, logger: Logger = .current) async throws -> GetPackageVersionResponse {
         try await self.client.execute(
             operation: "GetPackageVersion", 
             path: "/packages/{packageName}/versions/{versionName}", 
@@ -4799,7 +4799,7 @@ public struct IoT: AWSService {
     public func getPackageVersion(
         packageName: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPackageVersionResponse {
         let input = GetPackageVersionRequest(
             packageName: packageName, 
@@ -4811,7 +4811,7 @@ public struct IoT: AWSService {
     /// Groups the aggregated values that match the query into percentile groupings. The default  percentile groupings are: 1,5,25,50,75,95,99, although you can specify your own  when you call GetPercentiles. This function returns a value for each  percentile group specified (or the default percentile groupings). The percentile group  "1" contains the aggregated field value that occurs in approximately one percent of the  values that match the query. The percentile group "5" contains the aggregated field value  that occurs in approximately five percent of the values that match the query, and so on.  The result is an approximation, the more values that match the query, the more accurate  the percentile values. Requires permission to access the GetPercentiles action.
     @Sendable
     @inlinable
-    public func getPercentiles(_ input: GetPercentilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPercentilesResponse {
+    public func getPercentiles(_ input: GetPercentilesRequest, logger: Logger = .current) async throws -> GetPercentilesResponse {
         try await self.client.execute(
             operation: "GetPercentiles", 
             path: "/indices/percentiles", 
@@ -4837,7 +4837,7 @@ public struct IoT: AWSService {
         percents: [Double]? = nil,
         queryString: String,
         queryVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPercentilesResponse {
         let input = GetPercentilesRequest(
             aggregationField: aggregationField, 
@@ -4852,7 +4852,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified policy with the policy document of the default version. Requires permission to access the GetPolicy action.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/policies/{policyName}", 
@@ -4870,7 +4870,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getPolicy(
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             policyName: policyName
@@ -4881,7 +4881,7 @@ public struct IoT: AWSService {
     /// Gets information about the specified policy version. Requires permission to access the GetPolicyVersion action.
     @Sendable
     @inlinable
-    public func getPolicyVersion(_ input: GetPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyVersionResponse {
+    public func getPolicyVersion(_ input: GetPolicyVersionRequest, logger: Logger = .current) async throws -> GetPolicyVersionResponse {
         try await self.client.execute(
             operation: "GetPolicyVersion", 
             path: "/policies/{policyName}/version/{policyVersionId}", 
@@ -4901,7 +4901,7 @@ public struct IoT: AWSService {
     public func getPolicyVersion(
         policyName: String,
         policyVersionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyVersionResponse {
         let input = GetPolicyVersionRequest(
             policyName: policyName, 
@@ -4913,7 +4913,7 @@ public struct IoT: AWSService {
     /// Gets a registration code used to register a CA certificate with IoT. IoT will create a registration code as part of this API call if the registration code doesn't exist or has been deleted. If you already have a registration code, this API call will return the same registration code. Requires permission to access the GetRegistrationCode action.
     @Sendable
     @inlinable
-    public func getRegistrationCode(logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistrationCodeResponse {
+    public func getRegistrationCode(logger: Logger = .current) async throws -> GetRegistrationCodeResponse {
         try await self.client.execute(
             operation: "GetRegistrationCode", 
             path: "/registrationcode", 
@@ -4926,7 +4926,7 @@ public struct IoT: AWSService {
     /// Returns the count, average, sum, minimum, maximum, sum of squares, variance, and standard deviation for the specified aggregated field. If the aggregation field is of type String, only the count statistic is returned. Requires permission to access the GetStatistics action.
     @Sendable
     @inlinable
-    public func getStatistics(_ input: GetStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStatisticsResponse {
+    public func getStatistics(_ input: GetStatisticsRequest, logger: Logger = .current) async throws -> GetStatisticsResponse {
         try await self.client.execute(
             operation: "GetStatistics", 
             path: "/indices/statistics", 
@@ -4950,7 +4950,7 @@ public struct IoT: AWSService {
         indexName: String? = nil,
         queryString: String,
         queryVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStatisticsResponse {
         let input = GetStatisticsRequest(
             aggregationField: aggregationField, 
@@ -4964,7 +4964,7 @@ public struct IoT: AWSService {
     /// Retrieves the live connectivity status per device. If a device has never connected to IoT Core or was disconnected for more than 1 hour before fleet indexing's thingConnectivityIndexingMode was enabled, the response will have the connected field set to false with no additional session details.
     @Sendable
     @inlinable
-    public func getThingConnectivityData(_ input: GetThingConnectivityDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThingConnectivityDataResponse {
+    public func getThingConnectivityData(_ input: GetThingConnectivityDataRequest, logger: Logger = .current) async throws -> GetThingConnectivityDataResponse {
         try await self.client.execute(
             operation: "GetThingConnectivityData", 
             path: "/things/{thingName}/connectivity-data", 
@@ -4984,7 +4984,7 @@ public struct IoT: AWSService {
     public func getThingConnectivityData(
         includeSocketInformation: Bool? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThingConnectivityDataResponse {
         let input = GetThingConnectivityDataRequest(
             includeSocketInformation: includeSocketInformation, 
@@ -4996,7 +4996,7 @@ public struct IoT: AWSService {
     /// Gets information about the rule. Requires permission to access the GetTopicRule action.
     @Sendable
     @inlinable
-    public func getTopicRule(_ input: GetTopicRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTopicRuleResponse {
+    public func getTopicRule(_ input: GetTopicRuleRequest, logger: Logger = .current) async throws -> GetTopicRuleResponse {
         try await self.client.execute(
             operation: "GetTopicRule", 
             path: "/rules/{ruleName}", 
@@ -5014,7 +5014,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getTopicRule(
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTopicRuleResponse {
         let input = GetTopicRuleRequest(
             ruleName: ruleName
@@ -5025,7 +5025,7 @@ public struct IoT: AWSService {
     /// Gets information about a topic rule destination. Requires permission to access the GetTopicRuleDestination action.
     @Sendable
     @inlinable
-    public func getTopicRuleDestination(_ input: GetTopicRuleDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTopicRuleDestinationResponse {
+    public func getTopicRuleDestination(_ input: GetTopicRuleDestinationRequest, logger: Logger = .current) async throws -> GetTopicRuleDestinationResponse {
         try await self.client.execute(
             operation: "GetTopicRuleDestination", 
             path: "/destinations/{arn+}", 
@@ -5043,7 +5043,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getTopicRuleDestination(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTopicRuleDestinationResponse {
         let input = GetTopicRuleDestinationRequest(
             arn: arn
@@ -5054,7 +5054,7 @@ public struct IoT: AWSService {
     /// Gets the fine grained logging options. Requires permission to access the GetV2LoggingOptions action.
     @Sendable
     @inlinable
-    public func getV2LoggingOptions(_ input: GetV2LoggingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetV2LoggingOptionsResponse {
+    public func getV2LoggingOptions(_ input: GetV2LoggingOptionsRequest, logger: Logger = .current) async throws -> GetV2LoggingOptionsResponse {
         try await self.client.execute(
             operation: "GetV2LoggingOptions", 
             path: "/v2LoggingOptions", 
@@ -5072,7 +5072,7 @@ public struct IoT: AWSService {
     @inlinable
     public func getV2LoggingOptions(
         verbose: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetV2LoggingOptionsResponse {
         let input = GetV2LoggingOptionsRequest(
             verbose: verbose
@@ -5083,7 +5083,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Lists the active violations for a given Device Defender security profile. Requires permission to access the ListActiveViolations action.
     @Sendable
     @inlinable
-    public func listActiveViolations(_ input: ListActiveViolationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActiveViolationsResponse {
+    public func listActiveViolations(_ input: ListActiveViolationsRequest, logger: Logger = .current) async throws -> ListActiveViolationsResponse {
         try await self.client.execute(
             operation: "ListActiveViolations", 
             path: "/active-violations", 
@@ -5113,7 +5113,7 @@ public struct IoT: AWSService {
         securityProfileName: String? = nil,
         thingName: String? = nil,
         verificationState: VerificationState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActiveViolationsResponse {
         let input = ListActiveViolationsRequest(
             behaviorCriteriaType: behaviorCriteriaType, 
@@ -5130,7 +5130,7 @@ public struct IoT: AWSService {
     /// Lists the policies attached to the specified thing group. Requires permission to access the ListAttachedPolicies action.
     @Sendable
     @inlinable
-    public func listAttachedPolicies(_ input: ListAttachedPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachedPoliciesResponse {
+    public func listAttachedPolicies(_ input: ListAttachedPoliciesRequest, logger: Logger = .current) async throws -> ListAttachedPoliciesResponse {
         try await self.client.execute(
             operation: "ListAttachedPolicies", 
             path: "/attached-policies/{target}", 
@@ -5154,7 +5154,7 @@ public struct IoT: AWSService {
         pageSize: Int? = nil,
         recursive: Bool? = nil,
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachedPoliciesResponse {
         let input = ListAttachedPoliciesRequest(
             marker: marker, 
@@ -5168,7 +5168,7 @@ public struct IoT: AWSService {
     /// Lists the findings (results) of a Device Defender audit or of the audits performed during a specified time period. (Findings are retained for 90 days.) Requires permission to access the ListAuditFindings action.
     @Sendable
     @inlinable
-    public func listAuditFindings(_ input: ListAuditFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuditFindingsResponse {
+    public func listAuditFindings(_ input: ListAuditFindingsRequest, logger: Logger = .current) async throws -> ListAuditFindingsResponse {
         try await self.client.execute(
             operation: "ListAuditFindings", 
             path: "/audit/findings", 
@@ -5200,7 +5200,7 @@ public struct IoT: AWSService {
         resourceIdentifier: ResourceIdentifier? = nil,
         startTime: Date? = nil,
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuditFindingsResponse {
         let input = ListAuditFindingsRequest(
             checkName: checkName, 
@@ -5218,7 +5218,7 @@ public struct IoT: AWSService {
     /// Gets the status of audit mitigation action tasks that were executed. Requires permission to access the ListAuditMitigationActionsExecutions action.
     @Sendable
     @inlinable
-    public func listAuditMitigationActionsExecutions(_ input: ListAuditMitigationActionsExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuditMitigationActionsExecutionsResponse {
+    public func listAuditMitigationActionsExecutions(_ input: ListAuditMitigationActionsExecutionsRequest, logger: Logger = .current) async throws -> ListAuditMitigationActionsExecutionsResponse {
         try await self.client.execute(
             operation: "ListAuditMitigationActionsExecutions", 
             path: "/audit/mitigationactions/executions", 
@@ -5244,7 +5244,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuditMitigationActionsExecutionsResponse {
         let input = ListAuditMitigationActionsExecutionsRequest(
             actionStatus: actionStatus, 
@@ -5259,7 +5259,7 @@ public struct IoT: AWSService {
     /// Gets a list of audit mitigation action tasks that match the specified filters. Requires permission to access the ListAuditMitigationActionsTasks action.
     @Sendable
     @inlinable
-    public func listAuditMitigationActionsTasks(_ input: ListAuditMitigationActionsTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuditMitigationActionsTasksResponse {
+    public func listAuditMitigationActionsTasks(_ input: ListAuditMitigationActionsTasksRequest, logger: Logger = .current) async throws -> ListAuditMitigationActionsTasksResponse {
         try await self.client.execute(
             operation: "ListAuditMitigationActionsTasks", 
             path: "/audit/mitigationactions/tasks", 
@@ -5289,7 +5289,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         startTime: Date,
         taskStatus: AuditMitigationActionsTaskStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuditMitigationActionsTasksResponse {
         let input = ListAuditMitigationActionsTasksRequest(
             auditTaskId: auditTaskId, 
@@ -5306,7 +5306,7 @@ public struct IoT: AWSService {
     ///  Lists your Device Defender audit listings.  Requires permission to access the ListAuditSuppressions action.
     @Sendable
     @inlinable
-    public func listAuditSuppressions(_ input: ListAuditSuppressionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuditSuppressionsResponse {
+    public func listAuditSuppressions(_ input: ListAuditSuppressionsRequest, logger: Logger = .current) async throws -> ListAuditSuppressionsResponse {
         try await self.client.execute(
             operation: "ListAuditSuppressions", 
             path: "/audit/suppressions/list", 
@@ -5332,7 +5332,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceIdentifier: ResourceIdentifier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuditSuppressionsResponse {
         let input = ListAuditSuppressionsRequest(
             ascendingOrder: ascendingOrder, 
@@ -5347,7 +5347,7 @@ public struct IoT: AWSService {
     /// Lists the Device Defender audits that have been performed during a given time period. Requires permission to access the ListAuditTasks action.
     @Sendable
     @inlinable
-    public func listAuditTasks(_ input: ListAuditTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuditTasksResponse {
+    public func listAuditTasks(_ input: ListAuditTasksRequest, logger: Logger = .current) async throws -> ListAuditTasksResponse {
         try await self.client.execute(
             operation: "ListAuditTasks", 
             path: "/audit/tasks", 
@@ -5375,7 +5375,7 @@ public struct IoT: AWSService {
         startTime: Date,
         taskStatus: AuditTaskStatus? = nil,
         taskType: AuditTaskType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuditTasksResponse {
         let input = ListAuditTasksRequest(
             endTime: endTime, 
@@ -5391,7 +5391,7 @@ public struct IoT: AWSService {
     /// Lists the authorizers registered in your account. Requires permission to access the ListAuthorizers action.
     @Sendable
     @inlinable
-    public func listAuthorizers(_ input: ListAuthorizersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuthorizersResponse {
+    public func listAuthorizers(_ input: ListAuthorizersRequest, logger: Logger = .current) async throws -> ListAuthorizersResponse {
         try await self.client.execute(
             operation: "ListAuthorizers", 
             path: "/authorizers", 
@@ -5415,7 +5415,7 @@ public struct IoT: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         status: AuthorizerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuthorizersResponse {
         let input = ListAuthorizersRequest(
             ascendingOrder: ascendingOrder, 
@@ -5429,7 +5429,7 @@ public struct IoT: AWSService {
     /// Lists the billing groups you have created. Requires permission to access the ListBillingGroups action.
     @Sendable
     @inlinable
-    public func listBillingGroups(_ input: ListBillingGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillingGroupsResponse {
+    public func listBillingGroups(_ input: ListBillingGroupsRequest, logger: Logger = .current) async throws -> ListBillingGroupsResponse {
         try await self.client.execute(
             operation: "ListBillingGroups", 
             path: "/billing-groups", 
@@ -5451,7 +5451,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         namePrefixFilter: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillingGroupsResponse {
         let input = ListBillingGroupsRequest(
             maxResults: maxResults, 
@@ -5464,7 +5464,7 @@ public struct IoT: AWSService {
     /// Lists the CA certificates registered for your Amazon Web Services account. The results are paginated with a default page size of 25. You can use the returned marker to retrieve additional results. Requires permission to access the ListCACertificates action.
     @Sendable
     @inlinable
-    public func listCACertificates(_ input: ListCACertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCACertificatesResponse {
+    public func listCACertificates(_ input: ListCACertificatesRequest, logger: Logger = .current) async throws -> ListCACertificatesResponse {
         try await self.client.execute(
             operation: "ListCACertificates", 
             path: "/cacertificates", 
@@ -5488,7 +5488,7 @@ public struct IoT: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCACertificatesResponse {
         let input = ListCACertificatesRequest(
             ascendingOrder: ascendingOrder, 
@@ -5502,7 +5502,7 @@ public struct IoT: AWSService {
     /// Lists all your certificate providers in your Amazon Web Services account. Requires permission to access the ListCertificateProviders action.
     @Sendable
     @inlinable
-    public func listCertificateProviders(_ input: ListCertificateProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateProvidersResponse {
+    public func listCertificateProviders(_ input: ListCertificateProvidersRequest, logger: Logger = .current) async throws -> ListCertificateProvidersResponse {
         try await self.client.execute(
             operation: "ListCertificateProviders", 
             path: "/certificate-providers", 
@@ -5522,7 +5522,7 @@ public struct IoT: AWSService {
     public func listCertificateProviders(
         ascendingOrder: Bool? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificateProvidersResponse {
         let input = ListCertificateProvidersRequest(
             ascendingOrder: ascendingOrder, 
@@ -5534,7 +5534,7 @@ public struct IoT: AWSService {
     /// Lists the certificates registered in your Amazon Web Services account. The results are paginated with a default page size of 25. You can use the returned marker to retrieve additional results. Requires permission to access the ListCertificates action.
     @Sendable
     @inlinable
-    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificatesResponse {
+    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = .current) async throws -> ListCertificatesResponse {
         try await self.client.execute(
             operation: "ListCertificates", 
             path: "/certificates", 
@@ -5556,7 +5556,7 @@ public struct IoT: AWSService {
         ascendingOrder: Bool? = nil,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificatesResponse {
         let input = ListCertificatesRequest(
             ascendingOrder: ascendingOrder, 
@@ -5569,7 +5569,7 @@ public struct IoT: AWSService {
     /// List the device certificates signed by the specified CA certificate. Requires permission to access the ListCertificatesByCA action.
     @Sendable
     @inlinable
-    public func listCertificatesByCA(_ input: ListCertificatesByCARequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificatesByCAResponse {
+    public func listCertificatesByCA(_ input: ListCertificatesByCARequest, logger: Logger = .current) async throws -> ListCertificatesByCAResponse {
         try await self.client.execute(
             operation: "ListCertificatesByCA", 
             path: "/certificates-by-ca/{caCertificateId}", 
@@ -5593,7 +5593,7 @@ public struct IoT: AWSService {
         caCertificateId: String,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificatesByCAResponse {
         let input = ListCertificatesByCARequest(
             ascendingOrder: ascendingOrder, 
@@ -5607,7 +5607,7 @@ public struct IoT: AWSService {
     /// List all command executions.    You must provide only the startedTimeFilter or  the completedTimeFilter information. If you provide  both time filters, the API will generate an error. You can use  this information to retrieve a list of command executions  within a specific timeframe.   You must provide only the commandArn or  the thingArn information depending on whether you want to list executions for a specific command or an IoT thing. If you provide  both fields, the API will generate an error.   For more information about considerations for using this API, see List command executions in your account (CLI).
     @Sendable
     @inlinable
-    public func listCommandExecutions(_ input: ListCommandExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommandExecutionsResponse {
+    public func listCommandExecutions(_ input: ListCommandExecutionsRequest, logger: Logger = .current) async throws -> ListCommandExecutionsResponse {
         try await self.client.execute(
             operation: "ListCommandExecutions", 
             path: "/command-executions", 
@@ -5641,7 +5641,7 @@ public struct IoT: AWSService {
         startedTimeFilter: TimeFilter? = nil,
         status: CommandExecutionStatus? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommandExecutionsResponse {
         let input = ListCommandExecutionsRequest(
             commandArn: commandArn, 
@@ -5660,7 +5660,7 @@ public struct IoT: AWSService {
     /// List all commands in your account.
     @Sendable
     @inlinable
-    public func listCommands(_ input: ListCommandsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommandsResponse {
+    public func listCommands(_ input: ListCommandsRequest, logger: Logger = .current) async throws -> ListCommandsResponse {
         try await self.client.execute(
             operation: "ListCommands", 
             path: "/commands", 
@@ -5686,7 +5686,7 @@ public struct IoT: AWSService {
         namespace: CommandNamespace? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommandsResponse {
         let input = ListCommandsRequest(
             commandParameterName: commandParameterName, 
@@ -5701,7 +5701,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Lists your Device Defender detect custom metrics.  Requires permission to access the ListCustomMetrics action.
     @Sendable
     @inlinable
-    public func listCustomMetrics(_ input: ListCustomMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomMetricsResponse {
+    public func listCustomMetrics(_ input: ListCustomMetricsRequest, logger: Logger = .current) async throws -> ListCustomMetricsResponse {
         try await self.client.execute(
             operation: "ListCustomMetrics", 
             path: "/custom-metrics", 
@@ -5721,7 +5721,7 @@ public struct IoT: AWSService {
     public func listCustomMetrics(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomMetricsResponse {
         let input = ListCustomMetricsRequest(
             maxResults: maxResults, 
@@ -5733,7 +5733,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Lists mitigation actions executions for a Device Defender ML Detect Security Profile.  Requires permission to access the ListDetectMitigationActionsExecutions action.
     @Sendable
     @inlinable
-    public func listDetectMitigationActionsExecutions(_ input: ListDetectMitigationActionsExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDetectMitigationActionsExecutionsResponse {
+    public func listDetectMitigationActionsExecutions(_ input: ListDetectMitigationActionsExecutionsRequest, logger: Logger = .current) async throws -> ListDetectMitigationActionsExecutionsResponse {
         try await self.client.execute(
             operation: "ListDetectMitigationActionsExecutions", 
             path: "/detect/mitigationactions/executions", 
@@ -5763,7 +5763,7 @@ public struct IoT: AWSService {
         taskId: String? = nil,
         thingName: String? = nil,
         violationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDetectMitigationActionsExecutionsResponse {
         let input = ListDetectMitigationActionsExecutionsRequest(
             endTime: endTime, 
@@ -5780,7 +5780,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   List of Device Defender ML Detect mitigation actions tasks.  Requires permission to access the ListDetectMitigationActionsTasks action.
     @Sendable
     @inlinable
-    public func listDetectMitigationActionsTasks(_ input: ListDetectMitigationActionsTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDetectMitigationActionsTasksResponse {
+    public func listDetectMitigationActionsTasks(_ input: ListDetectMitigationActionsTasksRequest, logger: Logger = .current) async throws -> ListDetectMitigationActionsTasksResponse {
         try await self.client.execute(
             operation: "ListDetectMitigationActionsTasks", 
             path: "/detect/mitigationactions/tasks", 
@@ -5804,7 +5804,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDetectMitigationActionsTasksResponse {
         let input = ListDetectMitigationActionsTasksRequest(
             endTime: endTime, 
@@ -5818,7 +5818,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  List the set of dimensions that are defined for your Amazon Web Services accounts. Requires permission to access the ListDimensions action.
     @Sendable
     @inlinable
-    public func listDimensions(_ input: ListDimensionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDimensionsResponse {
+    public func listDimensions(_ input: ListDimensionsRequest, logger: Logger = .current) async throws -> ListDimensionsResponse {
         try await self.client.execute(
             operation: "ListDimensions", 
             path: "/dimensions", 
@@ -5838,7 +5838,7 @@ public struct IoT: AWSService {
     public func listDimensions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDimensionsResponse {
         let input = ListDimensionsRequest(
             maxResults: maxResults, 
@@ -5850,7 +5850,7 @@ public struct IoT: AWSService {
     /// Gets a list of domain configurations for the user. This list is sorted alphabetically by domain configuration name. Requires permission to access the ListDomainConfigurations action.
     @Sendable
     @inlinable
-    public func listDomainConfigurations(_ input: ListDomainConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainConfigurationsResponse {
+    public func listDomainConfigurations(_ input: ListDomainConfigurationsRequest, logger: Logger = .current) async throws -> ListDomainConfigurationsResponse {
         try await self.client.execute(
             operation: "ListDomainConfigurations", 
             path: "/domainConfigurations", 
@@ -5872,7 +5872,7 @@ public struct IoT: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         serviceType: ServiceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainConfigurationsResponse {
         let input = ListDomainConfigurationsRequest(
             marker: marker, 
@@ -5885,7 +5885,7 @@ public struct IoT: AWSService {
     /// Lists all your fleet metrics.  Requires permission to access the ListFleetMetrics action.
     @Sendable
     @inlinable
-    public func listFleetMetrics(_ input: ListFleetMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFleetMetricsResponse {
+    public func listFleetMetrics(_ input: ListFleetMetricsRequest, logger: Logger = .current) async throws -> ListFleetMetricsResponse {
         try await self.client.execute(
             operation: "ListFleetMetrics", 
             path: "/fleet-metrics", 
@@ -5905,7 +5905,7 @@ public struct IoT: AWSService {
     public func listFleetMetrics(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFleetMetricsResponse {
         let input = ListFleetMetricsRequest(
             maxResults: maxResults, 
@@ -5917,7 +5917,7 @@ public struct IoT: AWSService {
     /// Lists the search indices. Requires permission to access the ListIndices action.
     @Sendable
     @inlinable
-    public func listIndices(_ input: ListIndicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndicesResponse {
+    public func listIndices(_ input: ListIndicesRequest, logger: Logger = .current) async throws -> ListIndicesResponse {
         try await self.client.execute(
             operation: "ListIndices", 
             path: "/indices", 
@@ -5937,7 +5937,7 @@ public struct IoT: AWSService {
     public func listIndices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndicesResponse {
         let input = ListIndicesRequest(
             maxResults: maxResults, 
@@ -5949,7 +5949,7 @@ public struct IoT: AWSService {
     /// Lists the job executions for a job. Requires permission to access the ListJobExecutionsForJob action.
     @Sendable
     @inlinable
-    public func listJobExecutionsForJob(_ input: ListJobExecutionsForJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobExecutionsForJobResponse {
+    public func listJobExecutionsForJob(_ input: ListJobExecutionsForJobRequest, logger: Logger = .current) async throws -> ListJobExecutionsForJobResponse {
         try await self.client.execute(
             operation: "ListJobExecutionsForJob", 
             path: "/jobs/{jobId}/things", 
@@ -5973,7 +5973,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: JobExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobExecutionsForJobResponse {
         let input = ListJobExecutionsForJobRequest(
             jobId: jobId, 
@@ -5987,7 +5987,7 @@ public struct IoT: AWSService {
     /// Lists the job executions for the specified thing. Requires permission to access the ListJobExecutionsForThing action.
     @Sendable
     @inlinable
-    public func listJobExecutionsForThing(_ input: ListJobExecutionsForThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobExecutionsForThingResponse {
+    public func listJobExecutionsForThing(_ input: ListJobExecutionsForThingRequest, logger: Logger = .current) async throws -> ListJobExecutionsForThingResponse {
         try await self.client.execute(
             operation: "ListJobExecutionsForThing", 
             path: "/things/{thingName}/jobs", 
@@ -6015,7 +6015,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         status: JobExecutionStatus? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobExecutionsForThingResponse {
         let input = ListJobExecutionsForThingRequest(
             jobId: jobId, 
@@ -6031,7 +6031,7 @@ public struct IoT: AWSService {
     /// Returns a list of job templates. Requires permission to access the ListJobTemplates action.
     @Sendable
     @inlinable
-    public func listJobTemplates(_ input: ListJobTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobTemplatesResponse {
+    public func listJobTemplates(_ input: ListJobTemplatesRequest, logger: Logger = .current) async throws -> ListJobTemplatesResponse {
         try await self.client.execute(
             operation: "ListJobTemplates", 
             path: "/job-templates", 
@@ -6051,7 +6051,7 @@ public struct IoT: AWSService {
     public func listJobTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobTemplatesResponse {
         let input = ListJobTemplatesRequest(
             maxResults: maxResults, 
@@ -6063,7 +6063,7 @@ public struct IoT: AWSService {
     /// Lists jobs. Requires permission to access the ListJobs action.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/jobs", 
@@ -6093,7 +6093,7 @@ public struct IoT: AWSService {
         targetSelection: TargetSelection? = nil,
         thingGroupId: String? = nil,
         thingGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -6110,7 +6110,7 @@ public struct IoT: AWSService {
     /// Returns a list of managed job templates.
     @Sendable
     @inlinable
-    public func listManagedJobTemplates(_ input: ListManagedJobTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedJobTemplatesResponse {
+    public func listManagedJobTemplates(_ input: ListManagedJobTemplatesRequest, logger: Logger = .current) async throws -> ListManagedJobTemplatesResponse {
         try await self.client.execute(
             operation: "ListManagedJobTemplates", 
             path: "/managed-job-templates", 
@@ -6132,7 +6132,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedJobTemplatesResponse {
         let input = ListManagedJobTemplatesRequest(
             maxResults: maxResults, 
@@ -6145,7 +6145,7 @@ public struct IoT: AWSService {
     /// Lists the values reported for an IoT Device Defender metric (device-side metric, cloud-side metric, or custom metric)  by the given thing during the specified time period.
     @Sendable
     @inlinable
-    public func listMetricValues(_ input: ListMetricValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetricValuesResponse {
+    public func listMetricValues(_ input: ListMetricValuesRequest, logger: Logger = .current) async throws -> ListMetricValuesResponse {
         try await self.client.execute(
             operation: "ListMetricValues", 
             path: "/metric-values", 
@@ -6177,7 +6177,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         startTime: Date,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetricValuesResponse {
         let input = ListMetricValuesRequest(
             dimensionName: dimensionName, 
@@ -6195,7 +6195,7 @@ public struct IoT: AWSService {
     /// Gets a list of all mitigation actions that match the specified filter criteria. Requires permission to access the ListMitigationActions action.
     @Sendable
     @inlinable
-    public func listMitigationActions(_ input: ListMitigationActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMitigationActionsResponse {
+    public func listMitigationActions(_ input: ListMitigationActionsRequest, logger: Logger = .current) async throws -> ListMitigationActionsResponse {
         try await self.client.execute(
             operation: "ListMitigationActions", 
             path: "/mitigationactions/actions", 
@@ -6217,7 +6217,7 @@ public struct IoT: AWSService {
         actionType: MitigationActionType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMitigationActionsResponse {
         let input = ListMitigationActionsRequest(
             actionType: actionType, 
@@ -6230,7 +6230,7 @@ public struct IoT: AWSService {
     /// Lists OTA updates. Requires permission to access the ListOTAUpdates action.
     @Sendable
     @inlinable
-    public func listOTAUpdates(_ input: ListOTAUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOTAUpdatesResponse {
+    public func listOTAUpdates(_ input: ListOTAUpdatesRequest, logger: Logger = .current) async throws -> ListOTAUpdatesResponse {
         try await self.client.execute(
             operation: "ListOTAUpdates", 
             path: "/otaUpdates", 
@@ -6252,7 +6252,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         otaUpdateStatus: OTAUpdateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOTAUpdatesResponse {
         let input = ListOTAUpdatesRequest(
             maxResults: maxResults, 
@@ -6265,7 +6265,7 @@ public struct IoT: AWSService {
     /// Lists certificates that are being transferred but not yet accepted. Requires permission to access the ListOutgoingCertificates action.
     @Sendable
     @inlinable
-    public func listOutgoingCertificates(_ input: ListOutgoingCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOutgoingCertificatesResponse {
+    public func listOutgoingCertificates(_ input: ListOutgoingCertificatesRequest, logger: Logger = .current) async throws -> ListOutgoingCertificatesResponse {
         try await self.client.execute(
             operation: "ListOutgoingCertificates", 
             path: "/certificates-out-going", 
@@ -6287,7 +6287,7 @@ public struct IoT: AWSService {
         ascendingOrder: Bool? = nil,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOutgoingCertificatesResponse {
         let input = ListOutgoingCertificatesRequest(
             ascendingOrder: ascendingOrder, 
@@ -6300,7 +6300,7 @@ public struct IoT: AWSService {
     /// Lists the software package versions associated to the account. Requires permission to access the ListPackageVersions action.
     @Sendable
     @inlinable
-    public func listPackageVersions(_ input: ListPackageVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackageVersionsResponse {
+    public func listPackageVersions(_ input: ListPackageVersionsRequest, logger: Logger = .current) async throws -> ListPackageVersionsResponse {
         try await self.client.execute(
             operation: "ListPackageVersions", 
             path: "/packages/{packageName}/versions", 
@@ -6324,7 +6324,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         packageName: String,
         status: PackageVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackageVersionsResponse {
         let input = ListPackageVersionsRequest(
             maxResults: maxResults, 
@@ -6338,7 +6338,7 @@ public struct IoT: AWSService {
     /// Lists the software packages associated to the account. Requires permission to access the ListPackages action.
     @Sendable
     @inlinable
-    public func listPackages(_ input: ListPackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackagesResponse {
+    public func listPackages(_ input: ListPackagesRequest, logger: Logger = .current) async throws -> ListPackagesResponse {
         try await self.client.execute(
             operation: "ListPackages", 
             path: "/packages", 
@@ -6358,7 +6358,7 @@ public struct IoT: AWSService {
     public func listPackages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackagesResponse {
         let input = ListPackagesRequest(
             maxResults: maxResults, 
@@ -6370,7 +6370,7 @@ public struct IoT: AWSService {
     /// Lists your policies. Requires permission to access the ListPolicies action.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesResponse {
+    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = .current) async throws -> ListPoliciesResponse {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/policies", 
@@ -6392,7 +6392,7 @@ public struct IoT: AWSService {
         ascendingOrder: Bool? = nil,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesResponse {
         let input = ListPoliciesRequest(
             ascendingOrder: ascendingOrder, 
@@ -6405,7 +6405,7 @@ public struct IoT: AWSService {
     /// Lists the principals associated with the specified policy.  Note: This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use ListTargetsForPolicy instead. Requires permission to access the ListPolicyPrincipals action.
     @Sendable
     @inlinable
-    public func listPolicyPrincipals(_ input: ListPolicyPrincipalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyPrincipalsResponse {
+    public func listPolicyPrincipals(_ input: ListPolicyPrincipalsRequest, logger: Logger = .current) async throws -> ListPolicyPrincipalsResponse {
         try await self.client.execute(
             operation: "ListPolicyPrincipals", 
             path: "/policy-principals", 
@@ -6429,7 +6429,7 @@ public struct IoT: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyPrincipalsResponse {
         let input = ListPolicyPrincipalsRequest(
             ascendingOrder: ascendingOrder, 
@@ -6443,7 +6443,7 @@ public struct IoT: AWSService {
     /// Lists the versions of the specified policy and identifies the default version. Requires permission to access the ListPolicyVersions action.
     @Sendable
     @inlinable
-    public func listPolicyVersions(_ input: ListPolicyVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyVersionsResponse {
+    public func listPolicyVersions(_ input: ListPolicyVersionsRequest, logger: Logger = .current) async throws -> ListPolicyVersionsResponse {
         try await self.client.execute(
             operation: "ListPolicyVersions", 
             path: "/policies/{policyName}/version", 
@@ -6461,7 +6461,7 @@ public struct IoT: AWSService {
     @inlinable
     public func listPolicyVersions(
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyVersionsResponse {
         let input = ListPolicyVersionsRequest(
             policyName: policyName
@@ -6472,7 +6472,7 @@ public struct IoT: AWSService {
     /// Lists the policies attached to the specified principal. If you use an Cognito identity, the ID must be in AmazonCognito Identity format.  Note: This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use ListAttachedPolicies instead. Requires permission to access the ListPrincipalPolicies action.
     @Sendable
     @inlinable
-    public func listPrincipalPolicies(_ input: ListPrincipalPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrincipalPoliciesResponse {
+    public func listPrincipalPolicies(_ input: ListPrincipalPoliciesRequest, logger: Logger = .current) async throws -> ListPrincipalPoliciesResponse {
         try await self.client.execute(
             operation: "ListPrincipalPolicies", 
             path: "/principal-policies", 
@@ -6496,7 +6496,7 @@ public struct IoT: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         principal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrincipalPoliciesResponse {
         let input = ListPrincipalPoliciesRequest(
             ascendingOrder: ascendingOrder, 
@@ -6512,7 +6512,7 @@ public struct IoT: AWSService {
     /// 			identities.  Requires permission to access the ListPrincipalThings action.
     @Sendable
     @inlinable
-    public func listPrincipalThings(_ input: ListPrincipalThingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrincipalThingsResponse {
+    public func listPrincipalThings(_ input: ListPrincipalThingsRequest, logger: Logger = .current) async throws -> ListPrincipalThingsResponse {
         try await self.client.execute(
             operation: "ListPrincipalThings", 
             path: "/principals/things", 
@@ -6536,7 +6536,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         principal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrincipalThingsResponse {
         let input = ListPrincipalThingsRequest(
             maxResults: maxResults, 
@@ -6550,7 +6550,7 @@ public struct IoT: AWSService {
     /// 			certificate or an Amazon Cognito ID. Requires permission to access the ListPrincipalThings action.
     @Sendable
     @inlinable
-    public func listPrincipalThingsV2(_ input: ListPrincipalThingsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrincipalThingsV2Response {
+    public func listPrincipalThingsV2(_ input: ListPrincipalThingsV2Request, logger: Logger = .current) async throws -> ListPrincipalThingsV2Response {
         try await self.client.execute(
             operation: "ListPrincipalThingsV2", 
             path: "/principals/things-v2", 
@@ -6575,7 +6575,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         principal: String,
         thingPrincipalType: ThingPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrincipalThingsV2Response {
         let input = ListPrincipalThingsV2Request(
             maxResults: maxResults, 
@@ -6589,7 +6589,7 @@ public struct IoT: AWSService {
     /// A list of provisioning template versions. Requires permission to access the ListProvisioningTemplateVersions action.
     @Sendable
     @inlinable
-    public func listProvisioningTemplateVersions(_ input: ListProvisioningTemplateVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisioningTemplateVersionsResponse {
+    public func listProvisioningTemplateVersions(_ input: ListProvisioningTemplateVersionsRequest, logger: Logger = .current) async throws -> ListProvisioningTemplateVersionsResponse {
         try await self.client.execute(
             operation: "ListProvisioningTemplateVersions", 
             path: "/provisioning-templates/{templateName}/versions", 
@@ -6611,7 +6611,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisioningTemplateVersionsResponse {
         let input = ListProvisioningTemplateVersionsRequest(
             maxResults: maxResults, 
@@ -6624,7 +6624,7 @@ public struct IoT: AWSService {
     /// Lists the provisioning templates in your Amazon Web Services account. Requires permission to access the ListProvisioningTemplates action.
     @Sendable
     @inlinable
-    public func listProvisioningTemplates(_ input: ListProvisioningTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisioningTemplatesResponse {
+    public func listProvisioningTemplates(_ input: ListProvisioningTemplatesRequest, logger: Logger = .current) async throws -> ListProvisioningTemplatesResponse {
         try await self.client.execute(
             operation: "ListProvisioningTemplates", 
             path: "/provisioning-templates", 
@@ -6644,7 +6644,7 @@ public struct IoT: AWSService {
     public func listProvisioningTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisioningTemplatesResponse {
         let input = ListProvisioningTemplatesRequest(
             maxResults: maxResults, 
@@ -6656,7 +6656,7 @@ public struct IoT: AWSService {
     /// The related resources of an Audit finding.  The following resources can be returned from calling this API:   DEVICE_CERTIFICATE   CA_CERTIFICATE   IOT_POLICY   COGNITO_IDENTITY_POOL   CLIENT_ID   ACCOUNT_SETTINGS   ROLE_ALIAS   IAM_ROLE   ISSUER_CERTIFICATE    This API is similar to DescribeAuditFinding's RelatedResources     but provides pagination and is not limited to 10 resources.  When calling DescribeAuditFinding for the intermediate CA revoked for  active device certificates check, RelatedResources will not be populated. You must use this API, ListRelatedResourcesForAuditFinding, to list the certificates.
     @Sendable
     @inlinable
-    public func listRelatedResourcesForAuditFinding(_ input: ListRelatedResourcesForAuditFindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRelatedResourcesForAuditFindingResponse {
+    public func listRelatedResourcesForAuditFinding(_ input: ListRelatedResourcesForAuditFindingRequest, logger: Logger = .current) async throws -> ListRelatedResourcesForAuditFindingResponse {
         try await self.client.execute(
             operation: "ListRelatedResourcesForAuditFinding", 
             path: "/audit/relatedResources", 
@@ -6678,7 +6678,7 @@ public struct IoT: AWSService {
         findingId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRelatedResourcesForAuditFindingResponse {
         let input = ListRelatedResourcesForAuditFindingRequest(
             findingId: findingId, 
@@ -6691,7 +6691,7 @@ public struct IoT: AWSService {
     /// Lists the role aliases registered in your account. Requires permission to access the ListRoleAliases action.
     @Sendable
     @inlinable
-    public func listRoleAliases(_ input: ListRoleAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoleAliasesResponse {
+    public func listRoleAliases(_ input: ListRoleAliasesRequest, logger: Logger = .current) async throws -> ListRoleAliasesResponse {
         try await self.client.execute(
             operation: "ListRoleAliases", 
             path: "/role-aliases", 
@@ -6713,7 +6713,7 @@ public struct IoT: AWSService {
         ascendingOrder: Bool? = nil,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoleAliasesResponse {
         let input = ListRoleAliasesRequest(
             ascendingOrder: ascendingOrder, 
@@ -6726,7 +6726,7 @@ public struct IoT: AWSService {
     /// The validation results for all software bill of materials (SBOM) attached to a specific software package version. Requires permission to access the ListSbomValidationResults action.
     @Sendable
     @inlinable
-    public func listSbomValidationResults(_ input: ListSbomValidationResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSbomValidationResultsResponse {
+    public func listSbomValidationResults(_ input: ListSbomValidationResultsRequest, logger: Logger = .current) async throws -> ListSbomValidationResultsResponse {
         try await self.client.execute(
             operation: "ListSbomValidationResults", 
             path: "/packages/{packageName}/versions/{versionName}/sbom-validation-results", 
@@ -6752,7 +6752,7 @@ public struct IoT: AWSService {
         packageName: String,
         validationResult: SbomValidationResult? = nil,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSbomValidationResultsResponse {
         let input = ListSbomValidationResultsRequest(
             maxResults: maxResults, 
@@ -6767,7 +6767,7 @@ public struct IoT: AWSService {
     /// Lists all of your scheduled audits. Requires permission to access the ListScheduledAudits action.
     @Sendable
     @inlinable
-    public func listScheduledAudits(_ input: ListScheduledAuditsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduledAuditsResponse {
+    public func listScheduledAudits(_ input: ListScheduledAuditsRequest, logger: Logger = .current) async throws -> ListScheduledAuditsResponse {
         try await self.client.execute(
             operation: "ListScheduledAudits", 
             path: "/audit/scheduledaudits", 
@@ -6787,7 +6787,7 @@ public struct IoT: AWSService {
     public func listScheduledAudits(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduledAuditsResponse {
         let input = ListScheduledAuditsRequest(
             maxResults: maxResults, 
@@ -6799,7 +6799,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Lists the Device Defender security profiles you've created. You can filter security profiles by dimension or custom metric. Requires permission to access the ListSecurityProfiles action.   dimensionName and metricName cannot be used in the same request.
     @Sendable
     @inlinable
-    public func listSecurityProfiles(_ input: ListSecurityProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfilesResponse {
+    public func listSecurityProfiles(_ input: ListSecurityProfilesRequest, logger: Logger = .current) async throws -> ListSecurityProfilesResponse {
         try await self.client.execute(
             operation: "ListSecurityProfiles", 
             path: "/security-profiles", 
@@ -6823,7 +6823,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         metricName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfilesResponse {
         let input = ListSecurityProfilesRequest(
             dimensionName: dimensionName, 
@@ -6837,7 +6837,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Lists the Device Defender security profiles attached to a target (thing group). Requires permission to access the ListSecurityProfilesForTarget action.
     @Sendable
     @inlinable
-    public func listSecurityProfilesForTarget(_ input: ListSecurityProfilesForTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityProfilesForTargetResponse {
+    public func listSecurityProfilesForTarget(_ input: ListSecurityProfilesForTargetRequest, logger: Logger = .current) async throws -> ListSecurityProfilesForTargetResponse {
         try await self.client.execute(
             operation: "ListSecurityProfilesForTarget", 
             path: "/security-profiles-for-target", 
@@ -6861,7 +6861,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         recursive: Bool? = nil,
         securityProfileTargetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityProfilesForTargetResponse {
         let input = ListSecurityProfilesForTargetRequest(
             maxResults: maxResults, 
@@ -6875,7 +6875,7 @@ public struct IoT: AWSService {
     /// Lists all of the streams in your Amazon Web Services account. Requires permission to access the ListStreams action.
     @Sendable
     @inlinable
-    public func listStreams(_ input: ListStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamsResponse {
+    public func listStreams(_ input: ListStreamsRequest, logger: Logger = .current) async throws -> ListStreamsResponse {
         try await self.client.execute(
             operation: "ListStreams", 
             path: "/streams", 
@@ -6897,7 +6897,7 @@ public struct IoT: AWSService {
         ascendingOrder: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamsResponse {
         let input = ListStreamsRequest(
             ascendingOrder: ascendingOrder, 
@@ -6910,7 +6910,7 @@ public struct IoT: AWSService {
     /// Lists the tags (metadata) you have assigned to the resource. Requires permission to access the ListTagsForResource action.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -6930,7 +6930,7 @@ public struct IoT: AWSService {
     public func listTagsForResource(
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             nextToken: nextToken, 
@@ -6942,7 +6942,7 @@ public struct IoT: AWSService {
     /// List targets for the specified policy. Requires permission to access the ListTargetsForPolicy action.
     @Sendable
     @inlinable
-    public func listTargetsForPolicy(_ input: ListTargetsForPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetsForPolicyResponse {
+    public func listTargetsForPolicy(_ input: ListTargetsForPolicyRequest, logger: Logger = .current) async throws -> ListTargetsForPolicyResponse {
         try await self.client.execute(
             operation: "ListTargetsForPolicy", 
             path: "/policy-targets/{policyName}", 
@@ -6964,7 +6964,7 @@ public struct IoT: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetsForPolicyResponse {
         let input = ListTargetsForPolicyRequest(
             marker: marker, 
@@ -6977,7 +6977,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Lists the targets (thing groups) associated with a given Device Defender security profile. Requires permission to access the ListTargetsForSecurityProfile action.
     @Sendable
     @inlinable
-    public func listTargetsForSecurityProfile(_ input: ListTargetsForSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetsForSecurityProfileResponse {
+    public func listTargetsForSecurityProfile(_ input: ListTargetsForSecurityProfileRequest, logger: Logger = .current) async throws -> ListTargetsForSecurityProfileResponse {
         try await self.client.execute(
             operation: "ListTargetsForSecurityProfile", 
             path: "/security-profiles/{securityProfileName}/targets", 
@@ -6999,7 +6999,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         securityProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetsForSecurityProfileResponse {
         let input = ListTargetsForSecurityProfileRequest(
             maxResults: maxResults, 
@@ -7012,7 +7012,7 @@ public struct IoT: AWSService {
     /// List the thing groups in your account. Requires permission to access the ListThingGroups action.
     @Sendable
     @inlinable
-    public func listThingGroups(_ input: ListThingGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingGroupsResponse {
+    public func listThingGroups(_ input: ListThingGroupsRequest, logger: Logger = .current) async throws -> ListThingGroupsResponse {
         try await self.client.execute(
             operation: "ListThingGroups", 
             path: "/thing-groups", 
@@ -7038,7 +7038,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         parentGroup: String? = nil,
         recursive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingGroupsResponse {
         let input = ListThingGroupsRequest(
             maxResults: maxResults, 
@@ -7053,7 +7053,7 @@ public struct IoT: AWSService {
     /// List the thing groups to which the specified thing belongs. Requires permission to access the ListThingGroupsForThing action.
     @Sendable
     @inlinable
-    public func listThingGroupsForThing(_ input: ListThingGroupsForThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingGroupsForThingResponse {
+    public func listThingGroupsForThing(_ input: ListThingGroupsForThingRequest, logger: Logger = .current) async throws -> ListThingGroupsForThingResponse {
         try await self.client.execute(
             operation: "ListThingGroupsForThing", 
             path: "/things/{thingName}/thing-groups", 
@@ -7075,7 +7075,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingGroupsForThingResponse {
         let input = ListThingGroupsForThingRequest(
             maxResults: maxResults, 
@@ -7090,7 +7090,7 @@ public struct IoT: AWSService {
     /// 			identities. Requires permission to access the ListThingPrincipals action.
     @Sendable
     @inlinable
-    public func listThingPrincipals(_ input: ListThingPrincipalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingPrincipalsResponse {
+    public func listThingPrincipals(_ input: ListThingPrincipalsRequest, logger: Logger = .current) async throws -> ListThingPrincipalsResponse {
         try await self.client.execute(
             operation: "ListThingPrincipals", 
             path: "/things/{thingName}/principals", 
@@ -7114,7 +7114,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingPrincipalsResponse {
         let input = ListThingPrincipalsRequest(
             maxResults: maxResults, 
@@ -7128,7 +7128,7 @@ public struct IoT: AWSService {
     /// 			certificate or an Amazon Cognito ID. Requires permission to access the ListThingPrincipals action.
     @Sendable
     @inlinable
-    public func listThingPrincipalsV2(_ input: ListThingPrincipalsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingPrincipalsV2Response {
+    public func listThingPrincipalsV2(_ input: ListThingPrincipalsV2Request, logger: Logger = .current) async throws -> ListThingPrincipalsV2Response {
         try await self.client.execute(
             operation: "ListThingPrincipalsV2", 
             path: "/things/{thingName}/principals-v2", 
@@ -7153,7 +7153,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         thingName: String,
         thingPrincipalType: ThingPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingPrincipalsV2Response {
         let input = ListThingPrincipalsV2Request(
             maxResults: maxResults, 
@@ -7167,7 +7167,7 @@ public struct IoT: AWSService {
     /// Information about the thing registration tasks.
     @Sendable
     @inlinable
-    public func listThingRegistrationTaskReports(_ input: ListThingRegistrationTaskReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingRegistrationTaskReportsResponse {
+    public func listThingRegistrationTaskReports(_ input: ListThingRegistrationTaskReportsRequest, logger: Logger = .current) async throws -> ListThingRegistrationTaskReportsResponse {
         try await self.client.execute(
             operation: "ListThingRegistrationTaskReports", 
             path: "/thing-registration-tasks/{taskId}/reports", 
@@ -7191,7 +7191,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         reportType: ReportType,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingRegistrationTaskReportsResponse {
         let input = ListThingRegistrationTaskReportsRequest(
             maxResults: maxResults, 
@@ -7205,7 +7205,7 @@ public struct IoT: AWSService {
     /// List bulk thing provisioning tasks. Requires permission to access the ListThingRegistrationTasks action.
     @Sendable
     @inlinable
-    public func listThingRegistrationTasks(_ input: ListThingRegistrationTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingRegistrationTasksResponse {
+    public func listThingRegistrationTasks(_ input: ListThingRegistrationTasksRequest, logger: Logger = .current) async throws -> ListThingRegistrationTasksResponse {
         try await self.client.execute(
             operation: "ListThingRegistrationTasks", 
             path: "/thing-registration-tasks", 
@@ -7227,7 +7227,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: Status? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingRegistrationTasksResponse {
         let input = ListThingRegistrationTasksRequest(
             maxResults: maxResults, 
@@ -7240,7 +7240,7 @@ public struct IoT: AWSService {
     /// Lists the existing thing types. Requires permission to access the ListThingTypes action.
     @Sendable
     @inlinable
-    public func listThingTypes(_ input: ListThingTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingTypesResponse {
+    public func listThingTypes(_ input: ListThingTypesRequest, logger: Logger = .current) async throws -> ListThingTypesResponse {
         try await self.client.execute(
             operation: "ListThingTypes", 
             path: "/thing-types", 
@@ -7262,7 +7262,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         thingTypeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingTypesResponse {
         let input = ListThingTypesRequest(
             maxResults: maxResults, 
@@ -7279,7 +7279,7 @@ public struct IoT: AWSService {
     /// 				Guide. Requires permission to access the ListThings action.  You will not be charged for calling this API if an Access denied error is returned. You will also not be charged if no attributes or pagination token was provided in request and no pagination token and no results were returned.
     @Sendable
     @inlinable
-    public func listThings(_ input: ListThingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingsResponse {
+    public func listThings(_ input: ListThingsRequest, logger: Logger = .current) async throws -> ListThingsResponse {
         try await self.client.execute(
             operation: "ListThings", 
             path: "/things", 
@@ -7311,7 +7311,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         thingTypeName: String? = nil,
         usePrefixAttributeValue: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingsResponse {
         let input = ListThingsRequest(
             attributeName: attributeName, 
@@ -7327,7 +7327,7 @@ public struct IoT: AWSService {
     /// Lists the things you have added to the given billing group. Requires permission to access the ListThingsInBillingGroup action.
     @Sendable
     @inlinable
-    public func listThingsInBillingGroup(_ input: ListThingsInBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingsInBillingGroupResponse {
+    public func listThingsInBillingGroup(_ input: ListThingsInBillingGroupRequest, logger: Logger = .current) async throws -> ListThingsInBillingGroupResponse {
         try await self.client.execute(
             operation: "ListThingsInBillingGroup", 
             path: "/billing-groups/{billingGroupName}/things", 
@@ -7349,7 +7349,7 @@ public struct IoT: AWSService {
         billingGroupName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingsInBillingGroupResponse {
         let input = ListThingsInBillingGroupRequest(
             billingGroupName: billingGroupName, 
@@ -7362,7 +7362,7 @@ public struct IoT: AWSService {
     /// Lists the things in the specified group. Requires permission to access the ListThingsInThingGroup action.
     @Sendable
     @inlinable
-    public func listThingsInThingGroup(_ input: ListThingsInThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThingsInThingGroupResponse {
+    public func listThingsInThingGroup(_ input: ListThingsInThingGroupRequest, logger: Logger = .current) async throws -> ListThingsInThingGroupResponse {
         try await self.client.execute(
             operation: "ListThingsInThingGroup", 
             path: "/thing-groups/{thingGroupName}/things", 
@@ -7386,7 +7386,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         recursive: Bool? = nil,
         thingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThingsInThingGroupResponse {
         let input = ListThingsInThingGroupRequest(
             maxResults: maxResults, 
@@ -7400,7 +7400,7 @@ public struct IoT: AWSService {
     /// Lists all the topic rule destinations in your Amazon Web Services account. Requires permission to access the ListTopicRuleDestinations action.
     @Sendable
     @inlinable
-    public func listTopicRuleDestinations(_ input: ListTopicRuleDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicRuleDestinationsResponse {
+    public func listTopicRuleDestinations(_ input: ListTopicRuleDestinationsRequest, logger: Logger = .current) async throws -> ListTopicRuleDestinationsResponse {
         try await self.client.execute(
             operation: "ListTopicRuleDestinations", 
             path: "/destinations", 
@@ -7420,7 +7420,7 @@ public struct IoT: AWSService {
     public func listTopicRuleDestinations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicRuleDestinationsResponse {
         let input = ListTopicRuleDestinationsRequest(
             maxResults: maxResults, 
@@ -7432,7 +7432,7 @@ public struct IoT: AWSService {
     /// Lists the rules for the specific topic. Requires permission to access the ListTopicRules action.
     @Sendable
     @inlinable
-    public func listTopicRules(_ input: ListTopicRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicRulesResponse {
+    public func listTopicRules(_ input: ListTopicRulesRequest, logger: Logger = .current) async throws -> ListTopicRulesResponse {
         try await self.client.execute(
             operation: "ListTopicRules", 
             path: "/rules", 
@@ -7456,7 +7456,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         ruleDisabled: Bool? = nil,
         topic: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicRulesResponse {
         let input = ListTopicRulesRequest(
             maxResults: maxResults, 
@@ -7470,7 +7470,7 @@ public struct IoT: AWSService {
     /// Lists logging levels. Requires permission to access the ListV2LoggingLevels action.
     @Sendable
     @inlinable
-    public func listV2LoggingLevels(_ input: ListV2LoggingLevelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListV2LoggingLevelsResponse {
+    public func listV2LoggingLevels(_ input: ListV2LoggingLevelsRequest, logger: Logger = .current) async throws -> ListV2LoggingLevelsResponse {
         try await self.client.execute(
             operation: "ListV2LoggingLevels", 
             path: "/v2LoggingLevel", 
@@ -7492,7 +7492,7 @@ public struct IoT: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         targetType: LogTargetType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListV2LoggingLevelsResponse {
         let input = ListV2LoggingLevelsRequest(
             maxResults: maxResults, 
@@ -7505,7 +7505,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Lists the Device Defender security profile violations discovered during the given time period.  You can use filters to limit the results to those alerts issued for a particular security profile,  behavior, or thing (device). Requires permission to access the ListViolationEvents action.
     @Sendable
     @inlinable
-    public func listViolationEvents(_ input: ListViolationEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListViolationEventsResponse {
+    public func listViolationEvents(_ input: ListViolationEventsRequest, logger: Logger = .current) async throws -> ListViolationEventsResponse {
         try await self.client.execute(
             operation: "ListViolationEvents", 
             path: "/violation-events", 
@@ -7539,7 +7539,7 @@ public struct IoT: AWSService {
         startTime: Date,
         thingName: String? = nil,
         verificationState: VerificationState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListViolationEventsResponse {
         let input = ListViolationEventsRequest(
             behaviorCriteriaType: behaviorCriteriaType, 
@@ -7558,7 +7558,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Set a verification state and provide a description of that verification state on a violation (detect alarm).
     @Sendable
     @inlinable
-    public func putVerificationStateOnViolation(_ input: PutVerificationStateOnViolationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVerificationStateOnViolationResponse {
+    public func putVerificationStateOnViolation(_ input: PutVerificationStateOnViolationRequest, logger: Logger = .current) async throws -> PutVerificationStateOnViolationResponse {
         try await self.client.execute(
             operation: "PutVerificationStateOnViolation", 
             path: "/violations/verification-state/{violationId}", 
@@ -7580,7 +7580,7 @@ public struct IoT: AWSService {
         verificationState: VerificationState,
         verificationStateDescription: String? = nil,
         violationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVerificationStateOnViolationResponse {
         let input = PutVerificationStateOnViolationRequest(
             verificationState: verificationState, 
@@ -7593,7 +7593,7 @@ public struct IoT: AWSService {
     /// Registers a CA certificate with Amazon Web Services IoT Core. There is no limit to the number of CA certificates you can register in your Amazon Web Services account. You can register up to 10 CA certificates with the same CA subject field per Amazon Web Services account. Requires permission to access the RegisterCACertificate action.
     @Sendable
     @inlinable
-    public func registerCACertificate(_ input: RegisterCACertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterCACertificateResponse {
+    public func registerCACertificate(_ input: RegisterCACertificateRequest, logger: Logger = .current) async throws -> RegisterCACertificateResponse {
         try await self.client.execute(
             operation: "RegisterCACertificate", 
             path: "/cacertificate", 
@@ -7623,7 +7623,7 @@ public struct IoT: AWSService {
         setAsActive: Bool? = nil,
         tags: [Tag]? = nil,
         verificationCertificate: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterCACertificateResponse {
         let input = RegisterCACertificateRequest(
             allowAutoRegistration: allowAutoRegistration, 
@@ -7640,7 +7640,7 @@ public struct IoT: AWSService {
     /// Registers a device certificate with IoT in the same certificate mode as the signing CA. If you have more than one CA certificate that has the same subject field, you must specify the CA certificate that was used to sign the device certificate being registered. Requires permission to access the RegisterCertificate action.
     @Sendable
     @inlinable
-    public func registerCertificate(_ input: RegisterCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterCertificateResponse {
+    public func registerCertificate(_ input: RegisterCertificateRequest, logger: Logger = .current) async throws -> RegisterCertificateResponse {
         try await self.client.execute(
             operation: "RegisterCertificate", 
             path: "/certificate/register", 
@@ -7662,7 +7662,7 @@ public struct IoT: AWSService {
         caCertificatePem: String? = nil,
         certificatePem: String,
         status: CertificateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterCertificateResponse {
         let input = RegisterCertificateRequest(
             caCertificatePem: caCertificatePem, 
@@ -7675,7 +7675,7 @@ public struct IoT: AWSService {
     /// Register a certificate that does not have a certificate authority (CA).  For supported certificates, consult  Certificate signing algorithms supported by IoT.
     @Sendable
     @inlinable
-    public func registerCertificateWithoutCA(_ input: RegisterCertificateWithoutCARequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterCertificateWithoutCAResponse {
+    public func registerCertificateWithoutCA(_ input: RegisterCertificateWithoutCARequest, logger: Logger = .current) async throws -> RegisterCertificateWithoutCAResponse {
         try await self.client.execute(
             operation: "RegisterCertificateWithoutCA", 
             path: "/certificate/register-no-ca", 
@@ -7695,7 +7695,7 @@ public struct IoT: AWSService {
     public func registerCertificateWithoutCA(
         certificatePem: String,
         status: CertificateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterCertificateWithoutCAResponse {
         let input = RegisterCertificateWithoutCARequest(
             certificatePem: certificatePem, 
@@ -7707,7 +7707,7 @@ public struct IoT: AWSService {
     /// Provisions a thing in the device registry. RegisterThing calls other IoT control plane APIs. These calls might exceed your account level  IoT Throttling Limits and cause throttle errors. Please contact Amazon Web Services Customer Support to raise your throttling limits if necessary. Requires permission to access the RegisterThing action.
     @Sendable
     @inlinable
-    public func registerThing(_ input: RegisterThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterThingResponse {
+    public func registerThing(_ input: RegisterThingRequest, logger: Logger = .current) async throws -> RegisterThingResponse {
         try await self.client.execute(
             operation: "RegisterThing", 
             path: "/things", 
@@ -7727,7 +7727,7 @@ public struct IoT: AWSService {
     public func registerThing(
         parameters: [String: String]? = nil,
         templateBody: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterThingResponse {
         let input = RegisterThingRequest(
             parameters: parameters, 
@@ -7739,7 +7739,7 @@ public struct IoT: AWSService {
     /// Rejects a pending certificate transfer. After IoT rejects a certificate transfer, the certificate status changes from PENDING_TRANSFER to INACTIVE. To check for pending certificate transfers, call ListCertificates to enumerate your certificates. This operation can only be called by the transfer destination. After it is called, the certificate will be returned to the source's account in the INACTIVE state. Requires permission to access the RejectCertificateTransfer action.
     @Sendable
     @inlinable
-    public func rejectCertificateTransfer(_ input: RejectCertificateTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func rejectCertificateTransfer(_ input: RejectCertificateTransferRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RejectCertificateTransfer", 
             path: "/reject-certificate-transfer/{certificateId}", 
@@ -7759,7 +7759,7 @@ public struct IoT: AWSService {
     public func rejectCertificateTransfer(
         certificateId: String,
         rejectReason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RejectCertificateTransferRequest(
             certificateId: certificateId, 
@@ -7771,7 +7771,7 @@ public struct IoT: AWSService {
     /// Removes the given thing from the billing group. Requires permission to access the RemoveThingFromBillingGroup action.  This call is asynchronous. It might take several seconds for the detachment to propagate.
     @Sendable
     @inlinable
-    public func removeThingFromBillingGroup(_ input: RemoveThingFromBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveThingFromBillingGroupResponse {
+    public func removeThingFromBillingGroup(_ input: RemoveThingFromBillingGroupRequest, logger: Logger = .current) async throws -> RemoveThingFromBillingGroupResponse {
         try await self.client.execute(
             operation: "RemoveThingFromBillingGroup", 
             path: "/billing-groups/removeThingFromBillingGroup", 
@@ -7795,7 +7795,7 @@ public struct IoT: AWSService {
         billingGroupName: String? = nil,
         thingArn: String? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveThingFromBillingGroupResponse {
         let input = RemoveThingFromBillingGroupRequest(
             billingGroupArn: billingGroupArn, 
@@ -7813,7 +7813,7 @@ public struct IoT: AWSService {
     /// 		 Requires permission to access the RemoveThingFromThingGroup action.
     @Sendable
     @inlinable
-    public func removeThingFromThingGroup(_ input: RemoveThingFromThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveThingFromThingGroupResponse {
+    public func removeThingFromThingGroup(_ input: RemoveThingFromThingGroupRequest, logger: Logger = .current) async throws -> RemoveThingFromThingGroupResponse {
         try await self.client.execute(
             operation: "RemoveThingFromThingGroup", 
             path: "/thing-groups/removeThingFromThingGroup", 
@@ -7841,7 +7841,7 @@ public struct IoT: AWSService {
         thingGroupArn: String? = nil,
         thingGroupName: String? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveThingFromThingGroupResponse {
         let input = RemoveThingFromThingGroupRequest(
             thingArn: thingArn, 
@@ -7855,7 +7855,7 @@ public struct IoT: AWSService {
     /// Replaces the rule. You must specify all parameters for the new rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule. Requires permission to access the ReplaceTopicRule action.
     @Sendable
     @inlinable
-    public func replaceTopicRule(_ input: ReplaceTopicRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func replaceTopicRule(_ input: ReplaceTopicRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ReplaceTopicRule", 
             path: "/rules/{ruleName}", 
@@ -7875,7 +7875,7 @@ public struct IoT: AWSService {
     public func replaceTopicRule(
         ruleName: String,
         topicRulePayload: TopicRulePayload,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ReplaceTopicRuleRequest(
             ruleName: ruleName, 
@@ -7887,7 +7887,7 @@ public struct IoT: AWSService {
     /// Searches the specified index. If a device has never connected to IoT Core or was disconnected for more than 1 hour before fleet indexing's thingConnectivityIndexingMode was enabled, the connectivity object for this device in the response will have the connected field set to false with no additional session details. Requires permission to access the SearchIndex action.
     @Sendable
     @inlinable
-    public func searchIndex(_ input: SearchIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchIndexResponse {
+    public func searchIndex(_ input: SearchIndexRequest, logger: Logger = .current) async throws -> SearchIndexResponse {
         try await self.client.execute(
             operation: "SearchIndex", 
             path: "/indices/search", 
@@ -7913,7 +7913,7 @@ public struct IoT: AWSService {
         nextToken: String? = nil,
         queryString: String,
         queryVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchIndexResponse {
         let input = SearchIndexRequest(
             indexName: indexName, 
@@ -7928,7 +7928,7 @@ public struct IoT: AWSService {
     /// Sets the default authorizer. This will be used if a websocket connection is made without specifying an authorizer. Requires permission to access the SetDefaultAuthorizer action.
     @Sendable
     @inlinable
-    public func setDefaultAuthorizer(_ input: SetDefaultAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetDefaultAuthorizerResponse {
+    public func setDefaultAuthorizer(_ input: SetDefaultAuthorizerRequest, logger: Logger = .current) async throws -> SetDefaultAuthorizerResponse {
         try await self.client.execute(
             operation: "SetDefaultAuthorizer", 
             path: "/default-authorizer", 
@@ -7946,7 +7946,7 @@ public struct IoT: AWSService {
     @inlinable
     public func setDefaultAuthorizer(
         authorizerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetDefaultAuthorizerResponse {
         let input = SetDefaultAuthorizerRequest(
             authorizerName: authorizerName
@@ -7957,7 +7957,7 @@ public struct IoT: AWSService {
     /// Sets the specified version of the specified policy as the policy's default (operative) version. This action affects all certificates to which the policy is attached. To list the principals the policy is attached to, use the ListPrincipalPolicies action. Requires permission to access the SetDefaultPolicyVersion action.
     @Sendable
     @inlinable
-    public func setDefaultPolicyVersion(_ input: SetDefaultPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setDefaultPolicyVersion(_ input: SetDefaultPolicyVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetDefaultPolicyVersion", 
             path: "/policies/{policyName}/version/{policyVersionId}", 
@@ -7977,7 +7977,7 @@ public struct IoT: AWSService {
     public func setDefaultPolicyVersion(
         policyName: String,
         policyVersionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetDefaultPolicyVersionRequest(
             policyName: policyName, 
@@ -7989,7 +7989,7 @@ public struct IoT: AWSService {
     /// Sets the logging options. NOTE: use of this command is not recommended. Use SetV2LoggingOptions instead. Requires permission to access the SetLoggingOptions action.
     @Sendable
     @inlinable
-    public func setLoggingOptions(_ input: SetLoggingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setLoggingOptions(_ input: SetLoggingOptionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetLoggingOptions", 
             path: "/loggingOptions", 
@@ -8007,7 +8007,7 @@ public struct IoT: AWSService {
     @inlinable
     public func setLoggingOptions(
         loggingOptionsPayload: LoggingOptionsPayload,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetLoggingOptionsRequest(
             loggingOptionsPayload: loggingOptionsPayload
@@ -8018,7 +8018,7 @@ public struct IoT: AWSService {
     /// Sets the logging level. Requires permission to access the SetV2LoggingLevel action.
     @Sendable
     @inlinable
-    public func setV2LoggingLevel(_ input: SetV2LoggingLevelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setV2LoggingLevel(_ input: SetV2LoggingLevelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetV2LoggingLevel", 
             path: "/v2LoggingLevel", 
@@ -8038,7 +8038,7 @@ public struct IoT: AWSService {
     public func setV2LoggingLevel(
         logLevel: LogLevel,
         logTarget: LogTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetV2LoggingLevelRequest(
             logLevel: logLevel, 
@@ -8050,7 +8050,7 @@ public struct IoT: AWSService {
     /// Sets the logging options for the V2 logging service. Requires permission to access the SetV2LoggingOptions action.
     @Sendable
     @inlinable
-    public func setV2LoggingOptions(_ input: SetV2LoggingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setV2LoggingOptions(_ input: SetV2LoggingOptionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetV2LoggingOptions", 
             path: "/v2LoggingOptions", 
@@ -8074,7 +8074,7 @@ public struct IoT: AWSService {
         disableAllLogs: Bool? = nil,
         eventConfigurations: [LogEventConfiguration]? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetV2LoggingOptionsRequest(
             defaultLogLevel: defaultLogLevel, 
@@ -8088,7 +8088,7 @@ public struct IoT: AWSService {
     /// Starts a task that applies a set of mitigation actions to the specified target. Requires permission to access the StartAuditMitigationActionsTask action.
     @Sendable
     @inlinable
-    public func startAuditMitigationActionsTask(_ input: StartAuditMitigationActionsTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAuditMitigationActionsTaskResponse {
+    public func startAuditMitigationActionsTask(_ input: StartAuditMitigationActionsTaskRequest, logger: Logger = .current) async throws -> StartAuditMitigationActionsTaskResponse {
         try await self.client.execute(
             operation: "StartAuditMitigationActionsTask", 
             path: "/audit/mitigationactions/tasks/{taskId}", 
@@ -8112,7 +8112,7 @@ public struct IoT: AWSService {
         clientRequestToken: String = StartAuditMitigationActionsTaskRequest.idempotencyToken(),
         target: AuditMitigationActionsTaskTarget,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAuditMitigationActionsTaskResponse {
         let input = StartAuditMitigationActionsTaskRequest(
             auditCheckToActionsMapping: auditCheckToActionsMapping, 
@@ -8126,7 +8126,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.   Starts a Device Defender ML Detect mitigation actions task.  Requires permission to access the StartDetectMitigationActionsTask action.
     @Sendable
     @inlinable
-    public func startDetectMitigationActionsTask(_ input: StartDetectMitigationActionsTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDetectMitigationActionsTaskResponse {
+    public func startDetectMitigationActionsTask(_ input: StartDetectMitigationActionsTaskRequest, logger: Logger = .current) async throws -> StartDetectMitigationActionsTaskResponse {
         try await self.client.execute(
             operation: "StartDetectMitigationActionsTask", 
             path: "/detect/mitigationactions/tasks/{taskId}", 
@@ -8156,7 +8156,7 @@ public struct IoT: AWSService {
         target: DetectMitigationActionsTaskTarget,
         taskId: String,
         violationEventOccurrenceRange: ViolationEventOccurrenceRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDetectMitigationActionsTaskResponse {
         let input = StartDetectMitigationActionsTaskRequest(
             actions: actions, 
@@ -8173,7 +8173,7 @@ public struct IoT: AWSService {
     /// Starts an on-demand Device Defender audit. Requires permission to access the StartOnDemandAuditTask action.
     @Sendable
     @inlinable
-    public func startOnDemandAuditTask(_ input: StartOnDemandAuditTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOnDemandAuditTaskResponse {
+    public func startOnDemandAuditTask(_ input: StartOnDemandAuditTaskRequest, logger: Logger = .current) async throws -> StartOnDemandAuditTaskResponse {
         try await self.client.execute(
             operation: "StartOnDemandAuditTask", 
             path: "/audit/tasks", 
@@ -8191,7 +8191,7 @@ public struct IoT: AWSService {
     @inlinable
     public func startOnDemandAuditTask(
         targetCheckNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOnDemandAuditTaskResponse {
         let input = StartOnDemandAuditTaskRequest(
             targetCheckNames: targetCheckNames
@@ -8202,7 +8202,7 @@ public struct IoT: AWSService {
     /// Creates a bulk thing provisioning task. Requires permission to access the StartThingRegistrationTask action.
     @Sendable
     @inlinable
-    public func startThingRegistrationTask(_ input: StartThingRegistrationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartThingRegistrationTaskResponse {
+    public func startThingRegistrationTask(_ input: StartThingRegistrationTaskRequest, logger: Logger = .current) async throws -> StartThingRegistrationTaskResponse {
         try await self.client.execute(
             operation: "StartThingRegistrationTask", 
             path: "/thing-registration-tasks", 
@@ -8226,7 +8226,7 @@ public struct IoT: AWSService {
         inputFileKey: String,
         roleArn: String,
         templateBody: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartThingRegistrationTaskResponse {
         let input = StartThingRegistrationTaskRequest(
             inputFileBucket: inputFileBucket, 
@@ -8240,7 +8240,7 @@ public struct IoT: AWSService {
     /// Cancels a bulk thing provisioning task. Requires permission to access the StopThingRegistrationTask action.
     @Sendable
     @inlinable
-    public func stopThingRegistrationTask(_ input: StopThingRegistrationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopThingRegistrationTaskResponse {
+    public func stopThingRegistrationTask(_ input: StopThingRegistrationTaskRequest, logger: Logger = .current) async throws -> StopThingRegistrationTaskResponse {
         try await self.client.execute(
             operation: "StopThingRegistrationTask", 
             path: "/thing-registration-tasks/{taskId}/cancel", 
@@ -8258,7 +8258,7 @@ public struct IoT: AWSService {
     @inlinable
     public func stopThingRegistrationTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopThingRegistrationTaskResponse {
         let input = StopThingRegistrationTaskRequest(
             taskId: taskId
@@ -8270,7 +8270,7 @@ public struct IoT: AWSService {
     /// 			used to manage a resource. Requires permission to access the TagResource action.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags", 
@@ -8291,7 +8291,7 @@ public struct IoT: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -8303,7 +8303,7 @@ public struct IoT: AWSService {
     /// Tests if a specified principal is authorized to perform an IoT action on a specified resource. Use this to test and debug the authorization behavior of devices that connect to the IoT device gateway. Requires permission to access the TestAuthorization action.
     @Sendable
     @inlinable
-    public func testAuthorization(_ input: TestAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestAuthorizationResponse {
+    public func testAuthorization(_ input: TestAuthorizationRequest, logger: Logger = .current) async throws -> TestAuthorizationResponse {
         try await self.client.execute(
             operation: "TestAuthorization", 
             path: "/test-authorization", 
@@ -8331,7 +8331,7 @@ public struct IoT: AWSService {
         policyNamesToAdd: [String]? = nil,
         policyNamesToSkip: [String]? = nil,
         principal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestAuthorizationResponse {
         let input = TestAuthorizationRequest(
             authInfos: authInfos, 
@@ -8347,7 +8347,7 @@ public struct IoT: AWSService {
     /// Tests a custom authorization behavior by invoking a specified custom authorizer. Use this to test and debug the custom authorization behavior of devices that connect to the IoT device gateway. Requires permission to access the TestInvokeAuthorizer action.
     @Sendable
     @inlinable
-    public func testInvokeAuthorizer(_ input: TestInvokeAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestInvokeAuthorizerResponse {
+    public func testInvokeAuthorizer(_ input: TestInvokeAuthorizerRequest, logger: Logger = .current) async throws -> TestInvokeAuthorizerResponse {
         try await self.client.execute(
             operation: "TestInvokeAuthorizer", 
             path: "/authorizer/{authorizerName}/test", 
@@ -8375,7 +8375,7 @@ public struct IoT: AWSService {
         tlsContext: TlsContext? = nil,
         token: String? = nil,
         tokenSignature: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestInvokeAuthorizerResponse {
         let input = TestInvokeAuthorizerRequest(
             authorizerName: authorizerName, 
@@ -8391,7 +8391,7 @@ public struct IoT: AWSService {
     /// Transfers the specified certificate to the specified Amazon Web Services account. Requires permission to access the TransferCertificate action. You can cancel the transfer until it is accepted by the recipient. No notification is sent to the transfer destination's account. The caller is responsible for notifying the transfer target. The certificate being transferred must not be in the ACTIVE state. You can use the UpdateCertificate action to deactivate it. The certificate must not have any policies attached to it. You can use the DetachPolicy action to detach them.  Customer managed key behavior: When you use a customer managed key to encrypt your data and then transfer the certificate to a customer in a different account using the TransferCertificate operation, the certificates will no longer be encrypted by their  customer managed key configuration. During the transfer process, certificates are encrypted using Amazon Web Services IoT Core owned keys. While a certificate is in the PENDING_TRANSFER state, it's always protected by Amazon Web Services IoT Core owned keys, regardless of the customer managed key configuration of either the source or destination account.  Once the transfer is completed through AcceptCertificateTransfer, RejectCertificateTransfer, or CancelCertificateTransfer, the certificate will be protected by the customer managed key configuration of the account that owns the certificate after the transfer operation:   If the transfer is accepted: The certificate is encrypted by the target account's customer managed key configuration.   If the transfer is rejected or cancelled: The certificate is protected by the source account's customer managed key configuration.
     @Sendable
     @inlinable
-    public func transferCertificate(_ input: TransferCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TransferCertificateResponse {
+    public func transferCertificate(_ input: TransferCertificateRequest, logger: Logger = .current) async throws -> TransferCertificateResponse {
         try await self.client.execute(
             operation: "TransferCertificate", 
             path: "/transfer-certificate/{certificateId}", 
@@ -8413,7 +8413,7 @@ public struct IoT: AWSService {
         certificateId: String,
         targetAwsAccount: String,
         transferMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TransferCertificateResponse {
         let input = TransferCertificateRequest(
             certificateId: certificateId, 
@@ -8426,7 +8426,7 @@ public struct IoT: AWSService {
     /// Removes the given tags (metadata) from the resource. Requires permission to access the UntagResource action.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untag", 
@@ -8446,7 +8446,7 @@ public struct IoT: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -8458,7 +8458,7 @@ public struct IoT: AWSService {
     /// Configures or reconfigures the Device Defender audit settings for this account. Settings include how audit notifications are sent and which audit checks are enabled or disabled. Requires permission to access the UpdateAccountAuditConfiguration action.
     @Sendable
     @inlinable
-    public func updateAccountAuditConfiguration(_ input: UpdateAccountAuditConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountAuditConfigurationResponse {
+    public func updateAccountAuditConfiguration(_ input: UpdateAccountAuditConfigurationRequest, logger: Logger = .current) async throws -> UpdateAccountAuditConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAccountAuditConfiguration", 
             path: "/audit/configuration", 
@@ -8480,7 +8480,7 @@ public struct IoT: AWSService {
         auditCheckConfigurations: [String: AuditCheckConfiguration]? = nil,
         auditNotificationTargetConfigurations: [AuditNotificationType: AuditNotificationTarget]? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountAuditConfigurationResponse {
         let input = UpdateAccountAuditConfigurationRequest(
             auditCheckConfigurations: auditCheckConfigurations, 
@@ -8493,7 +8493,7 @@ public struct IoT: AWSService {
     ///  Updates a Device Defender audit suppression.
     @Sendable
     @inlinable
-    public func updateAuditSuppression(_ input: UpdateAuditSuppressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAuditSuppressionResponse {
+    public func updateAuditSuppression(_ input: UpdateAuditSuppressionRequest, logger: Logger = .current) async throws -> UpdateAuditSuppressionResponse {
         try await self.client.execute(
             operation: "UpdateAuditSuppression", 
             path: "/audit/suppressions/update", 
@@ -8519,7 +8519,7 @@ public struct IoT: AWSService {
         expirationDate: Date? = nil,
         resourceIdentifier: ResourceIdentifier,
         suppressIndefinitely: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAuditSuppressionResponse {
         let input = UpdateAuditSuppressionRequest(
             checkName: checkName, 
@@ -8534,7 +8534,7 @@ public struct IoT: AWSService {
     /// Updates an authorizer. Requires permission to access the UpdateAuthorizer action.
     @Sendable
     @inlinable
-    public func updateAuthorizer(_ input: UpdateAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAuthorizerResponse {
+    public func updateAuthorizer(_ input: UpdateAuthorizerRequest, logger: Logger = .current) async throws -> UpdateAuthorizerResponse {
         try await self.client.execute(
             operation: "UpdateAuthorizer", 
             path: "/authorizer/{authorizerName}", 
@@ -8562,7 +8562,7 @@ public struct IoT: AWSService {
         status: AuthorizerStatus? = nil,
         tokenKeyName: String? = nil,
         tokenSigningPublicKeys: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAuthorizerResponse {
         let input = UpdateAuthorizerRequest(
             authorizerFunctionArn: authorizerFunctionArn, 
@@ -8578,7 +8578,7 @@ public struct IoT: AWSService {
     /// Updates information about the billing group. Requires permission to access the UpdateBillingGroup action.
     @Sendable
     @inlinable
-    public func updateBillingGroup(_ input: UpdateBillingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillingGroupResponse {
+    public func updateBillingGroup(_ input: UpdateBillingGroupRequest, logger: Logger = .current) async throws -> UpdateBillingGroupResponse {
         try await self.client.execute(
             operation: "UpdateBillingGroup", 
             path: "/billing-groups/{billingGroupName}", 
@@ -8600,7 +8600,7 @@ public struct IoT: AWSService {
         billingGroupName: String,
         billingGroupProperties: BillingGroupProperties,
         expectedVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillingGroupResponse {
         let input = UpdateBillingGroupRequest(
             billingGroupName: billingGroupName, 
@@ -8613,7 +8613,7 @@ public struct IoT: AWSService {
     /// Updates a registered CA certificate. Requires permission to access the UpdateCACertificate action.
     @Sendable
     @inlinable
-    public func updateCACertificate(_ input: UpdateCACertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCACertificate(_ input: UpdateCACertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCACertificate", 
             path: "/cacertificate/{certificateId}", 
@@ -8639,7 +8639,7 @@ public struct IoT: AWSService {
         newStatus: CACertificateStatus? = nil,
         registrationConfig: RegistrationConfig? = nil,
         removeAutoRegistration: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCACertificateRequest(
             certificateId: certificateId, 
@@ -8654,7 +8654,7 @@ public struct IoT: AWSService {
     /// Updates the status of the specified certificate. This operation is idempotent. Requires permission to access the UpdateCertificate action. Certificates must be in the ACTIVE state to authenticate devices that use a certificate to connect to IoT. Within a few minutes of updating a certificate from the ACTIVE state to any other state, IoT disconnects all devices that used that certificate to connect. Devices cannot use a certificate that is not in the ACTIVE state to reconnect.
     @Sendable
     @inlinable
-    public func updateCertificate(_ input: UpdateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCertificate(_ input: UpdateCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCertificate", 
             path: "/certificates/{certificateId}", 
@@ -8674,7 +8674,7 @@ public struct IoT: AWSService {
     public func updateCertificate(
         certificateId: String,
         newStatus: CertificateStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCertificateRequest(
             certificateId: certificateId, 
@@ -8686,7 +8686,7 @@ public struct IoT: AWSService {
     /// Updates a certificate provider. Requires permission to access the UpdateCertificateProvider action.
     @Sendable
     @inlinable
-    public func updateCertificateProvider(_ input: UpdateCertificateProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCertificateProviderResponse {
+    public func updateCertificateProvider(_ input: UpdateCertificateProviderRequest, logger: Logger = .current) async throws -> UpdateCertificateProviderResponse {
         try await self.client.execute(
             operation: "UpdateCertificateProvider", 
             path: "/certificate-providers/{certificateProviderName}", 
@@ -8708,7 +8708,7 @@ public struct IoT: AWSService {
         accountDefaultForOperations: [CertificateProviderOperation]? = nil,
         certificateProviderName: String,
         lambdaFunctionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCertificateProviderResponse {
         let input = UpdateCertificateProviderRequest(
             accountDefaultForOperations: accountDefaultForOperations, 
@@ -8721,7 +8721,7 @@ public struct IoT: AWSService {
     /// Update information about a command or mark a command for deprecation.
     @Sendable
     @inlinable
-    public func updateCommand(_ input: UpdateCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCommandResponse {
+    public func updateCommand(_ input: UpdateCommandRequest, logger: Logger = .current) async throws -> UpdateCommandResponse {
         try await self.client.execute(
             operation: "UpdateCommand", 
             path: "/commands/{commandId}", 
@@ -8745,7 +8745,7 @@ public struct IoT: AWSService {
         deprecated: Bool? = nil,
         description: String? = nil,
         displayName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCommandResponse {
         let input = UpdateCommandRequest(
             commandId: commandId, 
@@ -8759,7 +8759,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Updates a Device Defender detect custom metric.  Requires permission to access the UpdateCustomMetric action.
     @Sendable
     @inlinable
-    public func updateCustomMetric(_ input: UpdateCustomMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomMetricResponse {
+    public func updateCustomMetric(_ input: UpdateCustomMetricRequest, logger: Logger = .current) async throws -> UpdateCustomMetricResponse {
         try await self.client.execute(
             operation: "UpdateCustomMetric", 
             path: "/custom-metric/{metricName}", 
@@ -8779,7 +8779,7 @@ public struct IoT: AWSService {
     public func updateCustomMetric(
         displayName: String,
         metricName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomMetricResponse {
         let input = UpdateCustomMetricRequest(
             displayName: displayName, 
@@ -8791,7 +8791,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Updates the definition for a dimension. You cannot change the type of a dimension after it is created (you can delete it and recreate it). Requires permission to access the UpdateDimension action.
     @Sendable
     @inlinable
-    public func updateDimension(_ input: UpdateDimensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDimensionResponse {
+    public func updateDimension(_ input: UpdateDimensionRequest, logger: Logger = .current) async throws -> UpdateDimensionResponse {
         try await self.client.execute(
             operation: "UpdateDimension", 
             path: "/dimensions/{name}", 
@@ -8811,7 +8811,7 @@ public struct IoT: AWSService {
     public func updateDimension(
         name: String,
         stringValues: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDimensionResponse {
         let input = UpdateDimensionRequest(
             name: name, 
@@ -8823,7 +8823,7 @@ public struct IoT: AWSService {
     /// Updates values stored in the domain configuration. Domain configurations for default endpoints can't be updated. Requires permission to access the UpdateDomainConfiguration action.
     @Sendable
     @inlinable
-    public func updateDomainConfiguration(_ input: UpdateDomainConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainConfigurationResponse {
+    public func updateDomainConfiguration(_ input: UpdateDomainConfigurationRequest, logger: Logger = .current) async throws -> UpdateDomainConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateDomainConfiguration", 
             path: "/domainConfigurations/{domainConfigurationName}", 
@@ -8857,7 +8857,7 @@ public struct IoT: AWSService {
         removeAuthorizerConfig: Bool? = nil,
         serverCertificateConfig: ServerCertificateConfig? = nil,
         tlsConfig: TlsConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainConfigurationResponse {
         let input = UpdateDomainConfigurationRequest(
             applicationProtocol: applicationProtocol, 
@@ -8876,7 +8876,7 @@ public struct IoT: AWSService {
     /// Updates a dynamic thing group. Requires permission to access the UpdateDynamicThingGroup action.
     @Sendable
     @inlinable
-    public func updateDynamicThingGroup(_ input: UpdateDynamicThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDynamicThingGroupResponse {
+    public func updateDynamicThingGroup(_ input: UpdateDynamicThingGroupRequest, logger: Logger = .current) async throws -> UpdateDynamicThingGroupResponse {
         try await self.client.execute(
             operation: "UpdateDynamicThingGroup", 
             path: "/dynamic-thing-groups/{thingGroupName}", 
@@ -8904,7 +8904,7 @@ public struct IoT: AWSService {
         queryVersion: String? = nil,
         thingGroupName: String,
         thingGroupProperties: ThingGroupProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDynamicThingGroupResponse {
         let input = UpdateDynamicThingGroupRequest(
             expectedVersion: expectedVersion, 
@@ -8920,7 +8920,7 @@ public struct IoT: AWSService {
     /// Updates the encryption configuration. By default, Amazon Web Services IoT Core encrypts your data at rest using Amazon Web Services owned keys. Amazon Web Services IoT Core also supports symmetric customer managed keys from Key Management Service (KMS). With customer managed keys, you create, own, and manage the KMS keys in your Amazon Web Services account.  Before using this API, you must set up permissions for Amazon Web Services IoT Core to access KMS. For more information, see Data encryption at rest in the Amazon Web Services IoT Core Developer Guide.
     @Sendable
     @inlinable
-    public func updateEncryptionConfiguration(_ input: UpdateEncryptionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEncryptionConfigurationResponse {
+    public func updateEncryptionConfiguration(_ input: UpdateEncryptionConfigurationRequest, logger: Logger = .current) async throws -> UpdateEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateEncryptionConfiguration", 
             path: "/encryption-configuration", 
@@ -8942,7 +8942,7 @@ public struct IoT: AWSService {
         encryptionType: EncryptionType,
         kmsAccessRoleArn: String? = nil,
         kmsKeyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEncryptionConfigurationResponse {
         let input = UpdateEncryptionConfigurationRequest(
             encryptionType: encryptionType, 
@@ -8955,7 +8955,7 @@ public struct IoT: AWSService {
     /// Updates the event configurations. Requires permission to access the UpdateEventConfigurations action.
     @Sendable
     @inlinable
-    public func updateEventConfigurations(_ input: UpdateEventConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventConfigurationsResponse {
+    public func updateEventConfigurations(_ input: UpdateEventConfigurationsRequest, logger: Logger = .current) async throws -> UpdateEventConfigurationsResponse {
         try await self.client.execute(
             operation: "UpdateEventConfigurations", 
             path: "/event-configurations", 
@@ -8973,7 +8973,7 @@ public struct IoT: AWSService {
     @inlinable
     public func updateEventConfigurations(
         eventConfigurations: [EventType: Configuration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventConfigurationsResponse {
         let input = UpdateEventConfigurationsRequest(
             eventConfigurations: eventConfigurations
@@ -8984,7 +8984,7 @@ public struct IoT: AWSService {
     /// Updates the data for a fleet metric. Requires permission to access the UpdateFleetMetric action.
     @Sendable
     @inlinable
-    public func updateFleetMetric(_ input: UpdateFleetMetricRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateFleetMetric(_ input: UpdateFleetMetricRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateFleetMetric", 
             path: "/fleet-metric/{metricName}", 
@@ -9020,7 +9020,7 @@ public struct IoT: AWSService {
         queryString: String? = nil,
         queryVersion: String? = nil,
         unit: FleetMetricUnit? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateFleetMetricRequest(
             aggregationField: aggregationField, 
@@ -9040,7 +9040,7 @@ public struct IoT: AWSService {
     /// Updates the search configuration. Requires permission to access the UpdateIndexingConfiguration action.
     @Sendable
     @inlinable
-    public func updateIndexingConfiguration(_ input: UpdateIndexingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexingConfigurationResponse {
+    public func updateIndexingConfiguration(_ input: UpdateIndexingConfigurationRequest, logger: Logger = .current) async throws -> UpdateIndexingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateIndexingConfiguration", 
             path: "/indexing/config", 
@@ -9060,7 +9060,7 @@ public struct IoT: AWSService {
     public func updateIndexingConfiguration(
         thingGroupIndexingConfiguration: ThingGroupIndexingConfiguration? = nil,
         thingIndexingConfiguration: ThingIndexingConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIndexingConfigurationResponse {
         let input = UpdateIndexingConfigurationRequest(
             thingGroupIndexingConfiguration: thingGroupIndexingConfiguration, 
@@ -9072,7 +9072,7 @@ public struct IoT: AWSService {
     /// Updates supported fields of the specified job. Requires permission to access the UpdateJob action.
     @Sendable
     @inlinable
-    public func updateJob(_ input: UpdateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateJob(_ input: UpdateJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateJob", 
             path: "/jobs/{jobId}", 
@@ -9104,7 +9104,7 @@ public struct IoT: AWSService {
         namespaceId: String? = nil,
         presignedUrlConfig: PresignedUrlConfig? = nil,
         timeoutConfig: TimeoutConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateJobRequest(
             abortConfig: abortConfig, 
@@ -9122,7 +9122,7 @@ public struct IoT: AWSService {
     /// Updates the definition for the specified mitigation action. Requires permission to access the UpdateMitigationAction action.
     @Sendable
     @inlinable
-    public func updateMitigationAction(_ input: UpdateMitigationActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMitigationActionResponse {
+    public func updateMitigationAction(_ input: UpdateMitigationActionRequest, logger: Logger = .current) async throws -> UpdateMitigationActionResponse {
         try await self.client.execute(
             operation: "UpdateMitigationAction", 
             path: "/mitigationactions/actions/{actionName}", 
@@ -9144,7 +9144,7 @@ public struct IoT: AWSService {
         actionName: String,
         actionParams: MitigationActionParams? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMitigationActionResponse {
         let input = UpdateMitigationActionRequest(
             actionName: actionName, 
@@ -9157,7 +9157,7 @@ public struct IoT: AWSService {
     /// Updates the supported fields for a specific software package. Requires permission to access the UpdatePackage and GetIndexingConfiguration actions.
     @Sendable
     @inlinable
-    public func updatePackage(_ input: UpdatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageResponse {
+    public func updatePackage(_ input: UpdatePackageRequest, logger: Logger = .current) async throws -> UpdatePackageResponse {
         try await self.client.execute(
             operation: "UpdatePackage", 
             path: "/packages/{packageName}", 
@@ -9183,7 +9183,7 @@ public struct IoT: AWSService {
         description: String? = nil,
         packageName: String,
         unsetDefaultVersion: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageResponse {
         let input = UpdatePackageRequest(
             clientToken: clientToken, 
@@ -9198,7 +9198,7 @@ public struct IoT: AWSService {
     /// Updates the software package configuration. Requires permission to access the UpdatePackageConfiguration and iam:PassRole actions.
     @Sendable
     @inlinable
-    public func updatePackageConfiguration(_ input: UpdatePackageConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageConfigurationResponse {
+    public func updatePackageConfiguration(_ input: UpdatePackageConfigurationRequest, logger: Logger = .current) async throws -> UpdatePackageConfigurationResponse {
         try await self.client.execute(
             operation: "UpdatePackageConfiguration", 
             path: "/package-configuration", 
@@ -9218,7 +9218,7 @@ public struct IoT: AWSService {
     public func updatePackageConfiguration(
         clientToken: String? = UpdatePackageConfigurationRequest.idempotencyToken(),
         versionUpdateByJobsConfig: VersionUpdateByJobsConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageConfigurationResponse {
         let input = UpdatePackageConfigurationRequest(
             clientToken: clientToken, 
@@ -9230,7 +9230,7 @@ public struct IoT: AWSService {
     /// Updates the supported fields for a specific package version. Requires permission to access the UpdatePackageVersion and GetIndexingConfiguration actions.
     @Sendable
     @inlinable
-    public func updatePackageVersion(_ input: UpdatePackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageVersionResponse {
+    public func updatePackageVersion(_ input: UpdatePackageVersionRequest, logger: Logger = .current) async throws -> UpdatePackageVersionResponse {
         try await self.client.execute(
             operation: "UpdatePackageVersion", 
             path: "/packages/{packageName}/versions/{versionName}", 
@@ -9262,7 +9262,7 @@ public struct IoT: AWSService {
         packageName: String,
         recipe: String? = nil,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageVersionResponse {
         let input = UpdatePackageVersionRequest(
             action: action, 
@@ -9280,7 +9280,7 @@ public struct IoT: AWSService {
     /// Updates a provisioning template. Requires permission to access the UpdateProvisioningTemplate action.
     @Sendable
     @inlinable
-    public func updateProvisioningTemplate(_ input: UpdateProvisioningTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProvisioningTemplateResponse {
+    public func updateProvisioningTemplate(_ input: UpdateProvisioningTemplateRequest, logger: Logger = .current) async throws -> UpdateProvisioningTemplateResponse {
         try await self.client.execute(
             operation: "UpdateProvisioningTemplate", 
             path: "/provisioning-templates/{templateName}", 
@@ -9310,7 +9310,7 @@ public struct IoT: AWSService {
         provisioningRoleArn: String? = nil,
         removePreProvisioningHook: Bool? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProvisioningTemplateResponse {
         let input = UpdateProvisioningTemplateRequest(
             defaultVersionId: defaultVersionId, 
@@ -9327,7 +9327,7 @@ public struct IoT: AWSService {
     /// Updates a role alias. Requires permission to access the UpdateRoleAlias action.  The value of  credentialDurationSeconds must be less than or equal to the maximum session duration of the IAM role that the role alias references. For more information, see  Modifying a role maximum session duration (Amazon Web Services API) from the Amazon Web Services Identity and Access Management User Guide.
     @Sendable
     @inlinable
-    public func updateRoleAlias(_ input: UpdateRoleAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoleAliasResponse {
+    public func updateRoleAlias(_ input: UpdateRoleAliasRequest, logger: Logger = .current) async throws -> UpdateRoleAliasResponse {
         try await self.client.execute(
             operation: "UpdateRoleAlias", 
             path: "/role-aliases/{roleAlias}", 
@@ -9349,7 +9349,7 @@ public struct IoT: AWSService {
         credentialDurationSeconds: Int? = nil,
         roleAlias: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRoleAliasResponse {
         let input = UpdateRoleAliasRequest(
             credentialDurationSeconds: credentialDurationSeconds, 
@@ -9362,7 +9362,7 @@ public struct IoT: AWSService {
     /// Updates a scheduled audit, including which checks are performed and how often the audit takes place. Requires permission to access the UpdateScheduledAudit action.
     @Sendable
     @inlinable
-    public func updateScheduledAudit(_ input: UpdateScheduledAuditRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduledAuditResponse {
+    public func updateScheduledAudit(_ input: UpdateScheduledAuditRequest, logger: Logger = .current) async throws -> UpdateScheduledAuditResponse {
         try await self.client.execute(
             operation: "UpdateScheduledAudit", 
             path: "/audit/scheduledaudits/{scheduledAuditName}", 
@@ -9388,7 +9388,7 @@ public struct IoT: AWSService {
         frequency: AuditFrequency? = nil,
         scheduledAuditName: String,
         targetCheckNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduledAuditResponse {
         let input = UpdateScheduledAuditRequest(
             dayOfMonth: dayOfMonth, 
@@ -9403,7 +9403,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Updates a Device Defender security profile. Requires permission to access the UpdateSecurityProfile action.
     @Sendable
     @inlinable
-    public func updateSecurityProfile(_ input: UpdateSecurityProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityProfileResponse {
+    public func updateSecurityProfile(_ input: UpdateSecurityProfileRequest, logger: Logger = .current) async throws -> UpdateSecurityProfileResponse {
         try await self.client.execute(
             operation: "UpdateSecurityProfile", 
             path: "/security-profiles/{securityProfileName}", 
@@ -9441,7 +9441,7 @@ public struct IoT: AWSService {
         metricsExportConfig: MetricsExportConfig? = nil,
         securityProfileDescription: String? = nil,
         securityProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityProfileResponse {
         let input = UpdateSecurityProfileRequest(
             additionalMetricsToRetainV2: additionalMetricsToRetainV2, 
@@ -9462,7 +9462,7 @@ public struct IoT: AWSService {
     /// Updates an existing stream. The stream version will be incremented by one. Requires permission to access the UpdateStream action.
     @Sendable
     @inlinable
-    public func updateStream(_ input: UpdateStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStreamResponse {
+    public func updateStream(_ input: UpdateStreamRequest, logger: Logger = .current) async throws -> UpdateStreamResponse {
         try await self.client.execute(
             operation: "UpdateStream", 
             path: "/streams/{streamId}", 
@@ -9486,7 +9486,7 @@ public struct IoT: AWSService {
         files: [StreamFile]? = nil,
         roleArn: String? = nil,
         streamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStreamResponse {
         let input = UpdateStreamRequest(
             description: description, 
@@ -9500,7 +9500,7 @@ public struct IoT: AWSService {
     /// Updates the data for a thing. Requires permission to access the UpdateThing action.
     @Sendable
     @inlinable
-    public func updateThing(_ input: UpdateThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThingResponse {
+    public func updateThing(_ input: UpdateThingRequest, logger: Logger = .current) async throws -> UpdateThingResponse {
         try await self.client.execute(
             operation: "UpdateThing", 
             path: "/things/{thingName}", 
@@ -9526,7 +9526,7 @@ public struct IoT: AWSService {
         removeThingType: Bool? = nil,
         thingName: String,
         thingTypeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThingResponse {
         let input = UpdateThingRequest(
             attributePayload: attributePayload, 
@@ -9541,7 +9541,7 @@ public struct IoT: AWSService {
     /// Update a thing group. Requires permission to access the UpdateThingGroup action.
     @Sendable
     @inlinable
-    public func updateThingGroup(_ input: UpdateThingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThingGroupResponse {
+    public func updateThingGroup(_ input: UpdateThingGroupRequest, logger: Logger = .current) async throws -> UpdateThingGroupResponse {
         try await self.client.execute(
             operation: "UpdateThingGroup", 
             path: "/thing-groups/{thingGroupName}", 
@@ -9563,7 +9563,7 @@ public struct IoT: AWSService {
         expectedVersion: Int64? = nil,
         thingGroupName: String,
         thingGroupProperties: ThingGroupProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThingGroupResponse {
         let input = UpdateThingGroupRequest(
             expectedVersion: expectedVersion, 
@@ -9576,7 +9576,7 @@ public struct IoT: AWSService {
     /// Updates the groups to which the thing belongs. Requires permission to access the UpdateThingGroupsForThing action.
     @Sendable
     @inlinable
-    public func updateThingGroupsForThing(_ input: UpdateThingGroupsForThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThingGroupsForThingResponse {
+    public func updateThingGroupsForThing(_ input: UpdateThingGroupsForThingRequest, logger: Logger = .current) async throws -> UpdateThingGroupsForThingResponse {
         try await self.client.execute(
             operation: "UpdateThingGroupsForThing", 
             path: "/thing-groups/updateThingGroupsForThing", 
@@ -9600,7 +9600,7 @@ public struct IoT: AWSService {
         thingGroupsToAdd: [String]? = nil,
         thingGroupsToRemove: [String]? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThingGroupsForThingResponse {
         let input = UpdateThingGroupsForThingRequest(
             overrideDynamicGroups: overrideDynamicGroups, 
@@ -9614,7 +9614,7 @@ public struct IoT: AWSService {
     /// Updates a thing type.
     @Sendable
     @inlinable
-    public func updateThingType(_ input: UpdateThingTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThingTypeResponse {
+    public func updateThingType(_ input: UpdateThingTypeRequest, logger: Logger = .current) async throws -> UpdateThingTypeResponse {
         try await self.client.execute(
             operation: "UpdateThingType", 
             path: "/thing-types/{thingTypeName}", 
@@ -9634,7 +9634,7 @@ public struct IoT: AWSService {
     public func updateThingType(
         thingTypeName: String,
         thingTypeProperties: ThingTypeProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThingTypeResponse {
         let input = UpdateThingTypeRequest(
             thingTypeName: thingTypeName, 
@@ -9646,7 +9646,7 @@ public struct IoT: AWSService {
     /// Updates a topic rule destination. You use this to change the status, endpoint URL, or confirmation URL of the destination. Requires permission to access the UpdateTopicRuleDestination action.
     @Sendable
     @inlinable
-    public func updateTopicRuleDestination(_ input: UpdateTopicRuleDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicRuleDestinationResponse {
+    public func updateTopicRuleDestination(_ input: UpdateTopicRuleDestinationRequest, logger: Logger = .current) async throws -> UpdateTopicRuleDestinationResponse {
         try await self.client.execute(
             operation: "UpdateTopicRuleDestination", 
             path: "/destinations", 
@@ -9666,7 +9666,7 @@ public struct IoT: AWSService {
     public func updateTopicRuleDestination(
         arn: String,
         status: TopicRuleDestinationStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicRuleDestinationResponse {
         let input = UpdateTopicRuleDestinationRequest(
             arn: arn, 
@@ -9678,7 +9678,7 @@ public struct IoT: AWSService {
     ///  The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.  Validates a Device Defender security profile behaviors specification. Requires permission to access the ValidateSecurityProfileBehaviors action.
     @Sendable
     @inlinable
-    public func validateSecurityProfileBehaviors(_ input: ValidateSecurityProfileBehaviorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateSecurityProfileBehaviorsResponse {
+    public func validateSecurityProfileBehaviors(_ input: ValidateSecurityProfileBehaviorsRequest, logger: Logger = .current) async throws -> ValidateSecurityProfileBehaviorsResponse {
         try await self.client.execute(
             operation: "ValidateSecurityProfileBehaviors", 
             path: "/security-profile-behaviors/validate", 
@@ -9696,7 +9696,7 @@ public struct IoT: AWSService {
     @inlinable
     public func validateSecurityProfileBehaviors(
         behaviors: [Behavior],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateSecurityProfileBehaviorsResponse {
         let input = ValidateSecurityProfileBehaviorsRequest(
             behaviors: behaviors
@@ -9726,7 +9726,7 @@ extension IoT {
     @inlinable
     public func getBehaviorModelTrainingSummariesPaginator(
         _ input: GetBehaviorModelTrainingSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBehaviorModelTrainingSummariesRequest, GetBehaviorModelTrainingSummariesResponse> {
         return .init(
             input: input,
@@ -9746,7 +9746,7 @@ extension IoT {
     public func getBehaviorModelTrainingSummariesPaginator(
         maxResults: Int? = nil,
         securityProfileName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBehaviorModelTrainingSummariesRequest, GetBehaviorModelTrainingSummariesResponse> {
         let input = GetBehaviorModelTrainingSummariesRequest(
             maxResults: maxResults, 
@@ -9763,7 +9763,7 @@ extension IoT {
     @inlinable
     public func listActiveViolationsPaginator(
         _ input: ListActiveViolationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActiveViolationsRequest, ListActiveViolationsResponse> {
         return .init(
             input: input,
@@ -9791,7 +9791,7 @@ extension IoT {
         securityProfileName: String? = nil,
         thingName: String? = nil,
         verificationState: VerificationState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActiveViolationsRequest, ListActiveViolationsResponse> {
         let input = ListActiveViolationsRequest(
             behaviorCriteriaType: behaviorCriteriaType, 
@@ -9812,7 +9812,7 @@ extension IoT {
     @inlinable
     public func listAttachedPoliciesPaginator(
         _ input: ListAttachedPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachedPoliciesRequest, ListAttachedPoliciesResponse> {
         return .init(
             input: input,
@@ -9834,7 +9834,7 @@ extension IoT {
         pageSize: Int? = nil,
         recursive: Bool? = nil,
         target: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachedPoliciesRequest, ListAttachedPoliciesResponse> {
         let input = ListAttachedPoliciesRequest(
             pageSize: pageSize, 
@@ -9852,7 +9852,7 @@ extension IoT {
     @inlinable
     public func listAuditFindingsPaginator(
         _ input: ListAuditFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuditFindingsRequest, ListAuditFindingsResponse> {
         return .init(
             input: input,
@@ -9882,7 +9882,7 @@ extension IoT {
         resourceIdentifier: ResourceIdentifier? = nil,
         startTime: Date? = nil,
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuditFindingsRequest, ListAuditFindingsResponse> {
         let input = ListAuditFindingsRequest(
             checkName: checkName, 
@@ -9904,7 +9904,7 @@ extension IoT {
     @inlinable
     public func listAuditMitigationActionsExecutionsPaginator(
         _ input: ListAuditMitigationActionsExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuditMitigationActionsExecutionsRequest, ListAuditMitigationActionsExecutionsResponse> {
         return .init(
             input: input,
@@ -9928,7 +9928,7 @@ extension IoT {
         findingId: String,
         maxResults: Int? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuditMitigationActionsExecutionsRequest, ListAuditMitigationActionsExecutionsResponse> {
         let input = ListAuditMitigationActionsExecutionsRequest(
             actionStatus: actionStatus, 
@@ -9947,7 +9947,7 @@ extension IoT {
     @inlinable
     public func listAuditMitigationActionsTasksPaginator(
         _ input: ListAuditMitigationActionsTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuditMitigationActionsTasksRequest, ListAuditMitigationActionsTasksResponse> {
         return .init(
             input: input,
@@ -9975,7 +9975,7 @@ extension IoT {
         maxResults: Int? = nil,
         startTime: Date,
         taskStatus: AuditMitigationActionsTaskStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuditMitigationActionsTasksRequest, ListAuditMitigationActionsTasksResponse> {
         let input = ListAuditMitigationActionsTasksRequest(
             auditTaskId: auditTaskId, 
@@ -9996,7 +9996,7 @@ extension IoT {
     @inlinable
     public func listAuditSuppressionsPaginator(
         _ input: ListAuditSuppressionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuditSuppressionsRequest, ListAuditSuppressionsResponse> {
         return .init(
             input: input,
@@ -10020,7 +10020,7 @@ extension IoT {
         checkName: String? = nil,
         maxResults: Int? = nil,
         resourceIdentifier: ResourceIdentifier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuditSuppressionsRequest, ListAuditSuppressionsResponse> {
         let input = ListAuditSuppressionsRequest(
             ascendingOrder: ascendingOrder, 
@@ -10039,7 +10039,7 @@ extension IoT {
     @inlinable
     public func listAuditTasksPaginator(
         _ input: ListAuditTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuditTasksRequest, ListAuditTasksResponse> {
         return .init(
             input: input,
@@ -10065,7 +10065,7 @@ extension IoT {
         startTime: Date,
         taskStatus: AuditTaskStatus? = nil,
         taskType: AuditTaskType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuditTasksRequest, ListAuditTasksResponse> {
         let input = ListAuditTasksRequest(
             endTime: endTime, 
@@ -10085,7 +10085,7 @@ extension IoT {
     @inlinable
     public func listAuthorizersPaginator(
         _ input: ListAuthorizersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAuthorizersRequest, ListAuthorizersResponse> {
         return .init(
             input: input,
@@ -10107,7 +10107,7 @@ extension IoT {
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
         status: AuthorizerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAuthorizersRequest, ListAuthorizersResponse> {
         let input = ListAuthorizersRequest(
             ascendingOrder: ascendingOrder, 
@@ -10125,7 +10125,7 @@ extension IoT {
     @inlinable
     public func listBillingGroupsPaginator(
         _ input: ListBillingGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillingGroupsRequest, ListBillingGroupsResponse> {
         return .init(
             input: input,
@@ -10145,7 +10145,7 @@ extension IoT {
     public func listBillingGroupsPaginator(
         maxResults: Int? = nil,
         namePrefixFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillingGroupsRequest, ListBillingGroupsResponse> {
         let input = ListBillingGroupsRequest(
             maxResults: maxResults, 
@@ -10162,7 +10162,7 @@ extension IoT {
     @inlinable
     public func listCACertificatesPaginator(
         _ input: ListCACertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCACertificatesRequest, ListCACertificatesResponse> {
         return .init(
             input: input,
@@ -10184,7 +10184,7 @@ extension IoT {
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCACertificatesRequest, ListCACertificatesResponse> {
         let input = ListCACertificatesRequest(
             ascendingOrder: ascendingOrder, 
@@ -10202,7 +10202,7 @@ extension IoT {
     @inlinable
     public func listCertificatesPaginator(
         _ input: ListCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResponse> {
         return .init(
             input: input,
@@ -10222,7 +10222,7 @@ extension IoT {
     public func listCertificatesPaginator(
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResponse> {
         let input = ListCertificatesRequest(
             ascendingOrder: ascendingOrder, 
@@ -10239,7 +10239,7 @@ extension IoT {
     @inlinable
     public func listCertificatesByCAPaginator(
         _ input: ListCertificatesByCARequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificatesByCARequest, ListCertificatesByCAResponse> {
         return .init(
             input: input,
@@ -10261,7 +10261,7 @@ extension IoT {
         ascendingOrder: Bool? = nil,
         caCertificateId: String,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificatesByCARequest, ListCertificatesByCAResponse> {
         let input = ListCertificatesByCARequest(
             ascendingOrder: ascendingOrder, 
@@ -10279,7 +10279,7 @@ extension IoT {
     @inlinable
     public func listCommandExecutionsPaginator(
         _ input: ListCommandExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommandExecutionsRequest, ListCommandExecutionsResponse> {
         return .init(
             input: input,
@@ -10311,7 +10311,7 @@ extension IoT {
         startedTimeFilter: TimeFilter? = nil,
         status: CommandExecutionStatus? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommandExecutionsRequest, ListCommandExecutionsResponse> {
         let input = ListCommandExecutionsRequest(
             commandArn: commandArn, 
@@ -10334,7 +10334,7 @@ extension IoT {
     @inlinable
     public func listCommandsPaginator(
         _ input: ListCommandsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommandsRequest, ListCommandsResponse> {
         return .init(
             input: input,
@@ -10358,7 +10358,7 @@ extension IoT {
         maxResults: Int? = nil,
         namespace: CommandNamespace? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommandsRequest, ListCommandsResponse> {
         let input = ListCommandsRequest(
             commandParameterName: commandParameterName, 
@@ -10377,7 +10377,7 @@ extension IoT {
     @inlinable
     public func listCustomMetricsPaginator(
         _ input: ListCustomMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomMetricsRequest, ListCustomMetricsResponse> {
         return .init(
             input: input,
@@ -10395,7 +10395,7 @@ extension IoT {
     @inlinable
     public func listCustomMetricsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomMetricsRequest, ListCustomMetricsResponse> {
         let input = ListCustomMetricsRequest(
             maxResults: maxResults
@@ -10411,7 +10411,7 @@ extension IoT {
     @inlinable
     public func listDetectMitigationActionsExecutionsPaginator(
         _ input: ListDetectMitigationActionsExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDetectMitigationActionsExecutionsRequest, ListDetectMitigationActionsExecutionsResponse> {
         return .init(
             input: input,
@@ -10439,7 +10439,7 @@ extension IoT {
         taskId: String? = nil,
         thingName: String? = nil,
         violationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDetectMitigationActionsExecutionsRequest, ListDetectMitigationActionsExecutionsResponse> {
         let input = ListDetectMitigationActionsExecutionsRequest(
             endTime: endTime, 
@@ -10460,7 +10460,7 @@ extension IoT {
     @inlinable
     public func listDetectMitigationActionsTasksPaginator(
         _ input: ListDetectMitigationActionsTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDetectMitigationActionsTasksRequest, ListDetectMitigationActionsTasksResponse> {
         return .init(
             input: input,
@@ -10482,7 +10482,7 @@ extension IoT {
         endTime: Date,
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDetectMitigationActionsTasksRequest, ListDetectMitigationActionsTasksResponse> {
         let input = ListDetectMitigationActionsTasksRequest(
             endTime: endTime, 
@@ -10500,7 +10500,7 @@ extension IoT {
     @inlinable
     public func listDimensionsPaginator(
         _ input: ListDimensionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDimensionsRequest, ListDimensionsResponse> {
         return .init(
             input: input,
@@ -10518,7 +10518,7 @@ extension IoT {
     @inlinable
     public func listDimensionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDimensionsRequest, ListDimensionsResponse> {
         let input = ListDimensionsRequest(
             maxResults: maxResults
@@ -10534,7 +10534,7 @@ extension IoT {
     @inlinable
     public func listDomainConfigurationsPaginator(
         _ input: ListDomainConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainConfigurationsRequest, ListDomainConfigurationsResponse> {
         return .init(
             input: input,
@@ -10554,7 +10554,7 @@ extension IoT {
     public func listDomainConfigurationsPaginator(
         pageSize: Int? = nil,
         serviceType: ServiceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainConfigurationsRequest, ListDomainConfigurationsResponse> {
         let input = ListDomainConfigurationsRequest(
             pageSize: pageSize, 
@@ -10571,7 +10571,7 @@ extension IoT {
     @inlinable
     public func listFleetMetricsPaginator(
         _ input: ListFleetMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFleetMetricsRequest, ListFleetMetricsResponse> {
         return .init(
             input: input,
@@ -10589,7 +10589,7 @@ extension IoT {
     @inlinable
     public func listFleetMetricsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFleetMetricsRequest, ListFleetMetricsResponse> {
         let input = ListFleetMetricsRequest(
             maxResults: maxResults
@@ -10605,7 +10605,7 @@ extension IoT {
     @inlinable
     public func listIndicesPaginator(
         _ input: ListIndicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndicesRequest, ListIndicesResponse> {
         return .init(
             input: input,
@@ -10623,7 +10623,7 @@ extension IoT {
     @inlinable
     public func listIndicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndicesRequest, ListIndicesResponse> {
         let input = ListIndicesRequest(
             maxResults: maxResults
@@ -10639,7 +10639,7 @@ extension IoT {
     @inlinable
     public func listJobExecutionsForJobPaginator(
         _ input: ListJobExecutionsForJobRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobExecutionsForJobRequest, ListJobExecutionsForJobResponse> {
         return .init(
             input: input,
@@ -10661,7 +10661,7 @@ extension IoT {
         jobId: String,
         maxResults: Int? = nil,
         status: JobExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobExecutionsForJobRequest, ListJobExecutionsForJobResponse> {
         let input = ListJobExecutionsForJobRequest(
             jobId: jobId, 
@@ -10679,7 +10679,7 @@ extension IoT {
     @inlinable
     public func listJobExecutionsForThingPaginator(
         _ input: ListJobExecutionsForThingRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobExecutionsForThingRequest, ListJobExecutionsForThingResponse> {
         return .init(
             input: input,
@@ -10705,7 +10705,7 @@ extension IoT {
         namespaceId: String? = nil,
         status: JobExecutionStatus? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobExecutionsForThingRequest, ListJobExecutionsForThingResponse> {
         let input = ListJobExecutionsForThingRequest(
             jobId: jobId, 
@@ -10725,7 +10725,7 @@ extension IoT {
     @inlinable
     public func listJobTemplatesPaginator(
         _ input: ListJobTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobTemplatesRequest, ListJobTemplatesResponse> {
         return .init(
             input: input,
@@ -10743,7 +10743,7 @@ extension IoT {
     @inlinable
     public func listJobTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobTemplatesRequest, ListJobTemplatesResponse> {
         let input = ListJobTemplatesRequest(
             maxResults: maxResults
@@ -10759,7 +10759,7 @@ extension IoT {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -10787,7 +10787,7 @@ extension IoT {
         targetSelection: TargetSelection? = nil,
         thingGroupId: String? = nil,
         thingGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -10808,7 +10808,7 @@ extension IoT {
     @inlinable
     public func listManagedJobTemplatesPaginator(
         _ input: ListManagedJobTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedJobTemplatesRequest, ListManagedJobTemplatesResponse> {
         return .init(
             input: input,
@@ -10828,7 +10828,7 @@ extension IoT {
     public func listManagedJobTemplatesPaginator(
         maxResults: Int? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedJobTemplatesRequest, ListManagedJobTemplatesResponse> {
         let input = ListManagedJobTemplatesRequest(
             maxResults: maxResults, 
@@ -10845,7 +10845,7 @@ extension IoT {
     @inlinable
     public func listMetricValuesPaginator(
         _ input: ListMetricValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetricValuesRequest, ListMetricValuesResponse> {
         return .init(
             input: input,
@@ -10875,7 +10875,7 @@ extension IoT {
         metricName: String,
         startTime: Date,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetricValuesRequest, ListMetricValuesResponse> {
         let input = ListMetricValuesRequest(
             dimensionName: dimensionName, 
@@ -10897,7 +10897,7 @@ extension IoT {
     @inlinable
     public func listMitigationActionsPaginator(
         _ input: ListMitigationActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMitigationActionsRequest, ListMitigationActionsResponse> {
         return .init(
             input: input,
@@ -10917,7 +10917,7 @@ extension IoT {
     public func listMitigationActionsPaginator(
         actionType: MitigationActionType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMitigationActionsRequest, ListMitigationActionsResponse> {
         let input = ListMitigationActionsRequest(
             actionType: actionType, 
@@ -10934,7 +10934,7 @@ extension IoT {
     @inlinable
     public func listOTAUpdatesPaginator(
         _ input: ListOTAUpdatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOTAUpdatesRequest, ListOTAUpdatesResponse> {
         return .init(
             input: input,
@@ -10954,7 +10954,7 @@ extension IoT {
     public func listOTAUpdatesPaginator(
         maxResults: Int? = nil,
         otaUpdateStatus: OTAUpdateStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOTAUpdatesRequest, ListOTAUpdatesResponse> {
         let input = ListOTAUpdatesRequest(
             maxResults: maxResults, 
@@ -10971,7 +10971,7 @@ extension IoT {
     @inlinable
     public func listOutgoingCertificatesPaginator(
         _ input: ListOutgoingCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOutgoingCertificatesRequest, ListOutgoingCertificatesResponse> {
         return .init(
             input: input,
@@ -10991,7 +10991,7 @@ extension IoT {
     public func listOutgoingCertificatesPaginator(
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOutgoingCertificatesRequest, ListOutgoingCertificatesResponse> {
         let input = ListOutgoingCertificatesRequest(
             ascendingOrder: ascendingOrder, 
@@ -11008,7 +11008,7 @@ extension IoT {
     @inlinable
     public func listPackageVersionsPaginator(
         _ input: ListPackageVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackageVersionsRequest, ListPackageVersionsResponse> {
         return .init(
             input: input,
@@ -11030,7 +11030,7 @@ extension IoT {
         maxResults: Int? = nil,
         packageName: String,
         status: PackageVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackageVersionsRequest, ListPackageVersionsResponse> {
         let input = ListPackageVersionsRequest(
             maxResults: maxResults, 
@@ -11048,7 +11048,7 @@ extension IoT {
     @inlinable
     public func listPackagesPaginator(
         _ input: ListPackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackagesRequest, ListPackagesResponse> {
         return .init(
             input: input,
@@ -11066,7 +11066,7 @@ extension IoT {
     @inlinable
     public func listPackagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackagesRequest, ListPackagesResponse> {
         let input = ListPackagesRequest(
             maxResults: maxResults
@@ -11082,7 +11082,7 @@ extension IoT {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         return .init(
             input: input,
@@ -11102,7 +11102,7 @@ extension IoT {
     public func listPoliciesPaginator(
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         let input = ListPoliciesRequest(
             ascendingOrder: ascendingOrder, 
@@ -11119,7 +11119,7 @@ extension IoT {
     @inlinable
     public func listPolicyPrincipalsPaginator(
         _ input: ListPolicyPrincipalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyPrincipalsRequest, ListPolicyPrincipalsResponse> {
         return .init(
             input: input,
@@ -11141,7 +11141,7 @@ extension IoT {
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyPrincipalsRequest, ListPolicyPrincipalsResponse> {
         let input = ListPolicyPrincipalsRequest(
             ascendingOrder: ascendingOrder, 
@@ -11159,7 +11159,7 @@ extension IoT {
     @inlinable
     public func listPrincipalPoliciesPaginator(
         _ input: ListPrincipalPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrincipalPoliciesRequest, ListPrincipalPoliciesResponse> {
         return .init(
             input: input,
@@ -11181,7 +11181,7 @@ extension IoT {
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
         principal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrincipalPoliciesRequest, ListPrincipalPoliciesResponse> {
         let input = ListPrincipalPoliciesRequest(
             ascendingOrder: ascendingOrder, 
@@ -11199,7 +11199,7 @@ extension IoT {
     @inlinable
     public func listPrincipalThingsPaginator(
         _ input: ListPrincipalThingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrincipalThingsRequest, ListPrincipalThingsResponse> {
         return .init(
             input: input,
@@ -11219,7 +11219,7 @@ extension IoT {
     public func listPrincipalThingsPaginator(
         maxResults: Int? = nil,
         principal: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrincipalThingsRequest, ListPrincipalThingsResponse> {
         let input = ListPrincipalThingsRequest(
             maxResults: maxResults, 
@@ -11236,7 +11236,7 @@ extension IoT {
     @inlinable
     public func listPrincipalThingsV2Paginator(
         _ input: ListPrincipalThingsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrincipalThingsV2Request, ListPrincipalThingsV2Response> {
         return .init(
             input: input,
@@ -11258,7 +11258,7 @@ extension IoT {
         maxResults: Int? = nil,
         principal: String,
         thingPrincipalType: ThingPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrincipalThingsV2Request, ListPrincipalThingsV2Response> {
         let input = ListPrincipalThingsV2Request(
             maxResults: maxResults, 
@@ -11276,7 +11276,7 @@ extension IoT {
     @inlinable
     public func listProvisioningTemplateVersionsPaginator(
         _ input: ListProvisioningTemplateVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProvisioningTemplateVersionsRequest, ListProvisioningTemplateVersionsResponse> {
         return .init(
             input: input,
@@ -11296,7 +11296,7 @@ extension IoT {
     public func listProvisioningTemplateVersionsPaginator(
         maxResults: Int? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProvisioningTemplateVersionsRequest, ListProvisioningTemplateVersionsResponse> {
         let input = ListProvisioningTemplateVersionsRequest(
             maxResults: maxResults, 
@@ -11313,7 +11313,7 @@ extension IoT {
     @inlinable
     public func listProvisioningTemplatesPaginator(
         _ input: ListProvisioningTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProvisioningTemplatesRequest, ListProvisioningTemplatesResponse> {
         return .init(
             input: input,
@@ -11331,7 +11331,7 @@ extension IoT {
     @inlinable
     public func listProvisioningTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProvisioningTemplatesRequest, ListProvisioningTemplatesResponse> {
         let input = ListProvisioningTemplatesRequest(
             maxResults: maxResults
@@ -11347,7 +11347,7 @@ extension IoT {
     @inlinable
     public func listRelatedResourcesForAuditFindingPaginator(
         _ input: ListRelatedResourcesForAuditFindingRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRelatedResourcesForAuditFindingRequest, ListRelatedResourcesForAuditFindingResponse> {
         return .init(
             input: input,
@@ -11367,7 +11367,7 @@ extension IoT {
     public func listRelatedResourcesForAuditFindingPaginator(
         findingId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRelatedResourcesForAuditFindingRequest, ListRelatedResourcesForAuditFindingResponse> {
         let input = ListRelatedResourcesForAuditFindingRequest(
             findingId: findingId, 
@@ -11384,7 +11384,7 @@ extension IoT {
     @inlinable
     public func listRoleAliasesPaginator(
         _ input: ListRoleAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoleAliasesRequest, ListRoleAliasesResponse> {
         return .init(
             input: input,
@@ -11404,7 +11404,7 @@ extension IoT {
     public func listRoleAliasesPaginator(
         ascendingOrder: Bool? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoleAliasesRequest, ListRoleAliasesResponse> {
         let input = ListRoleAliasesRequest(
             ascendingOrder: ascendingOrder, 
@@ -11421,7 +11421,7 @@ extension IoT {
     @inlinable
     public func listSbomValidationResultsPaginator(
         _ input: ListSbomValidationResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSbomValidationResultsRequest, ListSbomValidationResultsResponse> {
         return .init(
             input: input,
@@ -11445,7 +11445,7 @@ extension IoT {
         packageName: String,
         validationResult: SbomValidationResult? = nil,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSbomValidationResultsRequest, ListSbomValidationResultsResponse> {
         let input = ListSbomValidationResultsRequest(
             maxResults: maxResults, 
@@ -11464,7 +11464,7 @@ extension IoT {
     @inlinable
     public func listScheduledAuditsPaginator(
         _ input: ListScheduledAuditsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduledAuditsRequest, ListScheduledAuditsResponse> {
         return .init(
             input: input,
@@ -11482,7 +11482,7 @@ extension IoT {
     @inlinable
     public func listScheduledAuditsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduledAuditsRequest, ListScheduledAuditsResponse> {
         let input = ListScheduledAuditsRequest(
             maxResults: maxResults
@@ -11498,7 +11498,7 @@ extension IoT {
     @inlinable
     public func listSecurityProfilesPaginator(
         _ input: ListSecurityProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilesRequest, ListSecurityProfilesResponse> {
         return .init(
             input: input,
@@ -11520,7 +11520,7 @@ extension IoT {
         dimensionName: String? = nil,
         maxResults: Int? = nil,
         metricName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilesRequest, ListSecurityProfilesResponse> {
         let input = ListSecurityProfilesRequest(
             dimensionName: dimensionName, 
@@ -11538,7 +11538,7 @@ extension IoT {
     @inlinable
     public func listSecurityProfilesForTargetPaginator(
         _ input: ListSecurityProfilesForTargetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilesForTargetRequest, ListSecurityProfilesForTargetResponse> {
         return .init(
             input: input,
@@ -11560,7 +11560,7 @@ extension IoT {
         maxResults: Int? = nil,
         recursive: Bool? = nil,
         securityProfileTargetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityProfilesForTargetRequest, ListSecurityProfilesForTargetResponse> {
         let input = ListSecurityProfilesForTargetRequest(
             maxResults: maxResults, 
@@ -11578,7 +11578,7 @@ extension IoT {
     @inlinable
     public func listStreamsPaginator(
         _ input: ListStreamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamsRequest, ListStreamsResponse> {
         return .init(
             input: input,
@@ -11598,7 +11598,7 @@ extension IoT {
     public func listStreamsPaginator(
         ascendingOrder: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamsRequest, ListStreamsResponse> {
         let input = ListStreamsRequest(
             ascendingOrder: ascendingOrder, 
@@ -11615,7 +11615,7 @@ extension IoT {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -11633,7 +11633,7 @@ extension IoT {
     @inlinable
     public func listTagsForResourcePaginator(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -11649,7 +11649,7 @@ extension IoT {
     @inlinable
     public func listTargetsForPolicyPaginator(
         _ input: ListTargetsForPolicyRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetsForPolicyRequest, ListTargetsForPolicyResponse> {
         return .init(
             input: input,
@@ -11669,7 +11669,7 @@ extension IoT {
     public func listTargetsForPolicyPaginator(
         pageSize: Int? = nil,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetsForPolicyRequest, ListTargetsForPolicyResponse> {
         let input = ListTargetsForPolicyRequest(
             pageSize: pageSize, 
@@ -11686,7 +11686,7 @@ extension IoT {
     @inlinable
     public func listTargetsForSecurityProfilePaginator(
         _ input: ListTargetsForSecurityProfileRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetsForSecurityProfileRequest, ListTargetsForSecurityProfileResponse> {
         return .init(
             input: input,
@@ -11706,7 +11706,7 @@ extension IoT {
     public func listTargetsForSecurityProfilePaginator(
         maxResults: Int? = nil,
         securityProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetsForSecurityProfileRequest, ListTargetsForSecurityProfileResponse> {
         let input = ListTargetsForSecurityProfileRequest(
             maxResults: maxResults, 
@@ -11723,7 +11723,7 @@ extension IoT {
     @inlinable
     public func listThingGroupsPaginator(
         _ input: ListThingGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingGroupsRequest, ListThingGroupsResponse> {
         return .init(
             input: input,
@@ -11747,7 +11747,7 @@ extension IoT {
         namePrefixFilter: String? = nil,
         parentGroup: String? = nil,
         recursive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingGroupsRequest, ListThingGroupsResponse> {
         let input = ListThingGroupsRequest(
             maxResults: maxResults, 
@@ -11766,7 +11766,7 @@ extension IoT {
     @inlinable
     public func listThingGroupsForThingPaginator(
         _ input: ListThingGroupsForThingRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingGroupsForThingRequest, ListThingGroupsForThingResponse> {
         return .init(
             input: input,
@@ -11786,7 +11786,7 @@ extension IoT {
     public func listThingGroupsForThingPaginator(
         maxResults: Int? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingGroupsForThingRequest, ListThingGroupsForThingResponse> {
         let input = ListThingGroupsForThingRequest(
             maxResults: maxResults, 
@@ -11803,7 +11803,7 @@ extension IoT {
     @inlinable
     public func listThingPrincipalsPaginator(
         _ input: ListThingPrincipalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingPrincipalsRequest, ListThingPrincipalsResponse> {
         return .init(
             input: input,
@@ -11823,7 +11823,7 @@ extension IoT {
     public func listThingPrincipalsPaginator(
         maxResults: Int? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingPrincipalsRequest, ListThingPrincipalsResponse> {
         let input = ListThingPrincipalsRequest(
             maxResults: maxResults, 
@@ -11840,7 +11840,7 @@ extension IoT {
     @inlinable
     public func listThingPrincipalsV2Paginator(
         _ input: ListThingPrincipalsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingPrincipalsV2Request, ListThingPrincipalsV2Response> {
         return .init(
             input: input,
@@ -11862,7 +11862,7 @@ extension IoT {
         maxResults: Int? = nil,
         thingName: String,
         thingPrincipalType: ThingPrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingPrincipalsV2Request, ListThingPrincipalsV2Response> {
         let input = ListThingPrincipalsV2Request(
             maxResults: maxResults, 
@@ -11880,7 +11880,7 @@ extension IoT {
     @inlinable
     public func listThingRegistrationTaskReportsPaginator(
         _ input: ListThingRegistrationTaskReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingRegistrationTaskReportsRequest, ListThingRegistrationTaskReportsResponse> {
         return .init(
             input: input,
@@ -11902,7 +11902,7 @@ extension IoT {
         maxResults: Int? = nil,
         reportType: ReportType,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingRegistrationTaskReportsRequest, ListThingRegistrationTaskReportsResponse> {
         let input = ListThingRegistrationTaskReportsRequest(
             maxResults: maxResults, 
@@ -11920,7 +11920,7 @@ extension IoT {
     @inlinable
     public func listThingRegistrationTasksPaginator(
         _ input: ListThingRegistrationTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingRegistrationTasksRequest, ListThingRegistrationTasksResponse> {
         return .init(
             input: input,
@@ -11940,7 +11940,7 @@ extension IoT {
     public func listThingRegistrationTasksPaginator(
         maxResults: Int? = nil,
         status: Status? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingRegistrationTasksRequest, ListThingRegistrationTasksResponse> {
         let input = ListThingRegistrationTasksRequest(
             maxResults: maxResults, 
@@ -11957,7 +11957,7 @@ extension IoT {
     @inlinable
     public func listThingTypesPaginator(
         _ input: ListThingTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingTypesRequest, ListThingTypesResponse> {
         return .init(
             input: input,
@@ -11977,7 +11977,7 @@ extension IoT {
     public func listThingTypesPaginator(
         maxResults: Int? = nil,
         thingTypeName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingTypesRequest, ListThingTypesResponse> {
         let input = ListThingTypesRequest(
             maxResults: maxResults, 
@@ -11994,7 +11994,7 @@ extension IoT {
     @inlinable
     public func listThingsPaginator(
         _ input: ListThingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingsRequest, ListThingsResponse> {
         return .init(
             input: input,
@@ -12020,7 +12020,7 @@ extension IoT {
         maxResults: Int? = nil,
         thingTypeName: String? = nil,
         usePrefixAttributeValue: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingsRequest, ListThingsResponse> {
         let input = ListThingsRequest(
             attributeName: attributeName, 
@@ -12040,7 +12040,7 @@ extension IoT {
     @inlinable
     public func listThingsInBillingGroupPaginator(
         _ input: ListThingsInBillingGroupRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingsInBillingGroupRequest, ListThingsInBillingGroupResponse> {
         return .init(
             input: input,
@@ -12060,7 +12060,7 @@ extension IoT {
     public func listThingsInBillingGroupPaginator(
         billingGroupName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingsInBillingGroupRequest, ListThingsInBillingGroupResponse> {
         let input = ListThingsInBillingGroupRequest(
             billingGroupName: billingGroupName, 
@@ -12077,7 +12077,7 @@ extension IoT {
     @inlinable
     public func listThingsInThingGroupPaginator(
         _ input: ListThingsInThingGroupRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThingsInThingGroupRequest, ListThingsInThingGroupResponse> {
         return .init(
             input: input,
@@ -12099,7 +12099,7 @@ extension IoT {
         maxResults: Int? = nil,
         recursive: Bool? = nil,
         thingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThingsInThingGroupRequest, ListThingsInThingGroupResponse> {
         let input = ListThingsInThingGroupRequest(
             maxResults: maxResults, 
@@ -12117,7 +12117,7 @@ extension IoT {
     @inlinable
     public func listTopicRuleDestinationsPaginator(
         _ input: ListTopicRuleDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTopicRuleDestinationsRequest, ListTopicRuleDestinationsResponse> {
         return .init(
             input: input,
@@ -12135,7 +12135,7 @@ extension IoT {
     @inlinable
     public func listTopicRuleDestinationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTopicRuleDestinationsRequest, ListTopicRuleDestinationsResponse> {
         let input = ListTopicRuleDestinationsRequest(
             maxResults: maxResults
@@ -12151,7 +12151,7 @@ extension IoT {
     @inlinable
     public func listTopicRulesPaginator(
         _ input: ListTopicRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTopicRulesRequest, ListTopicRulesResponse> {
         return .init(
             input: input,
@@ -12173,7 +12173,7 @@ extension IoT {
         maxResults: Int? = nil,
         ruleDisabled: Bool? = nil,
         topic: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTopicRulesRequest, ListTopicRulesResponse> {
         let input = ListTopicRulesRequest(
             maxResults: maxResults, 
@@ -12191,7 +12191,7 @@ extension IoT {
     @inlinable
     public func listV2LoggingLevelsPaginator(
         _ input: ListV2LoggingLevelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListV2LoggingLevelsRequest, ListV2LoggingLevelsResponse> {
         return .init(
             input: input,
@@ -12211,7 +12211,7 @@ extension IoT {
     public func listV2LoggingLevelsPaginator(
         maxResults: Int? = nil,
         targetType: LogTargetType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListV2LoggingLevelsRequest, ListV2LoggingLevelsResponse> {
         let input = ListV2LoggingLevelsRequest(
             maxResults: maxResults, 
@@ -12228,7 +12228,7 @@ extension IoT {
     @inlinable
     public func listViolationEventsPaginator(
         _ input: ListViolationEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListViolationEventsRequest, ListViolationEventsResponse> {
         return .init(
             input: input,
@@ -12260,7 +12260,7 @@ extension IoT {
         startTime: Date,
         thingName: String? = nil,
         verificationState: VerificationState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListViolationEventsRequest, ListViolationEventsResponse> {
         let input = ListViolationEventsRequest(
             behaviorCriteriaType: behaviorCriteriaType, 

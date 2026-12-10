@@ -120,7 +120,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func associateEntityToThing(_ input: AssociateEntityToThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEntityToThingResponse {
+    public func associateEntityToThing(_ input: AssociateEntityToThingRequest, logger: Logger = .current) async throws -> AssociateEntityToThingResponse {
         try await self.client.execute(
             operation: "AssociateEntityToThing", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct IoTThingsGraph: AWSService {
         entityId: String,
         namespaceVersion: Int64? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEntityToThingResponse {
         let input = AssociateEntityToThingRequest(
             entityId: entityId, 
@@ -157,7 +157,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func createFlowTemplate(_ input: CreateFlowTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowTemplateResponse {
+    public func createFlowTemplate(_ input: CreateFlowTemplateRequest, logger: Logger = .current) async throws -> CreateFlowTemplateResponse {
         try await self.client.execute(
             operation: "CreateFlowTemplate", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct IoTThingsGraph: AWSService {
     public func createFlowTemplate(
         compatibleNamespaceVersion: Int64? = nil,
         definition: DefinitionDocument,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowTemplateResponse {
         let input = CreateFlowTemplateRequest(
             compatibleNamespaceVersion: compatibleNamespaceVersion, 
@@ -191,7 +191,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func createSystemInstance(_ input: CreateSystemInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSystemInstanceResponse {
+    public func createSystemInstance(_ input: CreateSystemInstanceRequest, logger: Logger = .current) async throws -> CreateSystemInstanceResponse {
         try await self.client.execute(
             operation: "CreateSystemInstance", 
             path: "/", 
@@ -222,7 +222,7 @@ public struct IoTThingsGraph: AWSService {
         s3BucketName: String? = nil,
         tags: [Tag]? = nil,
         target: DeploymentTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSystemInstanceResponse {
         let input = CreateSystemInstanceRequest(
             definition: definition, 
@@ -240,7 +240,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func createSystemTemplate(_ input: CreateSystemTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSystemTemplateResponse {
+    public func createSystemTemplate(_ input: CreateSystemTemplateRequest, logger: Logger = .current) async throws -> CreateSystemTemplateResponse {
         try await self.client.execute(
             operation: "CreateSystemTemplate", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct IoTThingsGraph: AWSService {
     public func createSystemTemplate(
         compatibleNamespaceVersion: Int64? = nil,
         definition: DefinitionDocument,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSystemTemplateResponse {
         let input = CreateSystemTemplateRequest(
             compatibleNamespaceVersion: compatibleNamespaceVersion, 
@@ -274,7 +274,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deleteFlowTemplate(_ input: DeleteFlowTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowTemplateResponse {
+    public func deleteFlowTemplate(_ input: DeleteFlowTemplateRequest, logger: Logger = .current) async throws -> DeleteFlowTemplateResponse {
         try await self.client.execute(
             operation: "DeleteFlowTemplate", 
             path: "/", 
@@ -293,7 +293,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func deleteFlowTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowTemplateResponse {
         let input = DeleteFlowTemplateRequest(
             id: id
@@ -305,7 +305,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deleteNamespace(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNamespaceResponse {
+    public func deleteNamespace(logger: Logger = .current) async throws -> DeleteNamespaceResponse {
         try await self.client.execute(
             operation: "DeleteNamespace", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deleteSystemInstance(_ input: DeleteSystemInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSystemInstanceResponse {
+    public func deleteSystemInstance(_ input: DeleteSystemInstanceRequest, logger: Logger = .current) async throws -> DeleteSystemInstanceResponse {
         try await self.client.execute(
             operation: "DeleteSystemInstance", 
             path: "/", 
@@ -338,7 +338,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func deleteSystemInstance(
         id: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSystemInstanceResponse {
         let input = DeleteSystemInstanceRequest(
             id: id
@@ -350,7 +350,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deleteSystemTemplate(_ input: DeleteSystemTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSystemTemplateResponse {
+    public func deleteSystemTemplate(_ input: DeleteSystemTemplateRequest, logger: Logger = .current) async throws -> DeleteSystemTemplateResponse {
         try await self.client.execute(
             operation: "DeleteSystemTemplate", 
             path: "/", 
@@ -369,7 +369,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func deleteSystemTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSystemTemplateResponse {
         let input = DeleteSystemTemplateRequest(
             id: id
@@ -381,7 +381,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deploySystemInstance(_ input: DeploySystemInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeploySystemInstanceResponse {
+    public func deploySystemInstance(_ input: DeploySystemInstanceRequest, logger: Logger = .current) async throws -> DeploySystemInstanceResponse {
         try await self.client.execute(
             operation: "DeploySystemInstance", 
             path: "/", 
@@ -400,7 +400,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func deploySystemInstance(
         id: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeploySystemInstanceResponse {
         let input = DeploySystemInstanceRequest(
             id: id
@@ -412,7 +412,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deprecateFlowTemplate(_ input: DeprecateFlowTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeprecateFlowTemplateResponse {
+    public func deprecateFlowTemplate(_ input: DeprecateFlowTemplateRequest, logger: Logger = .current) async throws -> DeprecateFlowTemplateResponse {
         try await self.client.execute(
             operation: "DeprecateFlowTemplate", 
             path: "/", 
@@ -431,7 +431,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func deprecateFlowTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeprecateFlowTemplateResponse {
         let input = DeprecateFlowTemplateRequest(
             id: id
@@ -443,7 +443,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func deprecateSystemTemplate(_ input: DeprecateSystemTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeprecateSystemTemplateResponse {
+    public func deprecateSystemTemplate(_ input: DeprecateSystemTemplateRequest, logger: Logger = .current) async throws -> DeprecateSystemTemplateResponse {
         try await self.client.execute(
             operation: "DeprecateSystemTemplate", 
             path: "/", 
@@ -462,7 +462,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func deprecateSystemTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeprecateSystemTemplateResponse {
         let input = DeprecateSystemTemplateRequest(
             id: id
@@ -474,7 +474,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func describeNamespace(_ input: DescribeNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNamespaceResponse {
+    public func describeNamespace(_ input: DescribeNamespaceRequest, logger: Logger = .current) async throws -> DescribeNamespaceResponse {
         try await self.client.execute(
             operation: "DescribeNamespace", 
             path: "/", 
@@ -493,7 +493,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func describeNamespace(
         namespaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNamespaceResponse {
         let input = DescribeNamespaceRequest(
             namespaceName: namespaceName
@@ -505,7 +505,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func dissociateEntityFromThing(_ input: DissociateEntityFromThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DissociateEntityFromThingResponse {
+    public func dissociateEntityFromThing(_ input: DissociateEntityFromThingRequest, logger: Logger = .current) async throws -> DissociateEntityFromThingResponse {
         try await self.client.execute(
             operation: "DissociateEntityFromThing", 
             path: "/", 
@@ -526,7 +526,7 @@ public struct IoTThingsGraph: AWSService {
     public func dissociateEntityFromThing(
         entityType: EntityType,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DissociateEntityFromThingResponse {
         let input = DissociateEntityFromThingRequest(
             entityType: entityType, 
@@ -539,7 +539,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getEntities(_ input: GetEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEntitiesResponse {
+    public func getEntities(_ input: GetEntitiesRequest, logger: Logger = .current) async throws -> GetEntitiesResponse {
         try await self.client.execute(
             operation: "GetEntities", 
             path: "/", 
@@ -560,7 +560,7 @@ public struct IoTThingsGraph: AWSService {
     public func getEntities(
         ids: [String],
         namespaceVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEntitiesResponse {
         let input = GetEntitiesRequest(
             ids: ids, 
@@ -573,7 +573,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getFlowTemplate(_ input: GetFlowTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowTemplateResponse {
+    public func getFlowTemplate(_ input: GetFlowTemplateRequest, logger: Logger = .current) async throws -> GetFlowTemplateResponse {
         try await self.client.execute(
             operation: "GetFlowTemplate", 
             path: "/", 
@@ -594,7 +594,7 @@ public struct IoTThingsGraph: AWSService {
     public func getFlowTemplate(
         id: String,
         revisionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowTemplateResponse {
         let input = GetFlowTemplateRequest(
             id: id, 
@@ -607,7 +607,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getFlowTemplateRevisions(_ input: GetFlowTemplateRevisionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowTemplateRevisionsResponse {
+    public func getFlowTemplateRevisions(_ input: GetFlowTemplateRevisionsRequest, logger: Logger = .current) async throws -> GetFlowTemplateRevisionsResponse {
         try await self.client.execute(
             operation: "GetFlowTemplateRevisions", 
             path: "/", 
@@ -630,7 +630,7 @@ public struct IoTThingsGraph: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowTemplateRevisionsResponse {
         let input = GetFlowTemplateRevisionsRequest(
             id: id, 
@@ -644,7 +644,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getNamespaceDeletionStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetNamespaceDeletionStatusResponse {
+    public func getNamespaceDeletionStatus(logger: Logger = .current) async throws -> GetNamespaceDeletionStatusResponse {
         try await self.client.execute(
             operation: "GetNamespaceDeletionStatus", 
             path: "/", 
@@ -658,7 +658,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getSystemInstance(_ input: GetSystemInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSystemInstanceResponse {
+    public func getSystemInstance(_ input: GetSystemInstanceRequest, logger: Logger = .current) async throws -> GetSystemInstanceResponse {
         try await self.client.execute(
             operation: "GetSystemInstance", 
             path: "/", 
@@ -677,7 +677,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func getSystemInstance(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSystemInstanceResponse {
         let input = GetSystemInstanceRequest(
             id: id
@@ -689,7 +689,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getSystemTemplate(_ input: GetSystemTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSystemTemplateResponse {
+    public func getSystemTemplate(_ input: GetSystemTemplateRequest, logger: Logger = .current) async throws -> GetSystemTemplateResponse {
         try await self.client.execute(
             operation: "GetSystemTemplate", 
             path: "/", 
@@ -710,7 +710,7 @@ public struct IoTThingsGraph: AWSService {
     public func getSystemTemplate(
         id: String,
         revisionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSystemTemplateResponse {
         let input = GetSystemTemplateRequest(
             id: id, 
@@ -723,7 +723,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getSystemTemplateRevisions(_ input: GetSystemTemplateRevisionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSystemTemplateRevisionsResponse {
+    public func getSystemTemplateRevisions(_ input: GetSystemTemplateRevisionsRequest, logger: Logger = .current) async throws -> GetSystemTemplateRevisionsResponse {
         try await self.client.execute(
             operation: "GetSystemTemplateRevisions", 
             path: "/", 
@@ -746,7 +746,7 @@ public struct IoTThingsGraph: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSystemTemplateRevisionsResponse {
         let input = GetSystemTemplateRevisionsRequest(
             id: id, 
@@ -760,7 +760,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func getUploadStatus(_ input: GetUploadStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUploadStatusResponse {
+    public func getUploadStatus(_ input: GetUploadStatusRequest, logger: Logger = .current) async throws -> GetUploadStatusResponse {
         try await self.client.execute(
             operation: "GetUploadStatus", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func getUploadStatus(
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUploadStatusResponse {
         let input = GetUploadStatusRequest(
             uploadId: uploadId
@@ -791,7 +791,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func listFlowExecutionMessages(_ input: ListFlowExecutionMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowExecutionMessagesResponse {
+    public func listFlowExecutionMessages(_ input: ListFlowExecutionMessagesRequest, logger: Logger = .current) async throws -> ListFlowExecutionMessagesResponse {
         try await self.client.execute(
             operation: "ListFlowExecutionMessages", 
             path: "/", 
@@ -814,7 +814,7 @@ public struct IoTThingsGraph: AWSService {
         flowExecutionId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowExecutionMessagesResponse {
         let input = ListFlowExecutionMessagesRequest(
             flowExecutionId: flowExecutionId, 
@@ -828,7 +828,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -851,7 +851,7 @@ public struct IoTThingsGraph: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -865,7 +865,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func searchEntities(_ input: SearchEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchEntitiesResponse {
+    public func searchEntities(_ input: SearchEntitiesRequest, logger: Logger = .current) async throws -> SearchEntitiesResponse {
         try await self.client.execute(
             operation: "SearchEntities", 
             path: "/", 
@@ -892,7 +892,7 @@ public struct IoTThingsGraph: AWSService {
         maxResults: Int? = nil,
         namespaceVersion: Int64? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchEntitiesResponse {
         let input = SearchEntitiesRequest(
             entityTypes: entityTypes, 
@@ -908,7 +908,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func searchFlowExecutions(_ input: SearchFlowExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFlowExecutionsResponse {
+    public func searchFlowExecutions(_ input: SearchFlowExecutionsRequest, logger: Logger = .current) async throws -> SearchFlowExecutionsResponse {
         try await self.client.execute(
             operation: "SearchFlowExecutions", 
             path: "/", 
@@ -937,7 +937,7 @@ public struct IoTThingsGraph: AWSService {
         nextToken: String? = nil,
         startTime: Date? = nil,
         systemInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFlowExecutionsResponse {
         let input = SearchFlowExecutionsRequest(
             endTime: endTime, 
@@ -954,7 +954,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func searchFlowTemplates(_ input: SearchFlowTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFlowTemplatesResponse {
+    public func searchFlowTemplates(_ input: SearchFlowTemplatesRequest, logger: Logger = .current) async throws -> SearchFlowTemplatesResponse {
         try await self.client.execute(
             operation: "SearchFlowTemplates", 
             path: "/", 
@@ -977,7 +977,7 @@ public struct IoTThingsGraph: AWSService {
         filters: [FlowTemplateFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFlowTemplatesResponse {
         let input = SearchFlowTemplatesRequest(
             filters: filters, 
@@ -991,7 +991,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func searchSystemInstances(_ input: SearchSystemInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSystemInstancesResponse {
+    public func searchSystemInstances(_ input: SearchSystemInstancesRequest, logger: Logger = .current) async throws -> SearchSystemInstancesResponse {
         try await self.client.execute(
             operation: "SearchSystemInstances", 
             path: "/", 
@@ -1014,7 +1014,7 @@ public struct IoTThingsGraph: AWSService {
         filters: [SystemInstanceFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSystemInstancesResponse {
         let input = SearchSystemInstancesRequest(
             filters: filters, 
@@ -1028,7 +1028,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func searchSystemTemplates(_ input: SearchSystemTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSystemTemplatesResponse {
+    public func searchSystemTemplates(_ input: SearchSystemTemplatesRequest, logger: Logger = .current) async throws -> SearchSystemTemplatesResponse {
         try await self.client.execute(
             operation: "SearchSystemTemplates", 
             path: "/", 
@@ -1051,7 +1051,7 @@ public struct IoTThingsGraph: AWSService {
         filters: [SystemTemplateFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSystemTemplatesResponse {
         let input = SearchSystemTemplatesRequest(
             filters: filters, 
@@ -1065,7 +1065,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func searchThings(_ input: SearchThingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchThingsResponse {
+    public func searchThings(_ input: SearchThingsRequest, logger: Logger = .current) async throws -> SearchThingsResponse {
         try await self.client.execute(
             operation: "SearchThings", 
             path: "/", 
@@ -1090,7 +1090,7 @@ public struct IoTThingsGraph: AWSService {
         maxResults: Int? = nil,
         namespaceVersion: Int64? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchThingsResponse {
         let input = SearchThingsRequest(
             entityId: entityId, 
@@ -1105,7 +1105,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1126,7 +1126,7 @@ public struct IoTThingsGraph: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1139,7 +1139,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func undeploySystemInstance(_ input: UndeploySystemInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UndeploySystemInstanceResponse {
+    public func undeploySystemInstance(_ input: UndeploySystemInstanceRequest, logger: Logger = .current) async throws -> UndeploySystemInstanceResponse {
         try await self.client.execute(
             operation: "UndeploySystemInstance", 
             path: "/", 
@@ -1158,7 +1158,7 @@ public struct IoTThingsGraph: AWSService {
     @inlinable
     public func undeploySystemInstance(
         id: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UndeploySystemInstanceResponse {
         let input = UndeploySystemInstanceRequest(
             id: id
@@ -1170,7 +1170,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1191,7 +1191,7 @@ public struct IoTThingsGraph: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1204,7 +1204,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func updateFlowTemplate(_ input: UpdateFlowTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowTemplateResponse {
+    public func updateFlowTemplate(_ input: UpdateFlowTemplateRequest, logger: Logger = .current) async throws -> UpdateFlowTemplateResponse {
         try await self.client.execute(
             operation: "UpdateFlowTemplate", 
             path: "/", 
@@ -1227,7 +1227,7 @@ public struct IoTThingsGraph: AWSService {
         compatibleNamespaceVersion: Int64? = nil,
         definition: DefinitionDocument,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowTemplateResponse {
         let input = UpdateFlowTemplateRequest(
             compatibleNamespaceVersion: compatibleNamespaceVersion, 
@@ -1241,7 +1241,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func updateSystemTemplate(_ input: UpdateSystemTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSystemTemplateResponse {
+    public func updateSystemTemplate(_ input: UpdateSystemTemplateRequest, logger: Logger = .current) async throws -> UpdateSystemTemplateResponse {
         try await self.client.execute(
             operation: "UpdateSystemTemplate", 
             path: "/", 
@@ -1264,7 +1264,7 @@ public struct IoTThingsGraph: AWSService {
         compatibleNamespaceVersion: Int64? = nil,
         definition: DefinitionDocument,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSystemTemplateResponse {
         let input = UpdateSystemTemplateRequest(
             compatibleNamespaceVersion: compatibleNamespaceVersion, 
@@ -1278,7 +1278,7 @@ public struct IoTThingsGraph: AWSService {
     @available(*, deprecated, message: "since: 2022-08-30")
     @Sendable
     @inlinable
-    public func uploadEntityDefinitions(_ input: UploadEntityDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UploadEntityDefinitionsResponse {
+    public func uploadEntityDefinitions(_ input: UploadEntityDefinitionsRequest, logger: Logger = .current) async throws -> UploadEntityDefinitionsResponse {
         try await self.client.execute(
             operation: "UploadEntityDefinitions", 
             path: "/", 
@@ -1301,7 +1301,7 @@ public struct IoTThingsGraph: AWSService {
         deprecateExistingEntities: Bool? = nil,
         document: DefinitionDocument? = nil,
         syncWithPublicNamespace: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UploadEntityDefinitionsResponse {
         let input = UploadEntityDefinitionsRequest(
             deprecateExistingEntities: deprecateExistingEntities, 
@@ -1334,7 +1334,7 @@ extension IoTThingsGraph {
     @inlinable
     public func getFlowTemplateRevisionsPaginator(
         _ input: GetFlowTemplateRevisionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFlowTemplateRevisionsRequest, GetFlowTemplateRevisionsResponse> {
         return .init(
             input: input,
@@ -1355,7 +1355,7 @@ extension IoTThingsGraph {
     public func getFlowTemplateRevisionsPaginator(
         id: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFlowTemplateRevisionsRequest, GetFlowTemplateRevisionsResponse> {
         let input = GetFlowTemplateRevisionsRequest(
             id: id, 
@@ -1373,7 +1373,7 @@ extension IoTThingsGraph {
     @inlinable
     public func getSystemTemplateRevisionsPaginator(
         _ input: GetSystemTemplateRevisionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSystemTemplateRevisionsRequest, GetSystemTemplateRevisionsResponse> {
         return .init(
             input: input,
@@ -1394,7 +1394,7 @@ extension IoTThingsGraph {
     public func getSystemTemplateRevisionsPaginator(
         id: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSystemTemplateRevisionsRequest, GetSystemTemplateRevisionsResponse> {
         let input = GetSystemTemplateRevisionsRequest(
             id: id, 
@@ -1412,7 +1412,7 @@ extension IoTThingsGraph {
     @inlinable
     public func listFlowExecutionMessagesPaginator(
         _ input: ListFlowExecutionMessagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowExecutionMessagesRequest, ListFlowExecutionMessagesResponse> {
         return .init(
             input: input,
@@ -1433,7 +1433,7 @@ extension IoTThingsGraph {
     public func listFlowExecutionMessagesPaginator(
         flowExecutionId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowExecutionMessagesRequest, ListFlowExecutionMessagesResponse> {
         let input = ListFlowExecutionMessagesRequest(
             flowExecutionId: flowExecutionId, 
@@ -1451,7 +1451,7 @@ extension IoTThingsGraph {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -1472,7 +1472,7 @@ extension IoTThingsGraph {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -1490,7 +1490,7 @@ extension IoTThingsGraph {
     @inlinable
     public func searchEntitiesPaginator(
         _ input: SearchEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchEntitiesRequest, SearchEntitiesResponse> {
         return .init(
             input: input,
@@ -1515,7 +1515,7 @@ extension IoTThingsGraph {
         filters: [EntityFilter]? = nil,
         maxResults: Int? = nil,
         namespaceVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchEntitiesRequest, SearchEntitiesResponse> {
         let input = SearchEntitiesRequest(
             entityTypes: entityTypes, 
@@ -1535,7 +1535,7 @@ extension IoTThingsGraph {
     @inlinable
     public func searchFlowExecutionsPaginator(
         _ input: SearchFlowExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchFlowExecutionsRequest, SearchFlowExecutionsResponse> {
         return .init(
             input: input,
@@ -1562,7 +1562,7 @@ extension IoTThingsGraph {
         maxResults: Int? = nil,
         startTime: Date? = nil,
         systemInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchFlowExecutionsRequest, SearchFlowExecutionsResponse> {
         let input = SearchFlowExecutionsRequest(
             endTime: endTime, 
@@ -1583,7 +1583,7 @@ extension IoTThingsGraph {
     @inlinable
     public func searchFlowTemplatesPaginator(
         _ input: SearchFlowTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchFlowTemplatesRequest, SearchFlowTemplatesResponse> {
         return .init(
             input: input,
@@ -1604,7 +1604,7 @@ extension IoTThingsGraph {
     public func searchFlowTemplatesPaginator(
         filters: [FlowTemplateFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchFlowTemplatesRequest, SearchFlowTemplatesResponse> {
         let input = SearchFlowTemplatesRequest(
             filters: filters, 
@@ -1622,7 +1622,7 @@ extension IoTThingsGraph {
     @inlinable
     public func searchSystemInstancesPaginator(
         _ input: SearchSystemInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSystemInstancesRequest, SearchSystemInstancesResponse> {
         return .init(
             input: input,
@@ -1643,7 +1643,7 @@ extension IoTThingsGraph {
     public func searchSystemInstancesPaginator(
         filters: [SystemInstanceFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSystemInstancesRequest, SearchSystemInstancesResponse> {
         let input = SearchSystemInstancesRequest(
             filters: filters, 
@@ -1661,7 +1661,7 @@ extension IoTThingsGraph {
     @inlinable
     public func searchSystemTemplatesPaginator(
         _ input: SearchSystemTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSystemTemplatesRequest, SearchSystemTemplatesResponse> {
         return .init(
             input: input,
@@ -1682,7 +1682,7 @@ extension IoTThingsGraph {
     public func searchSystemTemplatesPaginator(
         filters: [SystemTemplateFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSystemTemplatesRequest, SearchSystemTemplatesResponse> {
         let input = SearchSystemTemplatesRequest(
             filters: filters, 
@@ -1700,7 +1700,7 @@ extension IoTThingsGraph {
     @inlinable
     public func searchThingsPaginator(
         _ input: SearchThingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchThingsRequest, SearchThingsResponse> {
         return .init(
             input: input,
@@ -1723,7 +1723,7 @@ extension IoTThingsGraph {
         entityId: String,
         maxResults: Int? = nil,
         namespaceVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchThingsRequest, SearchThingsResponse> {
         let input = SearchThingsRequest(
             entityId: entityId, 

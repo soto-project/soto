@@ -131,7 +131,7 @@ public struct CloudFront: AWSService {
     ///  The AssociateAlias API operation only supports standard distributions. To move domains between distribution tenants and/or standard distributions, we recommend that you use the UpdateDomainAssociation API operation instead.  Associates an alias with a CloudFront standard distribution. An alias is commonly known as a custom domain or vanity domain. It can also be called a CNAME or alternate domain name. With this operation, you can move an alias that's already used for a standard distribution to a different standard distribution. This prevents the downtime that could occur if you first remove the alias from one standard distribution and then separately add the alias to another standard distribution. To use this operation, specify the alias and the ID of the target standard distribution. For more information, including how to set up the target standard distribution, prerequisites that you must complete, and other restrictions, see Moving an alternate domain name to a different standard distribution or distribution tenant in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func associateAlias(_ input: AssociateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateAlias(_ input: AssociateAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateAlias", 
             path: "/2020-05-31/distribution/{TargetDistributionId}/associate-alias", 
@@ -151,7 +151,7 @@ public struct CloudFront: AWSService {
     public func associateAlias(
         alias: String,
         targetDistributionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateAliasRequest(
             alias: alias, 
@@ -163,7 +163,7 @@ public struct CloudFront: AWSService {
     /// Associates the WAF web ACL with a distribution tenant.
     @Sendable
     @inlinable
-    public func associateDistributionTenantWebACL(_ input: AssociateDistributionTenantWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDistributionTenantWebACLResult {
+    public func associateDistributionTenantWebACL(_ input: AssociateDistributionTenantWebACLRequest, logger: Logger = .current) async throws -> AssociateDistributionTenantWebACLResult {
         try await self.client.execute(
             operation: "AssociateDistributionTenantWebACL", 
             path: "/2020-05-31/distribution-tenant/{Id}/associate-web-acl", 
@@ -185,7 +185,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         webACLArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDistributionTenantWebACLResult {
         let input = AssociateDistributionTenantWebACLRequest(
             id: id, 
@@ -198,7 +198,7 @@ public struct CloudFront: AWSService {
     /// Associates the WAF web ACL with a distribution.
     @Sendable
     @inlinable
-    public func associateDistributionWebACL(_ input: AssociateDistributionWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDistributionWebACLResult {
+    public func associateDistributionWebACL(_ input: AssociateDistributionWebACLRequest, logger: Logger = .current) async throws -> AssociateDistributionWebACLResult {
         try await self.client.execute(
             operation: "AssociateDistributionWebACL", 
             path: "/2020-05-31/distribution/{Id}/associate-web-acl", 
@@ -220,7 +220,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         webACLArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDistributionWebACLResult {
         let input = AssociateDistributionWebACLRequest(
             id: id, 
@@ -233,7 +233,7 @@ public struct CloudFront: AWSService {
     /// Creates a staging distribution using the configuration of the provided primary distribution. A staging distribution is a copy of an existing distribution (called the primary distribution) that you can use in a continuous deployment workflow. After you create a staging distribution, you can use UpdateDistribution to modify the staging distribution's configuration. Then you can use CreateContinuousDeploymentPolicy to incrementally move traffic to the staging distribution. This API operation requires the following IAM permissions:    GetDistribution     CreateDistribution     CopyDistribution
     @Sendable
     @inlinable
-    public func copyDistribution(_ input: CopyDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyDistributionResult {
+    public func copyDistribution(_ input: CopyDistributionRequest, logger: Logger = .current) async throws -> CopyDistributionResult {
         try await self.client.execute(
             operation: "CopyDistribution", 
             path: "/2020-05-31/distribution/{PrimaryDistributionId}/copy", 
@@ -259,7 +259,7 @@ public struct CloudFront: AWSService {
         ifMatch: String? = nil,
         primaryDistributionId: String,
         staging: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyDistributionResult {
         let input = CopyDistributionRequest(
             callerReference: callerReference, 
@@ -274,7 +274,7 @@ public struct CloudFront: AWSService {
     /// Creates an Anycast static IP list.
     @Sendable
     @inlinable
-    public func createAnycastIpList(_ input: CreateAnycastIpListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnycastIpListResult {
+    public func createAnycastIpList(_ input: CreateAnycastIpListRequest, logger: Logger = .current) async throws -> CreateAnycastIpListResult {
         try await self.client.execute(
             operation: "CreateAnycastIpList", 
             path: "/2020-05-31/anycast-ip-list", 
@@ -300,7 +300,7 @@ public struct CloudFront: AWSService {
         ipCount: Int,
         name: String,
         tags: Tags? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnycastIpListResult {
         let input = CreateAnycastIpListRequest(
             ipAddressType: ipAddressType, 
@@ -315,7 +315,7 @@ public struct CloudFront: AWSService {
     /// Creates a cache policy. After you create a cache policy, you can attach it to one or more cache behaviors. When it's attached to a cache behavior, the cache policy determines the following:   The values that CloudFront includes in the cache key. These values can include HTTP headers, cookies, and URL query strings. CloudFront uses the cache key to find an object in its cache that it can return to the viewer.   The default, minimum, and maximum time to live (TTL) values that you want objects to stay in the CloudFront cache.  If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the Cache-Control: no-cache, no-store, or private directives are present in the origin headers.    The headers, cookies, and query strings that are included in the cache key are also included in requests that CloudFront sends to the origin. CloudFront sends a request when it can't find an object in its cache that matches the request's cache key. If you want to send values to the origin but not include them in the cache key, use OriginRequestPolicy. For more information about cache policies, see Controlling the cache key in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createCachePolicy(_ input: CreateCachePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCachePolicyResult {
+    public func createCachePolicy(_ input: CreateCachePolicyRequest, logger: Logger = .current) async throws -> CreateCachePolicyResult {
         try await self.client.execute(
             operation: "CreateCachePolicy", 
             path: "/2020-05-31/cache-policy", 
@@ -333,7 +333,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createCachePolicy(
         cachePolicyConfig: CachePolicyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCachePolicyResult {
         let input = CreateCachePolicyRequest(
             cachePolicyConfig: cachePolicyConfig
@@ -344,7 +344,7 @@ public struct CloudFront: AWSService {
     /// Creates a new origin access identity. If you're using Amazon S3 for your origin, you can use an origin access identity to require users to access your content using a CloudFront URL instead of the Amazon S3 URL. For more information about how to use origin access identities, see Serving Private Content through CloudFront in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createCloudFrontOriginAccessIdentity(_ input: CreateCloudFrontOriginAccessIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudFrontOriginAccessIdentityResult {
+    public func createCloudFrontOriginAccessIdentity(_ input: CreateCloudFrontOriginAccessIdentityRequest, logger: Logger = .current) async throws -> CreateCloudFrontOriginAccessIdentityResult {
         try await self.client.execute(
             operation: "CreateCloudFrontOriginAccessIdentity", 
             path: "/2020-05-31/origin-access-identity/cloudfront", 
@@ -362,7 +362,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createCloudFrontOriginAccessIdentity(
         cloudFrontOriginAccessIdentityConfig: CloudFrontOriginAccessIdentityConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudFrontOriginAccessIdentityResult {
         let input = CreateCloudFrontOriginAccessIdentityRequest(
             cloudFrontOriginAccessIdentityConfig: cloudFrontOriginAccessIdentityConfig
@@ -373,7 +373,7 @@ public struct CloudFront: AWSService {
     /// Creates a connection function.
     @Sendable
     @inlinable
-    public func createConnectionFunction(_ input: CreateConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionFunctionResult {
+    public func createConnectionFunction(_ input: CreateConnectionFunctionRequest, logger: Logger = .current) async throws -> CreateConnectionFunctionResult {
         try await self.client.execute(
             operation: "CreateConnectionFunction", 
             path: "/2020-05-31/connection-function", 
@@ -397,7 +397,7 @@ public struct CloudFront: AWSService {
         connectionFunctionConfig: FunctionConfig,
         name: String,
         tags: Tags? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionFunctionResult {
         let input = CreateConnectionFunctionRequest(
             connectionFunctionCode: connectionFunctionCode, 
@@ -411,7 +411,7 @@ public struct CloudFront: AWSService {
     /// Creates a connection group.
     @Sendable
     @inlinable
-    public func createConnectionGroup(_ input: CreateConnectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionGroupResult {
+    public func createConnectionGroup(_ input: CreateConnectionGroupRequest, logger: Logger = .current) async throws -> CreateConnectionGroupResult {
         try await self.client.execute(
             operation: "CreateConnectionGroup", 
             path: "/2020-05-31/connection-group", 
@@ -437,7 +437,7 @@ public struct CloudFront: AWSService {
         ipv6Enabled: Bool? = nil,
         name: String,
         tags: Tags? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionGroupResult {
         let input = CreateConnectionGroupRequest(
             anycastIpListId: anycastIpListId, 
@@ -452,7 +452,7 @@ public struct CloudFront: AWSService {
     /// Creates a continuous deployment policy that distributes traffic for a custom domain name to two different CloudFront distributions. To use a continuous deployment policy, first use CopyDistribution to create a staging distribution, then use UpdateDistribution to modify the staging distribution's configuration. After you create and update a staging distribution, you can use a continuous deployment policy to incrementally move traffic to the staging distribution. This workflow enables you to test changes to a distribution's configuration before moving all of your domain's production traffic to the new configuration.
     @Sendable
     @inlinable
-    public func createContinuousDeploymentPolicy(_ input: CreateContinuousDeploymentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContinuousDeploymentPolicyResult {
+    public func createContinuousDeploymentPolicy(_ input: CreateContinuousDeploymentPolicyRequest, logger: Logger = .current) async throws -> CreateContinuousDeploymentPolicyResult {
         try await self.client.execute(
             operation: "CreateContinuousDeploymentPolicy", 
             path: "/2020-05-31/continuous-deployment-policy", 
@@ -470,7 +470,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createContinuousDeploymentPolicy(
         continuousDeploymentPolicyConfig: ContinuousDeploymentPolicyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContinuousDeploymentPolicyResult {
         let input = CreateContinuousDeploymentPolicyRequest(
             continuousDeploymentPolicyConfig: continuousDeploymentPolicyConfig
@@ -481,7 +481,7 @@ public struct CloudFront: AWSService {
     /// Creates a CloudFront distribution.
     @Sendable
     @inlinable
-    public func createDistribution(_ input: CreateDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDistributionResult {
+    public func createDistribution(_ input: CreateDistributionRequest, logger: Logger = .current) async throws -> CreateDistributionResult {
         try await self.client.execute(
             operation: "CreateDistribution", 
             path: "/2020-05-31/distribution", 
@@ -499,7 +499,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createDistribution(
         distributionConfig: DistributionConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDistributionResult {
         let input = CreateDistributionRequest(
             distributionConfig: distributionConfig
@@ -510,7 +510,7 @@ public struct CloudFront: AWSService {
     /// Creates a distribution tenant.
     @Sendable
     @inlinable
-    public func createDistributionTenant(_ input: CreateDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDistributionTenantResult {
+    public func createDistributionTenant(_ input: CreateDistributionTenantRequest, logger: Logger = .current) async throws -> CreateDistributionTenantResult {
         try await self.client.execute(
             operation: "CreateDistributionTenant", 
             path: "/2020-05-31/distribution-tenant", 
@@ -544,7 +544,7 @@ public struct CloudFront: AWSService {
         name: String,
         parameters: [Parameter]? = nil,
         tags: Tags? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDistributionTenantResult {
         let input = CreateDistributionTenantRequest(
             connectionGroupId: connectionGroupId, 
@@ -563,7 +563,7 @@ public struct CloudFront: AWSService {
     /// Create a new distribution with tags. This API operation requires the following IAM permissions:    CreateDistribution     TagResource
     @Sendable
     @inlinable
-    public func createDistributionWithTags(_ input: CreateDistributionWithTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDistributionWithTagsResult {
+    public func createDistributionWithTags(_ input: CreateDistributionWithTagsRequest, logger: Logger = .current) async throws -> CreateDistributionWithTagsResult {
         try await self.client.execute(
             operation: "CreateDistributionWithTags", 
             path: "/2020-05-31/distribution?WithTags", 
@@ -581,7 +581,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createDistributionWithTags(
         distributionConfigWithTags: DistributionConfigWithTags,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDistributionWithTagsResult {
         let input = CreateDistributionWithTagsRequest(
             distributionConfigWithTags: distributionConfigWithTags
@@ -592,7 +592,7 @@ public struct CloudFront: AWSService {
     /// Create a new field-level encryption configuration.
     @Sendable
     @inlinable
-    public func createFieldLevelEncryptionConfig(_ input: CreateFieldLevelEncryptionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFieldLevelEncryptionConfigResult {
+    public func createFieldLevelEncryptionConfig(_ input: CreateFieldLevelEncryptionConfigRequest, logger: Logger = .current) async throws -> CreateFieldLevelEncryptionConfigResult {
         try await self.client.execute(
             operation: "CreateFieldLevelEncryptionConfig", 
             path: "/2020-05-31/field-level-encryption", 
@@ -610,7 +610,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createFieldLevelEncryptionConfig(
         fieldLevelEncryptionConfig: FieldLevelEncryptionConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFieldLevelEncryptionConfigResult {
         let input = CreateFieldLevelEncryptionConfigRequest(
             fieldLevelEncryptionConfig: fieldLevelEncryptionConfig
@@ -621,7 +621,7 @@ public struct CloudFront: AWSService {
     /// Create a field-level encryption profile.
     @Sendable
     @inlinable
-    public func createFieldLevelEncryptionProfile(_ input: CreateFieldLevelEncryptionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFieldLevelEncryptionProfileResult {
+    public func createFieldLevelEncryptionProfile(_ input: CreateFieldLevelEncryptionProfileRequest, logger: Logger = .current) async throws -> CreateFieldLevelEncryptionProfileResult {
         try await self.client.execute(
             operation: "CreateFieldLevelEncryptionProfile", 
             path: "/2020-05-31/field-level-encryption-profile", 
@@ -639,7 +639,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createFieldLevelEncryptionProfile(
         fieldLevelEncryptionProfileConfig: FieldLevelEncryptionProfileConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFieldLevelEncryptionProfileResult {
         let input = CreateFieldLevelEncryptionProfileRequest(
             fieldLevelEncryptionProfileConfig: fieldLevelEncryptionProfileConfig
@@ -650,7 +650,7 @@ public struct CloudFront: AWSService {
     /// Creates a CloudFront function. To create a function, you provide the function code and some configuration information about the function. The response contains an Amazon Resource Name (ARN) that uniquely identifies the function. When you create a function, it's in the DEVELOPMENT stage. In this stage, you can test the function with TestFunction, and update it with UpdateFunction. When you're ready to use your function with a CloudFront distribution, use PublishFunction to copy the function from the DEVELOPMENT stage to LIVE. When it's live, you can attach the function to a distribution's cache behavior, using the function's ARN.
     @Sendable
     @inlinable
-    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFunctionResult {
+    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = .current) async throws -> CreateFunctionResult {
         try await self.client.execute(
             operation: "CreateFunction", 
             path: "/2020-05-31/function", 
@@ -674,7 +674,7 @@ public struct CloudFront: AWSService {
         functionConfig: FunctionConfig,
         name: String,
         tags: Tags? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFunctionResult {
         let input = CreateFunctionRequest(
             functionCode: functionCode, 
@@ -688,7 +688,7 @@ public struct CloudFront: AWSService {
     /// Create a new invalidation. For more information, see Invalidating files in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createInvalidation(_ input: CreateInvalidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvalidationResult {
+    public func createInvalidation(_ input: CreateInvalidationRequest, logger: Logger = .current) async throws -> CreateInvalidationResult {
         try await self.client.execute(
             operation: "CreateInvalidation", 
             path: "/2020-05-31/distribution/{DistributionId}/invalidation", 
@@ -708,7 +708,7 @@ public struct CloudFront: AWSService {
     public func createInvalidation(
         distributionId: String,
         invalidationBatch: InvalidationBatch,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvalidationResult {
         let input = CreateInvalidationRequest(
             distributionId: distributionId, 
@@ -720,7 +720,7 @@ public struct CloudFront: AWSService {
     /// Creates an invalidation for a distribution tenant. For more information, see Invalidating files in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createInvalidationForDistributionTenant(_ input: CreateInvalidationForDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvalidationForDistributionTenantResult {
+    public func createInvalidationForDistributionTenant(_ input: CreateInvalidationForDistributionTenantRequest, logger: Logger = .current) async throws -> CreateInvalidationForDistributionTenantResult {
         try await self.client.execute(
             operation: "CreateInvalidationForDistributionTenant", 
             path: "/2020-05-31/distribution-tenant/{Id}/invalidation", 
@@ -740,7 +740,7 @@ public struct CloudFront: AWSService {
     public func createInvalidationForDistributionTenant(
         id: String,
         invalidationBatch: InvalidationBatch,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvalidationForDistributionTenantResult {
         let input = CreateInvalidationForDistributionTenantRequest(
             id: id, 
@@ -752,7 +752,7 @@ public struct CloudFront: AWSService {
     /// Creates a key group that you can use with CloudFront signed URLs and signed cookies. To create a key group, you must specify at least one public key for the key group. After you create a key group, you can reference it from one or more cache behaviors. When you reference a key group in a cache behavior, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with a private key whose corresponding public key is in the key group. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see Serving private content in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createKeyGroup(_ input: CreateKeyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeyGroupResult {
+    public func createKeyGroup(_ input: CreateKeyGroupRequest, logger: Logger = .current) async throws -> CreateKeyGroupResult {
         try await self.client.execute(
             operation: "CreateKeyGroup", 
             path: "/2020-05-31/key-group", 
@@ -770,7 +770,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createKeyGroup(
         keyGroupConfig: KeyGroupConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeyGroupResult {
         let input = CreateKeyGroupRequest(
             keyGroupConfig: keyGroupConfig
@@ -781,7 +781,7 @@ public struct CloudFront: AWSService {
     /// Specifies the key value store resource to add to your account. In your account, the key value store names must be unique. You can also import key value store data in JSON format from an S3 bucket by providing a valid ImportSource that you own.
     @Sendable
     @inlinable
-    public func createKeyValueStore(_ input: CreateKeyValueStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeyValueStoreResult {
+    public func createKeyValueStore(_ input: CreateKeyValueStoreRequest, logger: Logger = .current) async throws -> CreateKeyValueStoreResult {
         try await self.client.execute(
             operation: "CreateKeyValueStore", 
             path: "/2020-05-31/key-value-store", 
@@ -805,7 +805,7 @@ public struct CloudFront: AWSService {
         importSource: ImportSource? = nil,
         name: String,
         tags: Tags? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeyValueStoreResult {
         let input = CreateKeyValueStoreRequest(
             comment: comment, 
@@ -819,7 +819,7 @@ public struct CloudFront: AWSService {
     /// Enables or disables additional Amazon CloudWatch metrics for the specified CloudFront distribution. The additional metrics incur an additional cost. For more information, see Viewing additional CloudFront distribution metrics in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createMonitoringSubscription(_ input: CreateMonitoringSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitoringSubscriptionResult {
+    public func createMonitoringSubscription(_ input: CreateMonitoringSubscriptionRequest, logger: Logger = .current) async throws -> CreateMonitoringSubscriptionResult {
         try await self.client.execute(
             operation: "CreateMonitoringSubscription", 
             path: "/2020-05-31/distributions/{DistributionId}/monitoring-subscription", 
@@ -839,7 +839,7 @@ public struct CloudFront: AWSService {
     public func createMonitoringSubscription(
         distributionId: String,
         monitoringSubscription: MonitoringSubscription,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitoringSubscriptionResult {
         let input = CreateMonitoringSubscriptionRequest(
             distributionId: distributionId, 
@@ -851,7 +851,7 @@ public struct CloudFront: AWSService {
     /// Creates a new origin access control in CloudFront. After you create an origin access control, you can add it to an origin in a CloudFront distribution so that CloudFront sends authenticated (signed) requests to the origin. This makes it possible to block public access to the origin, allowing viewers (users) to access the origin's content only through CloudFront. For more information about using a CloudFront origin access control, see Restricting access to an Amazon Web Services origin in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createOriginAccessControl(_ input: CreateOriginAccessControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOriginAccessControlResult {
+    public func createOriginAccessControl(_ input: CreateOriginAccessControlRequest, logger: Logger = .current) async throws -> CreateOriginAccessControlResult {
         try await self.client.execute(
             operation: "CreateOriginAccessControl", 
             path: "/2020-05-31/origin-access-control", 
@@ -869,7 +869,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createOriginAccessControl(
         originAccessControlConfig: OriginAccessControlConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOriginAccessControlResult {
         let input = CreateOriginAccessControlRequest(
             originAccessControlConfig: originAccessControlConfig
@@ -880,7 +880,7 @@ public struct CloudFront: AWSService {
     /// Creates an origin request policy. After you create an origin request policy, you can attach it to one or more cache behaviors. When it's attached to a cache behavior, the origin request policy determines the values that CloudFront includes in requests that it sends to the origin. Each request that CloudFront sends to the origin includes the following:   The request body and the URL path (without the domain name) from the viewer request.   The headers that CloudFront automatically includes in every origin request, including Host, User-Agent, and X-Amz-Cf-Id.   All HTTP headers, cookies, and URL query strings that are specified in the cache policy or the origin request policy. These can include items from the viewer request and, in the case of headers, additional ones that are added by CloudFront.   CloudFront sends a request when it can't find a valid object in its cache that matches the request. If you want to send values to the origin and also include them in the cache key, use CachePolicy. For more information about origin request policies, see Controlling origin requests in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createOriginRequestPolicy(_ input: CreateOriginRequestPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOriginRequestPolicyResult {
+    public func createOriginRequestPolicy(_ input: CreateOriginRequestPolicyRequest, logger: Logger = .current) async throws -> CreateOriginRequestPolicyResult {
         try await self.client.execute(
             operation: "CreateOriginRequestPolicy", 
             path: "/2020-05-31/origin-request-policy", 
@@ -898,7 +898,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createOriginRequestPolicy(
         originRequestPolicyConfig: OriginRequestPolicyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOriginRequestPolicyResult {
         let input = CreateOriginRequestPolicyRequest(
             originRequestPolicyConfig: originRequestPolicyConfig
@@ -909,7 +909,7 @@ public struct CloudFront: AWSService {
     /// Uploads a public key to CloudFront that you can use with signed URLs and signed cookies, or with field-level encryption.
     @Sendable
     @inlinable
-    public func createPublicKey(_ input: CreatePublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePublicKeyResult {
+    public func createPublicKey(_ input: CreatePublicKeyRequest, logger: Logger = .current) async throws -> CreatePublicKeyResult {
         try await self.client.execute(
             operation: "CreatePublicKey", 
             path: "/2020-05-31/public-key", 
@@ -927,7 +927,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createPublicKey(
         publicKeyConfig: PublicKeyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePublicKeyResult {
         let input = CreatePublicKeyRequest(
             publicKeyConfig: publicKeyConfig
@@ -938,7 +938,7 @@ public struct CloudFront: AWSService {
     /// Creates a real-time log configuration. After you create a real-time log configuration, you can attach it to one or more cache behaviors to send real-time log data to the specified Amazon Kinesis data stream. For more information about real-time log configurations, see Real-time logs in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createRealtimeLogConfig(_ input: CreateRealtimeLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRealtimeLogConfigResult {
+    public func createRealtimeLogConfig(_ input: CreateRealtimeLogConfigRequest, logger: Logger = .current) async throws -> CreateRealtimeLogConfigResult {
         try await self.client.execute(
             operation: "CreateRealtimeLogConfig", 
             path: "/2020-05-31/realtime-log-config", 
@@ -962,7 +962,7 @@ public struct CloudFront: AWSService {
         fields: [String],
         name: String,
         samplingRate: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRealtimeLogConfigResult {
         let input = CreateRealtimeLogConfigRequest(
             endPoints: endPoints, 
@@ -976,7 +976,7 @@ public struct CloudFront: AWSService {
     /// Creates a response headers policy. A response headers policy contains information about a set of HTTP headers. To create a response headers policy, you provide some metadata about the policy and a set of configurations that specify the headers. After you create a response headers policy, you can use its ID to attach it to one or more cache behaviors in a CloudFront distribution. When it's attached to a cache behavior, the response headers policy affects the HTTP headers that CloudFront includes in HTTP responses to requests that match the cache behavior. CloudFront adds or removes response headers according to the configuration of the response headers policy. For more information, see Adding or removing HTTP headers in CloudFront responses in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func createResponseHeadersPolicy(_ input: CreateResponseHeadersPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResponseHeadersPolicyResult {
+    public func createResponseHeadersPolicy(_ input: CreateResponseHeadersPolicyRequest, logger: Logger = .current) async throws -> CreateResponseHeadersPolicyResult {
         try await self.client.execute(
             operation: "CreateResponseHeadersPolicy", 
             path: "/2020-05-31/response-headers-policy", 
@@ -994,7 +994,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createResponseHeadersPolicy(
         responseHeadersPolicyConfig: ResponseHeadersPolicyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResponseHeadersPolicyResult {
         let input = CreateResponseHeadersPolicyRequest(
             responseHeadersPolicyConfig: responseHeadersPolicyConfig
@@ -1005,7 +1005,7 @@ public struct CloudFront: AWSService {
     /// This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum.
     @Sendable
     @inlinable
-    public func createStreamingDistribution(_ input: CreateStreamingDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamingDistributionResult {
+    public func createStreamingDistribution(_ input: CreateStreamingDistributionRequest, logger: Logger = .current) async throws -> CreateStreamingDistributionResult {
         try await self.client.execute(
             operation: "CreateStreamingDistribution", 
             path: "/2020-05-31/streaming-distribution", 
@@ -1023,7 +1023,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createStreamingDistribution(
         streamingDistributionConfig: StreamingDistributionConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamingDistributionResult {
         let input = CreateStreamingDistributionRequest(
             streamingDistributionConfig: streamingDistributionConfig
@@ -1034,7 +1034,7 @@ public struct CloudFront: AWSService {
     /// This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum.
     @Sendable
     @inlinable
-    public func createStreamingDistributionWithTags(_ input: CreateStreamingDistributionWithTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamingDistributionWithTagsResult {
+    public func createStreamingDistributionWithTags(_ input: CreateStreamingDistributionWithTagsRequest, logger: Logger = .current) async throws -> CreateStreamingDistributionWithTagsResult {
         try await self.client.execute(
             operation: "CreateStreamingDistributionWithTags", 
             path: "/2020-05-31/streaming-distribution?WithTags", 
@@ -1052,7 +1052,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func createStreamingDistributionWithTags(
         streamingDistributionConfigWithTags: StreamingDistributionConfigWithTags,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamingDistributionWithTagsResult {
         let input = CreateStreamingDistributionWithTagsRequest(
             streamingDistributionConfigWithTags: streamingDistributionConfigWithTags
@@ -1063,7 +1063,7 @@ public struct CloudFront: AWSService {
     /// Creates a trust store.
     @Sendable
     @inlinable
-    public func createTrustStore(_ input: CreateTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustStoreResult {
+    public func createTrustStore(_ input: CreateTrustStoreRequest, logger: Logger = .current) async throws -> CreateTrustStoreResult {
         try await self.client.execute(
             operation: "CreateTrustStore", 
             path: "/2020-05-31/trust-store", 
@@ -1087,7 +1087,7 @@ public struct CloudFront: AWSService {
         name: String,
         tags: Tags? = nil,
         useClientCertificateOCSPEndpoint: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrustStoreResult {
         let input = CreateTrustStoreRequest(
             caCertificatesBundleSource: caCertificatesBundleSource, 
@@ -1101,7 +1101,7 @@ public struct CloudFront: AWSService {
     /// Create an Amazon CloudFront VPC origin.
     @Sendable
     @inlinable
-    public func createVpcOrigin(_ input: CreateVpcOriginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcOriginResult {
+    public func createVpcOrigin(_ input: CreateVpcOriginRequest, logger: Logger = .current) async throws -> CreateVpcOriginResult {
         try await self.client.execute(
             operation: "CreateVpcOrigin", 
             path: "/2020-05-31/vpc-origin", 
@@ -1121,7 +1121,7 @@ public struct CloudFront: AWSService {
     public func createVpcOrigin(
         tags: Tags? = nil,
         vpcOriginEndpointConfig: VpcOriginEndpointConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcOriginResult {
         let input = CreateVpcOriginRequest(
             tags: tags, 
@@ -1133,7 +1133,7 @@ public struct CloudFront: AWSService {
     /// Deletes an Anycast static IP list.
     @Sendable
     @inlinable
-    public func deleteAnycastIpList(_ input: DeleteAnycastIpListRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAnycastIpList(_ input: DeleteAnycastIpListRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAnycastIpList", 
             path: "/2020-05-31/anycast-ip-list/{Id}", 
@@ -1153,7 +1153,7 @@ public struct CloudFront: AWSService {
     public func deleteAnycastIpList(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAnycastIpListRequest(
             id: id, 
@@ -1165,7 +1165,7 @@ public struct CloudFront: AWSService {
     /// Deletes a cache policy. You cannot delete a cache policy if it's attached to a cache behavior. First update your distributions to remove the cache policy from all cache behaviors, then delete the cache policy. To delete a cache policy, you must provide the policy's identifier and version. To get these values, you can use ListCachePolicies or GetCachePolicy.
     @Sendable
     @inlinable
-    public func deleteCachePolicy(_ input: DeleteCachePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCachePolicy(_ input: DeleteCachePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCachePolicy", 
             path: "/2020-05-31/cache-policy/{Id}", 
@@ -1185,7 +1185,7 @@ public struct CloudFront: AWSService {
     public func deleteCachePolicy(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCachePolicyRequest(
             id: id, 
@@ -1197,7 +1197,7 @@ public struct CloudFront: AWSService {
     /// Delete an origin access identity.
     @Sendable
     @inlinable
-    public func deleteCloudFrontOriginAccessIdentity(_ input: DeleteCloudFrontOriginAccessIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCloudFrontOriginAccessIdentity(_ input: DeleteCloudFrontOriginAccessIdentityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCloudFrontOriginAccessIdentity", 
             path: "/2020-05-31/origin-access-identity/cloudfront/{Id}", 
@@ -1217,7 +1217,7 @@ public struct CloudFront: AWSService {
     public func deleteCloudFrontOriginAccessIdentity(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCloudFrontOriginAccessIdentityRequest(
             id: id, 
@@ -1229,7 +1229,7 @@ public struct CloudFront: AWSService {
     /// Deletes a connection function.
     @Sendable
     @inlinable
-    public func deleteConnectionFunction(_ input: DeleteConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnectionFunction(_ input: DeleteConnectionFunctionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnectionFunction", 
             path: "/2020-05-31/connection-function/{Id}", 
@@ -1249,7 +1249,7 @@ public struct CloudFront: AWSService {
     public func deleteConnectionFunction(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectionFunctionRequest(
             id: id, 
@@ -1261,7 +1261,7 @@ public struct CloudFront: AWSService {
     /// Deletes a connection group.
     @Sendable
     @inlinable
-    public func deleteConnectionGroup(_ input: DeleteConnectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnectionGroup(_ input: DeleteConnectionGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnectionGroup", 
             path: "/2020-05-31/connection-group/{Id}", 
@@ -1281,7 +1281,7 @@ public struct CloudFront: AWSService {
     public func deleteConnectionGroup(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectionGroupRequest(
             id: id, 
@@ -1293,7 +1293,7 @@ public struct CloudFront: AWSService {
     /// Deletes a continuous deployment policy. You cannot delete a continuous deployment policy that's attached to a primary distribution. First update your distribution to remove the continuous deployment policy, then you can delete the policy.
     @Sendable
     @inlinable
-    public func deleteContinuousDeploymentPolicy(_ input: DeleteContinuousDeploymentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteContinuousDeploymentPolicy(_ input: DeleteContinuousDeploymentPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteContinuousDeploymentPolicy", 
             path: "/2020-05-31/continuous-deployment-policy/{Id}", 
@@ -1313,7 +1313,7 @@ public struct CloudFront: AWSService {
     public func deleteContinuousDeploymentPolicy(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteContinuousDeploymentPolicyRequest(
             id: id, 
@@ -1325,7 +1325,7 @@ public struct CloudFront: AWSService {
     /// Delete a distribution.  Before you can delete a distribution, you must disable it, which requires permission to update the distribution. Once deleted, a distribution cannot be recovered.
     @Sendable
     @inlinable
-    public func deleteDistribution(_ input: DeleteDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDistribution(_ input: DeleteDistributionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDistribution", 
             path: "/2020-05-31/distribution/{Id}", 
@@ -1345,7 +1345,7 @@ public struct CloudFront: AWSService {
     public func deleteDistribution(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDistributionRequest(
             id: id, 
@@ -1357,7 +1357,7 @@ public struct CloudFront: AWSService {
     /// Deletes a distribution tenant. If you use this API operation to delete a distribution tenant that is currently enabled, the request will fail. To delete a distribution tenant, you must first disable the distribution tenant by using the UpdateDistributionTenant API operation.
     @Sendable
     @inlinable
-    public func deleteDistributionTenant(_ input: DeleteDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDistributionTenant(_ input: DeleteDistributionTenantRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDistributionTenant", 
             path: "/2020-05-31/distribution-tenant/{Id}", 
@@ -1377,7 +1377,7 @@ public struct CloudFront: AWSService {
     public func deleteDistributionTenant(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDistributionTenantRequest(
             id: id, 
@@ -1389,7 +1389,7 @@ public struct CloudFront: AWSService {
     /// Remove a field-level encryption configuration.
     @Sendable
     @inlinable
-    public func deleteFieldLevelEncryptionConfig(_ input: DeleteFieldLevelEncryptionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFieldLevelEncryptionConfig(_ input: DeleteFieldLevelEncryptionConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFieldLevelEncryptionConfig", 
             path: "/2020-05-31/field-level-encryption/{Id}", 
@@ -1409,7 +1409,7 @@ public struct CloudFront: AWSService {
     public func deleteFieldLevelEncryptionConfig(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFieldLevelEncryptionConfigRequest(
             id: id, 
@@ -1421,7 +1421,7 @@ public struct CloudFront: AWSService {
     /// Remove a field-level encryption profile.
     @Sendable
     @inlinable
-    public func deleteFieldLevelEncryptionProfile(_ input: DeleteFieldLevelEncryptionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFieldLevelEncryptionProfile(_ input: DeleteFieldLevelEncryptionProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFieldLevelEncryptionProfile", 
             path: "/2020-05-31/field-level-encryption-profile/{Id}", 
@@ -1441,7 +1441,7 @@ public struct CloudFront: AWSService {
     public func deleteFieldLevelEncryptionProfile(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFieldLevelEncryptionProfileRequest(
             id: id, 
@@ -1453,7 +1453,7 @@ public struct CloudFront: AWSService {
     /// Deletes a CloudFront function. You cannot delete a function if it's associated with a cache behavior. First, update your distributions to remove the function association from all cache behaviors, then delete the function. To delete a function, you must provide the function's name and version (ETag value). To get these values, you can use ListFunctions and DescribeFunction.
     @Sendable
     @inlinable
-    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFunction", 
             path: "/2020-05-31/function/{Name}", 
@@ -1473,7 +1473,7 @@ public struct CloudFront: AWSService {
     public func deleteFunction(
         ifMatch: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFunctionRequest(
             ifMatch: ifMatch, 
@@ -1485,7 +1485,7 @@ public struct CloudFront: AWSService {
     /// Deletes a key group. You cannot delete a key group that is referenced in a cache behavior. First update your distributions to remove the key group from all cache behaviors, then delete the key group. To delete a key group, you must provide the key group's identifier and version. To get these values, use ListKeyGroups followed by GetKeyGroup or GetKeyGroupConfig.
     @Sendable
     @inlinable
-    public func deleteKeyGroup(_ input: DeleteKeyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteKeyGroup(_ input: DeleteKeyGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteKeyGroup", 
             path: "/2020-05-31/key-group/{Id}", 
@@ -1505,7 +1505,7 @@ public struct CloudFront: AWSService {
     public func deleteKeyGroup(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteKeyGroupRequest(
             id: id, 
@@ -1517,7 +1517,7 @@ public struct CloudFront: AWSService {
     /// Specifies the key value store to delete.
     @Sendable
     @inlinable
-    public func deleteKeyValueStore(_ input: DeleteKeyValueStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteKeyValueStore(_ input: DeleteKeyValueStoreRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteKeyValueStore", 
             path: "/2020-05-31/key-value-store/{Name}", 
@@ -1537,7 +1537,7 @@ public struct CloudFront: AWSService {
     public func deleteKeyValueStore(
         ifMatch: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteKeyValueStoreRequest(
             ifMatch: ifMatch, 
@@ -1549,7 +1549,7 @@ public struct CloudFront: AWSService {
     /// Disables additional CloudWatch metrics for the specified CloudFront distribution.
     @Sendable
     @inlinable
-    public func deleteMonitoringSubscription(_ input: DeleteMonitoringSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMonitoringSubscriptionResult {
+    public func deleteMonitoringSubscription(_ input: DeleteMonitoringSubscriptionRequest, logger: Logger = .current) async throws -> DeleteMonitoringSubscriptionResult {
         try await self.client.execute(
             operation: "DeleteMonitoringSubscription", 
             path: "/2020-05-31/distributions/{DistributionId}/monitoring-subscription", 
@@ -1567,7 +1567,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func deleteMonitoringSubscription(
         distributionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMonitoringSubscriptionResult {
         let input = DeleteMonitoringSubscriptionRequest(
             distributionId: distributionId
@@ -1578,7 +1578,7 @@ public struct CloudFront: AWSService {
     /// Deletes a CloudFront origin access control. You cannot delete an origin access control if it's in use. First, update all distributions to remove the origin access control from all origins, then delete the origin access control.
     @Sendable
     @inlinable
-    public func deleteOriginAccessControl(_ input: DeleteOriginAccessControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOriginAccessControl(_ input: DeleteOriginAccessControlRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOriginAccessControl", 
             path: "/2020-05-31/origin-access-control/{Id}", 
@@ -1598,7 +1598,7 @@ public struct CloudFront: AWSService {
     public func deleteOriginAccessControl(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOriginAccessControlRequest(
             id: id, 
@@ -1610,7 +1610,7 @@ public struct CloudFront: AWSService {
     /// Deletes an origin request policy. You cannot delete an origin request policy if it's attached to any cache behaviors. First update your distributions to remove the origin request policy from all cache behaviors, then delete the origin request policy. To delete an origin request policy, you must provide the policy's identifier and version. To get the identifier, you can use ListOriginRequestPolicies or GetOriginRequestPolicy.
     @Sendable
     @inlinable
-    public func deleteOriginRequestPolicy(_ input: DeleteOriginRequestPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOriginRequestPolicy(_ input: DeleteOriginRequestPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOriginRequestPolicy", 
             path: "/2020-05-31/origin-request-policy/{Id}", 
@@ -1630,7 +1630,7 @@ public struct CloudFront: AWSService {
     public func deleteOriginRequestPolicy(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOriginRequestPolicyRequest(
             id: id, 
@@ -1642,7 +1642,7 @@ public struct CloudFront: AWSService {
     /// Remove a public key you previously added to CloudFront.
     @Sendable
     @inlinable
-    public func deletePublicKey(_ input: DeletePublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePublicKey(_ input: DeletePublicKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePublicKey", 
             path: "/2020-05-31/public-key/{Id}", 
@@ -1662,7 +1662,7 @@ public struct CloudFront: AWSService {
     public func deletePublicKey(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePublicKeyRequest(
             id: id, 
@@ -1674,7 +1674,7 @@ public struct CloudFront: AWSService {
     /// Deletes a real-time log configuration. You cannot delete a real-time log configuration if it's attached to a cache behavior. First update your distributions to remove the real-time log configuration from all cache behaviors, then delete the real-time log configuration. To delete a real-time log configuration, you can provide the configuration's name or its Amazon Resource Name (ARN). You must provide at least one. If you provide both, CloudFront uses the name to identify the real-time log configuration to delete.
     @Sendable
     @inlinable
-    public func deleteRealtimeLogConfig(_ input: DeleteRealtimeLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRealtimeLogConfig(_ input: DeleteRealtimeLogConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRealtimeLogConfig", 
             path: "/2020-05-31/delete-realtime-log-config", 
@@ -1694,7 +1694,7 @@ public struct CloudFront: AWSService {
     public func deleteRealtimeLogConfig(
         arn: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRealtimeLogConfigRequest(
             arn: arn, 
@@ -1706,7 +1706,7 @@ public struct CloudFront: AWSService {
     /// Deletes the resource policy attached to the CloudFront resource.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/2020-05-31/delete-resource-policy", 
@@ -1724,7 +1724,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1735,7 +1735,7 @@ public struct CloudFront: AWSService {
     /// Deletes a response headers policy. You cannot delete a response headers policy if it's attached to a cache behavior. First update your distributions to remove the response headers policy from all cache behaviors, then delete the response headers policy. To delete a response headers policy, you must provide the policy's identifier and version. To get these values, you can use ListResponseHeadersPolicies or GetResponseHeadersPolicy.
     @Sendable
     @inlinable
-    public func deleteResponseHeadersPolicy(_ input: DeleteResponseHeadersPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResponseHeadersPolicy(_ input: DeleteResponseHeadersPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResponseHeadersPolicy", 
             path: "/2020-05-31/response-headers-policy/{Id}", 
@@ -1755,7 +1755,7 @@ public struct CloudFront: AWSService {
     public func deleteResponseHeadersPolicy(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResponseHeadersPolicyRequest(
             id: id, 
@@ -1767,7 +1767,7 @@ public struct CloudFront: AWSService {
     /// Delete a streaming distribution. To delete an RTMP distribution using the CloudFront API, perform the following steps.  To delete an RTMP distribution using the CloudFront API:   Disable the RTMP distribution.   Submit a GET Streaming Distribution Config request to get the current configuration and the Etag header for the distribution.    Update the XML document that was returned in the response to your GET Streaming Distribution Config request to change the value of Enabled to false.   Submit a PUT Streaming Distribution Config request to update the configuration for your distribution. In the request body, include the XML document that you updated in Step 3. Then set the value of the HTTP If-Match header to the value of the ETag header that CloudFront returned when you submitted the GET Streaming Distribution Config request in Step 2.   Review the response to the PUT Streaming Distribution Config request to confirm that the distribution was successfully disabled.   Submit a GET Streaming Distribution Config request to confirm that your changes have propagated. When propagation is complete, the value of Status is Deployed.   Submit a DELETE Streaming Distribution request. Set the value of the HTTP If-Match header to the value of the ETag header that CloudFront returned when you submitted the GET Streaming Distribution Config request in Step 2.   Review the response to your DELETE Streaming Distribution request to confirm that the distribution was successfully deleted.   For information about deleting a distribution using the CloudFront console, see Deleting a Distribution in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func deleteStreamingDistribution(_ input: DeleteStreamingDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStreamingDistribution(_ input: DeleteStreamingDistributionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStreamingDistribution", 
             path: "/2020-05-31/streaming-distribution/{Id}", 
@@ -1787,7 +1787,7 @@ public struct CloudFront: AWSService {
     public func deleteStreamingDistribution(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStreamingDistributionRequest(
             id: id, 
@@ -1799,7 +1799,7 @@ public struct CloudFront: AWSService {
     /// Deletes a trust store.
     @Sendable
     @inlinable
-    public func deleteTrustStore(_ input: DeleteTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTrustStore(_ input: DeleteTrustStoreRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTrustStore", 
             path: "/2020-05-31/trust-store/{Id}", 
@@ -1819,7 +1819,7 @@ public struct CloudFront: AWSService {
     public func deleteTrustStore(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTrustStoreRequest(
             id: id, 
@@ -1831,7 +1831,7 @@ public struct CloudFront: AWSService {
     /// Delete an Amazon CloudFront VPC origin.
     @Sendable
     @inlinable
-    public func deleteVpcOrigin(_ input: DeleteVpcOriginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcOriginResult {
+    public func deleteVpcOrigin(_ input: DeleteVpcOriginRequest, logger: Logger = .current) async throws -> DeleteVpcOriginResult {
         try await self.client.execute(
             operation: "DeleteVpcOrigin", 
             path: "/2020-05-31/vpc-origin/{Id}", 
@@ -1851,7 +1851,7 @@ public struct CloudFront: AWSService {
     public func deleteVpcOrigin(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcOriginResult {
         let input = DeleteVpcOriginRequest(
             id: id, 
@@ -1863,7 +1863,7 @@ public struct CloudFront: AWSService {
     /// Describes a connection function.
     @Sendable
     @inlinable
-    public func describeConnectionFunction(_ input: DescribeConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionFunctionResult {
+    public func describeConnectionFunction(_ input: DescribeConnectionFunctionRequest, logger: Logger = .current) async throws -> DescribeConnectionFunctionResult {
         try await self.client.execute(
             operation: "DescribeConnectionFunction", 
             path: "/2020-05-31/connection-function/{Identifier}/describe", 
@@ -1883,7 +1883,7 @@ public struct CloudFront: AWSService {
     public func describeConnectionFunction(
         identifier: String,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionFunctionResult {
         let input = DescribeConnectionFunctionRequest(
             identifier: identifier, 
@@ -1895,7 +1895,7 @@ public struct CloudFront: AWSService {
     /// Gets configuration information and metadata about a CloudFront function, but not the function's code. To get a function's code, use GetFunction. To get configuration information and metadata about a function, you must provide the function's name and stage. To get these values, you can use ListFunctions.
     @Sendable
     @inlinable
-    public func describeFunction(_ input: DescribeFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFunctionResult {
+    public func describeFunction(_ input: DescribeFunctionRequest, logger: Logger = .current) async throws -> DescribeFunctionResult {
         try await self.client.execute(
             operation: "DescribeFunction", 
             path: "/2020-05-31/function/{Name}/describe", 
@@ -1915,7 +1915,7 @@ public struct CloudFront: AWSService {
     public func describeFunction(
         name: String,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFunctionResult {
         let input = DescribeFunctionRequest(
             name: name, 
@@ -1927,7 +1927,7 @@ public struct CloudFront: AWSService {
     /// Specifies the key value store and its configuration.
     @Sendable
     @inlinable
-    public func describeKeyValueStore(_ input: DescribeKeyValueStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeyValueStoreResult {
+    public func describeKeyValueStore(_ input: DescribeKeyValueStoreRequest, logger: Logger = .current) async throws -> DescribeKeyValueStoreResult {
         try await self.client.execute(
             operation: "DescribeKeyValueStore", 
             path: "/2020-05-31/key-value-store/{Name}", 
@@ -1945,7 +1945,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func describeKeyValueStore(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeyValueStoreResult {
         let input = DescribeKeyValueStoreRequest(
             name: name
@@ -1956,7 +1956,7 @@ public struct CloudFront: AWSService {
     /// Disassociates a distribution tenant from the WAF web ACL.
     @Sendable
     @inlinable
-    public func disassociateDistributionTenantWebACL(_ input: DisassociateDistributionTenantWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDistributionTenantWebACLResult {
+    public func disassociateDistributionTenantWebACL(_ input: DisassociateDistributionTenantWebACLRequest, logger: Logger = .current) async throws -> DisassociateDistributionTenantWebACLResult {
         try await self.client.execute(
             operation: "DisassociateDistributionTenantWebACL", 
             path: "/2020-05-31/distribution-tenant/{Id}/disassociate-web-acl", 
@@ -1976,7 +1976,7 @@ public struct CloudFront: AWSService {
     public func disassociateDistributionTenantWebACL(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDistributionTenantWebACLResult {
         let input = DisassociateDistributionTenantWebACLRequest(
             id: id, 
@@ -1988,7 +1988,7 @@ public struct CloudFront: AWSService {
     /// Disassociates a distribution from the WAF web ACL.
     @Sendable
     @inlinable
-    public func disassociateDistributionWebACL(_ input: DisassociateDistributionWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDistributionWebACLResult {
+    public func disassociateDistributionWebACL(_ input: DisassociateDistributionWebACLRequest, logger: Logger = .current) async throws -> DisassociateDistributionWebACLResult {
         try await self.client.execute(
             operation: "DisassociateDistributionWebACL", 
             path: "/2020-05-31/distribution/{Id}/disassociate-web-acl", 
@@ -2008,7 +2008,7 @@ public struct CloudFront: AWSService {
     public func disassociateDistributionWebACL(
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDistributionWebACLResult {
         let input = DisassociateDistributionWebACLRequest(
             id: id, 
@@ -2020,7 +2020,7 @@ public struct CloudFront: AWSService {
     /// Gets an Anycast static IP list.
     @Sendable
     @inlinable
-    public func getAnycastIpList(_ input: GetAnycastIpListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnycastIpListResult {
+    public func getAnycastIpList(_ input: GetAnycastIpListRequest, logger: Logger = .current) async throws -> GetAnycastIpListResult {
         try await self.client.execute(
             operation: "GetAnycastIpList", 
             path: "/2020-05-31/anycast-ip-list/{Id}", 
@@ -2038,7 +2038,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getAnycastIpList(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnycastIpListResult {
         let input = GetAnycastIpListRequest(
             id: id
@@ -2049,7 +2049,7 @@ public struct CloudFront: AWSService {
     /// Gets a cache policy, including the following metadata:   The policy's identifier.   The date and time when the policy was last modified.   To get a cache policy, you must provide the policy's identifier. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using ListDistributions or GetDistribution. If the cache policy is not attached to a cache behavior, you can get the identifier using ListCachePolicies.
     @Sendable
     @inlinable
-    public func getCachePolicy(_ input: GetCachePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCachePolicyResult {
+    public func getCachePolicy(_ input: GetCachePolicyRequest, logger: Logger = .current) async throws -> GetCachePolicyResult {
         try await self.client.execute(
             operation: "GetCachePolicy", 
             path: "/2020-05-31/cache-policy/{Id}", 
@@ -2067,7 +2067,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getCachePolicy(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCachePolicyResult {
         let input = GetCachePolicyRequest(
             id: id
@@ -2078,7 +2078,7 @@ public struct CloudFront: AWSService {
     /// Gets a cache policy configuration. To get a cache policy configuration, you must provide the policy's identifier. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using ListDistributions or GetDistribution. If the cache policy is not attached to a cache behavior, you can get the identifier using ListCachePolicies.
     @Sendable
     @inlinable
-    public func getCachePolicyConfig(_ input: GetCachePolicyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCachePolicyConfigResult {
+    public func getCachePolicyConfig(_ input: GetCachePolicyConfigRequest, logger: Logger = .current) async throws -> GetCachePolicyConfigResult {
         try await self.client.execute(
             operation: "GetCachePolicyConfig", 
             path: "/2020-05-31/cache-policy/{Id}/config", 
@@ -2096,7 +2096,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getCachePolicyConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCachePolicyConfigResult {
         let input = GetCachePolicyConfigRequest(
             id: id
@@ -2107,7 +2107,7 @@ public struct CloudFront: AWSService {
     /// Get the information about an origin access identity.
     @Sendable
     @inlinable
-    public func getCloudFrontOriginAccessIdentity(_ input: GetCloudFrontOriginAccessIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudFrontOriginAccessIdentityResult {
+    public func getCloudFrontOriginAccessIdentity(_ input: GetCloudFrontOriginAccessIdentityRequest, logger: Logger = .current) async throws -> GetCloudFrontOriginAccessIdentityResult {
         try await self.client.execute(
             operation: "GetCloudFrontOriginAccessIdentity", 
             path: "/2020-05-31/origin-access-identity/cloudfront/{Id}", 
@@ -2125,7 +2125,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getCloudFrontOriginAccessIdentity(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudFrontOriginAccessIdentityResult {
         let input = GetCloudFrontOriginAccessIdentityRequest(
             id: id
@@ -2136,7 +2136,7 @@ public struct CloudFront: AWSService {
     /// Get the configuration information about an origin access identity.
     @Sendable
     @inlinable
-    public func getCloudFrontOriginAccessIdentityConfig(_ input: GetCloudFrontOriginAccessIdentityConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudFrontOriginAccessIdentityConfigResult {
+    public func getCloudFrontOriginAccessIdentityConfig(_ input: GetCloudFrontOriginAccessIdentityConfigRequest, logger: Logger = .current) async throws -> GetCloudFrontOriginAccessIdentityConfigResult {
         try await self.client.execute(
             operation: "GetCloudFrontOriginAccessIdentityConfig", 
             path: "/2020-05-31/origin-access-identity/cloudfront/{Id}/config", 
@@ -2154,7 +2154,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getCloudFrontOriginAccessIdentityConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudFrontOriginAccessIdentityConfigResult {
         let input = GetCloudFrontOriginAccessIdentityConfigRequest(
             id: id
@@ -2165,7 +2165,7 @@ public struct CloudFront: AWSService {
     /// Gets a connection function.
     @Sendable
     @inlinable
-    public func getConnectionFunction(_ input: GetConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionFunctionResult {
+    public func getConnectionFunction(_ input: GetConnectionFunctionRequest, logger: Logger = .current) async throws -> GetConnectionFunctionResult {
         try await self.client.execute(
             operation: "GetConnectionFunction", 
             path: "/2020-05-31/connection-function/{Identifier}", 
@@ -2185,7 +2185,7 @@ public struct CloudFront: AWSService {
     public func getConnectionFunction(
         identifier: String,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionFunctionResult {
         let input = GetConnectionFunctionRequest(
             identifier: identifier, 
@@ -2197,7 +2197,7 @@ public struct CloudFront: AWSService {
     /// Gets information about a connection group.
     @Sendable
     @inlinable
-    public func getConnectionGroup(_ input: GetConnectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionGroupResult {
+    public func getConnectionGroup(_ input: GetConnectionGroupRequest, logger: Logger = .current) async throws -> GetConnectionGroupResult {
         try await self.client.execute(
             operation: "GetConnectionGroup", 
             path: "/2020-05-31/connection-group/{Identifier}", 
@@ -2215,7 +2215,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getConnectionGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionGroupResult {
         let input = GetConnectionGroupRequest(
             identifier: identifier
@@ -2226,7 +2226,7 @@ public struct CloudFront: AWSService {
     /// Gets information about a connection group by using the endpoint that you specify.
     @Sendable
     @inlinable
-    public func getConnectionGroupByRoutingEndpoint(_ input: GetConnectionGroupByRoutingEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionGroupByRoutingEndpointResult {
+    public func getConnectionGroupByRoutingEndpoint(_ input: GetConnectionGroupByRoutingEndpointRequest, logger: Logger = .current) async throws -> GetConnectionGroupByRoutingEndpointResult {
         try await self.client.execute(
             operation: "GetConnectionGroupByRoutingEndpoint", 
             path: "/2020-05-31/connection-group", 
@@ -2244,7 +2244,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getConnectionGroupByRoutingEndpoint(
         routingEndpoint: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionGroupByRoutingEndpointResult {
         let input = GetConnectionGroupByRoutingEndpointRequest(
             routingEndpoint: routingEndpoint
@@ -2255,7 +2255,7 @@ public struct CloudFront: AWSService {
     /// Gets a continuous deployment policy, including metadata (the policy's identifier and the date and time when the policy was last modified).
     @Sendable
     @inlinable
-    public func getContinuousDeploymentPolicy(_ input: GetContinuousDeploymentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContinuousDeploymentPolicyResult {
+    public func getContinuousDeploymentPolicy(_ input: GetContinuousDeploymentPolicyRequest, logger: Logger = .current) async throws -> GetContinuousDeploymentPolicyResult {
         try await self.client.execute(
             operation: "GetContinuousDeploymentPolicy", 
             path: "/2020-05-31/continuous-deployment-policy/{Id}", 
@@ -2273,7 +2273,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getContinuousDeploymentPolicy(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContinuousDeploymentPolicyResult {
         let input = GetContinuousDeploymentPolicyRequest(
             id: id
@@ -2284,7 +2284,7 @@ public struct CloudFront: AWSService {
     /// Gets configuration information about a continuous deployment policy.
     @Sendable
     @inlinable
-    public func getContinuousDeploymentPolicyConfig(_ input: GetContinuousDeploymentPolicyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContinuousDeploymentPolicyConfigResult {
+    public func getContinuousDeploymentPolicyConfig(_ input: GetContinuousDeploymentPolicyConfigRequest, logger: Logger = .current) async throws -> GetContinuousDeploymentPolicyConfigResult {
         try await self.client.execute(
             operation: "GetContinuousDeploymentPolicyConfig", 
             path: "/2020-05-31/continuous-deployment-policy/{Id}/config", 
@@ -2302,7 +2302,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getContinuousDeploymentPolicyConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContinuousDeploymentPolicyConfigResult {
         let input = GetContinuousDeploymentPolicyConfigRequest(
             id: id
@@ -2313,7 +2313,7 @@ public struct CloudFront: AWSService {
     /// Get the information about a distribution.
     @Sendable
     @inlinable
-    public func getDistribution(_ input: GetDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionResult {
+    public func getDistribution(_ input: GetDistributionRequest, logger: Logger = .current) async throws -> GetDistributionResult {
         try await self.client.execute(
             operation: "GetDistribution", 
             path: "/2020-05-31/distribution/{Id}", 
@@ -2331,7 +2331,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getDistribution(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionResult {
         let input = GetDistributionRequest(
             id: id
@@ -2342,7 +2342,7 @@ public struct CloudFront: AWSService {
     /// Get the configuration information about a distribution.
     @Sendable
     @inlinable
-    public func getDistributionConfig(_ input: GetDistributionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionConfigResult {
+    public func getDistributionConfig(_ input: GetDistributionConfigRequest, logger: Logger = .current) async throws -> GetDistributionConfigResult {
         try await self.client.execute(
             operation: "GetDistributionConfig", 
             path: "/2020-05-31/distribution/{Id}/config", 
@@ -2360,7 +2360,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getDistributionConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionConfigResult {
         let input = GetDistributionConfigRequest(
             id: id
@@ -2371,7 +2371,7 @@ public struct CloudFront: AWSService {
     /// Gets information about a distribution tenant.
     @Sendable
     @inlinable
-    public func getDistributionTenant(_ input: GetDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionTenantResult {
+    public func getDistributionTenant(_ input: GetDistributionTenantRequest, logger: Logger = .current) async throws -> GetDistributionTenantResult {
         try await self.client.execute(
             operation: "GetDistributionTenant", 
             path: "/2020-05-31/distribution-tenant/{Identifier}", 
@@ -2389,7 +2389,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getDistributionTenant(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionTenantResult {
         let input = GetDistributionTenantRequest(
             identifier: identifier
@@ -2400,7 +2400,7 @@ public struct CloudFront: AWSService {
     /// Gets information about a distribution tenant by the associated domain.
     @Sendable
     @inlinable
-    public func getDistributionTenantByDomain(_ input: GetDistributionTenantByDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionTenantByDomainResult {
+    public func getDistributionTenantByDomain(_ input: GetDistributionTenantByDomainRequest, logger: Logger = .current) async throws -> GetDistributionTenantByDomainResult {
         try await self.client.execute(
             operation: "GetDistributionTenantByDomain", 
             path: "/2020-05-31/distribution-tenant", 
@@ -2418,7 +2418,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getDistributionTenantByDomain(
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionTenantByDomainResult {
         let input = GetDistributionTenantByDomainRequest(
             domain: domain
@@ -2429,7 +2429,7 @@ public struct CloudFront: AWSService {
     /// Get the field-level encryption configuration information.
     @Sendable
     @inlinable
-    public func getFieldLevelEncryption(_ input: GetFieldLevelEncryptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFieldLevelEncryptionResult {
+    public func getFieldLevelEncryption(_ input: GetFieldLevelEncryptionRequest, logger: Logger = .current) async throws -> GetFieldLevelEncryptionResult {
         try await self.client.execute(
             operation: "GetFieldLevelEncryption", 
             path: "/2020-05-31/field-level-encryption/{Id}", 
@@ -2447,7 +2447,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getFieldLevelEncryption(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFieldLevelEncryptionResult {
         let input = GetFieldLevelEncryptionRequest(
             id: id
@@ -2458,7 +2458,7 @@ public struct CloudFront: AWSService {
     /// Get the field-level encryption configuration information.
     @Sendable
     @inlinable
-    public func getFieldLevelEncryptionConfig(_ input: GetFieldLevelEncryptionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFieldLevelEncryptionConfigResult {
+    public func getFieldLevelEncryptionConfig(_ input: GetFieldLevelEncryptionConfigRequest, logger: Logger = .current) async throws -> GetFieldLevelEncryptionConfigResult {
         try await self.client.execute(
             operation: "GetFieldLevelEncryptionConfig", 
             path: "/2020-05-31/field-level-encryption/{Id}/config", 
@@ -2476,7 +2476,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getFieldLevelEncryptionConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFieldLevelEncryptionConfigResult {
         let input = GetFieldLevelEncryptionConfigRequest(
             id: id
@@ -2487,7 +2487,7 @@ public struct CloudFront: AWSService {
     /// Get the field-level encryption profile information.
     @Sendable
     @inlinable
-    public func getFieldLevelEncryptionProfile(_ input: GetFieldLevelEncryptionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFieldLevelEncryptionProfileResult {
+    public func getFieldLevelEncryptionProfile(_ input: GetFieldLevelEncryptionProfileRequest, logger: Logger = .current) async throws -> GetFieldLevelEncryptionProfileResult {
         try await self.client.execute(
             operation: "GetFieldLevelEncryptionProfile", 
             path: "/2020-05-31/field-level-encryption-profile/{Id}", 
@@ -2505,7 +2505,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getFieldLevelEncryptionProfile(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFieldLevelEncryptionProfileResult {
         let input = GetFieldLevelEncryptionProfileRequest(
             id: id
@@ -2516,7 +2516,7 @@ public struct CloudFront: AWSService {
     /// Get the field-level encryption profile configuration information.
     @Sendable
     @inlinable
-    public func getFieldLevelEncryptionProfileConfig(_ input: GetFieldLevelEncryptionProfileConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFieldLevelEncryptionProfileConfigResult {
+    public func getFieldLevelEncryptionProfileConfig(_ input: GetFieldLevelEncryptionProfileConfigRequest, logger: Logger = .current) async throws -> GetFieldLevelEncryptionProfileConfigResult {
         try await self.client.execute(
             operation: "GetFieldLevelEncryptionProfileConfig", 
             path: "/2020-05-31/field-level-encryption-profile/{Id}/config", 
@@ -2534,7 +2534,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getFieldLevelEncryptionProfileConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFieldLevelEncryptionProfileConfigResult {
         let input = GetFieldLevelEncryptionProfileConfigRequest(
             id: id
@@ -2545,7 +2545,7 @@ public struct CloudFront: AWSService {
     /// Gets the code of a CloudFront function. To get configuration information and metadata about a function, use DescribeFunction. To get a function's code, you must provide the function's name and stage. To get these values, you can use ListFunctions.
     @Sendable
     @inlinable
-    public func getFunction(_ input: GetFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionResult {
+    public func getFunction(_ input: GetFunctionRequest, logger: Logger = .current) async throws -> GetFunctionResult {
         try await self.client.execute(
             operation: "GetFunction", 
             path: "/2020-05-31/function/{Name}", 
@@ -2565,7 +2565,7 @@ public struct CloudFront: AWSService {
     public func getFunction(
         name: String,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionResult {
         let input = GetFunctionRequest(
             name: name, 
@@ -2577,7 +2577,7 @@ public struct CloudFront: AWSService {
     /// Get the information about an invalidation.
     @Sendable
     @inlinable
-    public func getInvalidation(_ input: GetInvalidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvalidationResult {
+    public func getInvalidation(_ input: GetInvalidationRequest, logger: Logger = .current) async throws -> GetInvalidationResult {
         try await self.client.execute(
             operation: "GetInvalidation", 
             path: "/2020-05-31/distribution/{DistributionId}/invalidation/{Id}", 
@@ -2597,7 +2597,7 @@ public struct CloudFront: AWSService {
     public func getInvalidation(
         distributionId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvalidationResult {
         let input = GetInvalidationRequest(
             distributionId: distributionId, 
@@ -2609,7 +2609,7 @@ public struct CloudFront: AWSService {
     /// Gets information about a specific invalidation for a distribution tenant.
     @Sendable
     @inlinable
-    public func getInvalidationForDistributionTenant(_ input: GetInvalidationForDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvalidationForDistributionTenantResult {
+    public func getInvalidationForDistributionTenant(_ input: GetInvalidationForDistributionTenantRequest, logger: Logger = .current) async throws -> GetInvalidationForDistributionTenantResult {
         try await self.client.execute(
             operation: "GetInvalidationForDistributionTenant", 
             path: "/2020-05-31/distribution-tenant/{DistributionTenantId}/invalidation/{Id}", 
@@ -2629,7 +2629,7 @@ public struct CloudFront: AWSService {
     public func getInvalidationForDistributionTenant(
         distributionTenantId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvalidationForDistributionTenantResult {
         let input = GetInvalidationForDistributionTenantRequest(
             distributionTenantId: distributionTenantId, 
@@ -2641,7 +2641,7 @@ public struct CloudFront: AWSService {
     /// Gets a key group, including the date and time when the key group was last modified. To get a key group, you must provide the key group's identifier. If the key group is referenced in a distribution's cache behavior, you can get the key group's identifier using ListDistributions or GetDistribution. If the key group is not referenced in a cache behavior, you can get the identifier using ListKeyGroups.
     @Sendable
     @inlinable
-    public func getKeyGroup(_ input: GetKeyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyGroupResult {
+    public func getKeyGroup(_ input: GetKeyGroupRequest, logger: Logger = .current) async throws -> GetKeyGroupResult {
         try await self.client.execute(
             operation: "GetKeyGroup", 
             path: "/2020-05-31/key-group/{Id}", 
@@ -2659,7 +2659,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getKeyGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyGroupResult {
         let input = GetKeyGroupRequest(
             id: id
@@ -2670,7 +2670,7 @@ public struct CloudFront: AWSService {
     /// Gets a key group configuration. To get a key group configuration, you must provide the key group's identifier. If the key group is referenced in a distribution's cache behavior, you can get the key group's identifier using ListDistributions or GetDistribution. If the key group is not referenced in a cache behavior, you can get the identifier using ListKeyGroups.
     @Sendable
     @inlinable
-    public func getKeyGroupConfig(_ input: GetKeyGroupConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyGroupConfigResult {
+    public func getKeyGroupConfig(_ input: GetKeyGroupConfigRequest, logger: Logger = .current) async throws -> GetKeyGroupConfigResult {
         try await self.client.execute(
             operation: "GetKeyGroupConfig", 
             path: "/2020-05-31/key-group/{Id}/config", 
@@ -2688,7 +2688,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getKeyGroupConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyGroupConfigResult {
         let input = GetKeyGroupConfigRequest(
             id: id
@@ -2699,7 +2699,7 @@ public struct CloudFront: AWSService {
     /// Gets details about the CloudFront managed ACM certificate.
     @Sendable
     @inlinable
-    public func getManagedCertificateDetails(_ input: GetManagedCertificateDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedCertificateDetailsResult {
+    public func getManagedCertificateDetails(_ input: GetManagedCertificateDetailsRequest, logger: Logger = .current) async throws -> GetManagedCertificateDetailsResult {
         try await self.client.execute(
             operation: "GetManagedCertificateDetails", 
             path: "/2020-05-31/managed-certificate/{Identifier}", 
@@ -2717,7 +2717,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getManagedCertificateDetails(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedCertificateDetailsResult {
         let input = GetManagedCertificateDetailsRequest(
             identifier: identifier
@@ -2728,7 +2728,7 @@ public struct CloudFront: AWSService {
     /// Gets information about whether additional CloudWatch metrics are enabled for the specified CloudFront distribution.
     @Sendable
     @inlinable
-    public func getMonitoringSubscription(_ input: GetMonitoringSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMonitoringSubscriptionResult {
+    public func getMonitoringSubscription(_ input: GetMonitoringSubscriptionRequest, logger: Logger = .current) async throws -> GetMonitoringSubscriptionResult {
         try await self.client.execute(
             operation: "GetMonitoringSubscription", 
             path: "/2020-05-31/distributions/{DistributionId}/monitoring-subscription", 
@@ -2746,7 +2746,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getMonitoringSubscription(
         distributionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMonitoringSubscriptionResult {
         let input = GetMonitoringSubscriptionRequest(
             distributionId: distributionId
@@ -2757,7 +2757,7 @@ public struct CloudFront: AWSService {
     /// Gets a CloudFront origin access control, including its unique identifier.
     @Sendable
     @inlinable
-    public func getOriginAccessControl(_ input: GetOriginAccessControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOriginAccessControlResult {
+    public func getOriginAccessControl(_ input: GetOriginAccessControlRequest, logger: Logger = .current) async throws -> GetOriginAccessControlResult {
         try await self.client.execute(
             operation: "GetOriginAccessControl", 
             path: "/2020-05-31/origin-access-control/{Id}", 
@@ -2775,7 +2775,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getOriginAccessControl(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOriginAccessControlResult {
         let input = GetOriginAccessControlRequest(
             id: id
@@ -2786,7 +2786,7 @@ public struct CloudFront: AWSService {
     /// Gets a CloudFront origin access control configuration.
     @Sendable
     @inlinable
-    public func getOriginAccessControlConfig(_ input: GetOriginAccessControlConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOriginAccessControlConfigResult {
+    public func getOriginAccessControlConfig(_ input: GetOriginAccessControlConfigRequest, logger: Logger = .current) async throws -> GetOriginAccessControlConfigResult {
         try await self.client.execute(
             operation: "GetOriginAccessControlConfig", 
             path: "/2020-05-31/origin-access-control/{Id}/config", 
@@ -2804,7 +2804,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getOriginAccessControlConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOriginAccessControlConfigResult {
         let input = GetOriginAccessControlConfigRequest(
             id: id
@@ -2815,7 +2815,7 @@ public struct CloudFront: AWSService {
     /// Gets an origin request policy, including the following metadata:   The policy's identifier.   The date and time when the policy was last modified.   To get an origin request policy, you must provide the policy's identifier. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using ListDistributions or GetDistribution. If the origin request policy is not attached to a cache behavior, you can get the identifier using ListOriginRequestPolicies.
     @Sendable
     @inlinable
-    public func getOriginRequestPolicy(_ input: GetOriginRequestPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOriginRequestPolicyResult {
+    public func getOriginRequestPolicy(_ input: GetOriginRequestPolicyRequest, logger: Logger = .current) async throws -> GetOriginRequestPolicyResult {
         try await self.client.execute(
             operation: "GetOriginRequestPolicy", 
             path: "/2020-05-31/origin-request-policy/{Id}", 
@@ -2833,7 +2833,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getOriginRequestPolicy(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOriginRequestPolicyResult {
         let input = GetOriginRequestPolicyRequest(
             id: id
@@ -2844,7 +2844,7 @@ public struct CloudFront: AWSService {
     /// Gets an origin request policy configuration. To get an origin request policy configuration, you must provide the policy's identifier. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using ListDistributions or GetDistribution. If the origin request policy is not attached to a cache behavior, you can get the identifier using ListOriginRequestPolicies.
     @Sendable
     @inlinable
-    public func getOriginRequestPolicyConfig(_ input: GetOriginRequestPolicyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOriginRequestPolicyConfigResult {
+    public func getOriginRequestPolicyConfig(_ input: GetOriginRequestPolicyConfigRequest, logger: Logger = .current) async throws -> GetOriginRequestPolicyConfigResult {
         try await self.client.execute(
             operation: "GetOriginRequestPolicyConfig", 
             path: "/2020-05-31/origin-request-policy/{Id}/config", 
@@ -2862,7 +2862,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getOriginRequestPolicyConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOriginRequestPolicyConfigResult {
         let input = GetOriginRequestPolicyConfigRequest(
             id: id
@@ -2873,7 +2873,7 @@ public struct CloudFront: AWSService {
     /// Gets a public key.
     @Sendable
     @inlinable
-    public func getPublicKey(_ input: GetPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPublicKeyResult {
+    public func getPublicKey(_ input: GetPublicKeyRequest, logger: Logger = .current) async throws -> GetPublicKeyResult {
         try await self.client.execute(
             operation: "GetPublicKey", 
             path: "/2020-05-31/public-key/{Id}", 
@@ -2891,7 +2891,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getPublicKey(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPublicKeyResult {
         let input = GetPublicKeyRequest(
             id: id
@@ -2902,7 +2902,7 @@ public struct CloudFront: AWSService {
     /// Gets a public key configuration.
     @Sendable
     @inlinable
-    public func getPublicKeyConfig(_ input: GetPublicKeyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPublicKeyConfigResult {
+    public func getPublicKeyConfig(_ input: GetPublicKeyConfigRequest, logger: Logger = .current) async throws -> GetPublicKeyConfigResult {
         try await self.client.execute(
             operation: "GetPublicKeyConfig", 
             path: "/2020-05-31/public-key/{Id}/config", 
@@ -2920,7 +2920,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getPublicKeyConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPublicKeyConfigResult {
         let input = GetPublicKeyConfigRequest(
             id: id
@@ -2931,7 +2931,7 @@ public struct CloudFront: AWSService {
     /// Gets a real-time log configuration. To get a real-time log configuration, you can provide the configuration's name or its Amazon Resource Name (ARN). You must provide at least one. If you provide both, CloudFront uses the name to identify the real-time log configuration to get.
     @Sendable
     @inlinable
-    public func getRealtimeLogConfig(_ input: GetRealtimeLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRealtimeLogConfigResult {
+    public func getRealtimeLogConfig(_ input: GetRealtimeLogConfigRequest, logger: Logger = .current) async throws -> GetRealtimeLogConfigResult {
         try await self.client.execute(
             operation: "GetRealtimeLogConfig", 
             path: "/2020-05-31/get-realtime-log-config", 
@@ -2951,7 +2951,7 @@ public struct CloudFront: AWSService {
     public func getRealtimeLogConfig(
         arn: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRealtimeLogConfigResult {
         let input = GetRealtimeLogConfigRequest(
             arn: arn, 
@@ -2963,7 +2963,7 @@ public struct CloudFront: AWSService {
     /// Retrieves the resource policy for the specified CloudFront resource that you own and have shared.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResult {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResult {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/2020-05-31/get-resource-policy", 
@@ -2981,7 +2981,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResult {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -2992,7 +2992,7 @@ public struct CloudFront: AWSService {
     /// Gets a response headers policy, including metadata (the policy's identifier and the date and time when the policy was last modified). To get a response headers policy, you must provide the policy's identifier. If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using ListDistributions or GetDistribution. If the response headers policy is not attached to a cache behavior, you can get the identifier using ListResponseHeadersPolicies.
     @Sendable
     @inlinable
-    public func getResponseHeadersPolicy(_ input: GetResponseHeadersPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResponseHeadersPolicyResult {
+    public func getResponseHeadersPolicy(_ input: GetResponseHeadersPolicyRequest, logger: Logger = .current) async throws -> GetResponseHeadersPolicyResult {
         try await self.client.execute(
             operation: "GetResponseHeadersPolicy", 
             path: "/2020-05-31/response-headers-policy/{Id}", 
@@ -3010,7 +3010,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getResponseHeadersPolicy(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResponseHeadersPolicyResult {
         let input = GetResponseHeadersPolicyRequest(
             id: id
@@ -3021,7 +3021,7 @@ public struct CloudFront: AWSService {
     /// Gets a response headers policy configuration. To get a response headers policy configuration, you must provide the policy's identifier. If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using ListDistributions or GetDistribution. If the response headers policy is not attached to a cache behavior, you can get the identifier using ListResponseHeadersPolicies.
     @Sendable
     @inlinable
-    public func getResponseHeadersPolicyConfig(_ input: GetResponseHeadersPolicyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResponseHeadersPolicyConfigResult {
+    public func getResponseHeadersPolicyConfig(_ input: GetResponseHeadersPolicyConfigRequest, logger: Logger = .current) async throws -> GetResponseHeadersPolicyConfigResult {
         try await self.client.execute(
             operation: "GetResponseHeadersPolicyConfig", 
             path: "/2020-05-31/response-headers-policy/{Id}/config", 
@@ -3039,7 +3039,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getResponseHeadersPolicyConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResponseHeadersPolicyConfigResult {
         let input = GetResponseHeadersPolicyConfigRequest(
             id: id
@@ -3050,7 +3050,7 @@ public struct CloudFront: AWSService {
     /// Gets information about a specified RTMP distribution, including the distribution configuration.
     @Sendable
     @inlinable
-    public func getStreamingDistribution(_ input: GetStreamingDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamingDistributionResult {
+    public func getStreamingDistribution(_ input: GetStreamingDistributionRequest, logger: Logger = .current) async throws -> GetStreamingDistributionResult {
         try await self.client.execute(
             operation: "GetStreamingDistribution", 
             path: "/2020-05-31/streaming-distribution/{Id}", 
@@ -3068,7 +3068,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getStreamingDistribution(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamingDistributionResult {
         let input = GetStreamingDistributionRequest(
             id: id
@@ -3079,7 +3079,7 @@ public struct CloudFront: AWSService {
     /// Get the configuration information about a streaming distribution.
     @Sendable
     @inlinable
-    public func getStreamingDistributionConfig(_ input: GetStreamingDistributionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamingDistributionConfigResult {
+    public func getStreamingDistributionConfig(_ input: GetStreamingDistributionConfigRequest, logger: Logger = .current) async throws -> GetStreamingDistributionConfigResult {
         try await self.client.execute(
             operation: "GetStreamingDistributionConfig", 
             path: "/2020-05-31/streaming-distribution/{Id}/config", 
@@ -3097,7 +3097,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getStreamingDistributionConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamingDistributionConfigResult {
         let input = GetStreamingDistributionConfigRequest(
             id: id
@@ -3108,7 +3108,7 @@ public struct CloudFront: AWSService {
     /// Gets a trust store.
     @Sendable
     @inlinable
-    public func getTrustStore(_ input: GetTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustStoreResult {
+    public func getTrustStore(_ input: GetTrustStoreRequest, logger: Logger = .current) async throws -> GetTrustStoreResult {
         try await self.client.execute(
             operation: "GetTrustStore", 
             path: "/2020-05-31/trust-store/{Identifier}", 
@@ -3126,7 +3126,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getTrustStore(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrustStoreResult {
         let input = GetTrustStoreRequest(
             identifier: identifier
@@ -3137,7 +3137,7 @@ public struct CloudFront: AWSService {
     /// Get the details of an Amazon CloudFront VPC origin.
     @Sendable
     @inlinable
-    public func getVpcOrigin(_ input: GetVpcOriginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVpcOriginResult {
+    public func getVpcOrigin(_ input: GetVpcOriginRequest, logger: Logger = .current) async throws -> GetVpcOriginResult {
         try await self.client.execute(
             operation: "GetVpcOrigin", 
             path: "/2020-05-31/vpc-origin/{Id}", 
@@ -3155,7 +3155,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func getVpcOrigin(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVpcOriginResult {
         let input = GetVpcOriginRequest(
             id: id
@@ -3166,7 +3166,7 @@ public struct CloudFront: AWSService {
     /// Lists your Anycast static IP lists.
     @Sendable
     @inlinable
-    public func listAnycastIpLists(_ input: ListAnycastIpListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnycastIpListsResult {
+    public func listAnycastIpLists(_ input: ListAnycastIpListsRequest, logger: Logger = .current) async throws -> ListAnycastIpListsResult {
         try await self.client.execute(
             operation: "ListAnycastIpLists", 
             path: "/2020-05-31/anycast-ip-list", 
@@ -3186,7 +3186,7 @@ public struct CloudFront: AWSService {
     public func listAnycastIpLists(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnycastIpListsResult {
         let input = ListAnycastIpListsRequest(
             marker: marker, 
@@ -3198,7 +3198,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of cache policies. You can optionally apply a filter to return only the managed policies created by Amazon Web Services, or only the custom policies created in your Amazon Web Services account. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listCachePolicies(_ input: ListCachePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCachePoliciesResult {
+    public func listCachePolicies(_ input: ListCachePoliciesRequest, logger: Logger = .current) async throws -> ListCachePoliciesResult {
         try await self.client.execute(
             operation: "ListCachePolicies", 
             path: "/2020-05-31/cache-policy", 
@@ -3220,7 +3220,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         type: CachePolicyType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCachePoliciesResult {
         let input = ListCachePoliciesRequest(
             marker: marker, 
@@ -3233,7 +3233,7 @@ public struct CloudFront: AWSService {
     /// Lists origin access identities.
     @Sendable
     @inlinable
-    public func listCloudFrontOriginAccessIdentities(_ input: ListCloudFrontOriginAccessIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudFrontOriginAccessIdentitiesResult {
+    public func listCloudFrontOriginAccessIdentities(_ input: ListCloudFrontOriginAccessIdentitiesRequest, logger: Logger = .current) async throws -> ListCloudFrontOriginAccessIdentitiesResult {
         try await self.client.execute(
             operation: "ListCloudFrontOriginAccessIdentities", 
             path: "/2020-05-31/origin-access-identity/cloudfront", 
@@ -3253,7 +3253,7 @@ public struct CloudFront: AWSService {
     public func listCloudFrontOriginAccessIdentities(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudFrontOriginAccessIdentitiesResult {
         let input = ListCloudFrontOriginAccessIdentitiesRequest(
             marker: marker, 
@@ -3265,7 +3265,7 @@ public struct CloudFront: AWSService {
     ///  The ListConflictingAliases API operation only supports standard distributions. To list domain conflicts for both standard distributions and distribution tenants, we recommend that you use the ListDomainConflicts API operation instead.  Gets a list of aliases that conflict or overlap with the provided alias, and the associated CloudFront standard distribution and Amazon Web Services accounts for each conflicting alias. An alias is commonly known as a custom domain or vanity domain. It can also be called a CNAME or alternate domain name. In the returned list, the standard distribution and account IDs are partially hidden, which allows you to identify the standard distribution and accounts that you own, and helps to protect the information of ones that you don't own. Use this operation to find aliases that are in use in CloudFront that conflict or overlap with the provided alias. For example, if you provide www.example.com as input, the returned list can include www.example.com and the overlapping wildcard alternate domain name (*.example.com), if they exist. If you provide *.example.com as input, the returned list can include *.example.com and any alternate domain names covered by that wildcard (for example, www.example.com, test.example.com, dev.example.com, and so on), if they exist. To list conflicting aliases, specify the alias to search and the ID of a standard distribution in your account that has an attached TLS certificate that includes the provided alias. For more information, including how to set up the standard distribution and certificate, see Moving an alternate domain name to a different standard distribution or distribution tenant in the Amazon CloudFront Developer Guide. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listConflictingAliases(_ input: ListConflictingAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConflictingAliasesResult {
+    public func listConflictingAliases(_ input: ListConflictingAliasesRequest, logger: Logger = .current) async throws -> ListConflictingAliasesResult {
         try await self.client.execute(
             operation: "ListConflictingAliases", 
             path: "/2020-05-31/conflicting-alias", 
@@ -3289,7 +3289,7 @@ public struct CloudFront: AWSService {
         distributionId: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConflictingAliasesResult {
         let input = ListConflictingAliasesRequest(
             alias: alias, 
@@ -3303,7 +3303,7 @@ public struct CloudFront: AWSService {
     /// Lists connection functions.
     @Sendable
     @inlinable
-    public func listConnectionFunctions(_ input: ListConnectionFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionFunctionsResult {
+    public func listConnectionFunctions(_ input: ListConnectionFunctionsRequest, logger: Logger = .current) async throws -> ListConnectionFunctionsResult {
         try await self.client.execute(
             operation: "ListConnectionFunctions", 
             path: "/2020-05-31/connection-functions", 
@@ -3325,7 +3325,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionFunctionsResult {
         let input = ListConnectionFunctionsRequest(
             marker: marker, 
@@ -3338,7 +3338,7 @@ public struct CloudFront: AWSService {
     /// Lists the connection groups in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listConnectionGroups(_ input: ListConnectionGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionGroupsResult {
+    public func listConnectionGroups(_ input: ListConnectionGroupsRequest, logger: Logger = .current) async throws -> ListConnectionGroupsResult {
         try await self.client.execute(
             operation: "ListConnectionGroups", 
             path: "/2020-05-31/connection-groups", 
@@ -3360,7 +3360,7 @@ public struct CloudFront: AWSService {
         associationFilter: ConnectionGroupAssociationFilter? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionGroupsResult {
         let input = ListConnectionGroupsRequest(
             associationFilter: associationFilter, 
@@ -3373,7 +3373,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of the continuous deployment policies in your Amazon Web Services account. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listContinuousDeploymentPolicies(_ input: ListContinuousDeploymentPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContinuousDeploymentPoliciesResult {
+    public func listContinuousDeploymentPolicies(_ input: ListContinuousDeploymentPoliciesRequest, logger: Logger = .current) async throws -> ListContinuousDeploymentPoliciesResult {
         try await self.client.execute(
             operation: "ListContinuousDeploymentPolicies", 
             path: "/2020-05-31/continuous-deployment-policy", 
@@ -3393,7 +3393,7 @@ public struct CloudFront: AWSService {
     public func listContinuousDeploymentPolicies(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContinuousDeploymentPoliciesResult {
         let input = ListContinuousDeploymentPoliciesRequest(
             marker: marker, 
@@ -3405,7 +3405,7 @@ public struct CloudFront: AWSService {
     /// Lists the distribution tenants in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDistributionTenants(_ input: ListDistributionTenantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionTenantsResult {
+    public func listDistributionTenants(_ input: ListDistributionTenantsRequest, logger: Logger = .current) async throws -> ListDistributionTenantsResult {
         try await self.client.execute(
             operation: "ListDistributionTenants", 
             path: "/2020-05-31/distribution-tenants", 
@@ -3427,7 +3427,7 @@ public struct CloudFront: AWSService {
         associationFilter: DistributionTenantAssociationFilter? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionTenantsResult {
         let input = ListDistributionTenantsRequest(
             associationFilter: associationFilter, 
@@ -3440,7 +3440,7 @@ public struct CloudFront: AWSService {
     /// Lists distribution tenants by the customization that you specify. You must specify either the CertificateArn parameter or WebACLArn parameter, but not both in the same request.
     @Sendable
     @inlinable
-    public func listDistributionTenantsByCustomization(_ input: ListDistributionTenantsByCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionTenantsByCustomizationResult {
+    public func listDistributionTenantsByCustomization(_ input: ListDistributionTenantsByCustomizationRequest, logger: Logger = .current) async throws -> ListDistributionTenantsByCustomizationResult {
         try await self.client.execute(
             operation: "ListDistributionTenantsByCustomization", 
             path: "/2020-05-31/distribution-tenants-by-customization", 
@@ -3464,7 +3464,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         webACLArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionTenantsByCustomizationResult {
         let input = ListDistributionTenantsByCustomizationRequest(
             certificateArn: certificateArn, 
@@ -3478,7 +3478,7 @@ public struct CloudFront: AWSService {
     /// List CloudFront distributions.
     @Sendable
     @inlinable
-    public func listDistributions(_ input: ListDistributionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsResult {
+    public func listDistributions(_ input: ListDistributionsRequest, logger: Logger = .current) async throws -> ListDistributionsResult {
         try await self.client.execute(
             operation: "ListDistributions", 
             path: "/2020-05-31/distribution", 
@@ -3498,7 +3498,7 @@ public struct CloudFront: AWSService {
     public func listDistributions(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsResult {
         let input = ListDistributionsRequest(
             marker: marker, 
@@ -3510,7 +3510,7 @@ public struct CloudFront: AWSService {
     /// Lists the distributions in your account that are associated with the specified AnycastIpListId.
     @Sendable
     @inlinable
-    public func listDistributionsByAnycastIpListId(_ input: ListDistributionsByAnycastIpListIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByAnycastIpListIdResult {
+    public func listDistributionsByAnycastIpListId(_ input: ListDistributionsByAnycastIpListIdRequest, logger: Logger = .current) async throws -> ListDistributionsByAnycastIpListIdResult {
         try await self.client.execute(
             operation: "ListDistributionsByAnycastIpListId", 
             path: "/2020-05-31/distributionsByAnycastIpListId/{AnycastIpListId}", 
@@ -3532,7 +3532,7 @@ public struct CloudFront: AWSService {
         anycastIpListId: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByAnycastIpListIdResult {
         let input = ListDistributionsByAnycastIpListIdRequest(
             anycastIpListId: anycastIpListId, 
@@ -3545,7 +3545,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified cache policy. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listDistributionsByCachePolicyId(_ input: ListDistributionsByCachePolicyIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByCachePolicyIdResult {
+    public func listDistributionsByCachePolicyId(_ input: ListDistributionsByCachePolicyIdRequest, logger: Logger = .current) async throws -> ListDistributionsByCachePolicyIdResult {
         try await self.client.execute(
             operation: "ListDistributionsByCachePolicyId", 
             path: "/2020-05-31/distributionsByCachePolicyId/{CachePolicyId}", 
@@ -3567,7 +3567,7 @@ public struct CloudFront: AWSService {
         cachePolicyId: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByCachePolicyIdResult {
         let input = ListDistributionsByCachePolicyIdRequest(
             cachePolicyId: cachePolicyId, 
@@ -3580,7 +3580,7 @@ public struct CloudFront: AWSService {
     /// Lists distributions by connection function.
     @Sendable
     @inlinable
-    public func listDistributionsByConnectionFunction(_ input: ListDistributionsByConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByConnectionFunctionResult {
+    public func listDistributionsByConnectionFunction(_ input: ListDistributionsByConnectionFunctionRequest, logger: Logger = .current) async throws -> ListDistributionsByConnectionFunctionResult {
         try await self.client.execute(
             operation: "ListDistributionsByConnectionFunction", 
             path: "/2020-05-31/distributionsByConnectionFunction", 
@@ -3602,7 +3602,7 @@ public struct CloudFront: AWSService {
         connectionFunctionIdentifier: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByConnectionFunctionResult {
         let input = ListDistributionsByConnectionFunctionRequest(
             connectionFunctionIdentifier: connectionFunctionIdentifier, 
@@ -3615,7 +3615,7 @@ public struct CloudFront: AWSService {
     /// Lists the distributions by the connection mode that you specify.
     @Sendable
     @inlinable
-    public func listDistributionsByConnectionMode(_ input: ListDistributionsByConnectionModeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByConnectionModeResult {
+    public func listDistributionsByConnectionMode(_ input: ListDistributionsByConnectionModeRequest, logger: Logger = .current) async throws -> ListDistributionsByConnectionModeResult {
         try await self.client.execute(
             operation: "ListDistributionsByConnectionMode", 
             path: "/2020-05-31/distributionsByConnectionMode/{ConnectionMode}", 
@@ -3637,7 +3637,7 @@ public struct CloudFront: AWSService {
         connectionMode: ConnectionMode,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByConnectionModeResult {
         let input = ListDistributionsByConnectionModeRequest(
             connectionMode: connectionMode, 
@@ -3650,7 +3650,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of distribution IDs for distributions that have a cache behavior that references the specified key group. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listDistributionsByKeyGroup(_ input: ListDistributionsByKeyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByKeyGroupResult {
+    public func listDistributionsByKeyGroup(_ input: ListDistributionsByKeyGroupRequest, logger: Logger = .current) async throws -> ListDistributionsByKeyGroupResult {
         try await self.client.execute(
             operation: "ListDistributionsByKeyGroup", 
             path: "/2020-05-31/distributionsByKeyGroupId/{KeyGroupId}", 
@@ -3672,7 +3672,7 @@ public struct CloudFront: AWSService {
         keyGroupId: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByKeyGroupResult {
         let input = ListDistributionsByKeyGroupRequest(
             keyGroupId: keyGroupId, 
@@ -3685,7 +3685,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified origin request policy. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listDistributionsByOriginRequestPolicyId(_ input: ListDistributionsByOriginRequestPolicyIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByOriginRequestPolicyIdResult {
+    public func listDistributionsByOriginRequestPolicyId(_ input: ListDistributionsByOriginRequestPolicyIdRequest, logger: Logger = .current) async throws -> ListDistributionsByOriginRequestPolicyIdResult {
         try await self.client.execute(
             operation: "ListDistributionsByOriginRequestPolicyId", 
             path: "/2020-05-31/distributionsByOriginRequestPolicyId/{OriginRequestPolicyId}", 
@@ -3707,7 +3707,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         originRequestPolicyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByOriginRequestPolicyIdResult {
         let input = ListDistributionsByOriginRequestPolicyIdRequest(
             marker: marker, 
@@ -3720,7 +3720,7 @@ public struct CloudFront: AWSService {
     /// Lists the CloudFront distributions that are associated with the specified resource that you own.
     @Sendable
     @inlinable
-    public func listDistributionsByOwnedResource(_ input: ListDistributionsByOwnedResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByOwnedResourceResult {
+    public func listDistributionsByOwnedResource(_ input: ListDistributionsByOwnedResourceRequest, logger: Logger = .current) async throws -> ListDistributionsByOwnedResourceResult {
         try await self.client.execute(
             operation: "ListDistributionsByOwnedResource", 
             path: "/2020-05-31/distributionsByOwnedResource/{ResourceArn}", 
@@ -3742,7 +3742,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByOwnedResourceResult {
         let input = ListDistributionsByOwnedResourceRequest(
             marker: marker, 
@@ -3755,7 +3755,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of distributions that have a cache behavior that's associated with the specified real-time log configuration. You can specify the real-time log configuration by its name or its Amazon Resource Name (ARN). You must provide at least one. If you provide both, CloudFront uses the name to identify the real-time log configuration to list distributions for. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listDistributionsByRealtimeLogConfig(_ input: ListDistributionsByRealtimeLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByRealtimeLogConfigResult {
+    public func listDistributionsByRealtimeLogConfig(_ input: ListDistributionsByRealtimeLogConfigRequest, logger: Logger = .current) async throws -> ListDistributionsByRealtimeLogConfigResult {
         try await self.client.execute(
             operation: "ListDistributionsByRealtimeLogConfig", 
             path: "/2020-05-31/distributionsByRealtimeLogConfig", 
@@ -3779,7 +3779,7 @@ public struct CloudFront: AWSService {
         maxItems: Int? = nil,
         realtimeLogConfigArn: String? = nil,
         realtimeLogConfigName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByRealtimeLogConfigResult {
         let input = ListDistributionsByRealtimeLogConfigRequest(
             marker: marker, 
@@ -3793,7 +3793,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified response headers policy. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listDistributionsByResponseHeadersPolicyId(_ input: ListDistributionsByResponseHeadersPolicyIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByResponseHeadersPolicyIdResult {
+    public func listDistributionsByResponseHeadersPolicyId(_ input: ListDistributionsByResponseHeadersPolicyIdRequest, logger: Logger = .current) async throws -> ListDistributionsByResponseHeadersPolicyIdResult {
         try await self.client.execute(
             operation: "ListDistributionsByResponseHeadersPolicyId", 
             path: "/2020-05-31/distributionsByResponseHeadersPolicyId/{ResponseHeadersPolicyId}", 
@@ -3815,7 +3815,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         responseHeadersPolicyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByResponseHeadersPolicyIdResult {
         let input = ListDistributionsByResponseHeadersPolicyIdRequest(
             marker: marker, 
@@ -3828,7 +3828,7 @@ public struct CloudFront: AWSService {
     /// Lists distributions by trust store.
     @Sendable
     @inlinable
-    public func listDistributionsByTrustStore(_ input: ListDistributionsByTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByTrustStoreResult {
+    public func listDistributionsByTrustStore(_ input: ListDistributionsByTrustStoreRequest, logger: Logger = .current) async throws -> ListDistributionsByTrustStoreResult {
         try await self.client.execute(
             operation: "ListDistributionsByTrustStore", 
             path: "/2020-05-31/distributionsByTrustStore", 
@@ -3850,7 +3850,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         trustStoreIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByTrustStoreResult {
         let input = ListDistributionsByTrustStoreRequest(
             marker: marker, 
@@ -3863,7 +3863,7 @@ public struct CloudFront: AWSService {
     /// List CloudFront distributions by their VPC origin ID.
     @Sendable
     @inlinable
-    public func listDistributionsByVpcOriginId(_ input: ListDistributionsByVpcOriginIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByVpcOriginIdResult {
+    public func listDistributionsByVpcOriginId(_ input: ListDistributionsByVpcOriginIdRequest, logger: Logger = .current) async throws -> ListDistributionsByVpcOriginIdResult {
         try await self.client.execute(
             operation: "ListDistributionsByVpcOriginId", 
             path: "/2020-05-31/distributionsByVpcOriginId/{VpcOriginId}", 
@@ -3885,7 +3885,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         vpcOriginId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByVpcOriginIdResult {
         let input = ListDistributionsByVpcOriginIdRequest(
             marker: marker, 
@@ -3898,7 +3898,7 @@ public struct CloudFront: AWSService {
     /// List the distributions that are associated with a specified WAF web ACL.
     @Sendable
     @inlinable
-    public func listDistributionsByWebACLId(_ input: ListDistributionsByWebACLIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionsByWebACLIdResult {
+    public func listDistributionsByWebACLId(_ input: ListDistributionsByWebACLIdRequest, logger: Logger = .current) async throws -> ListDistributionsByWebACLIdResult {
         try await self.client.execute(
             operation: "ListDistributionsByWebACLId", 
             path: "/2020-05-31/distributionsByWebACLId/{WebACLId}", 
@@ -3920,7 +3920,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionsByWebACLIdResult {
         let input = ListDistributionsByWebACLIdRequest(
             marker: marker, 
@@ -3933,7 +3933,7 @@ public struct CloudFront: AWSService {
     ///  We recommend that you use the ListDomainConflicts API operation to check for domain conflicts, as it supports both standard distributions and distribution tenants. ListConflictingAliases performs similar checks but only supports standard distributions.  Lists existing domain associations that conflict with the domain that you specify. You can use this API operation to identify potential domain conflicts when moving domains between standard distributions and/or distribution tenants. Domain conflicts must be resolved first before they can be moved.  For example, if you provide www.example.com as input, the returned list can include www.example.com and the overlapping wildcard alternate domain name (*.example.com), if they exist. If you provide *.example.com as input, the returned list can include *.example.com and any alternate domain names covered by that wildcard (for example, www.example.com, test.example.com, dev.example.com, and so on), if they exist. To list conflicting domains, specify the following:   The domain to search for   The ID of a standard distribution or distribution tenant in your account that has an attached TLS certificate, which covers the specified domain   For more information, including how to set up the standard distribution or distribution tenant, and the certificate, see Moving an alternate domain name to a different standard distribution or distribution tenant in the Amazon CloudFront Developer Guide. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listDomainConflicts(_ input: ListDomainConflictsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainConflictsResult {
+    public func listDomainConflicts(_ input: ListDomainConflictsRequest, logger: Logger = .current) async throws -> ListDomainConflictsResult {
         try await self.client.execute(
             operation: "ListDomainConflicts", 
             path: "/2020-05-31/domain-conflicts", 
@@ -3957,7 +3957,7 @@ public struct CloudFront: AWSService {
         domainControlValidationResource: DistributionResourceId,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainConflictsResult {
         let input = ListDomainConflictsRequest(
             domain: domain, 
@@ -3971,7 +3971,7 @@ public struct CloudFront: AWSService {
     /// List all field-level encryption configurations that have been created in CloudFront for this account.
     @Sendable
     @inlinable
-    public func listFieldLevelEncryptionConfigs(_ input: ListFieldLevelEncryptionConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFieldLevelEncryptionConfigsResult {
+    public func listFieldLevelEncryptionConfigs(_ input: ListFieldLevelEncryptionConfigsRequest, logger: Logger = .current) async throws -> ListFieldLevelEncryptionConfigsResult {
         try await self.client.execute(
             operation: "ListFieldLevelEncryptionConfigs", 
             path: "/2020-05-31/field-level-encryption", 
@@ -3991,7 +3991,7 @@ public struct CloudFront: AWSService {
     public func listFieldLevelEncryptionConfigs(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFieldLevelEncryptionConfigsResult {
         let input = ListFieldLevelEncryptionConfigsRequest(
             marker: marker, 
@@ -4003,7 +4003,7 @@ public struct CloudFront: AWSService {
     /// Request a list of field-level encryption profiles that have been created in CloudFront for this account.
     @Sendable
     @inlinable
-    public func listFieldLevelEncryptionProfiles(_ input: ListFieldLevelEncryptionProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFieldLevelEncryptionProfilesResult {
+    public func listFieldLevelEncryptionProfiles(_ input: ListFieldLevelEncryptionProfilesRequest, logger: Logger = .current) async throws -> ListFieldLevelEncryptionProfilesResult {
         try await self.client.execute(
             operation: "ListFieldLevelEncryptionProfiles", 
             path: "/2020-05-31/field-level-encryption-profile", 
@@ -4023,7 +4023,7 @@ public struct CloudFront: AWSService {
     public func listFieldLevelEncryptionProfiles(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFieldLevelEncryptionProfilesResult {
         let input = ListFieldLevelEncryptionProfilesRequest(
             marker: marker, 
@@ -4035,7 +4035,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of all CloudFront functions in your Amazon Web Services account. You can optionally apply a filter to return only the functions that are in the specified stage, either DEVELOPMENT or LIVE. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionsResult {
+    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = .current) async throws -> ListFunctionsResult {
         try await self.client.execute(
             operation: "ListFunctions", 
             path: "/2020-05-31/function", 
@@ -4057,7 +4057,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionsResult {
         let input = ListFunctionsRequest(
             marker: marker, 
@@ -4070,7 +4070,7 @@ public struct CloudFront: AWSService {
     /// Lists invalidation batches.
     @Sendable
     @inlinable
-    public func listInvalidations(_ input: ListInvalidationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvalidationsResult {
+    public func listInvalidations(_ input: ListInvalidationsRequest, logger: Logger = .current) async throws -> ListInvalidationsResult {
         try await self.client.execute(
             operation: "ListInvalidations", 
             path: "/2020-05-31/distribution/{DistributionId}/invalidation", 
@@ -4092,7 +4092,7 @@ public struct CloudFront: AWSService {
         distributionId: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvalidationsResult {
         let input = ListInvalidationsRequest(
             distributionId: distributionId, 
@@ -4105,7 +4105,7 @@ public struct CloudFront: AWSService {
     /// Lists the invalidations for a distribution tenant.
     @Sendable
     @inlinable
-    public func listInvalidationsForDistributionTenant(_ input: ListInvalidationsForDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvalidationsForDistributionTenantResult {
+    public func listInvalidationsForDistributionTenant(_ input: ListInvalidationsForDistributionTenantRequest, logger: Logger = .current) async throws -> ListInvalidationsForDistributionTenantResult {
         try await self.client.execute(
             operation: "ListInvalidationsForDistributionTenant", 
             path: "/2020-05-31/distribution-tenant/{Id}/invalidation", 
@@ -4127,7 +4127,7 @@ public struct CloudFront: AWSService {
         id: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvalidationsForDistributionTenantResult {
         let input = ListInvalidationsForDistributionTenantRequest(
             id: id, 
@@ -4140,7 +4140,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of key groups. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listKeyGroups(_ input: ListKeyGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeyGroupsResult {
+    public func listKeyGroups(_ input: ListKeyGroupsRequest, logger: Logger = .current) async throws -> ListKeyGroupsResult {
         try await self.client.execute(
             operation: "ListKeyGroups", 
             path: "/2020-05-31/key-group", 
@@ -4160,7 +4160,7 @@ public struct CloudFront: AWSService {
     public func listKeyGroups(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeyGroupsResult {
         let input = ListKeyGroupsRequest(
             marker: marker, 
@@ -4172,7 +4172,7 @@ public struct CloudFront: AWSService {
     /// Specifies the key value stores to list.
     @Sendable
     @inlinable
-    public func listKeyValueStores(_ input: ListKeyValueStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeyValueStoresResult {
+    public func listKeyValueStores(_ input: ListKeyValueStoresRequest, logger: Logger = .current) async throws -> ListKeyValueStoresResult {
         try await self.client.execute(
             operation: "ListKeyValueStores", 
             path: "/2020-05-31/key-value-store", 
@@ -4194,7 +4194,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeyValueStoresResult {
         let input = ListKeyValueStoresRequest(
             marker: marker, 
@@ -4207,7 +4207,7 @@ public struct CloudFront: AWSService {
     /// Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Services account. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send another request that specifies the NextMarker value from the current response as the Marker value in the next request.  If you're not using origin access controls for your Amazon Web Services account, the ListOriginAccessControls operation doesn't return the Items element in the response.
     @Sendable
     @inlinable
-    public func listOriginAccessControls(_ input: ListOriginAccessControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOriginAccessControlsResult {
+    public func listOriginAccessControls(_ input: ListOriginAccessControlsRequest, logger: Logger = .current) async throws -> ListOriginAccessControlsResult {
         try await self.client.execute(
             operation: "ListOriginAccessControls", 
             path: "/2020-05-31/origin-access-control", 
@@ -4227,7 +4227,7 @@ public struct CloudFront: AWSService {
     public func listOriginAccessControls(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOriginAccessControlsResult {
         let input = ListOriginAccessControlsRequest(
             marker: marker, 
@@ -4239,7 +4239,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of origin request policies. You can optionally apply a filter to return only the managed policies created by Amazon Web Services, or only the custom policies created in your Amazon Web Services account. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listOriginRequestPolicies(_ input: ListOriginRequestPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOriginRequestPoliciesResult {
+    public func listOriginRequestPolicies(_ input: ListOriginRequestPoliciesRequest, logger: Logger = .current) async throws -> ListOriginRequestPoliciesResult {
         try await self.client.execute(
             operation: "ListOriginRequestPolicies", 
             path: "/2020-05-31/origin-request-policy", 
@@ -4261,7 +4261,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         type: OriginRequestPolicyType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOriginRequestPoliciesResult {
         let input = ListOriginRequestPoliciesRequest(
             marker: marker, 
@@ -4274,7 +4274,7 @@ public struct CloudFront: AWSService {
     /// List all public keys that have been added to CloudFront for this account.
     @Sendable
     @inlinable
-    public func listPublicKeys(_ input: ListPublicKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublicKeysResult {
+    public func listPublicKeys(_ input: ListPublicKeysRequest, logger: Logger = .current) async throws -> ListPublicKeysResult {
         try await self.client.execute(
             operation: "ListPublicKeys", 
             path: "/2020-05-31/public-key", 
@@ -4294,7 +4294,7 @@ public struct CloudFront: AWSService {
     public func listPublicKeys(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPublicKeysResult {
         let input = ListPublicKeysRequest(
             marker: marker, 
@@ -4306,7 +4306,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of real-time log configurations. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listRealtimeLogConfigs(_ input: ListRealtimeLogConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRealtimeLogConfigsResult {
+    public func listRealtimeLogConfigs(_ input: ListRealtimeLogConfigsRequest, logger: Logger = .current) async throws -> ListRealtimeLogConfigsResult {
         try await self.client.execute(
             operation: "ListRealtimeLogConfigs", 
             path: "/2020-05-31/realtime-log-config", 
@@ -4326,7 +4326,7 @@ public struct CloudFront: AWSService {
     public func listRealtimeLogConfigs(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRealtimeLogConfigsResult {
         let input = ListRealtimeLogConfigsRequest(
             marker: marker, 
@@ -4338,7 +4338,7 @@ public struct CloudFront: AWSService {
     /// Gets a list of response headers policies. You can optionally apply a filter to get only the managed policies created by Amazon Web Services, or only the custom policies created in your Amazon Web Services account. You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the NextMarker value from the current response as the Marker value in the subsequent request.
     @Sendable
     @inlinable
-    public func listResponseHeadersPolicies(_ input: ListResponseHeadersPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResponseHeadersPoliciesResult {
+    public func listResponseHeadersPolicies(_ input: ListResponseHeadersPoliciesRequest, logger: Logger = .current) async throws -> ListResponseHeadersPoliciesResult {
         try await self.client.execute(
             operation: "ListResponseHeadersPolicies", 
             path: "/2020-05-31/response-headers-policy", 
@@ -4360,7 +4360,7 @@ public struct CloudFront: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         type: ResponseHeadersPolicyType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResponseHeadersPoliciesResult {
         let input = ListResponseHeadersPoliciesRequest(
             marker: marker, 
@@ -4373,7 +4373,7 @@ public struct CloudFront: AWSService {
     /// List streaming distributions.
     @Sendable
     @inlinable
-    public func listStreamingDistributions(_ input: ListStreamingDistributionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamingDistributionsResult {
+    public func listStreamingDistributions(_ input: ListStreamingDistributionsRequest, logger: Logger = .current) async throws -> ListStreamingDistributionsResult {
         try await self.client.execute(
             operation: "ListStreamingDistributions", 
             path: "/2020-05-31/streaming-distribution", 
@@ -4393,7 +4393,7 @@ public struct CloudFront: AWSService {
     public func listStreamingDistributions(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamingDistributionsResult {
         let input = ListStreamingDistributionsRequest(
             marker: marker, 
@@ -4405,7 +4405,7 @@ public struct CloudFront: AWSService {
     /// List tags for a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/2020-05-31/tagging", 
@@ -4423,7 +4423,7 @@ public struct CloudFront: AWSService {
     @inlinable
     public func listTagsForResource(
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             resource: resource
@@ -4434,7 +4434,7 @@ public struct CloudFront: AWSService {
     /// Lists trust stores.
     @Sendable
     @inlinable
-    public func listTrustStores(_ input: ListTrustStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustStoresResult {
+    public func listTrustStores(_ input: ListTrustStoresRequest, logger: Logger = .current) async throws -> ListTrustStoresResult {
         try await self.client.execute(
             operation: "ListTrustStores", 
             path: "/2020-05-31/trust-stores", 
@@ -4454,7 +4454,7 @@ public struct CloudFront: AWSService {
     public func listTrustStores(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrustStoresResult {
         let input = ListTrustStoresRequest(
             marker: marker, 
@@ -4466,7 +4466,7 @@ public struct CloudFront: AWSService {
     /// List the CloudFront VPC origins in your account.
     @Sendable
     @inlinable
-    public func listVpcOrigins(_ input: ListVpcOriginsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcOriginsResult {
+    public func listVpcOrigins(_ input: ListVpcOriginsRequest, logger: Logger = .current) async throws -> ListVpcOriginsResult {
         try await self.client.execute(
             operation: "ListVpcOrigins", 
             path: "/2020-05-31/vpc-origin", 
@@ -4486,7 +4486,7 @@ public struct CloudFront: AWSService {
     public func listVpcOrigins(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcOriginsResult {
         let input = ListVpcOriginsRequest(
             marker: marker, 
@@ -4498,7 +4498,7 @@ public struct CloudFront: AWSService {
     /// Publishes a connection function.
     @Sendable
     @inlinable
-    public func publishConnectionFunction(_ input: PublishConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishConnectionFunctionResult {
+    public func publishConnectionFunction(_ input: PublishConnectionFunctionRequest, logger: Logger = .current) async throws -> PublishConnectionFunctionResult {
         try await self.client.execute(
             operation: "PublishConnectionFunction", 
             path: "/2020-05-31/connection-function/{Id}/publish", 
@@ -4518,7 +4518,7 @@ public struct CloudFront: AWSService {
     public func publishConnectionFunction(
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishConnectionFunctionResult {
         let input = PublishConnectionFunctionRequest(
             id: id, 
@@ -4530,7 +4530,7 @@ public struct CloudFront: AWSService {
     /// Publishes a CloudFront function by copying the function code from the DEVELOPMENT stage to LIVE. This automatically updates all cache behaviors that are using this function to use the newly published copy in the LIVE stage. When a function is published to the LIVE stage, you can attach the function to a distribution's cache behavior, using the function's Amazon Resource Name (ARN). To publish a function, you must provide the function's name and version (ETag value). To get these values, you can use ListFunctions and DescribeFunction.
     @Sendable
     @inlinable
-    public func publishFunction(_ input: PublishFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishFunctionResult {
+    public func publishFunction(_ input: PublishFunctionRequest, logger: Logger = .current) async throws -> PublishFunctionResult {
         try await self.client.execute(
             operation: "PublishFunction", 
             path: "/2020-05-31/function/{Name}/publish", 
@@ -4550,7 +4550,7 @@ public struct CloudFront: AWSService {
     public func publishFunction(
         ifMatch: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishFunctionResult {
         let input = PublishFunctionRequest(
             ifMatch: ifMatch, 
@@ -4562,7 +4562,7 @@ public struct CloudFront: AWSService {
     /// Creates a resource control policy for a given CloudFront resource.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResult {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResult {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/2020-05-31/put-resource-policy", 
@@ -4582,7 +4582,7 @@ public struct CloudFront: AWSService {
     public func putResourcePolicy(
         policyDocument: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResult {
         let input = PutResourcePolicyRequest(
             policyDocument: policyDocument, 
@@ -4594,7 +4594,7 @@ public struct CloudFront: AWSService {
     /// Add tags to a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/2020-05-31/tagging?Operation=Tag", 
@@ -4614,7 +4614,7 @@ public struct CloudFront: AWSService {
     public func tagResource(
         resource: String,
         tags: Tags,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resource: resource, 
@@ -4626,7 +4626,7 @@ public struct CloudFront: AWSService {
     /// Tests a connection function.
     @Sendable
     @inlinable
-    public func testConnectionFunction(_ input: TestConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestConnectionFunctionResult {
+    public func testConnectionFunction(_ input: TestConnectionFunctionRequest, logger: Logger = .current) async throws -> TestConnectionFunctionResult {
         try await self.client.execute(
             operation: "TestConnectionFunction", 
             path: "/2020-05-31/connection-function/{Id}/test", 
@@ -4650,7 +4650,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestConnectionFunctionResult {
         let input = TestConnectionFunctionRequest(
             connectionObject: connectionObject, 
@@ -4664,7 +4664,7 @@ public struct CloudFront: AWSService {
     /// Tests a CloudFront function. To test a function, you provide an event object that represents an HTTP request or response that your CloudFront distribution could receive in production. CloudFront runs the function, passing it the event object that you provided, and returns the function's result (the modified event object) in the response. The response also contains function logs and error messages, if any exist. For more information about testing functions, see Testing functions in the Amazon CloudFront Developer Guide. To test a function, you provide the function's name and version (ETag value) along with the event object. To get the function's name and version, you can use ListFunctions and DescribeFunction.
     @Sendable
     @inlinable
-    public func testFunction(_ input: TestFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestFunctionResult {
+    public func testFunction(_ input: TestFunctionRequest, logger: Logger = .current) async throws -> TestFunctionResult {
         try await self.client.execute(
             operation: "TestFunction", 
             path: "/2020-05-31/function/{Name}/test", 
@@ -4688,7 +4688,7 @@ public struct CloudFront: AWSService {
         ifMatch: String,
         name: String,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestFunctionResult {
         let input = TestFunctionRequest(
             eventObject: eventObject, 
@@ -4702,7 +4702,7 @@ public struct CloudFront: AWSService {
     /// Remove tags from a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/2020-05-31/tagging?Operation=Untag", 
@@ -4722,7 +4722,7 @@ public struct CloudFront: AWSService {
     public func untagResource(
         resource: String,
         tagKeys: TagKeys,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resource: resource, 
@@ -4734,7 +4734,7 @@ public struct CloudFront: AWSService {
     /// Updates an Anycast static IP list.
     @Sendable
     @inlinable
-    public func updateAnycastIpList(_ input: UpdateAnycastIpListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnycastIpListResult {
+    public func updateAnycastIpList(_ input: UpdateAnycastIpListRequest, logger: Logger = .current) async throws -> UpdateAnycastIpListResult {
         try await self.client.execute(
             operation: "UpdateAnycastIpList", 
             path: "/2020-05-31/anycast-ip-list/{Id}", 
@@ -4758,7 +4758,7 @@ public struct CloudFront: AWSService {
         ifMatch: String,
         ipAddressType: IpAddressType? = nil,
         ipamCidrConfigs: [IpamCidrConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnycastIpListResult {
         let input = UpdateAnycastIpListRequest(
             id: id, 
@@ -4772,7 +4772,7 @@ public struct CloudFront: AWSService {
     /// Updates a cache policy configuration. When you update a cache policy configuration, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update a cache policy configuration:   Use GetCachePolicyConfig to get the current configuration.   Locally modify the fields in the cache policy configuration that you want to update.   Call UpdateCachePolicy by providing the entire cache policy configuration, including the fields that you modified and those that you didn't.    If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the Cache-Control: no-cache, no-store, or private directives are present in the origin headers.
     @Sendable
     @inlinable
-    public func updateCachePolicy(_ input: UpdateCachePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCachePolicyResult {
+    public func updateCachePolicy(_ input: UpdateCachePolicyRequest, logger: Logger = .current) async throws -> UpdateCachePolicyResult {
         try await self.client.execute(
             operation: "UpdateCachePolicy", 
             path: "/2020-05-31/cache-policy/{Id}", 
@@ -4794,7 +4794,7 @@ public struct CloudFront: AWSService {
         cachePolicyConfig: CachePolicyConfig,
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCachePolicyResult {
         let input = UpdateCachePolicyRequest(
             cachePolicyConfig: cachePolicyConfig, 
@@ -4807,7 +4807,7 @@ public struct CloudFront: AWSService {
     /// Update an origin access identity.
     @Sendable
     @inlinable
-    public func updateCloudFrontOriginAccessIdentity(_ input: UpdateCloudFrontOriginAccessIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCloudFrontOriginAccessIdentityResult {
+    public func updateCloudFrontOriginAccessIdentity(_ input: UpdateCloudFrontOriginAccessIdentityRequest, logger: Logger = .current) async throws -> UpdateCloudFrontOriginAccessIdentityResult {
         try await self.client.execute(
             operation: "UpdateCloudFrontOriginAccessIdentity", 
             path: "/2020-05-31/origin-access-identity/cloudfront/{Id}/config", 
@@ -4829,7 +4829,7 @@ public struct CloudFront: AWSService {
         cloudFrontOriginAccessIdentityConfig: CloudFrontOriginAccessIdentityConfig,
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCloudFrontOriginAccessIdentityResult {
         let input = UpdateCloudFrontOriginAccessIdentityRequest(
             cloudFrontOriginAccessIdentityConfig: cloudFrontOriginAccessIdentityConfig, 
@@ -4842,7 +4842,7 @@ public struct CloudFront: AWSService {
     /// Updates a connection function.
     @Sendable
     @inlinable
-    public func updateConnectionFunction(_ input: UpdateConnectionFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionFunctionResult {
+    public func updateConnectionFunction(_ input: UpdateConnectionFunctionRequest, logger: Logger = .current) async throws -> UpdateConnectionFunctionResult {
         try await self.client.execute(
             operation: "UpdateConnectionFunction", 
             path: "/2020-05-31/connection-function/{Id}", 
@@ -4866,7 +4866,7 @@ public struct CloudFront: AWSService {
         connectionFunctionConfig: FunctionConfig,
         id: String,
         ifMatch: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionFunctionResult {
         let input = UpdateConnectionFunctionRequest(
             connectionFunctionCode: connectionFunctionCode, 
@@ -4880,7 +4880,7 @@ public struct CloudFront: AWSService {
     /// Updates a connection group.
     @Sendable
     @inlinable
-    public func updateConnectionGroup(_ input: UpdateConnectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionGroupResult {
+    public func updateConnectionGroup(_ input: UpdateConnectionGroupRequest, logger: Logger = .current) async throws -> UpdateConnectionGroupResult {
         try await self.client.execute(
             operation: "UpdateConnectionGroup", 
             path: "/2020-05-31/connection-group/{Id}", 
@@ -4906,7 +4906,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String,
         ipv6Enabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionGroupResult {
         let input = UpdateConnectionGroupRequest(
             anycastIpListId: anycastIpListId, 
@@ -4921,7 +4921,7 @@ public struct CloudFront: AWSService {
     /// Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to. When you update a continuous deployment policy configuration, all the fields are updated with the values that are provided in the request. You cannot update some fields independent of others. To update a continuous deployment policy configuration:   Use GetContinuousDeploymentPolicyConfig to get the current configuration.   Locally modify the fields in the continuous deployment policy configuration that you want to update.   Use UpdateContinuousDeploymentPolicy, providing the entire continuous deployment policy configuration, including the fields that you modified and those that you didn't.
     @Sendable
     @inlinable
-    public func updateContinuousDeploymentPolicy(_ input: UpdateContinuousDeploymentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContinuousDeploymentPolicyResult {
+    public func updateContinuousDeploymentPolicy(_ input: UpdateContinuousDeploymentPolicyRequest, logger: Logger = .current) async throws -> UpdateContinuousDeploymentPolicyResult {
         try await self.client.execute(
             operation: "UpdateContinuousDeploymentPolicy", 
             path: "/2020-05-31/continuous-deployment-policy/{Id}", 
@@ -4943,7 +4943,7 @@ public struct CloudFront: AWSService {
         continuousDeploymentPolicyConfig: ContinuousDeploymentPolicyConfig,
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContinuousDeploymentPolicyResult {
         let input = UpdateContinuousDeploymentPolicyRequest(
             continuousDeploymentPolicyConfig: continuousDeploymentPolicyConfig, 
@@ -4956,7 +4956,7 @@ public struct CloudFront: AWSService {
     /// Updates the configuration for a CloudFront distribution. The update process includes getting the current distribution configuration, updating it to make your changes, and then submitting an UpdateDistribution request to make the updates.  To update a web distribution using the CloudFront API    Use GetDistributionConfig to get the current configuration, including the version identifier (ETag).   Update the distribution configuration that was returned in the response. Note the following important requirements and restrictions:   You must copy the ETag field value from the response. (You'll use it for the IfMatch parameter in your request.) Then, remove the ETag field from the distribution configuration.   You can't change the value of CallerReference.     Submit an UpdateDistribution request, providing the updated distribution configuration. The new configuration replaces the existing configuration. The values that you specify in an UpdateDistribution request are not merged into your existing configuration. Make sure to include all fields: the ones that you modified and also the ones that you didn't.
     @Sendable
     @inlinable
-    public func updateDistribution(_ input: UpdateDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDistributionResult {
+    public func updateDistribution(_ input: UpdateDistributionRequest, logger: Logger = .current) async throws -> UpdateDistributionResult {
         try await self.client.execute(
             operation: "UpdateDistribution", 
             path: "/2020-05-31/distribution/{Id}/config", 
@@ -4978,7 +4978,7 @@ public struct CloudFront: AWSService {
         distributionConfig: DistributionConfig,
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDistributionResult {
         let input = UpdateDistributionRequest(
             distributionConfig: distributionConfig, 
@@ -4991,7 +4991,7 @@ public struct CloudFront: AWSService {
     /// Updates a distribution tenant.
     @Sendable
     @inlinable
-    public func updateDistributionTenant(_ input: UpdateDistributionTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDistributionTenantResult {
+    public func updateDistributionTenant(_ input: UpdateDistributionTenantRequest, logger: Logger = .current) async throws -> UpdateDistributionTenantResult {
         try await self.client.execute(
             operation: "UpdateDistributionTenant", 
             path: "/2020-05-31/distribution-tenant/{Id}", 
@@ -5025,7 +5025,7 @@ public struct CloudFront: AWSService {
         ifMatch: String,
         managedCertificateRequest: ManagedCertificateRequest? = nil,
         parameters: [Parameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDistributionTenantResult {
         let input = UpdateDistributionTenantRequest(
             connectionGroupId: connectionGroupId, 
@@ -5044,7 +5044,7 @@ public struct CloudFront: AWSService {
     /// Copies the staging distribution's configuration to its corresponding primary distribution. The primary distribution retains its Aliases (also known as alternate domain names or CNAMEs) and ContinuousDeploymentPolicyId value, but otherwise its configuration is overwritten to match the staging distribution. You can use this operation in a continuous deployment workflow after you have tested configuration changes on the staging distribution. After using a continuous deployment policy to move a portion of your domain name's traffic to the staging distribution and verifying that it works as intended, you can use this operation to copy the staging distribution's configuration to the primary distribution. This action will disable the continuous deployment policy and move your domain's traffic back to the primary distribution. This API operation requires the following IAM permissions:    GetDistribution     UpdateDistribution
     @Sendable
     @inlinable
-    public func updateDistributionWithStagingConfig(_ input: UpdateDistributionWithStagingConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDistributionWithStagingConfigResult {
+    public func updateDistributionWithStagingConfig(_ input: UpdateDistributionWithStagingConfigRequest, logger: Logger = .current) async throws -> UpdateDistributionWithStagingConfigResult {
         try await self.client.execute(
             operation: "UpdateDistributionWithStagingConfig", 
             path: "/2020-05-31/distribution/{Id}/promote-staging-config", 
@@ -5066,7 +5066,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         stagingDistributionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDistributionWithStagingConfigResult {
         let input = UpdateDistributionWithStagingConfigRequest(
             id: id, 
@@ -5079,7 +5079,7 @@ public struct CloudFront: AWSService {
     ///  We recommend that you use the UpdateDomainAssociation API operation to move a domain association, as it supports both standard distributions and distribution tenants. AssociateAlias performs similar checks but only supports standard distributions.  Moves a domain from its current standard distribution or distribution tenant to another one. You must first disable the source distribution (standard distribution or distribution tenant) and then separately call this operation to move the domain to another target distribution (standard distribution or distribution tenant). To use this operation, specify the domain and the ID of the target resource (standard distribution or distribution tenant). For more information, including how to set up the target resource, prerequisites that you must complete, and other restrictions, see Moving an alternate domain name to a different standard distribution or distribution tenant in the Amazon CloudFront Developer Guide.
     @Sendable
     @inlinable
-    public func updateDomainAssociation(_ input: UpdateDomainAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainAssociationResult {
+    public func updateDomainAssociation(_ input: UpdateDomainAssociationRequest, logger: Logger = .current) async throws -> UpdateDomainAssociationResult {
         try await self.client.execute(
             operation: "UpdateDomainAssociation", 
             path: "/2020-05-31/domain-association", 
@@ -5101,7 +5101,7 @@ public struct CloudFront: AWSService {
         domain: String,
         ifMatch: String? = nil,
         targetResource: DistributionResourceId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainAssociationResult {
         let input = UpdateDomainAssociationRequest(
             domain: domain, 
@@ -5114,7 +5114,7 @@ public struct CloudFront: AWSService {
     /// Update a field-level encryption configuration.
     @Sendable
     @inlinable
-    public func updateFieldLevelEncryptionConfig(_ input: UpdateFieldLevelEncryptionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFieldLevelEncryptionConfigResult {
+    public func updateFieldLevelEncryptionConfig(_ input: UpdateFieldLevelEncryptionConfigRequest, logger: Logger = .current) async throws -> UpdateFieldLevelEncryptionConfigResult {
         try await self.client.execute(
             operation: "UpdateFieldLevelEncryptionConfig", 
             path: "/2020-05-31/field-level-encryption/{Id}/config", 
@@ -5136,7 +5136,7 @@ public struct CloudFront: AWSService {
         fieldLevelEncryptionConfig: FieldLevelEncryptionConfig,
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFieldLevelEncryptionConfigResult {
         let input = UpdateFieldLevelEncryptionConfigRequest(
             fieldLevelEncryptionConfig: fieldLevelEncryptionConfig, 
@@ -5149,7 +5149,7 @@ public struct CloudFront: AWSService {
     /// Update a field-level encryption profile.
     @Sendable
     @inlinable
-    public func updateFieldLevelEncryptionProfile(_ input: UpdateFieldLevelEncryptionProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFieldLevelEncryptionProfileResult {
+    public func updateFieldLevelEncryptionProfile(_ input: UpdateFieldLevelEncryptionProfileRequest, logger: Logger = .current) async throws -> UpdateFieldLevelEncryptionProfileResult {
         try await self.client.execute(
             operation: "UpdateFieldLevelEncryptionProfile", 
             path: "/2020-05-31/field-level-encryption-profile/{Id}/config", 
@@ -5171,7 +5171,7 @@ public struct CloudFront: AWSService {
         fieldLevelEncryptionProfileConfig: FieldLevelEncryptionProfileConfig,
         id: String,
         ifMatch: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFieldLevelEncryptionProfileResult {
         let input = UpdateFieldLevelEncryptionProfileRequest(
             fieldLevelEncryptionProfileConfig: fieldLevelEncryptionProfileConfig, 
@@ -5184,7 +5184,7 @@ public struct CloudFront: AWSService {
     /// Updates a CloudFront function. You can update a function's code or the comment that describes the function. You cannot update a function's name. To update a function, you provide the function's name and version (ETag value) along with the updated function code. To get the name and version, you can use ListFunctions and DescribeFunction.
     @Sendable
     @inlinable
-    public func updateFunction(_ input: UpdateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFunctionResult {
+    public func updateFunction(_ input: UpdateFunctionRequest, logger: Logger = .current) async throws -> UpdateFunctionResult {
         try await self.client.execute(
             operation: "UpdateFunction", 
             path: "/2020-05-31/function/{Name}", 
@@ -5208,7 +5208,7 @@ public struct CloudFront: AWSService {
         functionConfig: FunctionConfig,
         ifMatch: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFunctionResult {
         let input = UpdateFunctionRequest(
             functionCode: functionCode, 
@@ -5222,7 +5222,7 @@ public struct CloudFront: AWSService {
     /// Updates a key group. When you update a key group, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update a key group:   Get the current key group with GetKeyGroup or GetKeyGroupConfig.   Locally modify the fields in the key group that you want to update. For example, add or remove public key IDs.   Call UpdateKeyGroup with the entire key group object, including the fields that you modified and those that you didn't.
     @Sendable
     @inlinable
-    public func updateKeyGroup(_ input: UpdateKeyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKeyGroupResult {
+    public func updateKeyGroup(_ input: UpdateKeyGroupRequest, logger: Logger = .current) async throws -> UpdateKeyGroupResult {
         try await self.client.execute(
             operation: "UpdateKeyGroup", 
             path: "/2020-05-31/key-group/{Id}", 
@@ -5244,7 +5244,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         keyGroupConfig: KeyGroupConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKeyGroupResult {
         let input = UpdateKeyGroupRequest(
             id: id, 
@@ -5257,7 +5257,7 @@ public struct CloudFront: AWSService {
     /// Specifies the key value store to update.
     @Sendable
     @inlinable
-    public func updateKeyValueStore(_ input: UpdateKeyValueStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKeyValueStoreResult {
+    public func updateKeyValueStore(_ input: UpdateKeyValueStoreRequest, logger: Logger = .current) async throws -> UpdateKeyValueStoreResult {
         try await self.client.execute(
             operation: "UpdateKeyValueStore", 
             path: "/2020-05-31/key-value-store/{Name}", 
@@ -5279,7 +5279,7 @@ public struct CloudFront: AWSService {
         comment: String,
         ifMatch: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKeyValueStoreResult {
         let input = UpdateKeyValueStoreRequest(
             comment: comment, 
@@ -5292,7 +5292,7 @@ public struct CloudFront: AWSService {
     /// Updates a CloudFront origin access control.
     @Sendable
     @inlinable
-    public func updateOriginAccessControl(_ input: UpdateOriginAccessControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOriginAccessControlResult {
+    public func updateOriginAccessControl(_ input: UpdateOriginAccessControlRequest, logger: Logger = .current) async throws -> UpdateOriginAccessControlResult {
         try await self.client.execute(
             operation: "UpdateOriginAccessControl", 
             path: "/2020-05-31/origin-access-control/{Id}/config", 
@@ -5314,7 +5314,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         originAccessControlConfig: OriginAccessControlConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOriginAccessControlResult {
         let input = UpdateOriginAccessControlRequest(
             id: id, 
@@ -5327,7 +5327,7 @@ public struct CloudFront: AWSService {
     /// Updates an origin request policy configuration. When you update an origin request policy configuration, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update an origin request policy configuration:   Use GetOriginRequestPolicyConfig to get the current configuration.   Locally modify the fields in the origin request policy configuration that you want to update.   Call UpdateOriginRequestPolicy by providing the entire origin request policy configuration, including the fields that you modified and those that you didn't.
     @Sendable
     @inlinable
-    public func updateOriginRequestPolicy(_ input: UpdateOriginRequestPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOriginRequestPolicyResult {
+    public func updateOriginRequestPolicy(_ input: UpdateOriginRequestPolicyRequest, logger: Logger = .current) async throws -> UpdateOriginRequestPolicyResult {
         try await self.client.execute(
             operation: "UpdateOriginRequestPolicy", 
             path: "/2020-05-31/origin-request-policy/{Id}", 
@@ -5349,7 +5349,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         originRequestPolicyConfig: OriginRequestPolicyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOriginRequestPolicyResult {
         let input = UpdateOriginRequestPolicyRequest(
             id: id, 
@@ -5362,7 +5362,7 @@ public struct CloudFront: AWSService {
     /// Update public key information. Note that the only value you can change is the comment.
     @Sendable
     @inlinable
-    public func updatePublicKey(_ input: UpdatePublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePublicKeyResult {
+    public func updatePublicKey(_ input: UpdatePublicKeyRequest, logger: Logger = .current) async throws -> UpdatePublicKeyResult {
         try await self.client.execute(
             operation: "UpdatePublicKey", 
             path: "/2020-05-31/public-key/{Id}/config", 
@@ -5384,7 +5384,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         publicKeyConfig: PublicKeyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePublicKeyResult {
         let input = UpdatePublicKeyRequest(
             id: id, 
@@ -5397,7 +5397,7 @@ public struct CloudFront: AWSService {
     /// Updates a real-time log configuration. When you update a real-time log configuration, all the parameters are updated with the values provided in the request. You cannot update some parameters independent of others. To update a real-time log configuration:   Call GetRealtimeLogConfig to get the current real-time log configuration.   Locally modify the parameters in the real-time log configuration that you want to update.   Call this API (UpdateRealtimeLogConfig) by providing the entire real-time log configuration, including the parameters that you modified and those that you didn't.   You cannot update a real-time log configuration's Name or ARN.
     @Sendable
     @inlinable
-    public func updateRealtimeLogConfig(_ input: UpdateRealtimeLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRealtimeLogConfigResult {
+    public func updateRealtimeLogConfig(_ input: UpdateRealtimeLogConfigRequest, logger: Logger = .current) async throws -> UpdateRealtimeLogConfigResult {
         try await self.client.execute(
             operation: "UpdateRealtimeLogConfig", 
             path: "/2020-05-31/realtime-log-config", 
@@ -5423,7 +5423,7 @@ public struct CloudFront: AWSService {
         fields: [String]? = nil,
         name: String? = nil,
         samplingRate: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRealtimeLogConfigResult {
         let input = UpdateRealtimeLogConfigRequest(
             arn: arn, 
@@ -5438,7 +5438,7 @@ public struct CloudFront: AWSService {
     /// Updates a response headers policy. When you update a response headers policy, the entire policy is replaced. You cannot update some policy fields independent of others. To update a response headers policy configuration:   Use GetResponseHeadersPolicyConfig to get the current policy's configuration.   Modify the fields in the response headers policy configuration that you want to update.   Call UpdateResponseHeadersPolicy, providing the entire response headers policy configuration, including the fields that you modified and those that you didn't.
     @Sendable
     @inlinable
-    public func updateResponseHeadersPolicy(_ input: UpdateResponseHeadersPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResponseHeadersPolicyResult {
+    public func updateResponseHeadersPolicy(_ input: UpdateResponseHeadersPolicyRequest, logger: Logger = .current) async throws -> UpdateResponseHeadersPolicyResult {
         try await self.client.execute(
             operation: "UpdateResponseHeadersPolicy", 
             path: "/2020-05-31/response-headers-policy/{Id}", 
@@ -5460,7 +5460,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         responseHeadersPolicyConfig: ResponseHeadersPolicyConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResponseHeadersPolicyResult {
         let input = UpdateResponseHeadersPolicyRequest(
             id: id, 
@@ -5473,7 +5473,7 @@ public struct CloudFront: AWSService {
     /// Update a streaming distribution.
     @Sendable
     @inlinable
-    public func updateStreamingDistribution(_ input: UpdateStreamingDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStreamingDistributionResult {
+    public func updateStreamingDistribution(_ input: UpdateStreamingDistributionRequest, logger: Logger = .current) async throws -> UpdateStreamingDistributionResult {
         try await self.client.execute(
             operation: "UpdateStreamingDistribution", 
             path: "/2020-05-31/streaming-distribution/{Id}/config", 
@@ -5495,7 +5495,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String? = nil,
         streamingDistributionConfig: StreamingDistributionConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStreamingDistributionResult {
         let input = UpdateStreamingDistributionRequest(
             id: id, 
@@ -5508,7 +5508,7 @@ public struct CloudFront: AWSService {
     /// Updates a trust store.
     @Sendable
     @inlinable
-    public func updateTrustStore(_ input: UpdateTrustStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrustStoreResult {
+    public func updateTrustStore(_ input: UpdateTrustStoreRequest, logger: Logger = .current) async throws -> UpdateTrustStoreResult {
         try await self.client.execute(
             operation: "UpdateTrustStore", 
             path: "/2020-05-31/trust-store/{Id}", 
@@ -5532,7 +5532,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String,
         useClientCertificateOCSPEndpoint: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrustStoreResult {
         let input = UpdateTrustStoreRequest(
             caCertificatesBundleSource: caCertificatesBundleSource, 
@@ -5546,7 +5546,7 @@ public struct CloudFront: AWSService {
     /// Update an Amazon CloudFront VPC origin in your account.
     @Sendable
     @inlinable
-    public func updateVpcOrigin(_ input: UpdateVpcOriginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVpcOriginResult {
+    public func updateVpcOrigin(_ input: UpdateVpcOriginRequest, logger: Logger = .current) async throws -> UpdateVpcOriginResult {
         try await self.client.execute(
             operation: "UpdateVpcOrigin", 
             path: "/2020-05-31/vpc-origin/{Id}", 
@@ -5568,7 +5568,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String,
         vpcOriginEndpointConfig: VpcOriginEndpointConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVpcOriginResult {
         let input = UpdateVpcOriginRequest(
             id: id, 
@@ -5581,7 +5581,7 @@ public struct CloudFront: AWSService {
     /// Verify the DNS configuration for your domain names. This API operation checks whether your domain name points to the correct routing endpoint of the connection group, such as d111111abcdef8.cloudfront.net. You can use this API operation to troubleshoot and resolve DNS configuration issues.
     @Sendable
     @inlinable
-    public func verifyDnsConfiguration(_ input: VerifyDnsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyDnsConfigurationResult {
+    public func verifyDnsConfiguration(_ input: VerifyDnsConfigurationRequest, logger: Logger = .current) async throws -> VerifyDnsConfigurationResult {
         try await self.client.execute(
             operation: "VerifyDnsConfiguration", 
             path: "/2020-05-31/verify-dns-configuration", 
@@ -5601,7 +5601,7 @@ public struct CloudFront: AWSService {
     public func verifyDnsConfiguration(
         domain: String? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyDnsConfigurationResult {
         let input = VerifyDnsConfigurationRequest(
             domain: domain, 
@@ -5632,7 +5632,7 @@ extension CloudFront {
     @inlinable
     public func listCloudFrontOriginAccessIdentitiesPaginator(
         _ input: ListCloudFrontOriginAccessIdentitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudFrontOriginAccessIdentitiesRequest, ListCloudFrontOriginAccessIdentitiesResult> {
         return .init(
             input: input,
@@ -5650,7 +5650,7 @@ extension CloudFront {
     @inlinable
     public func listCloudFrontOriginAccessIdentitiesPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudFrontOriginAccessIdentitiesRequest, ListCloudFrontOriginAccessIdentitiesResult> {
         let input = ListCloudFrontOriginAccessIdentitiesRequest(
             maxItems: maxItems
@@ -5666,7 +5666,7 @@ extension CloudFront {
     @inlinable
     public func listConnectionFunctionsPaginator(
         _ input: ListConnectionFunctionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionFunctionsRequest, ListConnectionFunctionsResult> {
         return .init(
             input: input,
@@ -5686,7 +5686,7 @@ extension CloudFront {
     public func listConnectionFunctionsPaginator(
         maxItems: Int? = nil,
         stage: FunctionStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionFunctionsRequest, ListConnectionFunctionsResult> {
         let input = ListConnectionFunctionsRequest(
             maxItems: maxItems, 
@@ -5703,7 +5703,7 @@ extension CloudFront {
     @inlinable
     public func listConnectionGroupsPaginator(
         _ input: ListConnectionGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionGroupsRequest, ListConnectionGroupsResult> {
         return .init(
             input: input,
@@ -5723,7 +5723,7 @@ extension CloudFront {
     public func listConnectionGroupsPaginator(
         associationFilter: ConnectionGroupAssociationFilter? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionGroupsRequest, ListConnectionGroupsResult> {
         let input = ListConnectionGroupsRequest(
             associationFilter: associationFilter, 
@@ -5740,7 +5740,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionTenantsPaginator(
         _ input: ListDistributionTenantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionTenantsRequest, ListDistributionTenantsResult> {
         return .init(
             input: input,
@@ -5760,7 +5760,7 @@ extension CloudFront {
     public func listDistributionTenantsPaginator(
         associationFilter: DistributionTenantAssociationFilter? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionTenantsRequest, ListDistributionTenantsResult> {
         let input = ListDistributionTenantsRequest(
             associationFilter: associationFilter, 
@@ -5777,7 +5777,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionTenantsByCustomizationPaginator(
         _ input: ListDistributionTenantsByCustomizationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionTenantsByCustomizationRequest, ListDistributionTenantsByCustomizationResult> {
         return .init(
             input: input,
@@ -5799,7 +5799,7 @@ extension CloudFront {
         certificateArn: String? = nil,
         maxItems: Int? = nil,
         webACLArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionTenantsByCustomizationRequest, ListDistributionTenantsByCustomizationResult> {
         let input = ListDistributionTenantsByCustomizationRequest(
             certificateArn: certificateArn, 
@@ -5817,7 +5817,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionsPaginator(
         _ input: ListDistributionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionsRequest, ListDistributionsResult> {
         return .init(
             input: input,
@@ -5835,7 +5835,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionsPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionsRequest, ListDistributionsResult> {
         let input = ListDistributionsRequest(
             maxItems: maxItems
@@ -5851,7 +5851,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionsByConnectionFunctionPaginator(
         _ input: ListDistributionsByConnectionFunctionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionsByConnectionFunctionRequest, ListDistributionsByConnectionFunctionResult> {
         return .init(
             input: input,
@@ -5871,7 +5871,7 @@ extension CloudFront {
     public func listDistributionsByConnectionFunctionPaginator(
         connectionFunctionIdentifier: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionsByConnectionFunctionRequest, ListDistributionsByConnectionFunctionResult> {
         let input = ListDistributionsByConnectionFunctionRequest(
             connectionFunctionIdentifier: connectionFunctionIdentifier, 
@@ -5888,7 +5888,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionsByConnectionModePaginator(
         _ input: ListDistributionsByConnectionModeRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionsByConnectionModeRequest, ListDistributionsByConnectionModeResult> {
         return .init(
             input: input,
@@ -5908,7 +5908,7 @@ extension CloudFront {
     public func listDistributionsByConnectionModePaginator(
         connectionMode: ConnectionMode,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionsByConnectionModeRequest, ListDistributionsByConnectionModeResult> {
         let input = ListDistributionsByConnectionModeRequest(
             connectionMode: connectionMode, 
@@ -5925,7 +5925,7 @@ extension CloudFront {
     @inlinable
     public func listDistributionsByTrustStorePaginator(
         _ input: ListDistributionsByTrustStoreRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionsByTrustStoreRequest, ListDistributionsByTrustStoreResult> {
         return .init(
             input: input,
@@ -5945,7 +5945,7 @@ extension CloudFront {
     public func listDistributionsByTrustStorePaginator(
         maxItems: Int? = nil,
         trustStoreIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionsByTrustStoreRequest, ListDistributionsByTrustStoreResult> {
         let input = ListDistributionsByTrustStoreRequest(
             maxItems: maxItems, 
@@ -5962,7 +5962,7 @@ extension CloudFront {
     @inlinable
     public func listDomainConflictsPaginator(
         _ input: ListDomainConflictsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainConflictsRequest, ListDomainConflictsResult> {
         return .init(
             input: input,
@@ -5984,7 +5984,7 @@ extension CloudFront {
         domain: String,
         domainControlValidationResource: DistributionResourceId,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainConflictsRequest, ListDomainConflictsResult> {
         let input = ListDomainConflictsRequest(
             domain: domain, 
@@ -6002,7 +6002,7 @@ extension CloudFront {
     @inlinable
     public func listInvalidationsPaginator(
         _ input: ListInvalidationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvalidationsRequest, ListInvalidationsResult> {
         return .init(
             input: input,
@@ -6022,7 +6022,7 @@ extension CloudFront {
     public func listInvalidationsPaginator(
         distributionId: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvalidationsRequest, ListInvalidationsResult> {
         let input = ListInvalidationsRequest(
             distributionId: distributionId, 
@@ -6039,7 +6039,7 @@ extension CloudFront {
     @inlinable
     public func listInvalidationsForDistributionTenantPaginator(
         _ input: ListInvalidationsForDistributionTenantRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvalidationsForDistributionTenantRequest, ListInvalidationsForDistributionTenantResult> {
         return .init(
             input: input,
@@ -6059,7 +6059,7 @@ extension CloudFront {
     public func listInvalidationsForDistributionTenantPaginator(
         id: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvalidationsForDistributionTenantRequest, ListInvalidationsForDistributionTenantResult> {
         let input = ListInvalidationsForDistributionTenantRequest(
             id: id, 
@@ -6076,7 +6076,7 @@ extension CloudFront {
     @inlinable
     public func listKeyValueStoresPaginator(
         _ input: ListKeyValueStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeyValueStoresRequest, ListKeyValueStoresResult> {
         return .init(
             input: input,
@@ -6096,7 +6096,7 @@ extension CloudFront {
     public func listKeyValueStoresPaginator(
         maxItems: Int? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeyValueStoresRequest, ListKeyValueStoresResult> {
         let input = ListKeyValueStoresRequest(
             maxItems: maxItems, 
@@ -6113,7 +6113,7 @@ extension CloudFront {
     @inlinable
     public func listOriginAccessControlsPaginator(
         _ input: ListOriginAccessControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOriginAccessControlsRequest, ListOriginAccessControlsResult> {
         return .init(
             input: input,
@@ -6131,7 +6131,7 @@ extension CloudFront {
     @inlinable
     public func listOriginAccessControlsPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOriginAccessControlsRequest, ListOriginAccessControlsResult> {
         let input = ListOriginAccessControlsRequest(
             maxItems: maxItems
@@ -6147,7 +6147,7 @@ extension CloudFront {
     @inlinable
     public func listPublicKeysPaginator(
         _ input: ListPublicKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPublicKeysRequest, ListPublicKeysResult> {
         return .init(
             input: input,
@@ -6165,7 +6165,7 @@ extension CloudFront {
     @inlinable
     public func listPublicKeysPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPublicKeysRequest, ListPublicKeysResult> {
         let input = ListPublicKeysRequest(
             maxItems: maxItems
@@ -6181,7 +6181,7 @@ extension CloudFront {
     @inlinable
     public func listStreamingDistributionsPaginator(
         _ input: ListStreamingDistributionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamingDistributionsRequest, ListStreamingDistributionsResult> {
         return .init(
             input: input,
@@ -6199,7 +6199,7 @@ extension CloudFront {
     @inlinable
     public func listStreamingDistributionsPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamingDistributionsRequest, ListStreamingDistributionsResult> {
         let input = ListStreamingDistributionsRequest(
             maxItems: maxItems
@@ -6215,7 +6215,7 @@ extension CloudFront {
     @inlinable
     public func listTrustStoresPaginator(
         _ input: ListTrustStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrustStoresRequest, ListTrustStoresResult> {
         return .init(
             input: input,
@@ -6233,7 +6233,7 @@ extension CloudFront {
     @inlinable
     public func listTrustStoresPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrustStoresRequest, ListTrustStoresResult> {
         let input = ListTrustStoresRequest(
             maxItems: maxItems
@@ -6438,7 +6438,7 @@ extension CloudFront {
     public func waitUntilDistributionDeployed(
         _ input: GetDistributionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetDistributionRequest, _>(
             acceptors: [
@@ -6458,7 +6458,7 @@ extension CloudFront {
     @inlinable
     public func waitUntilDistributionDeployed(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetDistributionRequest(
             id: id
@@ -6475,7 +6475,7 @@ extension CloudFront {
     public func waitUntilInvalidationCompleted(
         _ input: GetInvalidationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetInvalidationRequest, _>(
             acceptors: [
@@ -6497,7 +6497,7 @@ extension CloudFront {
     public func waitUntilInvalidationCompleted(
         distributionId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetInvalidationRequest(
             distributionId: distributionId, 
@@ -6515,7 +6515,7 @@ extension CloudFront {
     public func waitUntilInvalidationForDistributionTenantCompleted(
         _ input: GetInvalidationForDistributionTenantRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetInvalidationForDistributionTenantRequest, _>(
             acceptors: [
@@ -6537,7 +6537,7 @@ extension CloudFront {
     public func waitUntilInvalidationForDistributionTenantCompleted(
         distributionTenantId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetInvalidationForDistributionTenantRequest(
             distributionTenantId: distributionTenantId, 
@@ -6555,7 +6555,7 @@ extension CloudFront {
     public func waitUntilStreamingDistributionDeployed(
         _ input: GetStreamingDistributionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetStreamingDistributionRequest, _>(
             acceptors: [
@@ -6575,7 +6575,7 @@ extension CloudFront {
     @inlinable
     public func waitUntilStreamingDistributionDeployed(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetStreamingDistributionRequest(
             id: id

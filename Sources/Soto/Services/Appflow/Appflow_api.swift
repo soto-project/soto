@@ -127,7 +127,7 @@ public struct Appflow: AWSService {
     /// Cancels active runs for a flow. You can cancel all of the active runs for a flow, or you can cancel specific runs by providing their IDs. You can cancel a flow run only when the run is in progress. You can't cancel a run that has already completed or failed. You also can't cancel a run that's scheduled to occur but hasn't started yet. To prevent a scheduled run, you can deactivate the flow with the StopFlow action. You cannot resume a run after you cancel it. When you send your request, the status for each run becomes CancelStarted. When the cancellation completes, the status becomes Canceled.  When you cancel a run, you still incur charges for any data that the run already processed before the cancellation. If the run had already written some data to the flow destination, then that data remains in the destination. If you configured the flow to use a batch API (such as the Salesforce Bulk API 2.0), then the run will finish reading or writing its entire batch of data after the cancellation. For these operations, the data processing charges for Amazon AppFlow apply. For the pricing information, see Amazon AppFlow pricing.
     @Sendable
     @inlinable
-    public func cancelFlowExecutions(_ input: CancelFlowExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelFlowExecutionsResponse {
+    public func cancelFlowExecutions(_ input: CancelFlowExecutionsRequest, logger: Logger = .current) async throws -> CancelFlowExecutionsResponse {
         try await self.client.execute(
             operation: "CancelFlowExecutions", 
             path: "/cancel-flow-executions", 
@@ -147,7 +147,7 @@ public struct Appflow: AWSService {
     public func cancelFlowExecutions(
         executionIds: [String]? = nil,
         flowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelFlowExecutionsResponse {
         let input = CancelFlowExecutionsRequest(
             executionIds: executionIds, 
@@ -159,7 +159,7 @@ public struct Appflow: AWSService {
     ///  Creates a new connector profile associated with your Amazon Web Services account. There is a soft quota of 100 connector profiles per Amazon Web Services account. If you need more connector profiles than this quota allows, you can submit a request to the Amazon AppFlow team through the Amazon AppFlow support channel. In each connector profile that you create, you can provide the credentials and properties for only one connector.
     @Sendable
     @inlinable
-    public func createConnectorProfile(_ input: CreateConnectorProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorProfileResponse {
+    public func createConnectorProfile(_ input: CreateConnectorProfileRequest, logger: Logger = .current) async throws -> CreateConnectorProfileResponse {
         try await self.client.execute(
             operation: "CreateConnectorProfile", 
             path: "/create-connector-profile", 
@@ -189,7 +189,7 @@ public struct Appflow: AWSService {
         connectorProfileName: String,
         connectorType: ConnectorType,
         kmsArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorProfileResponse {
         let input = CreateConnectorProfileRequest(
             clientToken: clientToken, 
@@ -206,7 +206,7 @@ public struct Appflow: AWSService {
     ///  Enables your application to create a new flow using Amazon AppFlow. You must create a connector profile before calling this API. Please note that the Request Syntax below shows syntax for multiple destinations, however, you can only transfer data to one item in this list at a time. Amazon AppFlow does not currently support flows to multiple destinations at once.
     @Sendable
     @inlinable
-    public func createFlow(_ input: CreateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowResponse {
+    public func createFlow(_ input: CreateFlowRequest, logger: Logger = .current) async throws -> CreateFlowResponse {
         try await self.client.execute(
             operation: "CreateFlow", 
             path: "/create-flow", 
@@ -242,7 +242,7 @@ public struct Appflow: AWSService {
         tags: [String: String]? = nil,
         tasks: [Task],
         triggerConfig: TriggerConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowResponse {
         let input = CreateFlowRequest(
             clientToken: clientToken, 
@@ -262,7 +262,7 @@ public struct Appflow: AWSService {
     ///  Enables you to delete an existing connector profile.
     @Sendable
     @inlinable
-    public func deleteConnectorProfile(_ input: DeleteConnectorProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorProfileResponse {
+    public func deleteConnectorProfile(_ input: DeleteConnectorProfileRequest, logger: Logger = .current) async throws -> DeleteConnectorProfileResponse {
         try await self.client.execute(
             operation: "DeleteConnectorProfile", 
             path: "/delete-connector-profile", 
@@ -282,7 +282,7 @@ public struct Appflow: AWSService {
     public func deleteConnectorProfile(
         connectorProfileName: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectorProfileResponse {
         let input = DeleteConnectorProfileRequest(
             connectorProfileName: connectorProfileName, 
@@ -294,7 +294,7 @@ public struct Appflow: AWSService {
     ///  Enables your application to delete an existing flow. Before deleting the flow, Amazon AppFlow validates the request by checking the flow configuration and status. You can delete flows one at a time.
     @Sendable
     @inlinable
-    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowResponse {
+    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = .current) async throws -> DeleteFlowResponse {
         try await self.client.execute(
             operation: "DeleteFlow", 
             path: "/delete-flow", 
@@ -314,7 +314,7 @@ public struct Appflow: AWSService {
     public func deleteFlow(
         flowName: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowResponse {
         let input = DeleteFlowRequest(
             flowName: flowName, 
@@ -326,7 +326,7 @@ public struct Appflow: AWSService {
     /// Describes the given custom connector registered in your Amazon Web Services account. This API can be used for custom connectors that are registered in your account and also for Amazon authored connectors.
     @Sendable
     @inlinable
-    public func describeConnector(_ input: DescribeConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorResponse {
+    public func describeConnector(_ input: DescribeConnectorRequest, logger: Logger = .current) async throws -> DescribeConnectorResponse {
         try await self.client.execute(
             operation: "DescribeConnector", 
             path: "/describe-connector", 
@@ -346,7 +346,7 @@ public struct Appflow: AWSService {
     public func describeConnector(
         connectorLabel: String? = nil,
         connectorType: ConnectorType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorResponse {
         let input = DescribeConnectorRequest(
             connectorLabel: connectorLabel, 
@@ -358,7 +358,7 @@ public struct Appflow: AWSService {
     ///  Provides details regarding the entity used with the connector, with a description of the data model for each field in that entity.
     @Sendable
     @inlinable
-    public func describeConnectorEntity(_ input: DescribeConnectorEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorEntityResponse {
+    public func describeConnectorEntity(_ input: DescribeConnectorEntityRequest, logger: Logger = .current) async throws -> DescribeConnectorEntityResponse {
         try await self.client.execute(
             operation: "DescribeConnectorEntity", 
             path: "/describe-connector-entity", 
@@ -382,7 +382,7 @@ public struct Appflow: AWSService {
         connectorEntityName: String,
         connectorProfileName: String? = nil,
         connectorType: ConnectorType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorEntityResponse {
         let input = DescribeConnectorEntityRequest(
             apiVersion: apiVersion, 
@@ -396,7 +396,7 @@ public struct Appflow: AWSService {
     ///  Returns a list of connector-profile details matching the provided connector-profile names and connector-types. Both input lists are optional, and you can use them to filter the result.  If no names or connector-types are provided, returns all connector profiles in a paginated form. If there is no match, this operation returns an empty list.
     @Sendable
     @inlinable
-    public func describeConnectorProfiles(_ input: DescribeConnectorProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorProfilesResponse {
+    public func describeConnectorProfiles(_ input: DescribeConnectorProfilesRequest, logger: Logger = .current) async throws -> DescribeConnectorProfilesResponse {
         try await self.client.execute(
             operation: "DescribeConnectorProfiles", 
             path: "/describe-connector-profiles", 
@@ -422,7 +422,7 @@ public struct Appflow: AWSService {
         connectorType: ConnectorType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorProfilesResponse {
         let input = DescribeConnectorProfilesRequest(
             connectorLabel: connectorLabel, 
@@ -437,7 +437,7 @@ public struct Appflow: AWSService {
     ///  Describes the connectors vended by Amazon AppFlow for specified connector types. If you don't specify a connector type, this operation describes all connectors vended by Amazon AppFlow. If there are more connectors than can be returned in one page, the response contains a nextToken object, which can be be passed in to the next call to the DescribeConnectors API operation to retrieve the next page.
     @Sendable
     @inlinable
-    public func describeConnectors(_ input: DescribeConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorsResponse {
+    public func describeConnectors(_ input: DescribeConnectorsRequest, logger: Logger = .current) async throws -> DescribeConnectorsResponse {
         try await self.client.execute(
             operation: "DescribeConnectors", 
             path: "/describe-connectors", 
@@ -459,7 +459,7 @@ public struct Appflow: AWSService {
         connectorTypes: [ConnectorType]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorsResponse {
         let input = DescribeConnectorsRequest(
             connectorTypes: connectorTypes, 
@@ -472,7 +472,7 @@ public struct Appflow: AWSService {
     ///  Provides a description of the specified flow.
     @Sendable
     @inlinable
-    public func describeFlow(_ input: DescribeFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowResponse {
+    public func describeFlow(_ input: DescribeFlowRequest, logger: Logger = .current) async throws -> DescribeFlowResponse {
         try await self.client.execute(
             operation: "DescribeFlow", 
             path: "/describe-flow", 
@@ -490,7 +490,7 @@ public struct Appflow: AWSService {
     @inlinable
     public func describeFlow(
         flowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowResponse {
         let input = DescribeFlowRequest(
             flowName: flowName
@@ -501,7 +501,7 @@ public struct Appflow: AWSService {
     ///  Fetches the execution history of the flow.
     @Sendable
     @inlinable
-    public func describeFlowExecutionRecords(_ input: DescribeFlowExecutionRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowExecutionRecordsResponse {
+    public func describeFlowExecutionRecords(_ input: DescribeFlowExecutionRecordsRequest, logger: Logger = .current) async throws -> DescribeFlowExecutionRecordsResponse {
         try await self.client.execute(
             operation: "DescribeFlowExecutionRecords", 
             path: "/describe-flow-execution-records", 
@@ -523,7 +523,7 @@ public struct Appflow: AWSService {
         flowName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowExecutionRecordsResponse {
         let input = DescribeFlowExecutionRecordsRequest(
             flowName: flowName, 
@@ -536,7 +536,7 @@ public struct Appflow: AWSService {
     ///  Returns the list of available connector entities supported by Amazon AppFlow. For example, you can query Salesforce for Account and Opportunity entities, or query ServiceNow for the Incident entity.
     @Sendable
     @inlinable
-    public func listConnectorEntities(_ input: ListConnectorEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorEntitiesResponse {
+    public func listConnectorEntities(_ input: ListConnectorEntitiesRequest, logger: Logger = .current) async throws -> ListConnectorEntitiesResponse {
         try await self.client.execute(
             operation: "ListConnectorEntities", 
             path: "/list-connector-entities", 
@@ -564,7 +564,7 @@ public struct Appflow: AWSService {
         entitiesPath: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorEntitiesResponse {
         let input = ListConnectorEntitiesRequest(
             apiVersion: apiVersion, 
@@ -580,7 +580,7 @@ public struct Appflow: AWSService {
     /// Returns the list of all registered custom connectors in your Amazon Web Services account. This API lists only custom connectors registered in this account, not the Amazon Web Services authored connectors.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/list-connectors", 
@@ -600,7 +600,7 @@ public struct Appflow: AWSService {
     public func listConnectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             maxResults: maxResults, 
@@ -612,7 +612,7 @@ public struct Appflow: AWSService {
     ///  Lists all of the flows associated with your account.
     @Sendable
     @inlinable
-    public func listFlows(_ input: ListFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowsResponse {
+    public func listFlows(_ input: ListFlowsRequest, logger: Logger = .current) async throws -> ListFlowsResponse {
         try await self.client.execute(
             operation: "ListFlows", 
             path: "/list-flows", 
@@ -632,7 +632,7 @@ public struct Appflow: AWSService {
     public func listFlows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowsResponse {
         let input = ListFlowsRequest(
             maxResults: maxResults, 
@@ -644,7 +644,7 @@ public struct Appflow: AWSService {
     ///  Retrieves the tags that are associated with a specified flow.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -662,7 +662,7 @@ public struct Appflow: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -673,7 +673,7 @@ public struct Appflow: AWSService {
     /// Registers a new custom connector with your Amazon Web Services account. Before you can register the connector, you must deploy the associated AWS lambda function in your account.
     @Sendable
     @inlinable
-    public func registerConnector(_ input: RegisterConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterConnectorResponse {
+    public func registerConnector(_ input: RegisterConnectorRequest, logger: Logger = .current) async throws -> RegisterConnectorResponse {
         try await self.client.execute(
             operation: "RegisterConnector", 
             path: "/register-connector", 
@@ -699,7 +699,7 @@ public struct Appflow: AWSService {
         connectorProvisioningConfig: ConnectorProvisioningConfig? = nil,
         connectorProvisioningType: ConnectorProvisioningType? = nil,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterConnectorResponse {
         let input = RegisterConnectorRequest(
             clientToken: clientToken, 
@@ -714,7 +714,7 @@ public struct Appflow: AWSService {
     /// Resets metadata about your connector entities that Amazon AppFlow stored in its cache. Use this action when you want Amazon AppFlow to return the latest information about the data that you have in a source application. Amazon AppFlow returns metadata about your entities when you use the ListConnectorEntities or DescribeConnectorEntities actions. Following these actions, Amazon AppFlow caches the metadata to reduce the number of API requests that it must send to the source application. Amazon AppFlow automatically resets the cache once every hour, but you can use this action when you want to get the latest metadata right away.
     @Sendable
     @inlinable
-    public func resetConnectorMetadataCache(_ input: ResetConnectorMetadataCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetConnectorMetadataCacheResponse {
+    public func resetConnectorMetadataCache(_ input: ResetConnectorMetadataCacheRequest, logger: Logger = .current) async throws -> ResetConnectorMetadataCacheResponse {
         try await self.client.execute(
             operation: "ResetConnectorMetadataCache", 
             path: "/reset-connector-metadata-cache", 
@@ -740,7 +740,7 @@ public struct Appflow: AWSService {
         connectorProfileName: String? = nil,
         connectorType: ConnectorType? = nil,
         entitiesPath: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetConnectorMetadataCacheResponse {
         let input = ResetConnectorMetadataCacheRequest(
             apiVersion: apiVersion, 
@@ -755,7 +755,7 @@ public struct Appflow: AWSService {
     ///  Activates an existing flow. For on-demand flows, this operation runs the flow immediately. For schedule and event-triggered flows, this operation activates the flow.
     @Sendable
     @inlinable
-    public func startFlow(_ input: StartFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFlowResponse {
+    public func startFlow(_ input: StartFlowRequest, logger: Logger = .current) async throws -> StartFlowResponse {
         try await self.client.execute(
             operation: "StartFlow", 
             path: "/start-flow", 
@@ -775,7 +775,7 @@ public struct Appflow: AWSService {
     public func startFlow(
         clientToken: String? = StartFlowRequest.idempotencyToken(),
         flowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFlowResponse {
         let input = StartFlowRequest(
             clientToken: clientToken, 
@@ -787,7 +787,7 @@ public struct Appflow: AWSService {
     ///  Deactivates the existing flow. For on-demand flows, this operation returns an unsupportedOperationException error message. For schedule and event-triggered flows, this operation deactivates the flow.
     @Sendable
     @inlinable
-    public func stopFlow(_ input: StopFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopFlowResponse {
+    public func stopFlow(_ input: StopFlowRequest, logger: Logger = .current) async throws -> StopFlowResponse {
         try await self.client.execute(
             operation: "StopFlow", 
             path: "/stop-flow", 
@@ -805,7 +805,7 @@ public struct Appflow: AWSService {
     @inlinable
     public func stopFlow(
         flowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopFlowResponse {
         let input = StopFlowRequest(
             flowName: flowName
@@ -816,7 +816,7 @@ public struct Appflow: AWSService {
     ///  Applies a tag to the specified flow.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -836,7 +836,7 @@ public struct Appflow: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -848,7 +848,7 @@ public struct Appflow: AWSService {
     /// Unregisters the custom connector registered in your account that matches the connector label provided in the request.
     @Sendable
     @inlinable
-    public func unregisterConnector(_ input: UnregisterConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnregisterConnectorResponse {
+    public func unregisterConnector(_ input: UnregisterConnectorRequest, logger: Logger = .current) async throws -> UnregisterConnectorResponse {
         try await self.client.execute(
             operation: "UnregisterConnector", 
             path: "/unregister-connector", 
@@ -868,7 +868,7 @@ public struct Appflow: AWSService {
     public func unregisterConnector(
         connectorLabel: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnregisterConnectorResponse {
         let input = UnregisterConnectorRequest(
             connectorLabel: connectorLabel, 
@@ -880,7 +880,7 @@ public struct Appflow: AWSService {
     ///  Removes a tag from the specified flow.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -900,7 +900,7 @@ public struct Appflow: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -912,7 +912,7 @@ public struct Appflow: AWSService {
     ///  Updates a given connector profile associated with your account.
     @Sendable
     @inlinable
-    public func updateConnectorProfile(_ input: UpdateConnectorProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorProfileResponse {
+    public func updateConnectorProfile(_ input: UpdateConnectorProfileRequest, logger: Logger = .current) async throws -> UpdateConnectorProfileResponse {
         try await self.client.execute(
             operation: "UpdateConnectorProfile", 
             path: "/update-connector-profile", 
@@ -936,7 +936,7 @@ public struct Appflow: AWSService {
         connectionMode: ConnectionMode,
         connectorProfileConfig: ConnectorProfileConfig,
         connectorProfileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorProfileResponse {
         let input = UpdateConnectorProfileRequest(
             clientToken: clientToken, 
@@ -950,7 +950,7 @@ public struct Appflow: AWSService {
     /// Updates a custom connector that you've previously registered. This operation updates the connector with one of the following:   The latest version of the AWS Lambda function that's assigned to the connector   A new AWS Lambda function that you specify
     @Sendable
     @inlinable
-    public func updateConnectorRegistration(_ input: UpdateConnectorRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorRegistrationResponse {
+    public func updateConnectorRegistration(_ input: UpdateConnectorRegistrationRequest, logger: Logger = .current) async throws -> UpdateConnectorRegistrationResponse {
         try await self.client.execute(
             operation: "UpdateConnectorRegistration", 
             path: "/update-connector-registration", 
@@ -974,7 +974,7 @@ public struct Appflow: AWSService {
         connectorLabel: String,
         connectorProvisioningConfig: ConnectorProvisioningConfig? = nil,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorRegistrationResponse {
         let input = UpdateConnectorRegistrationRequest(
             clientToken: clientToken, 
@@ -988,7 +988,7 @@ public struct Appflow: AWSService {
     ///  Updates an existing flow.
     @Sendable
     @inlinable
-    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowResponse {
+    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = .current) async throws -> UpdateFlowResponse {
         try await self.client.execute(
             operation: "UpdateFlow", 
             path: "/update-flow", 
@@ -1020,7 +1020,7 @@ public struct Appflow: AWSService {
         sourceFlowConfig: SourceFlowConfig,
         tasks: [Task],
         triggerConfig: TriggerConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowResponse {
         let input = UpdateFlowRequest(
             clientToken: clientToken, 
@@ -1057,7 +1057,7 @@ extension Appflow {
     @inlinable
     public func describeConnectorProfilesPaginator(
         _ input: DescribeConnectorProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConnectorProfilesRequest, DescribeConnectorProfilesResponse> {
         return .init(
             input: input,
@@ -1081,7 +1081,7 @@ extension Appflow {
         connectorProfileNames: [String]? = nil,
         connectorType: ConnectorType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConnectorProfilesRequest, DescribeConnectorProfilesResponse> {
         let input = DescribeConnectorProfilesRequest(
             connectorLabel: connectorLabel, 
@@ -1100,7 +1100,7 @@ extension Appflow {
     @inlinable
     public func describeConnectorsPaginator(
         _ input: DescribeConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConnectorsRequest, DescribeConnectorsResponse> {
         return .init(
             input: input,
@@ -1120,7 +1120,7 @@ extension Appflow {
     public func describeConnectorsPaginator(
         connectorTypes: [ConnectorType]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConnectorsRequest, DescribeConnectorsResponse> {
         let input = DescribeConnectorsRequest(
             connectorTypes: connectorTypes, 
@@ -1137,7 +1137,7 @@ extension Appflow {
     @inlinable
     public func describeFlowExecutionRecordsPaginator(
         _ input: DescribeFlowExecutionRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFlowExecutionRecordsRequest, DescribeFlowExecutionRecordsResponse> {
         return .init(
             input: input,
@@ -1157,7 +1157,7 @@ extension Appflow {
     public func describeFlowExecutionRecordsPaginator(
         flowName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFlowExecutionRecordsRequest, DescribeFlowExecutionRecordsResponse> {
         let input = DescribeFlowExecutionRecordsRequest(
             flowName: flowName, 
@@ -1174,7 +1174,7 @@ extension Appflow {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -1192,7 +1192,7 @@ extension Appflow {
     @inlinable
     public func listConnectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             maxResults: maxResults
@@ -1208,7 +1208,7 @@ extension Appflow {
     @inlinable
     public func listFlowsPaginator(
         _ input: ListFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowsRequest, ListFlowsResponse> {
         return .init(
             input: input,
@@ -1226,7 +1226,7 @@ extension Appflow {
     @inlinable
     public func listFlowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowsRequest, ListFlowsResponse> {
         let input = ListFlowsRequest(
             maxResults: maxResults

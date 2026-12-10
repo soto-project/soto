@@ -131,7 +131,7 @@ public struct CodeDeploy: AWSService {
     /// Adds tags to on-premises instances.
     @Sendable
     @inlinable
-    public func addTagsToOnPremisesInstances(_ input: AddTagsToOnPremisesInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addTagsToOnPremisesInstances(_ input: AddTagsToOnPremisesInstancesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddTagsToOnPremisesInstances", 
             path: "/", 
@@ -151,7 +151,7 @@ public struct CodeDeploy: AWSService {
     public func addTagsToOnPremisesInstances(
         instanceNames: [String],
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddTagsToOnPremisesInstancesInput(
             instanceNames: instanceNames, 
@@ -163,7 +163,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about one or more application revisions. The maximum number of application revisions that can be returned is 25.
     @Sendable
     @inlinable
-    public func batchGetApplicationRevisions(_ input: BatchGetApplicationRevisionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetApplicationRevisionsOutput {
+    public func batchGetApplicationRevisions(_ input: BatchGetApplicationRevisionsInput, logger: Logger = .current) async throws -> BatchGetApplicationRevisionsOutput {
         try await self.client.execute(
             operation: "BatchGetApplicationRevisions", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct CodeDeploy: AWSService {
     public func batchGetApplicationRevisions(
         applicationName: String,
         revisions: [RevisionLocation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetApplicationRevisionsOutput {
         let input = BatchGetApplicationRevisionsInput(
             applicationName: applicationName, 
@@ -195,7 +195,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about one or more applications. The maximum number of applications that can be returned is 100.
     @Sendable
     @inlinable
-    public func batchGetApplications(_ input: BatchGetApplicationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetApplicationsOutput {
+    public func batchGetApplications(_ input: BatchGetApplicationsInput, logger: Logger = .current) async throws -> BatchGetApplicationsOutput {
         try await self.client.execute(
             operation: "BatchGetApplications", 
             path: "/", 
@@ -213,7 +213,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func batchGetApplications(
         applicationNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetApplicationsOutput {
         let input = BatchGetApplicationsInput(
             applicationNames: applicationNames
@@ -224,7 +224,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about one or more deployment groups.
     @Sendable
     @inlinable
-    public func batchGetDeploymentGroups(_ input: BatchGetDeploymentGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDeploymentGroupsOutput {
+    public func batchGetDeploymentGroups(_ input: BatchGetDeploymentGroupsInput, logger: Logger = .current) async throws -> BatchGetDeploymentGroupsOutput {
         try await self.client.execute(
             operation: "BatchGetDeploymentGroups", 
             path: "/", 
@@ -244,7 +244,7 @@ public struct CodeDeploy: AWSService {
     public func batchGetDeploymentGroups(
         applicationName: String,
         deploymentGroupNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDeploymentGroupsOutput {
         let input = BatchGetDeploymentGroupsInput(
             applicationName: applicationName, 
@@ -257,7 +257,7 @@ public struct CodeDeploy: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use BatchGetDeploymentTargets instead.")
     @Sendable
     @inlinable
-    public func batchGetDeploymentInstances(_ input: BatchGetDeploymentInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDeploymentInstancesOutput {
+    public func batchGetDeploymentInstances(_ input: BatchGetDeploymentInstancesInput, logger: Logger = .current) async throws -> BatchGetDeploymentInstancesOutput {
         try await self.client.execute(
             operation: "BatchGetDeploymentInstances", 
             path: "/", 
@@ -278,7 +278,7 @@ public struct CodeDeploy: AWSService {
     public func batchGetDeploymentInstances(
         deploymentId: String,
         instanceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDeploymentInstancesOutput {
         let input = BatchGetDeploymentInstancesInput(
             deploymentId: deploymentId, 
@@ -290,7 +290,7 @@ public struct CodeDeploy: AWSService {
     ///  Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated BatchGetDeploymentInstances. The maximum number of targets that can be returned is 25. The type of targets returned depends on the deployment's compute platform or deployment method:     EC2/On-premises: Information about Amazon EC2 instance targets.     Lambda: Information about Lambda functions targets.     Amazon ECS: Information about Amazon ECS service targets.     CloudFormation: Information about targets of blue/green deployments initiated by a CloudFormation stack update.
     @Sendable
     @inlinable
-    public func batchGetDeploymentTargets(_ input: BatchGetDeploymentTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDeploymentTargetsOutput {
+    public func batchGetDeploymentTargets(_ input: BatchGetDeploymentTargetsInput, logger: Logger = .current) async throws -> BatchGetDeploymentTargetsOutput {
         try await self.client.execute(
             operation: "BatchGetDeploymentTargets", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct CodeDeploy: AWSService {
     public func batchGetDeploymentTargets(
         deploymentId: String,
         targetIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDeploymentTargetsOutput {
         let input = BatchGetDeploymentTargetsInput(
             deploymentId: deploymentId, 
@@ -322,7 +322,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about one or more deployments. The maximum number of deployments that can be returned is 25.
     @Sendable
     @inlinable
-    public func batchGetDeployments(_ input: BatchGetDeploymentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDeploymentsOutput {
+    public func batchGetDeployments(_ input: BatchGetDeploymentsInput, logger: Logger = .current) async throws -> BatchGetDeploymentsOutput {
         try await self.client.execute(
             operation: "BatchGetDeployments", 
             path: "/", 
@@ -340,7 +340,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func batchGetDeployments(
         deploymentIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDeploymentsOutput {
         let input = BatchGetDeploymentsInput(
             deploymentIds: deploymentIds
@@ -351,7 +351,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about one or more on-premises instances. The maximum number of on-premises instances that can be returned is 25.
     @Sendable
     @inlinable
-    public func batchGetOnPremisesInstances(_ input: BatchGetOnPremisesInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetOnPremisesInstancesOutput {
+    public func batchGetOnPremisesInstances(_ input: BatchGetOnPremisesInstancesInput, logger: Logger = .current) async throws -> BatchGetOnPremisesInstancesOutput {
         try await self.client.execute(
             operation: "BatchGetOnPremisesInstances", 
             path: "/", 
@@ -369,7 +369,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func batchGetOnPremisesInstances(
         instanceNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetOnPremisesInstancesOutput {
         let input = BatchGetOnPremisesInstancesInput(
             instanceNames: instanceNames
@@ -380,7 +380,7 @@ public struct CodeDeploy: AWSService {
     /// For a blue/green deployment, starts the process of rerouting traffic from instances in the original environment to instances in the replacement environment without waiting for a specified wait time to elapse. (Traffic rerouting, which is achieved by registering instances in the replacement environment with the load balancer, can start as soon as all instances have a status of Ready.)
     @Sendable
     @inlinable
-    public func continueDeployment(_ input: ContinueDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func continueDeployment(_ input: ContinueDeploymentInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ContinueDeployment", 
             path: "/", 
@@ -400,7 +400,7 @@ public struct CodeDeploy: AWSService {
     public func continueDeployment(
         deploymentId: String? = nil,
         deploymentWaitType: DeploymentWaitType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ContinueDeploymentInput(
             deploymentId: deploymentId, 
@@ -412,7 +412,7 @@ public struct CodeDeploy: AWSService {
     /// Creates an application.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationOutput {
+    public func createApplication(_ input: CreateApplicationInput, logger: Logger = .current) async throws -> CreateApplicationOutput {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -434,7 +434,7 @@ public struct CodeDeploy: AWSService {
         applicationName: String,
         computePlatform: ComputePlatform? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationOutput {
         let input = CreateApplicationInput(
             applicationName: applicationName, 
@@ -447,7 +447,7 @@ public struct CodeDeploy: AWSService {
     /// Deploys an application revision through the specified deployment group.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentOutput {
+    public func createDeployment(_ input: CreateDeploymentInput, logger: Logger = .current) async throws -> CreateDeploymentOutput {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct CodeDeploy: AWSService {
         revision: RevisionLocation? = nil,
         targetInstances: TargetInstances? = nil,
         updateOutdatedInstancesOnly: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentOutput {
         let input = CreateDeploymentInput(
             applicationName: applicationName, 
@@ -509,7 +509,7 @@ public struct CodeDeploy: AWSService {
     ///  Creates a deployment configuration.
     @Sendable
     @inlinable
-    public func createDeploymentConfig(_ input: CreateDeploymentConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentConfigOutput {
+    public func createDeploymentConfig(_ input: CreateDeploymentConfigInput, logger: Logger = .current) async throws -> CreateDeploymentConfigOutput {
         try await self.client.execute(
             operation: "CreateDeploymentConfig", 
             path: "/", 
@@ -535,7 +535,7 @@ public struct CodeDeploy: AWSService {
         minimumHealthyHosts: MinimumHealthyHosts? = nil,
         trafficRoutingConfig: TrafficRoutingConfig? = nil,
         zonalConfig: ZonalConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentConfigOutput {
         let input = CreateDeploymentConfigInput(
             computePlatform: computePlatform, 
@@ -550,7 +550,7 @@ public struct CodeDeploy: AWSService {
     /// Creates a deployment group to which application revisions are deployed.
     @Sendable
     @inlinable
-    public func createDeploymentGroup(_ input: CreateDeploymentGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentGroupOutput {
+    public func createDeploymentGroup(_ input: CreateDeploymentGroupInput, logger: Logger = .current) async throws -> CreateDeploymentGroupOutput {
         try await self.client.execute(
             operation: "CreateDeploymentGroup", 
             path: "/", 
@@ -604,7 +604,7 @@ public struct CodeDeploy: AWSService {
         tags: [Tag]? = nil,
         terminationHookEnabled: Bool? = nil,
         triggerConfigurations: [TriggerConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentGroupOutput {
         let input = CreateDeploymentGroupInput(
             alarmConfiguration: alarmConfiguration, 
@@ -633,7 +633,7 @@ public struct CodeDeploy: AWSService {
     /// Deletes an application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplication(_ input: DeleteApplicationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -651,7 +651,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func deleteApplication(
         applicationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationInput(
             applicationName: applicationName
@@ -662,7 +662,7 @@ public struct CodeDeploy: AWSService {
     /// Deletes a deployment configuration.  A deployment configuration cannot be deleted if it is currently in use. Predefined configurations cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteDeploymentConfig(_ input: DeleteDeploymentConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeploymentConfig(_ input: DeleteDeploymentConfigInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeploymentConfig", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func deleteDeploymentConfig(
         deploymentConfigName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeploymentConfigInput(
             deploymentConfigName: deploymentConfigName
@@ -691,7 +691,7 @@ public struct CodeDeploy: AWSService {
     /// Deletes a deployment group.
     @Sendable
     @inlinable
-    public func deleteDeploymentGroup(_ input: DeleteDeploymentGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDeploymentGroupOutput {
+    public func deleteDeploymentGroup(_ input: DeleteDeploymentGroupInput, logger: Logger = .current) async throws -> DeleteDeploymentGroupOutput {
         try await self.client.execute(
             operation: "DeleteDeploymentGroup", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct CodeDeploy: AWSService {
     public func deleteDeploymentGroup(
         applicationName: String,
         deploymentGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDeploymentGroupOutput {
         let input = DeleteDeploymentGroupInput(
             applicationName: applicationName, 
@@ -723,7 +723,7 @@ public struct CodeDeploy: AWSService {
     /// Deletes a GitHub account connection.
     @Sendable
     @inlinable
-    public func deleteGitHubAccountToken(_ input: DeleteGitHubAccountTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGitHubAccountTokenOutput {
+    public func deleteGitHubAccountToken(_ input: DeleteGitHubAccountTokenInput, logger: Logger = .current) async throws -> DeleteGitHubAccountTokenOutput {
         try await self.client.execute(
             operation: "DeleteGitHubAccountToken", 
             path: "/", 
@@ -741,7 +741,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func deleteGitHubAccountToken(
         tokenName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGitHubAccountTokenOutput {
         let input = DeleteGitHubAccountTokenInput(
             tokenName: tokenName
@@ -752,7 +752,7 @@ public struct CodeDeploy: AWSService {
     /// Deletes resources linked to an external ID. This action only applies if you have configured blue/green deployments through CloudFormation.   It is not necessary to call this action directly. CloudFormation calls it on your behalf when it needs to delete stack resources. This action is offered publicly in case you need to delete resources to comply with General Data Protection Regulation (GDPR) requirements.
     @Sendable
     @inlinable
-    public func deleteResourcesByExternalId(_ input: DeleteResourcesByExternalIdInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcesByExternalIdOutput {
+    public func deleteResourcesByExternalId(_ input: DeleteResourcesByExternalIdInput, logger: Logger = .current) async throws -> DeleteResourcesByExternalIdOutput {
         try await self.client.execute(
             operation: "DeleteResourcesByExternalId", 
             path: "/", 
@@ -770,7 +770,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func deleteResourcesByExternalId(
         externalId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcesByExternalIdOutput {
         let input = DeleteResourcesByExternalIdInput(
             externalId: externalId
@@ -781,7 +781,7 @@ public struct CodeDeploy: AWSService {
     /// Deregisters an on-premises instance.
     @Sendable
     @inlinable
-    public func deregisterOnPremisesInstance(_ input: DeregisterOnPremisesInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deregisterOnPremisesInstance(_ input: DeregisterOnPremisesInstanceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeregisterOnPremisesInstance", 
             path: "/", 
@@ -799,7 +799,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func deregisterOnPremisesInstance(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeregisterOnPremisesInstanceInput(
             instanceName: instanceName
@@ -810,7 +810,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about an application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationOutput {
+    public func getApplication(_ input: GetApplicationInput, logger: Logger = .current) async throws -> GetApplicationOutput {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/", 
@@ -828,7 +828,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func getApplication(
         applicationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationOutput {
         let input = GetApplicationInput(
             applicationName: applicationName
@@ -839,7 +839,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about an application revision.
     @Sendable
     @inlinable
-    public func getApplicationRevision(_ input: GetApplicationRevisionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationRevisionOutput {
+    public func getApplicationRevision(_ input: GetApplicationRevisionInput, logger: Logger = .current) async throws -> GetApplicationRevisionOutput {
         try await self.client.execute(
             operation: "GetApplicationRevision", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct CodeDeploy: AWSService {
     public func getApplicationRevision(
         applicationName: String,
         revision: RevisionLocation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationRevisionOutput {
         let input = GetApplicationRevisionInput(
             applicationName: applicationName, 
@@ -871,7 +871,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about a deployment.  The content property of the appSpecContent object in the returned revision is always null. Use GetApplicationRevision and the sha256 property of the returned appSpecContent object to get the content of the deployment’s AppSpec file.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentOutput {
+    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = .current) async throws -> GetDeploymentOutput {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/", 
@@ -889,7 +889,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func getDeployment(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentOutput {
         let input = GetDeploymentInput(
             deploymentId: deploymentId
@@ -900,7 +900,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about a deployment configuration.
     @Sendable
     @inlinable
-    public func getDeploymentConfig(_ input: GetDeploymentConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentConfigOutput {
+    public func getDeploymentConfig(_ input: GetDeploymentConfigInput, logger: Logger = .current) async throws -> GetDeploymentConfigOutput {
         try await self.client.execute(
             operation: "GetDeploymentConfig", 
             path: "/", 
@@ -918,7 +918,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func getDeploymentConfig(
         deploymentConfigName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentConfigOutput {
         let input = GetDeploymentConfigInput(
             deploymentConfigName: deploymentConfigName
@@ -929,7 +929,7 @@ public struct CodeDeploy: AWSService {
     /// Gets information about a deployment group.
     @Sendable
     @inlinable
-    public func getDeploymentGroup(_ input: GetDeploymentGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentGroupOutput {
+    public func getDeploymentGroup(_ input: GetDeploymentGroupInput, logger: Logger = .current) async throws -> GetDeploymentGroupOutput {
         try await self.client.execute(
             operation: "GetDeploymentGroup", 
             path: "/", 
@@ -949,7 +949,7 @@ public struct CodeDeploy: AWSService {
     public func getDeploymentGroup(
         applicationName: String,
         deploymentGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentGroupOutput {
         let input = GetDeploymentGroupInput(
             applicationName: applicationName, 
@@ -962,7 +962,7 @@ public struct CodeDeploy: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use GetDeploymentTarget instead.")
     @Sendable
     @inlinable
-    public func getDeploymentInstance(_ input: GetDeploymentInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentInstanceOutput {
+    public func getDeploymentInstance(_ input: GetDeploymentInstanceInput, logger: Logger = .current) async throws -> GetDeploymentInstanceOutput {
         try await self.client.execute(
             operation: "GetDeploymentInstance", 
             path: "/", 
@@ -983,7 +983,7 @@ public struct CodeDeploy: AWSService {
     public func getDeploymentInstance(
         deploymentId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentInstanceOutput {
         let input = GetDeploymentInstanceInput(
             deploymentId: deploymentId, 
@@ -995,7 +995,7 @@ public struct CodeDeploy: AWSService {
     ///  Returns information about a deployment target.
     @Sendable
     @inlinable
-    public func getDeploymentTarget(_ input: GetDeploymentTargetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentTargetOutput {
+    public func getDeploymentTarget(_ input: GetDeploymentTargetInput, logger: Logger = .current) async throws -> GetDeploymentTargetOutput {
         try await self.client.execute(
             operation: "GetDeploymentTarget", 
             path: "/", 
@@ -1015,7 +1015,7 @@ public struct CodeDeploy: AWSService {
     public func getDeploymentTarget(
         deploymentId: String,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentTargetOutput {
         let input = GetDeploymentTargetInput(
             deploymentId: deploymentId, 
@@ -1027,7 +1027,7 @@ public struct CodeDeploy: AWSService {
     ///  Gets information about an on-premises instance.
     @Sendable
     @inlinable
-    public func getOnPremisesInstance(_ input: GetOnPremisesInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOnPremisesInstanceOutput {
+    public func getOnPremisesInstance(_ input: GetOnPremisesInstanceInput, logger: Logger = .current) async throws -> GetOnPremisesInstanceOutput {
         try await self.client.execute(
             operation: "GetOnPremisesInstance", 
             path: "/", 
@@ -1045,7 +1045,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func getOnPremisesInstance(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOnPremisesInstanceOutput {
         let input = GetOnPremisesInstanceInput(
             instanceName: instanceName
@@ -1056,7 +1056,7 @@ public struct CodeDeploy: AWSService {
     /// Lists information about revisions for an application.
     @Sendable
     @inlinable
-    public func listApplicationRevisions(_ input: ListApplicationRevisionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationRevisionsOutput {
+    public func listApplicationRevisions(_ input: ListApplicationRevisionsInput, logger: Logger = .current) async throws -> ListApplicationRevisionsOutput {
         try await self.client.execute(
             operation: "ListApplicationRevisions", 
             path: "/", 
@@ -1086,7 +1086,7 @@ public struct CodeDeploy: AWSService {
         s3KeyPrefix: String? = nil,
         sortBy: ApplicationRevisionSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationRevisionsOutput {
         let input = ListApplicationRevisionsInput(
             applicationName: applicationName, 
@@ -1103,7 +1103,7 @@ public struct CodeDeploy: AWSService {
     /// Lists the applications registered with the user or Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsOutput {
+    public func listApplications(_ input: ListApplicationsInput, logger: Logger = .current) async throws -> ListApplicationsOutput {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/", 
@@ -1121,7 +1121,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func listApplications(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsOutput {
         let input = ListApplicationsInput(
             nextToken: nextToken
@@ -1132,7 +1132,7 @@ public struct CodeDeploy: AWSService {
     /// Lists the deployment configurations with the user or Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDeploymentConfigs(_ input: ListDeploymentConfigsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentConfigsOutput {
+    public func listDeploymentConfigs(_ input: ListDeploymentConfigsInput, logger: Logger = .current) async throws -> ListDeploymentConfigsOutput {
         try await self.client.execute(
             operation: "ListDeploymentConfigs", 
             path: "/", 
@@ -1150,7 +1150,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func listDeploymentConfigs(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentConfigsOutput {
         let input = ListDeploymentConfigsInput(
             nextToken: nextToken
@@ -1161,7 +1161,7 @@ public struct CodeDeploy: AWSService {
     /// Lists the deployment groups for an application registered with the Amazon Web Services user or Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDeploymentGroups(_ input: ListDeploymentGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentGroupsOutput {
+    public func listDeploymentGroups(_ input: ListDeploymentGroupsInput, logger: Logger = .current) async throws -> ListDeploymentGroupsOutput {
         try await self.client.execute(
             operation: "ListDeploymentGroups", 
             path: "/", 
@@ -1181,7 +1181,7 @@ public struct CodeDeploy: AWSService {
     public func listDeploymentGroups(
         applicationName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentGroupsOutput {
         let input = ListDeploymentGroupsInput(
             applicationName: applicationName, 
@@ -1194,7 +1194,7 @@ public struct CodeDeploy: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use ListDeploymentTargets instead.")
     @Sendable
     @inlinable
-    public func listDeploymentInstances(_ input: ListDeploymentInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentInstancesOutput {
+    public func listDeploymentInstances(_ input: ListDeploymentInstancesInput, logger: Logger = .current) async throws -> ListDeploymentInstancesOutput {
         try await self.client.execute(
             operation: "ListDeploymentInstances", 
             path: "/", 
@@ -1219,7 +1219,7 @@ public struct CodeDeploy: AWSService {
         instanceStatusFilter: [InstanceStatus]? = nil,
         instanceTypeFilter: [InstanceType]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentInstancesOutput {
         let input = ListDeploymentInstancesInput(
             deploymentId: deploymentId, 
@@ -1233,7 +1233,7 @@ public struct CodeDeploy: AWSService {
     ///  Returns an array of target IDs that are associated a deployment.
     @Sendable
     @inlinable
-    public func listDeploymentTargets(_ input: ListDeploymentTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentTargetsOutput {
+    public func listDeploymentTargets(_ input: ListDeploymentTargetsInput, logger: Logger = .current) async throws -> ListDeploymentTargetsOutput {
         try await self.client.execute(
             operation: "ListDeploymentTargets", 
             path: "/", 
@@ -1255,7 +1255,7 @@ public struct CodeDeploy: AWSService {
         deploymentId: String,
         nextToken: String? = nil,
         targetFilters: [TargetFilterName: [String]]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentTargetsOutput {
         let input = ListDeploymentTargetsInput(
             deploymentId: deploymentId, 
@@ -1268,7 +1268,7 @@ public struct CodeDeploy: AWSService {
     /// Lists the deployments in a deployment group for an application registered with the user or Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsOutput {
+    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = .current) async throws -> ListDeploymentsOutput {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/", 
@@ -1296,7 +1296,7 @@ public struct CodeDeploy: AWSService {
         externalId: String? = nil,
         includeOnlyStatuses: [DeploymentStatus]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentsOutput {
         let input = ListDeploymentsInput(
             applicationName: applicationName, 
@@ -1312,7 +1312,7 @@ public struct CodeDeploy: AWSService {
     /// Lists the names of stored connections to GitHub accounts.
     @Sendable
     @inlinable
-    public func listGitHubAccountTokenNames(_ input: ListGitHubAccountTokenNamesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGitHubAccountTokenNamesOutput {
+    public func listGitHubAccountTokenNames(_ input: ListGitHubAccountTokenNamesInput, logger: Logger = .current) async throws -> ListGitHubAccountTokenNamesOutput {
         try await self.client.execute(
             operation: "ListGitHubAccountTokenNames", 
             path: "/", 
@@ -1330,7 +1330,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func listGitHubAccountTokenNames(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGitHubAccountTokenNamesOutput {
         let input = ListGitHubAccountTokenNamesInput(
             nextToken: nextToken
@@ -1341,7 +1341,7 @@ public struct CodeDeploy: AWSService {
     /// Gets a list of names for one or more on-premises instances. Unless otherwise specified, both registered and deregistered on-premises instance names are listed. To list only registered or deregistered on-premises instance names, use the registration status parameter.
     @Sendable
     @inlinable
-    public func listOnPremisesInstances(_ input: ListOnPremisesInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOnPremisesInstancesOutput {
+    public func listOnPremisesInstances(_ input: ListOnPremisesInstancesInput, logger: Logger = .current) async throws -> ListOnPremisesInstancesOutput {
         try await self.client.execute(
             operation: "ListOnPremisesInstances", 
             path: "/", 
@@ -1363,7 +1363,7 @@ public struct CodeDeploy: AWSService {
         nextToken: String? = nil,
         registrationStatus: RegistrationStatus? = nil,
         tagFilters: [TagFilter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOnPremisesInstancesOutput {
         let input = ListOnPremisesInstancesInput(
             nextToken: nextToken, 
@@ -1376,7 +1376,7 @@ public struct CodeDeploy: AWSService {
     ///  Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). Tags are used to organize and categorize your CodeDeploy resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1396,7 +1396,7 @@ public struct CodeDeploy: AWSService {
     public func listTagsForResource(
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             nextToken: nextToken, 
@@ -1408,7 +1408,7 @@ public struct CodeDeploy: AWSService {
     ///  Sets the result of a Lambda validation function. The function validates lifecycle hooks during a deployment that uses the Lambda or Amazon ECS compute platform. For Lambda deployments, the available lifecycle hooks are BeforeAllowTraffic and AfterAllowTraffic. For Amazon ECS deployments, the available lifecycle hooks are BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, and AfterAllowTraffic. Lambda validation functions return Succeeded or Failed. For more information, see AppSpec 'hooks' Section for an Lambda Deployment  and AppSpec 'hooks' Section for an Amazon ECS Deployment.
     @Sendable
     @inlinable
-    public func putLifecycleEventHookExecutionStatus(_ input: PutLifecycleEventHookExecutionStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLifecycleEventHookExecutionStatusOutput {
+    public func putLifecycleEventHookExecutionStatus(_ input: PutLifecycleEventHookExecutionStatusInput, logger: Logger = .current) async throws -> PutLifecycleEventHookExecutionStatusOutput {
         try await self.client.execute(
             operation: "PutLifecycleEventHookExecutionStatus", 
             path: "/", 
@@ -1430,7 +1430,7 @@ public struct CodeDeploy: AWSService {
         deploymentId: String? = nil,
         lifecycleEventHookExecutionId: String? = nil,
         status: LifecycleEventStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLifecycleEventHookExecutionStatusOutput {
         let input = PutLifecycleEventHookExecutionStatusInput(
             deploymentId: deploymentId, 
@@ -1443,7 +1443,7 @@ public struct CodeDeploy: AWSService {
     /// Registers with CodeDeploy a revision for the specified application.
     @Sendable
     @inlinable
-    public func registerApplicationRevision(_ input: RegisterApplicationRevisionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerApplicationRevision(_ input: RegisterApplicationRevisionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterApplicationRevision", 
             path: "/", 
@@ -1465,7 +1465,7 @@ public struct CodeDeploy: AWSService {
         applicationName: String,
         description: String? = nil,
         revision: RevisionLocation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterApplicationRevisionInput(
             applicationName: applicationName, 
@@ -1478,7 +1478,7 @@ public struct CodeDeploy: AWSService {
     /// Registers an on-premises instance.  Only one IAM ARN (an IAM session ARN or IAM user ARN) is supported in the request. You cannot use both.
     @Sendable
     @inlinable
-    public func registerOnPremisesInstance(_ input: RegisterOnPremisesInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerOnPremisesInstance(_ input: RegisterOnPremisesInstanceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterOnPremisesInstance", 
             path: "/", 
@@ -1500,7 +1500,7 @@ public struct CodeDeploy: AWSService {
         iamSessionArn: String? = nil,
         iamUserArn: String? = nil,
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterOnPremisesInstanceInput(
             iamSessionArn: iamSessionArn, 
@@ -1513,7 +1513,7 @@ public struct CodeDeploy: AWSService {
     /// Removes one or more tags from one or more on-premises instances.
     @Sendable
     @inlinable
-    public func removeTagsFromOnPremisesInstances(_ input: RemoveTagsFromOnPremisesInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeTagsFromOnPremisesInstances(_ input: RemoveTagsFromOnPremisesInstancesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveTagsFromOnPremisesInstances", 
             path: "/", 
@@ -1533,7 +1533,7 @@ public struct CodeDeploy: AWSService {
     public func removeTagsFromOnPremisesInstances(
         instanceNames: [String],
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveTagsFromOnPremisesInstancesInput(
             instanceNames: instanceNames, 
@@ -1546,7 +1546,7 @@ public struct CodeDeploy: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use ContinueDeployment with DeploymentWaitType instead.")
     @Sendable
     @inlinable
-    public func skipWaitTimeForInstanceTermination(_ input: SkipWaitTimeForInstanceTerminationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func skipWaitTimeForInstanceTermination(_ input: SkipWaitTimeForInstanceTerminationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SkipWaitTimeForInstanceTermination", 
             path: "/", 
@@ -1565,7 +1565,7 @@ public struct CodeDeploy: AWSService {
     @inlinable
     public func skipWaitTimeForInstanceTermination(
         deploymentId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SkipWaitTimeForInstanceTerminationInput(
             deploymentId: deploymentId
@@ -1576,7 +1576,7 @@ public struct CodeDeploy: AWSService {
     /// Attempts to stop an ongoing deployment.
     @Sendable
     @inlinable
-    public func stopDeployment(_ input: StopDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDeploymentOutput {
+    public func stopDeployment(_ input: StopDeploymentInput, logger: Logger = .current) async throws -> StopDeploymentOutput {
         try await self.client.execute(
             operation: "StopDeployment", 
             path: "/", 
@@ -1596,7 +1596,7 @@ public struct CodeDeploy: AWSService {
     public func stopDeployment(
         autoRollbackEnabled: Bool? = nil,
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDeploymentOutput {
         let input = StopDeploymentInput(
             autoRollbackEnabled: autoRollbackEnabled, 
@@ -1608,7 +1608,7 @@ public struct CodeDeploy: AWSService {
     ///  Associates the list of tags in the input Tags parameter with the resource identified by the ResourceArn input parameter.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1628,7 +1628,7 @@ public struct CodeDeploy: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1640,7 +1640,7 @@ public struct CodeDeploy: AWSService {
     ///  Disassociates a resource from a list of tags. The resource is identified by the ResourceArn input parameter. The tags are identified by the list of keys in the TagKeys input parameter.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1660,7 +1660,7 @@ public struct CodeDeploy: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1672,7 +1672,7 @@ public struct CodeDeploy: AWSService {
     /// Changes the name of an application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateApplication(_ input: UpdateApplicationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -1692,7 +1692,7 @@ public struct CodeDeploy: AWSService {
     public func updateApplication(
         applicationName: String? = nil,
         newApplicationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateApplicationInput(
             applicationName: applicationName, 
@@ -1704,7 +1704,7 @@ public struct CodeDeploy: AWSService {
     /// Changes information about a deployment group.
     @Sendable
     @inlinable
-    public func updateDeploymentGroup(_ input: UpdateDeploymentGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeploymentGroupOutput {
+    public func updateDeploymentGroup(_ input: UpdateDeploymentGroupInput, logger: Logger = .current) async throws -> UpdateDeploymentGroupOutput {
         try await self.client.execute(
             operation: "UpdateDeploymentGroup", 
             path: "/", 
@@ -1758,7 +1758,7 @@ public struct CodeDeploy: AWSService {
         serviceRoleArn: String? = nil,
         terminationHookEnabled: Bool? = nil,
         triggerConfigurations: [TriggerConfig]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeploymentGroupOutput {
         let input = UpdateDeploymentGroupInput(
             alarmConfiguration: alarmConfiguration, 
@@ -1806,7 +1806,7 @@ extension CodeDeploy {
     @inlinable
     public func listApplicationRevisionsPaginator(
         _ input: ListApplicationRevisionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationRevisionsInput, ListApplicationRevisionsOutput> {
         return .init(
             input: input,
@@ -1834,7 +1834,7 @@ extension CodeDeploy {
         s3KeyPrefix: String? = nil,
         sortBy: ApplicationRevisionSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationRevisionsInput, ListApplicationRevisionsOutput> {
         let input = ListApplicationRevisionsInput(
             applicationName: applicationName, 
@@ -1855,7 +1855,7 @@ extension CodeDeploy {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsInput, ListApplicationsOutput> {
         return .init(
             input: input,
@@ -1871,7 +1871,7 @@ extension CodeDeploy {
     ///   - logger: Logger used for logging
     @inlinable
     public func listApplicationsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsInput, ListApplicationsOutput> {
         let input = ListApplicationsInput(
         )
@@ -1886,7 +1886,7 @@ extension CodeDeploy {
     @inlinable
     public func listDeploymentConfigsPaginator(
         _ input: ListDeploymentConfigsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentConfigsInput, ListDeploymentConfigsOutput> {
         return .init(
             input: input,
@@ -1902,7 +1902,7 @@ extension CodeDeploy {
     ///   - logger: Logger used for logging
     @inlinable
     public func listDeploymentConfigsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentConfigsInput, ListDeploymentConfigsOutput> {
         let input = ListDeploymentConfigsInput(
         )
@@ -1917,7 +1917,7 @@ extension CodeDeploy {
     @inlinable
     public func listDeploymentGroupsPaginator(
         _ input: ListDeploymentGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentGroupsInput, ListDeploymentGroupsOutput> {
         return .init(
             input: input,
@@ -1935,7 +1935,7 @@ extension CodeDeploy {
     @inlinable
     public func listDeploymentGroupsPaginator(
         applicationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentGroupsInput, ListDeploymentGroupsOutput> {
         let input = ListDeploymentGroupsInput(
             applicationName: applicationName
@@ -1952,7 +1952,7 @@ extension CodeDeploy {
     @inlinable
     public func listDeploymentInstancesPaginator(
         _ input: ListDeploymentInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentInstancesInput, ListDeploymentInstancesOutput> {
         return .init(
             input: input,
@@ -1975,7 +1975,7 @@ extension CodeDeploy {
         deploymentId: String,
         instanceStatusFilter: [InstanceStatus]? = nil,
         instanceTypeFilter: [InstanceType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentInstancesInput, ListDeploymentInstancesOutput> {
         let input = ListDeploymentInstancesInput(
             deploymentId: deploymentId, 
@@ -1993,7 +1993,7 @@ extension CodeDeploy {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         return .init(
             input: input,
@@ -2019,7 +2019,7 @@ extension CodeDeploy {
         deploymentGroupName: String? = nil,
         externalId: String? = nil,
         includeOnlyStatuses: [DeploymentStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         let input = ListDeploymentsInput(
             applicationName: applicationName, 
@@ -2114,7 +2114,7 @@ extension CodeDeploy {
     public func waitUntilDeploymentSuccessful(
         _ input: GetDeploymentInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetDeploymentInput, _>(
             acceptors: [
@@ -2135,7 +2135,7 @@ extension CodeDeploy {
     @inlinable
     public func waitUntilDeploymentSuccessful(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetDeploymentInput(
             deploymentId: deploymentId

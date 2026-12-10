@@ -164,7 +164,7 @@ public struct AppMesh: AWSService {
     /// Creates a gateway route. A gateway route is attached to a virtual gateway and routes traffic to an existing virtual service. If a route matches a request, it can distribute traffic to a target virtual service. For more information about gateway routes, see Gateway routes.
     @Sendable
     @inlinable
-    public func createGatewayRoute(_ input: CreateGatewayRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayRouteOutput {
+    public func createGatewayRoute(_ input: CreateGatewayRouteInput, logger: Logger = .current) async throws -> CreateGatewayRouteOutput {
         try await self.client.execute(
             operation: "CreateGatewayRoute", 
             path: "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes", 
@@ -194,7 +194,7 @@ public struct AppMesh: AWSService {
         spec: GatewayRouteSpec,
         tags: [TagRef]? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayRouteOutput {
         let input = CreateGatewayRouteInput(
             clientToken: clientToken, 
@@ -211,7 +211,7 @@ public struct AppMesh: AWSService {
     /// Creates a service mesh. A service mesh is a logical boundary for network traffic between services that are represented by resources within the mesh. After you create your service mesh, you can create virtual services, virtual nodes, virtual routers, and routes to distribute traffic between the applications in your mesh. For more information about service meshes, see Service meshes.
     @Sendable
     @inlinable
-    public func createMesh(_ input: CreateMeshInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMeshOutput {
+    public func createMesh(_ input: CreateMeshInput, logger: Logger = .current) async throws -> CreateMeshOutput {
         try await self.client.execute(
             operation: "CreateMesh", 
             path: "/v20190125/meshes", 
@@ -235,7 +235,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         spec: MeshSpec? = nil,
         tags: [TagRef]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMeshOutput {
         let input = CreateMeshInput(
             clientToken: clientToken, 
@@ -249,7 +249,7 @@ public struct AppMesh: AWSService {
     /// Creates a route that is associated with a virtual router. You can route several different protocols and define a retry policy for a route. Traffic can be routed to one or more virtual nodes. For more information about routes, see Routes.
     @Sendable
     @inlinable
-    public func createRoute(_ input: CreateRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRouteOutput {
+    public func createRoute(_ input: CreateRouteInput, logger: Logger = .current) async throws -> CreateRouteOutput {
         try await self.client.execute(
             operation: "CreateRoute", 
             path: "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes", 
@@ -279,7 +279,7 @@ public struct AppMesh: AWSService {
         spec: RouteSpec,
         tags: [TagRef]? = nil,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRouteOutput {
         let input = CreateRouteInput(
             clientToken: clientToken, 
@@ -296,7 +296,7 @@ public struct AppMesh: AWSService {
     /// Creates a virtual gateway. A virtual gateway allows resources outside your mesh to communicate to resources that are inside your mesh. The virtual gateway represents an Envoy proxy running in an Amazon ECS task, in a Kubernetes service, or on an Amazon EC2 instance. Unlike a virtual node, which represents an Envoy running with an application, a virtual gateway represents Envoy deployed by itself. For more information about virtual gateways, see Virtual gateways.
     @Sendable
     @inlinable
-    public func createVirtualGateway(_ input: CreateVirtualGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualGatewayOutput {
+    public func createVirtualGateway(_ input: CreateVirtualGatewayInput, logger: Logger = .current) async throws -> CreateVirtualGatewayOutput {
         try await self.client.execute(
             operation: "CreateVirtualGateway", 
             path: "/v20190125/meshes/{meshName}/virtualGateways", 
@@ -324,7 +324,7 @@ public struct AppMesh: AWSService {
         spec: VirtualGatewaySpec,
         tags: [TagRef]? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVirtualGatewayOutput {
         let input = CreateVirtualGatewayInput(
             clientToken: clientToken, 
@@ -340,7 +340,7 @@ public struct AppMesh: AWSService {
     /// Creates a virtual node within a service mesh. A virtual node acts as a logical pointer to a particular task group, such as an Amazon ECS service or a Kubernetes deployment. When you create a virtual node, you can specify the service discovery information for your task group, and whether the proxy running in a task group will communicate with other proxies using Transport Layer Security (TLS). You define a listener for any inbound traffic that your virtual node expects. Any virtual service that your virtual node expects to communicate to is specified as a backend. The response metadata for your new virtual node contains the arn that is associated with the virtual node. Set this value to the full ARN; for example, arn:aws:appmesh:us-west-2:123456789012:myMesh/default/virtualNode/myApp) as the APPMESH_RESOURCE_ARN environment variable for your task group's Envoy proxy container in your task definition or pod spec. This is then mapped to the node.id and node.cluster Envoy parameters.  By default, App Mesh uses the name of the resource you specified in APPMESH_RESOURCE_ARN when Envoy is referring to itself in metrics and traces. You can override this behavior by setting the APPMESH_RESOURCE_CLUSTER environment variable with your own name.  For more information about virtual nodes, see Virtual nodes. You must be using 1.15.0 or later of the Envoy image when setting these variables. For more information aboutApp Mesh Envoy variables, see Envoy image in the App Mesh User Guide.
     @Sendable
     @inlinable
-    public func createVirtualNode(_ input: CreateVirtualNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualNodeOutput {
+    public func createVirtualNode(_ input: CreateVirtualNodeInput, logger: Logger = .current) async throws -> CreateVirtualNodeOutput {
         try await self.client.execute(
             operation: "CreateVirtualNode", 
             path: "/v20190125/meshes/{meshName}/virtualNodes", 
@@ -368,7 +368,7 @@ public struct AppMesh: AWSService {
         spec: VirtualNodeSpec,
         tags: [TagRef]? = nil,
         virtualNodeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVirtualNodeOutput {
         let input = CreateVirtualNodeInput(
             clientToken: clientToken, 
@@ -384,7 +384,7 @@ public struct AppMesh: AWSService {
     /// Creates a virtual router within a service mesh. Specify a listener for any inbound traffic that your virtual router receives. Create a virtual router for each protocol and port that you need to route. Virtual routers handle traffic for one or more virtual services within your mesh. After you create your virtual router, create and associate routes for your virtual router that direct incoming requests to different virtual nodes. For more information about virtual routers, see Virtual routers.
     @Sendable
     @inlinable
-    public func createVirtualRouter(_ input: CreateVirtualRouterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualRouterOutput {
+    public func createVirtualRouter(_ input: CreateVirtualRouterInput, logger: Logger = .current) async throws -> CreateVirtualRouterOutput {
         try await self.client.execute(
             operation: "CreateVirtualRouter", 
             path: "/v20190125/meshes/{meshName}/virtualRouters", 
@@ -412,7 +412,7 @@ public struct AppMesh: AWSService {
         spec: VirtualRouterSpec,
         tags: [TagRef]? = nil,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVirtualRouterOutput {
         let input = CreateVirtualRouterInput(
             clientToken: clientToken, 
@@ -428,7 +428,7 @@ public struct AppMesh: AWSService {
     /// Creates a virtual service within a service mesh. A virtual service is an abstraction of a real service that is provided by a virtual node directly or indirectly by means of a virtual router. Dependent services call your virtual service by its virtualServiceName, and those requests are routed to the virtual node or virtual router that is specified as the provider for the virtual service. For more information about virtual services, see Virtual services.
     @Sendable
     @inlinable
-    public func createVirtualService(_ input: CreateVirtualServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualServiceOutput {
+    public func createVirtualService(_ input: CreateVirtualServiceInput, logger: Logger = .current) async throws -> CreateVirtualServiceOutput {
         try await self.client.execute(
             operation: "CreateVirtualService", 
             path: "/v20190125/meshes/{meshName}/virtualServices", 
@@ -456,7 +456,7 @@ public struct AppMesh: AWSService {
         spec: VirtualServiceSpec,
         tags: [TagRef]? = nil,
         virtualServiceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVirtualServiceOutput {
         let input = CreateVirtualServiceInput(
             clientToken: clientToken, 
@@ -472,7 +472,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing gateway route.
     @Sendable
     @inlinable
-    public func deleteGatewayRoute(_ input: DeleteGatewayRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayRouteOutput {
+    public func deleteGatewayRoute(_ input: DeleteGatewayRouteInput, logger: Logger = .current) async throws -> DeleteGatewayRouteOutput {
         try await self.client.execute(
             operation: "DeleteGatewayRoute", 
             path: "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}", 
@@ -496,7 +496,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayRouteOutput {
         let input = DeleteGatewayRouteInput(
             gatewayRouteName: gatewayRouteName, 
@@ -510,7 +510,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing service mesh. You must delete all resources (virtual services, routes, virtual routers, and virtual nodes) in the service mesh before you can delete the mesh itself.
     @Sendable
     @inlinable
-    public func deleteMesh(_ input: DeleteMeshInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMeshOutput {
+    public func deleteMesh(_ input: DeleteMeshInput, logger: Logger = .current) async throws -> DeleteMeshOutput {
         try await self.client.execute(
             operation: "DeleteMesh", 
             path: "/v20190125/meshes/{meshName}", 
@@ -528,7 +528,7 @@ public struct AppMesh: AWSService {
     @inlinable
     public func deleteMesh(
         meshName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMeshOutput {
         let input = DeleteMeshInput(
             meshName: meshName
@@ -539,7 +539,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing route.
     @Sendable
     @inlinable
-    public func deleteRoute(_ input: DeleteRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRouteOutput {
+    public func deleteRoute(_ input: DeleteRouteInput, logger: Logger = .current) async throws -> DeleteRouteOutput {
         try await self.client.execute(
             operation: "DeleteRoute", 
             path: "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}", 
@@ -563,7 +563,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         routeName: String,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRouteOutput {
         let input = DeleteRouteInput(
             meshName: meshName, 
@@ -577,7 +577,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing virtual gateway. You cannot delete a virtual gateway if any gateway routes are associated to it.
     @Sendable
     @inlinable
-    public func deleteVirtualGateway(_ input: DeleteVirtualGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualGatewayOutput {
+    public func deleteVirtualGateway(_ input: DeleteVirtualGatewayInput, logger: Logger = .current) async throws -> DeleteVirtualGatewayOutput {
         try await self.client.execute(
             operation: "DeleteVirtualGateway", 
             path: "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}", 
@@ -599,7 +599,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVirtualGatewayOutput {
         let input = DeleteVirtualGatewayInput(
             meshName: meshName, 
@@ -612,7 +612,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing virtual node. You must delete any virtual services that list a virtual node as a service provider before you can delete the virtual node itself.
     @Sendable
     @inlinable
-    public func deleteVirtualNode(_ input: DeleteVirtualNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualNodeOutput {
+    public func deleteVirtualNode(_ input: DeleteVirtualNodeInput, logger: Logger = .current) async throws -> DeleteVirtualNodeOutput {
         try await self.client.execute(
             operation: "DeleteVirtualNode", 
             path: "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}", 
@@ -634,7 +634,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualNodeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVirtualNodeOutput {
         let input = DeleteVirtualNodeInput(
             meshName: meshName, 
@@ -647,7 +647,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing virtual router. You must delete any routes associated with the virtual router before you can delete the router itself.
     @Sendable
     @inlinable
-    public func deleteVirtualRouter(_ input: DeleteVirtualRouterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualRouterOutput {
+    public func deleteVirtualRouter(_ input: DeleteVirtualRouterInput, logger: Logger = .current) async throws -> DeleteVirtualRouterOutput {
         try await self.client.execute(
             operation: "DeleteVirtualRouter", 
             path: "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}", 
@@ -669,7 +669,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVirtualRouterOutput {
         let input = DeleteVirtualRouterInput(
             meshName: meshName, 
@@ -682,7 +682,7 @@ public struct AppMesh: AWSService {
     /// Deletes an existing virtual service.
     @Sendable
     @inlinable
-    public func deleteVirtualService(_ input: DeleteVirtualServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualServiceOutput {
+    public func deleteVirtualService(_ input: DeleteVirtualServiceInput, logger: Logger = .current) async throws -> DeleteVirtualServiceOutput {
         try await self.client.execute(
             operation: "DeleteVirtualService", 
             path: "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}", 
@@ -704,7 +704,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualServiceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVirtualServiceOutput {
         let input = DeleteVirtualServiceInput(
             meshName: meshName, 
@@ -717,7 +717,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing gateway route.
     @Sendable
     @inlinable
-    public func describeGatewayRoute(_ input: DescribeGatewayRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGatewayRouteOutput {
+    public func describeGatewayRoute(_ input: DescribeGatewayRouteInput, logger: Logger = .current) async throws -> DescribeGatewayRouteOutput {
         try await self.client.execute(
             operation: "DescribeGatewayRoute", 
             path: "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}", 
@@ -741,7 +741,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGatewayRouteOutput {
         let input = DescribeGatewayRouteInput(
             gatewayRouteName: gatewayRouteName, 
@@ -755,7 +755,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing service mesh.
     @Sendable
     @inlinable
-    public func describeMesh(_ input: DescribeMeshInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMeshOutput {
+    public func describeMesh(_ input: DescribeMeshInput, logger: Logger = .current) async throws -> DescribeMeshOutput {
         try await self.client.execute(
             operation: "DescribeMesh", 
             path: "/v20190125/meshes/{meshName}", 
@@ -775,7 +775,7 @@ public struct AppMesh: AWSService {
     public func describeMesh(
         meshName: String,
         meshOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMeshOutput {
         let input = DescribeMeshInput(
             meshName: meshName, 
@@ -787,7 +787,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing route.
     @Sendable
     @inlinable
-    public func describeRoute(_ input: DescribeRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRouteOutput {
+    public func describeRoute(_ input: DescribeRouteInput, logger: Logger = .current) async throws -> DescribeRouteOutput {
         try await self.client.execute(
             operation: "DescribeRoute", 
             path: "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}", 
@@ -811,7 +811,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         routeName: String,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRouteOutput {
         let input = DescribeRouteInput(
             meshName: meshName, 
@@ -825,7 +825,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing virtual gateway.
     @Sendable
     @inlinable
-    public func describeVirtualGateway(_ input: DescribeVirtualGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualGatewayOutput {
+    public func describeVirtualGateway(_ input: DescribeVirtualGatewayInput, logger: Logger = .current) async throws -> DescribeVirtualGatewayOutput {
         try await self.client.execute(
             operation: "DescribeVirtualGateway", 
             path: "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}", 
@@ -847,7 +847,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVirtualGatewayOutput {
         let input = DescribeVirtualGatewayInput(
             meshName: meshName, 
@@ -860,7 +860,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing virtual node.
     @Sendable
     @inlinable
-    public func describeVirtualNode(_ input: DescribeVirtualNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualNodeOutput {
+    public func describeVirtualNode(_ input: DescribeVirtualNodeInput, logger: Logger = .current) async throws -> DescribeVirtualNodeOutput {
         try await self.client.execute(
             operation: "DescribeVirtualNode", 
             path: "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}", 
@@ -882,7 +882,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualNodeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVirtualNodeOutput {
         let input = DescribeVirtualNodeInput(
             meshName: meshName, 
@@ -895,7 +895,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing virtual router.
     @Sendable
     @inlinable
-    public func describeVirtualRouter(_ input: DescribeVirtualRouterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualRouterOutput {
+    public func describeVirtualRouter(_ input: DescribeVirtualRouterInput, logger: Logger = .current) async throws -> DescribeVirtualRouterOutput {
         try await self.client.execute(
             operation: "DescribeVirtualRouter", 
             path: "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}", 
@@ -917,7 +917,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVirtualRouterOutput {
         let input = DescribeVirtualRouterInput(
             meshName: meshName, 
@@ -930,7 +930,7 @@ public struct AppMesh: AWSService {
     /// Describes an existing virtual service.
     @Sendable
     @inlinable
-    public func describeVirtualService(_ input: DescribeVirtualServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualServiceOutput {
+    public func describeVirtualService(_ input: DescribeVirtualServiceInput, logger: Logger = .current) async throws -> DescribeVirtualServiceOutput {
         try await self.client.execute(
             operation: "DescribeVirtualService", 
             path: "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}", 
@@ -952,7 +952,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         virtualServiceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVirtualServiceOutput {
         let input = DescribeVirtualServiceInput(
             meshName: meshName, 
@@ -965,7 +965,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing gateway routes that are associated to a virtual gateway.
     @Sendable
     @inlinable
-    public func listGatewayRoutes(_ input: ListGatewayRoutesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewayRoutesOutput {
+    public func listGatewayRoutes(_ input: ListGatewayRoutesInput, logger: Logger = .current) async throws -> ListGatewayRoutesOutput {
         try await self.client.execute(
             operation: "ListGatewayRoutes", 
             path: "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes", 
@@ -991,7 +991,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         nextToken: String? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewayRoutesOutput {
         let input = ListGatewayRoutesInput(
             limit: limit, 
@@ -1006,7 +1006,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing service meshes.
     @Sendable
     @inlinable
-    public func listMeshes(_ input: ListMeshesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMeshesOutput {
+    public func listMeshes(_ input: ListMeshesInput, logger: Logger = .current) async throws -> ListMeshesOutput {
         try await self.client.execute(
             operation: "ListMeshes", 
             path: "/v20190125/meshes", 
@@ -1026,7 +1026,7 @@ public struct AppMesh: AWSService {
     public func listMeshes(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMeshesOutput {
         let input = ListMeshesInput(
             limit: limit, 
@@ -1038,7 +1038,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing routes in a service mesh.
     @Sendable
     @inlinable
-    public func listRoutes(_ input: ListRoutesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoutesOutput {
+    public func listRoutes(_ input: ListRoutesInput, logger: Logger = .current) async throws -> ListRoutesOutput {
         try await self.client.execute(
             operation: "ListRoutes", 
             path: "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes", 
@@ -1064,7 +1064,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         nextToken: String? = nil,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoutesOutput {
         let input = ListRoutesInput(
             limit: limit, 
@@ -1079,7 +1079,7 @@ public struct AppMesh: AWSService {
     /// List the tags for an App Mesh resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v20190125/tags", 
@@ -1101,7 +1101,7 @@ public struct AppMesh: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             limit: limit, 
@@ -1114,7 +1114,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing virtual gateways in a service mesh.
     @Sendable
     @inlinable
-    public func listVirtualGateways(_ input: ListVirtualGatewaysInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualGatewaysOutput {
+    public func listVirtualGateways(_ input: ListVirtualGatewaysInput, logger: Logger = .current) async throws -> ListVirtualGatewaysOutput {
         try await self.client.execute(
             operation: "ListVirtualGateways", 
             path: "/v20190125/meshes/{meshName}/virtualGateways", 
@@ -1138,7 +1138,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualGatewaysOutput {
         let input = ListVirtualGatewaysInput(
             limit: limit, 
@@ -1152,7 +1152,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing virtual nodes.
     @Sendable
     @inlinable
-    public func listVirtualNodes(_ input: ListVirtualNodesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualNodesOutput {
+    public func listVirtualNodes(_ input: ListVirtualNodesInput, logger: Logger = .current) async throws -> ListVirtualNodesOutput {
         try await self.client.execute(
             operation: "ListVirtualNodes", 
             path: "/v20190125/meshes/{meshName}/virtualNodes", 
@@ -1176,7 +1176,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualNodesOutput {
         let input = ListVirtualNodesInput(
             limit: limit, 
@@ -1190,7 +1190,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing virtual routers in a service mesh.
     @Sendable
     @inlinable
-    public func listVirtualRouters(_ input: ListVirtualRoutersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualRoutersOutput {
+    public func listVirtualRouters(_ input: ListVirtualRoutersInput, logger: Logger = .current) async throws -> ListVirtualRoutersOutput {
         try await self.client.execute(
             operation: "ListVirtualRouters", 
             path: "/v20190125/meshes/{meshName}/virtualRouters", 
@@ -1214,7 +1214,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualRoutersOutput {
         let input = ListVirtualRoutersInput(
             limit: limit, 
@@ -1228,7 +1228,7 @@ public struct AppMesh: AWSService {
     /// Returns a list of existing virtual services in a service mesh.
     @Sendable
     @inlinable
-    public func listVirtualServices(_ input: ListVirtualServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualServicesOutput {
+    public func listVirtualServices(_ input: ListVirtualServicesInput, logger: Logger = .current) async throws -> ListVirtualServicesOutput {
         try await self.client.execute(
             operation: "ListVirtualServices", 
             path: "/v20190125/meshes/{meshName}/virtualServices", 
@@ -1252,7 +1252,7 @@ public struct AppMesh: AWSService {
         meshName: String,
         meshOwner: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualServicesOutput {
         let input = ListVirtualServicesInput(
             limit: limit, 
@@ -1266,7 +1266,7 @@ public struct AppMesh: AWSService {
     /// Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v20190125/tag", 
@@ -1286,7 +1286,7 @@ public struct AppMesh: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [TagRef],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1298,7 +1298,7 @@ public struct AppMesh: AWSService {
     /// Deletes specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v20190125/untag", 
@@ -1318,7 +1318,7 @@ public struct AppMesh: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1330,7 +1330,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing gateway route that is associated to a specified virtual gateway in a service mesh.
     @Sendable
     @inlinable
-    public func updateGatewayRoute(_ input: UpdateGatewayRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayRouteOutput {
+    public func updateGatewayRoute(_ input: UpdateGatewayRouteInput, logger: Logger = .current) async throws -> UpdateGatewayRouteOutput {
         try await self.client.execute(
             operation: "UpdateGatewayRoute", 
             path: "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}", 
@@ -1358,7 +1358,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         spec: GatewayRouteSpec,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayRouteOutput {
         let input = UpdateGatewayRouteInput(
             clientToken: clientToken, 
@@ -1374,7 +1374,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing service mesh.
     @Sendable
     @inlinable
-    public func updateMesh(_ input: UpdateMeshInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMeshOutput {
+    public func updateMesh(_ input: UpdateMeshInput, logger: Logger = .current) async throws -> UpdateMeshOutput {
         try await self.client.execute(
             operation: "UpdateMesh", 
             path: "/v20190125/meshes/{meshName}", 
@@ -1396,7 +1396,7 @@ public struct AppMesh: AWSService {
         clientToken: String? = UpdateMeshInput.idempotencyToken(),
         meshName: String,
         spec: MeshSpec? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMeshOutput {
         let input = UpdateMeshInput(
             clientToken: clientToken, 
@@ -1409,7 +1409,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing route for a specified service mesh and virtual router.
     @Sendable
     @inlinable
-    public func updateRoute(_ input: UpdateRouteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRouteOutput {
+    public func updateRoute(_ input: UpdateRouteInput, logger: Logger = .current) async throws -> UpdateRouteOutput {
         try await self.client.execute(
             operation: "UpdateRoute", 
             path: "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}", 
@@ -1437,7 +1437,7 @@ public struct AppMesh: AWSService {
         routeName: String,
         spec: RouteSpec,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRouteOutput {
         let input = UpdateRouteInput(
             clientToken: clientToken, 
@@ -1453,7 +1453,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing virtual gateway in a specified service mesh.
     @Sendable
     @inlinable
-    public func updateVirtualGateway(_ input: UpdateVirtualGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVirtualGatewayOutput {
+    public func updateVirtualGateway(_ input: UpdateVirtualGatewayInput, logger: Logger = .current) async throws -> UpdateVirtualGatewayOutput {
         try await self.client.execute(
             operation: "UpdateVirtualGateway", 
             path: "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}", 
@@ -1479,7 +1479,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         spec: VirtualGatewaySpec,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVirtualGatewayOutput {
         let input = UpdateVirtualGatewayInput(
             clientToken: clientToken, 
@@ -1494,7 +1494,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing virtual node in a specified service mesh.
     @Sendable
     @inlinable
-    public func updateVirtualNode(_ input: UpdateVirtualNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVirtualNodeOutput {
+    public func updateVirtualNode(_ input: UpdateVirtualNodeInput, logger: Logger = .current) async throws -> UpdateVirtualNodeOutput {
         try await self.client.execute(
             operation: "UpdateVirtualNode", 
             path: "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}", 
@@ -1520,7 +1520,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         spec: VirtualNodeSpec,
         virtualNodeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVirtualNodeOutput {
         let input = UpdateVirtualNodeInput(
             clientToken: clientToken, 
@@ -1535,7 +1535,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing virtual router in a specified service mesh.
     @Sendable
     @inlinable
-    public func updateVirtualRouter(_ input: UpdateVirtualRouterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVirtualRouterOutput {
+    public func updateVirtualRouter(_ input: UpdateVirtualRouterInput, logger: Logger = .current) async throws -> UpdateVirtualRouterOutput {
         try await self.client.execute(
             operation: "UpdateVirtualRouter", 
             path: "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}", 
@@ -1561,7 +1561,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         spec: VirtualRouterSpec,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVirtualRouterOutput {
         let input = UpdateVirtualRouterInput(
             clientToken: clientToken, 
@@ -1576,7 +1576,7 @@ public struct AppMesh: AWSService {
     /// Updates an existing virtual service in a specified service mesh.
     @Sendable
     @inlinable
-    public func updateVirtualService(_ input: UpdateVirtualServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVirtualServiceOutput {
+    public func updateVirtualService(_ input: UpdateVirtualServiceInput, logger: Logger = .current) async throws -> UpdateVirtualServiceOutput {
         try await self.client.execute(
             operation: "UpdateVirtualService", 
             path: "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}", 
@@ -1602,7 +1602,7 @@ public struct AppMesh: AWSService {
         meshOwner: String? = nil,
         spec: VirtualServiceSpec,
         virtualServiceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVirtualServiceOutput {
         let input = UpdateVirtualServiceInput(
             clientToken: clientToken, 
@@ -1636,7 +1636,7 @@ extension AppMesh {
     @inlinable
     public func listGatewayRoutesPaginator(
         _ input: ListGatewayRoutesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewayRoutesInput, ListGatewayRoutesOutput> {
         return .init(
             input: input,
@@ -1660,7 +1660,7 @@ extension AppMesh {
         meshName: String,
         meshOwner: String? = nil,
         virtualGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewayRoutesInput, ListGatewayRoutesOutput> {
         let input = ListGatewayRoutesInput(
             limit: limit, 
@@ -1679,7 +1679,7 @@ extension AppMesh {
     @inlinable
     public func listMeshesPaginator(
         _ input: ListMeshesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMeshesInput, ListMeshesOutput> {
         return .init(
             input: input,
@@ -1697,7 +1697,7 @@ extension AppMesh {
     @inlinable
     public func listMeshesPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMeshesInput, ListMeshesOutput> {
         let input = ListMeshesInput(
             limit: limit
@@ -1713,7 +1713,7 @@ extension AppMesh {
     @inlinable
     public func listRoutesPaginator(
         _ input: ListRoutesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoutesInput, ListRoutesOutput> {
         return .init(
             input: input,
@@ -1737,7 +1737,7 @@ extension AppMesh {
         meshName: String,
         meshOwner: String? = nil,
         virtualRouterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoutesInput, ListRoutesOutput> {
         let input = ListRoutesInput(
             limit: limit, 
@@ -1756,7 +1756,7 @@ extension AppMesh {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         return .init(
             input: input,
@@ -1776,7 +1776,7 @@ extension AppMesh {
     public func listTagsForResourcePaginator(
         limit: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         let input = ListTagsForResourceInput(
             limit: limit, 
@@ -1793,7 +1793,7 @@ extension AppMesh {
     @inlinable
     public func listVirtualGatewaysPaginator(
         _ input: ListVirtualGatewaysInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVirtualGatewaysInput, ListVirtualGatewaysOutput> {
         return .init(
             input: input,
@@ -1815,7 +1815,7 @@ extension AppMesh {
         limit: Int? = nil,
         meshName: String,
         meshOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVirtualGatewaysInput, ListVirtualGatewaysOutput> {
         let input = ListVirtualGatewaysInput(
             limit: limit, 
@@ -1833,7 +1833,7 @@ extension AppMesh {
     @inlinable
     public func listVirtualNodesPaginator(
         _ input: ListVirtualNodesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVirtualNodesInput, ListVirtualNodesOutput> {
         return .init(
             input: input,
@@ -1855,7 +1855,7 @@ extension AppMesh {
         limit: Int? = nil,
         meshName: String,
         meshOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVirtualNodesInput, ListVirtualNodesOutput> {
         let input = ListVirtualNodesInput(
             limit: limit, 
@@ -1873,7 +1873,7 @@ extension AppMesh {
     @inlinable
     public func listVirtualRoutersPaginator(
         _ input: ListVirtualRoutersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVirtualRoutersInput, ListVirtualRoutersOutput> {
         return .init(
             input: input,
@@ -1895,7 +1895,7 @@ extension AppMesh {
         limit: Int? = nil,
         meshName: String,
         meshOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVirtualRoutersInput, ListVirtualRoutersOutput> {
         let input = ListVirtualRoutersInput(
             limit: limit, 
@@ -1913,7 +1913,7 @@ extension AppMesh {
     @inlinable
     public func listVirtualServicesPaginator(
         _ input: ListVirtualServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVirtualServicesInput, ListVirtualServicesOutput> {
         return .init(
             input: input,
@@ -1935,7 +1935,7 @@ extension AppMesh {
         limit: Int? = nil,
         meshName: String,
         meshOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVirtualServicesInput, ListVirtualServicesOutput> {
         let input = ListVirtualServicesInput(
             limit: limit, 

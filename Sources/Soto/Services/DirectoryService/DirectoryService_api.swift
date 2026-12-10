@@ -136,7 +136,7 @@ public struct DirectoryService: AWSService {
     /// Accepts a directory sharing request that was sent from the directory owner account.
     @Sendable
     @inlinable
-    public func acceptSharedDirectory(_ input: AcceptSharedDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptSharedDirectoryResult {
+    public func acceptSharedDirectory(_ input: AcceptSharedDirectoryRequest, logger: Logger = .current) async throws -> AcceptSharedDirectoryResult {
         try await self.client.execute(
             operation: "AcceptSharedDirectory", 
             path: "/", 
@@ -154,7 +154,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func acceptSharedDirectory(
         sharedDirectoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptSharedDirectoryResult {
         let input = AcceptSharedDirectoryRequest(
             sharedDirectoryId: sharedDirectoryId
@@ -165,7 +165,7 @@ public struct DirectoryService: AWSService {
     /// If the DNS server for your self-managed domain uses a publicly addressable IP address, you must add a CIDR address block to correctly route traffic to and from your Microsoft AD on Amazon Web Services. AddIpRoutes adds this address block. You can also use AddIpRoutes to facilitate routing traffic that uses public IP ranges from your Microsoft AD on Amazon Web Services to a peer VPC.  Before you call AddIpRoutes, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the AddIpRoutes operation, see Directory Service API Permissions: Actions, Resources, and Conditions Reference.
     @Sendable
     @inlinable
-    public func addIpRoutes(_ input: AddIpRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddIpRoutesResult {
+    public func addIpRoutes(_ input: AddIpRoutesRequest, logger: Logger = .current) async throws -> AddIpRoutesResult {
         try await self.client.execute(
             operation: "AddIpRoutes", 
             path: "/", 
@@ -187,7 +187,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         ipRoutes: [IpRoute],
         updateSecurityGroupForDirectoryControllers: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddIpRoutesResult {
         let input = AddIpRoutesRequest(
             directoryId: directoryId, 
@@ -200,7 +200,7 @@ public struct DirectoryService: AWSService {
     /// Adds two domain controllers in the specified Region for the specified directory.
     @Sendable
     @inlinable
-    public func addRegion(_ input: AddRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddRegionResult {
+    public func addRegion(_ input: AddRegionRequest, logger: Logger = .current) async throws -> AddRegionResult {
         try await self.client.execute(
             operation: "AddRegion", 
             path: "/", 
@@ -222,7 +222,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         regionName: String,
         vpcSettings: DirectoryVpcSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddRegionResult {
         let input = AddRegionRequest(
             directoryId: directoryId, 
@@ -235,7 +235,7 @@ public struct DirectoryService: AWSService {
     /// Adds or overwrites one or more tags for the specified directory. Each directory can have a maximum of 50 tags. Each tag consists of a key and optional value. Tag keys must be unique to each resource.
     @Sendable
     @inlinable
-    public func addTagsToResource(_ input: AddTagsToResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsToResourceResult {
+    public func addTagsToResource(_ input: AddTagsToResourceRequest, logger: Logger = .current) async throws -> AddTagsToResourceResult {
         try await self.client.execute(
             operation: "AddTagsToResource", 
             path: "/", 
@@ -255,7 +255,7 @@ public struct DirectoryService: AWSService {
     public func addTagsToResource(
         resourceId: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsToResourceResult {
         let input = AddTagsToResourceRequest(
             resourceId: resourceId, 
@@ -267,7 +267,7 @@ public struct DirectoryService: AWSService {
     /// Cancels an in-progress schema extension to a Microsoft AD directory. Once a schema extension has started replicating to all domain controllers, the task can no longer be canceled. A schema extension can be canceled during any of the following states; Initializing, CreatingSnapshot, and UpdatingSchema.
     @Sendable
     @inlinable
-    public func cancelSchemaExtension(_ input: CancelSchemaExtensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSchemaExtensionResult {
+    public func cancelSchemaExtension(_ input: CancelSchemaExtensionRequest, logger: Logger = .current) async throws -> CancelSchemaExtensionResult {
         try await self.client.execute(
             operation: "CancelSchemaExtension", 
             path: "/", 
@@ -287,7 +287,7 @@ public struct DirectoryService: AWSService {
     public func cancelSchemaExtension(
         directoryId: String,
         schemaExtensionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSchemaExtensionResult {
         let input = CancelSchemaExtensionRequest(
             directoryId: directoryId, 
@@ -299,7 +299,7 @@ public struct DirectoryService: AWSService {
     /// Creates an AD Connector to connect to a self-managed directory. Before you call ConnectDirectory, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the ConnectDirectory operation, see Directory Service API Permissions: Actions, Resources, and Conditions Reference.
     @Sendable
     @inlinable
-    public func connectDirectory(_ input: ConnectDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConnectDirectoryResult {
+    public func connectDirectory(_ input: ConnectDirectoryRequest, logger: Logger = .current) async throws -> ConnectDirectoryResult {
         try await self.client.execute(
             operation: "ConnectDirectory", 
             path: "/", 
@@ -331,7 +331,7 @@ public struct DirectoryService: AWSService {
         shortName: String? = nil,
         size: DirectorySize,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConnectDirectoryResult {
         let input = ConnectDirectoryRequest(
             connectSettings: connectSettings, 
@@ -349,7 +349,7 @@ public struct DirectoryService: AWSService {
     /// Creates an alias for a directory and assigns the alias to the directory. The alias is used to construct the access URL for the directory, such as http://.awsapps.com.  After an alias has been created, it cannot be deleted or reused, so this operation should only be used when absolutely necessary.
     @Sendable
     @inlinable
-    public func createAlias(_ input: CreateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAliasResult {
+    public func createAlias(_ input: CreateAliasRequest, logger: Logger = .current) async throws -> CreateAliasResult {
         try await self.client.execute(
             operation: "CreateAlias", 
             path: "/", 
@@ -369,7 +369,7 @@ public struct DirectoryService: AWSService {
     public func createAlias(
         alias: String,
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAliasResult {
         let input = CreateAliasRequest(
             alias: alias, 
@@ -381,7 +381,7 @@ public struct DirectoryService: AWSService {
     /// Creates an Active Directory computer object in the specified directory.
     @Sendable
     @inlinable
-    public func createComputer(_ input: CreateComputerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComputerResult {
+    public func createComputer(_ input: CreateComputerRequest, logger: Logger = .current) async throws -> CreateComputerResult {
         try await self.client.execute(
             operation: "CreateComputer", 
             path: "/", 
@@ -407,7 +407,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         organizationalUnitDistinguishedName: String? = nil,
         password: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComputerResult {
         let input = CreateComputerRequest(
             computerAttributes: computerAttributes, 
@@ -422,7 +422,7 @@ public struct DirectoryService: AWSService {
     /// Creates a conditional forwarder associated with your Amazon Web Services directory. Conditional forwarders are required in order to set up a trust relationship with another domain. The conditional forwarder points to the trusted domain.
     @Sendable
     @inlinable
-    public func createConditionalForwarder(_ input: CreateConditionalForwarderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConditionalForwarderResult {
+    public func createConditionalForwarder(_ input: CreateConditionalForwarderRequest, logger: Logger = .current) async throws -> CreateConditionalForwarderResult {
         try await self.client.execute(
             operation: "CreateConditionalForwarder", 
             path: "/", 
@@ -446,7 +446,7 @@ public struct DirectoryService: AWSService {
         dnsIpAddrs: [String]? = nil,
         dnsIpv6Addrs: [String]? = nil,
         remoteDomainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConditionalForwarderResult {
         let input = CreateConditionalForwarderRequest(
             directoryId: directoryId, 
@@ -460,7 +460,7 @@ public struct DirectoryService: AWSService {
     /// Creates a Simple AD directory. For more information, see Simple Active Directory in the Directory Service Admin Guide. Before you call CreateDirectory, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the CreateDirectory operation, see Directory Service API Permissions: Actions, Resources, and Conditions Reference.
     @Sendable
     @inlinable
-    public func createDirectory(_ input: CreateDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectoryResult {
+    public func createDirectory(_ input: CreateDirectoryRequest, logger: Logger = .current) async throws -> CreateDirectoryResult {
         try await self.client.execute(
             operation: "CreateDirectory", 
             path: "/", 
@@ -492,7 +492,7 @@ public struct DirectoryService: AWSService {
         size: DirectorySize,
         tags: [Tag]? = nil,
         vpcSettings: DirectoryVpcSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectoryResult {
         let input = CreateDirectoryRequest(
             description: description, 
@@ -510,7 +510,7 @@ public struct DirectoryService: AWSService {
     /// Creates a hybrid directory that connects your self-managed Active Directory (AD) infrastructure and Amazon Web Services. You must have a successful directory assessment using StartADAssessment to validate your environment compatibility before you use this operation. Updates are applied asynchronously. Use DescribeDirectories to monitor the progress of directory creation.
     @Sendable
     @inlinable
-    public func createHybridAD(_ input: CreateHybridADRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHybridADResult {
+    public func createHybridAD(_ input: CreateHybridADRequest, logger: Logger = .current) async throws -> CreateHybridADResult {
         try await self.client.execute(
             operation: "CreateHybridAD", 
             path: "/", 
@@ -532,7 +532,7 @@ public struct DirectoryService: AWSService {
         assessmentId: String,
         secretArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHybridADResult {
         let input = CreateHybridADRequest(
             assessmentId: assessmentId, 
@@ -545,7 +545,7 @@ public struct DirectoryService: AWSService {
     /// Creates a subscription to forward real-time Directory Service domain controller security logs to the specified Amazon CloudWatch log group in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createLogSubscription(_ input: CreateLogSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLogSubscriptionResult {
+    public func createLogSubscription(_ input: CreateLogSubscriptionRequest, logger: Logger = .current) async throws -> CreateLogSubscriptionResult {
         try await self.client.execute(
             operation: "CreateLogSubscription", 
             path: "/", 
@@ -565,7 +565,7 @@ public struct DirectoryService: AWSService {
     public func createLogSubscription(
         directoryId: String,
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLogSubscriptionResult {
         let input = CreateLogSubscriptionRequest(
             directoryId: directoryId, 
@@ -577,7 +577,7 @@ public struct DirectoryService: AWSService {
     /// Creates a Microsoft AD directory in the Amazon Web Services Cloud. For more information, see Managed Microsoft AD in the Directory Service Admin Guide. Before you call CreateMicrosoftAD, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the CreateMicrosoftAD operation, see Directory Service API Permissions: Actions, Resources, and Conditions Reference.
     @Sendable
     @inlinable
-    public func createMicrosoftAD(_ input: CreateMicrosoftADRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMicrosoftADResult {
+    public func createMicrosoftAD(_ input: CreateMicrosoftADRequest, logger: Logger = .current) async throws -> CreateMicrosoftADResult {
         try await self.client.execute(
             operation: "CreateMicrosoftAD", 
             path: "/", 
@@ -609,7 +609,7 @@ public struct DirectoryService: AWSService {
         shortName: String? = nil,
         tags: [Tag]? = nil,
         vpcSettings: DirectoryVpcSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMicrosoftADResult {
         let input = CreateMicrosoftADRequest(
             description: description, 
@@ -627,7 +627,7 @@ public struct DirectoryService: AWSService {
     /// Creates a snapshot of a Simple AD or Microsoft AD directory in the Amazon Web Services cloud.  You cannot take snapshots of AD Connector directories.
     @Sendable
     @inlinable
-    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotResult {
+    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = .current) async throws -> CreateSnapshotResult {
         try await self.client.execute(
             operation: "CreateSnapshot", 
             path: "/", 
@@ -647,7 +647,7 @@ public struct DirectoryService: AWSService {
     public func createSnapshot(
         directoryId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotResult {
         let input = CreateSnapshotRequest(
             directoryId: directoryId, 
@@ -659,7 +659,7 @@ public struct DirectoryService: AWSService {
     /// Directory Service for Microsoft Active Directory allows you to configure trust relationships. For example, you can establish a trust between your Managed Microsoft AD directory, and your existing self-managed Microsoft Active Directory. This would allow you to provide users and groups access to resources in either domain, with a single set of credentials. This action initiates the creation of the Amazon Web Services side of a trust relationship between an Managed Microsoft AD directory and an external domain. You can create either a forest trust or an external trust.
     @Sendable
     @inlinable
-    public func createTrust(_ input: CreateTrustRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustResult {
+    public func createTrust(_ input: CreateTrustRequest, logger: Logger = .current) async throws -> CreateTrustResult {
         try await self.client.execute(
             operation: "CreateTrust", 
             path: "/", 
@@ -691,7 +691,7 @@ public struct DirectoryService: AWSService {
         trustDirection: TrustDirection,
         trustPassword: String,
         trustType: TrustType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrustResult {
         let input = CreateTrustRequest(
             conditionalForwarderIpAddrs: conditionalForwarderIpAddrs, 
@@ -709,7 +709,7 @@ public struct DirectoryService: AWSService {
     /// Deletes a directory assessment and all associated data. This operation permanently removes the assessment results, validation reports, and configuration information. You cannot delete system-initiated assessments. You can delete customer-created assessments even if they are in progress.
     @Sendable
     @inlinable
-    public func deleteADAssessment(_ input: DeleteADAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteADAssessmentResult {
+    public func deleteADAssessment(_ input: DeleteADAssessmentRequest, logger: Logger = .current) async throws -> DeleteADAssessmentResult {
         try await self.client.execute(
             operation: "DeleteADAssessment", 
             path: "/", 
@@ -727,7 +727,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func deleteADAssessment(
         assessmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteADAssessmentResult {
         let input = DeleteADAssessmentRequest(
             assessmentId: assessmentId
@@ -738,7 +738,7 @@ public struct DirectoryService: AWSService {
     /// Deletes a conditional forwarder that has been set up for your Amazon Web Services directory.
     @Sendable
     @inlinable
-    public func deleteConditionalForwarder(_ input: DeleteConditionalForwarderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConditionalForwarderResult {
+    public func deleteConditionalForwarder(_ input: DeleteConditionalForwarderRequest, logger: Logger = .current) async throws -> DeleteConditionalForwarderResult {
         try await self.client.execute(
             operation: "DeleteConditionalForwarder", 
             path: "/", 
@@ -758,7 +758,7 @@ public struct DirectoryService: AWSService {
     public func deleteConditionalForwarder(
         directoryId: String,
         remoteDomainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConditionalForwarderResult {
         let input = DeleteConditionalForwarderRequest(
             directoryId: directoryId, 
@@ -770,7 +770,7 @@ public struct DirectoryService: AWSService {
     /// Deletes an Directory Service directory. Before you call DeleteDirectory, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the DeleteDirectory operation, see Directory Service API Permissions: Actions, Resources, and Conditions Reference.
     @Sendable
     @inlinable
-    public func deleteDirectory(_ input: DeleteDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDirectoryResult {
+    public func deleteDirectory(_ input: DeleteDirectoryRequest, logger: Logger = .current) async throws -> DeleteDirectoryResult {
         try await self.client.execute(
             operation: "DeleteDirectory", 
             path: "/", 
@@ -788,7 +788,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func deleteDirectory(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDirectoryResult {
         let input = DeleteDirectoryRequest(
             directoryId: directoryId
@@ -799,7 +799,7 @@ public struct DirectoryService: AWSService {
     /// Deletes the specified log subscription.
     @Sendable
     @inlinable
-    public func deleteLogSubscription(_ input: DeleteLogSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLogSubscriptionResult {
+    public func deleteLogSubscription(_ input: DeleteLogSubscriptionRequest, logger: Logger = .current) async throws -> DeleteLogSubscriptionResult {
         try await self.client.execute(
             operation: "DeleteLogSubscription", 
             path: "/", 
@@ -817,7 +817,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func deleteLogSubscription(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLogSubscriptionResult {
         let input = DeleteLogSubscriptionRequest(
             directoryId: directoryId
@@ -828,7 +828,7 @@ public struct DirectoryService: AWSService {
     /// Deletes a directory snapshot.
     @Sendable
     @inlinable
-    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotResult {
+    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = .current) async throws -> DeleteSnapshotResult {
         try await self.client.execute(
             operation: "DeleteSnapshot", 
             path: "/", 
@@ -846,7 +846,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func deleteSnapshot(
         snapshotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotResult {
         let input = DeleteSnapshotRequest(
             snapshotId: snapshotId
@@ -857,7 +857,7 @@ public struct DirectoryService: AWSService {
     /// Deletes an existing trust relationship between your Managed Microsoft AD directory and an external domain.
     @Sendable
     @inlinable
-    public func deleteTrust(_ input: DeleteTrustRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrustResult {
+    public func deleteTrust(_ input: DeleteTrustRequest, logger: Logger = .current) async throws -> DeleteTrustResult {
         try await self.client.execute(
             operation: "DeleteTrust", 
             path: "/", 
@@ -877,7 +877,7 @@ public struct DirectoryService: AWSService {
     public func deleteTrust(
         deleteAssociatedConditionalForwarder: Bool? = nil,
         trustId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrustResult {
         let input = DeleteTrustRequest(
             deleteAssociatedConditionalForwarder: deleteAssociatedConditionalForwarder, 
@@ -889,7 +889,7 @@ public struct DirectoryService: AWSService {
     /// Deletes from the system the certificate that was registered for secure LDAP or client certificate authentication.
     @Sendable
     @inlinable
-    public func deregisterCertificate(_ input: DeregisterCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterCertificateResult {
+    public func deregisterCertificate(_ input: DeregisterCertificateRequest, logger: Logger = .current) async throws -> DeregisterCertificateResult {
         try await self.client.execute(
             operation: "DeregisterCertificate", 
             path: "/", 
@@ -909,7 +909,7 @@ public struct DirectoryService: AWSService {
     public func deregisterCertificate(
         certificateId: String,
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterCertificateResult {
         let input = DeregisterCertificateRequest(
             certificateId: certificateId, 
@@ -921,7 +921,7 @@ public struct DirectoryService: AWSService {
     /// Removes the specified directory as a publisher to the specified Amazon SNS topic.
     @Sendable
     @inlinable
-    public func deregisterEventTopic(_ input: DeregisterEventTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterEventTopicResult {
+    public func deregisterEventTopic(_ input: DeregisterEventTopicRequest, logger: Logger = .current) async throws -> DeregisterEventTopicResult {
         try await self.client.execute(
             operation: "DeregisterEventTopic", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct DirectoryService: AWSService {
     public func deregisterEventTopic(
         directoryId: String,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterEventTopicResult {
         let input = DeregisterEventTopicRequest(
             directoryId: directoryId, 
@@ -953,7 +953,7 @@ public struct DirectoryService: AWSService {
     /// Retrieves detailed information about a directory assessment, including its current status, validation results, and configuration details. Use this operation to monitor assessment progress and review results.
     @Sendable
     @inlinable
-    public func describeADAssessment(_ input: DescribeADAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeADAssessmentResult {
+    public func describeADAssessment(_ input: DescribeADAssessmentRequest, logger: Logger = .current) async throws -> DescribeADAssessmentResult {
         try await self.client.execute(
             operation: "DescribeADAssessment", 
             path: "/", 
@@ -971,7 +971,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func describeADAssessment(
         assessmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeADAssessmentResult {
         let input = DescribeADAssessmentRequest(
             assessmentId: assessmentId
@@ -982,7 +982,7 @@ public struct DirectoryService: AWSService {
     /// Retrieves detailed information about the certificate authority (CA) enrollment policy for the specified directory. This policy determines how client certificates are automatically enrolled and managed through Amazon Web Services Private Certificate Authority.
     @Sendable
     @inlinable
-    public func describeCAEnrollmentPolicy(_ input: DescribeCAEnrollmentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCAEnrollmentPolicyResult {
+    public func describeCAEnrollmentPolicy(_ input: DescribeCAEnrollmentPolicyRequest, logger: Logger = .current) async throws -> DescribeCAEnrollmentPolicyResult {
         try await self.client.execute(
             operation: "DescribeCAEnrollmentPolicy", 
             path: "/", 
@@ -1000,7 +1000,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func describeCAEnrollmentPolicy(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCAEnrollmentPolicyResult {
         let input = DescribeCAEnrollmentPolicyRequest(
             directoryId: directoryId
@@ -1011,7 +1011,7 @@ public struct DirectoryService: AWSService {
     /// Displays information about the certificate registered for secure LDAP or client certificate authentication.
     @Sendable
     @inlinable
-    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateResult {
+    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = .current) async throws -> DescribeCertificateResult {
         try await self.client.execute(
             operation: "DescribeCertificate", 
             path: "/", 
@@ -1031,7 +1031,7 @@ public struct DirectoryService: AWSService {
     public func describeCertificate(
         certificateId: String,
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateResult {
         let input = DescribeCertificateRequest(
             certificateId: certificateId, 
@@ -1043,7 +1043,7 @@ public struct DirectoryService: AWSService {
     /// Retrieves information about the type of client authentication for the specified directory, if the type is specified. If no type is specified, information about all client authentication types that are supported for the specified directory is retrieved. Currently, only SmartCard is supported.
     @Sendable
     @inlinable
-    public func describeClientAuthenticationSettings(_ input: DescribeClientAuthenticationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClientAuthenticationSettingsResult {
+    public func describeClientAuthenticationSettings(_ input: DescribeClientAuthenticationSettingsRequest, logger: Logger = .current) async throws -> DescribeClientAuthenticationSettingsResult {
         try await self.client.execute(
             operation: "DescribeClientAuthenticationSettings", 
             path: "/", 
@@ -1067,7 +1067,7 @@ public struct DirectoryService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         type: ClientAuthenticationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClientAuthenticationSettingsResult {
         let input = DescribeClientAuthenticationSettingsRequest(
             directoryId: directoryId, 
@@ -1081,7 +1081,7 @@ public struct DirectoryService: AWSService {
     /// Obtains information about the conditional forwarders for this account. If no input parameters are provided for RemoteDomainNames, this request describes all conditional forwarders for the specified directory ID.
     @Sendable
     @inlinable
-    public func describeConditionalForwarders(_ input: DescribeConditionalForwardersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConditionalForwardersResult {
+    public func describeConditionalForwarders(_ input: DescribeConditionalForwardersRequest, logger: Logger = .current) async throws -> DescribeConditionalForwardersResult {
         try await self.client.execute(
             operation: "DescribeConditionalForwarders", 
             path: "/", 
@@ -1101,7 +1101,7 @@ public struct DirectoryService: AWSService {
     public func describeConditionalForwarders(
         directoryId: String,
         remoteDomainNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConditionalForwardersResult {
         let input = DescribeConditionalForwardersRequest(
             directoryId: directoryId, 
@@ -1113,7 +1113,7 @@ public struct DirectoryService: AWSService {
     /// Obtains information about the directories that belong to this account. You can retrieve information about specific directories by passing the directory identifiers in the DirectoryIds parameter. Otherwise, all directories that belong to the current account are returned. This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the DescribeDirectoriesResult.NextToken member contains a token that you pass in the next call to DescribeDirectories to retrieve the next set of items. You can also specify a maximum number of return results with the Limit parameter.
     @Sendable
     @inlinable
-    public func describeDirectories(_ input: DescribeDirectoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectoriesResult {
+    public func describeDirectories(_ input: DescribeDirectoriesRequest, logger: Logger = .current) async throws -> DescribeDirectoriesResult {
         try await self.client.execute(
             operation: "DescribeDirectories", 
             path: "/", 
@@ -1135,7 +1135,7 @@ public struct DirectoryService: AWSService {
         directoryIds: [String]? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectoriesResult {
         let input = DescribeDirectoriesRequest(
             directoryIds: directoryIds, 
@@ -1148,7 +1148,7 @@ public struct DirectoryService: AWSService {
     /// Obtains status of directory data access enablement through the Directory Service Data API for the specified directory.
     @Sendable
     @inlinable
-    public func describeDirectoryDataAccess(_ input: DescribeDirectoryDataAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectoryDataAccessResult {
+    public func describeDirectoryDataAccess(_ input: DescribeDirectoryDataAccessRequest, logger: Logger = .current) async throws -> DescribeDirectoryDataAccessResult {
         try await self.client.execute(
             operation: "DescribeDirectoryDataAccess", 
             path: "/", 
@@ -1166,7 +1166,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func describeDirectoryDataAccess(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectoryDataAccessResult {
         let input = DescribeDirectoryDataAccessRequest(
             directoryId: directoryId
@@ -1177,7 +1177,7 @@ public struct DirectoryService: AWSService {
     /// Provides information about any domain controllers in your directory.
     @Sendable
     @inlinable
-    public func describeDomainControllers(_ input: DescribeDomainControllersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainControllersResult {
+    public func describeDomainControllers(_ input: DescribeDomainControllersRequest, logger: Logger = .current) async throws -> DescribeDomainControllersResult {
         try await self.client.execute(
             operation: "DescribeDomainControllers", 
             path: "/", 
@@ -1201,7 +1201,7 @@ public struct DirectoryService: AWSService {
         domainControllerIds: [String]? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainControllersResult {
         let input = DescribeDomainControllersRequest(
             directoryId: directoryId, 
@@ -1215,7 +1215,7 @@ public struct DirectoryService: AWSService {
     /// Obtains information about which Amazon SNS topics receive status messages from the specified directory. If no input parameters are provided, such as DirectoryId or TopicName, this request describes all of the associations in the account.
     @Sendable
     @inlinable
-    public func describeEventTopics(_ input: DescribeEventTopicsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventTopicsResult {
+    public func describeEventTopics(_ input: DescribeEventTopicsRequest, logger: Logger = .current) async throws -> DescribeEventTopicsResult {
         try await self.client.execute(
             operation: "DescribeEventTopics", 
             path: "/", 
@@ -1235,7 +1235,7 @@ public struct DirectoryService: AWSService {
     public func describeEventTopics(
         directoryId: String? = nil,
         topicNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventTopicsResult {
         let input = DescribeEventTopicsRequest(
             directoryId: directoryId, 
@@ -1247,7 +1247,7 @@ public struct DirectoryService: AWSService {
     /// Retrieves information about update activities for a hybrid directory. This operation provides details about configuration changes, administrator account updates, and self-managed instance settings (IDs and DNS IPs).
     @Sendable
     @inlinable
-    public func describeHybridADUpdate(_ input: DescribeHybridADUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHybridADUpdateResult {
+    public func describeHybridADUpdate(_ input: DescribeHybridADUpdateRequest, logger: Logger = .current) async throws -> DescribeHybridADUpdateResult {
         try await self.client.execute(
             operation: "DescribeHybridADUpdate", 
             path: "/", 
@@ -1269,7 +1269,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         nextToken: String? = nil,
         updateType: HybridUpdateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHybridADUpdateResult {
         let input = DescribeHybridADUpdateRequest(
             directoryId: directoryId, 
@@ -1282,7 +1282,7 @@ public struct DirectoryService: AWSService {
     /// Describes the status of LDAP security for the specified directory.
     @Sendable
     @inlinable
-    public func describeLDAPSSettings(_ input: DescribeLDAPSSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLDAPSSettingsResult {
+    public func describeLDAPSSettings(_ input: DescribeLDAPSSettingsRequest, logger: Logger = .current) async throws -> DescribeLDAPSSettingsResult {
         try await self.client.execute(
             operation: "DescribeLDAPSSettings", 
             path: "/", 
@@ -1306,7 +1306,7 @@ public struct DirectoryService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         type: LDAPSType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLDAPSSettingsResult {
         let input = DescribeLDAPSSettingsRequest(
             directoryId: directoryId, 
@@ -1320,7 +1320,7 @@ public struct DirectoryService: AWSService {
     /// Provides information about the Regions that are configured for multi-Region replication.
     @Sendable
     @inlinable
-    public func describeRegions(_ input: DescribeRegionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegionsResult {
+    public func describeRegions(_ input: DescribeRegionsRequest, logger: Logger = .current) async throws -> DescribeRegionsResult {
         try await self.client.execute(
             operation: "DescribeRegions", 
             path: "/", 
@@ -1342,7 +1342,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         nextToken: String? = nil,
         regionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegionsResult {
         let input = DescribeRegionsRequest(
             directoryId: directoryId, 
@@ -1355,7 +1355,7 @@ public struct DirectoryService: AWSService {
     /// Retrieves information about the configurable settings for the specified directory.
     @Sendable
     @inlinable
-    public func describeSettings(_ input: DescribeSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSettingsResult {
+    public func describeSettings(_ input: DescribeSettingsRequest, logger: Logger = .current) async throws -> DescribeSettingsResult {
         try await self.client.execute(
             operation: "DescribeSettings", 
             path: "/", 
@@ -1377,7 +1377,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         nextToken: String? = nil,
         status: DirectoryConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSettingsResult {
         let input = DescribeSettingsRequest(
             directoryId: directoryId, 
@@ -1390,7 +1390,7 @@ public struct DirectoryService: AWSService {
     /// Returns the shared directories in your account.
     @Sendable
     @inlinable
-    public func describeSharedDirectories(_ input: DescribeSharedDirectoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSharedDirectoriesResult {
+    public func describeSharedDirectories(_ input: DescribeSharedDirectoriesRequest, logger: Logger = .current) async throws -> DescribeSharedDirectoriesResult {
         try await self.client.execute(
             operation: "DescribeSharedDirectories", 
             path: "/", 
@@ -1414,7 +1414,7 @@ public struct DirectoryService: AWSService {
         nextToken: String? = nil,
         ownerDirectoryId: String,
         sharedDirectoryIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSharedDirectoriesResult {
         let input = DescribeSharedDirectoriesRequest(
             limit: limit, 
@@ -1428,7 +1428,7 @@ public struct DirectoryService: AWSService {
     /// Obtains information about the directory snapshots that belong to this account. This operation supports pagination with the use of the NextToken request and response parameters. If more results are available, the DescribeSnapshots.NextToken member contains a token that you pass in the next call to DescribeSnapshots to retrieve the next set of items. You can also specify a maximum number of return results with the Limit parameter.
     @Sendable
     @inlinable
-    public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotsResult {
+    public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = .current) async throws -> DescribeSnapshotsResult {
         try await self.client.execute(
             operation: "DescribeSnapshots", 
             path: "/", 
@@ -1452,7 +1452,7 @@ public struct DirectoryService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         snapshotIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSnapshotsResult {
         let input = DescribeSnapshotsRequest(
             directoryId: directoryId, 
@@ -1466,7 +1466,7 @@ public struct DirectoryService: AWSService {
     /// Obtains information about the trust relationships for this account. If no input parameters are provided, such as DirectoryId or TrustIds, this request describes all the trust relationships belonging to the account.
     @Sendable
     @inlinable
-    public func describeTrusts(_ input: DescribeTrustsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustsResult {
+    public func describeTrusts(_ input: DescribeTrustsRequest, logger: Logger = .current) async throws -> DescribeTrustsResult {
         try await self.client.execute(
             operation: "DescribeTrusts", 
             path: "/", 
@@ -1490,7 +1490,7 @@ public struct DirectoryService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         trustIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustsResult {
         let input = DescribeTrustsRequest(
             directoryId: directoryId, 
@@ -1504,7 +1504,7 @@ public struct DirectoryService: AWSService {
     ///  Describes the updates of a directory for a particular update type.
     @Sendable
     @inlinable
-    public func describeUpdateDirectory(_ input: DescribeUpdateDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUpdateDirectoryResult {
+    public func describeUpdateDirectory(_ input: DescribeUpdateDirectoryRequest, logger: Logger = .current) async throws -> DescribeUpdateDirectoryResult {
         try await self.client.execute(
             operation: "DescribeUpdateDirectory", 
             path: "/", 
@@ -1528,7 +1528,7 @@ public struct DirectoryService: AWSService {
         nextToken: String? = nil,
         regionName: String? = nil,
         updateType: UpdateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUpdateDirectoryResult {
         let input = DescribeUpdateDirectoryRequest(
             directoryId: directoryId, 
@@ -1542,7 +1542,7 @@ public struct DirectoryService: AWSService {
     /// Disables the certificate authority (CA) enrollment policy for the specified directory. This stops automatic certificate enrollment and management for domain-joined clients, but does not affect existing certificates.  Disabling the CA enrollment policy prevents new certificates from being automatically enrolled, but existing certificates remain valid and functional until they expire.
     @Sendable
     @inlinable
-    public func disableCAEnrollmentPolicy(_ input: DisableCAEnrollmentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableCAEnrollmentPolicyResult {
+    public func disableCAEnrollmentPolicy(_ input: DisableCAEnrollmentPolicyRequest, logger: Logger = .current) async throws -> DisableCAEnrollmentPolicyResult {
         try await self.client.execute(
             operation: "DisableCAEnrollmentPolicy", 
             path: "/", 
@@ -1560,7 +1560,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func disableCAEnrollmentPolicy(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableCAEnrollmentPolicyResult {
         let input = DisableCAEnrollmentPolicyRequest(
             directoryId: directoryId
@@ -1571,7 +1571,7 @@ public struct DirectoryService: AWSService {
     /// Disables alternative client authentication methods for the specified directory.
     @Sendable
     @inlinable
-    public func disableClientAuthentication(_ input: DisableClientAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableClientAuthenticationResult {
+    public func disableClientAuthentication(_ input: DisableClientAuthenticationRequest, logger: Logger = .current) async throws -> DisableClientAuthenticationResult {
         try await self.client.execute(
             operation: "DisableClientAuthentication", 
             path: "/", 
@@ -1591,7 +1591,7 @@ public struct DirectoryService: AWSService {
     public func disableClientAuthentication(
         directoryId: String,
         type: ClientAuthenticationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableClientAuthenticationResult {
         let input = DisableClientAuthenticationRequest(
             directoryId: directoryId, 
@@ -1603,7 +1603,7 @@ public struct DirectoryService: AWSService {
     /// Deactivates access to directory data via the Directory Service Data API for the specified directory. For more information, see Directory Service Data API Reference.
     @Sendable
     @inlinable
-    public func disableDirectoryDataAccess(_ input: DisableDirectoryDataAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableDirectoryDataAccessResult {
+    public func disableDirectoryDataAccess(_ input: DisableDirectoryDataAccessRequest, logger: Logger = .current) async throws -> DisableDirectoryDataAccessResult {
         try await self.client.execute(
             operation: "DisableDirectoryDataAccess", 
             path: "/", 
@@ -1621,7 +1621,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func disableDirectoryDataAccess(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableDirectoryDataAccessResult {
         let input = DisableDirectoryDataAccessRequest(
             directoryId: directoryId
@@ -1632,7 +1632,7 @@ public struct DirectoryService: AWSService {
     /// Deactivates LDAP secure calls for the specified directory.
     @Sendable
     @inlinable
-    public func disableLDAPS(_ input: DisableLDAPSRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableLDAPSResult {
+    public func disableLDAPS(_ input: DisableLDAPSRequest, logger: Logger = .current) async throws -> DisableLDAPSResult {
         try await self.client.execute(
             operation: "DisableLDAPS", 
             path: "/", 
@@ -1652,7 +1652,7 @@ public struct DirectoryService: AWSService {
     public func disableLDAPS(
         directoryId: String,
         type: LDAPSType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableLDAPSResult {
         let input = DisableLDAPSRequest(
             directoryId: directoryId, 
@@ -1664,7 +1664,7 @@ public struct DirectoryService: AWSService {
     /// Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory.
     @Sendable
     @inlinable
-    public func disableRadius(_ input: DisableRadiusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableRadiusResult {
+    public func disableRadius(_ input: DisableRadiusRequest, logger: Logger = .current) async throws -> DisableRadiusResult {
         try await self.client.execute(
             operation: "DisableRadius", 
             path: "/", 
@@ -1682,7 +1682,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func disableRadius(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableRadiusResult {
         let input = DisableRadiusRequest(
             directoryId: directoryId
@@ -1693,7 +1693,7 @@ public struct DirectoryService: AWSService {
     /// Disables single-sign on for a directory.
     @Sendable
     @inlinable
-    public func disableSso(_ input: DisableSsoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableSsoResult {
+    public func disableSso(_ input: DisableSsoRequest, logger: Logger = .current) async throws -> DisableSsoResult {
         try await self.client.execute(
             operation: "DisableSso", 
             path: "/", 
@@ -1715,7 +1715,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         password: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableSsoResult {
         let input = DisableSsoRequest(
             directoryId: directoryId, 
@@ -1728,7 +1728,7 @@ public struct DirectoryService: AWSService {
     /// Enables certificate authority (CA) enrollment policy for the specified directory. This allows domain-joined clients to automatically request and receive certificates from the specified Amazon Web Services Private Certificate Authority.  Before enabling CA enrollment, ensure that the PCA connector is properly configured and accessible from the directory. The connector must be in an active state and have the necessary permissions.
     @Sendable
     @inlinable
-    public func enableCAEnrollmentPolicy(_ input: EnableCAEnrollmentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableCAEnrollmentPolicyResult {
+    public func enableCAEnrollmentPolicy(_ input: EnableCAEnrollmentPolicyRequest, logger: Logger = .current) async throws -> EnableCAEnrollmentPolicyResult {
         try await self.client.execute(
             operation: "EnableCAEnrollmentPolicy", 
             path: "/", 
@@ -1748,7 +1748,7 @@ public struct DirectoryService: AWSService {
     public func enableCAEnrollmentPolicy(
         directoryId: String,
         pcaConnectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableCAEnrollmentPolicyResult {
         let input = EnableCAEnrollmentPolicyRequest(
             directoryId: directoryId, 
@@ -1760,7 +1760,7 @@ public struct DirectoryService: AWSService {
     /// Enables alternative client authentication methods for the specified directory.
     @Sendable
     @inlinable
-    public func enableClientAuthentication(_ input: EnableClientAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableClientAuthenticationResult {
+    public func enableClientAuthentication(_ input: EnableClientAuthenticationRequest, logger: Logger = .current) async throws -> EnableClientAuthenticationResult {
         try await self.client.execute(
             operation: "EnableClientAuthentication", 
             path: "/", 
@@ -1780,7 +1780,7 @@ public struct DirectoryService: AWSService {
     public func enableClientAuthentication(
         directoryId: String,
         type: ClientAuthenticationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableClientAuthenticationResult {
         let input = EnableClientAuthenticationRequest(
             directoryId: directoryId, 
@@ -1792,7 +1792,7 @@ public struct DirectoryService: AWSService {
     /// Enables access to directory data via the Directory Service Data API for the specified directory. For more information, see Directory Service Data API Reference.
     @Sendable
     @inlinable
-    public func enableDirectoryDataAccess(_ input: EnableDirectoryDataAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableDirectoryDataAccessResult {
+    public func enableDirectoryDataAccess(_ input: EnableDirectoryDataAccessRequest, logger: Logger = .current) async throws -> EnableDirectoryDataAccessResult {
         try await self.client.execute(
             operation: "EnableDirectoryDataAccess", 
             path: "/", 
@@ -1810,7 +1810,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func enableDirectoryDataAccess(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableDirectoryDataAccessResult {
         let input = EnableDirectoryDataAccessRequest(
             directoryId: directoryId
@@ -1821,7 +1821,7 @@ public struct DirectoryService: AWSService {
     /// Activates the switch for the specific directory to always use LDAP secure calls.
     @Sendable
     @inlinable
-    public func enableLDAPS(_ input: EnableLDAPSRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableLDAPSResult {
+    public func enableLDAPS(_ input: EnableLDAPSRequest, logger: Logger = .current) async throws -> EnableLDAPSResult {
         try await self.client.execute(
             operation: "EnableLDAPS", 
             path: "/", 
@@ -1841,7 +1841,7 @@ public struct DirectoryService: AWSService {
     public func enableLDAPS(
         directoryId: String,
         type: LDAPSType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableLDAPSResult {
         let input = EnableLDAPSRequest(
             directoryId: directoryId, 
@@ -1853,7 +1853,7 @@ public struct DirectoryService: AWSService {
     /// Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory.
     @Sendable
     @inlinable
-    public func enableRadius(_ input: EnableRadiusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableRadiusResult {
+    public func enableRadius(_ input: EnableRadiusRequest, logger: Logger = .current) async throws -> EnableRadiusResult {
         try await self.client.execute(
             operation: "EnableRadius", 
             path: "/", 
@@ -1873,7 +1873,7 @@ public struct DirectoryService: AWSService {
     public func enableRadius(
         directoryId: String,
         radiusSettings: RadiusSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableRadiusResult {
         let input = EnableRadiusRequest(
             directoryId: directoryId, 
@@ -1885,7 +1885,7 @@ public struct DirectoryService: AWSService {
     /// Enables single sign-on for a directory. Single sign-on allows users in your directory to access certain Amazon Web Services services from a computer joined to the directory without having to enter their credentials separately.
     @Sendable
     @inlinable
-    public func enableSso(_ input: EnableSsoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableSsoResult {
+    public func enableSso(_ input: EnableSsoRequest, logger: Logger = .current) async throws -> EnableSsoResult {
         try await self.client.execute(
             operation: "EnableSso", 
             path: "/", 
@@ -1907,7 +1907,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         password: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableSsoResult {
         let input = EnableSsoRequest(
             directoryId: directoryId, 
@@ -1920,7 +1920,7 @@ public struct DirectoryService: AWSService {
     /// Obtains directory limit information for the current Region.
     @Sendable
     @inlinable
-    public func getDirectoryLimits(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDirectoryLimitsResult {
+    public func getDirectoryLimits(logger: Logger = .current) async throws -> GetDirectoryLimitsResult {
         try await self.client.execute(
             operation: "GetDirectoryLimits", 
             path: "/", 
@@ -1933,7 +1933,7 @@ public struct DirectoryService: AWSService {
     /// Obtains the manual snapshot limits for a directory.
     @Sendable
     @inlinable
-    public func getSnapshotLimits(_ input: GetSnapshotLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSnapshotLimitsResult {
+    public func getSnapshotLimits(_ input: GetSnapshotLimitsRequest, logger: Logger = .current) async throws -> GetSnapshotLimitsResult {
         try await self.client.execute(
             operation: "GetSnapshotLimits", 
             path: "/", 
@@ -1951,7 +1951,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func getSnapshotLimits(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSnapshotLimitsResult {
         let input = GetSnapshotLimitsRequest(
             directoryId: directoryId
@@ -1962,7 +1962,7 @@ public struct DirectoryService: AWSService {
     /// Retrieves a list of directory assessments for the specified directory or all assessments in your account. Use this operation to monitor assessment status and manage multiple assessments.
     @Sendable
     @inlinable
-    public func listADAssessments(_ input: ListADAssessmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListADAssessmentsResult {
+    public func listADAssessments(_ input: ListADAssessmentsRequest, logger: Logger = .current) async throws -> ListADAssessmentsResult {
         try await self.client.execute(
             operation: "ListADAssessments", 
             path: "/", 
@@ -1984,7 +1984,7 @@ public struct DirectoryService: AWSService {
         directoryId: String? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListADAssessmentsResult {
         let input = ListADAssessmentsRequest(
             directoryId: directoryId, 
@@ -1997,7 +1997,7 @@ public struct DirectoryService: AWSService {
     /// For the specified directory, lists all the certificates registered for a secure LDAP or client certificate authentication.
     @Sendable
     @inlinable
-    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificatesResult {
+    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = .current) async throws -> ListCertificatesResult {
         try await self.client.execute(
             operation: "ListCertificates", 
             path: "/", 
@@ -2019,7 +2019,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificatesResult {
         let input = ListCertificatesRequest(
             directoryId: directoryId, 
@@ -2032,7 +2032,7 @@ public struct DirectoryService: AWSService {
     /// Lists the address blocks that you have added to a directory.
     @Sendable
     @inlinable
-    public func listIpRoutes(_ input: ListIpRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIpRoutesResult {
+    public func listIpRoutes(_ input: ListIpRoutesRequest, logger: Logger = .current) async throws -> ListIpRoutesResult {
         try await self.client.execute(
             operation: "ListIpRoutes", 
             path: "/", 
@@ -2054,7 +2054,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIpRoutesResult {
         let input = ListIpRoutesRequest(
             directoryId: directoryId, 
@@ -2067,7 +2067,7 @@ public struct DirectoryService: AWSService {
     /// Lists the active log subscriptions for the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listLogSubscriptions(_ input: ListLogSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogSubscriptionsResult {
+    public func listLogSubscriptions(_ input: ListLogSubscriptionsRequest, logger: Logger = .current) async throws -> ListLogSubscriptionsResult {
         try await self.client.execute(
             operation: "ListLogSubscriptions", 
             path: "/", 
@@ -2089,7 +2089,7 @@ public struct DirectoryService: AWSService {
         directoryId: String? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogSubscriptionsResult {
         let input = ListLogSubscriptionsRequest(
             directoryId: directoryId, 
@@ -2102,7 +2102,7 @@ public struct DirectoryService: AWSService {
     /// Lists all schema extensions applied to a Microsoft AD Directory.
     @Sendable
     @inlinable
-    public func listSchemaExtensions(_ input: ListSchemaExtensionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemaExtensionsResult {
+    public func listSchemaExtensions(_ input: ListSchemaExtensionsRequest, logger: Logger = .current) async throws -> ListSchemaExtensionsResult {
         try await self.client.execute(
             operation: "ListSchemaExtensions", 
             path: "/", 
@@ -2124,7 +2124,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemaExtensionsResult {
         let input = ListSchemaExtensionsRequest(
             directoryId: directoryId, 
@@ -2137,7 +2137,7 @@ public struct DirectoryService: AWSService {
     /// Lists all tags on a directory.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2159,7 +2159,7 @@ public struct DirectoryService: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             limit: limit, 
@@ -2172,7 +2172,7 @@ public struct DirectoryService: AWSService {
     /// Registers a certificate for a secure LDAP or client certificate authentication.
     @Sendable
     @inlinable
-    public func registerCertificate(_ input: RegisterCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterCertificateResult {
+    public func registerCertificate(_ input: RegisterCertificateRequest, logger: Logger = .current) async throws -> RegisterCertificateResult {
         try await self.client.execute(
             operation: "RegisterCertificate", 
             path: "/", 
@@ -2196,7 +2196,7 @@ public struct DirectoryService: AWSService {
         clientCertAuthSettings: ClientCertAuthSettings? = nil,
         directoryId: String,
         type: CertificateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterCertificateResult {
         let input = RegisterCertificateRequest(
             certificateData: certificateData, 
@@ -2210,7 +2210,7 @@ public struct DirectoryService: AWSService {
     /// Associates a directory with an Amazon SNS topic. This establishes the directory as a publisher to the specified Amazon SNS topic. You can then receive email or text (SMS) messages when the status of your directory changes. You get notified if your directory goes from an Active status to an Impaired or Inoperable status. You also receive a notification when the directory returns to an Active status.
     @Sendable
     @inlinable
-    public func registerEventTopic(_ input: RegisterEventTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterEventTopicResult {
+    public func registerEventTopic(_ input: RegisterEventTopicRequest, logger: Logger = .current) async throws -> RegisterEventTopicResult {
         try await self.client.execute(
             operation: "RegisterEventTopic", 
             path: "/", 
@@ -2230,7 +2230,7 @@ public struct DirectoryService: AWSService {
     public func registerEventTopic(
         directoryId: String,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterEventTopicResult {
         let input = RegisterEventTopicRequest(
             directoryId: directoryId, 
@@ -2242,7 +2242,7 @@ public struct DirectoryService: AWSService {
     /// Rejects a directory sharing request that was sent from the directory owner account.
     @Sendable
     @inlinable
-    public func rejectSharedDirectory(_ input: RejectSharedDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectSharedDirectoryResult {
+    public func rejectSharedDirectory(_ input: RejectSharedDirectoryRequest, logger: Logger = .current) async throws -> RejectSharedDirectoryResult {
         try await self.client.execute(
             operation: "RejectSharedDirectory", 
             path: "/", 
@@ -2260,7 +2260,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func rejectSharedDirectory(
         sharedDirectoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectSharedDirectoryResult {
         let input = RejectSharedDirectoryRequest(
             sharedDirectoryId: sharedDirectoryId
@@ -2271,7 +2271,7 @@ public struct DirectoryService: AWSService {
     /// Removes IP address blocks from a directory.
     @Sendable
     @inlinable
-    public func removeIpRoutes(_ input: RemoveIpRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveIpRoutesResult {
+    public func removeIpRoutes(_ input: RemoveIpRoutesRequest, logger: Logger = .current) async throws -> RemoveIpRoutesResult {
         try await self.client.execute(
             operation: "RemoveIpRoutes", 
             path: "/", 
@@ -2293,7 +2293,7 @@ public struct DirectoryService: AWSService {
         cidrIps: [String]? = nil,
         cidrIpv6s: [String]? = nil,
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveIpRoutesResult {
         let input = RemoveIpRoutesRequest(
             cidrIps: cidrIps, 
@@ -2306,7 +2306,7 @@ public struct DirectoryService: AWSService {
     /// Stops all replication and removes the domain controllers from the specified Region. You cannot remove the primary Region with this operation. Instead, use the DeleteDirectory API.
     @Sendable
     @inlinable
-    public func removeRegion(_ input: RemoveRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveRegionResult {
+    public func removeRegion(_ input: RemoveRegionRequest, logger: Logger = .current) async throws -> RemoveRegionResult {
         try await self.client.execute(
             operation: "RemoveRegion", 
             path: "/", 
@@ -2324,7 +2324,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func removeRegion(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveRegionResult {
         let input = RemoveRegionRequest(
             directoryId: directoryId
@@ -2335,7 +2335,7 @@ public struct DirectoryService: AWSService {
     /// Removes tags from a directory.
     @Sendable
     @inlinable
-    public func removeTagsFromResource(_ input: RemoveTagsFromResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsFromResourceResult {
+    public func removeTagsFromResource(_ input: RemoveTagsFromResourceRequest, logger: Logger = .current) async throws -> RemoveTagsFromResourceResult {
         try await self.client.execute(
             operation: "RemoveTagsFromResource", 
             path: "/", 
@@ -2355,7 +2355,7 @@ public struct DirectoryService: AWSService {
     public func removeTagsFromResource(
         resourceId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsFromResourceResult {
         let input = RemoveTagsFromResourceRequest(
             resourceId: resourceId, 
@@ -2367,7 +2367,7 @@ public struct DirectoryService: AWSService {
     /// Resets the password for any user in your Managed Microsoft AD or Simple AD directory. Disabled users will become enabled and can be authenticated following the API call. You can reset the password for any user in your directory with the following exceptions:   For Simple AD, you cannot reset the password for any user that is a member of either the Domain Admins or Enterprise Admins group except for the administrator user.   For Managed Microsoft AD, you can only reset the password for a user that is in an OU based off of the NetBIOS name that you typed when you created your directory. For example, you cannot reset the password for a user in the Amazon Web Services Reserved OU. For more information about the OU structure for an Managed Microsoft AD directory, see What Gets Created in the Directory Service Administration Guide.
     @Sendable
     @inlinable
-    public func resetUserPassword(_ input: ResetUserPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetUserPasswordResult {
+    public func resetUserPassword(_ input: ResetUserPasswordRequest, logger: Logger = .current) async throws -> ResetUserPasswordResult {
         try await self.client.execute(
             operation: "ResetUserPassword", 
             path: "/", 
@@ -2389,7 +2389,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         newPassword: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetUserPasswordResult {
         let input = ResetUserPasswordRequest(
             directoryId: directoryId, 
@@ -2402,7 +2402,7 @@ public struct DirectoryService: AWSService {
     /// Restores a directory using an existing directory snapshot. When you restore a directory from a snapshot, any changes made to the directory after the snapshot date are overwritten. This action returns as soon as the restore operation is initiated. You can monitor the progress of the restore operation by calling the DescribeDirectories operation with the directory identifier. When the DirectoryDescription.Stage value changes to Active, the restore operation is complete.
     @Sendable
     @inlinable
-    public func restoreFromSnapshot(_ input: RestoreFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreFromSnapshotResult {
+    public func restoreFromSnapshot(_ input: RestoreFromSnapshotRequest, logger: Logger = .current) async throws -> RestoreFromSnapshotResult {
         try await self.client.execute(
             operation: "RestoreFromSnapshot", 
             path: "/", 
@@ -2420,7 +2420,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func restoreFromSnapshot(
         snapshotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreFromSnapshotResult {
         let input = RestoreFromSnapshotRequest(
             snapshotId: snapshotId
@@ -2431,7 +2431,7 @@ public struct DirectoryService: AWSService {
     /// Shares a specified directory (DirectoryId) in your Amazon Web Services account (directory owner) with another Amazon Web Services account (directory consumer). With this operation you can use your directory from any Amazon Web Services account and from any Amazon VPC within an Amazon Web Services Region. When you share your Managed Microsoft AD directory, Directory Service creates a shared directory in the directory consumer account. This shared directory contains the metadata to provide access to the directory within the directory owner account. The shared directory is visible in all VPCs in the directory consumer account. The ShareMethod parameter determines whether the specified directory can be shared between Amazon Web Services accounts inside the same Amazon Web Services organization (ORGANIZATIONS). It also determines whether you can share the directory with any other Amazon Web Services account either inside or outside of the organization (HANDSHAKE). The ShareNotes parameter is only used when HANDSHAKE is called, which sends a directory sharing request to the directory consumer.
     @Sendable
     @inlinable
-    public func shareDirectory(_ input: ShareDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ShareDirectoryResult {
+    public func shareDirectory(_ input: ShareDirectoryRequest, logger: Logger = .current) async throws -> ShareDirectoryResult {
         try await self.client.execute(
             operation: "ShareDirectory", 
             path: "/", 
@@ -2455,7 +2455,7 @@ public struct DirectoryService: AWSService {
         shareMethod: ShareMethod,
         shareNotes: String? = nil,
         shareTarget: ShareTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ShareDirectoryResult {
         let input = ShareDirectoryRequest(
             directoryId: directoryId, 
@@ -2469,7 +2469,7 @@ public struct DirectoryService: AWSService {
     /// Initiates a directory assessment to validate your self-managed AD environment for hybrid domain join. The assessment checks compatibility and connectivity of the self-managed AD environment. A directory assessment is automatically created when you create a hybrid directory. There are two types of assessments: CUSTOMER and SYSTEM. Your Amazon Web Services account has a limit of 100 CUSTOMER directory assessments. The assessment process typically takes 30 minutes or more to complete. The assessment process is asynchronous and you can monitor it with DescribeADAssessment. The InstanceIds must have a one-to-one correspondence with CustomerDnsIps, meaning that if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for instance i-10243420 is 10.24.34.200, then the input arrays must maintain the same order relationship, either [10.24.34.100, 10.24.34.200] paired with [i-10243410, i-10243420] or [10.24.34.200, 10.24.34.100] paired with [i-10243420, i-10243410]. Note: You must provide exactly one DirectoryId or AssessmentConfiguration.
     @Sendable
     @inlinable
-    public func startADAssessment(_ input: StartADAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartADAssessmentResult {
+    public func startADAssessment(_ input: StartADAssessmentRequest, logger: Logger = .current) async throws -> StartADAssessmentResult {
         try await self.client.execute(
             operation: "StartADAssessment", 
             path: "/", 
@@ -2489,7 +2489,7 @@ public struct DirectoryService: AWSService {
     public func startADAssessment(
         assessmentConfiguration: AssessmentConfiguration? = nil,
         directoryId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartADAssessmentResult {
         let input = StartADAssessmentRequest(
             assessmentConfiguration: assessmentConfiguration, 
@@ -2501,7 +2501,7 @@ public struct DirectoryService: AWSService {
     /// Applies a schema extension to a Microsoft AD directory.
     @Sendable
     @inlinable
-    public func startSchemaExtension(_ input: StartSchemaExtensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSchemaExtensionResult {
+    public func startSchemaExtension(_ input: StartSchemaExtensionRequest, logger: Logger = .current) async throws -> StartSchemaExtensionResult {
         try await self.client.execute(
             operation: "StartSchemaExtension", 
             path: "/", 
@@ -2525,7 +2525,7 @@ public struct DirectoryService: AWSService {
         description: String,
         directoryId: String,
         ldifContent: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSchemaExtensionResult {
         let input = StartSchemaExtensionRequest(
             createSnapshotBeforeSchemaExtension: createSnapshotBeforeSchemaExtension, 
@@ -2539,7 +2539,7 @@ public struct DirectoryService: AWSService {
     /// Stops the directory sharing between the directory owner and consumer accounts.
     @Sendable
     @inlinable
-    public func unshareDirectory(_ input: UnshareDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnshareDirectoryResult {
+    public func unshareDirectory(_ input: UnshareDirectoryRequest, logger: Logger = .current) async throws -> UnshareDirectoryResult {
         try await self.client.execute(
             operation: "UnshareDirectory", 
             path: "/", 
@@ -2559,7 +2559,7 @@ public struct DirectoryService: AWSService {
     public func unshareDirectory(
         directoryId: String,
         unshareTarget: UnshareTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnshareDirectoryResult {
         let input = UnshareDirectoryRequest(
             directoryId: directoryId, 
@@ -2571,7 +2571,7 @@ public struct DirectoryService: AWSService {
     /// Updates a conditional forwarder that has been set up for your Amazon Web Services directory.
     @Sendable
     @inlinable
-    public func updateConditionalForwarder(_ input: UpdateConditionalForwarderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConditionalForwarderResult {
+    public func updateConditionalForwarder(_ input: UpdateConditionalForwarderRequest, logger: Logger = .current) async throws -> UpdateConditionalForwarderResult {
         try await self.client.execute(
             operation: "UpdateConditionalForwarder", 
             path: "/", 
@@ -2595,7 +2595,7 @@ public struct DirectoryService: AWSService {
         dnsIpAddrs: [String]? = nil,
         dnsIpv6Addrs: [String]? = nil,
         remoteDomainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConditionalForwarderResult {
         let input = UpdateConditionalForwarderRequest(
             directoryId: directoryId, 
@@ -2609,7 +2609,7 @@ public struct DirectoryService: AWSService {
     /// Updates directory configuration for the specified update type.
     @Sendable
     @inlinable
-    public func updateDirectorySetup(_ input: UpdateDirectorySetupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDirectorySetupResult {
+    public func updateDirectorySetup(_ input: UpdateDirectorySetupRequest, logger: Logger = .current) async throws -> UpdateDirectorySetupResult {
         try await self.client.execute(
             operation: "UpdateDirectorySetup", 
             path: "/", 
@@ -2637,7 +2637,7 @@ public struct DirectoryService: AWSService {
         networkUpdateSettings: NetworkUpdateSettings? = nil,
         osUpdateSettings: OSUpdateSettings? = nil,
         updateType: UpdateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDirectorySetupResult {
         let input = UpdateDirectorySetupRequest(
             createSnapshotBeforeUpdate: createSnapshotBeforeUpdate, 
@@ -2653,7 +2653,7 @@ public struct DirectoryService: AWSService {
     /// Updates the configuration of an existing hybrid directory. You can recover hybrid directory administrator account or modify self-managed instance settings. Updates are applied asynchronously. Use DescribeHybridADUpdate to monitor the progress of configuration changes. The InstanceIds must have a one-to-one correspondence with CustomerDnsIps, meaning that if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for instance i-10243420 is 10.24.34.200, then the input arrays must maintain the same order relationship, either [10.24.34.100, 10.24.34.200] paired with [i-10243410, i-10243420] or [10.24.34.200, 10.24.34.100] paired with [i-10243420, i-10243410].  You must provide at least one update to UpdateHybridADRequest$HybridAdministratorAccountUpdate or UpdateHybridADRequest$SelfManagedInstancesSettings.
     @Sendable
     @inlinable
-    public func updateHybridAD(_ input: UpdateHybridADRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHybridADResult {
+    public func updateHybridAD(_ input: UpdateHybridADRequest, logger: Logger = .current) async throws -> UpdateHybridADResult {
         try await self.client.execute(
             operation: "UpdateHybridAD", 
             path: "/", 
@@ -2675,7 +2675,7 @@ public struct DirectoryService: AWSService {
         directoryId: String,
         hybridAdministratorAccountUpdate: HybridAdministratorAccountUpdate? = nil,
         selfManagedInstancesSettings: HybridCustomerInstancesSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHybridADResult {
         let input = UpdateHybridADRequest(
             directoryId: directoryId, 
@@ -2688,7 +2688,7 @@ public struct DirectoryService: AWSService {
     /// Adds or removes domain controllers to or from the directory. Based on the difference between current value and new value (provided through this API call), domain controllers will be added or removed. It may take up to 45 minutes for any new domain controllers to become fully active once the requested number of domain controllers is updated. During this time, you cannot make another update request.
     @Sendable
     @inlinable
-    public func updateNumberOfDomainControllers(_ input: UpdateNumberOfDomainControllersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNumberOfDomainControllersResult {
+    public func updateNumberOfDomainControllers(_ input: UpdateNumberOfDomainControllersRequest, logger: Logger = .current) async throws -> UpdateNumberOfDomainControllersResult {
         try await self.client.execute(
             operation: "UpdateNumberOfDomainControllers", 
             path: "/", 
@@ -2708,7 +2708,7 @@ public struct DirectoryService: AWSService {
     public func updateNumberOfDomainControllers(
         desiredNumber: Int,
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNumberOfDomainControllersResult {
         let input = UpdateNumberOfDomainControllersRequest(
             desiredNumber: desiredNumber, 
@@ -2720,7 +2720,7 @@ public struct DirectoryService: AWSService {
     /// Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD Connector or Microsoft AD directory.
     @Sendable
     @inlinable
-    public func updateRadius(_ input: UpdateRadiusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRadiusResult {
+    public func updateRadius(_ input: UpdateRadiusRequest, logger: Logger = .current) async throws -> UpdateRadiusResult {
         try await self.client.execute(
             operation: "UpdateRadius", 
             path: "/", 
@@ -2740,7 +2740,7 @@ public struct DirectoryService: AWSService {
     public func updateRadius(
         directoryId: String,
         radiusSettings: RadiusSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRadiusResult {
         let input = UpdateRadiusRequest(
             directoryId: directoryId, 
@@ -2752,7 +2752,7 @@ public struct DirectoryService: AWSService {
     /// Updates the configurable settings for the specified directory.
     @Sendable
     @inlinable
-    public func updateSettings(_ input: UpdateSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSettingsResult {
+    public func updateSettings(_ input: UpdateSettingsRequest, logger: Logger = .current) async throws -> UpdateSettingsResult {
         try await self.client.execute(
             operation: "UpdateSettings", 
             path: "/", 
@@ -2772,7 +2772,7 @@ public struct DirectoryService: AWSService {
     public func updateSettings(
         directoryId: String,
         settings: [Setting],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSettingsResult {
         let input = UpdateSettingsRequest(
             directoryId: directoryId, 
@@ -2784,7 +2784,7 @@ public struct DirectoryService: AWSService {
     /// Updates the trust that has been set up between your Managed Microsoft AD directory and an self-managed Active Directory.
     @Sendable
     @inlinable
-    public func updateTrust(_ input: UpdateTrustRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrustResult {
+    public func updateTrust(_ input: UpdateTrustRequest, logger: Logger = .current) async throws -> UpdateTrustResult {
         try await self.client.execute(
             operation: "UpdateTrust", 
             path: "/", 
@@ -2804,7 +2804,7 @@ public struct DirectoryService: AWSService {
     public func updateTrust(
         selectiveAuth: SelectiveAuth? = nil,
         trustId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrustResult {
         let input = UpdateTrustRequest(
             selectiveAuth: selectiveAuth, 
@@ -2816,7 +2816,7 @@ public struct DirectoryService: AWSService {
     /// Directory Service for Microsoft Active Directory allows you to configure and verify trust relationships. This action verifies a trust relationship between your Managed Microsoft AD directory and an external domain.
     @Sendable
     @inlinable
-    public func verifyTrust(_ input: VerifyTrustRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyTrustResult {
+    public func verifyTrust(_ input: VerifyTrustRequest, logger: Logger = .current) async throws -> VerifyTrustResult {
         try await self.client.execute(
             operation: "VerifyTrust", 
             path: "/", 
@@ -2834,7 +2834,7 @@ public struct DirectoryService: AWSService {
     @inlinable
     public func verifyTrust(
         trustId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyTrustResult {
         let input = VerifyTrustRequest(
             trustId: trustId
@@ -2864,7 +2864,7 @@ extension DirectoryService {
     @inlinable
     public func describeClientAuthenticationSettingsPaginator(
         _ input: DescribeClientAuthenticationSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClientAuthenticationSettingsRequest, DescribeClientAuthenticationSettingsResult> {
         return .init(
             input: input,
@@ -2886,7 +2886,7 @@ extension DirectoryService {
         directoryId: String,
         limit: Int? = nil,
         type: ClientAuthenticationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClientAuthenticationSettingsRequest, DescribeClientAuthenticationSettingsResult> {
         let input = DescribeClientAuthenticationSettingsRequest(
             directoryId: directoryId, 
@@ -2904,7 +2904,7 @@ extension DirectoryService {
     @inlinable
     public func describeDirectoriesPaginator(
         _ input: DescribeDirectoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDirectoriesRequest, DescribeDirectoriesResult> {
         return .init(
             input: input,
@@ -2924,7 +2924,7 @@ extension DirectoryService {
     public func describeDirectoriesPaginator(
         directoryIds: [String]? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDirectoriesRequest, DescribeDirectoriesResult> {
         let input = DescribeDirectoriesRequest(
             directoryIds: directoryIds, 
@@ -2941,7 +2941,7 @@ extension DirectoryService {
     @inlinable
     public func describeDomainControllersPaginator(
         _ input: DescribeDomainControllersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDomainControllersRequest, DescribeDomainControllersResult> {
         return .init(
             input: input,
@@ -2963,7 +2963,7 @@ extension DirectoryService {
         directoryId: String,
         domainControllerIds: [String]? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDomainControllersRequest, DescribeDomainControllersResult> {
         let input = DescribeDomainControllersRequest(
             directoryId: directoryId, 
@@ -2981,7 +2981,7 @@ extension DirectoryService {
     @inlinable
     public func describeLDAPSSettingsPaginator(
         _ input: DescribeLDAPSSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeLDAPSSettingsRequest, DescribeLDAPSSettingsResult> {
         return .init(
             input: input,
@@ -3003,7 +3003,7 @@ extension DirectoryService {
         directoryId: String,
         limit: Int? = nil,
         type: LDAPSType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeLDAPSSettingsRequest, DescribeLDAPSSettingsResult> {
         let input = DescribeLDAPSSettingsRequest(
             directoryId: directoryId, 
@@ -3021,7 +3021,7 @@ extension DirectoryService {
     @inlinable
     public func describeRegionsPaginator(
         _ input: DescribeRegionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRegionsRequest, DescribeRegionsResult> {
         return .init(
             input: input,
@@ -3041,7 +3041,7 @@ extension DirectoryService {
     public func describeRegionsPaginator(
         directoryId: String,
         regionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRegionsRequest, DescribeRegionsResult> {
         let input = DescribeRegionsRequest(
             directoryId: directoryId, 
@@ -3058,7 +3058,7 @@ extension DirectoryService {
     @inlinable
     public func describeSharedDirectoriesPaginator(
         _ input: DescribeSharedDirectoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSharedDirectoriesRequest, DescribeSharedDirectoriesResult> {
         return .init(
             input: input,
@@ -3080,7 +3080,7 @@ extension DirectoryService {
         limit: Int? = nil,
         ownerDirectoryId: String,
         sharedDirectoryIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSharedDirectoriesRequest, DescribeSharedDirectoriesResult> {
         let input = DescribeSharedDirectoriesRequest(
             limit: limit, 
@@ -3098,7 +3098,7 @@ extension DirectoryService {
     @inlinable
     public func describeSnapshotsPaginator(
         _ input: DescribeSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsRequest, DescribeSnapshotsResult> {
         return .init(
             input: input,
@@ -3120,7 +3120,7 @@ extension DirectoryService {
         directoryId: String? = nil,
         limit: Int? = nil,
         snapshotIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsRequest, DescribeSnapshotsResult> {
         let input = DescribeSnapshotsRequest(
             directoryId: directoryId, 
@@ -3138,7 +3138,7 @@ extension DirectoryService {
     @inlinable
     public func describeTrustsPaginator(
         _ input: DescribeTrustsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTrustsRequest, DescribeTrustsResult> {
         return .init(
             input: input,
@@ -3160,7 +3160,7 @@ extension DirectoryService {
         directoryId: String? = nil,
         limit: Int? = nil,
         trustIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTrustsRequest, DescribeTrustsResult> {
         let input = DescribeTrustsRequest(
             directoryId: directoryId, 
@@ -3178,7 +3178,7 @@ extension DirectoryService {
     @inlinable
     public func describeUpdateDirectoryPaginator(
         _ input: DescribeUpdateDirectoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUpdateDirectoryRequest, DescribeUpdateDirectoryResult> {
         return .init(
             input: input,
@@ -3200,7 +3200,7 @@ extension DirectoryService {
         directoryId: String,
         regionName: String? = nil,
         updateType: UpdateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUpdateDirectoryRequest, DescribeUpdateDirectoryResult> {
         let input = DescribeUpdateDirectoryRequest(
             directoryId: directoryId, 
@@ -3218,7 +3218,7 @@ extension DirectoryService {
     @inlinable
     public func listADAssessmentsPaginator(
         _ input: ListADAssessmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListADAssessmentsRequest, ListADAssessmentsResult> {
         return .init(
             input: input,
@@ -3238,7 +3238,7 @@ extension DirectoryService {
     public func listADAssessmentsPaginator(
         directoryId: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListADAssessmentsRequest, ListADAssessmentsResult> {
         let input = ListADAssessmentsRequest(
             directoryId: directoryId, 
@@ -3255,7 +3255,7 @@ extension DirectoryService {
     @inlinable
     public func listCertificatesPaginator(
         _ input: ListCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResult> {
         return .init(
             input: input,
@@ -3275,7 +3275,7 @@ extension DirectoryService {
     public func listCertificatesPaginator(
         directoryId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResult> {
         let input = ListCertificatesRequest(
             directoryId: directoryId, 
@@ -3292,7 +3292,7 @@ extension DirectoryService {
     @inlinable
     public func listIpRoutesPaginator(
         _ input: ListIpRoutesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIpRoutesRequest, ListIpRoutesResult> {
         return .init(
             input: input,
@@ -3312,7 +3312,7 @@ extension DirectoryService {
     public func listIpRoutesPaginator(
         directoryId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIpRoutesRequest, ListIpRoutesResult> {
         let input = ListIpRoutesRequest(
             directoryId: directoryId, 
@@ -3329,7 +3329,7 @@ extension DirectoryService {
     @inlinable
     public func listLogSubscriptionsPaginator(
         _ input: ListLogSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLogSubscriptionsRequest, ListLogSubscriptionsResult> {
         return .init(
             input: input,
@@ -3349,7 +3349,7 @@ extension DirectoryService {
     public func listLogSubscriptionsPaginator(
         directoryId: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLogSubscriptionsRequest, ListLogSubscriptionsResult> {
         let input = ListLogSubscriptionsRequest(
             directoryId: directoryId, 
@@ -3366,7 +3366,7 @@ extension DirectoryService {
     @inlinable
     public func listSchemaExtensionsPaginator(
         _ input: ListSchemaExtensionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemaExtensionsRequest, ListSchemaExtensionsResult> {
         return .init(
             input: input,
@@ -3386,7 +3386,7 @@ extension DirectoryService {
     public func listSchemaExtensionsPaginator(
         directoryId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemaExtensionsRequest, ListSchemaExtensionsResult> {
         let input = ListSchemaExtensionsRequest(
             directoryId: directoryId, 
@@ -3403,7 +3403,7 @@ extension DirectoryService {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResult> {
         return .init(
             input: input,
@@ -3423,7 +3423,7 @@ extension DirectoryService {
     public func listTagsForResourcePaginator(
         limit: Int? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResult> {
         let input = ListTagsForResourceRequest(
             limit: limit, 
@@ -3618,7 +3618,7 @@ extension DirectoryService {
     public func waitUntilHybridADUpdated(
         _ input: DescribeHybridADUpdateRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeHybridADUpdateRequest, _>(
             acceptors: [
@@ -3642,7 +3642,7 @@ extension DirectoryService {
         directoryId: String,
         nextToken: String? = nil,
         updateType: HybridUpdateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeHybridADUpdateRequest(
             directoryId: directoryId, 

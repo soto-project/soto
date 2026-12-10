@@ -131,7 +131,7 @@ public struct CloudWatch: AWSService {
     /// Associates an Amazon Web Services Key Management Service (Amazon Web Services KMS) customer managed key with the specified dataset. After this operation completes, all data published to the dataset is encrypted at rest using the specified KMS key. Callers must have kms:Decrypt permission on the key to read the encrypted data. Only the default dataset is supported. The default dataset is implicit for every account in every Region — you do not need to create it before calling this operation. You can call AssociateDatasetKmsKey on a dataset that is already associated with a KMS key to replace the existing key with a different one. The caller must have kms:Decrypt permission on both the current key and the new key.  If the currently associated key has been deleted, is scheduled for deletion, is pending import, is unavailable, or has been disabled, Amazon CloudWatch does not require kms:Decrypt permission on the current key and the rotation proceeds. If the key was only disabled, consider re-enabling it instead of rotating, because re-enabling allows Amazon CloudWatch to resume decrypting your existing metric data encrypted with that key.  The KMS key that you specify must meet all of the following requirements:   It must be a symmetric encryption KMS key (key spec SYMMETRIC_DEFAULT, key usage ENCRYPT_DECRYPT). Asymmetric keys, HMAC keys, and key material types other than SYMMETRIC_DEFAULT are not supported.   It must be enabled and not pending deletion.   Its key policy must grant the CloudWatch service principal (cloudwatch.amazonaws.com) these permissions: kms:DescribeKey, kms:GenerateDataKey, kms:Encrypt, kms:Decrypt, and kms:ReEncrypt*. Amazon CloudWatch requires these permissions to manage the data on your behalf.   The calling principal must have kms:Decrypt permission on the key.   It must be specified as a fully qualified key ARN. Key IDs, aliases, and alias ARNs are not accepted.   It must be in the same Amazon Web Services Region as the dataset.   Before completing the association, Amazon CloudWatch validates the key by performing a series of dry-run KMS operations. Service-principal checks run first to verify that the key policy grants the required access to Amazon CloudWatch. These checks include kms:DescribeKey, kms:GenerateDataKey, kms:Encrypt, kms:Decrypt, and kms:ReEncrypt*. After those succeed, a kms:Decrypt dry-run is run with the caller's credentials to verify that the calling principal can use the new key. When you are replacing an existing key, the caller's kms:Decrypt dry-run is also run on the current key. If any of these checks on the new key fails, the operation fails and the existing key association (if any) remains unchanged. Common failure causes include the new key being disabled, the key policy not granting the required permissions to Amazon CloudWatch, or the caller lacking kms:Decrypt permission on the new key. For more information about using customer managed keys with Amazon CloudWatch, see Encryption at rest with customer managed keys in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func associateDatasetKmsKey(_ input: AssociateDatasetKmsKeyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDatasetKmsKeyOutput {
+    public func associateDatasetKmsKey(_ input: AssociateDatasetKmsKeyInput, logger: Logger = .current) async throws -> AssociateDatasetKmsKeyOutput {
         try await self.client.execute(
             operation: "AssociateDatasetKmsKey", 
             path: "/", 
@@ -151,7 +151,7 @@ public struct CloudWatch: AWSService {
     public func associateDatasetKmsKey(
         datasetIdentifier: String? = nil,
         kmsKeyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDatasetKmsKeyOutput {
         let input = AssociateDatasetKmsKeyInput(
             datasetIdentifier: datasetIdentifier, 
@@ -163,7 +163,7 @@ public struct CloudWatch: AWSService {
     /// Creates a resource metrics configuration for an Amazon Web Services resource. After you create a configuration, Amazon CloudWatch collects detailed metrics for that resource. Each Amazon Web Services resource can have only one resource metrics configuration. If a configuration already exists for the specified resource ARN, this operation returns a ConflictException. To modify an existing configuration, use UpdateResourceMetricsConfiguration. If the Amazon Web Services resource that you specify in ResourceArn does not exist, this operation returns a ResourceNotFoundException. Verify that the resource ARN is correct and that the resource exists before you retry the request. To create a resource metrics configuration, you must have the cloudwatch:CreateResourceMetricsConfiguration permission. For information about scoping this permission to specific resources, see Condition keys for resource metrics configuration access in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func createResourceMetricsConfiguration(_ input: CreateResourceMetricsConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceMetricsConfigurationOutput {
+    public func createResourceMetricsConfiguration(_ input: CreateResourceMetricsConfigurationInput, logger: Logger = .current) async throws -> CreateResourceMetricsConfigurationOutput {
         try await self.client.execute(
             operation: "CreateResourceMetricsConfiguration", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct CloudWatch: AWSService {
     public func createResourceMetricsConfiguration(
         metricSelections: [ResourceMetricSelection]? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceMetricsConfigurationOutput {
         let input = CreateResourceMetricsConfigurationInput(
             metricSelections: metricSelections, 
@@ -195,7 +195,7 @@ public struct CloudWatch: AWSService {
     /// Deletes a specific alarm mute rule. When you delete a mute rule, any alarms that are currently being muted by that rule are immediately unmuted. If those alarms are in an ALARM state, their configured actions will trigger. This operation is idempotent. If you delete a mute rule that does not exist, the operation succeeds without returning an error.  Permissions  To delete a mute rule, you need the cloudwatch:DeleteAlarmMuteRule permission on the alarm mute rule resource.
     @Sendable
     @inlinable
-    public func deleteAlarmMuteRule(_ input: DeleteAlarmMuteRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlarmMuteRule(_ input: DeleteAlarmMuteRuleInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlarmMuteRule", 
             path: "/", 
@@ -213,7 +213,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func deleteAlarmMuteRule(
         alarmMuteRuleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAlarmMuteRuleInput(
             alarmMuteRuleName: alarmMuteRuleName
@@ -224,7 +224,7 @@ public struct CloudWatch: AWSService {
     /// Deletes the specified alarms. You can delete up to 100 alarms in one operation. However, this total can include no more than one composite alarm. For example, you could delete 99 metric alarms and one composite alarms with one operation, but you can't delete two composite alarms with one operation. Log alarms cannot be batch deleted. If you specify any incorrect alarm names, the alarms you specify with correct names are still deleted. Other syntax errors might result in no alarms being deleted. To confirm that alarms were deleted successfully, you can use the DescribeAlarms operation after using DeleteAlarms.  It is possible to create a loop or cycle of composite alarms, where composite alarm A depends on composite alarm B, and composite alarm B also depends on composite alarm A. In this scenario, you can't delete any composite alarm that is part of the cycle because there is always still a composite alarm that depends on that alarm that you want to delete. To get out of such a situation, you must break the cycle by changing the rule of one of the composite alarms in the cycle to remove a dependency that creates the cycle. The simplest change to make to break a cycle is to change the AlarmRule of one of the alarms to false.  Additionally, the evaluation of composite alarms stops if CloudWatch detects a cycle in the evaluation path.
     @Sendable
     @inlinable
-    public func deleteAlarms(_ input: DeleteAlarmsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlarms(_ input: DeleteAlarmsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlarms", 
             path: "/", 
@@ -242,7 +242,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func deleteAlarms(
         alarmNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAlarmsInput(
             alarmNames: alarmNames
@@ -253,7 +253,7 @@ public struct CloudWatch: AWSService {
     ///  Deletes the specified anomaly detection model from your account. For more information about how to delete an anomaly detection model, see Deleting an anomaly detection model in the CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func deleteAnomalyDetector(_ input: DeleteAnomalyDetectorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnomalyDetectorOutput {
+    public func deleteAnomalyDetector(_ input: DeleteAnomalyDetectorInput, logger: Logger = .current) async throws -> DeleteAnomalyDetectorOutput {
         try await self.client.execute(
             operation: "DeleteAnomalyDetector", 
             path: "/", 
@@ -275,7 +275,7 @@ public struct CloudWatch: AWSService {
         anomalyDetectorId: String? = nil,
         metricMathAnomalyDetector: MetricMathAnomalyDetector? = nil,
         singleMetricAnomalyDetector: SingleMetricAnomalyDetector? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnomalyDetectorOutput {
         let input = DeleteAnomalyDetectorInput(
             anomalyDetectorId: anomalyDetectorId, 
@@ -288,7 +288,7 @@ public struct CloudWatch: AWSService {
     /// Deletes all dashboards that you specify. You can specify up to 100 dashboards to delete. If there is an error during this call, the operation attempts to delete as many dashboards as possible.
     @Sendable
     @inlinable
-    public func deleteDashboards(_ input: DeleteDashboardsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDashboardsOutput {
+    public func deleteDashboards(_ input: DeleteDashboardsInput, logger: Logger = .current) async throws -> DeleteDashboardsOutput {
         try await self.client.execute(
             operation: "DeleteDashboards", 
             path: "/", 
@@ -306,7 +306,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func deleteDashboards(
         dashboardNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDashboardsOutput {
         let input = DeleteDashboardsInput(
             dashboardNames: dashboardNames
@@ -317,7 +317,7 @@ public struct CloudWatch: AWSService {
     /// Permanently deletes the specified Contributor Insights rules. If you create a rule, delete it, and then re-create it with the same name, historical data from the first time the rule was created might not be available.
     @Sendable
     @inlinable
-    public func deleteInsightRules(_ input: DeleteInsightRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInsightRulesOutput {
+    public func deleteInsightRules(_ input: DeleteInsightRulesInput, logger: Logger = .current) async throws -> DeleteInsightRulesOutput {
         try await self.client.execute(
             operation: "DeleteInsightRules", 
             path: "/", 
@@ -335,7 +335,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func deleteInsightRules(
         ruleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInsightRulesOutput {
         let input = DeleteInsightRulesInput(
             ruleNames: ruleNames
@@ -346,7 +346,7 @@ public struct CloudWatch: AWSService {
     /// Permanently deletes the metric stream that you specify.
     @Sendable
     @inlinable
-    public func deleteMetricStream(_ input: DeleteMetricStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMetricStreamOutput {
+    public func deleteMetricStream(_ input: DeleteMetricStreamInput, logger: Logger = .current) async throws -> DeleteMetricStreamOutput {
         try await self.client.execute(
             operation: "DeleteMetricStream", 
             path: "/", 
@@ -364,7 +364,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func deleteMetricStream(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMetricStreamOutput {
         let input = DeleteMetricStreamInput(
             name: name
@@ -375,7 +375,7 @@ public struct CloudWatch: AWSService {
     /// Deletes the resource metrics configuration for an Amazon Web Services resource. After you delete the configuration, Amazon CloudWatch stops collecting detailed metrics for the resource. Metric data that Amazon CloudWatch already collected for the resource is not deleted. This operation returns a ResourceNotFoundException if no resource metrics configuration exists for the specified resource ARN. Verify that the resource ARN is correct. To delete a resource metrics configuration, you must have the cloudwatch:DeleteResourceMetricsConfiguration permission. For information about scoping this permission to specific resources, see Condition keys for resource metrics configuration access in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func deleteResourceMetricsConfiguration(_ input: DeleteResourceMetricsConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceMetricsConfigurationOutput {
+    public func deleteResourceMetricsConfiguration(_ input: DeleteResourceMetricsConfigurationInput, logger: Logger = .current) async throws -> DeleteResourceMetricsConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteResourceMetricsConfiguration", 
             path: "/", 
@@ -393,7 +393,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func deleteResourceMetricsConfiguration(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceMetricsConfigurationOutput {
         let input = DeleteResourceMetricsConfigurationInput(
             resourceArn: resourceArn
@@ -404,7 +404,7 @@ public struct CloudWatch: AWSService {
     /// Returns the information of the current alarm contributors that are in ALARM state. This operation returns details about the individual time series that contribute to the alarm's state.
     @Sendable
     @inlinable
-    public func describeAlarmContributors(_ input: DescribeAlarmContributorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAlarmContributorsOutput {
+    public func describeAlarmContributors(_ input: DescribeAlarmContributorsInput, logger: Logger = .current) async throws -> DescribeAlarmContributorsOutput {
         try await self.client.execute(
             operation: "DescribeAlarmContributors", 
             path: "/", 
@@ -424,7 +424,7 @@ public struct CloudWatch: AWSService {
     public func describeAlarmContributors(
         alarmName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAlarmContributorsOutput {
         let input = DescribeAlarmContributorsInput(
             alarmName: alarmName, 
@@ -436,7 +436,7 @@ public struct CloudWatch: AWSService {
     /// Retrieves the history for the specified alarm. You can filter the results by date range or item type. If an alarm name is not specified, the histories for either all metric alarms or all composite alarms are returned. CloudWatch retains the history of an alarm even if you delete the alarm. To use this operation and return information about a composite alarm, you must be signed on with the cloudwatch:DescribeAlarmHistory permission that is scoped to *. You can't return information about composite alarms if your cloudwatch:DescribeAlarmHistory permission has a narrower scope.
     @Sendable
     @inlinable
-    public func describeAlarmHistory(_ input: DescribeAlarmHistoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAlarmHistoryOutput {
+    public func describeAlarmHistory(_ input: DescribeAlarmHistoryInput, logger: Logger = .current) async throws -> DescribeAlarmHistoryOutput {
         try await self.client.execute(
             operation: "DescribeAlarmHistory", 
             path: "/", 
@@ -470,7 +470,7 @@ public struct CloudWatch: AWSService {
         nextToken: String? = nil,
         scanBy: ScanBy? = nil,
         startDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAlarmHistoryOutput {
         let input = DescribeAlarmHistoryInput(
             alarmContributorId: alarmContributorId, 
@@ -489,7 +489,7 @@ public struct CloudWatch: AWSService {
     /// Retrieves the specified alarms. You can filter the results by specifying a prefix for the alarm name, the alarm state, or a prefix for any action. To use this operation and return information about composite alarms, you must be signed on with the cloudwatch:DescribeAlarms permission that is scoped to *. You can't return information about composite alarms if your cloudwatch:DescribeAlarms permission has a narrower scope.
     @Sendable
     @inlinable
-    public func describeAlarms(_ input: DescribeAlarmsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAlarmsOutput {
+    public func describeAlarms(_ input: DescribeAlarmsInput, logger: Logger = .current) async throws -> DescribeAlarmsOutput {
         try await self.client.execute(
             operation: "DescribeAlarms", 
             path: "/", 
@@ -523,7 +523,7 @@ public struct CloudWatch: AWSService {
         nextToken: String? = nil,
         parentsOfAlarmName: String? = nil,
         stateValue: StateValue? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAlarmsOutput {
         let input = DescribeAlarmsInput(
             actionPrefix: actionPrefix, 
@@ -542,7 +542,7 @@ public struct CloudWatch: AWSService {
     /// Retrieves the alarms for the specified metric. To filter the results, specify a statistic, period, or unit. This operation retrieves only standard alarms that are based on the specified metric. It does not return alarms based on math expressions that use the specified metric, or composite alarms that use the specified metric.
     @Sendable
     @inlinable
-    public func describeAlarmsForMetric(_ input: DescribeAlarmsForMetricInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAlarmsForMetricOutput {
+    public func describeAlarmsForMetric(_ input: DescribeAlarmsForMetricInput, logger: Logger = .current) async throws -> DescribeAlarmsForMetricOutput {
         try await self.client.execute(
             operation: "DescribeAlarmsForMetric", 
             path: "/", 
@@ -572,7 +572,7 @@ public struct CloudWatch: AWSService {
         period: Int? = nil,
         statistic: Statistic? = nil,
         unit: StandardUnit? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAlarmsForMetricOutput {
         let input = DescribeAlarmsForMetricInput(
             dimensions: dimensions, 
@@ -589,7 +589,7 @@ public struct CloudWatch: AWSService {
     /// Lists the anomaly detection models that you have created in your account. For single metric anomaly detectors, you can list all of the models in your account or filter the results to only the models that are related to a certain namespace, metric name, or metric dimension. For metric math anomaly detectors, you can list them by adding METRIC_MATH to the AnomalyDetectorTypes array. This will return all metric math anomaly detectors in your account.
     @Sendable
     @inlinable
-    public func describeAnomalyDetectors(_ input: DescribeAnomalyDetectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnomalyDetectorsOutput {
+    public func describeAnomalyDetectors(_ input: DescribeAnomalyDetectorsInput, logger: Logger = .current) async throws -> DescribeAnomalyDetectorsOutput {
         try await self.client.execute(
             operation: "DescribeAnomalyDetectors", 
             path: "/", 
@@ -619,7 +619,7 @@ public struct CloudWatch: AWSService {
         metricName: String? = nil,
         namespace: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnomalyDetectorsOutput {
         let input = DescribeAnomalyDetectorsInput(
             anomalyDetectorIds: anomalyDetectorIds, 
@@ -636,7 +636,7 @@ public struct CloudWatch: AWSService {
     /// Returns a list of all the Contributor Insights rules in your account. For more information about Contributor Insights, see Using Contributor Insights to Analyze High-Cardinality Data.
     @Sendable
     @inlinable
-    public func describeInsightRules(_ input: DescribeInsightRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInsightRulesOutput {
+    public func describeInsightRules(_ input: DescribeInsightRulesInput, logger: Logger = .current) async throws -> DescribeInsightRulesOutput {
         try await self.client.execute(
             operation: "DescribeInsightRules", 
             path: "/", 
@@ -656,7 +656,7 @@ public struct CloudWatch: AWSService {
     public func describeInsightRules(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInsightRulesOutput {
         let input = DescribeInsightRulesInput(
             maxResults: maxResults, 
@@ -668,7 +668,7 @@ public struct CloudWatch: AWSService {
     /// Disables the actions for the specified alarms. When an alarm's actions are disabled, the alarm actions do not execute when the alarm state changes.
     @Sendable
     @inlinable
-    public func disableAlarmActions(_ input: DisableAlarmActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableAlarmActions(_ input: DisableAlarmActionsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableAlarmActions", 
             path: "/", 
@@ -686,7 +686,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func disableAlarmActions(
         alarmNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableAlarmActionsInput(
             alarmNames: alarmNames
@@ -697,7 +697,7 @@ public struct CloudWatch: AWSService {
     /// Disables the specified Contributor Insights rules. When rules are disabled, they do not analyze log groups and do not incur costs.
     @Sendable
     @inlinable
-    public func disableInsightRules(_ input: DisableInsightRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableInsightRulesOutput {
+    public func disableInsightRules(_ input: DisableInsightRulesInput, logger: Logger = .current) async throws -> DisableInsightRulesOutput {
         try await self.client.execute(
             operation: "DisableInsightRules", 
             path: "/", 
@@ -715,7 +715,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func disableInsightRules(
         ruleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableInsightRulesOutput {
         let input = DisableInsightRulesInput(
             ruleNames: ruleNames
@@ -726,7 +726,7 @@ public struct CloudWatch: AWSService {
     /// Removes the customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key association from the specified dataset. After this operation completes, data that you publish to the dataset is encrypted at rest using an Amazon Web Services owned key managed by Amazon CloudWatch. Only the default dataset is supported. To call this operation, the dataset must currently have a customer managed KMS key associated with it. If the dataset has no associated KMS key, the operation fails with ResourceNotFoundException. Amazon CloudWatch performs a dry-run kms:Decrypt call on the currently associated key as part of this operation. The caller must have kms:Decrypt permission on the currently associated key. If the key is accessible but the caller lacks kms:Decrypt permission, the operation fails with AccessDeniedException.  If the currently associated key has been deleted, is scheduled for deletion, is pending import, is unavailable, or has been disabled, Amazon CloudWatch does not require kms:Decrypt permission on that key and the disassociation proceeds. If the key was only disabled, consider re-enabling it instead of disassociating, because re-enabling allows Amazon CloudWatch to resume decrypting your existing metric data.   Disassociating a KMS key from a dataset does not immediately remove the kms:Decrypt requirement on data plane operations. For up to three hours after disassociation, callers must continue to have kms:Decrypt permission on the previously associated key. Some data might still be encrypted with that key during this window. After this enforcement window elapses, the kms:Decrypt requirement is lifted.  For more information about using customer managed keys with Amazon CloudWatch, see Encryption at rest with customer managed keys in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func disassociateDatasetKmsKey(_ input: DisassociateDatasetKmsKeyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDatasetKmsKeyOutput {
+    public func disassociateDatasetKmsKey(_ input: DisassociateDatasetKmsKeyInput, logger: Logger = .current) async throws -> DisassociateDatasetKmsKeyOutput {
         try await self.client.execute(
             operation: "DisassociateDatasetKmsKey", 
             path: "/", 
@@ -744,7 +744,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func disassociateDatasetKmsKey(
         datasetIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDatasetKmsKeyOutput {
         let input = DisassociateDatasetKmsKeyInput(
             datasetIdentifier: datasetIdentifier
@@ -755,7 +755,7 @@ public struct CloudWatch: AWSService {
     /// Enables the actions for the specified alarms.
     @Sendable
     @inlinable
-    public func enableAlarmActions(_ input: EnableAlarmActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableAlarmActions(_ input: EnableAlarmActionsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableAlarmActions", 
             path: "/", 
@@ -773,7 +773,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func enableAlarmActions(
         alarmNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableAlarmActionsInput(
             alarmNames: alarmNames
@@ -784,7 +784,7 @@ public struct CloudWatch: AWSService {
     /// Enables the specified Contributor Insights rules. When rules are enabled, they immediately begin analyzing log data.
     @Sendable
     @inlinable
-    public func enableInsightRules(_ input: EnableInsightRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableInsightRulesOutput {
+    public func enableInsightRules(_ input: EnableInsightRulesInput, logger: Logger = .current) async throws -> EnableInsightRulesOutput {
         try await self.client.execute(
             operation: "EnableInsightRules", 
             path: "/", 
@@ -802,7 +802,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func enableInsightRules(
         ruleNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableInsightRulesOutput {
         let input = EnableInsightRulesInput(
             ruleNames: ruleNames
@@ -813,7 +813,7 @@ public struct CloudWatch: AWSService {
     /// Retrieves details for a specific alarm mute rule. This operation returns complete information about the mute rule, including its configuration, status, targeted alarms, and metadata. The returned status indicates the current state of the mute rule:    SCHEDULED: The mute rule is configured and will become active in the future    ACTIVE: The mute rule is currently muting alarm actions    EXPIRED: The mute rule has passed its expiration date and will no longer become active    Permissions  To retrieve details for a mute rule, you need the cloudwatch:GetAlarmMuteRule permission on the alarm mute rule resource.
     @Sendable
     @inlinable
-    public func getAlarmMuteRule(_ input: GetAlarmMuteRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAlarmMuteRuleOutput {
+    public func getAlarmMuteRule(_ input: GetAlarmMuteRuleInput, logger: Logger = .current) async throws -> GetAlarmMuteRuleOutput {
         try await self.client.execute(
             operation: "GetAlarmMuteRule", 
             path: "/", 
@@ -831,7 +831,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func getAlarmMuteRule(
         alarmMuteRuleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAlarmMuteRuleOutput {
         let input = GetAlarmMuteRuleInput(
             alarmMuteRuleName: alarmMuteRuleName
@@ -842,7 +842,7 @@ public struct CloudWatch: AWSService {
     /// Displays the details of the dashboard that you specify. To copy an existing dashboard, use GetDashboard, and then use the data returned within DashboardBody as the template for the new dashboard when you call PutDashboard to create the copy. You might have recently enabled an opt-in Region (Region that is disabled by default) for your account. In that Region, GetDashboard can return an access denied error for up to 24 hours after you enable the Region. This delay occurs while dashboard data propagates. The error does not indicate a problem with your permissions. Because dashboards are global, you can call GetDashboard in any other enabled Region, or retry after propagation completes.
     @Sendable
     @inlinable
-    public func getDashboard(_ input: GetDashboardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardOutput {
+    public func getDashboard(_ input: GetDashboardInput, logger: Logger = .current) async throws -> GetDashboardOutput {
         try await self.client.execute(
             operation: "GetDashboard", 
             path: "/", 
@@ -860,7 +860,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func getDashboard(
         dashboardName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDashboardOutput {
         let input = GetDashboardInput(
             dashboardName: dashboardName
@@ -871,7 +871,7 @@ public struct CloudWatch: AWSService {
     /// Returns information about the specified dataset. This includes its identifier, Amazon Resource Name (ARN), and any customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that is currently associated with it. Only the default dataset is supported. The default dataset is implicit for every account in every Region — you can call GetDataset for it without first creating it. If no customer managed KMS key has been associated with the dataset, the response omits the KmsKeyArn field, indicating that data is encrypted at rest using an Amazon Web Services owned key managed by Amazon CloudWatch. To associate a customer managed KMS key with a dataset, use AssociateDatasetKmsKey. To remove the association, use DisassociateDatasetKmsKey.
     @Sendable
     @inlinable
-    public func getDataset(_ input: GetDatasetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatasetOutput {
+    public func getDataset(_ input: GetDatasetInput, logger: Logger = .current) async throws -> GetDatasetOutput {
         try await self.client.execute(
             operation: "GetDataset", 
             path: "/", 
@@ -889,7 +889,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func getDataset(
         datasetIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatasetOutput {
         let input = GetDatasetInput(
             datasetIdentifier: datasetIdentifier
@@ -900,7 +900,7 @@ public struct CloudWatch: AWSService {
     /// This operation returns the time series data collected by a Contributor Insights rule. The data includes the identity and number of contributors to the log group. You can also optionally return one or more statistics about each data point in the time series. These statistics can include the following:    UniqueContributors -- the number of unique contributors for each data point.    MaxContributorValue -- the value of the top contributor for each data point. The identity of the contributor might change for each data point in the graph. If this rule aggregates by COUNT, the top contributor for each data point is the contributor with the most occurrences in that period. If the rule aggregates by SUM, the top contributor is the contributor with the highest sum in the log field specified by the rule's Value, during that period.    SampleCount -- the number of data points matched by the rule.    Sum -- the sum of the values from all contributors during the time period represented by that data point.    Minimum -- the minimum value from a single observation during the time period represented by that data point.    Maximum -- the maximum value from a single observation during the time period represented by that data point.    Average -- the average value from all contributors during the time period represented by that data point.
     @Sendable
     @inlinable
-    public func getInsightRuleReport(_ input: GetInsightRuleReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightRuleReportOutput {
+    public func getInsightRuleReport(_ input: GetInsightRuleReportInput, logger: Logger = .current) async throws -> GetInsightRuleReportOutput {
         try await self.client.execute(
             operation: "GetInsightRuleReport", 
             path: "/", 
@@ -930,7 +930,7 @@ public struct CloudWatch: AWSService {
         period: Int? = nil,
         ruleName: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightRuleReportOutput {
         let input = GetInsightRuleReportInput(
             endTime: endTime, 
@@ -947,7 +947,7 @@ public struct CloudWatch: AWSService {
     /// You can use the GetMetricData API to retrieve CloudWatch metric values. The operation can also include a CloudWatch Metrics Insights query, and one or more metric math functions. A GetMetricData operation that does not include a query can retrieve as many as 500 different metrics in a single request, with a total of as many as 100,800 data points. You can also optionally perform metric math expressions on the values of the returned statistics, to create new time series that represent new insights into your data. For example, using Lambda metrics, you could divide the Errors metric by the Invocations metric to get an error rate time series. For more information about metric math expressions, see Metric Math Syntax and Functions in the Amazon CloudWatch User Guide. If you include a Metrics Insights query, each GetMetricData operation can include only one query. But the same GetMetricData operation can also retrieve other metrics. Metrics Insights queries can query the most recent two weeks of metric data. For alarm condition evaluations, Metrics Insights queries can query only the most recent three hours of metric data. For more information about Metrics Insights, see Query your metrics with CloudWatch Metrics Insights. Calls to the GetMetricData API have a different pricing structure than calls to GetMetricStatistics. For more information about pricing, see Amazon CloudWatch Pricing. Amazon CloudWatch retains metric data as follows:   Data points with a period of less than 60 seconds are available for 3 hours. These data points are high-resolution metrics and are available only for custom metrics that have been defined with a StorageResolution of 1.   Data points with a period of 60 seconds (1-minute) are available for 15 days.   Data points with a period of 300 seconds (5-minute) are available for 63 days.   Data points with a period of 3600 seconds (1 hour) are available for 455 days (15 months).   Data points that are initially published with a shorter period are aggregated together for long-term storage. For example, if you collect data using a period of 1 minute, the data remains available for 15 days with 1-minute resolution. After 15 days, this data is still available, but is aggregated and retrievable only with a resolution of 5 minutes. After 63 days, the data is further aggregated and is available with a resolution of 1 hour. If you omit Unit in your request, all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.  Using Metrics Insights queries with metric math  You can't mix a Metric Insights query and metric math syntax in the same expression, but you can reference results from a Metrics Insights query within other Metric math expressions. A Metrics Insights query without a GROUP BY clause returns a single time-series (TS), and can be used as input for a metric math expression that expects a single time series. A Metrics Insights query with a GROUP BY clause returns an array of time-series (TS[]), and can be used as input for a metric math expression that expects an array of time series.
     @Sendable
     @inlinable
-    public func getMetricData(_ input: GetMetricDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricDataOutput {
+    public func getMetricData(_ input: GetMetricDataInput, logger: Logger = .current) async throws -> GetMetricDataOutput {
         try await self.client.execute(
             operation: "GetMetricData", 
             path: "/", 
@@ -977,7 +977,7 @@ public struct CloudWatch: AWSService {
         nextToken: String? = nil,
         scanBy: ScanBy? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricDataOutput {
         let input = GetMetricDataInput(
             endTime: endTime, 
@@ -994,7 +994,7 @@ public struct CloudWatch: AWSService {
     /// Gets statistics for the specified metric. The maximum number of data points returned from a single call is 1,440. If you request more than 1,440 data points, CloudWatch returns an error. To reduce the number of data points, you can narrow the specified time range and make multiple requests across adjacent time ranges, or you can increase the specified period. Data points are not returned in chronological order. CloudWatch aggregates data points based on the length of the period that you specify. For example, if you request statistics with a one-hour period, CloudWatch aggregates all data points with time stamps that fall within each one-hour period. Therefore, the number of values aggregated by CloudWatch is larger than the number of data points returned. CloudWatch needs raw data points to calculate percentile statistics. If you publish data using a statistic set instead, you can only retrieve percentile statistics for this data if one of the following conditions is true:   The SampleCount value of the statistic set is 1.   The Min and the Max values of the statistic set are equal.   Percentile statistics are not available for metrics when any of the metric values are negative numbers. Amazon CloudWatch retains metric data as follows:   Data points with a period of less than 60 seconds are available for 3 hours. These data points are high-resolution metrics and are available only for custom metrics that have been defined with a StorageResolution of 1.   Data points with a period of 60 seconds (1-minute) are available for 15 days.   Data points with a period of 300 seconds (5-minute) are available for 63 days.   Data points with a period of 3600 seconds (1 hour) are available for 455 days (15 months).   Data points that are initially published with a shorter period are aggregated together for long-term storage. For example, if you collect data using a period of 1 minute, the data remains available for 15 days with 1-minute resolution. After 15 days, this data is still available, but is aggregated and retrievable only with a resolution of 5 minutes. After 63 days, the data is further aggregated and is available with a resolution of 1 hour. CloudWatch started retaining 5-minute and 1-hour metric data as of July 9, 2016. For information about metrics and dimensions supported by Amazon Web Services services, see the Amazon CloudWatch Metrics and Dimensions Reference in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func getMetricStatistics(_ input: GetMetricStatisticsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricStatisticsOutput {
+    public func getMetricStatistics(_ input: GetMetricStatisticsInput, logger: Logger = .current) async throws -> GetMetricStatisticsOutput {
         try await self.client.execute(
             operation: "GetMetricStatistics", 
             path: "/", 
@@ -1028,7 +1028,7 @@ public struct CloudWatch: AWSService {
         startTime: Date? = nil,
         statistics: [Statistic]? = nil,
         unit: StandardUnit? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricStatisticsOutput {
         let input = GetMetricStatisticsInput(
             dimensions: dimensions, 
@@ -1047,7 +1047,7 @@ public struct CloudWatch: AWSService {
     /// Returns information about the metric stream that you specify.
     @Sendable
     @inlinable
-    public func getMetricStream(_ input: GetMetricStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricStreamOutput {
+    public func getMetricStream(_ input: GetMetricStreamInput, logger: Logger = .current) async throws -> GetMetricStreamOutput {
         try await self.client.execute(
             operation: "GetMetricStream", 
             path: "/", 
@@ -1065,7 +1065,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func getMetricStream(
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricStreamOutput {
         let input = GetMetricStreamInput(
             name: name
@@ -1076,7 +1076,7 @@ public struct CloudWatch: AWSService {
     /// You can use the GetMetricWidgetImage API to retrieve a snapshot graph of one or more Amazon CloudWatch metrics as a bitmap image. You can then embed this image into your services and products, such as wiki pages, reports, and documents. You could also retrieve images regularly, such as every minute, and create your own custom live dashboard. The graph you retrieve can include all CloudWatch metric graph features, including metric math and horizontal and vertical annotations. There is a limit of 20 transactions per second for this API. Each GetMetricWidgetImage action has the following limits:   As many as 100 metrics in the graph.   Up to 100 KB uncompressed payload.
     @Sendable
     @inlinable
-    public func getMetricWidgetImage(_ input: GetMetricWidgetImageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricWidgetImageOutput {
+    public func getMetricWidgetImage(_ input: GetMetricWidgetImageInput, logger: Logger = .current) async throws -> GetMetricWidgetImageOutput {
         try await self.client.execute(
             operation: "GetMetricWidgetImage", 
             path: "/", 
@@ -1096,7 +1096,7 @@ public struct CloudWatch: AWSService {
     public func getMetricWidgetImage(
         metricWidget: String? = nil,
         outputFormat: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricWidgetImageOutput {
         let input = GetMetricWidgetImageInput(
             metricWidget: metricWidget, 
@@ -1108,7 +1108,7 @@ public struct CloudWatch: AWSService {
     /// Returns the current status of vended metric enrichment for the account, including whether CloudWatch vended metrics are enriched with resource ARN and resource tag labels and queryable using PromQL. For the list of supported resources, see Supported Amazon Web Services infrastructure metrics.
     @Sendable
     @inlinable
-    public func getOTelEnrichment(logger: Logger = AWSClient.loggingDisabled) async throws -> GetOTelEnrichmentOutput {
+    public func getOTelEnrichment(logger: Logger = .current) async throws -> GetOTelEnrichmentOutput {
         try await self.client.execute(
             operation: "GetOTelEnrichment", 
             path: "/", 
@@ -1121,7 +1121,7 @@ public struct CloudWatch: AWSService {
     /// Retrieves the current resource metrics configuration for an Amazon Web Services resource. The response includes the resource ARN, any metric selections, and the times at which the configuration was created and last updated. This operation returns a ResourceNotFoundException if no resource metrics configuration exists for the specified resource ARN. To create a configuration, use CreateResourceMetricsConfiguration. To retrieve a resource metrics configuration, you must have the cloudwatch:GetResourceMetricsConfiguration permission. For information about scoping this permission to specific resources, see Condition keys for resource metrics configuration access in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func getResourceMetricsConfiguration(_ input: GetResourceMetricsConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceMetricsConfigurationOutput {
+    public func getResourceMetricsConfiguration(_ input: GetResourceMetricsConfigurationInput, logger: Logger = .current) async throws -> GetResourceMetricsConfigurationOutput {
         try await self.client.execute(
             operation: "GetResourceMetricsConfiguration", 
             path: "/", 
@@ -1139,7 +1139,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func getResourceMetricsConfiguration(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceMetricsConfigurationOutput {
         let input = GetResourceMetricsConfigurationInput(
             resourceArn: resourceArn
@@ -1150,7 +1150,7 @@ public struct CloudWatch: AWSService {
     /// Lists alarm mute rules in your Amazon Web Services account and region. You can filter the results by alarm name to find all mute rules targeting a specific alarm, or by status to find rules that are scheduled, active, or expired. This operation supports pagination for accounts with many mute rules. Use the MaxRecords and NextToken parameters to retrieve results in multiple calls.  Permissions  To list mute rules, you need the cloudwatch:ListAlarmMuteRules permission.
     @Sendable
     @inlinable
-    public func listAlarmMuteRules(_ input: ListAlarmMuteRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAlarmMuteRulesOutput {
+    public func listAlarmMuteRules(_ input: ListAlarmMuteRulesInput, logger: Logger = .current) async throws -> ListAlarmMuteRulesOutput {
         try await self.client.execute(
             operation: "ListAlarmMuteRules", 
             path: "/", 
@@ -1174,7 +1174,7 @@ public struct CloudWatch: AWSService {
         maxRecords: Int? = nil,
         nextToken: String? = nil,
         statuses: [AlarmMuteRuleStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAlarmMuteRulesOutput {
         let input = ListAlarmMuteRulesInput(
             alarmName: alarmName, 
@@ -1188,7 +1188,7 @@ public struct CloudWatch: AWSService {
     /// Returns a list of the dashboards for your account. If you include DashboardNamePrefix, only those dashboards with names starting with the prefix are listed. Otherwise, all dashboards in your account are listed.   ListDashboards returns up to 1000 results on one page. If there are more than 1000 dashboards, you can call ListDashboards again and include the value you received for NextToken in the first call, to receive the next 1000 results. You might have recently enabled an opt-in Region (Region that is disabled by default) for your account. In that Region, ListDashboards can return an access denied error for up to 24 hours after you enable the Region. This delay occurs while dashboard data propagates. The error does not indicate a problem with your permissions. Because dashboards are global, you can call ListDashboards in any other enabled Region, or retry after propagation completes.
     @Sendable
     @inlinable
-    public func listDashboards(_ input: ListDashboardsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDashboardsOutput {
+    public func listDashboards(_ input: ListDashboardsInput, logger: Logger = .current) async throws -> ListDashboardsOutput {
         try await self.client.execute(
             operation: "ListDashboards", 
             path: "/", 
@@ -1208,7 +1208,7 @@ public struct CloudWatch: AWSService {
     public func listDashboards(
         dashboardNamePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDashboardsOutput {
         let input = ListDashboardsInput(
             dashboardNamePrefix: dashboardNamePrefix, 
@@ -1220,7 +1220,7 @@ public struct CloudWatch: AWSService {
     ///  Returns a list that contains the number of managed Contributor Insights rules in your account.
     @Sendable
     @inlinable
-    public func listManagedInsightRules(_ input: ListManagedInsightRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedInsightRulesOutput {
+    public func listManagedInsightRules(_ input: ListManagedInsightRulesInput, logger: Logger = .current) async throws -> ListManagedInsightRulesOutput {
         try await self.client.execute(
             operation: "ListManagedInsightRules", 
             path: "/", 
@@ -1242,7 +1242,7 @@ public struct CloudWatch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedInsightRulesOutput {
         let input = ListManagedInsightRulesInput(
             maxResults: maxResults, 
@@ -1255,7 +1255,7 @@ public struct CloudWatch: AWSService {
     /// Returns a list of metric streams in this account.
     @Sendable
     @inlinable
-    public func listMetricStreams(_ input: ListMetricStreamsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetricStreamsOutput {
+    public func listMetricStreams(_ input: ListMetricStreamsInput, logger: Logger = .current) async throws -> ListMetricStreamsOutput {
         try await self.client.execute(
             operation: "ListMetricStreams", 
             path: "/", 
@@ -1275,7 +1275,7 @@ public struct CloudWatch: AWSService {
     public func listMetricStreams(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetricStreamsOutput {
         let input = ListMetricStreamsInput(
             maxResults: maxResults, 
@@ -1287,7 +1287,7 @@ public struct CloudWatch: AWSService {
     /// List the specified metrics. You can use the returned metrics with GetMetricData or GetMetricStatistics to get statistical data. Up to 500 results are returned for any one call. To retrieve additional results, use the returned token with subsequent calls. After you create a metric, allow up to 15 minutes for the metric to appear. To see metric statistics sooner, use GetMetricData or GetMetricStatistics. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account and view metrics from the linked source accounts. For more information, see CloudWatch cross-account observability.  ListMetrics doesn't return information about metrics if those metrics haven't reported data in the past two weeks. To retrieve those metrics, use GetMetricData or GetMetricStatistics.
     @Sendable
     @inlinable
-    public func listMetrics(_ input: ListMetricsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetricsOutput {
+    public func listMetrics(_ input: ListMetricsInput, logger: Logger = .current) async throws -> ListMetricsOutput {
         try await self.client.execute(
             operation: "ListMetrics", 
             path: "/", 
@@ -1317,7 +1317,7 @@ public struct CloudWatch: AWSService {
         nextToken: String? = nil,
         owningAccount: String? = nil,
         recentlyActive: RecentlyActive? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetricsOutput {
         let input = ListMetricsInput(
             dimensions: dimensions, 
@@ -1334,7 +1334,7 @@ public struct CloudWatch: AWSService {
     /// Displays the tags associated with a CloudWatch resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1352,7 +1352,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceARN: resourceARN
@@ -1363,7 +1363,7 @@ public struct CloudWatch: AWSService {
     /// Creates or updates an alarm mute rule. Alarm mute rules automatically mute alarm actions during predefined time windows. When a mute rule is active, targeted alarms continue to evaluate metrics and transition between states, but their configured actions (such as Amazon SNS notifications or Auto Scaling actions) are muted. You can create mute rules with recurring schedules using cron expressions or one-time mute windows using at expressions. Each mute rule can target up to 100 specific alarms by name. If you specify a rule name that already exists, this operation updates the existing rule with the new configuration.  Permissions  To create or update a mute rule, you must have the cloudwatch:PutAlarmMuteRule permission on two types of resources: the alarm mute rule resource itself, and each alarm that the rule targets. For example, If you want to allow a user to create mute rules that target only specific alarms named "WebServerCPUAlarm" and "DatabaseConnectionAlarm", you would create an IAM policy with one statement granting cloudwatch:PutAlarmMuteRule on the alarm mute rule resource (arn:aws:cloudwatch:[REGION]:123456789012:alarm-mute-rule:*), and another statement granting cloudwatch:PutAlarmMuteRule on the targeted alarm resources (arn:aws:cloudwatch:[REGION]:123456789012:alarm:WebServerCPUAlarm and arn:aws:cloudwatch:[REGION]:123456789012:alarm:DatabaseConnectionAlarm). You can also use IAM policy conditions to allow targeting alarms based on resource tags. For example, you can restrict users to create/update mute rules to only target alarms that have a specific tag key-value pair, such as Team=TeamA.
     @Sendable
     @inlinable
-    public func putAlarmMuteRule(_ input: PutAlarmMuteRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putAlarmMuteRule(_ input: PutAlarmMuteRuleInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutAlarmMuteRule", 
             path: "/", 
@@ -1393,7 +1393,7 @@ public struct CloudWatch: AWSService {
         rule: Rule? = nil,
         startDate: Date? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutAlarmMuteRuleInput(
             description: description, 
@@ -1410,7 +1410,7 @@ public struct CloudWatch: AWSService {
     /// Creates an anomaly detection model for a CloudWatch metric. You can use the model to display a band of expected normal values when the metric is graphed. If you have enabled unified cross-account observability, and this account is a monitoring account, the metric can be in the same account or a source account. You can specify the account ID in the object you specify in the SingleMetricAnomalyDetector parameter. For more information, see CloudWatch Anomaly Detection.
     @Sendable
     @inlinable
-    public func putAnomalyDetector(_ input: PutAnomalyDetectorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAnomalyDetectorOutput {
+    public func putAnomalyDetector(_ input: PutAnomalyDetectorInput, logger: Logger = .current) async throws -> PutAnomalyDetectorOutput {
         try await self.client.execute(
             operation: "PutAnomalyDetector", 
             path: "/", 
@@ -1434,7 +1434,7 @@ public struct CloudWatch: AWSService {
         metricCharacteristics: MetricCharacteristics? = nil,
         metricMathAnomalyDetector: MetricMathAnomalyDetector? = nil,
         singleMetricAnomalyDetector: SingleMetricAnomalyDetector? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAnomalyDetectorOutput {
         let input = PutAnomalyDetectorInput(
             configuration: configuration, 
@@ -1448,7 +1448,7 @@ public struct CloudWatch: AWSService {
     /// Creates or updates a composite alarm. When you create a composite alarm, you specify a rule expression for the alarm that takes into account the alarm states of other alarms that you have created. The composite alarm goes into ALARM state only if all conditions of the rule are met. The alarms specified in a composite alarm's rule expression can include metric alarms and other composite alarms. The rule expression of a composite alarm can include as many as 100 underlying alarms. Any single alarm can be included in the rule expressions of as many as 150 composite alarms. Using composite alarms can reduce alarm noise. You can create multiple metric alarms, and also create a composite alarm and set up alerts only for the composite alarm. For example, you could create a composite alarm that goes into ALARM state only when more than one of the underlying metric alarms are in ALARM state. Composite alarms can take the following actions:   Notify Amazon SNS topics.   Invoke Lambda functions.   Create OpsItems in Systems Manager Ops Center.   Create incidents in Systems Manager Incident Manager.    It is possible to create a loop or cycle of composite alarms, where composite alarm A depends on composite alarm B, and composite alarm B also depends on composite alarm A. In this scenario, you can't delete any composite alarm that is part of the cycle because there is always still a composite alarm that depends on that alarm that you want to delete. To get out of such a situation, you must break the cycle by changing the rule of one of the composite alarms in the cycle to remove a dependency that creates the cycle. The simplest change to make to break a cycle is to change the AlarmRule of one of the alarms to false.  Additionally, the evaluation of composite alarms stops if CloudWatch detects a cycle in the evaluation path.   When this operation creates an alarm, the alarm state is immediately set to INSUFFICIENT_DATA. The alarm is then evaluated and its state is set appropriately. Any actions associated with the new state are then executed. For a composite alarm, this initial time after creation is the only time that the alarm can be in INSUFFICIENT_DATA state. When you update an existing alarm, its state is left unchanged, but the update completely overwrites the previous configuration of the alarm. To use this operation, you must be signed on with the cloudwatch:PutCompositeAlarm permission that is scoped to *. You can't create a composite alarms if your cloudwatch:PutCompositeAlarm permission has a narrower scope. If you are an IAM user, you must have iam:CreateServiceLinkedRole to create a composite alarm that has Systems Manager OpsItem actions.
     @Sendable
     @inlinable
-    public func putCompositeAlarm(_ input: PutCompositeAlarmInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putCompositeAlarm(_ input: PutCompositeAlarmInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutCompositeAlarm", 
             path: "/", 
@@ -1486,7 +1486,7 @@ public struct CloudWatch: AWSService {
         insufficientDataActions: [String]? = nil,
         okActions: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutCompositeAlarmInput(
             actionsEnabled: actionsEnabled, 
@@ -1507,7 +1507,7 @@ public struct CloudWatch: AWSService {
     /// Creates a dashboard if it does not already exist, or updates an existing dashboard. If you update a dashboard, the entire contents are replaced with what you specify here. All dashboards in your account are global, not region-specific. A simple way to create a dashboard using PutDashboard is to copy an existing dashboard. To copy an existing dashboard using the console, you can load the dashboard and then use the View/edit source command in the Actions menu to display the JSON block for that dashboard. Another way to copy a dashboard is to use GetDashboard, and then use the data returned within DashboardBody as the template for the new dashboard when you call PutDashboard. When you create a dashboard with PutDashboard, a good practice is to add a text widget at the top of the dashboard with a message that the dashboard was created by script and should not be changed in the console. This message could also point console users to the location of the DashboardBody script or the CloudFormation template used to create the dashboard.
     @Sendable
     @inlinable
-    public func putDashboard(_ input: PutDashboardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDashboardOutput {
+    public func putDashboard(_ input: PutDashboardInput, logger: Logger = .current) async throws -> PutDashboardOutput {
         try await self.client.execute(
             operation: "PutDashboard", 
             path: "/", 
@@ -1529,7 +1529,7 @@ public struct CloudWatch: AWSService {
         dashboardBody: String? = nil,
         dashboardName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDashboardOutput {
         let input = PutDashboardInput(
             dashboardBody: dashboardBody, 
@@ -1542,7 +1542,7 @@ public struct CloudWatch: AWSService {
     /// Creates a Contributor Insights rule. Rules evaluate log events in a CloudWatch Logs log group, enabling you to find contributor data for the log events in that log group. For more information, see Using Contributor Insights to Analyze High-Cardinality Data. If you create a rule, delete it, and then re-create it with the same name, historical data from the first time the rule was created might not be available.
     @Sendable
     @inlinable
-    public func putInsightRule(_ input: PutInsightRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInsightRuleOutput {
+    public func putInsightRule(_ input: PutInsightRuleInput, logger: Logger = .current) async throws -> PutInsightRuleOutput {
         try await self.client.execute(
             operation: "PutInsightRule", 
             path: "/", 
@@ -1568,7 +1568,7 @@ public struct CloudWatch: AWSService {
         ruleName: String? = nil,
         ruleState: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInsightRuleOutput {
         let input = PutInsightRuleInput(
             applyOnTransformedLogs: applyOnTransformedLogs, 
@@ -1583,7 +1583,7 @@ public struct CloudWatch: AWSService {
     /// Creates or updates a log alarm. A log alarm evaluates the results of a CloudWatch Logs scheduled query against the configured threshold and comparison operator to determine its state. When you create a log alarm, the operation creates a service-managed CloudWatch Logs scheduled query that runs the query string you provide on the schedule you configure. Each scheduled query execution returns one or more aggregated values determined by the AggregationExpression, and each aggregated value is compared against the alarm Threshold to determine the alarm state. The alarm uses M-out-of-N evaluation: if QueryResultsToAlarm out of the most recent QueryResultsToEvaluate query results breach the threshold, the alarm transitions to ALARM. Log alarms support the alarm states (OK, ALARM, INSUFFICIENT_DATA). Configure transition actions using OKActions, AlarmActions, and InsufficientDataActions. If you call this operation with the name of an existing log alarm, the operation replaces the previous configuration of that alarm.  Permissions  To create or update a log alarm, you must have the cloudwatch:PutLogAlarm permission. The IAM role specified in ScheduledQueryRoleARN must grant the CloudWatch Alarms service permission to execute scheduled queries on the specified log groups. If you set ActionLogLineCount, the role specified in ActionLogLineRoleArn must grant permission to retrieve log events for inclusion in alarm notifications.
     @Sendable
     @inlinable
-    public func putLogAlarm(_ input: PutLogAlarmInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putLogAlarm(_ input: PutLogAlarmInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutLogAlarm", 
             path: "/", 
@@ -1631,7 +1631,7 @@ public struct CloudWatch: AWSService {
         threshold: Double? = nil,
         treatMissingData: String? = nil,
         warmUpConfiguration: WarmUpConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutLogAlarmInput(
             actionLogLineCount: actionLogLineCount, 
@@ -1657,7 +1657,7 @@ public struct CloudWatch: AWSService {
     ///  Creates a managed Contributor Insights rule for a specified Amazon Web Services resource. When you enable a managed rule, you create a Contributor Insights rule that collects data from Amazon Web Services services. You cannot edit these rules with PutInsightRule. The rules can be enabled, disabled, and deleted using EnableInsightRules, DisableInsightRules, and DeleteInsightRules. If a previously created managed rule is currently disabled, a subsequent call to this API will re-enable it. Use ListManagedInsightRules to describe all available rules.
     @Sendable
     @inlinable
-    public func putManagedInsightRules(_ input: PutManagedInsightRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutManagedInsightRulesOutput {
+    public func putManagedInsightRules(_ input: PutManagedInsightRulesInput, logger: Logger = .current) async throws -> PutManagedInsightRulesOutput {
         try await self.client.execute(
             operation: "PutManagedInsightRules", 
             path: "/", 
@@ -1675,7 +1675,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func putManagedInsightRules(
         managedRules: [ManagedRule]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutManagedInsightRulesOutput {
         let input = PutManagedInsightRulesInput(
             managedRules: managedRules
@@ -1686,7 +1686,7 @@ public struct CloudWatch: AWSService {
     /// Creates or updates an alarm and associates it with the specified metric, metric math expression, anomaly detection model, Metrics Insights query, or PromQL query. For more information about using a Metrics Insights query for an alarm, see Create alarms on Metrics Insights queries. Alarms based on anomaly detection models cannot have Auto Scaling actions. When this operation creates an alarm, the alarm state is immediately set to INSUFFICIENT_DATA. For PromQL alarms, the alarm state is instead immediately set to OK. The alarm is then evaluated and its state is set appropriately. Any actions associated with the new state are then executed. When you update an existing alarm, its state is left unchanged, but the update completely overwrites the previous configuration of the alarm. If you are an IAM user, you must have Amazon EC2 permissions for some alarm operations:   The iam:CreateServiceLinkedRole permission for all alarms with EC2 actions   The iam:CreateServiceLinkedRole permissions to create an alarm with Systems Manager OpsItem or response plan actions.   The first time you create an alarm in the Amazon Web Services Management Console, the CLI, or by using the PutMetricAlarm API, CloudWatch creates the necessary service-linked role for you. The service-linked roles are called AWSServiceRoleForCloudWatchEvents and AWSServiceRoleForCloudWatchAlarms_ActionSSM. For more information, see Amazon Web Services service-linked role. Each PutMetricAlarm action has a maximum uncompressed payload of 120 KB.  Cross-account alarms  You can set an alarm on metrics in the current account, or in another account. To create a cross-account alarm that watches a metric in a different account, you must have completed the following pre-requisites:   The account where the metrics are located (the sharing account) must already have a sharing role named CloudWatch-CrossAccountSharingRole. If it does not already have this role, you must create it using the instructions in Set up a sharing account in  Cross-account cross-Region CloudWatch console. The policy for that role must grant access to the ID of the account where you are creating the alarm.    The account where you are creating the alarm (the monitoring account) must already have a service-linked role named AWSServiceRoleForCloudWatchCrossAccount to allow CloudWatch to assume the sharing role in the sharing account. If it does not, you must create it following the directions in Set up a monitoring account in  Cross-account cross-Region CloudWatch console.
     @Sendable
     @inlinable
-    public func putMetricAlarm(_ input: PutMetricAlarmInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putMetricAlarm(_ input: PutMetricAlarmInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutMetricAlarm", 
             path: "/", 
@@ -1754,7 +1754,7 @@ public struct CloudWatch: AWSService {
         treatMissingData: String? = nil,
         unit: StandardUnit? = nil,
         warmUpConfiguration: WarmUpConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutMetricAlarmInput(
             actionsEnabled: actionsEnabled, 
@@ -1790,7 +1790,7 @@ public struct CloudWatch: AWSService {
     /// Publishes metric data to Amazon CloudWatch. CloudWatch associates the data with the specified metric. If the specified metric does not exist, CloudWatch creates the metric. When CloudWatch creates a metric, it can take up to fifteen minutes for the metric to appear in calls to ListMetrics. You can publish metrics with associated entity data (so that related telemetry can be found and viewed together), or publish metric data by itself. To send entity data with your metrics, use the EntityMetricData parameter. To send metrics without entity data, use the MetricData parameter. The EntityMetricData structure includes MetricData structures for the metric data. You can publish either individual values in the Value field, or arrays of values and the number of times each value occurred during the period by using the Values and Counts fields in the MetricData structure. Using the Values and Counts method enables you to publish up to 150 values per metric with one PutMetricData request, and supports retrieving percentile statistics on this data. Each PutMetricData request is limited to 1 MB in size for HTTP POST requests. You can send a payload compressed by gzip. Each request is also limited to no more than 1000 different metrics (across both the MetricData and EntityMetricData properties). Although the Value parameter accepts numbers of type Double, CloudWatch rejects values that are either too small or too large. Values must be in the range of -2^360 to 2^360. In addition, special values (for example, NaN, +Infinity, -Infinity) are not supported. You can use up to 30 dimensions per metric to further clarify what data the metric collects. Each dimension consists of a Name and Value pair. For more information about specifying dimensions, see Publishing Metrics in the Amazon CloudWatch User Guide. You specify the time stamp to be associated with each data point. You can specify time stamps that are as much as two weeks before the current date, and as much as 2 hours after the current day and time. Data points with time stamps from 24 hours ago or longer can take at least 48 hours to become available for GetMetricData or GetMetricStatistics from the time they are submitted. Data points with time stamps between 3 and 24 hours ago can take as much as 2 hours to become available for GetMetricData or GetMetricStatistics. CloudWatch needs raw data points to calculate percentile statistics. If you publish data using a statistic set instead, you can only retrieve percentile statistics for this data if one of the following conditions is true:   The SampleCount value of the statistic set is 1 and Min, Max, and Sum are all equal.   The Min and Max are equal, and Sum is equal to Min multiplied by SampleCount.
     @Sendable
     @inlinable
-    public func putMetricData(_ input: PutMetricDataInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putMetricData(_ input: PutMetricDataInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutMetricData", 
             path: "/", 
@@ -1814,7 +1814,7 @@ public struct CloudWatch: AWSService {
         metricData: [MetricDatum]? = nil,
         namespace: String? = nil,
         strictEntityValidation: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutMetricDataInput(
             entityMetricData: entityMetricData, 
@@ -1828,7 +1828,7 @@ public struct CloudWatch: AWSService {
     /// Creates or updates a metric stream. Metric streams can automatically stream CloudWatch metrics to Amazon Web Services destinations, including Amazon S3, and to many third-party solutions. For more information, see  Using Metric Streams. To create a metric stream, you must be signed in to an account that has the iam:PassRole permission and either the CloudWatchFullAccess policy or the cloudwatch:PutMetricStream permission. When you create or update a metric stream, you choose one of the following:   Stream metrics from all metric namespaces in the account.   Stream metrics from all metric namespaces in the account, except for the namespaces that you list in ExcludeFilters.   Stream metrics from only the metric namespaces that you list in IncludeFilters.   By default, a metric stream always sends the MAX, MIN, SUM, and SAMPLECOUNT statistics for each metric that is streamed. You can use the StatisticsConfigurations parameter to have the metric stream send additional statistics in the stream. Streaming additional statistics incurs additional costs. For more information, see Amazon CloudWatch Pricing.  When you use PutMetricStream to create a new metric stream, the stream is created in the running state. If you use it to update an existing stream, the state of the stream is not changed. If you are using CloudWatch cross-account observability and you create a metric stream in a monitoring account, you can choose whether to include metrics from source accounts in the stream. For more information, see CloudWatch cross-account observability.
     @Sendable
     @inlinable
-    public func putMetricStream(_ input: PutMetricStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMetricStreamOutput {
+    public func putMetricStream(_ input: PutMetricStreamInput, logger: Logger = .current) async throws -> PutMetricStreamOutput {
         try await self.client.execute(
             operation: "PutMetricStream", 
             path: "/", 
@@ -1862,7 +1862,7 @@ public struct CloudWatch: AWSService {
         roleArn: String? = nil,
         statisticsConfigurations: [MetricStreamStatisticsConfiguration]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMetricStreamOutput {
         let input = PutMetricStreamInput(
             excludeFilters: excludeFilters, 
@@ -1881,7 +1881,7 @@ public struct CloudWatch: AWSService {
     /// Temporarily sets the state of an alarm for testing purposes. When the updated state differs from the previous value, the action configured for the appropriate state is invoked. For example, if your alarm is configured to send an Amazon SNS message when an alarm is triggered, temporarily changing the alarm state to ALARM sends an SNS message. Metric alarms returns to their actual state quickly, often within seconds. Because the metric alarm state change happens quickly, it is typically only visible in the alarm's History tab in the Amazon CloudWatch console or through DescribeAlarmHistory. If you use SetAlarmState on a composite alarm, the composite alarm is not guaranteed to return to its actual state. It returns to its actual state only once any of its children alarms change state. It is also reevaluated if you update its configuration. If an alarm triggers EC2 Auto Scaling policies or application Auto Scaling policies, you must include information in the StateReasonData parameter to enable the policy to take the correct action.
     @Sendable
     @inlinable
-    public func setAlarmState(_ input: SetAlarmStateInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setAlarmState(_ input: SetAlarmStateInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetAlarmState", 
             path: "/", 
@@ -1905,7 +1905,7 @@ public struct CloudWatch: AWSService {
         stateReason: String? = nil,
         stateReasonData: String? = nil,
         stateValue: StateValue? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetAlarmStateInput(
             alarmName: alarmName, 
@@ -1919,7 +1919,7 @@ public struct CloudWatch: AWSService {
     /// Starts the streaming of metrics for one or more of your metric streams.
     @Sendable
     @inlinable
-    public func startMetricStreams(_ input: StartMetricStreamsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMetricStreamsOutput {
+    public func startMetricStreams(_ input: StartMetricStreamsInput, logger: Logger = .current) async throws -> StartMetricStreamsOutput {
         try await self.client.execute(
             operation: "StartMetricStreams", 
             path: "/", 
@@ -1937,7 +1937,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func startMetricStreams(
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMetricStreamsOutput {
         let input = StartMetricStreamsInput(
             names: names
@@ -1948,7 +1948,7 @@ public struct CloudWatch: AWSService {
     /// Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN and resource tag labels and become queryable using PromQL. Before calling this operation, you must enable resource tags on telemetry for your account. For more information, see Enable resource tags on telemetry. Optionally, IncludeFilters and ExcludeFilters limit enrichment to a subset of the account's metrics. These filters are stored only when this operation starts enrichment. Calling StartOTelEnrichment for an account where enrichment is already running has no effect and does not modify the filters that are applied. To change them, use UpdateOTelEnrichment.
     @Sendable
     @inlinable
-    public func startOTelEnrichment(_ input: StartOTelEnrichmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOTelEnrichmentOutput {
+    public func startOTelEnrichment(_ input: StartOTelEnrichmentInput, logger: Logger = .current) async throws -> StartOTelEnrichmentOutput {
         try await self.client.execute(
             operation: "StartOTelEnrichment", 
             path: "/", 
@@ -1968,7 +1968,7 @@ public struct CloudWatch: AWSService {
     public func startOTelEnrichment(
         excludeFilters: [OTelEnrichmentMetricSelector]? = nil,
         includeFilters: [OTelEnrichmentMetricSelector]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOTelEnrichmentOutput {
         let input = StartOTelEnrichmentInput(
             excludeFilters: excludeFilters, 
@@ -1980,7 +1980,7 @@ public struct CloudWatch: AWSService {
     /// Stops the streaming of metrics for one or more of your metric streams.
     @Sendable
     @inlinable
-    public func stopMetricStreams(_ input: StopMetricStreamsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopMetricStreamsOutput {
+    public func stopMetricStreams(_ input: StopMetricStreamsInput, logger: Logger = .current) async throws -> StopMetricStreamsOutput {
         try await self.client.execute(
             operation: "StopMetricStreams", 
             path: "/", 
@@ -1998,7 +1998,7 @@ public struct CloudWatch: AWSService {
     @inlinable
     public func stopMetricStreams(
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopMetricStreamsOutput {
         let input = StopMetricStreamsInput(
             names: names
@@ -2009,7 +2009,7 @@ public struct CloudWatch: AWSService {
     /// Disables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. After disabling, these metrics are no longer enriched with resource ARN and resource tag labels, and cannot be queried using PromQL.
     @Sendable
     @inlinable
-    public func stopOTelEnrichment(logger: Logger = AWSClient.loggingDisabled) async throws -> StopOTelEnrichmentOutput {
+    public func stopOTelEnrichment(logger: Logger = .current) async throws -> StopOTelEnrichmentOutput {
         try await self.client.execute(
             operation: "StopOTelEnrichment", 
             path: "/", 
@@ -2022,7 +2022,7 @@ public struct CloudWatch: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified CloudWatch resource. Currently, the only CloudWatch resources that can be tagged are alarms, dashboards, metric streams and Contributor Insights rules. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with an alarm that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a CloudWatch resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2042,7 +2042,7 @@ public struct CloudWatch: AWSService {
     public func tagResource(
         resourceARN: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceARN: resourceARN, 
@@ -2054,7 +2054,7 @@ public struct CloudWatch: AWSService {
     /// Removes one or more tags from the specified resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2074,7 +2074,7 @@ public struct CloudWatch: AWSService {
     public func untagResource(
         resourceARN: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceARN: resourceARN, 
@@ -2086,7 +2086,7 @@ public struct CloudWatch: AWSService {
     /// Replaces the filters that determine which CloudWatch vended metrics are enriched with resource ARN and resource tag labels for the account. Enrichment must already be running for the account. If it is not, this operation returns a ResourceNotFoundException. To start enrichment, use StartOTelEnrichment. The filters in the request completely replace the stored filters; they are not merged with them. IncludeFilters and ExcludeFilters are replaced as a pair, so a request that specifies only IncludeFilters also clears the stored ExcludeFilters, and a request that specifies neither clears both.
     @Sendable
     @inlinable
-    public func updateOTelEnrichment(_ input: UpdateOTelEnrichmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOTelEnrichmentOutput {
+    public func updateOTelEnrichment(_ input: UpdateOTelEnrichmentInput, logger: Logger = .current) async throws -> UpdateOTelEnrichmentOutput {
         try await self.client.execute(
             operation: "UpdateOTelEnrichment", 
             path: "/", 
@@ -2106,7 +2106,7 @@ public struct CloudWatch: AWSService {
     public func updateOTelEnrichment(
         excludeFilters: [OTelEnrichmentMetricSelector]? = nil,
         includeFilters: [OTelEnrichmentMetricSelector]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOTelEnrichmentOutput {
         let input = UpdateOTelEnrichmentInput(
             excludeFilters: excludeFilters, 
@@ -2118,7 +2118,7 @@ public struct CloudWatch: AWSService {
     /// Updates the resource metrics configuration for an Amazon Web Services resource. The MetricSelections value that you provide replaces any existing metric selections for the resource; it is not merged with them. If you omit MetricSelections, Amazon CloudWatch removes any existing metric selection filter and collects all available detailed metrics for the resource. This operation returns a ResourceNotFoundException if no resource metrics configuration exists for the specified resource ARN. To create a configuration, use CreateResourceMetricsConfiguration. To update a resource metrics configuration, you must have the cloudwatch:UpdateResourceMetricsConfiguration permission. For information about scoping this permission to specific resources, see Condition keys for resource metrics configuration access in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func updateResourceMetricsConfiguration(_ input: UpdateResourceMetricsConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceMetricsConfigurationOutput {
+    public func updateResourceMetricsConfiguration(_ input: UpdateResourceMetricsConfigurationInput, logger: Logger = .current) async throws -> UpdateResourceMetricsConfigurationOutput {
         try await self.client.execute(
             operation: "UpdateResourceMetricsConfiguration", 
             path: "/", 
@@ -2138,7 +2138,7 @@ public struct CloudWatch: AWSService {
     public func updateResourceMetricsConfiguration(
         metricSelections: [ResourceMetricSelection]? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceMetricsConfigurationOutput {
         let input = UpdateResourceMetricsConfigurationInput(
             metricSelections: metricSelections, 
@@ -2169,7 +2169,7 @@ extension CloudWatch {
     @inlinable
     public func describeAlarmHistoryPaginator(
         _ input: DescribeAlarmHistoryInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAlarmHistoryInput, DescribeAlarmHistoryOutput> {
         return .init(
             input: input,
@@ -2201,7 +2201,7 @@ extension CloudWatch {
         maxRecords: Int? = nil,
         scanBy: ScanBy? = nil,
         startDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAlarmHistoryInput, DescribeAlarmHistoryOutput> {
         let input = DescribeAlarmHistoryInput(
             alarmContributorId: alarmContributorId, 
@@ -2224,7 +2224,7 @@ extension CloudWatch {
     @inlinable
     public func describeAlarmsPaginator(
         _ input: DescribeAlarmsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAlarmsInput, DescribeAlarmsOutput> {
         return .init(
             input: input,
@@ -2256,7 +2256,7 @@ extension CloudWatch {
         maxRecords: Int? = nil,
         parentsOfAlarmName: String? = nil,
         stateValue: StateValue? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAlarmsInput, DescribeAlarmsOutput> {
         let input = DescribeAlarmsInput(
             actionPrefix: actionPrefix, 
@@ -2279,7 +2279,7 @@ extension CloudWatch {
     @inlinable
     public func describeAnomalyDetectorsPaginator(
         _ input: DescribeAnomalyDetectorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAnomalyDetectorsInput, DescribeAnomalyDetectorsOutput> {
         return .init(
             input: input,
@@ -2307,7 +2307,7 @@ extension CloudWatch {
         maxResults: Int? = nil,
         metricName: String? = nil,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAnomalyDetectorsInput, DescribeAnomalyDetectorsOutput> {
         let input = DescribeAnomalyDetectorsInput(
             anomalyDetectorIds: anomalyDetectorIds, 
@@ -2328,7 +2328,7 @@ extension CloudWatch {
     @inlinable
     public func describeInsightRulesPaginator(
         _ input: DescribeInsightRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInsightRulesInput, DescribeInsightRulesOutput> {
         return .init(
             input: input,
@@ -2346,7 +2346,7 @@ extension CloudWatch {
     @inlinable
     public func describeInsightRulesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInsightRulesInput, DescribeInsightRulesOutput> {
         let input = DescribeInsightRulesInput(
             maxResults: maxResults
@@ -2362,7 +2362,7 @@ extension CloudWatch {
     @inlinable
     public func getMetricDataPaginator(
         _ input: GetMetricDataInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMetricDataInput, GetMetricDataOutput> {
         return .init(
             input: input,
@@ -2390,7 +2390,7 @@ extension CloudWatch {
         metricDataQueries: [MetricDataQuery]? = nil,
         scanBy: ScanBy? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMetricDataInput, GetMetricDataOutput> {
         let input = GetMetricDataInput(
             endTime: endTime, 
@@ -2411,7 +2411,7 @@ extension CloudWatch {
     @inlinable
     public func listAlarmMuteRulesPaginator(
         _ input: ListAlarmMuteRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAlarmMuteRulesInput, ListAlarmMuteRulesOutput> {
         return .init(
             input: input,
@@ -2433,7 +2433,7 @@ extension CloudWatch {
         alarmName: String? = nil,
         maxRecords: Int? = nil,
         statuses: [AlarmMuteRuleStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAlarmMuteRulesInput, ListAlarmMuteRulesOutput> {
         let input = ListAlarmMuteRulesInput(
             alarmName: alarmName, 
@@ -2451,7 +2451,7 @@ extension CloudWatch {
     @inlinable
     public func listDashboardsPaginator(
         _ input: ListDashboardsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDashboardsInput, ListDashboardsOutput> {
         return .init(
             input: input,
@@ -2469,7 +2469,7 @@ extension CloudWatch {
     @inlinable
     public func listDashboardsPaginator(
         dashboardNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDashboardsInput, ListDashboardsOutput> {
         let input = ListDashboardsInput(
             dashboardNamePrefix: dashboardNamePrefix
@@ -2485,7 +2485,7 @@ extension CloudWatch {
     @inlinable
     public func listManagedInsightRulesPaginator(
         _ input: ListManagedInsightRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedInsightRulesInput, ListManagedInsightRulesOutput> {
         return .init(
             input: input,
@@ -2505,7 +2505,7 @@ extension CloudWatch {
     public func listManagedInsightRulesPaginator(
         maxResults: Int? = nil,
         resourceARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedInsightRulesInput, ListManagedInsightRulesOutput> {
         let input = ListManagedInsightRulesInput(
             maxResults: maxResults, 
@@ -2522,7 +2522,7 @@ extension CloudWatch {
     @inlinable
     public func listMetricStreamsPaginator(
         _ input: ListMetricStreamsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetricStreamsInput, ListMetricStreamsOutput> {
         return .init(
             input: input,
@@ -2540,7 +2540,7 @@ extension CloudWatch {
     @inlinable
     public func listMetricStreamsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetricStreamsInput, ListMetricStreamsOutput> {
         let input = ListMetricStreamsInput(
             maxResults: maxResults
@@ -2556,7 +2556,7 @@ extension CloudWatch {
     @inlinable
     public func listMetricsPaginator(
         _ input: ListMetricsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetricsInput, ListMetricsOutput> {
         return .init(
             input: input,
@@ -2584,7 +2584,7 @@ extension CloudWatch {
         namespace: String? = nil,
         owningAccount: String? = nil,
         recentlyActive: RecentlyActive? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetricsInput, ListMetricsOutput> {
         let input = ListMetricsInput(
             dimensions: dimensions, 
@@ -2743,7 +2743,7 @@ extension CloudWatch {
     public func waitUntilAlarmExists(
         _ input: DescribeAlarmsInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAlarmsInput, _>(
             acceptors: [
@@ -2778,7 +2778,7 @@ extension CloudWatch {
         nextToken: String? = nil,
         parentsOfAlarmName: String? = nil,
         stateValue: StateValue? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAlarmsInput(
             actionPrefix: actionPrefix, 
@@ -2803,7 +2803,7 @@ extension CloudWatch {
     public func waitUntilAlarmMuteRuleExists(
         _ input: GetAlarmMuteRuleInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetAlarmMuteRuleInput, _>(
             acceptors: [
@@ -2823,7 +2823,7 @@ extension CloudWatch {
     @inlinable
     public func waitUntilAlarmMuteRuleExists(
         alarmMuteRuleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetAlarmMuteRuleInput(
             alarmMuteRuleName: alarmMuteRuleName
@@ -2840,7 +2840,7 @@ extension CloudWatch {
     public func waitUntilCompositeAlarmExists(
         _ input: DescribeAlarmsInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAlarmsInput, _>(
             acceptors: [
@@ -2875,7 +2875,7 @@ extension CloudWatch {
         nextToken: String? = nil,
         parentsOfAlarmName: String? = nil,
         stateValue: StateValue? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAlarmsInput(
             actionPrefix: actionPrefix, 
@@ -2900,7 +2900,7 @@ extension CloudWatch {
     public func waitUntilLogAlarmExists(
         _ input: DescribeAlarmsInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAlarmsInput, _>(
             acceptors: [
@@ -2935,7 +2935,7 @@ extension CloudWatch {
         nextToken: String? = nil,
         parentsOfAlarmName: String? = nil,
         stateValue: StateValue? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAlarmsInput(
             actionPrefix: actionPrefix, 

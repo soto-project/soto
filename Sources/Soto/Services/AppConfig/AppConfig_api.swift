@@ -125,7 +125,7 @@ public struct AppConfig: AWSService {
     /// Creates an application. In AppConfig, an application is simply an organizational construct like a folder. This organizational construct has a relationship with some unit of executable code. For example, you could create an application called MyMobileApp to organize and manage configuration data for a mobile application installed by your users.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -147,7 +147,7 @@ public struct AppConfig: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = CreateApplicationRequest(
             description: description, 
@@ -160,7 +160,7 @@ public struct AppConfig: AWSService {
     /// Creates a configuration profile, which is information that enables AppConfig to access the configuration source. Valid configuration sources include the following:   Configuration data in YAML, JSON, and other formats stored in the AppConfig hosted configuration store   Configuration data stored as objects in an Amazon Simple Storage Service (Amazon S3) bucket   Pipelines stored in CodePipeline   Secrets stored in Secrets Manager   Standard and secure string parameters stored in Amazon Web Services Systems Manager Parameter Store   Configuration data in SSM documents stored in the Systems Manager document store   A configuration profile includes the following information:   The URI location of the configuration data.   The Identity and Access Management (IAM) role that provides access to the configuration data.   A validator for the configuration data. Available validators include either a JSON Schema or an Amazon Web Services Lambda function.   For more information, see Create a Configuration and a Configuration Profile in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func createConfigurationProfile(_ input: CreateConfigurationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationProfile {
+    public func createConfigurationProfile(_ input: CreateConfigurationProfileRequest, logger: Logger = .current) async throws -> ConfigurationProfile {
         try await self.client.execute(
             operation: "CreateConfigurationProfile", 
             path: "/applications/{ApplicationId}/configurationprofiles", 
@@ -194,7 +194,7 @@ public struct AppConfig: AWSService {
         tags: [String: String]? = nil,
         type: String? = nil,
         validators: [Validator]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationProfile {
         let input = CreateConfigurationProfileRequest(
             applicationId: applicationId, 
@@ -213,7 +213,7 @@ public struct AppConfig: AWSService {
     /// Creates a deployment strategy that defines important criteria for rolling out your configuration to the designated targets. A deployment strategy includes the overall duration required, a percentage of targets to receive the deployment during each interval, an algorithm that defines how percentage grows, and bake time.
     @Sendable
     @inlinable
-    public func createDeploymentStrategy(_ input: CreateDeploymentStrategyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeploymentStrategy {
+    public func createDeploymentStrategy(_ input: CreateDeploymentStrategyRequest, logger: Logger = .current) async throws -> DeploymentStrategy {
         try await self.client.execute(
             operation: "CreateDeploymentStrategy", 
             path: "/deploymentstrategies", 
@@ -245,7 +245,7 @@ public struct AppConfig: AWSService {
         name: String,
         replicateTo: ReplicateTo? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeploymentStrategy {
         let input = CreateDeploymentStrategyRequest(
             deploymentDurationInMinutes: deploymentDurationInMinutes, 
@@ -263,7 +263,7 @@ public struct AppConfig: AWSService {
     /// Creates an environment. For each application, you define one or more environments. An environment is a deployment group of AppConfig targets, such as applications in a Beta or Production environment. You can also define environments for application subcomponents such as the Web, Mobile and Back-end components for your application. You can configure Amazon CloudWatch alarms for each environment. The system monitors alarms during a configuration deployment. If an alarm is triggered, the system rolls back the configuration.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Environment {
+    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = .current) async throws -> Environment {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/applications/{ApplicationId}/environments", 
@@ -289,7 +289,7 @@ public struct AppConfig: AWSService {
         monitors: [Monitor]? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Environment {
         let input = CreateEnvironmentRequest(
             applicationId: applicationId, 
@@ -304,7 +304,7 @@ public struct AppConfig: AWSService {
     /// Creates an experiment definition in AppConfig. An experiment definition describes the purpose, scope, and operational configuration of an experiment, including the target audience, feature flag, and treatment configurations.
     @Sendable
     @inlinable
-    public func createExperimentDefinition(_ input: CreateExperimentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentDefinition {
+    public func createExperimentDefinition(_ input: CreateExperimentDefinitionRequest, logger: Logger = .current) async throws -> ExperimentDefinition {
         try await self.client.execute(
             operation: "CreateExperimentDefinition", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions", 
@@ -344,7 +344,7 @@ public struct AppConfig: AWSService {
         name: String,
         tags: [String: String]? = nil,
         treatments: [TreatmentInput],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentDefinition {
         let input = CreateExperimentDefinitionRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -366,7 +366,7 @@ public struct AppConfig: AWSService {
     /// Creates an AppConfig extension. An extension augments your ability to inject logic or behavior at different points during the AppConfig workflow of creating or deploying a configuration. You can create your own extensions or use the Amazon Web Services authored extensions provided by AppConfig. For an AppConfig extension that uses Lambda, you must create a Lambda function to perform any computation and processing defined in the extension. If you plan to create custom versions of the Amazon Web Services authored notification extensions, you only need to specify an Amazon Resource Name (ARN) in the Uri field for the new extension version.   For a custom EventBridge notification extension, enter the ARN of the EventBridge default events in the Uri field.   For a custom Amazon SNS notification extension, enter the ARN of an Amazon SNS topic in the Uri field.   For a custom Amazon SQS notification extension, enter the ARN of an Amazon SQS message queue in the Uri field.    For more information about extensions, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func createExtension(_ input: CreateExtensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Extension {
+    public func createExtension(_ input: CreateExtensionRequest, logger: Logger = .current) async throws -> Extension {
         try await self.client.execute(
             operation: "CreateExtension", 
             path: "/extensions", 
@@ -394,7 +394,7 @@ public struct AppConfig: AWSService {
         name: String,
         parameters: [String: Parameter]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Extension {
         let input = CreateExtensionRequest(
             actions: actions, 
@@ -410,7 +410,7 @@ public struct AppConfig: AWSService {
     /// When you create an extension or configure an Amazon Web Services authored extension, you associate the extension with an AppConfig application, environment, or configuration profile. For example, you can choose to run the AppConfig deployment events to Amazon SNS Amazon Web Services authored extension and receive notifications on an Amazon SNS topic anytime a configuration deployment is started for a specific application. Defining which extension to associate with an AppConfig resource is called an extension association. An extension association is a specified relationship between an extension and an AppConfig resource, such as an application or a configuration profile. For more information about extensions and associations, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func createExtensionAssociation(_ input: CreateExtensionAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtensionAssociation {
+    public func createExtensionAssociation(_ input: CreateExtensionAssociationRequest, logger: Logger = .current) async throws -> ExtensionAssociation {
         try await self.client.execute(
             operation: "CreateExtensionAssociation", 
             path: "/extensionassociations", 
@@ -436,7 +436,7 @@ public struct AppConfig: AWSService {
         parameters: [String: String]? = nil,
         resourceIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtensionAssociation {
         let input = CreateExtensionAssociationRequest(
             extensionIdentifier: extensionIdentifier, 
@@ -451,7 +451,7 @@ public struct AppConfig: AWSService {
     /// Creates a new configuration in the AppConfig hosted configuration store. If you're creating a feature flag, we recommend you familiarize yourself with the JSON schema for feature flag data. For more information, see Type reference for AWS.AppConfig.FeatureFlags in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func createHostedConfigurationVersion(_ input: CreateHostedConfigurationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> HostedConfigurationVersion {
+    public func createHostedConfigurationVersion(_ input: CreateHostedConfigurationVersionRequest, logger: Logger = .current) async throws -> HostedConfigurationVersion {
         try await self.client.execute(
             operation: "CreateHostedConfigurationVersion", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions", 
@@ -481,7 +481,7 @@ public struct AppConfig: AWSService {
         description: String? = nil,
         latestVersionNumber: Int? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HostedConfigurationVersion {
         let input = CreateHostedConfigurationVersionRequest(
             applicationId: applicationId, 
@@ -498,7 +498,7 @@ public struct AppConfig: AWSService {
     /// Deletes an application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{ApplicationId}", 
@@ -516,7 +516,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func deleteApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationRequest(
             applicationId: applicationId
@@ -527,7 +527,7 @@ public struct AppConfig: AWSService {
     /// Deletes a configuration profile. To prevent users from unintentionally deleting actively-used configuration profiles, enable deletion protection.
     @Sendable
     @inlinable
-    public func deleteConfigurationProfile(_ input: DeleteConfigurationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfigurationProfile(_ input: DeleteConfigurationProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfigurationProfile", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}", 
@@ -549,7 +549,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         configurationProfileId: String,
         deletionProtectionCheck: DeletionProtectionCheck? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigurationProfileRequest(
             applicationId: applicationId, 
@@ -562,7 +562,7 @@ public struct AppConfig: AWSService {
     /// Deletes a deployment strategy.
     @Sendable
     @inlinable
-    public func deleteDeploymentStrategy(_ input: DeleteDeploymentStrategyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeploymentStrategy(_ input: DeleteDeploymentStrategyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeploymentStrategy", 
             path: "/deployementstrategies/{DeploymentStrategyId}", 
@@ -580,7 +580,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func deleteDeploymentStrategy(
         deploymentStrategyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeploymentStrategyRequest(
             deploymentStrategyId: deploymentStrategyId
@@ -591,7 +591,7 @@ public struct AppConfig: AWSService {
     /// Deletes an environment. To prevent users from unintentionally deleting actively-used environments, enable deletion protection.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}", 
@@ -613,7 +613,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         deletionProtectionCheck: DeletionProtectionCheck? = nil,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEnvironmentRequest(
             applicationId: applicationId, 
@@ -626,7 +626,7 @@ public struct AppConfig: AWSService {
     /// Deletes an experiment definition. You can archive the definition to hide it from the active list while preserving it for future reference, or permanently delete it along with all associated run history.
     @Sendable
     @inlinable
-    public func deleteExperimentDefinition(_ input: DeleteExperimentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteExperimentDefinition(_ input: DeleteExperimentDefinitionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteExperimentDefinition", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}", 
@@ -648,7 +648,7 @@ public struct AppConfig: AWSService {
         applicationIdentifier: String,
         deleteType: DeleteType? = nil,
         experimentDefinitionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteExperimentDefinitionRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -661,7 +661,7 @@ public struct AppConfig: AWSService {
     /// Deletes an AppConfig extension. You must delete all associations to an extension before you delete the extension.
     @Sendable
     @inlinable
-    public func deleteExtension(_ input: DeleteExtensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteExtension(_ input: DeleteExtensionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteExtension", 
             path: "/extensions/{ExtensionIdentifier}", 
@@ -681,7 +681,7 @@ public struct AppConfig: AWSService {
     public func deleteExtension(
         extensionIdentifier: String,
         versionNumber: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteExtensionRequest(
             extensionIdentifier: extensionIdentifier, 
@@ -693,7 +693,7 @@ public struct AppConfig: AWSService {
     /// Deletes an extension association. This action doesn't delete extensions defined in the association.
     @Sendable
     @inlinable
-    public func deleteExtensionAssociation(_ input: DeleteExtensionAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteExtensionAssociation(_ input: DeleteExtensionAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteExtensionAssociation", 
             path: "/extensionassociations/{ExtensionAssociationId}", 
@@ -711,7 +711,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func deleteExtensionAssociation(
         extensionAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteExtensionAssociationRequest(
             extensionAssociationId: extensionAssociationId
@@ -722,7 +722,7 @@ public struct AppConfig: AWSService {
     /// Deletes a version of a configuration from the AppConfig hosted configuration store.
     @Sendable
     @inlinable
-    public func deleteHostedConfigurationVersion(_ input: DeleteHostedConfigurationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHostedConfigurationVersion(_ input: DeleteHostedConfigurationVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHostedConfigurationVersion", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}", 
@@ -744,7 +744,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         configurationProfileId: String,
         versionNumber: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHostedConfigurationVersionRequest(
             applicationId: applicationId, 
@@ -757,7 +757,7 @@ public struct AppConfig: AWSService {
     /// Returns information about the status of the DeletionProtection parameter.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> AccountSettings {
+    public func getAccountSettings(logger: Logger = .current) async throws -> AccountSettings {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/settings", 
@@ -770,7 +770,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about an application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{ApplicationId}", 
@@ -788,7 +788,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func getApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = GetApplicationRequest(
             applicationId: applicationId
@@ -800,7 +800,7 @@ public struct AppConfig: AWSService {
     @available(*, deprecated, message: "This API has been deprecated in favor of the GetLatestConfiguration API used in conjunction with StartConfigurationSession.")
     @Sendable
     @inlinable
-    public func getConfiguration(_ input: GetConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Configuration {
+    public func getConfiguration(_ input: GetConfigurationRequest, logger: Logger = .current) async throws -> Configuration {
         try await self.client.execute(
             operation: "GetConfiguration", 
             path: "/applications/{Application}/environments/{Environment}/configurations/{Configuration}", 
@@ -827,7 +827,7 @@ public struct AppConfig: AWSService {
         clientId: String,
         configuration: String,
         environment: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Configuration {
         let input = GetConfigurationRequest(
             application: application, 
@@ -842,7 +842,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about a configuration profile.
     @Sendable
     @inlinable
-    public func getConfigurationProfile(_ input: GetConfigurationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationProfile {
+    public func getConfigurationProfile(_ input: GetConfigurationProfileRequest, logger: Logger = .current) async throws -> ConfigurationProfile {
         try await self.client.execute(
             operation: "GetConfigurationProfile", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}", 
@@ -862,7 +862,7 @@ public struct AppConfig: AWSService {
     public func getConfigurationProfile(
         applicationId: String,
         configurationProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationProfile {
         let input = GetConfigurationProfileRequest(
             applicationId: applicationId, 
@@ -874,7 +874,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about a configuration deployment.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployment {
+    public func getDeployment(_ input: GetDeploymentRequest, logger: Logger = .current) async throws -> Deployment {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}", 
@@ -896,7 +896,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         deploymentNumber: Int,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployment {
         let input = GetDeploymentRequest(
             applicationId: applicationId, 
@@ -909,7 +909,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about a deployment strategy. A deployment strategy defines important criteria for rolling out your configuration to the designated targets. A deployment strategy includes the overall duration required, a percentage of targets to receive the deployment during each interval, an algorithm that defines how percentage grows, and bake time.
     @Sendable
     @inlinable
-    public func getDeploymentStrategy(_ input: GetDeploymentStrategyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeploymentStrategy {
+    public func getDeploymentStrategy(_ input: GetDeploymentStrategyRequest, logger: Logger = .current) async throws -> DeploymentStrategy {
         try await self.client.execute(
             operation: "GetDeploymentStrategy", 
             path: "/deploymentstrategies/{DeploymentStrategyId}", 
@@ -927,7 +927,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func getDeploymentStrategy(
         deploymentStrategyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeploymentStrategy {
         let input = GetDeploymentStrategyRequest(
             deploymentStrategyId: deploymentStrategyId
@@ -938,7 +938,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about an environment. An environment is a deployment group of AppConfig applications, such as applications in a Production environment or in an EU_Region environment. Each configuration deployment targets an environment. You can enable one or more Amazon CloudWatch alarms for an environment. If an alarm is triggered during a deployment, AppConfig roles back the configuration.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Environment {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> Environment {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}", 
@@ -958,7 +958,7 @@ public struct AppConfig: AWSService {
     public func getEnvironment(
         applicationId: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Environment {
         let input = GetEnvironmentRequest(
             applicationId: applicationId, 
@@ -970,7 +970,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about an experiment definition.
     @Sendable
     @inlinable
-    public func getExperimentDefinition(_ input: GetExperimentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentDefinition {
+    public func getExperimentDefinition(_ input: GetExperimentDefinitionRequest, logger: Logger = .current) async throws -> ExperimentDefinition {
         try await self.client.execute(
             operation: "GetExperimentDefinition", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}", 
@@ -990,7 +990,7 @@ public struct AppConfig: AWSService {
     public func getExperimentDefinition(
         applicationIdentifier: String,
         experimentDefinitionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentDefinition {
         let input = GetExperimentDefinitionRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1002,7 +1002,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about an experiment run, including its status, start time, and exposure settings.
     @Sendable
     @inlinable
-    public func getExperimentRun(_ input: GetExperimentRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentRun {
+    public func getExperimentRun(_ input: GetExperimentRunRequest, logger: Logger = .current) async throws -> ExperimentRun {
         try await self.client.execute(
             operation: "GetExperimentRun", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}", 
@@ -1024,7 +1024,7 @@ public struct AppConfig: AWSService {
         applicationIdentifier: String,
         experimentDefinitionIdentifier: String,
         run: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentRun {
         let input = GetExperimentRunRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1037,7 +1037,7 @@ public struct AppConfig: AWSService {
     /// Returns information about an AppConfig extension.
     @Sendable
     @inlinable
-    public func getExtension(_ input: GetExtensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Extension {
+    public func getExtension(_ input: GetExtensionRequest, logger: Logger = .current) async throws -> Extension {
         try await self.client.execute(
             operation: "GetExtension", 
             path: "/extensions/{ExtensionIdentifier}", 
@@ -1057,7 +1057,7 @@ public struct AppConfig: AWSService {
     public func getExtension(
         extensionIdentifier: String,
         versionNumber: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Extension {
         let input = GetExtensionRequest(
             extensionIdentifier: extensionIdentifier, 
@@ -1069,7 +1069,7 @@ public struct AppConfig: AWSService {
     /// Returns information about an AppConfig extension association. For more information about extensions and associations, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func getExtensionAssociation(_ input: GetExtensionAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtensionAssociation {
+    public func getExtensionAssociation(_ input: GetExtensionAssociationRequest, logger: Logger = .current) async throws -> ExtensionAssociation {
         try await self.client.execute(
             operation: "GetExtensionAssociation", 
             path: "/extensionassociations/{ExtensionAssociationId}", 
@@ -1087,7 +1087,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func getExtensionAssociation(
         extensionAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtensionAssociation {
         let input = GetExtensionAssociationRequest(
             extensionAssociationId: extensionAssociationId
@@ -1098,7 +1098,7 @@ public struct AppConfig: AWSService {
     /// Retrieves information about a specific configuration version.
     @Sendable
     @inlinable
-    public func getHostedConfigurationVersion(_ input: GetHostedConfigurationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> HostedConfigurationVersion {
+    public func getHostedConfigurationVersion(_ input: GetHostedConfigurationVersionRequest, logger: Logger = .current) async throws -> HostedConfigurationVersion {
         try await self.client.execute(
             operation: "GetHostedConfigurationVersion", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}", 
@@ -1120,7 +1120,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         configurationProfileId: String,
         versionNumber: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HostedConfigurationVersion {
         let input = GetHostedConfigurationVersionRequest(
             applicationId: applicationId, 
@@ -1133,7 +1133,7 @@ public struct AppConfig: AWSService {
     /// Lists all applications in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Applications {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> Applications {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -1153,7 +1153,7 @@ public struct AppConfig: AWSService {
     public func listApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Applications {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -1165,7 +1165,7 @@ public struct AppConfig: AWSService {
     /// Lists the configuration profiles for an application.
     @Sendable
     @inlinable
-    public func listConfigurationProfiles(_ input: ListConfigurationProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationProfiles {
+    public func listConfigurationProfiles(_ input: ListConfigurationProfilesRequest, logger: Logger = .current) async throws -> ConfigurationProfiles {
         try await self.client.execute(
             operation: "ListConfigurationProfiles", 
             path: "/applications/{ApplicationId}/configurationprofiles", 
@@ -1189,7 +1189,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationProfiles {
         let input = ListConfigurationProfilesRequest(
             applicationId: applicationId, 
@@ -1203,7 +1203,7 @@ public struct AppConfig: AWSService {
     /// Lists deployment strategies.
     @Sendable
     @inlinable
-    public func listDeploymentStrategies(_ input: ListDeploymentStrategiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeploymentStrategies {
+    public func listDeploymentStrategies(_ input: ListDeploymentStrategiesRequest, logger: Logger = .current) async throws -> DeploymentStrategies {
         try await self.client.execute(
             operation: "ListDeploymentStrategies", 
             path: "/deploymentstrategies", 
@@ -1223,7 +1223,7 @@ public struct AppConfig: AWSService {
     public func listDeploymentStrategies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeploymentStrategies {
         let input = ListDeploymentStrategiesRequest(
             maxResults: maxResults, 
@@ -1235,7 +1235,7 @@ public struct AppConfig: AWSService {
     /// Lists the deployments for an environment in descending deployment number order.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployments {
+    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logger = .current) async throws -> Deployments {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments", 
@@ -1259,7 +1259,7 @@ public struct AppConfig: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployments {
         let input = ListDeploymentsRequest(
             applicationId: applicationId, 
@@ -1273,7 +1273,7 @@ public struct AppConfig: AWSService {
     /// Lists the environments for an application.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Environments {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> Environments {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/applications/{ApplicationId}/environments", 
@@ -1295,7 +1295,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Environments {
         let input = ListEnvironmentsRequest(
             applicationId: applicationId, 
@@ -1308,7 +1308,7 @@ public struct AppConfig: AWSService {
     /// Lists the experiment definitions for an account. You can filter results by application, configuration profile, environment, or status.
     @Sendable
     @inlinable
-    public func listExperimentDefinitions(_ input: ListExperimentDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentDefinitions {
+    public func listExperimentDefinitions(_ input: ListExperimentDefinitionsRequest, logger: Logger = .current) async throws -> ExperimentDefinitions {
         try await self.client.execute(
             operation: "ListExperimentDefinitions", 
             path: "/experimentdefinitions", 
@@ -1336,7 +1336,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: ExperimentDefinitionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentDefinitions {
         let input = ListExperimentDefinitionsRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1352,7 +1352,7 @@ public struct AppConfig: AWSService {
     /// Lists the events for a specified experiment run. Events provide a timeline of actions and state changes that occurred during the run.
     @Sendable
     @inlinable
-    public func listExperimentRunEvents(_ input: ListExperimentRunEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentRunEvents {
+    public func listExperimentRunEvents(_ input: ListExperimentRunEventsRequest, logger: Logger = .current) async throws -> ExperimentRunEvents {
         try await self.client.execute(
             operation: "ListExperimentRunEvents", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/events", 
@@ -1378,7 +1378,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         run: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentRunEvents {
         let input = ListExperimentRunEventsRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1393,7 +1393,7 @@ public struct AppConfig: AWSService {
     /// Lists the experiment runs for a specified experiment definition. You can filter by status.
     @Sendable
     @inlinable
-    public func listExperimentRuns(_ input: ListExperimentRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentRuns {
+    public func listExperimentRuns(_ input: ListExperimentRunsRequest, logger: Logger = .current) async throws -> ExperimentRuns {
         try await self.client.execute(
             operation: "ListExperimentRuns", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns", 
@@ -1419,7 +1419,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: ExperimentRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentRuns {
         let input = ListExperimentRunsRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1434,7 +1434,7 @@ public struct AppConfig: AWSService {
     /// Lists all AppConfig extension associations in the account. For more information about extensions and associations, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func listExtensionAssociations(_ input: ListExtensionAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtensionAssociations {
+    public func listExtensionAssociations(_ input: ListExtensionAssociationsRequest, logger: Logger = .current) async throws -> ExtensionAssociations {
         try await self.client.execute(
             operation: "ListExtensionAssociations", 
             path: "/extensionassociations", 
@@ -1460,7 +1460,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtensionAssociations {
         let input = ListExtensionAssociationsRequest(
             extensionIdentifier: extensionIdentifier, 
@@ -1475,7 +1475,7 @@ public struct AppConfig: AWSService {
     /// Lists all custom and Amazon Web Services authored AppConfig extensions in the account. For more information about extensions, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func listExtensions(_ input: ListExtensionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Extensions {
+    public func listExtensions(_ input: ListExtensionsRequest, logger: Logger = .current) async throws -> Extensions {
         try await self.client.execute(
             operation: "ListExtensions", 
             path: "/extensions", 
@@ -1497,7 +1497,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Extensions {
         let input = ListExtensionsRequest(
             maxResults: maxResults, 
@@ -1510,7 +1510,7 @@ public struct AppConfig: AWSService {
     /// Lists configurations stored in the AppConfig hosted configuration store by version.
     @Sendable
     @inlinable
-    public func listHostedConfigurationVersions(_ input: ListHostedConfigurationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> HostedConfigurationVersions {
+    public func listHostedConfigurationVersions(_ input: ListHostedConfigurationVersionsRequest, logger: Logger = .current) async throws -> HostedConfigurationVersions {
         try await self.client.execute(
             operation: "ListHostedConfigurationVersions", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions", 
@@ -1536,7 +1536,7 @@ public struct AppConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> HostedConfigurationVersions {
         let input = ListHostedConfigurationVersionsRequest(
             applicationId: applicationId, 
@@ -1551,7 +1551,7 @@ public struct AppConfig: AWSService {
     /// Retrieves the list of key-value tags assigned to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResourceTags {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ResourceTags {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1569,7 +1569,7 @@ public struct AppConfig: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResourceTags {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1580,7 +1580,7 @@ public struct AppConfig: AWSService {
     /// Starts a deployment.  AppConfig Agent supports deploying feature flag or free-form configuration data to specific segments or individual users during a gradual rollout. Entity-based gradual deployments ensure that once a user or segment receives a configuration version, they continue to receive that same version throughout the deployment period, regardless of which compute resource serves their requests. For more information, see Using AppConfig Agent for user-based or entity-based gradual deployments
     @Sendable
     @inlinable
-    public func startDeployment(_ input: StartDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployment {
+    public func startDeployment(_ input: StartDeploymentRequest, logger: Logger = .current) async throws -> Deployment {
         try await self.client.execute(
             operation: "StartDeployment", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments", 
@@ -1616,7 +1616,7 @@ public struct AppConfig: AWSService {
         kmsKeyIdentifier: String? = nil,
         latestDeploymentNumber: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployment {
         let input = StartDeploymentRequest(
             applicationId: applicationId, 
@@ -1636,7 +1636,7 @@ public struct AppConfig: AWSService {
     /// Starts an experiment run for the specified experiment definition. An experiment run delivers treatments to the target audience and collects metrics. You can start multiple experiment runs from the same experiment definition.  Billing for this experiment begins when you call this operation and continues until the experiment is stopped. For pricing details, see AppConfig pricing.
     @Sendable
     @inlinable
-    public func startExperimentRun(_ input: StartExperimentRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentRun {
+    public func startExperimentRun(_ input: StartExperimentRunRequest, logger: Logger = .current) async throws -> ExperimentRun {
         try await self.client.execute(
             operation: "StartExperimentRun", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns", 
@@ -1666,7 +1666,7 @@ public struct AppConfig: AWSService {
         exposurePercentage: Float? = nil,
         tags: [String: String]? = nil,
         treatmentOverrides: TreatmentOverrides? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentRun {
         let input = StartExperimentRunRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1683,7 +1683,7 @@ public struct AppConfig: AWSService {
     /// Stops a deployment. This API action works only on deployments that have a status of DEPLOYING, unless an AllowRevert parameter is supplied. If the AllowRevert parameter is supplied, the status of an in-progress deployment will be ROLLED_BACK. The status of a completed deployment will be REVERTED. AppConfig only allows a revert within 72 hours of deployment completion.
     @Sendable
     @inlinable
-    public func stopDeployment(_ input: StopDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Deployment {
+    public func stopDeployment(_ input: StopDeploymentRequest, logger: Logger = .current) async throws -> Deployment {
         try await self.client.execute(
             operation: "StopDeployment", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}", 
@@ -1707,7 +1707,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         deploymentNumber: Int,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Deployment {
         let input = StopDeploymentRequest(
             allowRevert: allowRevert, 
@@ -1721,7 +1721,7 @@ public struct AppConfig: AWSService {
     /// Stops a running experiment. Stopping an experiment run ends audience exposure and returns users to the currently deployed feature flag configuration.
     @Sendable
     @inlinable
-    public func stopExperimentRun(_ input: StopExperimentRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentRun {
+    public func stopExperimentRun(_ input: StopExperimentRunRequest, logger: Logger = .current) async throws -> ExperimentRun {
         try await self.client.execute(
             operation: "StopExperimentRun", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/stop", 
@@ -1747,7 +1747,7 @@ public struct AppConfig: AWSService {
         experimentDefinitionIdentifier: String,
         result: ExperimentRunResult? = nil,
         run: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentRun {
         let input = StopExperimentRunRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1762,7 +1762,7 @@ public struct AppConfig: AWSService {
     /// Assigns metadata to an AppConfig resource. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define. You can specify a maximum of 50 tags for a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1782,7 +1782,7 @@ public struct AppConfig: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1794,7 +1794,7 @@ public struct AppConfig: AWSService {
     /// Deletes a tag key and value from an AppConfig resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1814,7 +1814,7 @@ public struct AppConfig: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1826,7 +1826,7 @@ public struct AppConfig: AWSService {
     /// Updates the value of the DeletionProtection parameter.
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AccountSettings {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = .current) async throws -> AccountSettings {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/settings", 
@@ -1846,7 +1846,7 @@ public struct AppConfig: AWSService {
     public func updateAccountSettings(
         deletionProtection: DeletionProtectionSettings? = nil,
         vendedMetrics: VendedMetricsSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AccountSettings {
         let input = UpdateAccountSettingsRequest(
             deletionProtection: deletionProtection, 
@@ -1858,7 +1858,7 @@ public struct AppConfig: AWSService {
     /// Updates an application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{ApplicationId}", 
@@ -1880,7 +1880,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = UpdateApplicationRequest(
             applicationId: applicationId, 
@@ -1893,7 +1893,7 @@ public struct AppConfig: AWSService {
     /// Updates a configuration profile.
     @Sendable
     @inlinable
-    public func updateConfigurationProfile(_ input: UpdateConfigurationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationProfile {
+    public func updateConfigurationProfile(_ input: UpdateConfigurationProfileRequest, logger: Logger = .current) async throws -> ConfigurationProfile {
         try await self.client.execute(
             operation: "UpdateConfigurationProfile", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}", 
@@ -1923,7 +1923,7 @@ public struct AppConfig: AWSService {
         name: String? = nil,
         retrievalRoleArn: String? = nil,
         validators: [Validator]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationProfile {
         let input = UpdateConfigurationProfileRequest(
             applicationId: applicationId, 
@@ -1940,7 +1940,7 @@ public struct AppConfig: AWSService {
     /// Updates a deployment strategy.
     @Sendable
     @inlinable
-    public func updateDeploymentStrategy(_ input: UpdateDeploymentStrategyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeploymentStrategy {
+    public func updateDeploymentStrategy(_ input: UpdateDeploymentStrategyRequest, logger: Logger = .current) async throws -> DeploymentStrategy {
         try await self.client.execute(
             operation: "UpdateDeploymentStrategy", 
             path: "/deploymentstrategies/{DeploymentStrategyId}", 
@@ -1968,7 +1968,7 @@ public struct AppConfig: AWSService {
         finalBakeTimeInMinutes: Int? = nil,
         growthFactor: Float? = nil,
         growthType: GrowthType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeploymentStrategy {
         let input = UpdateDeploymentStrategyRequest(
             deploymentDurationInMinutes: deploymentDurationInMinutes, 
@@ -1984,7 +1984,7 @@ public struct AppConfig: AWSService {
     /// Updates an environment.
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Environment {
+    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = .current) async throws -> Environment {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/applications/{ApplicationId}/environments/{EnvironmentId}", 
@@ -2010,7 +2010,7 @@ public struct AppConfig: AWSService {
         environmentId: String,
         monitors: [Monitor]? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Environment {
         let input = UpdateEnvironmentRequest(
             applicationId: applicationId, 
@@ -2025,7 +2025,7 @@ public struct AppConfig: AWSService {
     /// Updates an experiment definition. You can update treatments, the control, audience rules, and other properties. You cannot update an experiment definition while an experiment run is active.
     @Sendable
     @inlinable
-    public func updateExperimentDefinition(_ input: UpdateExperimentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentDefinition {
+    public func updateExperimentDefinition(_ input: UpdateExperimentDefinitionRequest, logger: Logger = .current) async throws -> ExperimentDefinition {
         try await self.client.execute(
             operation: "UpdateExperimentDefinition", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}", 
@@ -2057,7 +2057,7 @@ public struct AppConfig: AWSService {
         hypothesis: String? = nil,
         launchCriteria: String? = nil,
         treatments: [TreatmentInput]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentDefinition {
         let input = UpdateExperimentDefinitionRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -2075,7 +2075,7 @@ public struct AppConfig: AWSService {
     /// Updates a running experiment. Use this operation to increase audience exposure, modify treatment assignment overrides, or update the description of an active experiment run. Audience exposure can only be increased, not decreased.
     @Sendable
     @inlinable
-    public func updateExperimentRun(_ input: UpdateExperimentRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExperimentRun {
+    public func updateExperimentRun(_ input: UpdateExperimentRunRequest, logger: Logger = .current) async throws -> ExperimentRun {
         try await self.client.execute(
             operation: "UpdateExperimentRun", 
             path: "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/update", 
@@ -2105,7 +2105,7 @@ public struct AppConfig: AWSService {
         exposurePercentage: Float? = nil,
         run: Int,
         treatmentOverrides: TreatmentOverrides? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExperimentRun {
         let input = UpdateExperimentRunRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -2122,7 +2122,7 @@ public struct AppConfig: AWSService {
     /// Updates an AppConfig extension. For more information about extensions, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func updateExtension(_ input: UpdateExtensionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Extension {
+    public func updateExtension(_ input: UpdateExtensionRequest, logger: Logger = .current) async throws -> Extension {
         try await self.client.execute(
             operation: "UpdateExtension", 
             path: "/extensions/{ExtensionIdentifier}", 
@@ -2148,7 +2148,7 @@ public struct AppConfig: AWSService {
         extensionIdentifier: String,
         parameters: [String: Parameter]? = nil,
         versionNumber: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Extension {
         let input = UpdateExtensionRequest(
             actions: actions, 
@@ -2163,7 +2163,7 @@ public struct AppConfig: AWSService {
     /// Updates an association. For more information about extensions and associations, see Extending workflows in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func updateExtensionAssociation(_ input: UpdateExtensionAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtensionAssociation {
+    public func updateExtensionAssociation(_ input: UpdateExtensionAssociationRequest, logger: Logger = .current) async throws -> ExtensionAssociation {
         try await self.client.execute(
             operation: "UpdateExtensionAssociation", 
             path: "/extensionassociations/{ExtensionAssociationId}", 
@@ -2183,7 +2183,7 @@ public struct AppConfig: AWSService {
     public func updateExtensionAssociation(
         extensionAssociationId: String,
         parameters: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtensionAssociation {
         let input = UpdateExtensionAssociationRequest(
             extensionAssociationId: extensionAssociationId, 
@@ -2195,7 +2195,7 @@ public struct AppConfig: AWSService {
     /// Uses the validators in a configuration profile to validate a configuration.
     @Sendable
     @inlinable
-    public func validateConfiguration(_ input: ValidateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func validateConfiguration(_ input: ValidateConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ValidateConfiguration", 
             path: "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/validators", 
@@ -2217,7 +2217,7 @@ public struct AppConfig: AWSService {
         applicationId: String,
         configurationProfileId: String,
         configurationVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ValidateConfigurationRequest(
             applicationId: applicationId, 
@@ -2249,7 +2249,7 @@ extension AppConfig {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, Applications> {
         return .init(
             input: input,
@@ -2267,7 +2267,7 @@ extension AppConfig {
     @inlinable
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, Applications> {
         let input = ListApplicationsRequest(
             maxResults: maxResults
@@ -2283,7 +2283,7 @@ extension AppConfig {
     @inlinable
     public func listConfigurationProfilesPaginator(
         _ input: ListConfigurationProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationProfilesRequest, ConfigurationProfiles> {
         return .init(
             input: input,
@@ -2305,7 +2305,7 @@ extension AppConfig {
         applicationId: String,
         maxResults: Int? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationProfilesRequest, ConfigurationProfiles> {
         let input = ListConfigurationProfilesRequest(
             applicationId: applicationId, 
@@ -2323,7 +2323,7 @@ extension AppConfig {
     @inlinable
     public func listDeploymentStrategiesPaginator(
         _ input: ListDeploymentStrategiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentStrategiesRequest, DeploymentStrategies> {
         return .init(
             input: input,
@@ -2341,7 +2341,7 @@ extension AppConfig {
     @inlinable
     public func listDeploymentStrategiesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentStrategiesRequest, DeploymentStrategies> {
         let input = ListDeploymentStrategiesRequest(
             maxResults: maxResults
@@ -2357,7 +2357,7 @@ extension AppConfig {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsRequest, Deployments> {
         return .init(
             input: input,
@@ -2379,7 +2379,7 @@ extension AppConfig {
         applicationId: String,
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsRequest, Deployments> {
         let input = ListDeploymentsRequest(
             applicationId: applicationId, 
@@ -2397,7 +2397,7 @@ extension AppConfig {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, Environments> {
         return .init(
             input: input,
@@ -2417,7 +2417,7 @@ extension AppConfig {
     public func listEnvironmentsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, Environments> {
         let input = ListEnvironmentsRequest(
             applicationId: applicationId, 
@@ -2434,7 +2434,7 @@ extension AppConfig {
     @inlinable
     public func listExperimentDefinitionsPaginator(
         _ input: ListExperimentDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentDefinitionsRequest, ExperimentDefinitions> {
         return .init(
             input: input,
@@ -2460,7 +2460,7 @@ extension AppConfig {
         environmentIdentifier: String? = nil,
         maxResults: Int? = nil,
         status: ExperimentDefinitionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentDefinitionsRequest, ExperimentDefinitions> {
         let input = ListExperimentDefinitionsRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -2480,7 +2480,7 @@ extension AppConfig {
     @inlinable
     public func listExperimentRunEventsPaginator(
         _ input: ListExperimentRunEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentRunEventsRequest, ExperimentRunEvents> {
         return .init(
             input: input,
@@ -2504,7 +2504,7 @@ extension AppConfig {
         experimentDefinitionIdentifier: String,
         maxResults: Int? = nil,
         run: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentRunEventsRequest, ExperimentRunEvents> {
         let input = ListExperimentRunEventsRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -2523,7 +2523,7 @@ extension AppConfig {
     @inlinable
     public func listExperimentRunsPaginator(
         _ input: ListExperimentRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentRunsRequest, ExperimentRuns> {
         return .init(
             input: input,
@@ -2547,7 +2547,7 @@ extension AppConfig {
         experimentDefinitionIdentifier: String,
         maxResults: Int? = nil,
         status: ExperimentRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentRunsRequest, ExperimentRuns> {
         let input = ListExperimentRunsRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -2566,7 +2566,7 @@ extension AppConfig {
     @inlinable
     public func listExtensionAssociationsPaginator(
         _ input: ListExtensionAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExtensionAssociationsRequest, ExtensionAssociations> {
         return .init(
             input: input,
@@ -2590,7 +2590,7 @@ extension AppConfig {
         extensionVersionNumber: Int? = nil,
         maxResults: Int? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExtensionAssociationsRequest, ExtensionAssociations> {
         let input = ListExtensionAssociationsRequest(
             extensionIdentifier: extensionIdentifier, 
@@ -2609,7 +2609,7 @@ extension AppConfig {
     @inlinable
     public func listExtensionsPaginator(
         _ input: ListExtensionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExtensionsRequest, Extensions> {
         return .init(
             input: input,
@@ -2629,7 +2629,7 @@ extension AppConfig {
     public func listExtensionsPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExtensionsRequest, Extensions> {
         let input = ListExtensionsRequest(
             maxResults: maxResults, 
@@ -2646,7 +2646,7 @@ extension AppConfig {
     @inlinable
     public func listHostedConfigurationVersionsPaginator(
         _ input: ListHostedConfigurationVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHostedConfigurationVersionsRequest, HostedConfigurationVersions> {
         return .init(
             input: input,
@@ -2670,7 +2670,7 @@ extension AppConfig {
         configurationProfileId: String,
         maxResults: Int? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHostedConfigurationVersionsRequest, HostedConfigurationVersions> {
         let input = ListHostedConfigurationVersionsRequest(
             applicationId: applicationId, 
@@ -2827,7 +2827,7 @@ extension AppConfig {
     public func waitUntilDeploymentComplete(
         _ input: GetDeploymentRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetDeploymentRequest, _>(
             acceptors: [
@@ -2852,7 +2852,7 @@ extension AppConfig {
         applicationId: String,
         deploymentNumber: Int,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetDeploymentRequest(
             applicationId: applicationId, 
@@ -2871,7 +2871,7 @@ extension AppConfig {
     public func waitUntilEnvironmentReadyForDeployment(
         _ input: GetEnvironmentRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetEnvironmentRequest, _>(
             acceptors: [
@@ -2894,7 +2894,7 @@ extension AppConfig {
     public func waitUntilEnvironmentReadyForDeployment(
         applicationId: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetEnvironmentRequest(
             applicationId: applicationId, 

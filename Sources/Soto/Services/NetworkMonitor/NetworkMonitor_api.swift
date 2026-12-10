@@ -118,7 +118,7 @@ public struct NetworkMonitor: AWSService {
     /// Creates a monitor between a source subnet and destination IP address. Within a monitor you'll create one or more probes that monitor network traffic between your source Amazon Web Services VPC subnets and your destination IP addresses. Each probe then aggregates and sends metrics to Amazon CloudWatch. You can also create a monitor with probes using this command. For each probe, you define the following:    source—The subnet IDs where the probes will be created.    destination— The target destination IP address for the probe.    destinationPort—Required only if the protocol is TCP.    protocol—The communication protocol between the source and destination. This will be either TCP or ICMP.    packetSize—The size of the packets. This must be a number between 56 and 8500.   (Optional) tags —Key-value pairs created and assigned to the probe.
     @Sendable
     @inlinable
-    public func createMonitor(_ input: CreateMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitorOutput {
+    public func createMonitor(_ input: CreateMonitorInput, logger: Logger = .current) async throws -> CreateMonitorOutput {
         try await self.client.execute(
             operation: "CreateMonitor", 
             path: "/monitors", 
@@ -144,7 +144,7 @@ public struct NetworkMonitor: AWSService {
         monitorName: String,
         probes: [CreateMonitorProbeInput]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitorOutput {
         let input = CreateMonitorInput(
             aggregationPeriod: aggregationPeriod, 
@@ -159,7 +159,7 @@ public struct NetworkMonitor: AWSService {
     /// Create a probe within a monitor. Once you create a probe, and it begins monitoring your network traffic, you'll incur billing charges for that probe. This action requires the monitorName parameter. Run ListMonitors to get a list of monitor names. Note the name of the monitorName you want to create the probe for.
     @Sendable
     @inlinable
-    public func createProbe(_ input: CreateProbeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProbeOutput {
+    public func createProbe(_ input: CreateProbeInput, logger: Logger = .current) async throws -> CreateProbeOutput {
         try await self.client.execute(
             operation: "CreateProbe", 
             path: "/monitors/{monitorName}/probes", 
@@ -183,7 +183,7 @@ public struct NetworkMonitor: AWSService {
         monitorName: String,
         probe: ProbeInput,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProbeOutput {
         let input = CreateProbeInput(
             clientToken: clientToken, 
@@ -197,7 +197,7 @@ public struct NetworkMonitor: AWSService {
     /// Deletes a specified monitor. This action requires the monitorName parameter. Run ListMonitors to get a list of monitor names.
     @Sendable
     @inlinable
-    public func deleteMonitor(_ input: DeleteMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMonitorOutput {
+    public func deleteMonitor(_ input: DeleteMonitorInput, logger: Logger = .current) async throws -> DeleteMonitorOutput {
         try await self.client.execute(
             operation: "DeleteMonitor", 
             path: "/monitors/{monitorName}", 
@@ -215,7 +215,7 @@ public struct NetworkMonitor: AWSService {
     @inlinable
     public func deleteMonitor(
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMonitorOutput {
         let input = DeleteMonitorInput(
             monitorName: monitorName
@@ -226,7 +226,7 @@ public struct NetworkMonitor: AWSService {
     /// Deletes the specified probe. Once a probe is deleted you'll no longer incur any billing fees for that probe. This action requires both the monitorName and probeId parameters. Run ListMonitors to get a list of monitor names. Run GetMonitor to get a list of probes and probe IDs. You can only delete a single probe at a time using this action.
     @Sendable
     @inlinable
-    public func deleteProbe(_ input: DeleteProbeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProbeOutput {
+    public func deleteProbe(_ input: DeleteProbeInput, logger: Logger = .current) async throws -> DeleteProbeOutput {
         try await self.client.execute(
             operation: "DeleteProbe", 
             path: "/monitors/{monitorName}/probes/{probeId}", 
@@ -246,7 +246,7 @@ public struct NetworkMonitor: AWSService {
     public func deleteProbe(
         monitorName: String,
         probeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProbeOutput {
         let input = DeleteProbeInput(
             monitorName: monitorName, 
@@ -258,7 +258,7 @@ public struct NetworkMonitor: AWSService {
     /// Returns details about a specific monitor.  This action requires the monitorName parameter. Run ListMonitors to get a list of monitor names.
     @Sendable
     @inlinable
-    public func getMonitor(_ input: GetMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMonitorOutput {
+    public func getMonitor(_ input: GetMonitorInput, logger: Logger = .current) async throws -> GetMonitorOutput {
         try await self.client.execute(
             operation: "GetMonitor", 
             path: "/monitors/{monitorName}", 
@@ -276,7 +276,7 @@ public struct NetworkMonitor: AWSService {
     @inlinable
     public func getMonitor(
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMonitorOutput {
         let input = GetMonitorInput(
             monitorName: monitorName
@@ -287,7 +287,7 @@ public struct NetworkMonitor: AWSService {
     /// Returns the details about a probe. This action requires both the monitorName and probeId parameters. Run ListMonitors to get a list of monitor names. Run GetMonitor to get a list of probes and probe IDs.
     @Sendable
     @inlinable
-    public func getProbe(_ input: GetProbeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProbeOutput {
+    public func getProbe(_ input: GetProbeInput, logger: Logger = .current) async throws -> GetProbeOutput {
         try await self.client.execute(
             operation: "GetProbe", 
             path: "/monitors/{monitorName}/probes/{probeId}", 
@@ -307,7 +307,7 @@ public struct NetworkMonitor: AWSService {
     public func getProbe(
         monitorName: String,
         probeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProbeOutput {
         let input = GetProbeInput(
             monitorName: monitorName, 
@@ -319,7 +319,7 @@ public struct NetworkMonitor: AWSService {
     /// Returns a list of all of your monitors.
     @Sendable
     @inlinable
-    public func listMonitors(_ input: ListMonitorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitorsOutput {
+    public func listMonitors(_ input: ListMonitorsInput, logger: Logger = .current) async throws -> ListMonitorsOutput {
         try await self.client.execute(
             operation: "ListMonitors", 
             path: "/monitors", 
@@ -341,7 +341,7 @@ public struct NetworkMonitor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         state: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitorsOutput {
         let input = ListMonitorsInput(
             maxResults: maxResults, 
@@ -354,7 +354,7 @@ public struct NetworkMonitor: AWSService {
     /// Lists the tags assigned to this resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -372,7 +372,7 @@ public struct NetworkMonitor: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -383,7 +383,7 @@ public struct NetworkMonitor: AWSService {
     /// Adds key-value pairs to a monitor or probe.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -403,7 +403,7 @@ public struct NetworkMonitor: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -415,7 +415,7 @@ public struct NetworkMonitor: AWSService {
     /// Removes a key-value pair from a monitor or probe.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -435,7 +435,7 @@ public struct NetworkMonitor: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -447,7 +447,7 @@ public struct NetworkMonitor: AWSService {
     /// Updates the aggregationPeriod for a monitor. Monitors support an aggregationPeriod of either 30 or 60 seconds. This action requires  the monitorName and probeId parameter. Run ListMonitors to get a list of monitor names.
     @Sendable
     @inlinable
-    public func updateMonitor(_ input: UpdateMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitorOutput {
+    public func updateMonitor(_ input: UpdateMonitorInput, logger: Logger = .current) async throws -> UpdateMonitorOutput {
         try await self.client.execute(
             operation: "UpdateMonitor", 
             path: "/monitors/{monitorName}", 
@@ -467,7 +467,7 @@ public struct NetworkMonitor: AWSService {
     public func updateMonitor(
         aggregationPeriod: Int64,
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitorOutput {
         let input = UpdateMonitorInput(
             aggregationPeriod: aggregationPeriod, 
@@ -479,7 +479,7 @@ public struct NetworkMonitor: AWSService {
     /// Updates a monitor probe. This action requires both the monitorName and probeId parameters. Run ListMonitors to get a list of monitor names. Run GetMonitor to get a list of probes and probe IDs.  You can update the following para create a monitor with probes using this command. For each probe, you define the following:    state—The state of the probe.    destination— The target destination IP address for the probe.    destinationPort—Required only if the protocol is TCP.    protocol—The communication protocol between the source and destination. This will be either TCP or ICMP.    packetSize—The size of the packets. This must be a number between 56 and 8500.   (Optional) tags —Key-value pairs created and assigned to the probe.
     @Sendable
     @inlinable
-    public func updateProbe(_ input: UpdateProbeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProbeOutput {
+    public func updateProbe(_ input: UpdateProbeInput, logger: Logger = .current) async throws -> UpdateProbeOutput {
         try await self.client.execute(
             operation: "UpdateProbe", 
             path: "/monitors/{monitorName}/probes/{probeId}", 
@@ -509,7 +509,7 @@ public struct NetworkMonitor: AWSService {
         probeId: String,
         protocol: `Protocol`? = nil,
         state: ProbeState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProbeOutput {
         let input = UpdateProbeInput(
             destination: destination, 
@@ -545,7 +545,7 @@ extension NetworkMonitor {
     @inlinable
     public func listMonitorsPaginator(
         _ input: ListMonitorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitorsInput, ListMonitorsOutput> {
         return .init(
             input: input,
@@ -565,7 +565,7 @@ extension NetworkMonitor {
     public func listMonitorsPaginator(
         maxResults: Int? = nil,
         state: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitorsInput, ListMonitorsOutput> {
         let input = ListMonitorsInput(
             maxResults: maxResults, 

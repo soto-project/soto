@@ -125,7 +125,7 @@ public struct Sustainability: AWSService {
     /// Returns estimated carbon emission values based on customer grouping and filtering parameters. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func getEstimatedCarbonEmissions(_ input: GetEstimatedCarbonEmissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEstimatedCarbonEmissionsResponse {
+    public func getEstimatedCarbonEmissions(_ input: GetEstimatedCarbonEmissionsRequest, logger: Logger = .current) async throws -> GetEstimatedCarbonEmissionsResponse {
         try await self.client.execute(
             operation: "GetEstimatedCarbonEmissions", 
             path: "/v1/estimated-carbon-emissions", 
@@ -157,7 +157,7 @@ public struct Sustainability: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEstimatedCarbonEmissionsResponse {
         let input = GetEstimatedCarbonEmissionsRequest(
             emissionsTypes: emissionsTypes, 
@@ -175,7 +175,7 @@ public struct Sustainability: AWSService {
     /// Returns the possible dimension values available for a customer's account. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func getEstimatedCarbonEmissionsDimensionValues(_ input: GetEstimatedCarbonEmissionsDimensionValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEstimatedCarbonEmissionsDimensionValuesResponse {
+    public func getEstimatedCarbonEmissionsDimensionValues(_ input: GetEstimatedCarbonEmissionsDimensionValuesRequest, logger: Logger = .current) async throws -> GetEstimatedCarbonEmissionsDimensionValuesResponse {
         try await self.client.execute(
             operation: "GetEstimatedCarbonEmissionsDimensionValues", 
             path: "/v1/estimated-carbon-emissions-dimension-values", 
@@ -199,7 +199,7 @@ public struct Sustainability: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEstimatedCarbonEmissionsDimensionValuesResponse {
         let input = GetEstimatedCarbonEmissionsDimensionValuesRequest(
             dimensions: dimensions, 
@@ -213,7 +213,7 @@ public struct Sustainability: AWSService {
     /// Returns estimated water allocation values based on customer grouping and filtering parameters. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func getEstimatedWaterAllocation(_ input: GetEstimatedWaterAllocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEstimatedWaterAllocationResponse {
+    public func getEstimatedWaterAllocation(_ input: GetEstimatedWaterAllocationRequest, logger: Logger = .current) async throws -> GetEstimatedWaterAllocationResponse {
         try await self.client.execute(
             operation: "GetEstimatedWaterAllocation", 
             path: "/v1/estimated-water-allocation", 
@@ -243,7 +243,7 @@ public struct Sustainability: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEstimatedWaterAllocationResponse {
         let input = GetEstimatedWaterAllocationRequest(
             allocationTypes: allocationTypes, 
@@ -260,7 +260,7 @@ public struct Sustainability: AWSService {
     /// Returns the possible dimension values available for a customer's account. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func getEstimatedWaterAllocationDimensionValues(_ input: GetEstimatedWaterAllocationDimensionValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEstimatedWaterAllocationDimensionValuesResponse {
+    public func getEstimatedWaterAllocationDimensionValues(_ input: GetEstimatedWaterAllocationDimensionValuesRequest, logger: Logger = .current) async throws -> GetEstimatedWaterAllocationDimensionValuesResponse {
         try await self.client.execute(
             operation: "GetEstimatedWaterAllocationDimensionValues", 
             path: "/v1/estimated-water-allocation-dimension-values", 
@@ -284,7 +284,7 @@ public struct Sustainability: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEstimatedWaterAllocationDimensionValuesResponse {
         let input = GetEstimatedWaterAllocationDimensionValuesRequest(
             dimensions: dimensions, 
@@ -317,7 +317,7 @@ extension Sustainability {
     @inlinable
     public func getEstimatedCarbonEmissionsPaginator(
         _ input: GetEstimatedCarbonEmissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEstimatedCarbonEmissionsRequest, GetEstimatedCarbonEmissionsResponse> {
         return .init(
             input: input,
@@ -347,7 +347,7 @@ extension Sustainability {
         groupBy: [Dimension]? = nil,
         maxResults: Int? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEstimatedCarbonEmissionsRequest, GetEstimatedCarbonEmissionsResponse> {
         let input = GetEstimatedCarbonEmissionsRequest(
             emissionsTypes: emissionsTypes, 
@@ -369,7 +369,7 @@ extension Sustainability {
     @inlinable
     public func getEstimatedCarbonEmissionsDimensionValuesPaginator(
         _ input: GetEstimatedCarbonEmissionsDimensionValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEstimatedCarbonEmissionsDimensionValuesRequest, GetEstimatedCarbonEmissionsDimensionValuesResponse> {
         return .init(
             input: input,
@@ -391,7 +391,7 @@ extension Sustainability {
         dimensions: [Dimension],
         maxResults: Int? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEstimatedCarbonEmissionsDimensionValuesRequest, GetEstimatedCarbonEmissionsDimensionValuesResponse> {
         let input = GetEstimatedCarbonEmissionsDimensionValuesRequest(
             dimensions: dimensions, 
@@ -409,7 +409,7 @@ extension Sustainability {
     @inlinable
     public func getEstimatedWaterAllocationPaginator(
         _ input: GetEstimatedWaterAllocationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEstimatedWaterAllocationRequest, GetEstimatedWaterAllocationResponse> {
         return .init(
             input: input,
@@ -437,7 +437,7 @@ extension Sustainability {
         groupBy: [Dimension]? = nil,
         maxResults: Int? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEstimatedWaterAllocationRequest, GetEstimatedWaterAllocationResponse> {
         let input = GetEstimatedWaterAllocationRequest(
             allocationTypes: allocationTypes, 
@@ -458,7 +458,7 @@ extension Sustainability {
     @inlinable
     public func getEstimatedWaterAllocationDimensionValuesPaginator(
         _ input: GetEstimatedWaterAllocationDimensionValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEstimatedWaterAllocationDimensionValuesRequest, GetEstimatedWaterAllocationDimensionValuesResponse> {
         return .init(
             input: input,
@@ -480,7 +480,7 @@ extension Sustainability {
         dimensions: [Dimension],
         maxResults: Int? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEstimatedWaterAllocationDimensionValuesRequest, GetEstimatedWaterAllocationDimensionValuesResponse> {
         let input = GetEstimatedWaterAllocationDimensionValuesRequest(
             dimensions: dimensions, 

@@ -127,7 +127,7 @@ public struct ConnectParticipant: AWSService {
     /// Cancels the authentication session. The opted out branch of the Authenticate Customer flow block will be taken.  The current supported channel is chat. This API is not supported for Apple Messages for Business, WhatsApp, or SMS chats.    ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func cancelParticipantAuthentication(_ input: CancelParticipantAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelParticipantAuthenticationResponse {
+    public func cancelParticipantAuthentication(_ input: CancelParticipantAuthenticationRequest, logger: Logger = .current) async throws -> CancelParticipantAuthenticationResponse {
         try await self.client.execute(
             operation: "CancelParticipantAuthentication", 
             path: "/participant/cancel-authentication", 
@@ -147,7 +147,7 @@ public struct ConnectParticipant: AWSService {
     public func cancelParticipantAuthentication(
         connectionToken: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelParticipantAuthenticationResponse {
         let input = CancelParticipantAuthenticationRequest(
             connectionToken: connectionToken, 
@@ -159,7 +159,7 @@ public struct ConnectParticipant: AWSService {
     /// Allows you to confirm that the attachment has been uploaded using the pre-signed URL provided in StartAttachmentUpload API. A conflict exception is thrown when an attachment with that identifier is already being uploaded. For security recommendations, see Connect Customer Chat security best practices.    ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func completeAttachmentUpload(_ input: CompleteAttachmentUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteAttachmentUploadResponse {
+    public func completeAttachmentUpload(_ input: CompleteAttachmentUploadRequest, logger: Logger = .current) async throws -> CompleteAttachmentUploadResponse {
         try await self.client.execute(
             operation: "CompleteAttachmentUpload", 
             path: "/participant/complete-attachment-upload", 
@@ -181,7 +181,7 @@ public struct ConnectParticipant: AWSService {
         attachmentIds: [String],
         clientToken: String = CompleteAttachmentUploadRequest.idempotencyToken(),
         connectionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteAttachmentUploadResponse {
         let input = CompleteAttachmentUploadRequest(
             attachmentIds: attachmentIds, 
@@ -194,7 +194,7 @@ public struct ConnectParticipant: AWSService {
     /// Creates the participant's connection.  For security recommendations, see Connect Customer Chat security best practices.  For WebRTC security recommendations, see Connect Customer WebRTC security best practices.    ParticipantToken is used for invoking this API instead of ConnectionToken.  The participant token is valid for the lifetime of the participant – until they are part of a contact. For WebRTC participants, if they leave or are disconnected for 60 seconds, a new participant needs to be created using the CreateParticipant API.   For WEBSOCKET Type:  The response URL for has a connect expiry timeout of 100s. Clients must manually connect to the returned websocket URL and subscribe to the desired topic.  For chat, you need to publish the following on the established websocket connection:  {"topic":"aws/subscribe","content":{"topics":["aws/chat"]}}  Upon websocket URL expiry, as specified in the response ConnectionExpiry parameter, clients need to call this API again to obtain a new websocket URL and perform the same steps as before. The expiry time for the connection token is different than the ChatDurationInMinutes. Expiry time for the connection token is 1 day.  For WEBRTC_CONNECTION Type:  The response includes connection data required for the client application to join the call using the Amazon Chime SDK client libraries. The WebRTCConnection response contains Meeting and Attendee information needed to establish the media connection.  The attendee join token in WebRTCConnection response is valid for the lifetime of the participant in the call. If a participant leaves or is disconnected for 60 seconds, their participant credentials will no longer be valid, and a new participant will need to be created to rejoin the call.   Message streaming support: This API can also be used together with the StartContactStreaming API to create a participant connection for chat contacts that are not using a websocket. For more information about message streaming, Enable real-time chat message streaming in the Amazon Connect Administrator Guide.  Multi-user web, in-app, video calling support:  For WebRTC calls, this API is used in conjunction with the CreateParticipant API to enable multi-party calling. The StartWebRTCContact API creates the initial contact and routes it to an agent, while CreateParticipant adds additional participants to the ongoing call. For more information about multi-party WebRTC calls, see Enable multi-user web, in-app, and video calling in the Amazon Connect Administrator Guide.   Feature specifications: For information about feature specifications, such as the allowed number of open websocket connections per participant or maximum number of WebRTC participants, see Feature specifications in the Amazon Connect Administrator Guide.   The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func createParticipantConnection(_ input: CreateParticipantConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateParticipantConnectionResponse {
+    public func createParticipantConnection(_ input: CreateParticipantConnectionRequest, logger: Logger = .current) async throws -> CreateParticipantConnectionResponse {
         try await self.client.execute(
             operation: "CreateParticipantConnection", 
             path: "/participant/connection", 
@@ -216,7 +216,7 @@ public struct ConnectParticipant: AWSService {
         connectParticipant: Bool? = nil,
         participantToken: String,
         type: [ConnectionType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateParticipantConnectionResponse {
         let input = CreateParticipantConnectionRequest(
             connectParticipant: connectParticipant, 
@@ -229,7 +229,7 @@ public struct ConnectParticipant: AWSService {
     /// Retrieves the view for the specified view token. For security recommendations, see Connect Customer Chat security best practices.
     @Sendable
     @inlinable
-    public func describeView(_ input: DescribeViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeViewResponse {
+    public func describeView(_ input: DescribeViewRequest, logger: Logger = .current) async throws -> DescribeViewResponse {
         try await self.client.execute(
             operation: "DescribeView", 
             path: "/participant/views/{ViewToken}", 
@@ -249,7 +249,7 @@ public struct ConnectParticipant: AWSService {
     public func describeView(
         connectionToken: String,
         viewToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeViewResponse {
         let input = DescribeViewRequest(
             connectionToken: connectionToken, 
@@ -261,7 +261,7 @@ public struct ConnectParticipant: AWSService {
     /// Disconnects a participant.  For security recommendations, see Connect Customer Chat security best practices.    ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func disconnectParticipant(_ input: DisconnectParticipantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisconnectParticipantResponse {
+    public func disconnectParticipant(_ input: DisconnectParticipantRequest, logger: Logger = .current) async throws -> DisconnectParticipantResponse {
         try await self.client.execute(
             operation: "DisconnectParticipant", 
             path: "/participant/disconnect", 
@@ -281,7 +281,7 @@ public struct ConnectParticipant: AWSService {
     public func disconnectParticipant(
         clientToken: String? = DisconnectParticipantRequest.idempotencyToken(),
         connectionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisconnectParticipantResponse {
         let input = DisconnectParticipantRequest(
             clientToken: clientToken, 
@@ -293,7 +293,7 @@ public struct ConnectParticipant: AWSService {
     /// Provides a pre-signed URL for download of a completed attachment. This is an asynchronous API for use with active contacts. For security recommendations, see Connect Customer Chat security best practices.     The participant role CUSTOM_BOT is not permitted to access attachments customers may upload. An AccessDeniedException can indicate that the participant may be a CUSTOM_BOT, and it doesn't have access to attachments.    ConnectionToken is used for invoking this API instead of ParticipantToken.    The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func getAttachment(_ input: GetAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttachmentResponse {
+    public func getAttachment(_ input: GetAttachmentRequest, logger: Logger = .current) async throws -> GetAttachmentResponse {
         try await self.client.execute(
             operation: "GetAttachment", 
             path: "/participant/attachment", 
@@ -315,7 +315,7 @@ public struct ConnectParticipant: AWSService {
         attachmentId: String,
         connectionToken: String,
         urlExpiryInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttachmentResponse {
         let input = GetAttachmentRequest(
             attachmentId: attachmentId, 
@@ -328,7 +328,7 @@ public struct ConnectParticipant: AWSService {
     /// Retrieves the AuthenticationUrl for the current authentication session for the AuthenticateCustomer flow block.  For security recommendations, see Connect Customer Chat security best practices.    This API can only be called within one minute of receiving the authenticationInitiated event.   The current supported channel is chat. This API is not supported for Apple Messages for Business, WhatsApp, or SMS chats.      ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func getAuthenticationUrl(_ input: GetAuthenticationUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAuthenticationUrlResponse {
+    public func getAuthenticationUrl(_ input: GetAuthenticationUrlRequest, logger: Logger = .current) async throws -> GetAuthenticationUrlResponse {
         try await self.client.execute(
             operation: "GetAuthenticationUrl", 
             path: "/participant/authentication-url", 
@@ -350,7 +350,7 @@ public struct ConnectParticipant: AWSService {
         connectionToken: String,
         redirectUri: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAuthenticationUrlResponse {
         let input = GetAuthenticationUrlRequest(
             connectionToken: connectionToken, 
@@ -363,7 +363,7 @@ public struct ConnectParticipant: AWSService {
     /// Retrieves a transcript of the session, including details about any attachments. For information about accessing past chat contact transcripts for a persistent chat, see Enable persistent chat.  For security recommendations, see Connect Customer Chat security best practices.  If you have a process that consumes events in the transcript of an chat that has ended, note that chat transcripts contain the following event content types if the event has occurred during the chat session:    application/vnd.amazonaws.connect.event.participant.invited     application/vnd.amazonaws.connect.event.participant.joined     application/vnd.amazonaws.connect.event.participant.left     application/vnd.amazonaws.connect.event.chat.ended     application/vnd.amazonaws.connect.event.transfer.succeeded     application/vnd.amazonaws.connect.event.transfer.failed      ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func getTranscript(_ input: GetTranscriptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTranscriptResponse {
+    public func getTranscript(_ input: GetTranscriptRequest, logger: Logger = .current) async throws -> GetTranscriptResponse {
         try await self.client.execute(
             operation: "GetTranscript", 
             path: "/participant/transcript", 
@@ -393,7 +393,7 @@ public struct ConnectParticipant: AWSService {
         scanDirection: ScanDirection? = nil,
         sortOrder: SortKey? = nil,
         startPosition: StartPosition? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTranscriptResponse {
         let input = GetTranscriptRequest(
             connectionToken: connectionToken, 
@@ -410,7 +410,7 @@ public struct ConnectParticipant: AWSService {
     ///  The application/vnd.amazonaws.connect.event.connection.acknowledged ContentType is no longer maintained since December 31, 2024. This event has been migrated to the CreateParticipantConnection API using the ConnectParticipant field.  Sends an event. Message receipts are not supported when there are more than two active participants in the chat. Using the SendEvent API for message receipts when a supervisor is barged-in will result in a conflict exception. For security recommendations, see Connect Customer Chat security best practices.    ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func sendEvent(_ input: SendEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendEventResponse {
+    public func sendEvent(_ input: SendEventRequest, logger: Logger = .current) async throws -> SendEventResponse {
         try await self.client.execute(
             operation: "SendEvent", 
             path: "/participant/event", 
@@ -434,7 +434,7 @@ public struct ConnectParticipant: AWSService {
         connectionToken: String,
         content: String? = nil,
         contentType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendEventResponse {
         let input = SendEventRequest(
             clientToken: clientToken, 
@@ -448,7 +448,7 @@ public struct ConnectParticipant: AWSService {
     /// Sends a message. For security recommendations, see Connect Customer Chat security best practices.    ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func sendMessage(_ input: SendMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMessageResponse {
+    public func sendMessage(_ input: SendMessageRequest, logger: Logger = .current) async throws -> SendMessageResponse {
         try await self.client.execute(
             operation: "SendMessage", 
             path: "/participant/message", 
@@ -472,7 +472,7 @@ public struct ConnectParticipant: AWSService {
         connectionToken: String,
         content: String,
         contentType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMessageResponse {
         let input = SendMessageRequest(
             clientToken: clientToken, 
@@ -486,7 +486,7 @@ public struct ConnectParticipant: AWSService {
     /// Provides a pre-signed Amazon S3 URL in response for uploading the file directly to S3. For security recommendations, see Connect Customer Chat security best practices.    ConnectionToken is used for invoking this API instead of ParticipantToken.  The Amazon Connect Participant Service APIs do not use Signature Version 4 authentication.
     @Sendable
     @inlinable
-    public func startAttachmentUpload(_ input: StartAttachmentUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAttachmentUploadResponse {
+    public func startAttachmentUpload(_ input: StartAttachmentUploadRequest, logger: Logger = .current) async throws -> StartAttachmentUploadResponse {
         try await self.client.execute(
             operation: "StartAttachmentUpload", 
             path: "/participant/start-attachment-upload", 
@@ -512,7 +512,7 @@ public struct ConnectParticipant: AWSService {
         clientToken: String = StartAttachmentUploadRequest.idempotencyToken(),
         connectionToken: String,
         contentType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAttachmentUploadResponse {
         let input = StartAttachmentUploadRequest(
             attachmentName: attachmentName, 
@@ -546,7 +546,7 @@ extension ConnectParticipant {
     @inlinable
     public func getTranscriptPaginator(
         _ input: GetTranscriptRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTranscriptRequest, GetTranscriptResponse> {
         return .init(
             input: input,
@@ -574,7 +574,7 @@ extension ConnectParticipant {
         scanDirection: ScanDirection? = nil,
         sortOrder: SortKey? = nil,
         startPosition: StartPosition? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTranscriptRequest, GetTranscriptResponse> {
         let input = GetTranscriptRequest(
             connectionToken: connectionToken, 

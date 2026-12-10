@@ -191,7 +191,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic Regional documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Associates a web ACL with a resource, either an application load balancer or Amazon API Gateway stage.
     @Sendable
     @inlinable
-    public func associateWebACL(_ input: AssociateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWebACLResponse {
+    public func associateWebACL(_ input: AssociateWebACLRequest, logger: Logger = .current) async throws -> AssociateWebACLResponse {
         try await self.client.execute(
             operation: "AssociateWebACL", 
             path: "/", 
@@ -211,7 +211,7 @@ public struct WAFRegional: AWSService {
     public func associateWebACL(
         resourceArn: String,
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWebACLResponse {
         let input = AssociateWebACLRequest(
             resourceArn: resourceArn, 
@@ -234,7 +234,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createByteMatchSet(_ input: CreateByteMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateByteMatchSetResponse {
+    public func createByteMatchSet(_ input: CreateByteMatchSetRequest, logger: Logger = .current) async throws -> CreateByteMatchSetResponse {
         try await self.client.execute(
             operation: "CreateByteMatchSet", 
             path: "/", 
@@ -265,7 +265,7 @@ public struct WAFRegional: AWSService {
     public func createByteMatchSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateByteMatchSetResponse {
         let input = CreateByteMatchSetRequest(
             changeToken: changeToken, 
@@ -284,7 +284,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createGeoMatchSet(_ input: CreateGeoMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGeoMatchSetResponse {
+    public func createGeoMatchSet(_ input: CreateGeoMatchSetRequest, logger: Logger = .current) async throws -> CreateGeoMatchSetResponse {
         try await self.client.execute(
             operation: "CreateGeoMatchSet", 
             path: "/", 
@@ -311,7 +311,7 @@ public struct WAFRegional: AWSService {
     public func createGeoMatchSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGeoMatchSetResponse {
         let input = CreateGeoMatchSetRequest(
             changeToken: changeToken, 
@@ -330,7 +330,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createIPSet(_ input: CreateIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIPSetResponse {
+    public func createIPSet(_ input: CreateIPSetRequest, logger: Logger = .current) async throws -> CreateIPSetResponse {
         try await self.client.execute(
             operation: "CreateIPSet", 
             path: "/", 
@@ -357,7 +357,7 @@ public struct WAFRegional: AWSService {
     public func createIPSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIPSetResponse {
         let input = CreateIPSetRequest(
             changeToken: changeToken, 
@@ -375,7 +375,7 @@ public struct WAFRegional: AWSService {
     /// 		  To create and configure a RateBasedRule, perform the following steps:   Create and update the predicates that you want to include in the rule. For more information, see CreateByteMatchSet, CreateIPSet, and CreateSqlInjectionMatchSet.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of a CreateRule request.   Submit a CreateRateBasedRule request.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of an UpdateRule request.   Submit an UpdateRateBasedRule request to specify the predicates that you want to include in the rule.   Create and update a WebACL that contains the RateBasedRule. For more information, see CreateWebACL.   For more information about how to use the AWS WAF API to allow or block HTTP requests, see the AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createRateBasedRule(_ input: CreateRateBasedRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRateBasedRuleResponse {
+    public func createRateBasedRule(_ input: CreateRateBasedRuleRequest, logger: Logger = .current) async throws -> CreateRateBasedRuleResponse {
         try await self.client.execute(
             operation: "CreateRateBasedRule", 
             path: "/", 
@@ -409,7 +409,7 @@ public struct WAFRegional: AWSService {
         rateKey: RateKey,
         rateLimit: Int64,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRateBasedRuleResponse {
         let input = CreateRateBasedRuleRequest(
             changeToken: changeToken, 
@@ -425,7 +425,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Creates a RegexMatchSet. You then use UpdateRegexMatchSet to identify the part of a  web request that you want AWS WAF to inspect, such as the values of the User-Agent header or the query string.  For example, you can create a RegexMatchSet that contains a RegexMatchTuple that looks for any requests with User-Agent headers  that match a RegexPatternSet with pattern B[a@]dB[o0]t. You can then configure AWS WAF to reject those requests. To create and configure a RegexMatchSet, perform the following steps:   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of a  CreateRegexMatchSet request.   Submit a CreateRegexMatchSet request.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of an  UpdateRegexMatchSet request.   Submit an UpdateRegexMatchSet request to specify the part of the request that you want AWS WAF to inspect  (for example, the header or the URI) and the value, using a RegexPatternSet, that you want AWS WAF to watch for.   For more information about how to use the AWS WAF API to allow or block HTTP requests, see the  AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createRegexMatchSet(_ input: CreateRegexMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegexMatchSetResponse {
+    public func createRegexMatchSet(_ input: CreateRegexMatchSetRequest, logger: Logger = .current) async throws -> CreateRegexMatchSetResponse {
         try await self.client.execute(
             operation: "CreateRegexMatchSet", 
             path: "/", 
@@ -445,7 +445,7 @@ public struct WAFRegional: AWSService {
     public func createRegexMatchSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegexMatchSetResponse {
         let input = CreateRegexMatchSetRequest(
             changeToken: changeToken, 
@@ -458,7 +458,7 @@ public struct WAFRegional: AWSService {
     /// 		       To create and configure a RegexPatternSet, perform the following steps:   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of a  CreateRegexPatternSet request.   Submit a CreateRegexPatternSet request.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of an  UpdateRegexPatternSet request.   Submit an UpdateRegexPatternSet request to specify the string that you want AWS WAF to watch for.   For more information about how to use the AWS WAF API to allow or block HTTP requests, see the  AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createRegexPatternSet(_ input: CreateRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegexPatternSetResponse {
+    public func createRegexPatternSet(_ input: CreateRegexPatternSetRequest, logger: Logger = .current) async throws -> CreateRegexPatternSetResponse {
         try await self.client.execute(
             operation: "CreateRegexPatternSet", 
             path: "/", 
@@ -479,7 +479,7 @@ public struct WAFRegional: AWSService {
     public func createRegexPatternSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegexPatternSetResponse {
         let input = CreateRegexPatternSetRequest(
             changeToken: changeToken, 
@@ -503,7 +503,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleResponse {
+    public func createRule(_ input: CreateRuleRequest, logger: Logger = .current) async throws -> CreateRuleResponse {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/", 
@@ -539,7 +539,7 @@ public struct WAFRegional: AWSService {
         metricName: String,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleResponse {
         let input = CreateRuleRequest(
             changeToken: changeToken, 
@@ -555,7 +555,7 @@ public struct WAFRegional: AWSService {
     /// 	          Three rule groups per account. You can request an increase to this limit by contacting customer support.   One rule group per web ACL.   Ten rules per rule group.   For more information about how to use the AWS WAF API to allow or block HTTP requests, see the  AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createRuleGroup(_ input: CreateRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleGroupResponse {
+    public func createRuleGroup(_ input: CreateRuleGroupRequest, logger: Logger = .current) async throws -> CreateRuleGroupResponse {
         try await self.client.execute(
             operation: "CreateRuleGroup", 
             path: "/", 
@@ -581,7 +581,7 @@ public struct WAFRegional: AWSService {
         metricName: String,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleGroupResponse {
         let input = CreateRuleGroupRequest(
             changeToken: changeToken, 
@@ -606,7 +606,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createSizeConstraintSet(_ input: CreateSizeConstraintSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSizeConstraintSetResponse {
+    public func createSizeConstraintSet(_ input: CreateSizeConstraintSetRequest, logger: Logger = .current) async throws -> CreateSizeConstraintSetResponse {
         try await self.client.execute(
             operation: "CreateSizeConstraintSet", 
             path: "/", 
@@ -637,7 +637,7 @@ public struct WAFRegional: AWSService {
     public func createSizeConstraintSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSizeConstraintSetResponse {
         let input = CreateSizeConstraintSetRequest(
             changeToken: changeToken, 
@@ -658,7 +658,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createSqlInjectionMatchSet(_ input: CreateSqlInjectionMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSqlInjectionMatchSetResponse {
+    public func createSqlInjectionMatchSet(_ input: CreateSqlInjectionMatchSetRequest, logger: Logger = .current) async throws -> CreateSqlInjectionMatchSetResponse {
         try await self.client.execute(
             operation: "CreateSqlInjectionMatchSet", 
             path: "/", 
@@ -687,7 +687,7 @@ public struct WAFRegional: AWSService {
     public func createSqlInjectionMatchSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSqlInjectionMatchSetResponse {
         let input = CreateSqlInjectionMatchSetRequest(
             changeToken: changeToken, 
@@ -712,7 +712,7 @@ public struct WAFRegional: AWSService {
     /// 		       For more information about how to use the AWS WAF API, see the AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createWebACL(_ input: CreateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebACLResponse {
+    public func createWebACL(_ input: CreateWebACLRequest, logger: Logger = .current) async throws -> CreateWebACLResponse {
         try await self.client.execute(
             operation: "CreateWebACL", 
             path: "/", 
@@ -751,7 +751,7 @@ public struct WAFRegional: AWSService {
         metricName: String,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebACLResponse {
         let input = CreateWebACLRequest(
             changeToken: changeToken, 
@@ -766,7 +766,7 @@ public struct WAFRegional: AWSService {
     /// Creates an AWS CloudFormation WAFV2 template for the specified web ACL in the specified Amazon S3 bucket.  Then, in CloudFormation, you create a stack from the template, to create the web ACL and its resources in AWS WAFV2.  Use this to migrate your AWS WAF Classic web ACL to the latest version of AWS WAF. This is part of a larger migration procedure for web ACLs from AWS WAF Classic to the latest version of AWS WAF.  For the full procedure, including caveats and manual steps to complete  the migration and switch over to the new web ACL, see   Migrating your AWS WAF Classic resources to AWS WAF in the AWS WAF      Developer Guide.
     @Sendable
     @inlinable
-    public func createWebACLMigrationStack(_ input: CreateWebACLMigrationStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebACLMigrationStackResponse {
+    public func createWebACLMigrationStack(_ input: CreateWebACLMigrationStackRequest, logger: Logger = .current) async throws -> CreateWebACLMigrationStackResponse {
         try await self.client.execute(
             operation: "CreateWebACLMigrationStack", 
             path: "/", 
@@ -788,7 +788,7 @@ public struct WAFRegional: AWSService {
         ignoreUnsupportedType: Bool,
         s3BucketName: String,
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebACLMigrationStackResponse {
         let input = CreateWebACLMigrationStackRequest(
             ignoreUnsupportedType: ignoreUnsupportedType, 
@@ -810,7 +810,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func createXssMatchSet(_ input: CreateXssMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateXssMatchSetResponse {
+    public func createXssMatchSet(_ input: CreateXssMatchSetRequest, logger: Logger = .current) async throws -> CreateXssMatchSetResponse {
         try await self.client.execute(
             operation: "CreateXssMatchSet", 
             path: "/", 
@@ -839,7 +839,7 @@ public struct WAFRegional: AWSService {
     public func createXssMatchSet(
         changeToken: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateXssMatchSetResponse {
         let input = CreateXssMatchSetRequest(
             changeToken: changeToken, 
@@ -857,7 +857,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteByteMatchSet request.   Submit a DeleteByteMatchSet request.
     @Sendable
     @inlinable
-    public func deleteByteMatchSet(_ input: DeleteByteMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteByteMatchSetResponse {
+    public func deleteByteMatchSet(_ input: DeleteByteMatchSetRequest, logger: Logger = .current) async throws -> DeleteByteMatchSetResponse {
         try await self.client.execute(
             operation: "DeleteByteMatchSet", 
             path: "/", 
@@ -883,7 +883,7 @@ public struct WAFRegional: AWSService {
     public func deleteByteMatchSet(
         byteMatchSetId: String,
         changeToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteByteMatchSetResponse {
         let input = DeleteByteMatchSetRequest(
             byteMatchSetId: byteMatchSetId, 
@@ -900,7 +900,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteGeoMatchSet request.   Submit a DeleteGeoMatchSet request.
     @Sendable
     @inlinable
-    public func deleteGeoMatchSet(_ input: DeleteGeoMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGeoMatchSetResponse {
+    public func deleteGeoMatchSet(_ input: DeleteGeoMatchSetRequest, logger: Logger = .current) async throws -> DeleteGeoMatchSetResponse {
         try await self.client.execute(
             operation: "DeleteGeoMatchSet", 
             path: "/", 
@@ -925,7 +925,7 @@ public struct WAFRegional: AWSService {
     public func deleteGeoMatchSet(
         changeToken: String,
         geoMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGeoMatchSetResponse {
         let input = DeleteGeoMatchSetRequest(
             changeToken: changeToken, 
@@ -943,7 +943,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteIPSet request.   Submit a DeleteIPSet request.
     @Sendable
     @inlinable
-    public func deleteIPSet(_ input: DeleteIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIPSetResponse {
+    public func deleteIPSet(_ input: DeleteIPSetRequest, logger: Logger = .current) async throws -> DeleteIPSetResponse {
         try await self.client.execute(
             operation: "DeleteIPSet", 
             path: "/", 
@@ -969,7 +969,7 @@ public struct WAFRegional: AWSService {
     public func deleteIPSet(
         changeToken: String,
         ipSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIPSetResponse {
         let input = DeleteIPSetRequest(
             changeToken: changeToken, 
@@ -981,7 +981,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Permanently deletes the LoggingConfiguration from the specified web ACL.
     @Sendable
     @inlinable
-    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLoggingConfigurationResponse {
+    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = .current) async throws -> DeleteLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteLoggingConfiguration", 
             path: "/", 
@@ -999,7 +999,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func deleteLoggingConfiguration(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLoggingConfigurationResponse {
         let input = DeleteLoggingConfigurationRequest(
             resourceArn: resourceArn
@@ -1010,7 +1010,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Permanently deletes an IAM policy from the specified RuleGroup. The user making the request must be the owner of the RuleGroup.
     @Sendable
     @inlinable
-    public func deletePermissionPolicy(_ input: DeletePermissionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePermissionPolicyResponse {
+    public func deletePermissionPolicy(_ input: DeletePermissionPolicyRequest, logger: Logger = .current) async throws -> DeletePermissionPolicyResponse {
         try await self.client.execute(
             operation: "DeletePermissionPolicy", 
             path: "/", 
@@ -1028,7 +1028,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func deletePermissionPolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePermissionPolicyResponse {
         let input = DeletePermissionPolicyRequest(
             resourceArn: resourceArn
@@ -1039,7 +1039,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Permanently deletes a RateBasedRule. You can't delete a rule if it's still used in any WebACL objects or if it still includes any predicates, such as ByteMatchSet objects. If you just want to remove a rule from a WebACL, use UpdateWebACL. To permanently delete a RateBasedRule from AWS WAF, perform the following steps:   Update the RateBasedRule to remove predicates, if any. For more information, see UpdateRateBasedRule.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of a DeleteRateBasedRule request.   Submit a DeleteRateBasedRule request.
     @Sendable
     @inlinable
-    public func deleteRateBasedRule(_ input: DeleteRateBasedRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRateBasedRuleResponse {
+    public func deleteRateBasedRule(_ input: DeleteRateBasedRuleRequest, logger: Logger = .current) async throws -> DeleteRateBasedRuleResponse {
         try await self.client.execute(
             operation: "DeleteRateBasedRule", 
             path: "/", 
@@ -1059,7 +1059,7 @@ public struct WAFRegional: AWSService {
     public func deleteRateBasedRule(
         changeToken: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRateBasedRuleResponse {
         let input = DeleteRateBasedRuleRequest(
             changeToken: changeToken, 
@@ -1075,7 +1075,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteRegexMatchSet request.   Submit a DeleteRegexMatchSet request.
     @Sendable
     @inlinable
-    public func deleteRegexMatchSet(_ input: DeleteRegexMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegexMatchSetResponse {
+    public func deleteRegexMatchSet(_ input: DeleteRegexMatchSetRequest, logger: Logger = .current) async throws -> DeleteRegexMatchSetResponse {
         try await self.client.execute(
             operation: "DeleteRegexMatchSet", 
             path: "/", 
@@ -1099,7 +1099,7 @@ public struct WAFRegional: AWSService {
     public func deleteRegexMatchSet(
         changeToken: String,
         regexMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegexMatchSetResponse {
         let input = DeleteRegexMatchSetRequest(
             changeToken: changeToken, 
@@ -1111,7 +1111,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Permanently deletes a RegexPatternSet. You can't delete a RegexPatternSet if it's still used in any RegexMatchSet  or if the RegexPatternSet is not empty.
     @Sendable
     @inlinable
-    public func deleteRegexPatternSet(_ input: DeleteRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegexPatternSetResponse {
+    public func deleteRegexPatternSet(_ input: DeleteRegexPatternSetRequest, logger: Logger = .current) async throws -> DeleteRegexPatternSetResponse {
         try await self.client.execute(
             operation: "DeleteRegexPatternSet", 
             path: "/", 
@@ -1131,7 +1131,7 @@ public struct WAFRegional: AWSService {
     public func deleteRegexPatternSet(
         changeToken: String,
         regexPatternSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegexPatternSetResponse {
         let input = DeleteRegexPatternSetRequest(
             changeToken: changeToken, 
@@ -1149,7 +1149,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteRule request.   Submit a DeleteRule request.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleResponse {
+    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = .current) async throws -> DeleteRuleResponse {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/", 
@@ -1175,7 +1175,7 @@ public struct WAFRegional: AWSService {
     public func deleteRule(
         changeToken: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleResponse {
         let input = DeleteRuleRequest(
             changeToken: changeToken, 
@@ -1187,7 +1187,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Permanently deletes a RuleGroup. You can't delete a RuleGroup if it's still used in any WebACL  objects or if it still includes any rules. If you just want to remove a RuleGroup from a WebACL, use UpdateWebACL. To permanently delete a RuleGroup from AWS WAF, perform the following steps:   Update the RuleGroup to remove rules, if any. For more information, see UpdateRuleGroup.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of a  DeleteRuleGroup request.   Submit a DeleteRuleGroup request.
     @Sendable
     @inlinable
-    public func deleteRuleGroup(_ input: DeleteRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleGroupResponse {
+    public func deleteRuleGroup(_ input: DeleteRuleGroupRequest, logger: Logger = .current) async throws -> DeleteRuleGroupResponse {
         try await self.client.execute(
             operation: "DeleteRuleGroup", 
             path: "/", 
@@ -1207,7 +1207,7 @@ public struct WAFRegional: AWSService {
     public func deleteRuleGroup(
         changeToken: String,
         ruleGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleGroupResponse {
         let input = DeleteRuleGroupRequest(
             changeToken: changeToken, 
@@ -1225,7 +1225,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteSizeConstraintSet request.   Submit a DeleteSizeConstraintSet request.
     @Sendable
     @inlinable
-    public func deleteSizeConstraintSet(_ input: DeleteSizeConstraintSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSizeConstraintSetResponse {
+    public func deleteSizeConstraintSet(_ input: DeleteSizeConstraintSetRequest, logger: Logger = .current) async throws -> DeleteSizeConstraintSetResponse {
         try await self.client.execute(
             operation: "DeleteSizeConstraintSet", 
             path: "/", 
@@ -1251,7 +1251,7 @@ public struct WAFRegional: AWSService {
     public func deleteSizeConstraintSet(
         changeToken: String,
         sizeConstraintSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSizeConstraintSetResponse {
         let input = DeleteSizeConstraintSetRequest(
             changeToken: changeToken, 
@@ -1270,7 +1270,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteSqlInjectionMatchSet request.   Submit a DeleteSqlInjectionMatchSet request.
     @Sendable
     @inlinable
-    public func deleteSqlInjectionMatchSet(_ input: DeleteSqlInjectionMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSqlInjectionMatchSetResponse {
+    public func deleteSqlInjectionMatchSet(_ input: DeleteSqlInjectionMatchSetRequest, logger: Logger = .current) async throws -> DeleteSqlInjectionMatchSetResponse {
         try await self.client.execute(
             operation: "DeleteSqlInjectionMatchSet", 
             path: "/", 
@@ -1297,7 +1297,7 @@ public struct WAFRegional: AWSService {
     public func deleteSqlInjectionMatchSet(
         changeToken: String,
         sqlInjectionMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSqlInjectionMatchSetResponse {
         let input = DeleteSqlInjectionMatchSetRequest(
             changeToken: changeToken, 
@@ -1313,7 +1313,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteWebACL request.   Submit a DeleteWebACL request.
     @Sendable
     @inlinable
-    public func deleteWebACL(_ input: DeleteWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebACLResponse {
+    public func deleteWebACL(_ input: DeleteWebACLRequest, logger: Logger = .current) async throws -> DeleteWebACLResponse {
         try await self.client.execute(
             operation: "DeleteWebACL", 
             path: "/", 
@@ -1337,7 +1337,7 @@ public struct WAFRegional: AWSService {
     public func deleteWebACL(
         changeToken: String,
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebACLResponse {
         let input = DeleteWebACLRequest(
             changeToken: changeToken, 
@@ -1356,7 +1356,7 @@ public struct WAFRegional: AWSService {
     /// 				DeleteXssMatchSet request.   Submit a DeleteXssMatchSet request.
     @Sendable
     @inlinable
-    public func deleteXssMatchSet(_ input: DeleteXssMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteXssMatchSetResponse {
+    public func deleteXssMatchSet(_ input: DeleteXssMatchSetRequest, logger: Logger = .current) async throws -> DeleteXssMatchSetResponse {
         try await self.client.execute(
             operation: "DeleteXssMatchSet", 
             path: "/", 
@@ -1383,7 +1383,7 @@ public struct WAFRegional: AWSService {
     public func deleteXssMatchSet(
         changeToken: String,
         xssMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteXssMatchSetResponse {
         let input = DeleteXssMatchSetRequest(
             changeToken: changeToken, 
@@ -1395,7 +1395,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic Regional documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Removes a web ACL from the specified resource, either an application load balancer or Amazon API Gateway stage.
     @Sendable
     @inlinable
-    public func disassociateWebACL(_ input: DisassociateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWebACLResponse {
+    public func disassociateWebACL(_ input: DisassociateWebACLRequest, logger: Logger = .current) async throws -> DisassociateWebACLResponse {
         try await self.client.execute(
             operation: "DisassociateWebACL", 
             path: "/", 
@@ -1413,7 +1413,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func disassociateWebACL(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWebACLResponse {
         let input = DisassociateWebACLRequest(
             resourceArn: resourceArn
@@ -1425,7 +1425,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the ByteMatchSet specified by ByteMatchSetId.
     @Sendable
     @inlinable
-    public func getByteMatchSet(_ input: GetByteMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetByteMatchSetResponse {
+    public func getByteMatchSet(_ input: GetByteMatchSetRequest, logger: Logger = .current) async throws -> GetByteMatchSetResponse {
         try await self.client.execute(
             operation: "GetByteMatchSet", 
             path: "/", 
@@ -1444,7 +1444,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getByteMatchSet(
         byteMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetByteMatchSetResponse {
         let input = GetByteMatchSetRequest(
             byteMatchSetId: byteMatchSetId
@@ -1462,7 +1462,7 @@ public struct WAFRegional: AWSService {
     /// 			status of your change token.
     @Sendable
     @inlinable
-    public func getChangeToken(logger: Logger = AWSClient.loggingDisabled) async throws -> GetChangeTokenResponse {
+    public func getChangeToken(logger: Logger = .current) async throws -> GetChangeTokenResponse {
         try await self.client.execute(
             operation: "GetChangeToken", 
             path: "/", 
@@ -1479,7 +1479,7 @@ public struct WAFRegional: AWSService {
     /// 				in a call to create, update, or delete an AWS WAF object.    PENDING: AWS WAF is propagating the create, update, or delete request to all AWS WAF servers.    INSYNC: Propagation is complete.
     @Sendable
     @inlinable
-    public func getChangeTokenStatus(_ input: GetChangeTokenStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChangeTokenStatusResponse {
+    public func getChangeTokenStatus(_ input: GetChangeTokenStatusRequest, logger: Logger = .current) async throws -> GetChangeTokenStatusResponse {
         try await self.client.execute(
             operation: "GetChangeTokenStatus", 
             path: "/", 
@@ -1501,7 +1501,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getChangeTokenStatus(
         changeToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChangeTokenStatusResponse {
         let input = GetChangeTokenStatusRequest(
             changeToken: changeToken
@@ -1512,7 +1512,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the GeoMatchSet that is specified by GeoMatchSetId.
     @Sendable
     @inlinable
-    public func getGeoMatchSet(_ input: GetGeoMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGeoMatchSetResponse {
+    public func getGeoMatchSet(_ input: GetGeoMatchSetRequest, logger: Logger = .current) async throws -> GetGeoMatchSetResponse {
         try await self.client.execute(
             operation: "GetGeoMatchSet", 
             path: "/", 
@@ -1530,7 +1530,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getGeoMatchSet(
         geoMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGeoMatchSetResponse {
         let input = GetGeoMatchSetRequest(
             geoMatchSetId: geoMatchSetId
@@ -1542,7 +1542,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the IPSet that is specified by IPSetId.
     @Sendable
     @inlinable
-    public func getIPSet(_ input: GetIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIPSetResponse {
+    public func getIPSet(_ input: GetIPSetRequest, logger: Logger = .current) async throws -> GetIPSetResponse {
         try await self.client.execute(
             operation: "GetIPSet", 
             path: "/", 
@@ -1561,7 +1561,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getIPSet(
         ipSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIPSetResponse {
         let input = GetIPSetRequest(
             ipSetId: ipSetId
@@ -1572,7 +1572,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the LoggingConfiguration for the specified web ACL.
     @Sendable
     @inlinable
-    public func getLoggingConfiguration(_ input: GetLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoggingConfigurationResponse {
+    public func getLoggingConfiguration(_ input: GetLoggingConfigurationRequest, logger: Logger = .current) async throws -> GetLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "GetLoggingConfiguration", 
             path: "/", 
@@ -1590,7 +1590,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getLoggingConfiguration(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoggingConfigurationResponse {
         let input = GetLoggingConfigurationRequest(
             resourceArn: resourceArn
@@ -1601,7 +1601,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the IAM policy attached to the RuleGroup.
     @Sendable
     @inlinable
-    public func getPermissionPolicy(_ input: GetPermissionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPermissionPolicyResponse {
+    public func getPermissionPolicy(_ input: GetPermissionPolicyRequest, logger: Logger = .current) async throws -> GetPermissionPolicyResponse {
         try await self.client.execute(
             operation: "GetPermissionPolicy", 
             path: "/", 
@@ -1619,7 +1619,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getPermissionPolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPermissionPolicyResponse {
         let input = GetPermissionPolicyRequest(
             resourceArn: resourceArn
@@ -1630,7 +1630,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the RateBasedRule that is specified by the RuleId that you included in the GetRateBasedRule request.
     @Sendable
     @inlinable
-    public func getRateBasedRule(_ input: GetRateBasedRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRateBasedRuleResponse {
+    public func getRateBasedRule(_ input: GetRateBasedRuleRequest, logger: Logger = .current) async throws -> GetRateBasedRuleResponse {
         try await self.client.execute(
             operation: "GetRateBasedRule", 
             path: "/", 
@@ -1648,7 +1648,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getRateBasedRule(
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRateBasedRuleResponse {
         let input = GetRateBasedRuleRequest(
             ruleId: ruleId
@@ -1659,7 +1659,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of IP addresses currently being blocked by the RateBasedRule that is specified by the RuleId. The maximum number of managed keys that will be blocked is 10,000. If more than 10,000 addresses exceed the rate limit, the 10,000 addresses with the highest rates will be blocked.
     @Sendable
     @inlinable
-    public func getRateBasedRuleManagedKeys(_ input: GetRateBasedRuleManagedKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRateBasedRuleManagedKeysResponse {
+    public func getRateBasedRuleManagedKeys(_ input: GetRateBasedRuleManagedKeysRequest, logger: Logger = .current) async throws -> GetRateBasedRuleManagedKeysResponse {
         try await self.client.execute(
             operation: "GetRateBasedRuleManagedKeys", 
             path: "/", 
@@ -1679,7 +1679,7 @@ public struct WAFRegional: AWSService {
     public func getRateBasedRuleManagedKeys(
         nextMarker: String? = nil,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRateBasedRuleManagedKeysResponse {
         let input = GetRateBasedRuleManagedKeysRequest(
             nextMarker: nextMarker, 
@@ -1691,7 +1691,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the RegexMatchSet specified by RegexMatchSetId.
     @Sendable
     @inlinable
-    public func getRegexMatchSet(_ input: GetRegexMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegexMatchSetResponse {
+    public func getRegexMatchSet(_ input: GetRegexMatchSetRequest, logger: Logger = .current) async throws -> GetRegexMatchSetResponse {
         try await self.client.execute(
             operation: "GetRegexMatchSet", 
             path: "/", 
@@ -1709,7 +1709,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getRegexMatchSet(
         regexMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegexMatchSetResponse {
         let input = GetRegexMatchSetRequest(
             regexMatchSetId: regexMatchSetId
@@ -1720,7 +1720,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the RegexPatternSet specified by RegexPatternSetId.
     @Sendable
     @inlinable
-    public func getRegexPatternSet(_ input: GetRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegexPatternSetResponse {
+    public func getRegexPatternSet(_ input: GetRegexPatternSetRequest, logger: Logger = .current) async throws -> GetRegexPatternSetResponse {
         try await self.client.execute(
             operation: "GetRegexPatternSet", 
             path: "/", 
@@ -1738,7 +1738,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getRegexPatternSet(
         regexPatternSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegexPatternSetResponse {
         let input = GetRegexPatternSetRequest(
             regexPatternSetId: regexPatternSetId
@@ -1750,7 +1750,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the Rule that is specified by the RuleId that you included in the GetRule request.
     @Sendable
     @inlinable
-    public func getRule(_ input: GetRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleResponse {
+    public func getRule(_ input: GetRuleRequest, logger: Logger = .current) async throws -> GetRuleResponse {
         try await self.client.execute(
             operation: "GetRule", 
             path: "/", 
@@ -1769,7 +1769,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getRule(
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleResponse {
         let input = GetRuleRequest(
             ruleId: ruleId
@@ -1781,7 +1781,7 @@ public struct WAFRegional: AWSService {
     /// 	        To view the rules in a rule group, use ListActivatedRulesInRuleGroup.
     @Sendable
     @inlinable
-    public func getRuleGroup(_ input: GetRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleGroupResponse {
+    public func getRuleGroup(_ input: GetRuleGroupRequest, logger: Logger = .current) async throws -> GetRuleGroupResponse {
         try await self.client.execute(
             operation: "GetRuleGroup", 
             path: "/", 
@@ -1800,7 +1800,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getRuleGroup(
         ruleGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleGroupResponse {
         let input = GetRuleGroupRequest(
             ruleGroupId: ruleGroupId
@@ -1815,7 +1815,7 @@ public struct WAFRegional: AWSService {
     /// 			returns an updated time range. This new time range indicates the actual period during which AWS WAF selected the requests in the sample.
     @Sendable
     @inlinable
-    public func getSampledRequests(_ input: GetSampledRequestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSampledRequestsResponse {
+    public func getSampledRequests(_ input: GetSampledRequestsRequest, logger: Logger = .current) async throws -> GetSampledRequestsResponse {
         try await self.client.execute(
             operation: "GetSampledRequests", 
             path: "/", 
@@ -1843,7 +1843,7 @@ public struct WAFRegional: AWSService {
         ruleId: String,
         timeWindow: TimeWindow,
         webAclId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSampledRequestsResponse {
         let input = GetSampledRequestsRequest(
             maxItems: maxItems, 
@@ -1858,7 +1858,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the SizeConstraintSet specified by SizeConstraintSetId.
     @Sendable
     @inlinable
-    public func getSizeConstraintSet(_ input: GetSizeConstraintSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSizeConstraintSetResponse {
+    public func getSizeConstraintSet(_ input: GetSizeConstraintSetRequest, logger: Logger = .current) async throws -> GetSizeConstraintSetResponse {
         try await self.client.execute(
             operation: "GetSizeConstraintSet", 
             path: "/", 
@@ -1877,7 +1877,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getSizeConstraintSet(
         sizeConstraintSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSizeConstraintSetResponse {
         let input = GetSizeConstraintSetRequest(
             sizeConstraintSetId: sizeConstraintSetId
@@ -1889,7 +1889,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the SqlInjectionMatchSet that is specified by SqlInjectionMatchSetId.
     @Sendable
     @inlinable
-    public func getSqlInjectionMatchSet(_ input: GetSqlInjectionMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSqlInjectionMatchSetResponse {
+    public func getSqlInjectionMatchSet(_ input: GetSqlInjectionMatchSetRequest, logger: Logger = .current) async throws -> GetSqlInjectionMatchSetResponse {
         try await self.client.execute(
             operation: "GetSqlInjectionMatchSet", 
             path: "/", 
@@ -1908,7 +1908,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getSqlInjectionMatchSet(
         sqlInjectionMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSqlInjectionMatchSetResponse {
         let input = GetSqlInjectionMatchSetRequest(
             sqlInjectionMatchSetId: sqlInjectionMatchSetId
@@ -1920,7 +1920,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the WebACL that is specified by WebACLId.
     @Sendable
     @inlinable
-    public func getWebACL(_ input: GetWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWebACLResponse {
+    public func getWebACL(_ input: GetWebACLRequest, logger: Logger = .current) async throws -> GetWebACLResponse {
         try await self.client.execute(
             operation: "GetWebACL", 
             path: "/", 
@@ -1939,7 +1939,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getWebACL(
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWebACLResponse {
         let input = GetWebACLRequest(
             webACLId: webACLId
@@ -1950,7 +1950,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic Regional documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns the web ACL for the specified resource, either an application load balancer or Amazon API Gateway stage.
     @Sendable
     @inlinable
-    public func getWebACLForResource(_ input: GetWebACLForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWebACLForResourceResponse {
+    public func getWebACLForResource(_ input: GetWebACLForResourceRequest, logger: Logger = .current) async throws -> GetWebACLForResourceResponse {
         try await self.client.execute(
             operation: "GetWebACLForResource", 
             path: "/", 
@@ -1968,7 +1968,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getWebACLForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWebACLForResourceResponse {
         let input = GetWebACLForResourceRequest(
             resourceArn: resourceArn
@@ -1980,7 +1980,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns the XssMatchSet that is specified by XssMatchSetId.
     @Sendable
     @inlinable
-    public func getXssMatchSet(_ input: GetXssMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetXssMatchSetResponse {
+    public func getXssMatchSet(_ input: GetXssMatchSetRequest, logger: Logger = .current) async throws -> GetXssMatchSetResponse {
         try await self.client.execute(
             operation: "GetXssMatchSet", 
             path: "/", 
@@ -1999,7 +1999,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func getXssMatchSet(
         xssMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetXssMatchSetResponse {
         let input = GetXssMatchSetRequest(
             xssMatchSetId: xssMatchSetId
@@ -2010,7 +2010,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of ActivatedRule objects.
     @Sendable
     @inlinable
-    public func listActivatedRulesInRuleGroup(_ input: ListActivatedRulesInRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActivatedRulesInRuleGroupResponse {
+    public func listActivatedRulesInRuleGroup(_ input: ListActivatedRulesInRuleGroupRequest, logger: Logger = .current) async throws -> ListActivatedRulesInRuleGroupResponse {
         try await self.client.execute(
             operation: "ListActivatedRulesInRuleGroup", 
             path: "/", 
@@ -2032,7 +2032,7 @@ public struct WAFRegional: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         ruleGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActivatedRulesInRuleGroupResponse {
         let input = ListActivatedRulesInRuleGroupRequest(
             limit: limit, 
@@ -2046,7 +2046,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of ByteMatchSetSummary objects.
     @Sendable
     @inlinable
-    public func listByteMatchSets(_ input: ListByteMatchSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListByteMatchSetsResponse {
+    public func listByteMatchSets(_ input: ListByteMatchSetsRequest, logger: Logger = .current) async throws -> ListByteMatchSetsResponse {
         try await self.client.execute(
             operation: "ListByteMatchSets", 
             path: "/", 
@@ -2067,7 +2067,7 @@ public struct WAFRegional: AWSService {
     public func listByteMatchSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListByteMatchSetsResponse {
         let input = ListByteMatchSetsRequest(
             limit: limit, 
@@ -2079,7 +2079,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of GeoMatchSetSummary objects in the response.
     @Sendable
     @inlinable
-    public func listGeoMatchSets(_ input: ListGeoMatchSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGeoMatchSetsResponse {
+    public func listGeoMatchSets(_ input: ListGeoMatchSetsRequest, logger: Logger = .current) async throws -> ListGeoMatchSetsResponse {
         try await self.client.execute(
             operation: "ListGeoMatchSets", 
             path: "/", 
@@ -2099,7 +2099,7 @@ public struct WAFRegional: AWSService {
     public func listGeoMatchSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGeoMatchSetsResponse {
         let input = ListGeoMatchSetsRequest(
             limit: limit, 
@@ -2112,7 +2112,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of IPSetSummary objects in the response.
     @Sendable
     @inlinable
-    public func listIPSets(_ input: ListIPSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIPSetsResponse {
+    public func listIPSets(_ input: ListIPSetsRequest, logger: Logger = .current) async throws -> ListIPSetsResponse {
         try await self.client.execute(
             operation: "ListIPSets", 
             path: "/", 
@@ -2133,7 +2133,7 @@ public struct WAFRegional: AWSService {
     public func listIPSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIPSetsResponse {
         let input = ListIPSetsRequest(
             limit: limit, 
@@ -2145,7 +2145,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of LoggingConfiguration objects.
     @Sendable
     @inlinable
-    public func listLoggingConfigurations(_ input: ListLoggingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLoggingConfigurationsResponse {
+    public func listLoggingConfigurations(_ input: ListLoggingConfigurationsRequest, logger: Logger = .current) async throws -> ListLoggingConfigurationsResponse {
         try await self.client.execute(
             operation: "ListLoggingConfigurations", 
             path: "/", 
@@ -2165,7 +2165,7 @@ public struct WAFRegional: AWSService {
     public func listLoggingConfigurations(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLoggingConfigurationsResponse {
         let input = ListLoggingConfigurationsRequest(
             limit: limit, 
@@ -2177,7 +2177,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of RuleSummary objects.
     @Sendable
     @inlinable
-    public func listRateBasedRules(_ input: ListRateBasedRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRateBasedRulesResponse {
+    public func listRateBasedRules(_ input: ListRateBasedRulesRequest, logger: Logger = .current) async throws -> ListRateBasedRulesResponse {
         try await self.client.execute(
             operation: "ListRateBasedRules", 
             path: "/", 
@@ -2197,7 +2197,7 @@ public struct WAFRegional: AWSService {
     public func listRateBasedRules(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRateBasedRulesResponse {
         let input = ListRateBasedRulesRequest(
             limit: limit, 
@@ -2209,7 +2209,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of RegexMatchSetSummary objects.
     @Sendable
     @inlinable
-    public func listRegexMatchSets(_ input: ListRegexMatchSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegexMatchSetsResponse {
+    public func listRegexMatchSets(_ input: ListRegexMatchSetsRequest, logger: Logger = .current) async throws -> ListRegexMatchSetsResponse {
         try await self.client.execute(
             operation: "ListRegexMatchSets", 
             path: "/", 
@@ -2229,7 +2229,7 @@ public struct WAFRegional: AWSService {
     public func listRegexMatchSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegexMatchSetsResponse {
         let input = ListRegexMatchSetsRequest(
             limit: limit, 
@@ -2241,7 +2241,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of RegexPatternSetSummary objects.
     @Sendable
     @inlinable
-    public func listRegexPatternSets(_ input: ListRegexPatternSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegexPatternSetsResponse {
+    public func listRegexPatternSets(_ input: ListRegexPatternSetsRequest, logger: Logger = .current) async throws -> ListRegexPatternSetsResponse {
         try await self.client.execute(
             operation: "ListRegexPatternSets", 
             path: "/", 
@@ -2261,7 +2261,7 @@ public struct WAFRegional: AWSService {
     public func listRegexPatternSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegexPatternSetsResponse {
         let input = ListRegexPatternSetsRequest(
             limit: limit, 
@@ -2273,7 +2273,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic Regional documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of resources associated with the specified web ACL.
     @Sendable
     @inlinable
-    public func listResourcesForWebACL(_ input: ListResourcesForWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesForWebACLResponse {
+    public func listResourcesForWebACL(_ input: ListResourcesForWebACLRequest, logger: Logger = .current) async throws -> ListResourcesForWebACLResponse {
         try await self.client.execute(
             operation: "ListResourcesForWebACL", 
             path: "/", 
@@ -2293,7 +2293,7 @@ public struct WAFRegional: AWSService {
     public func listResourcesForWebACL(
         resourceType: ResourceType? = nil,
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesForWebACLResponse {
         let input = ListResourcesForWebACLRequest(
             resourceType: resourceType, 
@@ -2305,7 +2305,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of RuleGroup objects.
     @Sendable
     @inlinable
-    public func listRuleGroups(_ input: ListRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleGroupsResponse {
+    public func listRuleGroups(_ input: ListRuleGroupsRequest, logger: Logger = .current) async throws -> ListRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListRuleGroups", 
             path: "/", 
@@ -2325,7 +2325,7 @@ public struct WAFRegional: AWSService {
     public func listRuleGroups(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleGroupsResponse {
         let input = ListRuleGroupsRequest(
             limit: limit, 
@@ -2338,7 +2338,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of RuleSummary objects.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesResponse {
+    public func listRules(_ input: ListRulesRequest, logger: Logger = .current) async throws -> ListRulesResponse {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/", 
@@ -2359,7 +2359,7 @@ public struct WAFRegional: AWSService {
     public func listRules(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesResponse {
         let input = ListRulesRequest(
             limit: limit, 
@@ -2372,7 +2372,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of SizeConstraintSetSummary objects.
     @Sendable
     @inlinable
-    public func listSizeConstraintSets(_ input: ListSizeConstraintSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSizeConstraintSetsResponse {
+    public func listSizeConstraintSets(_ input: ListSizeConstraintSetsRequest, logger: Logger = .current) async throws -> ListSizeConstraintSetsResponse {
         try await self.client.execute(
             operation: "ListSizeConstraintSets", 
             path: "/", 
@@ -2393,7 +2393,7 @@ public struct WAFRegional: AWSService {
     public func listSizeConstraintSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSizeConstraintSetsResponse {
         let input = ListSizeConstraintSetsRequest(
             limit: limit, 
@@ -2406,7 +2406,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of SqlInjectionMatchSet objects.
     @Sendable
     @inlinable
-    public func listSqlInjectionMatchSets(_ input: ListSqlInjectionMatchSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSqlInjectionMatchSetsResponse {
+    public func listSqlInjectionMatchSets(_ input: ListSqlInjectionMatchSetsRequest, logger: Logger = .current) async throws -> ListSqlInjectionMatchSetsResponse {
         try await self.client.execute(
             operation: "ListSqlInjectionMatchSets", 
             path: "/", 
@@ -2427,7 +2427,7 @@ public struct WAFRegional: AWSService {
     public func listSqlInjectionMatchSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSqlInjectionMatchSetsResponse {
         let input = ListSqlInjectionMatchSetsRequest(
             limit: limit, 
@@ -2439,7 +2439,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Returns an array of RuleGroup objects that you are subscribed to.
     @Sendable
     @inlinable
-    public func listSubscribedRuleGroups(_ input: ListSubscribedRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscribedRuleGroupsResponse {
+    public func listSubscribedRuleGroups(_ input: ListSubscribedRuleGroupsRequest, logger: Logger = .current) async throws -> ListSubscribedRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListSubscribedRuleGroups", 
             path: "/", 
@@ -2459,7 +2459,7 @@ public struct WAFRegional: AWSService {
     public func listSubscribedRuleGroups(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscribedRuleGroupsResponse {
         let input = ListSubscribedRuleGroupsRequest(
             limit: limit, 
@@ -2471,7 +2471,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Retrieves the tags associated with the specified AWS resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each AWS resource, up to 50 tags for a resource. Tagging is only available through the API, SDKs, and CLI. You can't manage or view tags through the AWS WAF Classic console. You can tag the AWS resources that you manage through AWS WAF Classic: web ACLs, rule groups, and rules.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2493,7 +2493,7 @@ public struct WAFRegional: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             limit: limit, 
@@ -2507,7 +2507,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of WebACLSummary objects in the response.
     @Sendable
     @inlinable
-    public func listWebACLs(_ input: ListWebACLsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebACLsResponse {
+    public func listWebACLs(_ input: ListWebACLsRequest, logger: Logger = .current) async throws -> ListWebACLsResponse {
         try await self.client.execute(
             operation: "ListWebACLs", 
             path: "/", 
@@ -2528,7 +2528,7 @@ public struct WAFRegional: AWSService {
     public func listWebACLs(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebACLsResponse {
         let input = ListWebACLsRequest(
             limit: limit, 
@@ -2541,7 +2541,7 @@ public struct WAFRegional: AWSService {
     /// 		       Returns an array of XssMatchSet objects.
     @Sendable
     @inlinable
-    public func listXssMatchSets(_ input: ListXssMatchSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListXssMatchSetsResponse {
+    public func listXssMatchSets(_ input: ListXssMatchSetsRequest, logger: Logger = .current) async throws -> ListXssMatchSetsResponse {
         try await self.client.execute(
             operation: "ListXssMatchSets", 
             path: "/", 
@@ -2562,7 +2562,7 @@ public struct WAFRegional: AWSService {
     public func listXssMatchSets(
         limit: Int? = nil,
         nextMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListXssMatchSetsResponse {
         let input = ListXssMatchSetsRequest(
             limit: limit, 
@@ -2579,7 +2579,7 @@ public struct WAFRegional: AWSService {
     /// 	   When you successfully enable logging using a PutLoggingConfiguration request, AWS WAF will create a service linked role with the necessary permissions to write logs to the Amazon Kinesis Data Firehose.  For more information, see Logging Web ACL Traffic Information in the AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func putLoggingConfiguration(_ input: PutLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLoggingConfigurationResponse {
+    public func putLoggingConfiguration(_ input: PutLoggingConfigurationRequest, logger: Logger = .current) async throws -> PutLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "PutLoggingConfiguration", 
             path: "/", 
@@ -2602,7 +2602,7 @@ public struct WAFRegional: AWSService {
     @inlinable
     public func putLoggingConfiguration(
         loggingConfiguration: LoggingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLoggingConfigurationResponse {
         let input = PutLoggingConfigurationRequest(
             loggingConfiguration: loggingConfiguration
@@ -2613,7 +2613,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Attaches an IAM policy to the specified resource. The only supported use for this action is to share a RuleGroup across accounts. The PutPermissionPolicy is subject to the following restrictions:   You can attach only one policy with each PutPermissionPolicy request.   The policy must include an Effect, Action and Principal.      Effect must specify Allow.   The Action in the policy must be waf:UpdateWebACL, waf-regional:UpdateWebACL, waf:GetRuleGroup and waf-regional:GetRuleGroup . Any extra or wildcard actions in the policy will be rejected.   The policy cannot include a Resource parameter.   The ARN in the request must be a valid WAF RuleGroup ARN and the RuleGroup must exist in the same region.   The user making the request must be the owner of the RuleGroup.   Your policy must be composed using IAM Policy version 2012-10-17.   For more information, see IAM Policies.      An example of a valid policy parameter is shown in the Examples section below.
     @Sendable
     @inlinable
-    public func putPermissionPolicy(_ input: PutPermissionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPermissionPolicyResponse {
+    public func putPermissionPolicy(_ input: PutPermissionPolicyRequest, logger: Logger = .current) async throws -> PutPermissionPolicyResponse {
         try await self.client.execute(
             operation: "PutPermissionPolicy", 
             path: "/", 
@@ -2633,7 +2633,7 @@ public struct WAFRegional: AWSService {
     public func putPermissionPolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPermissionPolicyResponse {
         let input = PutPermissionPolicyRequest(
             policy: policy, 
@@ -2645,7 +2645,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Associates tags with the specified AWS resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each AWS resource, up to 50 tags for a resource. Tagging is only available through the API, SDKs, and CLI. You can't manage or view tags through the AWS WAF Classic console. You can use this action to tag the AWS resources that you manage through AWS WAF Classic: web ACLs, rule groups, and rules.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2665,7 +2665,7 @@ public struct WAFRegional: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2677,7 +2677,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2697,7 +2697,7 @@ public struct WAFRegional: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2722,7 +2722,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateByteMatchSet(_ input: UpdateByteMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateByteMatchSetResponse {
+    public func updateByteMatchSet(_ input: UpdateByteMatchSetRequest, logger: Logger = .current) async throws -> UpdateByteMatchSetResponse {
         try await self.client.execute(
             operation: "UpdateByteMatchSet", 
             path: "/", 
@@ -2757,7 +2757,7 @@ public struct WAFRegional: AWSService {
         byteMatchSetId: String,
         changeToken: String,
         updates: [ByteMatchSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateByteMatchSetResponse {
         let input = UpdateByteMatchSetRequest(
             byteMatchSetId: byteMatchSetId, 
@@ -2782,7 +2782,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateGeoMatchSet(_ input: UpdateGeoMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGeoMatchSetResponse {
+    public func updateGeoMatchSet(_ input: UpdateGeoMatchSetRequest, logger: Logger = .current) async throws -> UpdateGeoMatchSetResponse {
         try await self.client.execute(
             operation: "UpdateGeoMatchSet", 
             path: "/", 
@@ -2816,7 +2816,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         geoMatchSetId: String,
         updates: [GeoMatchSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGeoMatchSetResponse {
         let input = UpdateGeoMatchSetRequest(
             changeToken: changeToken, 
@@ -2829,7 +2829,7 @@ public struct WAFRegional: AWSService {
     ///  This is AWS WAF Classic documentation. For more information, see AWS WAF Classic in the developer guide.  For the latest version of AWS WAF, use the AWS WAFV2 API and see the AWS WAF Developer Guide. With the latest version, AWS WAF has a single set of endpoints for regional and global use.   Inserts or deletes IPSetDescriptor objects in an IPSet. For each IPSetDescriptor object, you specify the following values:    Whether to insert or delete the object from the array. If you want to change an IPSetDescriptor object, you delete the existing object and add a new one.   The IP address version, IPv4 or IPv6.    The IP address in CIDR notation, for example, 192.0.2.0/24 (for the range of IP addresses from 192.0.2.0 to 192.0.2.255) or 192.0.2.44/32 (for the individual IP address 192.0.2.44).    AWS WAF supports IPv4 address ranges: /8 and any range between /16 through /32. AWS WAF supports IPv6 address ranges: /24, /32, /48, /56, /64, and /128. For more information about CIDR notation, see the Wikipedia entry Classless Inter-Domain Routing. IPv6 addresses can be represented using any of the following formats:   1111:0000:0000:0000:0000:0000:0000:0111/128   1111:0:0:0:0:0:0:0111/128   1111::0111/128   1111::111/128   You use an IPSet to specify which web requests you want to allow or block based on the IP addresses that the requests originated from. For example, if you're receiving a lot of requests from one or a small number of IP addresses and you want to block the requests, you can create an IPSet that specifies those IP addresses, and then configure AWS WAF to block the requests.  To create and configure an IPSet, perform the following steps:   Submit a CreateIPSet request.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of an UpdateIPSet request.   Submit an UpdateIPSet request to specify the IP addresses that you want AWS WAF to watch for.   When you update an IPSet, you specify the IP addresses that you want to add and/or the IP addresses that you want to delete. If you want to change an IP address, you delete the existing IP address and add the new one. You can insert a maximum of 1000 addresses in a single request. For more information about how to use the AWS WAF API to allow or block HTTP requests, see the AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateIPSet(_ input: UpdateIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIPSetResponse {
+    public func updateIPSet(_ input: UpdateIPSetRequest, logger: Logger = .current) async throws -> UpdateIPSetResponse {
         try await self.client.execute(
             operation: "UpdateIPSet", 
             path: "/", 
@@ -2851,7 +2851,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         ipSetId: String,
         updates: [IPSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIPSetResponse {
         let input = UpdateIPSetRequest(
             changeToken: changeToken, 
@@ -2868,7 +2868,7 @@ public struct WAFRegional: AWSService {
     /// 			    A ByteMatchSet with FieldToMatch of URI    A PositionalConstraint of STARTS_WITH    A TargetString of login    Further, you specify a RateLimit of 1,000. By adding this RateBasedRule to a WebACL, you could limit requests to your login page without affecting the rest of your site.
     @Sendable
     @inlinable
-    public func updateRateBasedRule(_ input: UpdateRateBasedRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRateBasedRuleResponse {
+    public func updateRateBasedRule(_ input: UpdateRateBasedRuleRequest, logger: Logger = .current) async throws -> UpdateRateBasedRuleResponse {
         try await self.client.execute(
             operation: "UpdateRateBasedRule", 
             path: "/", 
@@ -2896,7 +2896,7 @@ public struct WAFRegional: AWSService {
         rateLimit: Int64,
         ruleId: String,
         updates: [RuleUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRateBasedRuleResponse {
         let input = UpdateRateBasedRuleRequest(
             changeToken: changeToken, 
@@ -2920,7 +2920,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateRegexMatchSet(_ input: UpdateRegexMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegexMatchSetResponse {
+    public func updateRegexMatchSet(_ input: UpdateRegexMatchSetRequest, logger: Logger = .current) async throws -> UpdateRegexMatchSetResponse {
         try await self.client.execute(
             operation: "UpdateRegexMatchSet", 
             path: "/", 
@@ -2952,7 +2952,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         regexMatchSetId: String,
         updates: [RegexMatchSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegexMatchSetResponse {
         let input = UpdateRegexMatchSetRequest(
             changeToken: changeToken, 
@@ -2982,7 +2982,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateRegexPatternSet(_ input: UpdateRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegexPatternSetResponse {
+    public func updateRegexPatternSet(_ input: UpdateRegexPatternSetRequest, logger: Logger = .current) async throws -> UpdateRegexPatternSetResponse {
         try await self.client.execute(
             operation: "UpdateRegexPatternSet", 
             path: "/", 
@@ -3021,7 +3021,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         regexPatternSetId: String,
         updates: [RegexPatternSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegexPatternSetResponse {
         let input = UpdateRegexPatternSetRequest(
             changeToken: changeToken, 
@@ -3046,7 +3046,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleResponse {
+    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = .current) async throws -> UpdateRuleResponse {
         try await self.client.execute(
             operation: "UpdateRule", 
             path: "/", 
@@ -3080,7 +3080,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         ruleId: String,
         updates: [RuleUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleResponse {
         let input = UpdateRuleRequest(
             changeToken: changeToken, 
@@ -3095,7 +3095,7 @@ public struct WAFRegional: AWSService {
     /// 	  	   	 To create and configure a RuleGroup, perform the following steps:   Create and update the Rules that you want to include in the RuleGroup. See CreateRule.   Use GetChangeToken to get the change token that you provide in the ChangeToken parameter of an  UpdateRuleGroup request.   Submit an UpdateRuleGroup request to add Rules to the RuleGroup.   Create and update a WebACL that contains the RuleGroup. See CreateWebACL.   If you want to replace one Rule with another, you delete the existing one and  add the new one.		 For more information about how to use the AWS WAF API to allow or block HTTP requests, see the  AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateRuleGroup(_ input: UpdateRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleGroupResponse {
+    public func updateRuleGroup(_ input: UpdateRuleGroupRequest, logger: Logger = .current) async throws -> UpdateRuleGroupResponse {
         try await self.client.execute(
             operation: "UpdateRuleGroup", 
             path: "/", 
@@ -3119,7 +3119,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         ruleGroupId: String,
         updates: [RuleGroupUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleGroupResponse {
         let input = UpdateRuleGroupRequest(
             changeToken: changeToken, 
@@ -3149,7 +3149,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateSizeConstraintSet(_ input: UpdateSizeConstraintSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSizeConstraintSetResponse {
+    public func updateSizeConstraintSet(_ input: UpdateSizeConstraintSetRequest, logger: Logger = .current) async throws -> UpdateSizeConstraintSetResponse {
         try await self.client.execute(
             operation: "UpdateSizeConstraintSet", 
             path: "/", 
@@ -3188,7 +3188,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         sizeConstraintSetId: String,
         updates: [SizeConstraintSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSizeConstraintSetResponse {
         let input = UpdateSizeConstraintSetRequest(
             changeToken: changeToken, 
@@ -3215,7 +3215,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateSqlInjectionMatchSet(_ input: UpdateSqlInjectionMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSqlInjectionMatchSetResponse {
+    public func updateSqlInjectionMatchSet(_ input: UpdateSqlInjectionMatchSetRequest, logger: Logger = .current) async throws -> UpdateSqlInjectionMatchSetResponse {
         try await self.client.execute(
             operation: "UpdateSqlInjectionMatchSet", 
             path: "/", 
@@ -3251,7 +3251,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         sqlInjectionMatchSetId: String,
         updates: [SqlInjectionMatchSetUpdate],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSqlInjectionMatchSetResponse {
         let input = UpdateSqlInjectionMatchSetRequest(
             changeToken: changeToken, 
@@ -3277,7 +3277,7 @@ public struct WAFRegional: AWSService {
     /// 		       For more information about how to use the AWS WAF API to allow or block HTTP requests, see the AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateWebACL(_ input: UpdateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebACLResponse {
+    public func updateWebACL(_ input: UpdateWebACLRequest, logger: Logger = .current) async throws -> UpdateWebACLResponse {
         try await self.client.execute(
             operation: "UpdateWebACL", 
             path: "/", 
@@ -3314,7 +3314,7 @@ public struct WAFRegional: AWSService {
         defaultAction: WafAction? = nil,
         updates: [WebACLUpdate]? = nil,
         webACLId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebACLResponse {
         let input = UpdateWebACLRequest(
             changeToken: changeToken, 
@@ -3341,7 +3341,7 @@ public struct WAFRegional: AWSService {
     /// 			AWS WAF Developer Guide.
     @Sendable
     @inlinable
-    public func updateXssMatchSet(_ input: UpdateXssMatchSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateXssMatchSetResponse {
+    public func updateXssMatchSet(_ input: UpdateXssMatchSetRequest, logger: Logger = .current) async throws -> UpdateXssMatchSetResponse {
         try await self.client.execute(
             operation: "UpdateXssMatchSet", 
             path: "/", 
@@ -3376,7 +3376,7 @@ public struct WAFRegional: AWSService {
         changeToken: String,
         updates: [XssMatchSetUpdate],
         xssMatchSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateXssMatchSetResponse {
         let input = UpdateXssMatchSetRequest(
             changeToken: changeToken, 

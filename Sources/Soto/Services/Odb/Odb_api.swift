@@ -119,7 +119,7 @@ public struct Odb: AWSService {
     /// Registers the Amazon Web Services Marketplace token for your Amazon Web Services account to activate your Oracle Database@Amazon Web Services subscription.
     @Sendable
     @inlinable
-    public func acceptMarketplaceRegistration(_ input: AcceptMarketplaceRegistrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptMarketplaceRegistrationOutput {
+    public func acceptMarketplaceRegistration(_ input: AcceptMarketplaceRegistrationInput, logger: Logger = .current) async throws -> AcceptMarketplaceRegistrationOutput {
         try await self.client.execute(
             operation: "AcceptMarketplaceRegistration", 
             path: "/", 
@@ -137,7 +137,7 @@ public struct Odb: AWSService {
     @inlinable
     public func acceptMarketplaceRegistration(
         marketplaceRegistrationToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptMarketplaceRegistrationOutput {
         let input = AcceptMarketplaceRegistrationInput(
             marketplaceRegistrationToken: marketplaceRegistrationToken
@@ -148,7 +148,7 @@ public struct Odb: AWSService {
     /// Associates an Amazon Web Services Identity and Access Management (IAM) service role with a specified resource to enable Amazon Web Services service integration.
     @Sendable
     @inlinable
-    public func associateIamRoleToResource(_ input: AssociateIamRoleToResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateIamRoleToResourceOutput {
+    public func associateIamRoleToResource(_ input: AssociateIamRoleToResourceInput, logger: Logger = .current) async throws -> AssociateIamRoleToResourceOutput {
         try await self.client.execute(
             operation: "AssociateIamRoleToResource", 
             path: "/", 
@@ -170,7 +170,7 @@ public struct Odb: AWSService {
         awsIntegration: SupportedAwsIntegration,
         iamRoleArn: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateIamRoleToResourceOutput {
         let input = AssociateIamRoleToResourceInput(
             awsIntegration: awsIntegration, 
@@ -183,7 +183,7 @@ public struct Odb: AWSService {
     /// Adds virtual machines to the specified Exascale VM cluster.
     @Sendable
     @inlinable
-    public func associateVirtualMachinesToExadbVmCluster(_ input: AssociateVirtualMachinesToExadbVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateVirtualMachinesToExadbVmClusterOutput {
+    public func associateVirtualMachinesToExadbVmCluster(_ input: AssociateVirtualMachinesToExadbVmClusterInput, logger: Logger = .current) async throws -> AssociateVirtualMachinesToExadbVmClusterOutput {
         try await self.client.execute(
             operation: "AssociateVirtualMachinesToExadbVmCluster", 
             path: "/", 
@@ -203,7 +203,7 @@ public struct Odb: AWSService {
     public func associateVirtualMachinesToExadbVmCluster(
         desiredNodeCount: Int,
         exadbVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateVirtualMachinesToExadbVmClusterOutput {
         let input = AssociateVirtualMachinesToExadbVmClusterInput(
             desiredNodeCount: desiredNodeCount, 
@@ -215,7 +215,7 @@ public struct Odb: AWSService {
     /// Creates a new Autonomous Database.
     @Sendable
     @inlinable
-    public func createAutonomousDatabase(_ input: CreateAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutonomousDatabaseOutput {
+    public func createAutonomousDatabase(_ input: CreateAutonomousDatabaseInput, logger: Logger = .current) async throws -> CreateAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "CreateAutonomousDatabase", 
             path: "/", 
@@ -313,7 +313,7 @@ public struct Odb: AWSService {
         standbyAllowlistedIpsSource: StandbyAllowlistedIpsSource? = nil,
         tags: [String: String]? = nil,
         transportableTablespace: TransportableTablespace? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutonomousDatabaseOutput {
         let input = CreateAutonomousDatabaseInput(
             adminPassword: adminPassword, 
@@ -364,7 +364,7 @@ public struct Odb: AWSService {
     /// Creates a new backup of the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func createAutonomousDatabaseBackup(_ input: CreateAutonomousDatabaseBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutonomousDatabaseBackupOutput {
+    public func createAutonomousDatabaseBackup(_ input: CreateAutonomousDatabaseBackupInput, logger: Logger = .current) async throws -> CreateAutonomousDatabaseBackupOutput {
         try await self.client.execute(
             operation: "CreateAutonomousDatabaseBackup", 
             path: "/", 
@@ -390,7 +390,7 @@ public struct Odb: AWSService {
         displayName: String? = nil,
         retentionPeriodInDays: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutonomousDatabaseBackupOutput {
         let input = CreateAutonomousDatabaseBackupInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -405,7 +405,7 @@ public struct Odb: AWSService {
     /// Creates a new wallet for the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func createAutonomousDatabaseWallet(_ input: CreateAutonomousDatabaseWalletInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutonomousDatabaseWalletOutput {
+    public func createAutonomousDatabaseWallet(_ input: CreateAutonomousDatabaseWalletInput, logger: Logger = .current) async throws -> CreateAutonomousDatabaseWalletOutput {
         try await self.client.execute(
             operation: "CreateAutonomousDatabaseWallet", 
             path: "/", 
@@ -433,7 +433,7 @@ public struct Odb: AWSService {
         passwordSource: WalletPasswordSource? = nil,
         passwordSourceConfiguration: WalletPasswordSourceConfigurationInput? = nil,
         walletType: WalletType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutonomousDatabaseWalletOutput {
         let input = CreateAutonomousDatabaseWalletInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -449,7 +449,7 @@ public struct Odb: AWSService {
     /// Creates a new Autonomous VM cluster in the specified Exadata infrastructure.
     @Sendable
     @inlinable
-    public func createCloudAutonomousVmCluster(_ input: CreateCloudAutonomousVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudAutonomousVmClusterOutput {
+    public func createCloudAutonomousVmCluster(_ input: CreateCloudAutonomousVmClusterInput, logger: Logger = .current) async throws -> CreateCloudAutonomousVmClusterOutput {
         try await self.client.execute(
             operation: "CreateCloudAutonomousVmCluster", 
             path: "/", 
@@ -499,7 +499,7 @@ public struct Odb: AWSService {
         tags: [String: String]? = nil,
         timeZone: String? = nil,
         totalContainerDatabases: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudAutonomousVmClusterOutput {
         let input = CreateCloudAutonomousVmClusterInput(
             autonomousDataStorageSizeInTBs: autonomousDataStorageSizeInTBs, 
@@ -526,7 +526,7 @@ public struct Odb: AWSService {
     /// Creates an Exadata infrastructure.
     @Sendable
     @inlinable
-    public func createCloudExadataInfrastructure(_ input: CreateCloudExadataInfrastructureInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudExadataInfrastructureOutput {
+    public func createCloudExadataInfrastructure(_ input: CreateCloudExadataInfrastructureInput, logger: Logger = .current) async throws -> CreateCloudExadataInfrastructureOutput {
         try await self.client.execute(
             operation: "CreateCloudExadataInfrastructure", 
             path: "/", 
@@ -566,7 +566,7 @@ public struct Odb: AWSService {
         storageCount: Int,
         storageServerType: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudExadataInfrastructureOutput {
         let input = CreateCloudExadataInfrastructureInput(
             availabilityZone: availabilityZone, 
@@ -588,7 +588,7 @@ public struct Odb: AWSService {
     /// Creates a VM cluster on the specified Exadata infrastructure.
     @Sendable
     @inlinable
-    public func createCloudVmCluster(_ input: CreateCloudVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudVmClusterOutput {
+    public func createCloudVmCluster(_ input: CreateCloudVmClusterInput, logger: Logger = .current) async throws -> CreateCloudVmClusterOutput {
         try await self.client.execute(
             operation: "CreateCloudVmCluster", 
             path: "/", 
@@ -646,7 +646,7 @@ public struct Odb: AWSService {
         systemVersion: String? = nil,
         tags: [String: String]? = nil,
         timeZone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudVmClusterOutput {
         let input = CreateCloudVmClusterInput(
             clientToken: clientToken, 
@@ -677,7 +677,7 @@ public struct Odb: AWSService {
     /// Creates an Exascale VM cluster.
     @Sendable
     @inlinable
-    public func createExadbVmCluster(_ input: CreateExadbVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExadbVmClusterOutput {
+    public func createExadbVmCluster(_ input: CreateExadbVmClusterInput, logger: Logger = .current) async throws -> CreateExadbVmClusterOutput {
         try await self.client.execute(
             operation: "CreateExadbVmCluster", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct Odb: AWSService {
         timeZone: String? = nil,
         totalEcpuCount: Int,
         vmFileSystemStorageTotalSizeInGBs: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExadbVmClusterOutput {
         let input = CreateExadbVmClusterInput(
             clientToken: clientToken, 
@@ -766,7 +766,7 @@ public struct Odb: AWSService {
     /// Creates an Exascale storage vault.
     @Sendable
     @inlinable
-    public func createExascaleDbStorageVault(_ input: CreateExascaleDbStorageVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExascaleDbStorageVaultOutput {
+    public func createExascaleDbStorageVault(_ input: CreateExascaleDbStorageVaultInput, logger: Logger = .current) async throws -> CreateExascaleDbStorageVaultOutput {
         try await self.client.execute(
             operation: "CreateExascaleDbStorageVault", 
             path: "/", 
@@ -804,7 +804,7 @@ public struct Odb: AWSService {
         isAutoscaleEnabled: Bool? = nil,
         tags: [String: String]? = nil,
         timeZone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExascaleDbStorageVaultOutput {
         let input = CreateExascaleDbStorageVaultInput(
             additionalFlashCacheInPercent: additionalFlashCacheInPercent, 
@@ -825,7 +825,7 @@ public struct Odb: AWSService {
     /// Creates an ODB network.
     @Sendable
     @inlinable
-    public func createOdbNetwork(_ input: CreateOdbNetworkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOdbNetworkOutput {
+    public func createOdbNetwork(_ input: CreateOdbNetworkInput, logger: Logger = .current) async throws -> CreateOdbNetworkOutput {
         try await self.client.execute(
             operation: "CreateOdbNetwork", 
             path: "/", 
@@ -875,7 +875,7 @@ public struct Odb: AWSService {
         stsPolicyDocument: String? = nil,
         tags: [String: String]? = nil,
         zeroEtlAccess: Access? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOdbNetworkOutput {
         let input = CreateOdbNetworkInput(
             availabilityZone: availabilityZone, 
@@ -902,7 +902,7 @@ public struct Odb: AWSService {
     /// Creates a peering connection between an ODB network and a VPC. A peering connection enables private connectivity between the networks for application-tier communication.
     @Sendable
     @inlinable
-    public func createOdbPeeringConnection(_ input: CreateOdbPeeringConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOdbPeeringConnectionOutput {
+    public func createOdbPeeringConnection(_ input: CreateOdbPeeringConnectionInput, logger: Logger = .current) async throws -> CreateOdbPeeringConnectionOutput {
         try await self.client.execute(
             operation: "CreateOdbPeeringConnection", 
             path: "/", 
@@ -932,7 +932,7 @@ public struct Odb: AWSService {
         peerNetworkId: String,
         peerNetworkRouteTableIds: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOdbPeeringConnectionOutput {
         let input = CreateOdbPeeringConnectionInput(
             clientToken: clientToken, 
@@ -949,7 +949,7 @@ public struct Odb: AWSService {
     /// Deletes the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func deleteAutonomousDatabase(_ input: DeleteAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutonomousDatabaseOutput {
+    public func deleteAutonomousDatabase(_ input: DeleteAutonomousDatabaseInput, logger: Logger = .current) async throws -> DeleteAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "DeleteAutonomousDatabase", 
             path: "/", 
@@ -967,7 +967,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteAutonomousDatabase(
         autonomousDatabaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutonomousDatabaseOutput {
         let input = DeleteAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId
@@ -978,7 +978,7 @@ public struct Odb: AWSService {
     /// Deletes the specified Autonomous Database backup.
     @Sendable
     @inlinable
-    public func deleteAutonomousDatabaseBackup(_ input: DeleteAutonomousDatabaseBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutonomousDatabaseBackupOutput {
+    public func deleteAutonomousDatabaseBackup(_ input: DeleteAutonomousDatabaseBackupInput, logger: Logger = .current) async throws -> DeleteAutonomousDatabaseBackupOutput {
         try await self.client.execute(
             operation: "DeleteAutonomousDatabaseBackup", 
             path: "/", 
@@ -996,7 +996,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteAutonomousDatabaseBackup(
         autonomousDatabaseBackupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutonomousDatabaseBackupOutput {
         let input = DeleteAutonomousDatabaseBackupInput(
             autonomousDatabaseBackupId: autonomousDatabaseBackupId
@@ -1007,7 +1007,7 @@ public struct Odb: AWSService {
     /// Deletes an Autonomous VM cluster.
     @Sendable
     @inlinable
-    public func deleteCloudAutonomousVmCluster(_ input: DeleteCloudAutonomousVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCloudAutonomousVmClusterOutput {
+    public func deleteCloudAutonomousVmCluster(_ input: DeleteCloudAutonomousVmClusterInput, logger: Logger = .current) async throws -> DeleteCloudAutonomousVmClusterOutput {
         try await self.client.execute(
             operation: "DeleteCloudAutonomousVmCluster", 
             path: "/", 
@@ -1025,7 +1025,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteCloudAutonomousVmCluster(
         cloudAutonomousVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCloudAutonomousVmClusterOutput {
         let input = DeleteCloudAutonomousVmClusterInput(
             cloudAutonomousVmClusterId: cloudAutonomousVmClusterId
@@ -1036,7 +1036,7 @@ public struct Odb: AWSService {
     /// Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure.
     @Sendable
     @inlinable
-    public func deleteCloudExadataInfrastructure(_ input: DeleteCloudExadataInfrastructureInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCloudExadataInfrastructureOutput {
+    public func deleteCloudExadataInfrastructure(_ input: DeleteCloudExadataInfrastructureInput, logger: Logger = .current) async throws -> DeleteCloudExadataInfrastructureOutput {
         try await self.client.execute(
             operation: "DeleteCloudExadataInfrastructure", 
             path: "/", 
@@ -1054,7 +1054,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteCloudExadataInfrastructure(
         cloudExadataInfrastructureId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCloudExadataInfrastructureOutput {
         let input = DeleteCloudExadataInfrastructureInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId
@@ -1065,7 +1065,7 @@ public struct Odb: AWSService {
     /// Deletes the specified VM cluster.
     @Sendable
     @inlinable
-    public func deleteCloudVmCluster(_ input: DeleteCloudVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCloudVmClusterOutput {
+    public func deleteCloudVmCluster(_ input: DeleteCloudVmClusterInput, logger: Logger = .current) async throws -> DeleteCloudVmClusterOutput {
         try await self.client.execute(
             operation: "DeleteCloudVmCluster", 
             path: "/", 
@@ -1083,7 +1083,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteCloudVmCluster(
         cloudVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCloudVmClusterOutput {
         let input = DeleteCloudVmClusterInput(
             cloudVmClusterId: cloudVmClusterId
@@ -1094,7 +1094,7 @@ public struct Odb: AWSService {
     /// Deletes the specified Exascale VM cluster.
     @Sendable
     @inlinable
-    public func deleteExadbVmCluster(_ input: DeleteExadbVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExadbVmClusterOutput {
+    public func deleteExadbVmCluster(_ input: DeleteExadbVmClusterInput, logger: Logger = .current) async throws -> DeleteExadbVmClusterOutput {
         try await self.client.execute(
             operation: "DeleteExadbVmCluster", 
             path: "/", 
@@ -1112,7 +1112,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteExadbVmCluster(
         exadbVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExadbVmClusterOutput {
         let input = DeleteExadbVmClusterInput(
             exadbVmClusterId: exadbVmClusterId
@@ -1123,7 +1123,7 @@ public struct Odb: AWSService {
     /// Deletes the specified Exascale storage vault.
     @Sendable
     @inlinable
-    public func deleteExascaleDbStorageVault(_ input: DeleteExascaleDbStorageVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExascaleDbStorageVaultOutput {
+    public func deleteExascaleDbStorageVault(_ input: DeleteExascaleDbStorageVaultInput, logger: Logger = .current) async throws -> DeleteExascaleDbStorageVaultOutput {
         try await self.client.execute(
             operation: "DeleteExascaleDbStorageVault", 
             path: "/", 
@@ -1141,7 +1141,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteExascaleDbStorageVault(
         exascaleDbStorageVaultId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExascaleDbStorageVaultOutput {
         let input = DeleteExascaleDbStorageVaultInput(
             exascaleDbStorageVaultId: exascaleDbStorageVaultId
@@ -1152,7 +1152,7 @@ public struct Odb: AWSService {
     /// Deletes the specified ODB network.
     @Sendable
     @inlinable
-    public func deleteOdbNetwork(_ input: DeleteOdbNetworkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOdbNetworkOutput {
+    public func deleteOdbNetwork(_ input: DeleteOdbNetworkInput, logger: Logger = .current) async throws -> DeleteOdbNetworkOutput {
         try await self.client.execute(
             operation: "DeleteOdbNetwork", 
             path: "/", 
@@ -1172,7 +1172,7 @@ public struct Odb: AWSService {
     public func deleteOdbNetwork(
         deleteAssociatedResources: Bool,
         odbNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOdbNetworkOutput {
         let input = DeleteOdbNetworkInput(
             deleteAssociatedResources: deleteAssociatedResources, 
@@ -1184,7 +1184,7 @@ public struct Odb: AWSService {
     /// Deletes an ODB peering connection. When you delete an ODB peering connection, the underlying VPC peering connection is also deleted.
     @Sendable
     @inlinable
-    public func deleteOdbPeeringConnection(_ input: DeleteOdbPeeringConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOdbPeeringConnectionOutput {
+    public func deleteOdbPeeringConnection(_ input: DeleteOdbPeeringConnectionInput, logger: Logger = .current) async throws -> DeleteOdbPeeringConnectionOutput {
         try await self.client.execute(
             operation: "DeleteOdbPeeringConnection", 
             path: "/", 
@@ -1202,7 +1202,7 @@ public struct Odb: AWSService {
     @inlinable
     public func deleteOdbPeeringConnection(
         odbPeeringConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOdbPeeringConnectionOutput {
         let input = DeleteOdbPeeringConnectionInput(
             odbPeeringConnectionId: odbPeeringConnectionId
@@ -1213,7 +1213,7 @@ public struct Odb: AWSService {
     /// Disassociates an Amazon Web Services Identity and Access Management (IAM) service role from a specified resource to disable Amazon Web Services service integration.
     @Sendable
     @inlinable
-    public func disassociateIamRoleFromResource(_ input: DisassociateIamRoleFromResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateIamRoleFromResourceOutput {
+    public func disassociateIamRoleFromResource(_ input: DisassociateIamRoleFromResourceInput, logger: Logger = .current) async throws -> DisassociateIamRoleFromResourceOutput {
         try await self.client.execute(
             operation: "DisassociateIamRoleFromResource", 
             path: "/", 
@@ -1235,7 +1235,7 @@ public struct Odb: AWSService {
         awsIntegration: SupportedAwsIntegration,
         iamRoleArn: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateIamRoleFromResourceOutput {
         let input = DisassociateIamRoleFromResourceInput(
             awsIntegration: awsIntegration, 
@@ -1248,7 +1248,7 @@ public struct Odb: AWSService {
     /// Removes virtual machines from the specified Exascale VM cluster.
     @Sendable
     @inlinable
-    public func disassociateVirtualMachinesFromExadbVmCluster(_ input: DisassociateVirtualMachinesFromExadbVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateVirtualMachinesFromExadbVmClusterOutput {
+    public func disassociateVirtualMachinesFromExadbVmCluster(_ input: DisassociateVirtualMachinesFromExadbVmClusterInput, logger: Logger = .current) async throws -> DisassociateVirtualMachinesFromExadbVmClusterOutput {
         try await self.client.execute(
             operation: "DisassociateVirtualMachinesFromExadbVmCluster", 
             path: "/", 
@@ -1268,7 +1268,7 @@ public struct Odb: AWSService {
     public func disassociateVirtualMachinesFromExadbVmCluster(
         dbNodeIds: [String],
         exadbVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateVirtualMachinesFromExadbVmClusterOutput {
         let input = DisassociateVirtualMachinesFromExadbVmClusterInput(
             dbNodeIds: dbNodeIds, 
@@ -1280,7 +1280,7 @@ public struct Odb: AWSService {
     /// Initiates a failover of the specified Autonomous Database to a standby peer database.
     @Sendable
     @inlinable
-    public func failoverAutonomousDatabase(_ input: FailoverAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverAutonomousDatabaseOutput {
+    public func failoverAutonomousDatabase(_ input: FailoverAutonomousDatabaseInput, logger: Logger = .current) async throws -> FailoverAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "FailoverAutonomousDatabase", 
             path: "/", 
@@ -1300,7 +1300,7 @@ public struct Odb: AWSService {
     public func failoverAutonomousDatabase(
         autonomousDatabaseId: String,
         peerDbArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FailoverAutonomousDatabaseOutput {
         let input = FailoverAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -1312,7 +1312,7 @@ public struct Odb: AWSService {
     /// Gets information about a specific Autonomous Database.
     @Sendable
     @inlinable
-    public func getAutonomousDatabase(_ input: GetAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutonomousDatabaseOutput {
+    public func getAutonomousDatabase(_ input: GetAutonomousDatabaseInput, logger: Logger = .current) async throws -> GetAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "GetAutonomousDatabase", 
             path: "/", 
@@ -1330,7 +1330,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getAutonomousDatabase(
         autonomousDatabaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutonomousDatabaseOutput {
         let input = GetAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId
@@ -1341,7 +1341,7 @@ public struct Odb: AWSService {
     /// Gets information about a specific Autonomous Database backup.
     @Sendable
     @inlinable
-    public func getAutonomousDatabaseBackup(_ input: GetAutonomousDatabaseBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutonomousDatabaseBackupOutput {
+    public func getAutonomousDatabaseBackup(_ input: GetAutonomousDatabaseBackupInput, logger: Logger = .current) async throws -> GetAutonomousDatabaseBackupOutput {
         try await self.client.execute(
             operation: "GetAutonomousDatabaseBackup", 
             path: "/", 
@@ -1359,7 +1359,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getAutonomousDatabaseBackup(
         autonomousDatabaseBackupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutonomousDatabaseBackupOutput {
         let input = GetAutonomousDatabaseBackupInput(
             autonomousDatabaseBackupId: autonomousDatabaseBackupId
@@ -1370,7 +1370,7 @@ public struct Odb: AWSService {
     /// Gets the wallet details for the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func getAutonomousDatabaseWalletDetails(_ input: GetAutonomousDatabaseWalletDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutonomousDatabaseWalletDetailsOutput {
+    public func getAutonomousDatabaseWalletDetails(_ input: GetAutonomousDatabaseWalletDetailsInput, logger: Logger = .current) async throws -> GetAutonomousDatabaseWalletDetailsOutput {
         try await self.client.execute(
             operation: "GetAutonomousDatabaseWalletDetails", 
             path: "/", 
@@ -1388,7 +1388,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getAutonomousDatabaseWalletDetails(
         autonomousDatabaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutonomousDatabaseWalletDetailsOutput {
         let input = GetAutonomousDatabaseWalletDetailsInput(
             autonomousDatabaseId: autonomousDatabaseId
@@ -1399,7 +1399,7 @@ public struct Odb: AWSService {
     /// Gets information about a specific Autonomous VM cluster.
     @Sendable
     @inlinable
-    public func getCloudAutonomousVmCluster(_ input: GetCloudAutonomousVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudAutonomousVmClusterOutput {
+    public func getCloudAutonomousVmCluster(_ input: GetCloudAutonomousVmClusterInput, logger: Logger = .current) async throws -> GetCloudAutonomousVmClusterOutput {
         try await self.client.execute(
             operation: "GetCloudAutonomousVmCluster", 
             path: "/", 
@@ -1417,7 +1417,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getCloudAutonomousVmCluster(
         cloudAutonomousVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudAutonomousVmClusterOutput {
         let input = GetCloudAutonomousVmClusterInput(
             cloudAutonomousVmClusterId: cloudAutonomousVmClusterId
@@ -1428,7 +1428,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified Exadata infrastructure.
     @Sendable
     @inlinable
-    public func getCloudExadataInfrastructure(_ input: GetCloudExadataInfrastructureInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudExadataInfrastructureOutput {
+    public func getCloudExadataInfrastructure(_ input: GetCloudExadataInfrastructureInput, logger: Logger = .current) async throws -> GetCloudExadataInfrastructureOutput {
         try await self.client.execute(
             operation: "GetCloudExadataInfrastructure", 
             path: "/", 
@@ -1446,7 +1446,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getCloudExadataInfrastructure(
         cloudExadataInfrastructureId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudExadataInfrastructureOutput {
         let input = GetCloudExadataInfrastructureInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId
@@ -1457,7 +1457,7 @@ public struct Odb: AWSService {
     /// Retrieves information about unallocated resources in a specified Cloud Exadata Infrastructure.
     @Sendable
     @inlinable
-    public func getCloudExadataInfrastructureUnallocatedResources(_ input: GetCloudExadataInfrastructureUnallocatedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudExadataInfrastructureUnallocatedResourcesOutput {
+    public func getCloudExadataInfrastructureUnallocatedResources(_ input: GetCloudExadataInfrastructureUnallocatedResourcesInput, logger: Logger = .current) async throws -> GetCloudExadataInfrastructureUnallocatedResourcesOutput {
         try await self.client.execute(
             operation: "GetCloudExadataInfrastructureUnallocatedResources", 
             path: "/", 
@@ -1477,7 +1477,7 @@ public struct Odb: AWSService {
     public func getCloudExadataInfrastructureUnallocatedResources(
         cloudExadataInfrastructureId: String,
         dbServers: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudExadataInfrastructureUnallocatedResourcesOutput {
         let input = GetCloudExadataInfrastructureUnallocatedResourcesInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -1489,7 +1489,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified VM cluster.
     @Sendable
     @inlinable
-    public func getCloudVmCluster(_ input: GetCloudVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudVmClusterOutput {
+    public func getCloudVmCluster(_ input: GetCloudVmClusterInput, logger: Logger = .current) async throws -> GetCloudVmClusterOutput {
         try await self.client.execute(
             operation: "GetCloudVmCluster", 
             path: "/", 
@@ -1507,7 +1507,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getCloudVmCluster(
         cloudVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudVmClusterOutput {
         let input = GetCloudVmClusterInput(
             cloudVmClusterId: cloudVmClusterId
@@ -1518,7 +1518,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified DB node.
     @Sendable
     @inlinable
-    public func getDbNode(_ input: GetDbNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDbNodeOutput {
+    public func getDbNode(_ input: GetDbNodeInput, logger: Logger = .current) async throws -> GetDbNodeOutput {
         try await self.client.execute(
             operation: "GetDbNode", 
             path: "/", 
@@ -1540,7 +1540,7 @@ public struct Odb: AWSService {
         cloudVmClusterId: String? = nil,
         dbNodeId: String,
         exadbVmClusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDbNodeOutput {
         let input = GetDbNodeInput(
             cloudVmClusterId: cloudVmClusterId, 
@@ -1553,7 +1553,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified database server.
     @Sendable
     @inlinable
-    public func getDbServer(_ input: GetDbServerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDbServerOutput {
+    public func getDbServer(_ input: GetDbServerInput, logger: Logger = .current) async throws -> GetDbServerOutput {
         try await self.client.execute(
             operation: "GetDbServer", 
             path: "/", 
@@ -1573,7 +1573,7 @@ public struct Odb: AWSService {
     public func getDbServer(
         cloudExadataInfrastructureId: String,
         dbServerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDbServerOutput {
         let input = GetDbServerInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -1585,7 +1585,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified Exascale VM cluster.
     @Sendable
     @inlinable
-    public func getExadbVmCluster(_ input: GetExadbVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExadbVmClusterOutput {
+    public func getExadbVmCluster(_ input: GetExadbVmClusterInput, logger: Logger = .current) async throws -> GetExadbVmClusterOutput {
         try await self.client.execute(
             operation: "GetExadbVmCluster", 
             path: "/", 
@@ -1603,7 +1603,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getExadbVmCluster(
         exadbVmClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExadbVmClusterOutput {
         let input = GetExadbVmClusterInput(
             exadbVmClusterId: exadbVmClusterId
@@ -1614,7 +1614,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified Exascale storage vault.
     @Sendable
     @inlinable
-    public func getExascaleDbStorageVault(_ input: GetExascaleDbStorageVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExascaleDbStorageVaultOutput {
+    public func getExascaleDbStorageVault(_ input: GetExascaleDbStorageVaultInput, logger: Logger = .current) async throws -> GetExascaleDbStorageVaultOutput {
         try await self.client.execute(
             operation: "GetExascaleDbStorageVault", 
             path: "/", 
@@ -1632,7 +1632,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getExascaleDbStorageVault(
         exascaleDbStorageVaultId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExascaleDbStorageVaultOutput {
         let input = GetExascaleDbStorageVaultInput(
             exascaleDbStorageVaultId: exascaleDbStorageVaultId
@@ -1643,7 +1643,7 @@ public struct Odb: AWSService {
     /// Returns the tenancy activation link and onboarding status for your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getOciOnboardingStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetOciOnboardingStatusOutput {
+    public func getOciOnboardingStatus(logger: Logger = .current) async throws -> GetOciOnboardingStatusOutput {
         try await self.client.execute(
             operation: "GetOciOnboardingStatus", 
             path: "/", 
@@ -1656,7 +1656,7 @@ public struct Odb: AWSService {
     /// Returns information about the specified ODB network.
     @Sendable
     @inlinable
-    public func getOdbNetwork(_ input: GetOdbNetworkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOdbNetworkOutput {
+    public func getOdbNetwork(_ input: GetOdbNetworkInput, logger: Logger = .current) async throws -> GetOdbNetworkOutput {
         try await self.client.execute(
             operation: "GetOdbNetwork", 
             path: "/", 
@@ -1674,7 +1674,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getOdbNetwork(
         odbNetworkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOdbNetworkOutput {
         let input = GetOdbNetworkInput(
             odbNetworkId: odbNetworkId
@@ -1685,7 +1685,7 @@ public struct Odb: AWSService {
     /// Retrieves information about an ODB peering connection.
     @Sendable
     @inlinable
-    public func getOdbPeeringConnection(_ input: GetOdbPeeringConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOdbPeeringConnectionOutput {
+    public func getOdbPeeringConnection(_ input: GetOdbPeeringConnectionInput, logger: Logger = .current) async throws -> GetOdbPeeringConnectionOutput {
         try await self.client.execute(
             operation: "GetOdbPeeringConnection", 
             path: "/", 
@@ -1703,7 +1703,7 @@ public struct Odb: AWSService {
     @inlinable
     public func getOdbPeeringConnection(
         odbPeeringConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOdbPeeringConnectionOutput {
         let input = GetOdbPeeringConnectionInput(
             odbPeeringConnectionId: odbPeeringConnectionId
@@ -1714,7 +1714,7 @@ public struct Odb: AWSService {
     /// Initializes the ODB service for the first time in an account.
     @Sendable
     @inlinable
-    public func initializeService(_ input: InitializeServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InitializeServiceOutput {
+    public func initializeService(_ input: InitializeServiceInput, logger: Logger = .current) async throws -> InitializeServiceOutput {
         try await self.client.execute(
             operation: "InitializeService", 
             path: "/", 
@@ -1734,7 +1734,7 @@ public struct Odb: AWSService {
     public func initializeService(
         autonomousDatabaseOciAwsSecretsManagerIntegration: Access? = nil,
         ociIdentityDomain: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitializeServiceOutput {
         let input = InitializeServiceInput(
             autonomousDatabaseOciAwsSecretsManagerIntegration: autonomousDatabaseOciAwsSecretsManagerIntegration, 
@@ -1746,7 +1746,7 @@ public struct Odb: AWSService {
     /// Lists the backups of the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func listAutonomousDatabaseBackups(_ input: ListAutonomousDatabaseBackupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousDatabaseBackupsOutput {
+    public func listAutonomousDatabaseBackups(_ input: ListAutonomousDatabaseBackupsInput, logger: Logger = .current) async throws -> ListAutonomousDatabaseBackupsOutput {
         try await self.client.execute(
             operation: "ListAutonomousDatabaseBackups", 
             path: "/", 
@@ -1772,7 +1772,7 @@ public struct Odb: AWSService {
         nextToken: String? = nil,
         status: AutonomousDatabaseBackupStatus? = nil,
         type: AutonomousDatabaseBackupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousDatabaseBackupsOutput {
         let input = ListAutonomousDatabaseBackupsInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -1787,7 +1787,7 @@ public struct Odb: AWSService {
     /// Lists the available character sets for Autonomous Databases.
     @Sendable
     @inlinable
-    public func listAutonomousDatabaseCharacterSets(_ input: ListAutonomousDatabaseCharacterSetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousDatabaseCharacterSetsOutput {
+    public func listAutonomousDatabaseCharacterSets(_ input: ListAutonomousDatabaseCharacterSetsInput, logger: Logger = .current) async throws -> ListAutonomousDatabaseCharacterSetsOutput {
         try await self.client.execute(
             operation: "ListAutonomousDatabaseCharacterSets", 
             path: "/", 
@@ -1809,7 +1809,7 @@ public struct Odb: AWSService {
         characterSetType: CharacterSetType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousDatabaseCharacterSetsOutput {
         let input = ListAutonomousDatabaseCharacterSetsInput(
             characterSetType: characterSetType, 
@@ -1822,7 +1822,7 @@ public struct Odb: AWSService {
     /// Lists the clones of the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func listAutonomousDatabaseClones(_ input: ListAutonomousDatabaseClonesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousDatabaseClonesOutput {
+    public func listAutonomousDatabaseClones(_ input: ListAutonomousDatabaseClonesInput, logger: Logger = .current) async throws -> ListAutonomousDatabaseClonesOutput {
         try await self.client.execute(
             operation: "ListAutonomousDatabaseClones", 
             path: "/", 
@@ -1844,7 +1844,7 @@ public struct Odb: AWSService {
         autonomousDatabaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousDatabaseClonesOutput {
         let input = ListAutonomousDatabaseClonesInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -1857,7 +1857,7 @@ public struct Odb: AWSService {
     /// Lists the peer databases of the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func listAutonomousDatabasePeers(_ input: ListAutonomousDatabasePeersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousDatabasePeersOutput {
+    public func listAutonomousDatabasePeers(_ input: ListAutonomousDatabasePeersInput, logger: Logger = .current) async throws -> ListAutonomousDatabasePeersOutput {
         try await self.client.execute(
             operation: "ListAutonomousDatabasePeers", 
             path: "/", 
@@ -1879,7 +1879,7 @@ public struct Odb: AWSService {
         autonomousDatabaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousDatabasePeersOutput {
         let input = ListAutonomousDatabasePeersInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -1892,7 +1892,7 @@ public struct Odb: AWSService {
     /// Lists the available Oracle Database software versions for Autonomous Databases.
     @Sendable
     @inlinable
-    public func listAutonomousDatabaseVersions(_ input: ListAutonomousDatabaseVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousDatabaseVersionsOutput {
+    public func listAutonomousDatabaseVersions(_ input: ListAutonomousDatabaseVersionsInput, logger: Logger = .current) async throws -> ListAutonomousDatabaseVersionsOutput {
         try await self.client.execute(
             operation: "ListAutonomousDatabaseVersions", 
             path: "/", 
@@ -1914,7 +1914,7 @@ public struct Odb: AWSService {
         dbWorkload: DbWorkload? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousDatabaseVersionsOutput {
         let input = ListAutonomousDatabaseVersionsInput(
             dbWorkload: dbWorkload, 
@@ -1927,7 +1927,7 @@ public struct Odb: AWSService {
     /// Returns information about the Autonomous Databases owned by your Amazon Web Services account in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listAutonomousDatabases(_ input: ListAutonomousDatabasesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousDatabasesOutput {
+    public func listAutonomousDatabases(_ input: ListAutonomousDatabasesInput, logger: Logger = .current) async throws -> ListAutonomousDatabasesOutput {
         try await self.client.execute(
             operation: "ListAutonomousDatabases", 
             path: "/", 
@@ -1947,7 +1947,7 @@ public struct Odb: AWSService {
     public func listAutonomousDatabases(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousDatabasesOutput {
         let input = ListAutonomousDatabasesInput(
             maxResults: maxResults, 
@@ -1959,7 +1959,7 @@ public struct Odb: AWSService {
     /// Lists all Autonomous VMs in an Autonomous VM cluster.
     @Sendable
     @inlinable
-    public func listAutonomousVirtualMachines(_ input: ListAutonomousVirtualMachinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutonomousVirtualMachinesOutput {
+    public func listAutonomousVirtualMachines(_ input: ListAutonomousVirtualMachinesInput, logger: Logger = .current) async throws -> ListAutonomousVirtualMachinesOutput {
         try await self.client.execute(
             operation: "ListAutonomousVirtualMachines", 
             path: "/", 
@@ -1981,7 +1981,7 @@ public struct Odb: AWSService {
         cloudAutonomousVmClusterId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutonomousVirtualMachinesOutput {
         let input = ListAutonomousVirtualMachinesInput(
             cloudAutonomousVmClusterId: cloudAutonomousVmClusterId, 
@@ -1994,7 +1994,7 @@ public struct Odb: AWSService {
     /// Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure.
     @Sendable
     @inlinable
-    public func listCloudAutonomousVmClusters(_ input: ListCloudAutonomousVmClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudAutonomousVmClustersOutput {
+    public func listCloudAutonomousVmClusters(_ input: ListCloudAutonomousVmClustersInput, logger: Logger = .current) async throws -> ListCloudAutonomousVmClustersOutput {
         try await self.client.execute(
             operation: "ListCloudAutonomousVmClusters", 
             path: "/", 
@@ -2016,7 +2016,7 @@ public struct Odb: AWSService {
         cloudExadataInfrastructureId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudAutonomousVmClustersOutput {
         let input = ListCloudAutonomousVmClustersInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -2029,7 +2029,7 @@ public struct Odb: AWSService {
     /// Returns information about the Exadata infrastructures owned by your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listCloudExadataInfrastructures(_ input: ListCloudExadataInfrastructuresInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudExadataInfrastructuresOutput {
+    public func listCloudExadataInfrastructures(_ input: ListCloudExadataInfrastructuresInput, logger: Logger = .current) async throws -> ListCloudExadataInfrastructuresOutput {
         try await self.client.execute(
             operation: "ListCloudExadataInfrastructures", 
             path: "/", 
@@ -2049,7 +2049,7 @@ public struct Odb: AWSService {
     public func listCloudExadataInfrastructures(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudExadataInfrastructuresOutput {
         let input = ListCloudExadataInfrastructuresInput(
             maxResults: maxResults, 
@@ -2061,7 +2061,7 @@ public struct Odb: AWSService {
     /// Returns information about the VM clusters owned by your Amazon Web Services account or only the ones on the specified Exadata infrastructure.
     @Sendable
     @inlinable
-    public func listCloudVmClusters(_ input: ListCloudVmClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudVmClustersOutput {
+    public func listCloudVmClusters(_ input: ListCloudVmClustersInput, logger: Logger = .current) async throws -> ListCloudVmClustersOutput {
         try await self.client.execute(
             operation: "ListCloudVmClusters", 
             path: "/", 
@@ -2083,7 +2083,7 @@ public struct Odb: AWSService {
         cloudExadataInfrastructureId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudVmClustersOutput {
         let input = ListCloudVmClustersInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -2096,7 +2096,7 @@ public struct Odb: AWSService {
     /// Returns information about the DB nodes for the specified VM cluster.
     @Sendable
     @inlinable
-    public func listDbNodes(_ input: ListDbNodesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbNodesOutput {
+    public func listDbNodes(_ input: ListDbNodesInput, logger: Logger = .current) async throws -> ListDbNodesOutput {
         try await self.client.execute(
             operation: "ListDbNodes", 
             path: "/", 
@@ -2120,7 +2120,7 @@ public struct Odb: AWSService {
         exadbVmClusterId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbNodesOutput {
         let input = ListDbNodesInput(
             cloudVmClusterId: cloudVmClusterId, 
@@ -2134,7 +2134,7 @@ public struct Odb: AWSService {
     /// Returns information about the database servers that belong to the specified Exadata infrastructure.
     @Sendable
     @inlinable
-    public func listDbServers(_ input: ListDbServersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbServersOutput {
+    public func listDbServers(_ input: ListDbServersInput, logger: Logger = .current) async throws -> ListDbServersOutput {
         try await self.client.execute(
             operation: "ListDbServers", 
             path: "/", 
@@ -2156,7 +2156,7 @@ public struct Odb: AWSService {
         cloudExadataInfrastructureId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbServersOutput {
         let input = ListDbServersInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -2169,7 +2169,7 @@ public struct Odb: AWSService {
     /// Returns information about the shapes that are available for an Exadata infrastructure.
     @Sendable
     @inlinable
-    public func listDbSystemShapes(_ input: ListDbSystemShapesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbSystemShapesOutput {
+    public func listDbSystemShapes(_ input: ListDbSystemShapesInput, logger: Logger = .current) async throws -> ListDbSystemShapesOutput {
         try await self.client.execute(
             operation: "ListDbSystemShapes", 
             path: "/", 
@@ -2195,7 +2195,7 @@ public struct Odb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         shapeFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbSystemShapesOutput {
         let input = ListDbSystemShapesInput(
             availabilityZone: availabilityZone, 
@@ -2210,7 +2210,7 @@ public struct Odb: AWSService {
     /// Returns information about the Exascale VM clusters owned by your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listExadbVmClusters(_ input: ListExadbVmClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExadbVmClustersOutput {
+    public func listExadbVmClusters(_ input: ListExadbVmClustersInput, logger: Logger = .current) async throws -> ListExadbVmClustersOutput {
         try await self.client.execute(
             operation: "ListExadbVmClusters", 
             path: "/", 
@@ -2232,7 +2232,7 @@ public struct Odb: AWSService {
         exascaleDbStorageVaultId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExadbVmClustersOutput {
         let input = ListExadbVmClustersInput(
             exascaleDbStorageVaultId: exascaleDbStorageVaultId, 
@@ -2245,7 +2245,7 @@ public struct Odb: AWSService {
     /// Returns information about the Exascale storage vaults owned by your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listExascaleDbStorageVaults(_ input: ListExascaleDbStorageVaultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExascaleDbStorageVaultsOutput {
+    public func listExascaleDbStorageVaults(_ input: ListExascaleDbStorageVaultsInput, logger: Logger = .current) async throws -> ListExascaleDbStorageVaultsOutput {
         try await self.client.execute(
             operation: "ListExascaleDbStorageVaults", 
             path: "/", 
@@ -2265,7 +2265,7 @@ public struct Odb: AWSService {
     public func listExascaleDbStorageVaults(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExascaleDbStorageVaultsOutput {
         let input = ListExascaleDbStorageVaultsInput(
             maxResults: maxResults, 
@@ -2277,7 +2277,7 @@ public struct Odb: AWSService {
     /// Returns information about the flex components that are available for an Exadata infrastructure.
     @Sendable
     @inlinable
-    public func listFlexComponents(_ input: ListFlexComponentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlexComponentsOutput {
+    public func listFlexComponents(_ input: ListFlexComponentsInput, logger: Logger = .current) async throws -> ListFlexComponentsOutput {
         try await self.client.execute(
             operation: "ListFlexComponents", 
             path: "/", 
@@ -2299,7 +2299,7 @@ public struct Odb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         shape: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlexComponentsOutput {
         let input = ListFlexComponentsInput(
             maxResults: maxResults, 
@@ -2312,7 +2312,7 @@ public struct Odb: AWSService {
     /// Returns a list of the Oracle Grid Infrastructure (GI) minor versions for the specified major version.
     @Sendable
     @inlinable
-    public func listGiMinorVersions(_ input: ListGiMinorVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGiMinorVersionsOutput {
+    public func listGiMinorVersions(_ input: ListGiMinorVersionsInput, logger: Logger = .current) async throws -> ListGiMinorVersionsOutput {
         try await self.client.execute(
             operation: "ListGiMinorVersions", 
             path: "/", 
@@ -2340,7 +2340,7 @@ public struct Odb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         shapeFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGiMinorVersionsOutput {
         let input = ListGiMinorVersionsInput(
             availabilityZone: availabilityZone, 
@@ -2356,7 +2356,7 @@ public struct Odb: AWSService {
     /// Returns information about Oracle Grid Infrastructure (GI) software versions that are available for a VM cluster for the specified shape.
     @Sendable
     @inlinable
-    public func listGiVersions(_ input: ListGiVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGiVersionsOutput {
+    public func listGiVersions(_ input: ListGiVersionsInput, logger: Logger = .current) async throws -> ListGiVersionsOutput {
         try await self.client.execute(
             operation: "ListGiVersions", 
             path: "/", 
@@ -2378,7 +2378,7 @@ public struct Odb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         shape: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGiVersionsOutput {
         let input = ListGiVersionsInput(
             maxResults: maxResults, 
@@ -2391,7 +2391,7 @@ public struct Odb: AWSService {
     /// Returns information about the ODB networks owned by your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listOdbNetworks(_ input: ListOdbNetworksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOdbNetworksOutput {
+    public func listOdbNetworks(_ input: ListOdbNetworksInput, logger: Logger = .current) async throws -> ListOdbNetworksOutput {
         try await self.client.execute(
             operation: "ListOdbNetworks", 
             path: "/", 
@@ -2411,7 +2411,7 @@ public struct Odb: AWSService {
     public func listOdbNetworks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOdbNetworksOutput {
         let input = ListOdbNetworksInput(
             maxResults: maxResults, 
@@ -2423,7 +2423,7 @@ public struct Odb: AWSService {
     /// Lists all ODB peering connections or those associated with a specific ODB network.
     @Sendable
     @inlinable
-    public func listOdbPeeringConnections(_ input: ListOdbPeeringConnectionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOdbPeeringConnectionsOutput {
+    public func listOdbPeeringConnections(_ input: ListOdbPeeringConnectionsInput, logger: Logger = .current) async throws -> ListOdbPeeringConnectionsOutput {
         try await self.client.execute(
             operation: "ListOdbPeeringConnections", 
             path: "/", 
@@ -2445,7 +2445,7 @@ public struct Odb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         odbNetworkId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOdbPeeringConnectionsOutput {
         let input = ListOdbPeeringConnectionsInput(
             maxResults: maxResults, 
@@ -2458,7 +2458,7 @@ public struct Odb: AWSService {
     /// Returns information about the system versions that are available for a VM cluster for the specified giVersion and shape.
     @Sendable
     @inlinable
-    public func listSystemVersions(_ input: ListSystemVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSystemVersionsOutput {
+    public func listSystemVersions(_ input: ListSystemVersionsInput, logger: Logger = .current) async throws -> ListSystemVersionsOutput {
         try await self.client.execute(
             operation: "ListSystemVersions", 
             path: "/", 
@@ -2482,7 +2482,7 @@ public struct Odb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         shape: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSystemVersionsOutput {
         let input = ListSystemVersionsInput(
             giVersion: giVersion, 
@@ -2496,7 +2496,7 @@ public struct Odb: AWSService {
     /// Returns information about the tags applied to this resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2514,7 +2514,7 @@ public struct Odb: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2525,7 +2525,7 @@ public struct Odb: AWSService {
     /// Reboots the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func rebootAutonomousDatabase(_ input: RebootAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootAutonomousDatabaseOutput {
+    public func rebootAutonomousDatabase(_ input: RebootAutonomousDatabaseInput, logger: Logger = .current) async throws -> RebootAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "RebootAutonomousDatabase", 
             path: "/", 
@@ -2545,7 +2545,7 @@ public struct Odb: AWSService {
     public func rebootAutonomousDatabase(
         autonomousDatabaseId: String,
         isOnlineReboot: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootAutonomousDatabaseOutput {
         let input = RebootAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -2557,7 +2557,7 @@ public struct Odb: AWSService {
     /// Reboots the specified DB node in a VM cluster.
     @Sendable
     @inlinable
-    public func rebootDbNode(_ input: RebootDbNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootDbNodeOutput {
+    public func rebootDbNode(_ input: RebootDbNodeInput, logger: Logger = .current) async throws -> RebootDbNodeOutput {
         try await self.client.execute(
             operation: "RebootDbNode", 
             path: "/", 
@@ -2579,7 +2579,7 @@ public struct Odb: AWSService {
         cloudVmClusterId: String? = nil,
         dbNodeId: String,
         exadbVmClusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootDbNodeOutput {
         let input = RebootDbNodeInput(
             cloudVmClusterId: cloudVmClusterId, 
@@ -2592,7 +2592,7 @@ public struct Odb: AWSService {
     /// Restores the specified Autonomous Database to a point in time.
     @Sendable
     @inlinable
-    public func restoreAutonomousDatabase(_ input: RestoreAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreAutonomousDatabaseOutput {
+    public func restoreAutonomousDatabase(_ input: RestoreAutonomousDatabaseInput, logger: Logger = .current) async throws -> RestoreAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "RestoreAutonomousDatabase", 
             path: "/", 
@@ -2612,7 +2612,7 @@ public struct Odb: AWSService {
     public func restoreAutonomousDatabase(
         autonomousDatabaseId: String,
         timestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreAutonomousDatabaseOutput {
         let input = RestoreAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -2624,7 +2624,7 @@ public struct Odb: AWSService {
     /// Shrinks the storage of the specified Autonomous Database to reclaim unused space.
     @Sendable
     @inlinable
-    public func shrinkAutonomousDatabase(_ input: ShrinkAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ShrinkAutonomousDatabaseOutput {
+    public func shrinkAutonomousDatabase(_ input: ShrinkAutonomousDatabaseInput, logger: Logger = .current) async throws -> ShrinkAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "ShrinkAutonomousDatabase", 
             path: "/", 
@@ -2642,7 +2642,7 @@ public struct Odb: AWSService {
     @inlinable
     public func shrinkAutonomousDatabase(
         autonomousDatabaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ShrinkAutonomousDatabaseOutput {
         let input = ShrinkAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId
@@ -2653,7 +2653,7 @@ public struct Odb: AWSService {
     /// Starts the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func startAutonomousDatabase(_ input: StartAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutonomousDatabaseOutput {
+    public func startAutonomousDatabase(_ input: StartAutonomousDatabaseInput, logger: Logger = .current) async throws -> StartAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "StartAutonomousDatabase", 
             path: "/", 
@@ -2671,7 +2671,7 @@ public struct Odb: AWSService {
     @inlinable
     public func startAutonomousDatabase(
         autonomousDatabaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutonomousDatabaseOutput {
         let input = StartAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId
@@ -2682,7 +2682,7 @@ public struct Odb: AWSService {
     /// Starts the specified DB node in a VM cluster.
     @Sendable
     @inlinable
-    public func startDbNode(_ input: StartDbNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDbNodeOutput {
+    public func startDbNode(_ input: StartDbNodeInput, logger: Logger = .current) async throws -> StartDbNodeOutput {
         try await self.client.execute(
             operation: "StartDbNode", 
             path: "/", 
@@ -2704,7 +2704,7 @@ public struct Odb: AWSService {
         cloudVmClusterId: String? = nil,
         dbNodeId: String,
         exadbVmClusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDbNodeOutput {
         let input = StartDbNodeInput(
             cloudVmClusterId: cloudVmClusterId, 
@@ -2717,7 +2717,7 @@ public struct Odb: AWSService {
     /// Stops the specified Autonomous Database.
     @Sendable
     @inlinable
-    public func stopAutonomousDatabase(_ input: StopAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAutonomousDatabaseOutput {
+    public func stopAutonomousDatabase(_ input: StopAutonomousDatabaseInput, logger: Logger = .current) async throws -> StopAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "StopAutonomousDatabase", 
             path: "/", 
@@ -2735,7 +2735,7 @@ public struct Odb: AWSService {
     @inlinable
     public func stopAutonomousDatabase(
         autonomousDatabaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAutonomousDatabaseOutput {
         let input = StopAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId
@@ -2746,7 +2746,7 @@ public struct Odb: AWSService {
     /// Stops the specified DB node in a VM cluster.
     @Sendable
     @inlinable
-    public func stopDbNode(_ input: StopDbNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDbNodeOutput {
+    public func stopDbNode(_ input: StopDbNodeInput, logger: Logger = .current) async throws -> StopDbNodeOutput {
         try await self.client.execute(
             operation: "StopDbNode", 
             path: "/", 
@@ -2768,7 +2768,7 @@ public struct Odb: AWSService {
         cloudVmClusterId: String? = nil,
         dbNodeId: String,
         exadbVmClusterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDbNodeOutput {
         let input = StopDbNodeInput(
             cloudVmClusterId: cloudVmClusterId, 
@@ -2781,7 +2781,7 @@ public struct Odb: AWSService {
     /// Performs a switchover of the specified Autonomous Database to a standby peer database.
     @Sendable
     @inlinable
-    public func switchoverAutonomousDatabase(_ input: SwitchoverAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SwitchoverAutonomousDatabaseOutput {
+    public func switchoverAutonomousDatabase(_ input: SwitchoverAutonomousDatabaseInput, logger: Logger = .current) async throws -> SwitchoverAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "SwitchoverAutonomousDatabase", 
             path: "/", 
@@ -2801,7 +2801,7 @@ public struct Odb: AWSService {
     public func switchoverAutonomousDatabase(
         autonomousDatabaseId: String,
         peerDbArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SwitchoverAutonomousDatabaseOutput {
         let input = SwitchoverAutonomousDatabaseInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -2813,7 +2813,7 @@ public struct Odb: AWSService {
     /// Applies tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2833,7 +2833,7 @@ public struct Odb: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2845,7 +2845,7 @@ public struct Odb: AWSService {
     /// Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2865,7 +2865,7 @@ public struct Odb: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2877,7 +2877,7 @@ public struct Odb: AWSService {
     /// Updates the properties of an Autonomous Database.
     @Sendable
     @inlinable
-    public func updateAutonomousDatabase(_ input: UpdateAutonomousDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutonomousDatabaseOutput {
+    public func updateAutonomousDatabase(_ input: UpdateAutonomousDatabaseInput, logger: Logger = .current) async throws -> UpdateAutonomousDatabaseOutput {
         try await self.client.execute(
             operation: "UpdateAutonomousDatabase", 
             path: "/", 
@@ -2983,7 +2983,7 @@ public struct Odb: AWSService {
         standbyAllowlistedIps: [String]? = nil,
         standbyAllowlistedIpsSource: StandbyAllowlistedIpsSource? = nil,
         timeOfAutoRefreshStart: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutonomousDatabaseOutput {
         let input = UpdateAutonomousDatabaseInput(
             adminPassword: adminPassword, 
@@ -3038,7 +3038,7 @@ public struct Odb: AWSService {
     /// Updates the properties of an Autonomous Database backup.
     @Sendable
     @inlinable
-    public func updateAutonomousDatabaseBackup(_ input: UpdateAutonomousDatabaseBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutonomousDatabaseBackupOutput {
+    public func updateAutonomousDatabaseBackup(_ input: UpdateAutonomousDatabaseBackupInput, logger: Logger = .current) async throws -> UpdateAutonomousDatabaseBackupOutput {
         try await self.client.execute(
             operation: "UpdateAutonomousDatabaseBackup", 
             path: "/", 
@@ -3058,7 +3058,7 @@ public struct Odb: AWSService {
     public func updateAutonomousDatabaseBackup(
         autonomousDatabaseBackupId: String,
         retentionPeriodInDays: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutonomousDatabaseBackupOutput {
         let input = UpdateAutonomousDatabaseBackupInput(
             autonomousDatabaseBackupId: autonomousDatabaseBackupId, 
@@ -3070,7 +3070,7 @@ public struct Odb: AWSService {
     /// Updates the properties of an Exadata infrastructure resource.
     @Sendable
     @inlinable
-    public func updateCloudExadataInfrastructure(_ input: UpdateCloudExadataInfrastructureInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCloudExadataInfrastructureOutput {
+    public func updateCloudExadataInfrastructure(_ input: UpdateCloudExadataInfrastructureInput, logger: Logger = .current) async throws -> UpdateCloudExadataInfrastructureOutput {
         try await self.client.execute(
             operation: "UpdateCloudExadataInfrastructure", 
             path: "/", 
@@ -3090,7 +3090,7 @@ public struct Odb: AWSService {
     public func updateCloudExadataInfrastructure(
         cloudExadataInfrastructureId: String,
         maintenanceWindow: MaintenanceWindow? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCloudExadataInfrastructureOutput {
         let input = UpdateCloudExadataInfrastructureInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -3102,7 +3102,7 @@ public struct Odb: AWSService {
     /// Updates the specified Exascale VM cluster.
     @Sendable
     @inlinable
-    public func updateExadbVmCluster(_ input: UpdateExadbVmClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExadbVmClusterOutput {
+    public func updateExadbVmCluster(_ input: UpdateExadbVmClusterInput, logger: Logger = .current) async throws -> UpdateExadbVmClusterOutput {
         try await self.client.execute(
             operation: "UpdateExadbVmCluster", 
             path: "/", 
@@ -3140,7 +3140,7 @@ public struct Odb: AWSService {
         totalEcpuCount: Int? = nil,
         updateAction: UpdateAction? = nil,
         vmFileSystemStorageTotalSizeInGBs: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExadbVmClusterOutput {
         let input = UpdateExadbVmClusterInput(
             dataCollectionOptions: dataCollectionOptions, 
@@ -3161,7 +3161,7 @@ public struct Odb: AWSService {
     /// Updates the specified Exascale storage vault.
     @Sendable
     @inlinable
-    public func updateExascaleDbStorageVault(_ input: UpdateExascaleDbStorageVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExascaleDbStorageVaultOutput {
+    public func updateExascaleDbStorageVault(_ input: UpdateExascaleDbStorageVaultInput, logger: Logger = .current) async throws -> UpdateExascaleDbStorageVaultOutput {
         try await self.client.execute(
             operation: "UpdateExascaleDbStorageVault", 
             path: "/", 
@@ -3191,7 +3191,7 @@ public struct Odb: AWSService {
         exascaleDbStorageVaultId: String,
         highCapacityDatabaseStorageTotalSizeInGBs: Int? = nil,
         isAutoscaleEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExascaleDbStorageVaultOutput {
         let input = UpdateExascaleDbStorageVaultInput(
             additionalFlashCacheInPercent: additionalFlashCacheInPercent, 
@@ -3208,7 +3208,7 @@ public struct Odb: AWSService {
     /// Updates properties of a specified ODB network.
     @Sendable
     @inlinable
-    public func updateOdbNetwork(_ input: UpdateOdbNetworkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOdbNetworkOutput {
+    public func updateOdbNetwork(_ input: UpdateOdbNetworkInput, logger: Logger = .current) async throws -> UpdateOdbNetworkOutput {
         try await self.client.execute(
             operation: "UpdateOdbNetwork", 
             path: "/", 
@@ -3250,7 +3250,7 @@ public struct Odb: AWSService {
         stsAccess: Access? = nil,
         stsPolicyDocument: String? = nil,
         zeroEtlAccess: Access? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOdbNetworkOutput {
         let input = UpdateOdbNetworkInput(
             crossRegionS3RestoreSourcesToDisable: crossRegionS3RestoreSourcesToDisable, 
@@ -3273,7 +3273,7 @@ public struct Odb: AWSService {
     /// Modifies the settings of an Oracle Database@Amazon Web Services peering connection. You can update the display name and add or remove CIDR blocks from the peering connection.
     @Sendable
     @inlinable
-    public func updateOdbPeeringConnection(_ input: UpdateOdbPeeringConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOdbPeeringConnectionOutput {
+    public func updateOdbPeeringConnection(_ input: UpdateOdbPeeringConnectionInput, logger: Logger = .current) async throws -> UpdateOdbPeeringConnectionOutput {
         try await self.client.execute(
             operation: "UpdateOdbPeeringConnection", 
             path: "/", 
@@ -3297,7 +3297,7 @@ public struct Odb: AWSService {
         odbPeeringConnectionId: String,
         peerNetworkCidrsToBeAdded: [String]? = nil,
         peerNetworkCidrsToBeRemoved: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOdbPeeringConnectionOutput {
         let input = UpdateOdbPeeringConnectionInput(
             displayName: displayName, 
@@ -3330,7 +3330,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabaseBackupsPaginator(
         _ input: ListAutonomousDatabaseBackupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseBackupsInput, ListAutonomousDatabaseBackupsOutput> {
         return .init(
             input: input,
@@ -3354,7 +3354,7 @@ extension Odb {
         maxResults: Int? = nil,
         status: AutonomousDatabaseBackupStatus? = nil,
         type: AutonomousDatabaseBackupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseBackupsInput, ListAutonomousDatabaseBackupsOutput> {
         let input = ListAutonomousDatabaseBackupsInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -3373,7 +3373,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabaseCharacterSetsPaginator(
         _ input: ListAutonomousDatabaseCharacterSetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseCharacterSetsInput, ListAutonomousDatabaseCharacterSetsOutput> {
         return .init(
             input: input,
@@ -3393,7 +3393,7 @@ extension Odb {
     public func listAutonomousDatabaseCharacterSetsPaginator(
         characterSetType: CharacterSetType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseCharacterSetsInput, ListAutonomousDatabaseCharacterSetsOutput> {
         let input = ListAutonomousDatabaseCharacterSetsInput(
             characterSetType: characterSetType, 
@@ -3410,7 +3410,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabaseClonesPaginator(
         _ input: ListAutonomousDatabaseClonesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseClonesInput, ListAutonomousDatabaseClonesOutput> {
         return .init(
             input: input,
@@ -3430,7 +3430,7 @@ extension Odb {
     public func listAutonomousDatabaseClonesPaginator(
         autonomousDatabaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseClonesInput, ListAutonomousDatabaseClonesOutput> {
         let input = ListAutonomousDatabaseClonesInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -3447,7 +3447,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabasePeersPaginator(
         _ input: ListAutonomousDatabasePeersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabasePeersInput, ListAutonomousDatabasePeersOutput> {
         return .init(
             input: input,
@@ -3467,7 +3467,7 @@ extension Odb {
     public func listAutonomousDatabasePeersPaginator(
         autonomousDatabaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabasePeersInput, ListAutonomousDatabasePeersOutput> {
         let input = ListAutonomousDatabasePeersInput(
             autonomousDatabaseId: autonomousDatabaseId, 
@@ -3484,7 +3484,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabaseVersionsPaginator(
         _ input: ListAutonomousDatabaseVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseVersionsInput, ListAutonomousDatabaseVersionsOutput> {
         return .init(
             input: input,
@@ -3504,7 +3504,7 @@ extension Odb {
     public func listAutonomousDatabaseVersionsPaginator(
         dbWorkload: DbWorkload? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabaseVersionsInput, ListAutonomousDatabaseVersionsOutput> {
         let input = ListAutonomousDatabaseVersionsInput(
             dbWorkload: dbWorkload, 
@@ -3521,7 +3521,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabasesPaginator(
         _ input: ListAutonomousDatabasesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabasesInput, ListAutonomousDatabasesOutput> {
         return .init(
             input: input,
@@ -3539,7 +3539,7 @@ extension Odb {
     @inlinable
     public func listAutonomousDatabasesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousDatabasesInput, ListAutonomousDatabasesOutput> {
         let input = ListAutonomousDatabasesInput(
             maxResults: maxResults
@@ -3555,7 +3555,7 @@ extension Odb {
     @inlinable
     public func listAutonomousVirtualMachinesPaginator(
         _ input: ListAutonomousVirtualMachinesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutonomousVirtualMachinesInput, ListAutonomousVirtualMachinesOutput> {
         return .init(
             input: input,
@@ -3575,7 +3575,7 @@ extension Odb {
     public func listAutonomousVirtualMachinesPaginator(
         cloudAutonomousVmClusterId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutonomousVirtualMachinesInput, ListAutonomousVirtualMachinesOutput> {
         let input = ListAutonomousVirtualMachinesInput(
             cloudAutonomousVmClusterId: cloudAutonomousVmClusterId, 
@@ -3592,7 +3592,7 @@ extension Odb {
     @inlinable
     public func listCloudAutonomousVmClustersPaginator(
         _ input: ListCloudAutonomousVmClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudAutonomousVmClustersInput, ListCloudAutonomousVmClustersOutput> {
         return .init(
             input: input,
@@ -3612,7 +3612,7 @@ extension Odb {
     public func listCloudAutonomousVmClustersPaginator(
         cloudExadataInfrastructureId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudAutonomousVmClustersInput, ListCloudAutonomousVmClustersOutput> {
         let input = ListCloudAutonomousVmClustersInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -3629,7 +3629,7 @@ extension Odb {
     @inlinable
     public func listCloudExadataInfrastructuresPaginator(
         _ input: ListCloudExadataInfrastructuresInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudExadataInfrastructuresInput, ListCloudExadataInfrastructuresOutput> {
         return .init(
             input: input,
@@ -3647,7 +3647,7 @@ extension Odb {
     @inlinable
     public func listCloudExadataInfrastructuresPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudExadataInfrastructuresInput, ListCloudExadataInfrastructuresOutput> {
         let input = ListCloudExadataInfrastructuresInput(
             maxResults: maxResults
@@ -3663,7 +3663,7 @@ extension Odb {
     @inlinable
     public func listCloudVmClustersPaginator(
         _ input: ListCloudVmClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudVmClustersInput, ListCloudVmClustersOutput> {
         return .init(
             input: input,
@@ -3683,7 +3683,7 @@ extension Odb {
     public func listCloudVmClustersPaginator(
         cloudExadataInfrastructureId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudVmClustersInput, ListCloudVmClustersOutput> {
         let input = ListCloudVmClustersInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -3700,7 +3700,7 @@ extension Odb {
     @inlinable
     public func listDbNodesPaginator(
         _ input: ListDbNodesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbNodesInput, ListDbNodesOutput> {
         return .init(
             input: input,
@@ -3722,7 +3722,7 @@ extension Odb {
         cloudVmClusterId: String? = nil,
         exadbVmClusterId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbNodesInput, ListDbNodesOutput> {
         let input = ListDbNodesInput(
             cloudVmClusterId: cloudVmClusterId, 
@@ -3740,7 +3740,7 @@ extension Odb {
     @inlinable
     public func listDbServersPaginator(
         _ input: ListDbServersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbServersInput, ListDbServersOutput> {
         return .init(
             input: input,
@@ -3760,7 +3760,7 @@ extension Odb {
     public func listDbServersPaginator(
         cloudExadataInfrastructureId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbServersInput, ListDbServersOutput> {
         let input = ListDbServersInput(
             cloudExadataInfrastructureId: cloudExadataInfrastructureId, 
@@ -3777,7 +3777,7 @@ extension Odb {
     @inlinable
     public func listDbSystemShapesPaginator(
         _ input: ListDbSystemShapesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbSystemShapesInput, ListDbSystemShapesOutput> {
         return .init(
             input: input,
@@ -3801,7 +3801,7 @@ extension Odb {
         availabilityZoneId: String? = nil,
         maxResults: Int? = nil,
         shapeFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbSystemShapesInput, ListDbSystemShapesOutput> {
         let input = ListDbSystemShapesInput(
             availabilityZone: availabilityZone, 
@@ -3820,7 +3820,7 @@ extension Odb {
     @inlinable
     public func listExadbVmClustersPaginator(
         _ input: ListExadbVmClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExadbVmClustersInput, ListExadbVmClustersOutput> {
         return .init(
             input: input,
@@ -3840,7 +3840,7 @@ extension Odb {
     public func listExadbVmClustersPaginator(
         exascaleDbStorageVaultId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExadbVmClustersInput, ListExadbVmClustersOutput> {
         let input = ListExadbVmClustersInput(
             exascaleDbStorageVaultId: exascaleDbStorageVaultId, 
@@ -3857,7 +3857,7 @@ extension Odb {
     @inlinable
     public func listExascaleDbStorageVaultsPaginator(
         _ input: ListExascaleDbStorageVaultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExascaleDbStorageVaultsInput, ListExascaleDbStorageVaultsOutput> {
         return .init(
             input: input,
@@ -3875,7 +3875,7 @@ extension Odb {
     @inlinable
     public func listExascaleDbStorageVaultsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExascaleDbStorageVaultsInput, ListExascaleDbStorageVaultsOutput> {
         let input = ListExascaleDbStorageVaultsInput(
             maxResults: maxResults
@@ -3891,7 +3891,7 @@ extension Odb {
     @inlinable
     public func listFlexComponentsPaginator(
         _ input: ListFlexComponentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlexComponentsInput, ListFlexComponentsOutput> {
         return .init(
             input: input,
@@ -3911,7 +3911,7 @@ extension Odb {
     public func listFlexComponentsPaginator(
         maxResults: Int? = nil,
         shape: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlexComponentsInput, ListFlexComponentsOutput> {
         let input = ListFlexComponentsInput(
             maxResults: maxResults, 
@@ -3928,7 +3928,7 @@ extension Odb {
     @inlinable
     public func listGiMinorVersionsPaginator(
         _ input: ListGiMinorVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGiMinorVersionsInput, ListGiMinorVersionsOutput> {
         return .init(
             input: input,
@@ -3954,7 +3954,7 @@ extension Odb {
         giVersion: String,
         maxResults: Int? = nil,
         shapeFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGiMinorVersionsInput, ListGiMinorVersionsOutput> {
         let input = ListGiMinorVersionsInput(
             availabilityZone: availabilityZone, 
@@ -3974,7 +3974,7 @@ extension Odb {
     @inlinable
     public func listGiVersionsPaginator(
         _ input: ListGiVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGiVersionsInput, ListGiVersionsOutput> {
         return .init(
             input: input,
@@ -3994,7 +3994,7 @@ extension Odb {
     public func listGiVersionsPaginator(
         maxResults: Int? = nil,
         shape: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGiVersionsInput, ListGiVersionsOutput> {
         let input = ListGiVersionsInput(
             maxResults: maxResults, 
@@ -4011,7 +4011,7 @@ extension Odb {
     @inlinable
     public func listOdbNetworksPaginator(
         _ input: ListOdbNetworksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOdbNetworksInput, ListOdbNetworksOutput> {
         return .init(
             input: input,
@@ -4029,7 +4029,7 @@ extension Odb {
     @inlinable
     public func listOdbNetworksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOdbNetworksInput, ListOdbNetworksOutput> {
         let input = ListOdbNetworksInput(
             maxResults: maxResults
@@ -4045,7 +4045,7 @@ extension Odb {
     @inlinable
     public func listOdbPeeringConnectionsPaginator(
         _ input: ListOdbPeeringConnectionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOdbPeeringConnectionsInput, ListOdbPeeringConnectionsOutput> {
         return .init(
             input: input,
@@ -4065,7 +4065,7 @@ extension Odb {
     public func listOdbPeeringConnectionsPaginator(
         maxResults: Int? = nil,
         odbNetworkId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOdbPeeringConnectionsInput, ListOdbPeeringConnectionsOutput> {
         let input = ListOdbPeeringConnectionsInput(
             maxResults: maxResults, 
@@ -4082,7 +4082,7 @@ extension Odb {
     @inlinable
     public func listSystemVersionsPaginator(
         _ input: ListSystemVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSystemVersionsInput, ListSystemVersionsOutput> {
         return .init(
             input: input,
@@ -4104,7 +4104,7 @@ extension Odb {
         giVersion: String,
         maxResults: Int? = nil,
         shape: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSystemVersionsInput, ListSystemVersionsOutput> {
         let input = ListSystemVersionsInput(
             giVersion: giVersion, 

@@ -160,7 +160,7 @@ public struct Batch: AWSService {
     /// Cancels a job in an Batch job queue. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED.  A PENDING job is cancelled after all dependency jobs are completed. Therefore, it might take longer than expected to cancel a job in PENDING status. When you try to cancel an array parent job in PENDING, Batch attempts to cancel all child jobs. The array parent job is cancelled when all child jobs are completed.  Jobs that progressed to the STARTING or RUNNING state aren't cancelled. However, the API operation still succeeds, even if no job is cancelled. These jobs must be terminated with the TerminateJob or TerminateJobs operation.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobResponse {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws -> CancelJobResponse {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/v1/canceljob", 
@@ -180,7 +180,7 @@ public struct Batch: AWSService {
     public func cancelJob(
         jobId: String? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobResponse {
         let input = CancelJobRequest(
             jobId: jobId, 
@@ -192,7 +192,7 @@ public struct Batch: AWSService {
     /// Cancels up to 50 jobs in an Batch job queue. This is a bulk version of CancelJob. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED.  A PENDING job is cancelled after all dependency jobs are completed. Therefore, it might take longer than expected to cancel a job in PENDING status. When you try to cancel an array parent job in PENDING, Batch attempts to cancel all child jobs. The array parent job is cancelled when all child jobs are completed.  Jobs that progressed to the STARTING or RUNNING state aren't cancelled. These jobs must be terminated with the TerminateJob or TerminateJobs operation. Batch reports the result for each job individually in the response. Jobs that were processed successfully are reported in the successful list. Jobs that encountered errors are reported in the errors list. The response returns an HTTP status code of 200 even when some jobs encountered errors, so check the errors list. Jobs that can't be found are treated as successfully processed.
     @Sendable
     @inlinable
-    public func cancelJobs(_ input: CancelJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobsResponse {
+    public func cancelJobs(_ input: CancelJobsRequest, logger: Logger = .current) async throws -> CancelJobsResponse {
         try await self.client.execute(
             operation: "CancelJobs", 
             path: "/v1/canceljobs", 
@@ -212,7 +212,7 @@ public struct Batch: AWSService {
     public func cancelJobs(
         jobs: [String]? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobsResponse {
         let input = CancelJobsRequest(
             jobs: jobs, 
@@ -224,7 +224,7 @@ public struct Batch: AWSService {
     /// Creates an Batch compute environment. You can create MANAGED or UNMANAGED compute environments. MANAGED compute environments can use Amazon EC2 or Fargate resources. UNMANAGED compute environments can only use EC2 resources. In a managed compute environment, Batch manages the capacity and instance types of the compute resources within the environment. This is based on the compute resource specification that you define or the launch template that you specify when you create the compute environment. Either, you can choose to use EC2 On-Demand Instances and EC2 Spot Instances. Or, you can use Fargate and Fargate Spot capacity in your managed compute environment. You can optionally set a maximum price so that Spot Instances only launch when the Spot Instance price is less than a specified percentage of the On-Demand price. In an unmanaged compute environment, you can manage your own EC2 compute resources and have flexibility with how you configure your compute resources. For example, you can use custom AMIs. However, you must verify that each of your AMIs meet the Amazon ECS container instance AMI specification. For more information, see container instance AMIs in the Amazon Elastic Container Service Developer Guide. After you created your unmanaged compute environment, you can use the DescribeComputeEnvironments operation to find the Amazon ECS cluster that's associated with it. Then, launch your container instances into that Amazon ECS cluster. For more information, see Launching an Amazon ECS container instance in the Amazon Elastic Container Service Developer Guide.  Batch doesn't automatically upgrade the AMIs in a compute environment after it's created. For more information on how to update a compute environment's AMI, see Updating compute environments in the Batch User Guide.
     @Sendable
     @inlinable
-    public func createComputeEnvironment(_ input: CreateComputeEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComputeEnvironmentResponse {
+    public func createComputeEnvironment(_ input: CreateComputeEnvironmentRequest, logger: Logger = .current) async throws -> CreateComputeEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateComputeEnvironment", 
             path: "/v1/createcomputeenvironment", 
@@ -260,7 +260,7 @@ public struct Batch: AWSService {
         tags: [String: String]? = nil,
         type: CEType? = nil,
         unmanagedvCpus: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComputeEnvironmentResponse {
         let input = CreateComputeEnvironmentRequest(
             computeEnvironmentName: computeEnvironmentName, 
@@ -280,7 +280,7 @@ public struct Batch: AWSService {
     /// Creates an Batch consumable resource.
     @Sendable
     @inlinable
-    public func createConsumableResource(_ input: CreateConsumableResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConsumableResourceResponse {
+    public func createConsumableResource(_ input: CreateConsumableResourceRequest, logger: Logger = .current) async throws -> CreateConsumableResourceResponse {
         try await self.client.execute(
             operation: "CreateConsumableResource", 
             path: "/v1/createconsumableresource", 
@@ -304,7 +304,7 @@ public struct Batch: AWSService {
         resourceType: String? = nil,
         tags: [String: String]? = nil,
         totalQuantity: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConsumableResourceResponse {
         let input = CreateConsumableResourceRequest(
             consumableResourceName: consumableResourceName, 
@@ -318,7 +318,7 @@ public struct Batch: AWSService {
     /// Creates an Batch job queue. When you create a job queue, you associate one or more compute environments to the queue and assign an order of preference for the compute environments. You also set a priority to the job queue that determines the order that the Batch scheduler places jobs onto its associated compute environments. For example, if a compute environment is associated with more than one job queue, the job queue with a higher priority is given preference for scheduling jobs to that compute environment.
     @Sendable
     @inlinable
-    public func createJobQueue(_ input: CreateJobQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobQueueResponse {
+    public func createJobQueue(_ input: CreateJobQueueRequest, logger: Logger = .current) async throws -> CreateJobQueueResponse {
         try await self.client.execute(
             operation: "CreateJobQueue", 
             path: "/v1/createjobqueue", 
@@ -352,7 +352,7 @@ public struct Batch: AWSService {
         serviceEnvironmentOrder: [ServiceEnvironmentOrder]? = nil,
         state: JQState? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobQueueResponse {
         let input = CreateJobQueueRequest(
             computeEnvironmentOrder: computeEnvironmentOrder, 
@@ -371,7 +371,7 @@ public struct Batch: AWSService {
     /// Creates an Batch quota share. Each quota share operates as a virtual queue with a configured compute capacity, resource sharing strategy, and borrow limits.
     @Sendable
     @inlinable
-    public func createQuotaShare(_ input: CreateQuotaShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuotaShareResponse {
+    public func createQuotaShare(_ input: CreateQuotaShareRequest, logger: Logger = .current) async throws -> CreateQuotaShareResponse {
         try await self.client.execute(
             operation: "CreateQuotaShare", 
             path: "/v1/createquotashare", 
@@ -401,7 +401,7 @@ public struct Batch: AWSService {
         resourceSharingConfiguration: QuotaShareResourceSharingConfiguration? = nil,
         state: QuotaShareState? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuotaShareResponse {
         let input = CreateQuotaShareRequest(
             capacityLimits: capacityLimits, 
@@ -418,7 +418,7 @@ public struct Batch: AWSService {
     /// Creates an Batch scheduling policy.
     @Sendable
     @inlinable
-    public func createSchedulingPolicy(_ input: CreateSchedulingPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSchedulingPolicyResponse {
+    public func createSchedulingPolicy(_ input: CreateSchedulingPolicyRequest, logger: Logger = .current) async throws -> CreateSchedulingPolicyResponse {
         try await self.client.execute(
             operation: "CreateSchedulingPolicy", 
             path: "/v1/createschedulingpolicy", 
@@ -442,7 +442,7 @@ public struct Batch: AWSService {
         name: String? = nil,
         quotaSharePolicy: QuotaSharePolicy? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSchedulingPolicyResponse {
         let input = CreateSchedulingPolicyRequest(
             fairsharePolicy: fairsharePolicy, 
@@ -456,7 +456,7 @@ public struct Batch: AWSService {
     /// Creates a service environment for running service jobs. Service environments define capacity limits for specific service types such as SageMaker Training jobs.
     @Sendable
     @inlinable
-    public func createServiceEnvironment(_ input: CreateServiceEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceEnvironmentResponse {
+    public func createServiceEnvironment(_ input: CreateServiceEnvironmentRequest, logger: Logger = .current) async throws -> CreateServiceEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateServiceEnvironment", 
             path: "/v1/createserviceenvironment", 
@@ -482,7 +482,7 @@ public struct Batch: AWSService {
         serviceEnvironmentType: ServiceEnvironmentType? = nil,
         state: ServiceEnvironmentState? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceEnvironmentResponse {
         let input = CreateServiceEnvironmentRequest(
             capacityLimits: capacityLimits, 
@@ -497,7 +497,7 @@ public struct Batch: AWSService {
     /// Deletes an Batch compute environment. Before you can delete a compute environment, you must set its state to DISABLED with the UpdateComputeEnvironment API operation and disassociate it from any job queues with the UpdateJobQueue API operation. Compute environments that use Fargate resources must terminate all active jobs on that compute environment before deleting the compute environment. If this isn't done, the compute environment enters an invalid state.
     @Sendable
     @inlinable
-    public func deleteComputeEnvironment(_ input: DeleteComputeEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComputeEnvironmentResponse {
+    public func deleteComputeEnvironment(_ input: DeleteComputeEnvironmentRequest, logger: Logger = .current) async throws -> DeleteComputeEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteComputeEnvironment", 
             path: "/v1/deletecomputeenvironment", 
@@ -515,7 +515,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deleteComputeEnvironment(
         computeEnvironment: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComputeEnvironmentResponse {
         let input = DeleteComputeEnvironmentRequest(
             computeEnvironment: computeEnvironment
@@ -526,7 +526,7 @@ public struct Batch: AWSService {
     /// Deletes the specified consumable resource.
     @Sendable
     @inlinable
-    public func deleteConsumableResource(_ input: DeleteConsumableResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConsumableResourceResponse {
+    public func deleteConsumableResource(_ input: DeleteConsumableResourceRequest, logger: Logger = .current) async throws -> DeleteConsumableResourceResponse {
         try await self.client.execute(
             operation: "DeleteConsumableResource", 
             path: "/v1/deleteconsumableresource", 
@@ -544,7 +544,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deleteConsumableResource(
         consumableResource: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConsumableResourceResponse {
         let input = DeleteConsumableResourceRequest(
             consumableResource: consumableResource
@@ -555,7 +555,7 @@ public struct Batch: AWSService {
     /// Deletes the specified job queue. You must first disable submissions for a queue with the UpdateJobQueue operation. All jobs in the queue are eventually terminated when you delete a job queue. It's not necessary to disassociate compute environments from a queue before submitting a DeleteJobQueue request.
     @Sendable
     @inlinable
-    public func deleteJobQueue(_ input: DeleteJobQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobQueueResponse {
+    public func deleteJobQueue(_ input: DeleteJobQueueRequest, logger: Logger = .current) async throws -> DeleteJobQueueResponse {
         try await self.client.execute(
             operation: "DeleteJobQueue", 
             path: "/v1/deletejobqueue", 
@@ -573,7 +573,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deleteJobQueue(
         jobQueue: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobQueueResponse {
         let input = DeleteJobQueueRequest(
             jobQueue: jobQueue
@@ -584,7 +584,7 @@ public struct Batch: AWSService {
     /// Deletes the specified quota share. You must first disable submissions for the share by updating the state to DISABLED using the UpdateQuotaShare operation. All jobs in the share are eventually terminated when you delete a quota share.
     @Sendable
     @inlinable
-    public func deleteQuotaShare(_ input: DeleteQuotaShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQuotaShareResponse {
+    public func deleteQuotaShare(_ input: DeleteQuotaShareRequest, logger: Logger = .current) async throws -> DeleteQuotaShareResponse {
         try await self.client.execute(
             operation: "DeleteQuotaShare", 
             path: "/v1/deletequotashare", 
@@ -602,7 +602,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deleteQuotaShare(
         quotaShareArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQuotaShareResponse {
         let input = DeleteQuotaShareRequest(
             quotaShareArn: quotaShareArn
@@ -613,7 +613,7 @@ public struct Batch: AWSService {
     /// Deletes the specified scheduling policy. You can't delete a scheduling policy that's used in any job queues.
     @Sendable
     @inlinable
-    public func deleteSchedulingPolicy(_ input: DeleteSchedulingPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSchedulingPolicyResponse {
+    public func deleteSchedulingPolicy(_ input: DeleteSchedulingPolicyRequest, logger: Logger = .current) async throws -> DeleteSchedulingPolicyResponse {
         try await self.client.execute(
             operation: "DeleteSchedulingPolicy", 
             path: "/v1/deleteschedulingpolicy", 
@@ -631,7 +631,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deleteSchedulingPolicy(
         arn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSchedulingPolicyResponse {
         let input = DeleteSchedulingPolicyRequest(
             arn: arn
@@ -642,7 +642,7 @@ public struct Batch: AWSService {
     /// Deletes a Service environment. Before you can delete a service environment, you must first set its state to DISABLED with the UpdateServiceEnvironment API operation and disassociate it from any job queues with the UpdateJobQueue API operation.
     @Sendable
     @inlinable
-    public func deleteServiceEnvironment(_ input: DeleteServiceEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceEnvironmentResponse {
+    public func deleteServiceEnvironment(_ input: DeleteServiceEnvironmentRequest, logger: Logger = .current) async throws -> DeleteServiceEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteServiceEnvironment", 
             path: "/v1/deleteserviceenvironment", 
@@ -660,7 +660,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deleteServiceEnvironment(
         serviceEnvironment: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceEnvironmentResponse {
         let input = DeleteServiceEnvironmentRequest(
             serviceEnvironment: serviceEnvironment
@@ -671,7 +671,7 @@ public struct Batch: AWSService {
     /// Deregisters an Batch job definition. Job definitions are permanently deleted after 180 days.
     @Sendable
     @inlinable
-    public func deregisterJobDefinition(_ input: DeregisterJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterJobDefinitionResponse {
+    public func deregisterJobDefinition(_ input: DeregisterJobDefinitionRequest, logger: Logger = .current) async throws -> DeregisterJobDefinitionResponse {
         try await self.client.execute(
             operation: "DeregisterJobDefinition", 
             path: "/v1/deregisterjobdefinition", 
@@ -689,7 +689,7 @@ public struct Batch: AWSService {
     @inlinable
     public func deregisterJobDefinition(
         jobDefinition: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterJobDefinitionResponse {
         let input = DeregisterJobDefinitionRequest(
             jobDefinition: jobDefinition
@@ -700,7 +700,7 @@ public struct Batch: AWSService {
     /// Describes one or more of your compute environments. If you're using an unmanaged compute environment, you can use the DescribeComputeEnvironment operation to determine the ecsClusterArn that you launch your Amazon ECS container instances into.
     @Sendable
     @inlinable
-    public func describeComputeEnvironments(_ input: DescribeComputeEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeComputeEnvironmentsResponse {
+    public func describeComputeEnvironments(_ input: DescribeComputeEnvironmentsRequest, logger: Logger = .current) async throws -> DescribeComputeEnvironmentsResponse {
         try await self.client.execute(
             operation: "DescribeComputeEnvironments", 
             path: "/v1/describecomputeenvironments", 
@@ -722,7 +722,7 @@ public struct Batch: AWSService {
         computeEnvironments: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeComputeEnvironmentsResponse {
         let input = DescribeComputeEnvironmentsRequest(
             computeEnvironments: computeEnvironments, 
@@ -735,7 +735,7 @@ public struct Batch: AWSService {
     /// Returns a description of the specified consumable resource.
     @Sendable
     @inlinable
-    public func describeConsumableResource(_ input: DescribeConsumableResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConsumableResourceResponse {
+    public func describeConsumableResource(_ input: DescribeConsumableResourceRequest, logger: Logger = .current) async throws -> DescribeConsumableResourceResponse {
         try await self.client.execute(
             operation: "DescribeConsumableResource", 
             path: "/v1/describeconsumableresource", 
@@ -753,7 +753,7 @@ public struct Batch: AWSService {
     @inlinable
     public func describeConsumableResource(
         consumableResource: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConsumableResourceResponse {
         let input = DescribeConsumableResourceRequest(
             consumableResource: consumableResource
@@ -764,7 +764,7 @@ public struct Batch: AWSService {
     /// Describes a list of job definitions. You can specify a status (such as ACTIVE) to only return job definitions that match that status.
     @Sendable
     @inlinable
-    public func describeJobDefinitions(_ input: DescribeJobDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobDefinitionsResponse {
+    public func describeJobDefinitions(_ input: DescribeJobDefinitionsRequest, logger: Logger = .current) async throws -> DescribeJobDefinitionsResponse {
         try await self.client.execute(
             operation: "DescribeJobDefinitions", 
             path: "/v1/describejobdefinitions", 
@@ -790,7 +790,7 @@ public struct Batch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobDefinitionsResponse {
         let input = DescribeJobDefinitionsRequest(
             jobDefinitionName: jobDefinitionName, 
@@ -805,7 +805,7 @@ public struct Batch: AWSService {
     /// Describes one or more of your job queues.
     @Sendable
     @inlinable
-    public func describeJobQueues(_ input: DescribeJobQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobQueuesResponse {
+    public func describeJobQueues(_ input: DescribeJobQueuesRequest, logger: Logger = .current) async throws -> DescribeJobQueuesResponse {
         try await self.client.execute(
             operation: "DescribeJobQueues", 
             path: "/v1/describejobqueues", 
@@ -827,7 +827,7 @@ public struct Batch: AWSService {
         jobQueues: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobQueuesResponse {
         let input = DescribeJobQueuesRequest(
             jobQueues: jobQueues, 
@@ -840,7 +840,7 @@ public struct Batch: AWSService {
     /// Describes a list of Batch jobs.
     @Sendable
     @inlinable
-    public func describeJobs(_ input: DescribeJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobsResponse {
+    public func describeJobs(_ input: DescribeJobsRequest, logger: Logger = .current) async throws -> DescribeJobsResponse {
         try await self.client.execute(
             operation: "DescribeJobs", 
             path: "/v1/describejobs", 
@@ -858,7 +858,7 @@ public struct Batch: AWSService {
     @inlinable
     public func describeJobs(
         jobs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobsResponse {
         let input = DescribeJobsRequest(
             jobs: jobs
@@ -869,7 +869,7 @@ public struct Batch: AWSService {
     /// Returns a description of the specified quota share.
     @Sendable
     @inlinable
-    public func describeQuotaShare(_ input: DescribeQuotaShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQuotaShareResponse {
+    public func describeQuotaShare(_ input: DescribeQuotaShareRequest, logger: Logger = .current) async throws -> DescribeQuotaShareResponse {
         try await self.client.execute(
             operation: "DescribeQuotaShare", 
             path: "/v1/describequotashare", 
@@ -887,7 +887,7 @@ public struct Batch: AWSService {
     @inlinable
     public func describeQuotaShare(
         quotaShareArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQuotaShareResponse {
         let input = DescribeQuotaShareRequest(
             quotaShareArn: quotaShareArn
@@ -898,7 +898,7 @@ public struct Batch: AWSService {
     /// Describes one or more of your scheduling policies.
     @Sendable
     @inlinable
-    public func describeSchedulingPolicies(_ input: DescribeSchedulingPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSchedulingPoliciesResponse {
+    public func describeSchedulingPolicies(_ input: DescribeSchedulingPoliciesRequest, logger: Logger = .current) async throws -> DescribeSchedulingPoliciesResponse {
         try await self.client.execute(
             operation: "DescribeSchedulingPolicies", 
             path: "/v1/describeschedulingpolicies", 
@@ -916,7 +916,7 @@ public struct Batch: AWSService {
     @inlinable
     public func describeSchedulingPolicies(
         arns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSchedulingPoliciesResponse {
         let input = DescribeSchedulingPoliciesRequest(
             arns: arns
@@ -927,7 +927,7 @@ public struct Batch: AWSService {
     /// Describes one or more of your service environments.
     @Sendable
     @inlinable
-    public func describeServiceEnvironments(_ input: DescribeServiceEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceEnvironmentsResponse {
+    public func describeServiceEnvironments(_ input: DescribeServiceEnvironmentsRequest, logger: Logger = .current) async throws -> DescribeServiceEnvironmentsResponse {
         try await self.client.execute(
             operation: "DescribeServiceEnvironments", 
             path: "/v1/describeserviceenvironments", 
@@ -949,7 +949,7 @@ public struct Batch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceEnvironments: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceEnvironmentsResponse {
         let input = DescribeServiceEnvironmentsRequest(
             maxResults: maxResults, 
@@ -962,7 +962,7 @@ public struct Batch: AWSService {
     /// The details of a service job.
     @Sendable
     @inlinable
-    public func describeServiceJob(_ input: DescribeServiceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceJobResponse {
+    public func describeServiceJob(_ input: DescribeServiceJobRequest, logger: Logger = .current) async throws -> DescribeServiceJobResponse {
         try await self.client.execute(
             operation: "DescribeServiceJob", 
             path: "/v1/describeservicejob", 
@@ -980,7 +980,7 @@ public struct Batch: AWSService {
     @inlinable
     public func describeServiceJob(
         jobId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceJobResponse {
         let input = DescribeServiceJobRequest(
             jobId: jobId
@@ -991,7 +991,7 @@ public struct Batch: AWSService {
     /// Provides a snapshot of job queue state, including ordering of RUNNABLE jobs, as well as capacity utilization for already dispatched jobs. The first 100 RUNNABLE jobs in the job queue are listed in order of dispatch. For job queues with an attached quota-share policy, the first RUNNABLE job in each quota share is also listed. Capacity utilization for the job queue is provided, as well as break downs by share for job queues with attached fair-share or quota-share scheduling policies.
     @Sendable
     @inlinable
-    public func getJobQueueSnapshot(_ input: GetJobQueueSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobQueueSnapshotResponse {
+    public func getJobQueueSnapshot(_ input: GetJobQueueSnapshotRequest, logger: Logger = .current) async throws -> GetJobQueueSnapshotResponse {
         try await self.client.execute(
             operation: "GetJobQueueSnapshot", 
             path: "/v1/getjobqueuesnapshot", 
@@ -1009,7 +1009,7 @@ public struct Batch: AWSService {
     @inlinable
     public func getJobQueueSnapshot(
         jobQueue: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobQueueSnapshotResponse {
         let input = GetJobQueueSnapshotRequest(
             jobQueue: jobQueue
@@ -1020,7 +1020,7 @@ public struct Batch: AWSService {
     /// Returns a list of Batch consumable resources.
     @Sendable
     @inlinable
-    public func listConsumableResources(_ input: ListConsumableResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConsumableResourcesResponse {
+    public func listConsumableResources(_ input: ListConsumableResourcesRequest, logger: Logger = .current) async throws -> ListConsumableResourcesResponse {
         try await self.client.execute(
             operation: "ListConsumableResources", 
             path: "/v1/listconsumableresources", 
@@ -1042,7 +1042,7 @@ public struct Batch: AWSService {
         filters: [KeyValuesPair]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConsumableResourcesResponse {
         let input = ListConsumableResourcesRequest(
             filters: filters, 
@@ -1055,7 +1055,7 @@ public struct Batch: AWSService {
     /// Returns a list of Batch jobs. You must specify only one of the following items:   A job queue ID to return a list of jobs in that job queue   A multi-node parallel job ID to return a list of nodes for that job   An array job ID to return a list of the children for that job
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/v1/listjobs", 
@@ -1085,7 +1085,7 @@ public struct Batch: AWSService {
         maxResults: Int? = nil,
         multiNodeJobId: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             arrayJobId: arrayJobId, 
@@ -1102,7 +1102,7 @@ public struct Batch: AWSService {
     /// Returns a list of Batch jobs that require a specific consumable resource.
     @Sendable
     @inlinable
-    public func listJobsByConsumableResource(_ input: ListJobsByConsumableResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsByConsumableResourceResponse {
+    public func listJobsByConsumableResource(_ input: ListJobsByConsumableResourceRequest, logger: Logger = .current) async throws -> ListJobsByConsumableResourceResponse {
         try await self.client.execute(
             operation: "ListJobsByConsumableResource", 
             path: "/v1/listjobsbyconsumableresource", 
@@ -1126,7 +1126,7 @@ public struct Batch: AWSService {
         filters: [KeyValuesPair]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsByConsumableResourceResponse {
         let input = ListJobsByConsumableResourceRequest(
             consumableResource: consumableResource, 
@@ -1140,7 +1140,7 @@ public struct Batch: AWSService {
     /// Returns a list of Batch quota shares associated with a job queue.
     @Sendable
     @inlinable
-    public func listQuotaShares(_ input: ListQuotaSharesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuotaSharesResponse {
+    public func listQuotaShares(_ input: ListQuotaSharesRequest, logger: Logger = .current) async throws -> ListQuotaSharesResponse {
         try await self.client.execute(
             operation: "ListQuotaShares", 
             path: "/v1/listquotashares", 
@@ -1162,7 +1162,7 @@ public struct Batch: AWSService {
         jobQueue: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQuotaSharesResponse {
         let input = ListQuotaSharesRequest(
             jobQueue: jobQueue, 
@@ -1175,7 +1175,7 @@ public struct Batch: AWSService {
     /// Returns a list of Batch scheduling policies.
     @Sendable
     @inlinable
-    public func listSchedulingPolicies(_ input: ListSchedulingPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchedulingPoliciesResponse {
+    public func listSchedulingPolicies(_ input: ListSchedulingPoliciesRequest, logger: Logger = .current) async throws -> ListSchedulingPoliciesResponse {
         try await self.client.execute(
             operation: "ListSchedulingPolicies", 
             path: "/v1/listschedulingpolicies", 
@@ -1195,7 +1195,7 @@ public struct Batch: AWSService {
     public func listSchedulingPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchedulingPoliciesResponse {
         let input = ListSchedulingPoliciesRequest(
             maxResults: maxResults, 
@@ -1207,7 +1207,7 @@ public struct Batch: AWSService {
     /// Returns a list of service jobs for a specified job queue.
     @Sendable
     @inlinable
-    public func listServiceJobs(_ input: ListServiceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceJobsResponse {
+    public func listServiceJobs(_ input: ListServiceJobsRequest, logger: Logger = .current) async throws -> ListServiceJobsResponse {
         try await self.client.execute(
             operation: "ListServiceJobs", 
             path: "/v1/listservicejobs", 
@@ -1233,7 +1233,7 @@ public struct Batch: AWSService {
         jobStatus: ServiceJobStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceJobsResponse {
         let input = ListServiceJobsRequest(
             filters: filters, 
@@ -1248,7 +1248,7 @@ public struct Batch: AWSService {
     /// Lists the tags for an Batch resource. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -1266,7 +1266,7 @@ public struct Batch: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1277,7 +1277,7 @@ public struct Batch: AWSService {
     /// Registers an Batch job definition.
     @Sendable
     @inlinable
-    public func registerJobDefinition(_ input: RegisterJobDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterJobDefinitionResponse {
+    public func registerJobDefinition(_ input: RegisterJobDefinitionRequest, logger: Logger = .current) async throws -> RegisterJobDefinitionResponse {
         try await self.client.execute(
             operation: "RegisterJobDefinition", 
             path: "/v1/registerjobdefinition", 
@@ -1321,7 +1321,7 @@ public struct Batch: AWSService {
         tags: [String: String]? = nil,
         timeout: JobTimeout? = nil,
         type: JobDefinitionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterJobDefinitionResponse {
         let input = RegisterJobDefinitionRequest(
             consumableResourceProperties: consumableResourceProperties, 
@@ -1345,7 +1345,7 @@ public struct Batch: AWSService {
     /// Submits an Batch job from a job definition. Parameters that are specified during SubmitJob override parameters defined in the job definition. vCPU and memory requirements that are specified in the resourceRequirements objects in the job definition are the exception. They can't be overridden this way using the memory and vcpus parameters. Rather, you must specify updates to job definition parameters in a resourceRequirements object that's included in the containerOverrides parameter.  Job queues with a scheduling policy are limited to 500 active share identifiers at a time.    Jobs that run on Fargate resources can't be guaranteed to run for more than 14 days. This is because, after 14 days, Fargate resources might become unavailable and job might be terminated.
     @Sendable
     @inlinable
-    public func submitJob(_ input: SubmitJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitJobResponse {
+    public func submitJob(_ input: SubmitJobRequest, logger: Logger = .current) async throws -> SubmitJobResponse {
         try await self.client.execute(
             operation: "SubmitJob", 
             path: "/v1/submitjob", 
@@ -1395,7 +1395,7 @@ public struct Batch: AWSService {
         shareIdentifier: String? = nil,
         tags: [String: String]? = nil,
         timeout: JobTimeout? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitJobResponse {
         let input = SubmitJobRequest(
             arrayProperties: arrayProperties, 
@@ -1422,7 +1422,7 @@ public struct Batch: AWSService {
     /// Submits a service job to a specified job queue to run on SageMaker AI. A service job is a unit of work that you submit to Batch for execution on SageMaker AI.
     @Sendable
     @inlinable
-    public func submitServiceJob(_ input: SubmitServiceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitServiceJobResponse {
+    public func submitServiceJob(_ input: SubmitServiceJobRequest, logger: Logger = .current) async throws -> SubmitServiceJobResponse {
         try await self.client.execute(
             operation: "SubmitServiceJob", 
             path: "/v1/submitservicejob", 
@@ -1462,7 +1462,7 @@ public struct Batch: AWSService {
         shareIdentifier: String? = nil,
         tags: [String: String]? = nil,
         timeoutConfig: ServiceJobTimeout? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitServiceJobResponse {
         let input = SubmitServiceJobRequest(
             clientToken: clientToken, 
@@ -1484,7 +1484,7 @@ public struct Batch: AWSService {
     /// Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags that are associated with that resource are deleted as well. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -1504,7 +1504,7 @@ public struct Batch: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1516,7 +1516,7 @@ public struct Batch: AWSService {
     /// Terminates a job in a job queue. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled.
     @Sendable
     @inlinable
-    public func terminateJob(_ input: TerminateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateJobResponse {
+    public func terminateJob(_ input: TerminateJobRequest, logger: Logger = .current) async throws -> TerminateJobResponse {
         try await self.client.execute(
             operation: "TerminateJob", 
             path: "/v1/terminatejob", 
@@ -1536,7 +1536,7 @@ public struct Batch: AWSService {
     public func terminateJob(
         jobId: String? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateJobResponse {
         let input = TerminateJobRequest(
             jobId: jobId, 
@@ -1548,7 +1548,7 @@ public struct Batch: AWSService {
     /// Terminates up to 50 jobs in a job queue. This is a bulk version of TerminateJob. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. Batch reports the result for each job individually in the response. Jobs that were processed successfully are reported in the successful list. Jobs that encountered errors are reported in the errors list. The response returns an HTTP status code of 200 even when some jobs encountered errors, so check the errors list. Jobs that can't be found are treated as successfully processed.
     @Sendable
     @inlinable
-    public func terminateJobs(_ input: TerminateJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateJobsResponse {
+    public func terminateJobs(_ input: TerminateJobsRequest, logger: Logger = .current) async throws -> TerminateJobsResponse {
         try await self.client.execute(
             operation: "TerminateJobs", 
             path: "/v1/terminatejobs", 
@@ -1568,7 +1568,7 @@ public struct Batch: AWSService {
     public func terminateJobs(
         jobs: [String]? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateJobsResponse {
         let input = TerminateJobsRequest(
             jobs: jobs, 
@@ -1580,7 +1580,7 @@ public struct Batch: AWSService {
     /// Terminates a service job in a job queue.
     @Sendable
     @inlinable
-    public func terminateServiceJob(_ input: TerminateServiceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateServiceJobResponse {
+    public func terminateServiceJob(_ input: TerminateServiceJobRequest, logger: Logger = .current) async throws -> TerminateServiceJobResponse {
         try await self.client.execute(
             operation: "TerminateServiceJob", 
             path: "/v1/terminateservicejob", 
@@ -1600,7 +1600,7 @@ public struct Batch: AWSService {
     public func terminateServiceJob(
         jobId: String? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateServiceJobResponse {
         let input = TerminateServiceJobRequest(
             jobId: jobId, 
@@ -1612,7 +1612,7 @@ public struct Batch: AWSService {
     /// Terminates up to 50 service jobs in a job queue. This is a bulk version of TerminateServiceJob. Batch reports the result for each service job individually in the response. Service jobs that were processed successfully are reported in the successful list. Service jobs that encountered errors are reported in the errors list. The response returns an HTTP status code of 200 even when some service jobs encountered errors, so check the errors list. Service jobs that can't be found are treated as successfully processed.
     @Sendable
     @inlinable
-    public func terminateServiceJobs(_ input: TerminateServiceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateServiceJobsResponse {
+    public func terminateServiceJobs(_ input: TerminateServiceJobsRequest, logger: Logger = .current) async throws -> TerminateServiceJobsResponse {
         try await self.client.execute(
             operation: "TerminateServiceJobs", 
             path: "/v1/terminateservicejobs", 
@@ -1632,7 +1632,7 @@ public struct Batch: AWSService {
     public func terminateServiceJobs(
         jobs: [String]? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateServiceJobsResponse {
         let input = TerminateServiceJobsRequest(
             jobs: jobs, 
@@ -1644,7 +1644,7 @@ public struct Batch: AWSService {
     /// Deletes specified tags from an Batch resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -1664,7 +1664,7 @@ public struct Batch: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1676,7 +1676,7 @@ public struct Batch: AWSService {
     /// Updates an Batch compute environment.
     @Sendable
     @inlinable
-    public func updateComputeEnvironment(_ input: UpdateComputeEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComputeEnvironmentResponse {
+    public func updateComputeEnvironment(_ input: UpdateComputeEnvironmentRequest, logger: Logger = .current) async throws -> UpdateComputeEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateComputeEnvironment", 
             path: "/v1/updatecomputeenvironment", 
@@ -1708,7 +1708,7 @@ public struct Batch: AWSService {
         state: CEState? = nil,
         unmanagedvCpus: Int? = nil,
         updatePolicy: UpdatePolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComputeEnvironmentResponse {
         let input = UpdateComputeEnvironmentRequest(
             computeEnvironment: computeEnvironment, 
@@ -1726,7 +1726,7 @@ public struct Batch: AWSService {
     /// Updates a consumable resource.
     @Sendable
     @inlinable
-    public func updateConsumableResource(_ input: UpdateConsumableResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConsumableResourceResponse {
+    public func updateConsumableResource(_ input: UpdateConsumableResourceRequest, logger: Logger = .current) async throws -> UpdateConsumableResourceResponse {
         try await self.client.execute(
             operation: "UpdateConsumableResource", 
             path: "/v1/updateconsumableresource", 
@@ -1750,7 +1750,7 @@ public struct Batch: AWSService {
         consumableResource: String? = nil,
         operation: String? = nil,
         quantity: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConsumableResourceResponse {
         let input = UpdateConsumableResourceRequest(
             clientToken: clientToken, 
@@ -1764,7 +1764,7 @@ public struct Batch: AWSService {
     /// Updates a job queue.
     @Sendable
     @inlinable
-    public func updateJobQueue(_ input: UpdateJobQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobQueueResponse {
+    public func updateJobQueue(_ input: UpdateJobQueueRequest, logger: Logger = .current) async throws -> UpdateJobQueueResponse {
         try await self.client.execute(
             operation: "UpdateJobQueue", 
             path: "/v1/updatejobqueue", 
@@ -1794,7 +1794,7 @@ public struct Batch: AWSService {
         schedulingPolicyArn: String? = nil,
         serviceEnvironmentOrder: [ServiceEnvironmentOrder]? = nil,
         state: JQState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobQueueResponse {
         let input = UpdateJobQueueRequest(
             computeEnvironmentOrder: computeEnvironmentOrder, 
@@ -1811,7 +1811,7 @@ public struct Batch: AWSService {
     /// Updates a quota share.
     @Sendable
     @inlinable
-    public func updateQuotaShare(_ input: UpdateQuotaShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQuotaShareResponse {
+    public func updateQuotaShare(_ input: UpdateQuotaShareRequest, logger: Logger = .current) async throws -> UpdateQuotaShareResponse {
         try await self.client.execute(
             operation: "UpdateQuotaShare", 
             path: "/v1/updatequotashare", 
@@ -1837,7 +1837,7 @@ public struct Batch: AWSService {
         quotaShareArn: String? = nil,
         resourceSharingConfiguration: QuotaShareResourceSharingConfiguration? = nil,
         state: QuotaShareState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQuotaShareResponse {
         let input = UpdateQuotaShareRequest(
             capacityLimits: capacityLimits, 
@@ -1852,7 +1852,7 @@ public struct Batch: AWSService {
     /// Updates a scheduling policy.
     @Sendable
     @inlinable
-    public func updateSchedulingPolicy(_ input: UpdateSchedulingPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSchedulingPolicyResponse {
+    public func updateSchedulingPolicy(_ input: UpdateSchedulingPolicyRequest, logger: Logger = .current) async throws -> UpdateSchedulingPolicyResponse {
         try await self.client.execute(
             operation: "UpdateSchedulingPolicy", 
             path: "/v1/updateschedulingpolicy", 
@@ -1874,7 +1874,7 @@ public struct Batch: AWSService {
         arn: String? = nil,
         fairsharePolicy: FairsharePolicy? = nil,
         quotaSharePolicy: QuotaSharePolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSchedulingPolicyResponse {
         let input = UpdateSchedulingPolicyRequest(
             arn: arn, 
@@ -1887,7 +1887,7 @@ public struct Batch: AWSService {
     /// Updates a service environment. You can update the state of a service environment from ENABLED to DISABLED to prevent new service jobs from being placed in the service environment.
     @Sendable
     @inlinable
-    public func updateServiceEnvironment(_ input: UpdateServiceEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceEnvironmentResponse {
+    public func updateServiceEnvironment(_ input: UpdateServiceEnvironmentRequest, logger: Logger = .current) async throws -> UpdateServiceEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateServiceEnvironment", 
             path: "/v1/updateserviceenvironment", 
@@ -1909,7 +1909,7 @@ public struct Batch: AWSService {
         capacityLimits: [CapacityLimit]? = nil,
         serviceEnvironment: String? = nil,
         state: ServiceEnvironmentState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceEnvironmentResponse {
         let input = UpdateServiceEnvironmentRequest(
             capacityLimits: capacityLimits, 
@@ -1922,7 +1922,7 @@ public struct Batch: AWSService {
     /// Updates the priority of a specified service job in an Batch job queue.
     @Sendable
     @inlinable
-    public func updateServiceJob(_ input: UpdateServiceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceJobResponse {
+    public func updateServiceJob(_ input: UpdateServiceJobRequest, logger: Logger = .current) async throws -> UpdateServiceJobResponse {
         try await self.client.execute(
             operation: "UpdateServiceJob", 
             path: "/v1/updateservicejob", 
@@ -1942,7 +1942,7 @@ public struct Batch: AWSService {
     public func updateServiceJob(
         jobId: String? = nil,
         schedulingPriority: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceJobResponse {
         let input = UpdateServiceJobRequest(
             jobId: jobId, 
@@ -1973,7 +1973,7 @@ extension Batch {
     @inlinable
     public func describeComputeEnvironmentsPaginator(
         _ input: DescribeComputeEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeComputeEnvironmentsRequest, DescribeComputeEnvironmentsResponse> {
         return .init(
             input: input,
@@ -1993,7 +1993,7 @@ extension Batch {
     public func describeComputeEnvironmentsPaginator(
         computeEnvironments: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeComputeEnvironmentsRequest, DescribeComputeEnvironmentsResponse> {
         let input = DescribeComputeEnvironmentsRequest(
             computeEnvironments: computeEnvironments, 
@@ -2010,7 +2010,7 @@ extension Batch {
     @inlinable
     public func describeJobDefinitionsPaginator(
         _ input: DescribeJobDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeJobDefinitionsRequest, DescribeJobDefinitionsResponse> {
         return .init(
             input: input,
@@ -2034,7 +2034,7 @@ extension Batch {
         jobDefinitions: [String]? = nil,
         maxResults: Int? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeJobDefinitionsRequest, DescribeJobDefinitionsResponse> {
         let input = DescribeJobDefinitionsRequest(
             jobDefinitionName: jobDefinitionName, 
@@ -2053,7 +2053,7 @@ extension Batch {
     @inlinable
     public func describeJobQueuesPaginator(
         _ input: DescribeJobQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeJobQueuesRequest, DescribeJobQueuesResponse> {
         return .init(
             input: input,
@@ -2073,7 +2073,7 @@ extension Batch {
     public func describeJobQueuesPaginator(
         jobQueues: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeJobQueuesRequest, DescribeJobQueuesResponse> {
         let input = DescribeJobQueuesRequest(
             jobQueues: jobQueues, 
@@ -2090,7 +2090,7 @@ extension Batch {
     @inlinable
     public func describeServiceEnvironmentsPaginator(
         _ input: DescribeServiceEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeServiceEnvironmentsRequest, DescribeServiceEnvironmentsResponse> {
         return .init(
             input: input,
@@ -2110,7 +2110,7 @@ extension Batch {
     public func describeServiceEnvironmentsPaginator(
         maxResults: Int? = nil,
         serviceEnvironments: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeServiceEnvironmentsRequest, DescribeServiceEnvironmentsResponse> {
         let input = DescribeServiceEnvironmentsRequest(
             maxResults: maxResults, 
@@ -2127,7 +2127,7 @@ extension Batch {
     @inlinable
     public func listConsumableResourcesPaginator(
         _ input: ListConsumableResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConsumableResourcesRequest, ListConsumableResourcesResponse> {
         return .init(
             input: input,
@@ -2147,7 +2147,7 @@ extension Batch {
     public func listConsumableResourcesPaginator(
         filters: [KeyValuesPair]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConsumableResourcesRequest, ListConsumableResourcesResponse> {
         let input = ListConsumableResourcesRequest(
             filters: filters, 
@@ -2164,7 +2164,7 @@ extension Batch {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -2192,7 +2192,7 @@ extension Batch {
         jobStatus: JobStatus? = nil,
         maxResults: Int? = nil,
         multiNodeJobId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             arrayJobId: arrayJobId, 
@@ -2213,7 +2213,7 @@ extension Batch {
     @inlinable
     public func listJobsByConsumableResourcePaginator(
         _ input: ListJobsByConsumableResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsByConsumableResourceRequest, ListJobsByConsumableResourceResponse> {
         return .init(
             input: input,
@@ -2235,7 +2235,7 @@ extension Batch {
         consumableResource: String? = nil,
         filters: [KeyValuesPair]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsByConsumableResourceRequest, ListJobsByConsumableResourceResponse> {
         let input = ListJobsByConsumableResourceRequest(
             consumableResource: consumableResource, 
@@ -2253,7 +2253,7 @@ extension Batch {
     @inlinable
     public func listQuotaSharesPaginator(
         _ input: ListQuotaSharesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQuotaSharesRequest, ListQuotaSharesResponse> {
         return .init(
             input: input,
@@ -2273,7 +2273,7 @@ extension Batch {
     public func listQuotaSharesPaginator(
         jobQueue: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQuotaSharesRequest, ListQuotaSharesResponse> {
         let input = ListQuotaSharesRequest(
             jobQueue: jobQueue, 
@@ -2290,7 +2290,7 @@ extension Batch {
     @inlinable
     public func listSchedulingPoliciesPaginator(
         _ input: ListSchedulingPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchedulingPoliciesRequest, ListSchedulingPoliciesResponse> {
         return .init(
             input: input,
@@ -2308,7 +2308,7 @@ extension Batch {
     @inlinable
     public func listSchedulingPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchedulingPoliciesRequest, ListSchedulingPoliciesResponse> {
         let input = ListSchedulingPoliciesRequest(
             maxResults: maxResults
@@ -2324,7 +2324,7 @@ extension Batch {
     @inlinable
     public func listServiceJobsPaginator(
         _ input: ListServiceJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceJobsRequest, ListServiceJobsResponse> {
         return .init(
             input: input,
@@ -2348,7 +2348,7 @@ extension Batch {
         jobQueue: String? = nil,
         jobStatus: ServiceJobStatus? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceJobsRequest, ListServiceJobsResponse> {
         let input = ListServiceJobsRequest(
             filters: filters, 

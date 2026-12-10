@@ -215,7 +215,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Working with Archives in Amazon Glacier and Abort Multipart Upload in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func abortMultipartUpload(_ input: AbortMultipartUploadInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func abortMultipartUpload(_ input: AbortMultipartUploadInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AbortMultipartUpload", 
             path: "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}", 
@@ -240,7 +240,7 @@ public struct Glacier: AWSService {
         accountId: String,
         uploadId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AbortMultipartUploadInput(
             accountId: accountId, 
@@ -253,7 +253,7 @@ public struct Glacier: AWSService {
     /// This operation aborts the vault locking process if the vault lock is not in the Locked state. If the vault lock is in the Locked state when this operation is requested, the operation returns an AccessDeniedException error. Aborting the vault locking process removes the vault lock policy from the specified vault.  A vault lock is put into the InProgress state by calling InitiateVaultLock. A vault lock is put into the Locked state by calling CompleteVaultLock. You can get the state of a vault lock by calling GetVaultLock. For more information about the vault locking process, see Amazon Glacier Vault Lock. For more information about vault lock policies, see Amazon Glacier Access Control with Vault Lock Policies.  This operation is idempotent. You can successfully invoke this operation multiple times, if the vault lock is in the InProgress state or if there is no policy associated with the vault.
     @Sendable
     @inlinable
-    public func abortVaultLock(_ input: AbortVaultLockInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func abortVaultLock(_ input: AbortVaultLockInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AbortVaultLock", 
             path: "/{accountId}/vaults/{vaultName}/lock-policy", 
@@ -273,7 +273,7 @@ public struct Glacier: AWSService {
     public func abortVaultLock(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AbortVaultLockInput(
             accountId: accountId, 
@@ -285,7 +285,7 @@ public struct Glacier: AWSService {
     /// This operation adds the specified tags to a vault. Each tag is composed of a key and a value. Each vault can have up to 10 tags. If your request would cause the tag limit for the vault to be exceeded, the operation throws the LimitExceededException error. If a tag already exists on the vault under a specified key, the existing key value will be overwritten. For more information about tags, see Tagging Amazon Glacier Resources.
     @Sendable
     @inlinable
-    public func addTagsToVault(_ input: AddTagsToVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addTagsToVault(_ input: AddTagsToVaultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddTagsToVault", 
             path: "/{accountId}/vaults/{vaultName}/tags?operation=add", 
@@ -307,7 +307,7 @@ public struct Glacier: AWSService {
         accountId: String,
         tags: [String: String]? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddTagsToVaultInput(
             accountId: accountId, 
@@ -324,7 +324,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Uploading Large Archives in Parts (Multipart Upload) and Complete Multipart Upload in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func completeMultipartUpload(_ input: CompleteMultipartUploadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ArchiveCreationOutput {
+    public func completeMultipartUpload(_ input: CompleteMultipartUploadInput, logger: Logger = .current) async throws -> ArchiveCreationOutput {
         try await self.client.execute(
             operation: "CompleteMultipartUpload", 
             path: "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}", 
@@ -354,7 +354,7 @@ public struct Glacier: AWSService {
         checksum: String? = nil,
         uploadId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ArchiveCreationOutput {
         let input = CompleteMultipartUploadInput(
             accountId: accountId, 
@@ -369,7 +369,7 @@ public struct Glacier: AWSService {
     /// This operation completes the vault locking process by transitioning the vault lock from the InProgress state to the Locked state, which causes the vault lock policy to become unchangeable. A vault lock is put into the InProgress state by calling InitiateVaultLock. You can obtain the state of the vault lock by calling GetVaultLock. For more information about the vault locking process, Amazon Glacier Vault Lock.  This operation is idempotent. This request is always successful if the vault lock is in the Locked state and the provided lock ID matches the lock ID originally used to lock the vault. If an invalid lock ID is passed in the request when the vault lock is in the Locked state, the operation returns an AccessDeniedException error. If an invalid lock ID is passed in the request when the vault lock is in the InProgress state, the operation throws an InvalidParameter error.
     @Sendable
     @inlinable
-    public func completeVaultLock(_ input: CompleteVaultLockInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func completeVaultLock(_ input: CompleteVaultLockInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CompleteVaultLock", 
             path: "/{accountId}/vaults/{vaultName}/lock-policy/{lockId}", 
@@ -391,7 +391,7 @@ public struct Glacier: AWSService {
         accountId: String,
         lockId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CompleteVaultLockInput(
             accountId: accountId, 
@@ -406,7 +406,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Creating a Vault in Amazon Glacier and Create Vault  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func createVault(_ input: CreateVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVaultOutput {
+    public func createVault(_ input: CreateVaultInput, logger: Logger = .current) async throws -> CreateVaultOutput {
         try await self.client.execute(
             operation: "CreateVault", 
             path: "/{accountId}/vaults/{vaultName}", 
@@ -428,7 +428,7 @@ public struct Glacier: AWSService {
     public func createVault(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVaultOutput {
         let input = CreateVaultInput(
             accountId: accountId, 
@@ -442,7 +442,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Deleting an Archive in Amazon Glacier and Delete Archive in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func deleteArchive(_ input: DeleteArchiveInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteArchive(_ input: DeleteArchiveInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteArchive", 
             path: "/{accountId}/vaults/{vaultName}/archives/{archiveId}", 
@@ -466,7 +466,7 @@ public struct Glacier: AWSService {
         accountId: String,
         archiveId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteArchiveInput(
             accountId: accountId, 
@@ -481,7 +481,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Deleting a Vault in Amazon Glacier and Delete Vault  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func deleteVault(_ input: DeleteVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVault(_ input: DeleteVaultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVault", 
             path: "/{accountId}/vaults/{vaultName}", 
@@ -503,7 +503,7 @@ public struct Glacier: AWSService {
     public func deleteVault(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVaultInput(
             accountId: accountId, 
@@ -515,7 +515,7 @@ public struct Glacier: AWSService {
     /// This operation deletes the access policy associated with the specified vault. The operation is eventually consistent; that is, it might take some time for Amazon Glacier to completely remove the access policy, and you might still see the effect of the policy for a short time after you send the delete request. This operation is idempotent. You can invoke delete multiple times, even if there is no policy associated with the vault. For more information about vault access policies, see Amazon Glacier Access Control with Vault Access Policies.
     @Sendable
     @inlinable
-    public func deleteVaultAccessPolicy(_ input: DeleteVaultAccessPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVaultAccessPolicy(_ input: DeleteVaultAccessPolicyInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVaultAccessPolicy", 
             path: "/{accountId}/vaults/{vaultName}/access-policy", 
@@ -535,7 +535,7 @@ public struct Glacier: AWSService {
     public func deleteVaultAccessPolicy(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVaultAccessPolicyInput(
             accountId: accountId, 
@@ -548,7 +548,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Configuring Vault Notifications in Amazon Glacier and Delete Vault Notification Configuration  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func deleteVaultNotifications(_ input: DeleteVaultNotificationsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVaultNotifications(_ input: DeleteVaultNotificationsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVaultNotifications", 
             path: "/{accountId}/vaults/{vaultName}/notification-configuration", 
@@ -569,7 +569,7 @@ public struct Glacier: AWSService {
     public func deleteVaultNotifications(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVaultNotificationsInput(
             accountId: accountId, 
@@ -585,7 +585,7 @@ public struct Glacier: AWSService {
     ///  For more information about using this operation,  see the documentation for the underlying REST API Describe Job  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func describeJob(_ input: DescribeJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GlacierJobDescription {
+    public func describeJob(_ input: DescribeJobInput, logger: Logger = .current) async throws -> GlacierJobDescription {
         try await self.client.execute(
             operation: "DescribeJob", 
             path: "/{accountId}/vaults/{vaultName}/jobs/{jobId}", 
@@ -611,7 +611,7 @@ public struct Glacier: AWSService {
         accountId: String,
         jobId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GlacierJobDescription {
         let input = DescribeJobInput(
             accountId: accountId, 
@@ -625,7 +625,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Retrieving Vault Metadata in Amazon Glacier and Describe Vault  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func describeVault(_ input: DescribeVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVaultOutput {
+    public func describeVault(_ input: DescribeVaultInput, logger: Logger = .current) async throws -> DescribeVaultOutput {
         try await self.client.execute(
             operation: "DescribeVault", 
             path: "/{accountId}/vaults/{vaultName}", 
@@ -646,7 +646,7 @@ public struct Glacier: AWSService {
     public func describeVault(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVaultOutput {
         let input = DescribeVaultInput(
             accountId: accountId, 
@@ -658,7 +658,7 @@ public struct Glacier: AWSService {
     /// This operation returns the current data retrieval policy for the account and region specified in the GET request. For more information about data retrieval policies, see Amazon Glacier Data Retrieval Policies.
     @Sendable
     @inlinable
-    public func getDataRetrievalPolicy(_ input: GetDataRetrievalPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataRetrievalPolicyOutput {
+    public func getDataRetrievalPolicy(_ input: GetDataRetrievalPolicyInput, logger: Logger = .current) async throws -> GetDataRetrievalPolicyOutput {
         try await self.client.execute(
             operation: "GetDataRetrievalPolicy", 
             path: "/{accountId}/policies/data-retrieval", 
@@ -676,7 +676,7 @@ public struct Glacier: AWSService {
     @inlinable
     public func getDataRetrievalPolicy(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataRetrievalPolicyOutput {
         let input = GetDataRetrievalPolicyInput(
             accountId: accountId
@@ -689,7 +689,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and the underlying REST API, see Downloading a Vault Inventory, Downloading an Archive, and Get Job Output
     @Sendable
     @inlinable
-    public func getJobOutput(_ input: GetJobOutputInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobOutputOutput {
+    public func getJobOutput(_ input: GetJobOutputInput, logger: Logger = .current) async throws -> GetJobOutputOutput {
         try await self.client.execute(
             operation: "GetJobOutput", 
             path: "/{accountId}/vaults/{vaultName}/jobs/{jobId}/output", 
@@ -715,7 +715,7 @@ public struct Glacier: AWSService {
         jobId: String,
         range: String? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobOutputOutput {
         let input = GetJobOutputInput(
             accountId: accountId, 
@@ -729,7 +729,7 @@ public struct Glacier: AWSService {
     /// This operation retrieves the access-policy subresource set on the vault; for more information on setting this subresource, see Set Vault Access Policy (PUT access-policy). If there is no access policy set on the vault, the operation returns a 404 Not found error. For more information about vault access policies, see Amazon Glacier Access Control with Vault Access Policies.
     @Sendable
     @inlinable
-    public func getVaultAccessPolicy(_ input: GetVaultAccessPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVaultAccessPolicyOutput {
+    public func getVaultAccessPolicy(_ input: GetVaultAccessPolicyInput, logger: Logger = .current) async throws -> GetVaultAccessPolicyOutput {
         try await self.client.execute(
             operation: "GetVaultAccessPolicy", 
             path: "/{accountId}/vaults/{vaultName}/access-policy", 
@@ -749,7 +749,7 @@ public struct Glacier: AWSService {
     public func getVaultAccessPolicy(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVaultAccessPolicyOutput {
         let input = GetVaultAccessPolicyInput(
             accountId: accountId, 
@@ -762,7 +762,7 @@ public struct Glacier: AWSService {
     ///  A vault lock is put into the InProgress state by calling InitiateVaultLock. A vault lock is put into the Locked state by calling CompleteVaultLock. You can abort the vault locking process by calling AbortVaultLock. For more information about the vault locking process, Amazon Glacier Vault Lock.  If there is no vault lock policy set on the vault, the operation returns a 404 Not found error. For more information about vault lock policies, Amazon Glacier Access Control with Vault Lock Policies.
     @Sendable
     @inlinable
-    public func getVaultLock(_ input: GetVaultLockInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVaultLockOutput {
+    public func getVaultLock(_ input: GetVaultLockInput, logger: Logger = .current) async throws -> GetVaultLockOutput {
         try await self.client.execute(
             operation: "GetVaultLock", 
             path: "/{accountId}/vaults/{vaultName}/lock-policy", 
@@ -783,7 +783,7 @@ public struct Glacier: AWSService {
     public func getVaultLock(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVaultLockOutput {
         let input = GetVaultLockInput(
             accountId: accountId, 
@@ -797,7 +797,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Configuring Vault Notifications in Amazon Glacier and Get Vault Notification Configuration  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func getVaultNotifications(_ input: GetVaultNotificationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVaultNotificationsOutput {
+    public func getVaultNotifications(_ input: GetVaultNotificationsInput, logger: Logger = .current) async throws -> GetVaultNotificationsOutput {
         try await self.client.execute(
             operation: "GetVaultNotifications", 
             path: "/{accountId}/vaults/{vaultName}/notification-configuration", 
@@ -819,7 +819,7 @@ public struct Glacier: AWSService {
     public func getVaultNotifications(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVaultNotificationsOutput {
         let input = GetVaultNotificationsInput(
             accountId: accountId, 
@@ -831,7 +831,7 @@ public struct Glacier: AWSService {
     /// This operation initiates a job of the specified type, which can be a select, an archival retrieval, or a vault retrieval. For more information about using this operation,  see the documentation for the underlying REST API Initiate a Job.
     @Sendable
     @inlinable
-    public func initiateJob(_ input: InitiateJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateJobOutput {
+    public func initiateJob(_ input: InitiateJobInput, logger: Logger = .current) async throws -> InitiateJobOutput {
         try await self.client.execute(
             operation: "InitiateJob", 
             path: "/{accountId}/vaults/{vaultName}/jobs", 
@@ -853,7 +853,7 @@ public struct Glacier: AWSService {
         accountId: String,
         jobParameters: JobParameters? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateJobOutput {
         let input = InitiateJobInput(
             accountId: accountId, 
@@ -871,7 +871,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Uploading Large Archives in Parts (Multipart Upload) and Initiate Multipart Upload in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func initiateMultipartUpload(_ input: InitiateMultipartUploadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateMultipartUploadOutput {
+    public func initiateMultipartUpload(_ input: InitiateMultipartUploadInput, logger: Logger = .current) async throws -> InitiateMultipartUploadOutput {
         try await self.client.execute(
             operation: "InitiateMultipartUpload", 
             path: "/{accountId}/vaults/{vaultName}/multipart-uploads", 
@@ -900,7 +900,7 @@ public struct Glacier: AWSService {
         archiveDescription: String? = nil,
         partSize: String? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateMultipartUploadOutput {
         let input = InitiateMultipartUploadInput(
             accountId: accountId, 
@@ -917,7 +917,7 @@ public struct Glacier: AWSService {
     ///  If this operation is called when the vault lock is in the InProgress state, the operation returns an AccessDeniedException error. When the vault lock is in the InProgress state you must call AbortVaultLock before you can initiate a new vault lock policy.
     @Sendable
     @inlinable
-    public func initiateVaultLock(_ input: InitiateVaultLockInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateVaultLockOutput {
+    public func initiateVaultLock(_ input: InitiateVaultLockInput, logger: Logger = .current) async throws -> InitiateVaultLockOutput {
         try await self.client.execute(
             operation: "InitiateVaultLock", 
             path: "/{accountId}/vaults/{vaultName}/lock-policy", 
@@ -942,7 +942,7 @@ public struct Glacier: AWSService {
         accountId: String,
         policy: VaultLockPolicy? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateVaultLockOutput {
         let input = InitiateVaultLockInput(
             accountId: accountId, 
@@ -959,7 +959,7 @@ public struct Glacier: AWSService {
     ///  For more information about using this operation,  see the documentation for the underlying REST API List Jobs.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsOutput {
+    public func listJobs(_ input: ListJobsInput, logger: Logger = .current) async throws -> ListJobsOutput {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/{accountId}/vaults/{vaultName}/jobs", 
@@ -991,7 +991,7 @@ public struct Glacier: AWSService {
         marker: String? = nil,
         statuscode: String? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsOutput {
         let input = ListJobsInput(
             accountId: accountId, 
@@ -1011,7 +1011,7 @@ public struct Glacier: AWSService {
     ///  For conceptual information and the underlying REST API, see Working with Archives in Amazon Glacier and List Multipart Uploads in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func listMultipartUploads(_ input: ListMultipartUploadsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultipartUploadsOutput {
+    public func listMultipartUploads(_ input: ListMultipartUploadsInput, logger: Logger = .current) async throws -> ListMultipartUploadsOutput {
         try await self.client.execute(
             operation: "ListMultipartUploads", 
             path: "/{accountId}/vaults/{vaultName}/multipart-uploads", 
@@ -1039,7 +1039,7 @@ public struct Glacier: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultipartUploadsOutput {
         let input = ListMultipartUploadsInput(
             accountId: accountId, 
@@ -1055,7 +1055,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and the underlying REST API, see Working with Archives in Amazon Glacier and List Parts in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func listParts(_ input: ListPartsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartsOutput {
+    public func listParts(_ input: ListPartsInput, logger: Logger = .current) async throws -> ListPartsOutput {
         try await self.client.execute(
             operation: "ListParts", 
             path: "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}", 
@@ -1083,7 +1083,7 @@ public struct Glacier: AWSService {
         marker: String? = nil,
         uploadId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPartsOutput {
         let input = ListPartsInput(
             accountId: accountId, 
@@ -1098,7 +1098,7 @@ public struct Glacier: AWSService {
     /// This operation lists the provisioned capacity units for the specified AWS account.
     @Sendable
     @inlinable
-    public func listProvisionedCapacity(_ input: ListProvisionedCapacityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisionedCapacityOutput {
+    public func listProvisionedCapacity(_ input: ListProvisionedCapacityInput, logger: Logger = .current) async throws -> ListProvisionedCapacityOutput {
         try await self.client.execute(
             operation: "ListProvisionedCapacity", 
             path: "/{accountId}/provisioned-capacity", 
@@ -1116,7 +1116,7 @@ public struct Glacier: AWSService {
     @inlinable
     public func listProvisionedCapacity(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisionedCapacityOutput {
         let input = ListProvisionedCapacityInput(
             accountId: accountId
@@ -1127,7 +1127,7 @@ public struct Glacier: AWSService {
     /// This operation lists all the tags attached to a vault. The operation returns an empty map if there are no tags. For more information about tags, see Tagging Amazon Glacier Resources.
     @Sendable
     @inlinable
-    public func listTagsForVault(_ input: ListTagsForVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForVaultOutput {
+    public func listTagsForVault(_ input: ListTagsForVaultInput, logger: Logger = .current) async throws -> ListTagsForVaultOutput {
         try await self.client.execute(
             operation: "ListTagsForVault", 
             path: "/{accountId}/vaults/{vaultName}/tags", 
@@ -1147,7 +1147,7 @@ public struct Glacier: AWSService {
     public func listTagsForVault(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForVaultOutput {
         let input = ListTagsForVaultInput(
             accountId: accountId, 
@@ -1161,7 +1161,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Retrieving Vault Metadata in Amazon Glacier and List Vaults  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func listVaults(_ input: ListVaultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVaultsOutput {
+    public func listVaults(_ input: ListVaultsInput, logger: Logger = .current) async throws -> ListVaultsOutput {
         try await self.client.execute(
             operation: "ListVaults", 
             path: "/{accountId}/vaults", 
@@ -1185,7 +1185,7 @@ public struct Glacier: AWSService {
         accountId: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVaultsOutput {
         let input = ListVaultsInput(
             accountId: accountId, 
@@ -1198,7 +1198,7 @@ public struct Glacier: AWSService {
     /// This operation purchases a provisioned capacity unit for an AWS account.
     @Sendable
     @inlinable
-    public func purchaseProvisionedCapacity(_ input: PurchaseProvisionedCapacityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseProvisionedCapacityOutput {
+    public func purchaseProvisionedCapacity(_ input: PurchaseProvisionedCapacityInput, logger: Logger = .current) async throws -> PurchaseProvisionedCapacityOutput {
         try await self.client.execute(
             operation: "PurchaseProvisionedCapacity", 
             path: "/{accountId}/provisioned-capacity", 
@@ -1216,7 +1216,7 @@ public struct Glacier: AWSService {
     @inlinable
     public func purchaseProvisionedCapacity(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseProvisionedCapacityOutput {
         let input = PurchaseProvisionedCapacityInput(
             accountId: accountId
@@ -1227,7 +1227,7 @@ public struct Glacier: AWSService {
     /// This operation removes one or more tags from the set of tags attached to a vault. For more information about tags, see Tagging Amazon Glacier Resources. This operation is idempotent. The operation will be successful, even if there are no tags attached to the vault.
     @Sendable
     @inlinable
-    public func removeTagsFromVault(_ input: RemoveTagsFromVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeTagsFromVault(_ input: RemoveTagsFromVaultInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveTagsFromVault", 
             path: "/{accountId}/vaults/{vaultName}/tags?operation=remove", 
@@ -1249,7 +1249,7 @@ public struct Glacier: AWSService {
         accountId: String,
         tagKeys: [String]? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveTagsFromVaultInput(
             accountId: accountId, 
@@ -1262,7 +1262,7 @@ public struct Glacier: AWSService {
     /// This operation sets and then enacts a data retrieval policy in the region specified in the PUT request. You can set one policy per region for an AWS account. The policy is enacted within a few minutes of a successful PUT operation. The set policy operation does not affect retrieval jobs that were in progress before the policy was enacted. For more information about data retrieval policies, see Amazon Glacier Data Retrieval Policies.
     @Sendable
     @inlinable
-    public func setDataRetrievalPolicy(_ input: SetDataRetrievalPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setDataRetrievalPolicy(_ input: SetDataRetrievalPolicyInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetDataRetrievalPolicy", 
             path: "/{accountId}/policies/data-retrieval", 
@@ -1282,7 +1282,7 @@ public struct Glacier: AWSService {
     public func setDataRetrievalPolicy(
         accountId: String,
         policy: DataRetrievalPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetDataRetrievalPolicyInput(
             accountId: accountId, 
@@ -1294,7 +1294,7 @@ public struct Glacier: AWSService {
     /// This operation configures an access policy for a vault and will overwrite an existing policy. To configure a vault access policy, send a PUT request to the access-policy subresource of the vault. An access policy is specific to a vault and is also called a vault subresource. You can set one access policy per vault and the policy can be up to 20 KB in size. For more information about vault access policies, see Amazon Glacier Access Control with Vault Access Policies.
     @Sendable
     @inlinable
-    public func setVaultAccessPolicy(_ input: SetVaultAccessPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setVaultAccessPolicy(_ input: SetVaultAccessPolicyInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetVaultAccessPolicy", 
             path: "/{accountId}/vaults/{vaultName}/access-policy", 
@@ -1316,7 +1316,7 @@ public struct Glacier: AWSService {
         accountId: String,
         policy: VaultAccessPolicy? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetVaultAccessPolicyInput(
             accountId: accountId, 
@@ -1334,7 +1334,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Configuring Vault Notifications in Amazon Glacier and Set Vault Notification Configuration  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func setVaultNotifications(_ input: SetVaultNotificationsInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setVaultNotifications(_ input: SetVaultNotificationsInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetVaultNotifications", 
             path: "/{accountId}/vaults/{vaultName}/notification-configuration", 
@@ -1361,7 +1361,7 @@ public struct Glacier: AWSService {
         accountId: String,
         vaultName: String,
         vaultNotificationConfig: VaultNotificationConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetVaultNotificationsInput(
             accountId: accountId, 
@@ -1379,7 +1379,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Uploading an Archive in Amazon Glacier and Upload Archive in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func uploadArchive(_ input: UploadArchiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ArchiveCreationOutput {
+    public func uploadArchive(_ input: UploadArchiveInput, logger: Logger = .current) async throws -> ArchiveCreationOutput {
         try await self.client.execute(
             operation: "UploadArchive", 
             path: "/{accountId}/vaults/{vaultName}/archives", 
@@ -1410,7 +1410,7 @@ public struct Glacier: AWSService {
         body: AWSHTTPBody? = nil,
         checksum: String? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ArchiveCreationOutput {
         let input = UploadArchiveInput(
             accountId: accountId, 
@@ -1429,7 +1429,7 @@ public struct Glacier: AWSService {
     ///  An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see Access Control Using AWS Identity and Access Management (IAM). For conceptual information and underlying REST API, see Uploading Large Archives in Parts (Multipart Upload) and Upload Part  in the Amazon Glacier Developer Guide.
     @Sendable
     @inlinable
-    public func uploadMultipartPart(_ input: UploadMultipartPartInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UploadMultipartPartOutput {
+    public func uploadMultipartPart(_ input: UploadMultipartPartInput, logger: Logger = .current) async throws -> UploadMultipartPartOutput {
         try await self.client.execute(
             operation: "UploadMultipartPart", 
             path: "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}", 
@@ -1461,7 +1461,7 @@ public struct Glacier: AWSService {
         range: String? = nil,
         uploadId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UploadMultipartPartOutput {
         let input = UploadMultipartPartInput(
             accountId: accountId, 
@@ -1496,7 +1496,7 @@ extension Glacier {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsInput, ListJobsOutput> {
         return .init(
             input: input,
@@ -1522,7 +1522,7 @@ extension Glacier {
         limit: Int? = nil,
         statuscode: String? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsInput, ListJobsOutput> {
         let input = ListJobsInput(
             accountId: accountId, 
@@ -1542,7 +1542,7 @@ extension Glacier {
     @inlinable
     public func listMultipartUploadsPaginator(
         _ input: ListMultipartUploadsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMultipartUploadsInput, ListMultipartUploadsOutput> {
         return .init(
             input: input,
@@ -1564,7 +1564,7 @@ extension Glacier {
         accountId: String,
         limit: Int? = nil,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMultipartUploadsInput, ListMultipartUploadsOutput> {
         let input = ListMultipartUploadsInput(
             accountId: accountId, 
@@ -1582,7 +1582,7 @@ extension Glacier {
     @inlinable
     public func listPartsPaginator(
         _ input: ListPartsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPartsInput, ListPartsOutput> {
         return .init(
             input: input,
@@ -1606,7 +1606,7 @@ extension Glacier {
         limit: Int? = nil,
         uploadId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPartsInput, ListPartsOutput> {
         let input = ListPartsInput(
             accountId: accountId, 
@@ -1625,7 +1625,7 @@ extension Glacier {
     @inlinable
     public func listVaultsPaginator(
         _ input: ListVaultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVaultsInput, ListVaultsOutput> {
         return .init(
             input: input,
@@ -1645,7 +1645,7 @@ extension Glacier {
     public func listVaultsPaginator(
         accountId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVaultsInput, ListVaultsOutput> {
         let input = ListVaultsInput(
             accountId: accountId, 
@@ -1718,7 +1718,7 @@ extension Glacier {
     public func waitUntilVaultExists(
         _ input: DescribeVaultInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeVaultInput, _>(
             acceptors: [
@@ -1740,7 +1740,7 @@ extension Glacier {
     public func waitUntilVaultExists(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeVaultInput(
             accountId: accountId, 
@@ -1758,7 +1758,7 @@ extension Glacier {
     public func waitUntilVaultNotExists(
         _ input: DescribeVaultInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeVaultInput, _>(
             acceptors: [
@@ -1780,7 +1780,7 @@ extension Glacier {
     public func waitUntilVaultNotExists(
         accountId: String,
         vaultName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeVaultInput(
             accountId: accountId, 

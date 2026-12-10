@@ -118,7 +118,7 @@ public struct VPCLattice: AWSService {
     /// Updates the listener rules in a batch. You can use this operation to change the priority of listener rules. This can be useful when bulk updating or swapping rule priority.  Required permissions: vpc-lattice:UpdateRule  For more information, see How Amazon VPC Lattice works with IAM in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func batchUpdateRule(_ input: BatchUpdateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateRuleResponse {
+    public func batchUpdateRule(_ input: BatchUpdateRuleRequest, logger: Logger = .current) async throws -> BatchUpdateRuleResponse {
         try await self.client.execute(
             operation: "BatchUpdateRule", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules", 
@@ -140,7 +140,7 @@ public struct VPCLattice: AWSService {
         listenerIdentifier: String,
         rules: [RuleUpdate],
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateRuleResponse {
         let input = BatchUpdateRuleRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -153,7 +153,7 @@ public struct VPCLattice: AWSService {
     /// Enables access logs to be sent to Amazon CloudWatch, Amazon S3, and Amazon Kinesis Data Firehose. The service network owner can use the access logs to audit the services in the network. The service network owner can only see access logs from clients and services that are associated with their service network. Access log entries represent traffic originated from VPCs associated with that network. For more information, see Access logs in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func createAccessLogSubscription(_ input: CreateAccessLogSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessLogSubscriptionResponse {
+    public func createAccessLogSubscription(_ input: CreateAccessLogSubscriptionRequest, logger: Logger = .current) async throws -> CreateAccessLogSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateAccessLogSubscription", 
             path: "/accesslogsubscriptions", 
@@ -179,7 +179,7 @@ public struct VPCLattice: AWSService {
         resourceIdentifier: String,
         serviceNetworkLogType: ServiceNetworkLogType? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessLogSubscriptionResponse {
         let input = CreateAccessLogSubscriptionRequest(
             clientToken: clientToken, 
@@ -194,7 +194,7 @@ public struct VPCLattice: AWSService {
     /// Creates a listener for a service. Before you start using your Amazon VPC Lattice service, you must add one or more listeners. A listener is a process that checks for connection requests to your services. For more information, see Listeners in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func createListener(_ input: CreateListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateListenerResponse {
+    public func createListener(_ input: CreateListenerRequest, logger: Logger = .current) async throws -> CreateListenerResponse {
         try await self.client.execute(
             operation: "CreateListener", 
             path: "/services/{serviceIdentifier}/listeners", 
@@ -224,7 +224,7 @@ public struct VPCLattice: AWSService {
         protocol: ListenerProtocol,
         serviceIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateListenerResponse {
         let input = CreateListenerRequest(
             clientToken: clientToken, 
@@ -241,7 +241,7 @@ public struct VPCLattice: AWSService {
     /// Creates a resource configuration. A resource configuration defines a specific resource. You can associate a resource configuration with a service network or a VPC endpoint.
     @Sendable
     @inlinable
-    public func createResourceConfiguration(_ input: CreateResourceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceConfigurationResponse {
+    public func createResourceConfiguration(_ input: CreateResourceConfigurationRequest, logger: Logger = .current) async throws -> CreateResourceConfigurationResponse {
         try await self.client.execute(
             operation: "CreateResourceConfiguration", 
             path: "/resourceconfigurations", 
@@ -283,7 +283,7 @@ public struct VPCLattice: AWSService {
         resourceGatewayIdentifier: String? = nil,
         tags: [String: String]? = nil,
         type: ResourceConfigurationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceConfigurationResponse {
         let input = CreateResourceConfigurationRequest(
             allowAssociationToShareableServiceNetwork: allowAssociationToShareableServiceNetwork, 
@@ -306,7 +306,7 @@ public struct VPCLattice: AWSService {
     /// A resource gateway is a point of ingress into the VPC where a resource resides. It spans multiple Availability Zones. For your resource to be accessible from all Availability Zones, you should create your resource gateways to span as many Availability Zones as possible. A VPC can have multiple resource gateways.
     @Sendable
     @inlinable
-    public func createResourceGateway(_ input: CreateResourceGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceGatewayResponse {
+    public func createResourceGateway(_ input: CreateResourceGatewayRequest, logger: Logger = .current) async throws -> CreateResourceGatewayResponse {
         try await self.client.execute(
             operation: "CreateResourceGateway", 
             path: "/resourcegateways", 
@@ -340,7 +340,7 @@ public struct VPCLattice: AWSService {
         subnetIds: [String]? = nil,
         tags: [String: String]? = nil,
         vpcIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceGatewayResponse {
         let input = CreateResourceGatewayRequest(
             clientToken: clientToken, 
@@ -359,7 +359,7 @@ public struct VPCLattice: AWSService {
     /// Creates a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. For more information, see Listener rules in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleResponse {
+    public func createRule(_ input: CreateRuleRequest, logger: Logger = .current) async throws -> CreateRuleResponse {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules", 
@@ -391,7 +391,7 @@ public struct VPCLattice: AWSService {
         priority: Int,
         serviceIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleResponse {
         let input = CreateRuleRequest(
             action: action, 
@@ -409,7 +409,7 @@ public struct VPCLattice: AWSService {
     /// Creates a service. A service is any software application that can run on instances containers, or serverless functions within an account or virtual private cloud (VPC). For more information, see Services in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func createService(_ input: CreateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceResponse {
+    public func createService(_ input: CreateServiceRequest, logger: Logger = .current) async throws -> CreateServiceResponse {
         try await self.client.execute(
             operation: "CreateService", 
             path: "/services", 
@@ -439,7 +439,7 @@ public struct VPCLattice: AWSService {
         idleTimeoutSeconds: Int? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceResponse {
         let input = CreateServiceRequest(
             authType: authType, 
@@ -456,7 +456,7 @@ public struct VPCLattice: AWSService {
     /// Creates a service network. A service network is a logical boundary for a collection of services. You can associate services and VPCs with a service network. For more information, see Service networks in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func createServiceNetwork(_ input: CreateServiceNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceNetworkResponse {
+    public func createServiceNetwork(_ input: CreateServiceNetworkRequest, logger: Logger = .current) async throws -> CreateServiceNetworkResponse {
         try await self.client.execute(
             operation: "CreateServiceNetwork", 
             path: "/servicenetworks", 
@@ -482,7 +482,7 @@ public struct VPCLattice: AWSService {
         name: String,
         sharingConfig: SharingConfig? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceNetworkResponse {
         let input = CreateServiceNetworkRequest(
             authType: authType, 
@@ -497,7 +497,7 @@ public struct VPCLattice: AWSService {
     /// Associates the specified service network with the specified resource configuration. This allows the resource configuration to receive connections through the service network, including through a service network VPC endpoint.
     @Sendable
     @inlinable
-    public func createServiceNetworkResourceAssociation(_ input: CreateServiceNetworkResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceNetworkResourceAssociationResponse {
+    public func createServiceNetworkResourceAssociation(_ input: CreateServiceNetworkResourceAssociationRequest, logger: Logger = .current) async throws -> CreateServiceNetworkResourceAssociationResponse {
         try await self.client.execute(
             operation: "CreateServiceNetworkResourceAssociation", 
             path: "/servicenetworkresourceassociations", 
@@ -523,7 +523,7 @@ public struct VPCLattice: AWSService {
         resourceConfigurationIdentifier: String,
         serviceNetworkIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceNetworkResourceAssociationResponse {
         let input = CreateServiceNetworkResourceAssociationRequest(
             clientToken: clientToken, 
@@ -538,7 +538,7 @@ public struct VPCLattice: AWSService {
     /// Associates the specified service with the specified service network. For more information, see Manage service associations in the Amazon VPC Lattice User Guide. You can't use this operation if the service and service network are already associated or if there is a disassociation or deletion in progress. If the association fails, you can retry the operation by deleting the association and recreating it. You cannot associate a service and service network that are shared with a caller. The caller must own either the service or the service network. As a result of this operation, the association is created in the service network account and the association owner account.
     @Sendable
     @inlinable
-    public func createServiceNetworkServiceAssociation(_ input: CreateServiceNetworkServiceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceNetworkServiceAssociationResponse {
+    public func createServiceNetworkServiceAssociation(_ input: CreateServiceNetworkServiceAssociationRequest, logger: Logger = .current) async throws -> CreateServiceNetworkServiceAssociationResponse {
         try await self.client.execute(
             operation: "CreateServiceNetworkServiceAssociation", 
             path: "/servicenetworkserviceassociations", 
@@ -562,7 +562,7 @@ public struct VPCLattice: AWSService {
         serviceIdentifier: String,
         serviceNetworkIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceNetworkServiceAssociationResponse {
         let input = CreateServiceNetworkServiceAssociationRequest(
             clientToken: clientToken, 
@@ -576,7 +576,7 @@ public struct VPCLattice: AWSService {
     /// Associates a VPC with a service network. When you associate a VPC with the service network, it enables all the resources within that VPC to be clients and communicate with other services in the service network. For more information, see Manage VPC associations in the Amazon VPC Lattice User Guide. You can't use this operation if there is a disassociation in progress. If the association fails, retry by deleting the association and recreating it. As a result of this operation, the association gets created in the service network account and the VPC owner account. If you add a security group to the service network and VPC association, the association must continue to always have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and recreate it without security groups.
     @Sendable
     @inlinable
-    public func createServiceNetworkVpcAssociation(_ input: CreateServiceNetworkVpcAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceNetworkVpcAssociationResponse {
+    public func createServiceNetworkVpcAssociation(_ input: CreateServiceNetworkVpcAssociationRequest, logger: Logger = .current) async throws -> CreateServiceNetworkVpcAssociationResponse {
         try await self.client.execute(
             operation: "CreateServiceNetworkVpcAssociation", 
             path: "/servicenetworkvpcassociations", 
@@ -606,7 +606,7 @@ public struct VPCLattice: AWSService {
         serviceNetworkIdentifier: String,
         tags: [String: String]? = nil,
         vpcIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceNetworkVpcAssociationResponse {
         let input = CreateServiceNetworkVpcAssociationRequest(
             clientToken: clientToken, 
@@ -623,7 +623,7 @@ public struct VPCLattice: AWSService {
     /// Creates a target group. A target group is a collection of targets, or compute resources, that run your application or service. A target group can only be used by a single service. For more information, see Target groups in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func createTargetGroup(_ input: CreateTargetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTargetGroupResponse {
+    public func createTargetGroup(_ input: CreateTargetGroupRequest, logger: Logger = .current) async throws -> CreateTargetGroupResponse {
         try await self.client.execute(
             operation: "CreateTargetGroup", 
             path: "/targetgroups", 
@@ -649,7 +649,7 @@ public struct VPCLattice: AWSService {
         name: String,
         tags: [String: String]? = nil,
         type: TargetGroupType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTargetGroupResponse {
         let input = CreateTargetGroupRequest(
             clientToken: clientToken, 
@@ -664,7 +664,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the specified access log subscription.
     @Sendable
     @inlinable
-    public func deleteAccessLogSubscription(_ input: DeleteAccessLogSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessLogSubscriptionResponse {
+    public func deleteAccessLogSubscription(_ input: DeleteAccessLogSubscriptionRequest, logger: Logger = .current) async throws -> DeleteAccessLogSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteAccessLogSubscription", 
             path: "/accesslogsubscriptions/{accessLogSubscriptionIdentifier}", 
@@ -682,7 +682,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteAccessLogSubscription(
         accessLogSubscriptionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessLogSubscriptionResponse {
         let input = DeleteAccessLogSubscriptionRequest(
             accessLogSubscriptionIdentifier: accessLogSubscriptionIdentifier
@@ -693,7 +693,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the specified auth policy. If an auth is set to AWS_IAM and the auth policy is deleted, all requests are denied. If you are trying to remove the auth policy completely, you must set the auth type to NONE. If auth is enabled on the resource, but no auth policy is set, all requests are denied.
     @Sendable
     @inlinable
-    public func deleteAuthPolicy(_ input: DeleteAuthPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAuthPolicyResponse {
+    public func deleteAuthPolicy(_ input: DeleteAuthPolicyRequest, logger: Logger = .current) async throws -> DeleteAuthPolicyResponse {
         try await self.client.execute(
             operation: "DeleteAuthPolicy", 
             path: "/authpolicy/{resourceIdentifier}", 
@@ -711,7 +711,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteAuthPolicy(
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAuthPolicyResponse {
         let input = DeleteAuthPolicyRequest(
             resourceIdentifier: resourceIdentifier
@@ -722,7 +722,7 @@ public struct VPCLattice: AWSService {
     ///  Deletes the specified domain verification.
     @Sendable
     @inlinable
-    public func deleteDomainVerification(_ input: DeleteDomainVerificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainVerificationResponse {
+    public func deleteDomainVerification(_ input: DeleteDomainVerificationRequest, logger: Logger = .current) async throws -> DeleteDomainVerificationResponse {
         try await self.client.execute(
             operation: "DeleteDomainVerification", 
             path: "/domainverifications/{domainVerificationIdentifier}", 
@@ -740,7 +740,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteDomainVerification(
         domainVerificationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainVerificationResponse {
         let input = DeleteDomainVerificationRequest(
             domainVerificationIdentifier: domainVerificationIdentifier
@@ -751,7 +751,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the specified listener.
     @Sendable
     @inlinable
-    public func deleteListener(_ input: DeleteListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteListenerResponse {
+    public func deleteListener(_ input: DeleteListenerRequest, logger: Logger = .current) async throws -> DeleteListenerResponse {
         try await self.client.execute(
             operation: "DeleteListener", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}", 
@@ -771,7 +771,7 @@ public struct VPCLattice: AWSService {
     public func deleteListener(
         listenerIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteListenerResponse {
         let input = DeleteListenerRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -783,7 +783,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the specified resource configuration.
     @Sendable
     @inlinable
-    public func deleteResourceConfiguration(_ input: DeleteResourceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceConfigurationResponse {
+    public func deleteResourceConfiguration(_ input: DeleteResourceConfigurationRequest, logger: Logger = .current) async throws -> DeleteResourceConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteResourceConfiguration", 
             path: "/resourceconfigurations/{resourceConfigurationIdentifier}", 
@@ -801,7 +801,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteResourceConfiguration(
         resourceConfigurationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceConfigurationResponse {
         let input = DeleteResourceConfigurationRequest(
             resourceConfigurationIdentifier: resourceConfigurationIdentifier
@@ -812,7 +812,7 @@ public struct VPCLattice: AWSService {
     /// Disassociates the resource configuration from the resource VPC endpoint.
     @Sendable
     @inlinable
-    public func deleteResourceEndpointAssociation(_ input: DeleteResourceEndpointAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceEndpointAssociationResponse {
+    public func deleteResourceEndpointAssociation(_ input: DeleteResourceEndpointAssociationRequest, logger: Logger = .current) async throws -> DeleteResourceEndpointAssociationResponse {
         try await self.client.execute(
             operation: "DeleteResourceEndpointAssociation", 
             path: "/resourceendpointassociations/{resourceEndpointAssociationIdentifier}", 
@@ -830,7 +830,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteResourceEndpointAssociation(
         resourceEndpointAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceEndpointAssociationResponse {
         let input = DeleteResourceEndpointAssociationRequest(
             resourceEndpointAssociationIdentifier: resourceEndpointAssociationIdentifier
@@ -841,7 +841,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the specified resource gateway.
     @Sendable
     @inlinable
-    public func deleteResourceGateway(_ input: DeleteResourceGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceGatewayResponse {
+    public func deleteResourceGateway(_ input: DeleteResourceGatewayRequest, logger: Logger = .current) async throws -> DeleteResourceGatewayResponse {
         try await self.client.execute(
             operation: "DeleteResourceGateway", 
             path: "/resourcegateways/{resourceGatewayIdentifier}", 
@@ -859,7 +859,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteResourceGateway(
         resourceGatewayIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceGatewayResponse {
         let input = DeleteResourceGatewayRequest(
             resourceGatewayIdentifier: resourceGatewayIdentifier
@@ -870,7 +870,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the specified resource policy.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -888,7 +888,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -899,7 +899,7 @@ public struct VPCLattice: AWSService {
     /// Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule. For more information, see Listener rules in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleResponse {
+    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = .current) async throws -> DeleteRuleResponse {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}", 
@@ -921,7 +921,7 @@ public struct VPCLattice: AWSService {
         listenerIdentifier: String,
         ruleIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleResponse {
         let input = DeleteRuleRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -934,7 +934,7 @@ public struct VPCLattice: AWSService {
     /// Deletes a service. A service can't be deleted if it's associated with a service network. If you delete a service, all resources related to the service, such as the resource policy, auth policy, listeners, listener rules, and access log subscriptions, are also deleted. For more information, see Delete a service in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceResponse {
+    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = .current) async throws -> DeleteServiceResponse {
         try await self.client.execute(
             operation: "DeleteService", 
             path: "/services/{serviceIdentifier}", 
@@ -952,7 +952,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteService(
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceResponse {
         let input = DeleteServiceRequest(
             serviceIdentifier: serviceIdentifier
@@ -963,7 +963,7 @@ public struct VPCLattice: AWSService {
     /// Deletes a service network. You can only delete the service network if there is no service or VPC associated with it. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see Delete a service network in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func deleteServiceNetwork(_ input: DeleteServiceNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceNetworkResponse {
+    public func deleteServiceNetwork(_ input: DeleteServiceNetworkRequest, logger: Logger = .current) async throws -> DeleteServiceNetworkResponse {
         try await self.client.execute(
             operation: "DeleteServiceNetwork", 
             path: "/servicenetworks/{serviceNetworkIdentifier}", 
@@ -981,7 +981,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteServiceNetwork(
         serviceNetworkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceNetworkResponse {
         let input = DeleteServiceNetworkRequest(
             serviceNetworkIdentifier: serviceNetworkIdentifier
@@ -992,7 +992,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the association between a service network and a resource configuration.
     @Sendable
     @inlinable
-    public func deleteServiceNetworkResourceAssociation(_ input: DeleteServiceNetworkResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceNetworkResourceAssociationResponse {
+    public func deleteServiceNetworkResourceAssociation(_ input: DeleteServiceNetworkResourceAssociationRequest, logger: Logger = .current) async throws -> DeleteServiceNetworkResourceAssociationResponse {
         try await self.client.execute(
             operation: "DeleteServiceNetworkResourceAssociation", 
             path: "/servicenetworkresourceassociations/{serviceNetworkResourceAssociationIdentifier}", 
@@ -1010,7 +1010,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteServiceNetworkResourceAssociation(
         serviceNetworkResourceAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceNetworkResourceAssociationResponse {
         let input = DeleteServiceNetworkResourceAssociationRequest(
             serviceNetworkResourceAssociationIdentifier: serviceNetworkResourceAssociationIdentifier
@@ -1021,7 +1021,7 @@ public struct VPCLattice: AWSService {
     /// Deletes the association between a service and a service network. This operation fails if an association is still in progress.
     @Sendable
     @inlinable
-    public func deleteServiceNetworkServiceAssociation(_ input: DeleteServiceNetworkServiceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceNetworkServiceAssociationResponse {
+    public func deleteServiceNetworkServiceAssociation(_ input: DeleteServiceNetworkServiceAssociationRequest, logger: Logger = .current) async throws -> DeleteServiceNetworkServiceAssociationResponse {
         try await self.client.execute(
             operation: "DeleteServiceNetworkServiceAssociation", 
             path: "/servicenetworkserviceassociations/{serviceNetworkServiceAssociationIdentifier}", 
@@ -1039,7 +1039,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteServiceNetworkServiceAssociation(
         serviceNetworkServiceAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceNetworkServiceAssociationResponse {
         let input = DeleteServiceNetworkServiceAssociationRequest(
             serviceNetworkServiceAssociationIdentifier: serviceNetworkServiceAssociationIdentifier
@@ -1050,7 +1050,7 @@ public struct VPCLattice: AWSService {
     /// Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.
     @Sendable
     @inlinable
-    public func deleteServiceNetworkVpcAssociation(_ input: DeleteServiceNetworkVpcAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceNetworkVpcAssociationResponse {
+    public func deleteServiceNetworkVpcAssociation(_ input: DeleteServiceNetworkVpcAssociationRequest, logger: Logger = .current) async throws -> DeleteServiceNetworkVpcAssociationResponse {
         try await self.client.execute(
             operation: "DeleteServiceNetworkVpcAssociation", 
             path: "/servicenetworkvpcassociations/{serviceNetworkVpcAssociationIdentifier}", 
@@ -1068,7 +1068,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteServiceNetworkVpcAssociation(
         serviceNetworkVpcAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceNetworkVpcAssociationResponse {
         let input = DeleteServiceNetworkVpcAssociationRequest(
             serviceNetworkVpcAssociationIdentifier: serviceNetworkVpcAssociationIdentifier
@@ -1079,7 +1079,7 @@ public struct VPCLattice: AWSService {
     /// Deletes a target group. You can't delete a target group if it is used in a listener rule or if the target group creation is in progress.
     @Sendable
     @inlinable
-    public func deleteTargetGroup(_ input: DeleteTargetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTargetGroupResponse {
+    public func deleteTargetGroup(_ input: DeleteTargetGroupRequest, logger: Logger = .current) async throws -> DeleteTargetGroupResponse {
         try await self.client.execute(
             operation: "DeleteTargetGroup", 
             path: "/targetgroups/{targetGroupIdentifier}", 
@@ -1097,7 +1097,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func deleteTargetGroup(
         targetGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTargetGroupResponse {
         let input = DeleteTargetGroupRequest(
             targetGroupIdentifier: targetGroupIdentifier
@@ -1108,7 +1108,7 @@ public struct VPCLattice: AWSService {
     /// Deregisters the specified targets from the specified target group.
     @Sendable
     @inlinable
-    public func deregisterTargets(_ input: DeregisterTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterTargetsResponse {
+    public func deregisterTargets(_ input: DeregisterTargetsRequest, logger: Logger = .current) async throws -> DeregisterTargetsResponse {
         try await self.client.execute(
             operation: "DeregisterTargets", 
             path: "/targetgroups/{targetGroupIdentifier}/deregistertargets", 
@@ -1128,7 +1128,7 @@ public struct VPCLattice: AWSService {
     public func deregisterTargets(
         targetGroupIdentifier: String,
         targets: [Target],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterTargetsResponse {
         let input = DeregisterTargetsRequest(
             targetGroupIdentifier: targetGroupIdentifier, 
@@ -1140,7 +1140,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified access log subscription.
     @Sendable
     @inlinable
-    public func getAccessLogSubscription(_ input: GetAccessLogSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessLogSubscriptionResponse {
+    public func getAccessLogSubscription(_ input: GetAccessLogSubscriptionRequest, logger: Logger = .current) async throws -> GetAccessLogSubscriptionResponse {
         try await self.client.execute(
             operation: "GetAccessLogSubscription", 
             path: "/accesslogsubscriptions/{accessLogSubscriptionIdentifier}", 
@@ -1158,7 +1158,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getAccessLogSubscription(
         accessLogSubscriptionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessLogSubscriptionResponse {
         let input = GetAccessLogSubscriptionRequest(
             accessLogSubscriptionIdentifier: accessLogSubscriptionIdentifier
@@ -1169,7 +1169,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the auth policy for the specified service or service network.
     @Sendable
     @inlinable
-    public func getAuthPolicy(_ input: GetAuthPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAuthPolicyResponse {
+    public func getAuthPolicy(_ input: GetAuthPolicyRequest, logger: Logger = .current) async throws -> GetAuthPolicyResponse {
         try await self.client.execute(
             operation: "GetAuthPolicy", 
             path: "/authpolicy/{resourceIdentifier}", 
@@ -1187,7 +1187,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getAuthPolicy(
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAuthPolicyResponse {
         let input = GetAuthPolicyRequest(
             resourceIdentifier: resourceIdentifier
@@ -1198,7 +1198,7 @@ public struct VPCLattice: AWSService {
     ///  Retrieves information about a domain verification.ß
     @Sendable
     @inlinable
-    public func getDomainVerification(_ input: GetDomainVerificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainVerificationResponse {
+    public func getDomainVerification(_ input: GetDomainVerificationRequest, logger: Logger = .current) async throws -> GetDomainVerificationResponse {
         try await self.client.execute(
             operation: "GetDomainVerification", 
             path: "/domainverifications/{domainVerificationIdentifier}", 
@@ -1216,7 +1216,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getDomainVerification(
         domainVerificationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainVerificationResponse {
         let input = GetDomainVerificationRequest(
             domainVerificationIdentifier: domainVerificationIdentifier
@@ -1227,7 +1227,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified listener for the specified service.
     @Sendable
     @inlinable
-    public func getListener(_ input: GetListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetListenerResponse {
+    public func getListener(_ input: GetListenerRequest, logger: Logger = .current) async throws -> GetListenerResponse {
         try await self.client.execute(
             operation: "GetListener", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}", 
@@ -1247,7 +1247,7 @@ public struct VPCLattice: AWSService {
     public func getListener(
         listenerIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetListenerResponse {
         let input = GetListenerRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -1259,7 +1259,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified resource configuration.
     @Sendable
     @inlinable
-    public func getResourceConfiguration(_ input: GetResourceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceConfigurationResponse {
+    public func getResourceConfiguration(_ input: GetResourceConfigurationRequest, logger: Logger = .current) async throws -> GetResourceConfigurationResponse {
         try await self.client.execute(
             operation: "GetResourceConfiguration", 
             path: "/resourceconfigurations/{resourceConfigurationIdentifier}", 
@@ -1277,7 +1277,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getResourceConfiguration(
         resourceConfigurationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceConfigurationResponse {
         let input = GetResourceConfigurationRequest(
             resourceConfigurationIdentifier: resourceConfigurationIdentifier
@@ -1288,7 +1288,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified resource gateway.
     @Sendable
     @inlinable
-    public func getResourceGateway(_ input: GetResourceGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceGatewayResponse {
+    public func getResourceGateway(_ input: GetResourceGatewayRequest, logger: Logger = .current) async throws -> GetResourceGatewayResponse {
         try await self.client.execute(
             operation: "GetResourceGateway", 
             path: "/resourcegateways/{resourceGatewayIdentifier}", 
@@ -1306,7 +1306,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getResourceGateway(
         resourceGatewayIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceGatewayResponse {
         let input = GetResourceGatewayRequest(
             resourceGatewayIdentifier: resourceGatewayIdentifier
@@ -1317,7 +1317,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified resource policy. The resource policy is an IAM policy created on behalf of the resource owner when they share a resource.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -1335,7 +1335,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1346,7 +1346,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see Listener rules in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func getRule(_ input: GetRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleResponse {
+    public func getRule(_ input: GetRuleRequest, logger: Logger = .current) async throws -> GetRuleResponse {
         try await self.client.execute(
             operation: "GetRule", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}", 
@@ -1368,7 +1368,7 @@ public struct VPCLattice: AWSService {
         listenerIdentifier: String,
         ruleIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleResponse {
         let input = GetRuleRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -1381,7 +1381,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified service.
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceResponse {
+    public func getService(_ input: GetServiceRequest, logger: Logger = .current) async throws -> GetServiceResponse {
         try await self.client.execute(
             operation: "GetService", 
             path: "/services/{serviceIdentifier}", 
@@ -1399,7 +1399,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getService(
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceResponse {
         let input = GetServiceRequest(
             serviceIdentifier: serviceIdentifier
@@ -1410,7 +1410,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified service network.
     @Sendable
     @inlinable
-    public func getServiceNetwork(_ input: GetServiceNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceNetworkResponse {
+    public func getServiceNetwork(_ input: GetServiceNetworkRequest, logger: Logger = .current) async throws -> GetServiceNetworkResponse {
         try await self.client.execute(
             operation: "GetServiceNetwork", 
             path: "/servicenetworks/{serviceNetworkIdentifier}", 
@@ -1428,7 +1428,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getServiceNetwork(
         serviceNetworkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceNetworkResponse {
         let input = GetServiceNetworkRequest(
             serviceNetworkIdentifier: serviceNetworkIdentifier
@@ -1439,7 +1439,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified association between a service network and a resource configuration.
     @Sendable
     @inlinable
-    public func getServiceNetworkResourceAssociation(_ input: GetServiceNetworkResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceNetworkResourceAssociationResponse {
+    public func getServiceNetworkResourceAssociation(_ input: GetServiceNetworkResourceAssociationRequest, logger: Logger = .current) async throws -> GetServiceNetworkResourceAssociationResponse {
         try await self.client.execute(
             operation: "GetServiceNetworkResourceAssociation", 
             path: "/servicenetworkresourceassociations/{serviceNetworkResourceAssociationIdentifier}", 
@@ -1457,7 +1457,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getServiceNetworkResourceAssociation(
         serviceNetworkResourceAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceNetworkResourceAssociationResponse {
         let input = GetServiceNetworkResourceAssociationRequest(
             serviceNetworkResourceAssociationIdentifier: serviceNetworkResourceAssociationIdentifier
@@ -1468,7 +1468,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified association between a service network and a service.
     @Sendable
     @inlinable
-    public func getServiceNetworkServiceAssociation(_ input: GetServiceNetworkServiceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceNetworkServiceAssociationResponse {
+    public func getServiceNetworkServiceAssociation(_ input: GetServiceNetworkServiceAssociationRequest, logger: Logger = .current) async throws -> GetServiceNetworkServiceAssociationResponse {
         try await self.client.execute(
             operation: "GetServiceNetworkServiceAssociation", 
             path: "/servicenetworkserviceassociations/{serviceNetworkServiceAssociationIdentifier}", 
@@ -1486,7 +1486,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getServiceNetworkServiceAssociation(
         serviceNetworkServiceAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceNetworkServiceAssociationResponse {
         let input = GetServiceNetworkServiceAssociationRequest(
             serviceNetworkServiceAssociationIdentifier: serviceNetworkServiceAssociationIdentifier
@@ -1497,7 +1497,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified association between a service network and a VPC.
     @Sendable
     @inlinable
-    public func getServiceNetworkVpcAssociation(_ input: GetServiceNetworkVpcAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceNetworkVpcAssociationResponse {
+    public func getServiceNetworkVpcAssociation(_ input: GetServiceNetworkVpcAssociationRequest, logger: Logger = .current) async throws -> GetServiceNetworkVpcAssociationResponse {
         try await self.client.execute(
             operation: "GetServiceNetworkVpcAssociation", 
             path: "/servicenetworkvpcassociations/{serviceNetworkVpcAssociationIdentifier}", 
@@ -1515,7 +1515,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getServiceNetworkVpcAssociation(
         serviceNetworkVpcAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceNetworkVpcAssociationResponse {
         let input = GetServiceNetworkVpcAssociationRequest(
             serviceNetworkVpcAssociationIdentifier: serviceNetworkVpcAssociationIdentifier
@@ -1526,7 +1526,7 @@ public struct VPCLattice: AWSService {
     /// Retrieves information about the specified target group.
     @Sendable
     @inlinable
-    public func getTargetGroup(_ input: GetTargetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTargetGroupResponse {
+    public func getTargetGroup(_ input: GetTargetGroupRequest, logger: Logger = .current) async throws -> GetTargetGroupResponse {
         try await self.client.execute(
             operation: "GetTargetGroup", 
             path: "/targetgroups/{targetGroupIdentifier}", 
@@ -1544,7 +1544,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func getTargetGroup(
         targetGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTargetGroupResponse {
         let input = GetTargetGroupRequest(
             targetGroupIdentifier: targetGroupIdentifier
@@ -1555,7 +1555,7 @@ public struct VPCLattice: AWSService {
     /// Lists the access log subscriptions for the specified service network or service.
     @Sendable
     @inlinable
-    public func listAccessLogSubscriptions(_ input: ListAccessLogSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessLogSubscriptionsResponse {
+    public func listAccessLogSubscriptions(_ input: ListAccessLogSubscriptionsRequest, logger: Logger = .current) async throws -> ListAccessLogSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListAccessLogSubscriptions", 
             path: "/accesslogsubscriptions", 
@@ -1577,7 +1577,7 @@ public struct VPCLattice: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessLogSubscriptionsResponse {
         let input = ListAccessLogSubscriptionsRequest(
             maxResults: maxResults, 
@@ -1590,7 +1590,7 @@ public struct VPCLattice: AWSService {
     ///  Lists the domain verifications.
     @Sendable
     @inlinable
-    public func listDomainVerifications(_ input: ListDomainVerificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainVerificationsResponse {
+    public func listDomainVerifications(_ input: ListDomainVerificationsRequest, logger: Logger = .current) async throws -> ListDomainVerificationsResponse {
         try await self.client.execute(
             operation: "ListDomainVerifications", 
             path: "/domainverifications", 
@@ -1610,7 +1610,7 @@ public struct VPCLattice: AWSService {
     public func listDomainVerifications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainVerificationsResponse {
         let input = ListDomainVerificationsRequest(
             maxResults: maxResults, 
@@ -1622,7 +1622,7 @@ public struct VPCLattice: AWSService {
     /// Lists the listeners for the specified service.
     @Sendable
     @inlinable
-    public func listListeners(_ input: ListListenersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListListenersResponse {
+    public func listListeners(_ input: ListListenersRequest, logger: Logger = .current) async throws -> ListListenersResponse {
         try await self.client.execute(
             operation: "ListListeners", 
             path: "/services/{serviceIdentifier}/listeners", 
@@ -1644,7 +1644,7 @@ public struct VPCLattice: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListListenersResponse {
         let input = ListListenersRequest(
             maxResults: maxResults, 
@@ -1657,7 +1657,7 @@ public struct VPCLattice: AWSService {
     /// Lists the resource configurations owned by or shared with this account.
     @Sendable
     @inlinable
-    public func listResourceConfigurations(_ input: ListResourceConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceConfigurationsResponse {
+    public func listResourceConfigurations(_ input: ListResourceConfigurationsRequest, logger: Logger = .current) async throws -> ListResourceConfigurationsResponse {
         try await self.client.execute(
             operation: "ListResourceConfigurations", 
             path: "/resourceconfigurations", 
@@ -1683,7 +1683,7 @@ public struct VPCLattice: AWSService {
         nextToken: String? = nil,
         resourceConfigurationGroupIdentifier: String? = nil,
         resourceGatewayIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceConfigurationsResponse {
         let input = ListResourceConfigurationsRequest(
             domainVerificationIdentifier: domainVerificationIdentifier, 
@@ -1698,7 +1698,7 @@ public struct VPCLattice: AWSService {
     /// Lists the associations for the specified VPC endpoint.
     @Sendable
     @inlinable
-    public func listResourceEndpointAssociations(_ input: ListResourceEndpointAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceEndpointAssociationsResponse {
+    public func listResourceEndpointAssociations(_ input: ListResourceEndpointAssociationsRequest, logger: Logger = .current) async throws -> ListResourceEndpointAssociationsResponse {
         try await self.client.execute(
             operation: "ListResourceEndpointAssociations", 
             path: "/resourceendpointassociations", 
@@ -1726,7 +1726,7 @@ public struct VPCLattice: AWSService {
         resourceEndpointAssociationIdentifier: String? = nil,
         vpcEndpointId: String? = nil,
         vpcEndpointOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceEndpointAssociationsResponse {
         let input = ListResourceEndpointAssociationsRequest(
             maxResults: maxResults, 
@@ -1742,7 +1742,7 @@ public struct VPCLattice: AWSService {
     /// Lists the resource gateways that you own or that were shared with you.
     @Sendable
     @inlinable
-    public func listResourceGateways(_ input: ListResourceGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceGatewaysResponse {
+    public func listResourceGateways(_ input: ListResourceGatewaysRequest, logger: Logger = .current) async throws -> ListResourceGatewaysResponse {
         try await self.client.execute(
             operation: "ListResourceGateways", 
             path: "/resourcegateways", 
@@ -1762,7 +1762,7 @@ public struct VPCLattice: AWSService {
     public func listResourceGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceGatewaysResponse {
         let input = ListResourceGatewaysRequest(
             maxResults: maxResults, 
@@ -1774,7 +1774,7 @@ public struct VPCLattice: AWSService {
     /// Lists the rules for the specified listener.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesResponse {
+    public func listRules(_ input: ListRulesRequest, logger: Logger = .current) async throws -> ListRulesResponse {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules", 
@@ -1798,7 +1798,7 @@ public struct VPCLattice: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesResponse {
         let input = ListRulesRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -1812,7 +1812,7 @@ public struct VPCLattice: AWSService {
     /// Lists the associations between a service network and a resource configuration.
     @Sendable
     @inlinable
-    public func listServiceNetworkResourceAssociations(_ input: ListServiceNetworkResourceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceNetworkResourceAssociationsResponse {
+    public func listServiceNetworkResourceAssociations(_ input: ListServiceNetworkResourceAssociationsRequest, logger: Logger = .current) async throws -> ListServiceNetworkResourceAssociationsResponse {
         try await self.client.execute(
             operation: "ListServiceNetworkResourceAssociations", 
             path: "/servicenetworkresourceassociations", 
@@ -1838,7 +1838,7 @@ public struct VPCLattice: AWSService {
         nextToken: String? = nil,
         resourceConfigurationIdentifier: String? = nil,
         serviceNetworkIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceNetworkResourceAssociationsResponse {
         let input = ListServiceNetworkResourceAssociationsRequest(
             includeChildren: includeChildren, 
@@ -1853,7 +1853,7 @@ public struct VPCLattice: AWSService {
     /// Lists the associations between a service network and a service. You can filter the list either by service or service network. You must provide either the service network identifier or the service identifier. Every association in Amazon VPC Lattice has a unique Amazon Resource Name (ARN), such as when a service network is associated with a VPC or when a service is associated with a service network. If the association is for a resource is shared with another account, the association includes the local account ID as the prefix in the ARN.
     @Sendable
     @inlinable
-    public func listServiceNetworkServiceAssociations(_ input: ListServiceNetworkServiceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceNetworkServiceAssociationsResponse {
+    public func listServiceNetworkServiceAssociations(_ input: ListServiceNetworkServiceAssociationsRequest, logger: Logger = .current) async throws -> ListServiceNetworkServiceAssociationsResponse {
         try await self.client.execute(
             operation: "ListServiceNetworkServiceAssociations", 
             path: "/servicenetworkserviceassociations", 
@@ -1877,7 +1877,7 @@ public struct VPCLattice: AWSService {
         nextToken: String? = nil,
         serviceIdentifier: String? = nil,
         serviceNetworkIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceNetworkServiceAssociationsResponse {
         let input = ListServiceNetworkServiceAssociationsRequest(
             maxResults: maxResults, 
@@ -1891,7 +1891,7 @@ public struct VPCLattice: AWSService {
     /// Lists the associations between a service network and a VPC. You can filter the list either by VPC or service network. You must provide either the ID of the service network identifier or the ID of the VPC.
     @Sendable
     @inlinable
-    public func listServiceNetworkVpcAssociations(_ input: ListServiceNetworkVpcAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceNetworkVpcAssociationsResponse {
+    public func listServiceNetworkVpcAssociations(_ input: ListServiceNetworkVpcAssociationsRequest, logger: Logger = .current) async throws -> ListServiceNetworkVpcAssociationsResponse {
         try await self.client.execute(
             operation: "ListServiceNetworkVpcAssociations", 
             path: "/servicenetworkvpcassociations", 
@@ -1915,7 +1915,7 @@ public struct VPCLattice: AWSService {
         nextToken: String? = nil,
         serviceNetworkIdentifier: String? = nil,
         vpcIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceNetworkVpcAssociationsResponse {
         let input = ListServiceNetworkVpcAssociationsRequest(
             maxResults: maxResults, 
@@ -1929,7 +1929,7 @@ public struct VPCLattice: AWSService {
     /// Lists the associations between a service network and a VPC endpoint.
     @Sendable
     @inlinable
-    public func listServiceNetworkVpcEndpointAssociations(_ input: ListServiceNetworkVpcEndpointAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceNetworkVpcEndpointAssociationsResponse {
+    public func listServiceNetworkVpcEndpointAssociations(_ input: ListServiceNetworkVpcEndpointAssociationsRequest, logger: Logger = .current) async throws -> ListServiceNetworkVpcEndpointAssociationsResponse {
         try await self.client.execute(
             operation: "ListServiceNetworkVpcEndpointAssociations", 
             path: "/servicenetworkvpcendpointassociations", 
@@ -1951,7 +1951,7 @@ public struct VPCLattice: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceNetworkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceNetworkVpcEndpointAssociationsResponse {
         let input = ListServiceNetworkVpcEndpointAssociationsRequest(
             maxResults: maxResults, 
@@ -1964,7 +1964,7 @@ public struct VPCLattice: AWSService {
     /// Lists the service networks owned by or shared with this account. The account ID in the ARN shows which account owns the service network.
     @Sendable
     @inlinable
-    public func listServiceNetworks(_ input: ListServiceNetworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceNetworksResponse {
+    public func listServiceNetworks(_ input: ListServiceNetworksRequest, logger: Logger = .current) async throws -> ListServiceNetworksResponse {
         try await self.client.execute(
             operation: "ListServiceNetworks", 
             path: "/servicenetworks", 
@@ -1984,7 +1984,7 @@ public struct VPCLattice: AWSService {
     public func listServiceNetworks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceNetworksResponse {
         let input = ListServiceNetworksRequest(
             maxResults: maxResults, 
@@ -1996,7 +1996,7 @@ public struct VPCLattice: AWSService {
     /// Lists the services owned by the caller account or shared with the caller account.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesResponse {
+    public func listServices(_ input: ListServicesRequest, logger: Logger = .current) async throws -> ListServicesResponse {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/services", 
@@ -2016,7 +2016,7 @@ public struct VPCLattice: AWSService {
     public func listServices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesResponse {
         let input = ListServicesRequest(
             maxResults: maxResults, 
@@ -2028,7 +2028,7 @@ public struct VPCLattice: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2046,7 +2046,7 @@ public struct VPCLattice: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2057,7 +2057,7 @@ public struct VPCLattice: AWSService {
     /// Lists your target groups. You can narrow your search by using the filters below in your request.
     @Sendable
     @inlinable
-    public func listTargetGroups(_ input: ListTargetGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetGroupsResponse {
+    public func listTargetGroups(_ input: ListTargetGroupsRequest, logger: Logger = .current) async throws -> ListTargetGroupsResponse {
         try await self.client.execute(
             operation: "ListTargetGroups", 
             path: "/targetgroups", 
@@ -2081,7 +2081,7 @@ public struct VPCLattice: AWSService {
         nextToken: String? = nil,
         targetGroupType: TargetGroupType? = nil,
         vpcIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetGroupsResponse {
         let input = ListTargetGroupsRequest(
             maxResults: maxResults, 
@@ -2095,7 +2095,7 @@ public struct VPCLattice: AWSService {
     /// Lists the targets for the target group. By default, all targets are included. You can use this API to check the health status of targets. You can also ﬁlter the results by target.
     @Sendable
     @inlinable
-    public func listTargets(_ input: ListTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetsResponse {
+    public func listTargets(_ input: ListTargetsRequest, logger: Logger = .current) async throws -> ListTargetsResponse {
         try await self.client.execute(
             operation: "ListTargets", 
             path: "/targetgroups/{targetGroupIdentifier}/listtargets", 
@@ -2119,7 +2119,7 @@ public struct VPCLattice: AWSService {
         nextToken: String? = nil,
         targetGroupIdentifier: String,
         targets: [Target]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetsResponse {
         let input = ListTargetsRequest(
             maxResults: maxResults, 
@@ -2133,7 +2133,7 @@ public struct VPCLattice: AWSService {
     /// Creates or updates the auth policy. The policy string in JSON must not contain newlines or blank lines. For more information, see Auth policies in the Amazon VPC Lattice User Guide.
     @Sendable
     @inlinable
-    public func putAuthPolicy(_ input: PutAuthPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAuthPolicyResponse {
+    public func putAuthPolicy(_ input: PutAuthPolicyRequest, logger: Logger = .current) async throws -> PutAuthPolicyResponse {
         try await self.client.execute(
             operation: "PutAuthPolicy", 
             path: "/authpolicy/{resourceIdentifier}", 
@@ -2153,7 +2153,7 @@ public struct VPCLattice: AWSService {
     public func putAuthPolicy(
         policy: String,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAuthPolicyResponse {
         let input = PutAuthPolicyRequest(
             policy: policy, 
@@ -2165,7 +2165,7 @@ public struct VPCLattice: AWSService {
     /// Attaches a resource-based permission policy to a service or service network. The policy must contain the same actions and condition statements as the Amazon Web Services Resource Access Manager permission for sharing services and service networks.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -2185,7 +2185,7 @@ public struct VPCLattice: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -2197,7 +2197,7 @@ public struct VPCLattice: AWSService {
     /// Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.
     @Sendable
     @inlinable
-    public func registerTargets(_ input: RegisterTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterTargetsResponse {
+    public func registerTargets(_ input: RegisterTargetsRequest, logger: Logger = .current) async throws -> RegisterTargetsResponse {
         try await self.client.execute(
             operation: "RegisterTargets", 
             path: "/targetgroups/{targetGroupIdentifier}/registertargets", 
@@ -2217,7 +2217,7 @@ public struct VPCLattice: AWSService {
     public func registerTargets(
         targetGroupIdentifier: String,
         targets: [Target],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterTargetsResponse {
         let input = RegisterTargetsRequest(
             targetGroupIdentifier: targetGroupIdentifier, 
@@ -2229,7 +2229,7 @@ public struct VPCLattice: AWSService {
     ///  Starts the domain verification process for a custom domain name.
     @Sendable
     @inlinable
-    public func startDomainVerification(_ input: StartDomainVerificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDomainVerificationResponse {
+    public func startDomainVerification(_ input: StartDomainVerificationRequest, logger: Logger = .current) async throws -> StartDomainVerificationResponse {
         try await self.client.execute(
             operation: "StartDomainVerification", 
             path: "/domainverifications", 
@@ -2251,7 +2251,7 @@ public struct VPCLattice: AWSService {
         clientToken: String? = StartDomainVerificationRequest.idempotencyToken(),
         domainName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDomainVerificationResponse {
         let input = StartDomainVerificationRequest(
             clientToken: clientToken, 
@@ -2264,7 +2264,7 @@ public struct VPCLattice: AWSService {
     /// Adds the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2284,7 +2284,7 @@ public struct VPCLattice: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2296,7 +2296,7 @@ public struct VPCLattice: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2316,7 +2316,7 @@ public struct VPCLattice: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2328,7 +2328,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified access log subscription.
     @Sendable
     @inlinable
-    public func updateAccessLogSubscription(_ input: UpdateAccessLogSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessLogSubscriptionResponse {
+    public func updateAccessLogSubscription(_ input: UpdateAccessLogSubscriptionRequest, logger: Logger = .current) async throws -> UpdateAccessLogSubscriptionResponse {
         try await self.client.execute(
             operation: "UpdateAccessLogSubscription", 
             path: "/accesslogsubscriptions/{accessLogSubscriptionIdentifier}", 
@@ -2348,7 +2348,7 @@ public struct VPCLattice: AWSService {
     public func updateAccessLogSubscription(
         accessLogSubscriptionIdentifier: String,
         destinationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessLogSubscriptionResponse {
         let input = UpdateAccessLogSubscriptionRequest(
             accessLogSubscriptionIdentifier: accessLogSubscriptionIdentifier, 
@@ -2360,7 +2360,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified listener for the specified service.
     @Sendable
     @inlinable
-    public func updateListener(_ input: UpdateListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateListenerResponse {
+    public func updateListener(_ input: UpdateListenerRequest, logger: Logger = .current) async throws -> UpdateListenerResponse {
         try await self.client.execute(
             operation: "UpdateListener", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}", 
@@ -2382,7 +2382,7 @@ public struct VPCLattice: AWSService {
         defaultAction: RuleAction,
         listenerIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateListenerResponse {
         let input = UpdateListenerRequest(
             defaultAction: defaultAction, 
@@ -2395,7 +2395,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified resource configuration.
     @Sendable
     @inlinable
-    public func updateResourceConfiguration(_ input: UpdateResourceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceConfigurationResponse {
+    public func updateResourceConfiguration(_ input: UpdateResourceConfigurationRequest, logger: Logger = .current) async throws -> UpdateResourceConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateResourceConfiguration", 
             path: "/resourceconfigurations/{resourceConfigurationIdentifier}", 
@@ -2419,7 +2419,7 @@ public struct VPCLattice: AWSService {
         portRanges: [String]? = nil,
         resourceConfigurationDefinition: ResourceConfigurationDefinition? = nil,
         resourceConfigurationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceConfigurationResponse {
         let input = UpdateResourceConfigurationRequest(
             allowAssociationToShareableServiceNetwork: allowAssociationToShareableServiceNetwork, 
@@ -2433,7 +2433,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified resource gateway.
     @Sendable
     @inlinable
-    public func updateResourceGateway(_ input: UpdateResourceGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceGatewayResponse {
+    public func updateResourceGateway(_ input: UpdateResourceGatewayRequest, logger: Logger = .current) async throws -> UpdateResourceGatewayResponse {
         try await self.client.execute(
             operation: "UpdateResourceGateway", 
             path: "/resourcegateways/{resourceGatewayIdentifier}", 
@@ -2453,7 +2453,7 @@ public struct VPCLattice: AWSService {
     public func updateResourceGateway(
         resourceGatewayIdentifier: String,
         securityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceGatewayResponse {
         let input = UpdateResourceGatewayRequest(
             resourceGatewayIdentifier: resourceGatewayIdentifier, 
@@ -2465,7 +2465,7 @@ public struct VPCLattice: AWSService {
     /// Updates a specified rule for the listener. You can't modify a default listener rule. To modify a default listener rule, use UpdateListener.
     @Sendable
     @inlinable
-    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleResponse {
+    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = .current) async throws -> UpdateRuleResponse {
         try await self.client.execute(
             operation: "UpdateRule", 
             path: "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}", 
@@ -2493,7 +2493,7 @@ public struct VPCLattice: AWSService {
         priority: Int? = nil,
         ruleIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleResponse {
         let input = UpdateRuleRequest(
             action: action, 
@@ -2509,7 +2509,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified service.
     @Sendable
     @inlinable
-    public func updateService(_ input: UpdateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceResponse {
+    public func updateService(_ input: UpdateServiceRequest, logger: Logger = .current) async throws -> UpdateServiceResponse {
         try await self.client.execute(
             operation: "UpdateService", 
             path: "/services/{serviceIdentifier}", 
@@ -2533,7 +2533,7 @@ public struct VPCLattice: AWSService {
         certificateArn: String? = nil,
         idleTimeoutSeconds: Int? = nil,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceResponse {
         let input = UpdateServiceRequest(
             authType: authType, 
@@ -2547,7 +2547,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified service network.
     @Sendable
     @inlinable
-    public func updateServiceNetwork(_ input: UpdateServiceNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceNetworkResponse {
+    public func updateServiceNetwork(_ input: UpdateServiceNetworkRequest, logger: Logger = .current) async throws -> UpdateServiceNetworkResponse {
         try await self.client.execute(
             operation: "UpdateServiceNetwork", 
             path: "/servicenetworks/{serviceNetworkIdentifier}", 
@@ -2567,7 +2567,7 @@ public struct VPCLattice: AWSService {
     public func updateServiceNetwork(
         authType: AuthType,
         serviceNetworkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceNetworkResponse {
         let input = UpdateServiceNetworkRequest(
             authType: authType, 
@@ -2579,7 +2579,7 @@ public struct VPCLattice: AWSService {
     /// Updates the service network and VPC association. If you add a security group to the service network and VPC association, the association must continue to have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and then recreate it without security groups.
     @Sendable
     @inlinable
-    public func updateServiceNetworkVpcAssociation(_ input: UpdateServiceNetworkVpcAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceNetworkVpcAssociationResponse {
+    public func updateServiceNetworkVpcAssociation(_ input: UpdateServiceNetworkVpcAssociationRequest, logger: Logger = .current) async throws -> UpdateServiceNetworkVpcAssociationResponse {
         try await self.client.execute(
             operation: "UpdateServiceNetworkVpcAssociation", 
             path: "/servicenetworkvpcassociations/{serviceNetworkVpcAssociationIdentifier}", 
@@ -2603,7 +2603,7 @@ public struct VPCLattice: AWSService {
         privateDnsEnabled: Bool? = nil,
         securityGroupIds: [String]? = nil,
         serviceNetworkVpcAssociationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceNetworkVpcAssociationResponse {
         let input = UpdateServiceNetworkVpcAssociationRequest(
             dnsOptions: dnsOptions, 
@@ -2617,7 +2617,7 @@ public struct VPCLattice: AWSService {
     /// Updates the specified target group.
     @Sendable
     @inlinable
-    public func updateTargetGroup(_ input: UpdateTargetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTargetGroupResponse {
+    public func updateTargetGroup(_ input: UpdateTargetGroupRequest, logger: Logger = .current) async throws -> UpdateTargetGroupResponse {
         try await self.client.execute(
             operation: "UpdateTargetGroup", 
             path: "/targetgroups/{targetGroupIdentifier}", 
@@ -2637,7 +2637,7 @@ public struct VPCLattice: AWSService {
     public func updateTargetGroup(
         healthCheck: HealthCheckConfig,
         targetGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTargetGroupResponse {
         let input = UpdateTargetGroupRequest(
             healthCheck: healthCheck, 
@@ -2668,7 +2668,7 @@ extension VPCLattice {
     @inlinable
     public func listAccessLogSubscriptionsPaginator(
         _ input: ListAccessLogSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessLogSubscriptionsRequest, ListAccessLogSubscriptionsResponse> {
         return .init(
             input: input,
@@ -2688,7 +2688,7 @@ extension VPCLattice {
     public func listAccessLogSubscriptionsPaginator(
         maxResults: Int? = nil,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessLogSubscriptionsRequest, ListAccessLogSubscriptionsResponse> {
         let input = ListAccessLogSubscriptionsRequest(
             maxResults: maxResults, 
@@ -2705,7 +2705,7 @@ extension VPCLattice {
     @inlinable
     public func listDomainVerificationsPaginator(
         _ input: ListDomainVerificationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainVerificationsRequest, ListDomainVerificationsResponse> {
         return .init(
             input: input,
@@ -2723,7 +2723,7 @@ extension VPCLattice {
     @inlinable
     public func listDomainVerificationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainVerificationsRequest, ListDomainVerificationsResponse> {
         let input = ListDomainVerificationsRequest(
             maxResults: maxResults
@@ -2739,7 +2739,7 @@ extension VPCLattice {
     @inlinable
     public func listListenersPaginator(
         _ input: ListListenersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListListenersRequest, ListListenersResponse> {
         return .init(
             input: input,
@@ -2759,7 +2759,7 @@ extension VPCLattice {
     public func listListenersPaginator(
         maxResults: Int? = nil,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListListenersRequest, ListListenersResponse> {
         let input = ListListenersRequest(
             maxResults: maxResults, 
@@ -2776,7 +2776,7 @@ extension VPCLattice {
     @inlinable
     public func listResourceConfigurationsPaginator(
         _ input: ListResourceConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceConfigurationsRequest, ListResourceConfigurationsResponse> {
         return .init(
             input: input,
@@ -2800,7 +2800,7 @@ extension VPCLattice {
         maxResults: Int? = nil,
         resourceConfigurationGroupIdentifier: String? = nil,
         resourceGatewayIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceConfigurationsRequest, ListResourceConfigurationsResponse> {
         let input = ListResourceConfigurationsRequest(
             domainVerificationIdentifier: domainVerificationIdentifier, 
@@ -2819,7 +2819,7 @@ extension VPCLattice {
     @inlinable
     public func listResourceEndpointAssociationsPaginator(
         _ input: ListResourceEndpointAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceEndpointAssociationsRequest, ListResourceEndpointAssociationsResponse> {
         return .init(
             input: input,
@@ -2845,7 +2845,7 @@ extension VPCLattice {
         resourceEndpointAssociationIdentifier: String? = nil,
         vpcEndpointId: String? = nil,
         vpcEndpointOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceEndpointAssociationsRequest, ListResourceEndpointAssociationsResponse> {
         let input = ListResourceEndpointAssociationsRequest(
             maxResults: maxResults, 
@@ -2865,7 +2865,7 @@ extension VPCLattice {
     @inlinable
     public func listResourceGatewaysPaginator(
         _ input: ListResourceGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceGatewaysRequest, ListResourceGatewaysResponse> {
         return .init(
             input: input,
@@ -2883,7 +2883,7 @@ extension VPCLattice {
     @inlinable
     public func listResourceGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceGatewaysRequest, ListResourceGatewaysResponse> {
         let input = ListResourceGatewaysRequest(
             maxResults: maxResults
@@ -2899,7 +2899,7 @@ extension VPCLattice {
     @inlinable
     public func listRulesPaginator(
         _ input: ListRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         return .init(
             input: input,
@@ -2921,7 +2921,7 @@ extension VPCLattice {
         listenerIdentifier: String,
         maxResults: Int? = nil,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         let input = ListRulesRequest(
             listenerIdentifier: listenerIdentifier, 
@@ -2939,7 +2939,7 @@ extension VPCLattice {
     @inlinable
     public func listServiceNetworkResourceAssociationsPaginator(
         _ input: ListServiceNetworkResourceAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkResourceAssociationsRequest, ListServiceNetworkResourceAssociationsResponse> {
         return .init(
             input: input,
@@ -2963,7 +2963,7 @@ extension VPCLattice {
         maxResults: Int? = nil,
         resourceConfigurationIdentifier: String? = nil,
         serviceNetworkIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkResourceAssociationsRequest, ListServiceNetworkResourceAssociationsResponse> {
         let input = ListServiceNetworkResourceAssociationsRequest(
             includeChildren: includeChildren, 
@@ -2982,7 +2982,7 @@ extension VPCLattice {
     @inlinable
     public func listServiceNetworkServiceAssociationsPaginator(
         _ input: ListServiceNetworkServiceAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkServiceAssociationsRequest, ListServiceNetworkServiceAssociationsResponse> {
         return .init(
             input: input,
@@ -3004,7 +3004,7 @@ extension VPCLattice {
         maxResults: Int? = nil,
         serviceIdentifier: String? = nil,
         serviceNetworkIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkServiceAssociationsRequest, ListServiceNetworkServiceAssociationsResponse> {
         let input = ListServiceNetworkServiceAssociationsRequest(
             maxResults: maxResults, 
@@ -3022,7 +3022,7 @@ extension VPCLattice {
     @inlinable
     public func listServiceNetworkVpcAssociationsPaginator(
         _ input: ListServiceNetworkVpcAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkVpcAssociationsRequest, ListServiceNetworkVpcAssociationsResponse> {
         return .init(
             input: input,
@@ -3044,7 +3044,7 @@ extension VPCLattice {
         maxResults: Int? = nil,
         serviceNetworkIdentifier: String? = nil,
         vpcIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkVpcAssociationsRequest, ListServiceNetworkVpcAssociationsResponse> {
         let input = ListServiceNetworkVpcAssociationsRequest(
             maxResults: maxResults, 
@@ -3062,7 +3062,7 @@ extension VPCLattice {
     @inlinable
     public func listServiceNetworkVpcEndpointAssociationsPaginator(
         _ input: ListServiceNetworkVpcEndpointAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkVpcEndpointAssociationsRequest, ListServiceNetworkVpcEndpointAssociationsResponse> {
         return .init(
             input: input,
@@ -3082,7 +3082,7 @@ extension VPCLattice {
     public func listServiceNetworkVpcEndpointAssociationsPaginator(
         maxResults: Int? = nil,
         serviceNetworkIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceNetworkVpcEndpointAssociationsRequest, ListServiceNetworkVpcEndpointAssociationsResponse> {
         let input = ListServiceNetworkVpcEndpointAssociationsRequest(
             maxResults: maxResults, 
@@ -3099,7 +3099,7 @@ extension VPCLattice {
     @inlinable
     public func listServiceNetworksPaginator(
         _ input: ListServiceNetworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceNetworksRequest, ListServiceNetworksResponse> {
         return .init(
             input: input,
@@ -3117,7 +3117,7 @@ extension VPCLattice {
     @inlinable
     public func listServiceNetworksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceNetworksRequest, ListServiceNetworksResponse> {
         let input = ListServiceNetworksRequest(
             maxResults: maxResults
@@ -3133,7 +3133,7 @@ extension VPCLattice {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         return .init(
             input: input,
@@ -3151,7 +3151,7 @@ extension VPCLattice {
     @inlinable
     public func listServicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         let input = ListServicesRequest(
             maxResults: maxResults
@@ -3167,7 +3167,7 @@ extension VPCLattice {
     @inlinable
     public func listTargetGroupsPaginator(
         _ input: ListTargetGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetGroupsRequest, ListTargetGroupsResponse> {
         return .init(
             input: input,
@@ -3189,7 +3189,7 @@ extension VPCLattice {
         maxResults: Int? = nil,
         targetGroupType: TargetGroupType? = nil,
         vpcIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetGroupsRequest, ListTargetGroupsResponse> {
         let input = ListTargetGroupsRequest(
             maxResults: maxResults, 
@@ -3207,7 +3207,7 @@ extension VPCLattice {
     @inlinable
     public func listTargetsPaginator(
         _ input: ListTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetsRequest, ListTargetsResponse> {
         return .init(
             input: input,
@@ -3229,7 +3229,7 @@ extension VPCLattice {
         maxResults: Int? = nil,
         targetGroupIdentifier: String,
         targets: [Target]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetsRequest, ListTargetsResponse> {
         let input = ListTargetsRequest(
             maxResults: maxResults, 

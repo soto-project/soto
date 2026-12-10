@@ -119,7 +119,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Describes the status of the StartReportCreation operation.  You can call this operation only from the organization's  management account and from the us-east-1 Region.
     @Sendable
     @inlinable
-    public func describeReportCreation(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReportCreationOutput {
+    public func describeReportCreation(logger: Logger = .current) async throws -> DescribeReportCreationOutput {
         try await self.client.execute(
             operation: "DescribeReportCreation", 
             path: "/DescribeReportCreation", 
@@ -132,7 +132,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Returns a table that shows counts of resources that are noncompliant with their tag policies. For more information on tag policies, see Tag Policies in the Organizations User Guide.  You can call this operation only from the organization's  management account and from the us-east-1 Region. This operation supports pagination, where the response can be sent in  multiple pages. You should check the PaginationToken response parameter to determine if there are additional results available to return. Repeat the query, passing the PaginationToken response parameter value as an input to the next request until you recieve a null value. A null value for PaginationToken indicates that there are no more results waiting to be returned.
     @Sendable
     @inlinable
-    public func getComplianceSummary(_ input: GetComplianceSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceSummaryOutput {
+    public func getComplianceSummary(_ input: GetComplianceSummaryInput, logger: Logger = .current) async throws -> GetComplianceSummaryOutput {
         try await self.client.execute(
             operation: "GetComplianceSummary", 
             path: "/GetComplianceSummary", 
@@ -162,7 +162,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
         resourceTypeFilters: [String]? = nil,
         tagKeyFilters: [String]? = nil,
         targetIdFilters: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComplianceSummaryOutput {
         let input = GetComplianceSummaryInput(
             groupBy: groupBy, 
@@ -179,7 +179,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Returns all the tagged or previously tagged resources that are located in the specified Amazon Web Services Region for the account.  Depending on what information you want returned, you can also specify the following:    Filters that specify what tags and resource types you want returned. The response includes all tags that are associated with the requested resources.   Information about compliance with the account's effective tag policy. For more information on tag policies, see Tag Policies in the Organizations User Guide.    This operation supports pagination, where the response can be sent in  multiple pages. You should check the PaginationToken response parameter to determine if there are additional results available to return. Repeat the query, passing the PaginationToken response parameter value as an input to the next request until you recieve a null value. A null value for PaginationToken indicates that there are no more results waiting to be returned.   GetResources does not return untagged resources.  To find untagged resources in your account, use Amazon Web Services Resource Explorer with a query that uses tag:none. For more information, see  Search query syntax reference for Resource Explorer.
     @Sendable
     @inlinable
-    public func getResources(_ input: GetResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesOutput {
+    public func getResources(_ input: GetResourcesInput, logger: Logger = .current) async throws -> GetResourcesOutput {
         try await self.client.execute(
             operation: "GetResources", 
             path: "/GetResources", 
@@ -211,7 +211,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
         resourceTypeFilters: [String]? = nil,
         tagFilters: [TagFilter]? = nil,
         tagsPerPage: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcesOutput {
         let input = GetResourcesInput(
             excludeCompliantResources: excludeCompliantResources, 
@@ -229,7 +229,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Returns all tag keys currently in use in the specified Amazon Web Services Region for the calling account. This operation supports pagination, where the response can be sent in  multiple pages. You should check the PaginationToken response parameter to determine if there are additional results available to return. Repeat the query, passing the PaginationToken response parameter value as an input to the next request until you recieve a null value. A null value for PaginationToken indicates that there are no more results waiting to be returned.
     @Sendable
     @inlinable
-    public func getTagKeys(_ input: GetTagKeysInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTagKeysOutput {
+    public func getTagKeys(_ input: GetTagKeysInput, logger: Logger = .current) async throws -> GetTagKeysOutput {
         try await self.client.execute(
             operation: "GetTagKeys", 
             path: "/GetTagKeys", 
@@ -247,7 +247,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     @inlinable
     public func getTagKeys(
         paginationToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTagKeysOutput {
         let input = GetTagKeysInput(
             paginationToken: paginationToken
@@ -258,7 +258,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Returns all tag values for the specified key that are used in the specified Amazon Web Services Region for the calling account. This operation supports pagination, where the response can be sent in  multiple pages. You should check the PaginationToken response parameter to determine if there are additional results available to return. Repeat the query, passing the PaginationToken response parameter value as an input to the next request until you recieve a null value. A null value for PaginationToken indicates that there are no more results waiting to be returned.
     @Sendable
     @inlinable
-    public func getTagValues(_ input: GetTagValuesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTagValuesOutput {
+    public func getTagValues(_ input: GetTagValuesInput, logger: Logger = .current) async throws -> GetTagValuesOutput {
         try await self.client.execute(
             operation: "GetTagValues", 
             path: "/GetTagValues", 
@@ -278,7 +278,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     public func getTagValues(
         key: String,
         paginationToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTagValuesOutput {
         let input = GetTagValuesInput(
             key: key, 
@@ -290,7 +290,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Lists the required tags for supported resource types in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listRequiredTags(_ input: ListRequiredTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRequiredTagsOutput {
+    public func listRequiredTags(_ input: ListRequiredTagsInput, logger: Logger = .current) async throws -> ListRequiredTagsOutput {
         try await self.client.execute(
             operation: "ListRequiredTags", 
             path: "/ListRequiredTags", 
@@ -310,7 +310,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     public func listRequiredTags(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRequiredTagsOutput {
         let input = ListRequiredTagsInput(
             maxResults: maxResults, 
@@ -322,7 +322,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Generates a report that lists all tagged resources in the accounts across your organization and tells whether each resource is compliant with the effective tag policy. Compliance data is refreshed daily. The report is generated asynchronously. The generated report is saved to the following location:  s3://amzn-s3-demo-bucket/AwsTagPolicies/o-exampleorgid/YYYY-MM-ddTHH:mm:ssZ/report.csv  For more information about evaluating resource compliance with tag policies, including the required permissions, review Permissions for evaluating organization-wide compliance in the Tagging Amazon Web Services Resources and Tag Editor user guide.  You can call this operation only from the organization's  management account and from the us-east-1 Region. If the account associated with the identity used to call StartReportCreation is different from the account that owns the Amazon S3 bucket, there must be a bucket policy attached to the bucket to provide access. For more information, review Amazon S3 bucket policy for report storage in the Tagging Amazon Web Services Resources and Tag Editor user guide.
     @Sendable
     @inlinable
-    public func startReportCreation(_ input: StartReportCreationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReportCreationOutput {
+    public func startReportCreation(_ input: StartReportCreationInput, logger: Logger = .current) async throws -> StartReportCreationOutput {
         try await self.client.execute(
             operation: "StartReportCreation", 
             path: "/StartReportCreation", 
@@ -340,7 +340,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     @inlinable
     public func startReportCreation(
         s3Bucket: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReportCreationOutput {
         let input = StartReportCreationInput(
             s3Bucket: s3Bucket
@@ -351,7 +351,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Applies one or more tags to the specified resources. Note the following:   Not all resources can have tags. For a list of services with resources that support tagging using this operation, see Services that support the Resource Groups Tagging API. If the resource doesn't yet support this operation, the resource's service might support tagging using its own API operations. For more information, refer to the documentation for that service.   Each resource can have up to 50 tags. For other limits, see Tag Naming and Usage Conventions in the Amazon Web Services General Reference.    You can only tag resources that are located in the specified Amazon Web Services Region for the Amazon Web Services account.   To add tags to a resource, you need the necessary permissions for the service that the resource belongs to as well as permissions for adding tags. For more information, see the documentation for each service.   When you use the Amazon Web Services Resource Groups Tagging API to update tags for Amazon Web Services CloudFormation stack sets, Amazon Web Services calls the Amazon Web Services CloudFormation UpdateStack operation. This operation may initiate additional resource property updates in addition to the desired tag updates. To avoid unexpected resource updates, Amazon Web Services recommends that you only apply or update tags to your CloudFormation stack sets using Amazon Web Services CloudFormation.     Do not store personally identifiable information (PII) or other confidential or sensitive information in tags. We use tags to provide you with billing and administration services. Tags are not intended to be used for private or sensitive data.   Minimum permissions  In addition to the tag:TagResources permission required by this operation, you must also have the tagging permission defined by the service that created the resource. For example, to tag an Amazon EC2 instance using the TagResources operation, you must have both of the following permissions:    tag:TagResources     ec2:CreateTags     In addition, some services might have specific requirements for tagging some types of resources. For example, to tag an Amazon S3 bucket, you must also have the s3:GetBucketTagging permission. If the expected minimum permissions don't work, check the documentation for that service's tagging APIs for more information.
     @Sendable
     @inlinable
-    public func tagResources(_ input: TagResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourcesOutput {
+    public func tagResources(_ input: TagResourcesInput, logger: Logger = .current) async throws -> TagResourcesOutput {
         try await self.client.execute(
             operation: "TagResources", 
             path: "/TagResources", 
@@ -371,7 +371,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     public func tagResources(
         resourceARNList: [String],
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourcesOutput {
         let input = TagResourcesInput(
             resourceARNList: resourceARNList, 
@@ -383,7 +383,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     /// Removes the specified tags from the specified resources. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from a resource that were already removed. Note the following:   To remove tags from a resource, you need the necessary permissions for the service that the resource belongs to as well as permissions for removing tags. For more information, see the documentation for the service whose resource you want to untag.   You can only tag resources that are located in the specified Amazon Web Services Region for the calling Amazon Web Services account.    Minimum permissions  In addition to the tag:UntagResources permission required by this operation, you must also have the remove tags permission defined by the service that created the resource. For example, to remove the tags from an Amazon EC2 instance using the UntagResources operation, you must have both of the following permissions:    tag:UntagResources     ec2:DeleteTags     In addition, some services might have specific requirements for untagging some types of resources. For example, to untag Amazon Web Services Glue Connection, you must also have the glue:GetConnection permission. If the expected minimum permissions don't work, check the documentation for that service's tagging APIs for more information.
     @Sendable
     @inlinable
-    public func untagResources(_ input: UntagResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourcesOutput {
+    public func untagResources(_ input: UntagResourcesInput, logger: Logger = .current) async throws -> UntagResourcesOutput {
         try await self.client.execute(
             operation: "UntagResources", 
             path: "/UntagResources", 
@@ -403,7 +403,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
     public func untagResources(
         resourceARNList: [String],
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourcesOutput {
         let input = UntagResourcesInput(
             resourceARNList: resourceARNList, 
@@ -434,7 +434,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func getComplianceSummaryPaginator(
         _ input: GetComplianceSummaryInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetComplianceSummaryInput, GetComplianceSummaryOutput> {
         return .init(
             input: input,
@@ -462,7 +462,7 @@ extension ResourceGroupsTaggingAPI {
         resourceTypeFilters: [String]? = nil,
         tagKeyFilters: [String]? = nil,
         targetIdFilters: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetComplianceSummaryInput, GetComplianceSummaryOutput> {
         let input = GetComplianceSummaryInput(
             groupBy: groupBy, 
@@ -483,7 +483,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func getResourcesPaginator(
         _ input: GetResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcesInput, GetResourcesOutput> {
         return .init(
             input: input,
@@ -513,7 +513,7 @@ extension ResourceGroupsTaggingAPI {
         resourceTypeFilters: [String]? = nil,
         tagFilters: [TagFilter]? = nil,
         tagsPerPage: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcesInput, GetResourcesOutput> {
         let input = GetResourcesInput(
             excludeCompliantResources: excludeCompliantResources, 
@@ -535,7 +535,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func getTagKeysPaginator(
         _ input: GetTagKeysInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTagKeysInput, GetTagKeysOutput> {
         return .init(
             input: input,
@@ -551,7 +551,7 @@ extension ResourceGroupsTaggingAPI {
     ///   - logger: Logger used for logging
     @inlinable
     public func getTagKeysPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTagKeysInput, GetTagKeysOutput> {
         let input = GetTagKeysInput(
         )
@@ -566,7 +566,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func getTagValuesPaginator(
         _ input: GetTagValuesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTagValuesInput, GetTagValuesOutput> {
         return .init(
             input: input,
@@ -584,7 +584,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func getTagValuesPaginator(
         key: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTagValuesInput, GetTagValuesOutput> {
         let input = GetTagValuesInput(
             key: key
@@ -600,7 +600,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func listRequiredTagsPaginator(
         _ input: ListRequiredTagsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequiredTagsInput, ListRequiredTagsOutput> {
         return .init(
             input: input,
@@ -618,7 +618,7 @@ extension ResourceGroupsTaggingAPI {
     @inlinable
     public func listRequiredTagsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequiredTagsInput, ListRequiredTagsOutput> {
         let input = ListRequiredTagsInput(
             maxResults: maxResults

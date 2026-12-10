@@ -133,7 +133,7 @@ public struct Greengrass: AWSService {
     /// Associates a role with a group. Your Greengrass core will use the role to access AWS cloud services. The role's permissions should allow Greengrass core Lambda functions to perform actions against the cloud.
     @Sendable
     @inlinable
-    public func associateRoleToGroup(_ input: AssociateRoleToGroupRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> AssociateRoleToGroupResponse {
+    public func associateRoleToGroup(_ input: AssociateRoleToGroupRequest, logger: Logging.Logger = .current) async throws -> AssociateRoleToGroupResponse {
         try await self.client.execute(
             operation: "AssociateRoleToGroup", 
             path: "/greengrass/groups/{GroupId}/role", 
@@ -153,7 +153,7 @@ public struct Greengrass: AWSService {
     public func associateRoleToGroup(
         groupId: String,
         roleArn: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> AssociateRoleToGroupResponse {
         let input = AssociateRoleToGroupRequest(
             groupId: groupId, 
@@ -165,7 +165,7 @@ public struct Greengrass: AWSService {
     /// Associates a role with your account. AWS IoT Greengrass will use the role to access your Lambda functions and AWS IoT resources. This is necessary for deployments to succeed. The role must have at least minimum permissions in the policy ''AWSGreengrassResourceAccessRolePolicy''.
     @Sendable
     @inlinable
-    public func associateServiceRoleToAccount(_ input: AssociateServiceRoleToAccountRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> AssociateServiceRoleToAccountResponse {
+    public func associateServiceRoleToAccount(_ input: AssociateServiceRoleToAccountRequest, logger: Logging.Logger = .current) async throws -> AssociateServiceRoleToAccountResponse {
         try await self.client.execute(
             operation: "AssociateServiceRoleToAccount", 
             path: "/greengrass/servicerole", 
@@ -183,7 +183,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func associateServiceRoleToAccount(
         roleArn: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> AssociateServiceRoleToAccountResponse {
         let input = AssociateServiceRoleToAccountRequest(
             roleArn: roleArn
@@ -194,7 +194,7 @@ public struct Greengrass: AWSService {
     /// Creates a connector definition. You may provide the initial version of the connector definition now or use ''CreateConnectorDefinitionVersion'' at a later time.
     @Sendable
     @inlinable
-    public func createConnectorDefinition(_ input: CreateConnectorDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorDefinitionResponse {
+    public func createConnectorDefinition(_ input: CreateConnectorDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateConnectorDefinitionResponse {
         try await self.client.execute(
             operation: "CreateConnectorDefinition", 
             path: "/greengrass/definition/connectors", 
@@ -218,7 +218,7 @@ public struct Greengrass: AWSService {
         initialVersion: ConnectorDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateConnectorDefinitionResponse {
         let input = CreateConnectorDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -232,7 +232,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a connector definition which has already been defined.
     @Sendable
     @inlinable
-    public func createConnectorDefinitionVersion(_ input: CreateConnectorDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorDefinitionVersionResponse {
+    public func createConnectorDefinitionVersion(_ input: CreateConnectorDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateConnectorDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateConnectorDefinitionVersion", 
             path: "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions", 
@@ -254,7 +254,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         connectorDefinitionId: String,
         connectors: [Connector]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateConnectorDefinitionVersionResponse {
         let input = CreateConnectorDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -267,7 +267,7 @@ public struct Greengrass: AWSService {
     /// Creates a core definition. You may provide the initial version of the core definition now or use ''CreateCoreDefinitionVersion'' at a later time. Greengrass groups must each contain exactly one Greengrass core.
     @Sendable
     @inlinable
-    public func createCoreDefinition(_ input: CreateCoreDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateCoreDefinitionResponse {
+    public func createCoreDefinition(_ input: CreateCoreDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateCoreDefinitionResponse {
         try await self.client.execute(
             operation: "CreateCoreDefinition", 
             path: "/greengrass/definition/cores", 
@@ -291,7 +291,7 @@ public struct Greengrass: AWSService {
         initialVersion: CoreDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateCoreDefinitionResponse {
         let input = CreateCoreDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -305,7 +305,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a core definition that has already been defined. Greengrass groups must each contain exactly one Greengrass core.
     @Sendable
     @inlinable
-    public func createCoreDefinitionVersion(_ input: CreateCoreDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateCoreDefinitionVersionResponse {
+    public func createCoreDefinitionVersion(_ input: CreateCoreDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateCoreDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateCoreDefinitionVersion", 
             path: "/greengrass/definition/cores/{CoreDefinitionId}/versions", 
@@ -327,7 +327,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         coreDefinitionId: String,
         cores: [Core]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateCoreDefinitionVersionResponse {
         let input = CreateCoreDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -340,7 +340,7 @@ public struct Greengrass: AWSService {
     /// Creates a deployment. ''CreateDeployment'' requests are idempotent with respect to the ''X-Amzn-Client-Token'' token and the request parameters.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentResponse {
+    public func createDeployment(_ input: CreateDeploymentRequest, logger: Logging.Logger = .current) async throws -> CreateDeploymentResponse {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/greengrass/groups/{GroupId}/deployments", 
@@ -366,7 +366,7 @@ public struct Greengrass: AWSService {
         deploymentType: DeploymentType? = nil,
         groupId: String,
         groupVersionId: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateDeploymentResponse {
         let input = CreateDeploymentRequest(
             amznClientToken: amznClientToken, 
@@ -381,7 +381,7 @@ public struct Greengrass: AWSService {
     /// Creates a device definition. You may provide the initial version of the device definition now or use ''CreateDeviceDefinitionVersion'' at a later time.
     @Sendable
     @inlinable
-    public func createDeviceDefinition(_ input: CreateDeviceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateDeviceDefinitionResponse {
+    public func createDeviceDefinition(_ input: CreateDeviceDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateDeviceDefinitionResponse {
         try await self.client.execute(
             operation: "CreateDeviceDefinition", 
             path: "/greengrass/definition/devices", 
@@ -405,7 +405,7 @@ public struct Greengrass: AWSService {
         initialVersion: DeviceDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateDeviceDefinitionResponse {
         let input = CreateDeviceDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -419,7 +419,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a device definition that has already been defined.
     @Sendable
     @inlinable
-    public func createDeviceDefinitionVersion(_ input: CreateDeviceDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateDeviceDefinitionVersionResponse {
+    public func createDeviceDefinitionVersion(_ input: CreateDeviceDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateDeviceDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateDeviceDefinitionVersion", 
             path: "/greengrass/definition/devices/{DeviceDefinitionId}/versions", 
@@ -441,7 +441,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         deviceDefinitionId: String,
         devices: [Device]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateDeviceDefinitionVersionResponse {
         let input = CreateDeviceDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -454,7 +454,7 @@ public struct Greengrass: AWSService {
     /// Creates a Lambda function definition which contains a list of Lambda functions and their configurations to be used in a group. You can create an initial version of the definition by providing a list of Lambda functions and their configurations now, or use ''CreateFunctionDefinitionVersion'' later.
     @Sendable
     @inlinable
-    public func createFunctionDefinition(_ input: CreateFunctionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateFunctionDefinitionResponse {
+    public func createFunctionDefinition(_ input: CreateFunctionDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateFunctionDefinitionResponse {
         try await self.client.execute(
             operation: "CreateFunctionDefinition", 
             path: "/greengrass/definition/functions", 
@@ -478,7 +478,7 @@ public struct Greengrass: AWSService {
         initialVersion: FunctionDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateFunctionDefinitionResponse {
         let input = CreateFunctionDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -492,7 +492,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a Lambda function definition that has already been defined.
     @Sendable
     @inlinable
-    public func createFunctionDefinitionVersion(_ input: CreateFunctionDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateFunctionDefinitionVersionResponse {
+    public func createFunctionDefinitionVersion(_ input: CreateFunctionDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateFunctionDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateFunctionDefinitionVersion", 
             path: "/greengrass/definition/functions/{FunctionDefinitionId}/versions", 
@@ -516,7 +516,7 @@ public struct Greengrass: AWSService {
         defaultConfig: FunctionDefaultConfig? = nil,
         functionDefinitionId: String,
         functions: [Function]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateFunctionDefinitionVersionResponse {
         let input = CreateFunctionDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -530,7 +530,7 @@ public struct Greengrass: AWSService {
     /// Creates a group. You may provide the initial version of the group or use ''CreateGroupVersion'' at a later time. Tip: You can use the ''gg_group_setup'' package (https://github.com/awslabs/aws-greengrass-group-setup) as a library or command-line application to create and deploy Greengrass groups.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResponse {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logging.Logger = .current) async throws -> CreateGroupResponse {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/greengrass/groups", 
@@ -554,7 +554,7 @@ public struct Greengrass: AWSService {
         initialVersion: GroupVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateGroupResponse {
         let input = CreateGroupRequest(
             amznClientToken: amznClientToken, 
@@ -568,7 +568,7 @@ public struct Greengrass: AWSService {
     /// Creates a CA for the group. If a CA already exists, it will rotate the existing CA.
     @Sendable
     @inlinable
-    public func createGroupCertificateAuthority(_ input: CreateGroupCertificateAuthorityRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateGroupCertificateAuthorityResponse {
+    public func createGroupCertificateAuthority(_ input: CreateGroupCertificateAuthorityRequest, logger: Logging.Logger = .current) async throws -> CreateGroupCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "CreateGroupCertificateAuthority", 
             path: "/greengrass/groups/{GroupId}/certificateauthorities", 
@@ -588,7 +588,7 @@ public struct Greengrass: AWSService {
     public func createGroupCertificateAuthority(
         amznClientToken: String? = nil,
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateGroupCertificateAuthorityResponse {
         let input = CreateGroupCertificateAuthorityRequest(
             amznClientToken: amznClientToken, 
@@ -600,7 +600,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a group which has already been defined.
     @Sendable
     @inlinable
-    public func createGroupVersion(_ input: CreateGroupVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateGroupVersionResponse {
+    public func createGroupVersion(_ input: CreateGroupVersionRequest, logger: Logging.Logger = .current) async throws -> CreateGroupVersionResponse {
         try await self.client.execute(
             operation: "CreateGroupVersion", 
             path: "/greengrass/groups/{GroupId}/versions", 
@@ -634,7 +634,7 @@ public struct Greengrass: AWSService {
         loggerDefinitionVersionArn: String? = nil,
         resourceDefinitionVersionArn: String? = nil,
         subscriptionDefinitionVersionArn: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateGroupVersionResponse {
         let input = CreateGroupVersionRequest(
             amznClientToken: amznClientToken, 
@@ -653,7 +653,7 @@ public struct Greengrass: AWSService {
     /// Creates a logger definition. You may provide the initial version of the logger definition now or use ''CreateLoggerDefinitionVersion'' at a later time.
     @Sendable
     @inlinable
-    public func createLoggerDefinition(_ input: CreateLoggerDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateLoggerDefinitionResponse {
+    public func createLoggerDefinition(_ input: CreateLoggerDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateLoggerDefinitionResponse {
         try await self.client.execute(
             operation: "CreateLoggerDefinition", 
             path: "/greengrass/definition/loggers", 
@@ -677,7 +677,7 @@ public struct Greengrass: AWSService {
         initialVersion: LoggerDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateLoggerDefinitionResponse {
         let input = CreateLoggerDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -691,7 +691,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a logger definition that has already been defined.
     @Sendable
     @inlinable
-    public func createLoggerDefinitionVersion(_ input: CreateLoggerDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateLoggerDefinitionVersionResponse {
+    public func createLoggerDefinitionVersion(_ input: CreateLoggerDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateLoggerDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateLoggerDefinitionVersion", 
             path: "/greengrass/definition/loggers/{LoggerDefinitionId}/versions", 
@@ -713,7 +713,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         loggerDefinitionId: String,
         loggers: [Logger]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateLoggerDefinitionVersionResponse {
         let input = CreateLoggerDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -726,7 +726,7 @@ public struct Greengrass: AWSService {
     /// Creates a resource definition which contains a list of resources to be used in a group. You can create an initial version of the definition by providing a list of resources now, or use ''CreateResourceDefinitionVersion'' later.
     @Sendable
     @inlinable
-    public func createResourceDefinition(_ input: CreateResourceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateResourceDefinitionResponse {
+    public func createResourceDefinition(_ input: CreateResourceDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateResourceDefinitionResponse {
         try await self.client.execute(
             operation: "CreateResourceDefinition", 
             path: "/greengrass/definition/resources", 
@@ -750,7 +750,7 @@ public struct Greengrass: AWSService {
         initialVersion: ResourceDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateResourceDefinitionResponse {
         let input = CreateResourceDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -764,7 +764,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a resource definition that has already been defined.
     @Sendable
     @inlinable
-    public func createResourceDefinitionVersion(_ input: CreateResourceDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateResourceDefinitionVersionResponse {
+    public func createResourceDefinitionVersion(_ input: CreateResourceDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateResourceDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateResourceDefinitionVersion", 
             path: "/greengrass/definition/resources/{ResourceDefinitionId}/versions", 
@@ -786,7 +786,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         resourceDefinitionId: String,
         resources: [Resource]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateResourceDefinitionVersionResponse {
         let input = CreateResourceDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -799,7 +799,7 @@ public struct Greengrass: AWSService {
     /// Creates a software update for a core or group of cores (specified as an IoT thing group.) Use this to update the OTA Agent as well as the Greengrass core software. It makes use of the IoT Jobs feature which provides additional commands to manage a Greengrass core software update job.
     @Sendable
     @inlinable
-    public func createSoftwareUpdateJob(_ input: CreateSoftwareUpdateJobRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateSoftwareUpdateJobResponse {
+    public func createSoftwareUpdateJob(_ input: CreateSoftwareUpdateJobRequest, logger: Logging.Logger = .current) async throws -> CreateSoftwareUpdateJobResponse {
         try await self.client.execute(
             operation: "CreateSoftwareUpdateJob", 
             path: "/greengrass/updates", 
@@ -829,7 +829,7 @@ public struct Greengrass: AWSService {
         updateTargets: [String]? = nil,
         updateTargetsArchitecture: UpdateTargetsArchitecture? = nil,
         updateTargetsOperatingSystem: UpdateTargetsOperatingSystem? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateSoftwareUpdateJobResponse {
         let input = CreateSoftwareUpdateJobRequest(
             amznClientToken: amznClientToken, 
@@ -846,7 +846,7 @@ public struct Greengrass: AWSService {
     /// Creates a subscription definition. You may provide the initial version of the subscription definition now or use ''CreateSubscriptionDefinitionVersion'' at a later time.
     @Sendable
     @inlinable
-    public func createSubscriptionDefinition(_ input: CreateSubscriptionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionDefinitionResponse {
+    public func createSubscriptionDefinition(_ input: CreateSubscriptionDefinitionRequest, logger: Logging.Logger = .current) async throws -> CreateSubscriptionDefinitionResponse {
         try await self.client.execute(
             operation: "CreateSubscriptionDefinition", 
             path: "/greengrass/definition/subscriptions", 
@@ -870,7 +870,7 @@ public struct Greengrass: AWSService {
         initialVersion: SubscriptionDefinitionVersion? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateSubscriptionDefinitionResponse {
         let input = CreateSubscriptionDefinitionRequest(
             amznClientToken: amznClientToken, 
@@ -884,7 +884,7 @@ public struct Greengrass: AWSService {
     /// Creates a version of a subscription definition which has already been defined.
     @Sendable
     @inlinable
-    public func createSubscriptionDefinitionVersion(_ input: CreateSubscriptionDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionDefinitionVersionResponse {
+    public func createSubscriptionDefinitionVersion(_ input: CreateSubscriptionDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> CreateSubscriptionDefinitionVersionResponse {
         try await self.client.execute(
             operation: "CreateSubscriptionDefinitionVersion", 
             path: "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions", 
@@ -906,7 +906,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         subscriptionDefinitionId: String,
         subscriptions: [Subscription]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> CreateSubscriptionDefinitionVersionResponse {
         let input = CreateSubscriptionDefinitionVersionRequest(
             amznClientToken: amznClientToken, 
@@ -919,7 +919,7 @@ public struct Greengrass: AWSService {
     /// Deletes a connector definition.
     @Sendable
     @inlinable
-    public func deleteConnectorDefinition(_ input: DeleteConnectorDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorDefinitionResponse {
+    public func deleteConnectorDefinition(_ input: DeleteConnectorDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteConnectorDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteConnectorDefinition", 
             path: "/greengrass/definition/connectors/{ConnectorDefinitionId}", 
@@ -937,7 +937,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteConnectorDefinition(
         connectorDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteConnectorDefinitionResponse {
         let input = DeleteConnectorDefinitionRequest(
             connectorDefinitionId: connectorDefinitionId
@@ -948,7 +948,7 @@ public struct Greengrass: AWSService {
     /// Deletes a core definition.
     @Sendable
     @inlinable
-    public func deleteCoreDefinition(_ input: DeleteCoreDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteCoreDefinitionResponse {
+    public func deleteCoreDefinition(_ input: DeleteCoreDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteCoreDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteCoreDefinition", 
             path: "/greengrass/definition/cores/{CoreDefinitionId}", 
@@ -966,7 +966,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteCoreDefinition(
         coreDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteCoreDefinitionResponse {
         let input = DeleteCoreDefinitionRequest(
             coreDefinitionId: coreDefinitionId
@@ -977,7 +977,7 @@ public struct Greengrass: AWSService {
     /// Deletes a device definition.
     @Sendable
     @inlinable
-    public func deleteDeviceDefinition(_ input: DeleteDeviceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteDeviceDefinitionResponse {
+    public func deleteDeviceDefinition(_ input: DeleteDeviceDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteDeviceDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteDeviceDefinition", 
             path: "/greengrass/definition/devices/{DeviceDefinitionId}", 
@@ -995,7 +995,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteDeviceDefinition(
         deviceDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteDeviceDefinitionResponse {
         let input = DeleteDeviceDefinitionRequest(
             deviceDefinitionId: deviceDefinitionId
@@ -1006,7 +1006,7 @@ public struct Greengrass: AWSService {
     /// Deletes a Lambda function definition.
     @Sendable
     @inlinable
-    public func deleteFunctionDefinition(_ input: DeleteFunctionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteFunctionDefinitionResponse {
+    public func deleteFunctionDefinition(_ input: DeleteFunctionDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteFunctionDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteFunctionDefinition", 
             path: "/greengrass/definition/functions/{FunctionDefinitionId}", 
@@ -1024,7 +1024,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteFunctionDefinition(
         functionDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteFunctionDefinitionResponse {
         let input = DeleteFunctionDefinitionRequest(
             functionDefinitionId: functionDefinitionId
@@ -1035,7 +1035,7 @@ public struct Greengrass: AWSService {
     /// Deletes a group.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResponse {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logging.Logger = .current) async throws -> DeleteGroupResponse {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/greengrass/groups/{GroupId}", 
@@ -1053,7 +1053,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteGroup(
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteGroupResponse {
         let input = DeleteGroupRequest(
             groupId: groupId
@@ -1064,7 +1064,7 @@ public struct Greengrass: AWSService {
     /// Deletes a logger definition.
     @Sendable
     @inlinable
-    public func deleteLoggerDefinition(_ input: DeleteLoggerDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteLoggerDefinitionResponse {
+    public func deleteLoggerDefinition(_ input: DeleteLoggerDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteLoggerDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteLoggerDefinition", 
             path: "/greengrass/definition/loggers/{LoggerDefinitionId}", 
@@ -1082,7 +1082,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteLoggerDefinition(
         loggerDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteLoggerDefinitionResponse {
         let input = DeleteLoggerDefinitionRequest(
             loggerDefinitionId: loggerDefinitionId
@@ -1093,7 +1093,7 @@ public struct Greengrass: AWSService {
     /// Deletes a resource definition.
     @Sendable
     @inlinable
-    public func deleteResourceDefinition(_ input: DeleteResourceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceDefinitionResponse {
+    public func deleteResourceDefinition(_ input: DeleteResourceDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteResourceDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteResourceDefinition", 
             path: "/greengrass/definition/resources/{ResourceDefinitionId}", 
@@ -1111,7 +1111,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteResourceDefinition(
         resourceDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteResourceDefinitionResponse {
         let input = DeleteResourceDefinitionRequest(
             resourceDefinitionId: resourceDefinitionId
@@ -1122,7 +1122,7 @@ public struct Greengrass: AWSService {
     /// Deletes a subscription definition.
     @Sendable
     @inlinable
-    public func deleteSubscriptionDefinition(_ input: DeleteSubscriptionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DeleteSubscriptionDefinitionResponse {
+    public func deleteSubscriptionDefinition(_ input: DeleteSubscriptionDefinitionRequest, logger: Logging.Logger = .current) async throws -> DeleteSubscriptionDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteSubscriptionDefinition", 
             path: "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}", 
@@ -1140,7 +1140,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func deleteSubscriptionDefinition(
         subscriptionDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DeleteSubscriptionDefinitionResponse {
         let input = DeleteSubscriptionDefinitionRequest(
             subscriptionDefinitionId: subscriptionDefinitionId
@@ -1151,7 +1151,7 @@ public struct Greengrass: AWSService {
     /// Disassociates the role from a group.
     @Sendable
     @inlinable
-    public func disassociateRoleFromGroup(_ input: DisassociateRoleFromGroupRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DisassociateRoleFromGroupResponse {
+    public func disassociateRoleFromGroup(_ input: DisassociateRoleFromGroupRequest, logger: Logging.Logger = .current) async throws -> DisassociateRoleFromGroupResponse {
         try await self.client.execute(
             operation: "DisassociateRoleFromGroup", 
             path: "/greengrass/groups/{GroupId}/role", 
@@ -1169,7 +1169,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func disassociateRoleFromGroup(
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> DisassociateRoleFromGroupResponse {
         let input = DisassociateRoleFromGroupRequest(
             groupId: groupId
@@ -1180,7 +1180,7 @@ public struct Greengrass: AWSService {
     /// Disassociates the service role from your account. Without a service role, deployments will not work.
     @Sendable
     @inlinable
-    public func disassociateServiceRoleFromAccount(logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> DisassociateServiceRoleFromAccountResponse {
+    public func disassociateServiceRoleFromAccount(logger: Logging.Logger = .current) async throws -> DisassociateServiceRoleFromAccountResponse {
         try await self.client.execute(
             operation: "DisassociateServiceRoleFromAccount", 
             path: "/greengrass/servicerole", 
@@ -1193,7 +1193,7 @@ public struct Greengrass: AWSService {
     /// Retrieves the role associated with a particular group.
     @Sendable
     @inlinable
-    public func getAssociatedRole(_ input: GetAssociatedRoleRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetAssociatedRoleResponse {
+    public func getAssociatedRole(_ input: GetAssociatedRoleRequest, logger: Logging.Logger = .current) async throws -> GetAssociatedRoleResponse {
         try await self.client.execute(
             operation: "GetAssociatedRole", 
             path: "/greengrass/groups/{GroupId}/role", 
@@ -1211,7 +1211,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getAssociatedRole(
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetAssociatedRoleResponse {
         let input = GetAssociatedRoleRequest(
             groupId: groupId
@@ -1222,7 +1222,7 @@ public struct Greengrass: AWSService {
     /// Returns the status of a bulk deployment.
     @Sendable
     @inlinable
-    public func getBulkDeploymentStatus(_ input: GetBulkDeploymentStatusRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetBulkDeploymentStatusResponse {
+    public func getBulkDeploymentStatus(_ input: GetBulkDeploymentStatusRequest, logger: Logging.Logger = .current) async throws -> GetBulkDeploymentStatusResponse {
         try await self.client.execute(
             operation: "GetBulkDeploymentStatus", 
             path: "/greengrass/bulk/deployments/{BulkDeploymentId}/status", 
@@ -1240,7 +1240,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getBulkDeploymentStatus(
         bulkDeploymentId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetBulkDeploymentStatusResponse {
         let input = GetBulkDeploymentStatusRequest(
             bulkDeploymentId: bulkDeploymentId
@@ -1251,7 +1251,7 @@ public struct Greengrass: AWSService {
     /// Retrieves the connectivity information for a core.
     @Sendable
     @inlinable
-    public func getConnectivityInfo(_ input: GetConnectivityInfoRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetConnectivityInfoResponse {
+    public func getConnectivityInfo(_ input: GetConnectivityInfoRequest, logger: Logging.Logger = .current) async throws -> GetConnectivityInfoResponse {
         try await self.client.execute(
             operation: "GetConnectivityInfo", 
             path: "/greengrass/things/{ThingName}/connectivityInfo", 
@@ -1269,7 +1269,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getConnectivityInfo(
         thingName: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetConnectivityInfoResponse {
         let input = GetConnectivityInfoRequest(
             thingName: thingName
@@ -1280,7 +1280,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a connector definition.
     @Sendable
     @inlinable
-    public func getConnectorDefinition(_ input: GetConnectorDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetConnectorDefinitionResponse {
+    public func getConnectorDefinition(_ input: GetConnectorDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetConnectorDefinitionResponse {
         try await self.client.execute(
             operation: "GetConnectorDefinition", 
             path: "/greengrass/definition/connectors/{ConnectorDefinitionId}", 
@@ -1298,7 +1298,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getConnectorDefinition(
         connectorDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetConnectorDefinitionResponse {
         let input = GetConnectorDefinitionRequest(
             connectorDefinitionId: connectorDefinitionId
@@ -1309,7 +1309,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a connector definition version, including the connectors that the version contains. Connectors are prebuilt modules that interact with local infrastructure, device protocols, AWS, and other cloud services.
     @Sendable
     @inlinable
-    public func getConnectorDefinitionVersion(_ input: GetConnectorDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetConnectorDefinitionVersionResponse {
+    public func getConnectorDefinitionVersion(_ input: GetConnectorDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetConnectorDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetConnectorDefinitionVersion", 
             path: "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions/{ConnectorDefinitionVersionId}", 
@@ -1331,7 +1331,7 @@ public struct Greengrass: AWSService {
         connectorDefinitionId: String,
         connectorDefinitionVersionId: String,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetConnectorDefinitionVersionResponse {
         let input = GetConnectorDefinitionVersionRequest(
             connectorDefinitionId: connectorDefinitionId, 
@@ -1344,7 +1344,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a core definition version.
     @Sendable
     @inlinable
-    public func getCoreDefinition(_ input: GetCoreDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetCoreDefinitionResponse {
+    public func getCoreDefinition(_ input: GetCoreDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetCoreDefinitionResponse {
         try await self.client.execute(
             operation: "GetCoreDefinition", 
             path: "/greengrass/definition/cores/{CoreDefinitionId}", 
@@ -1362,7 +1362,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getCoreDefinition(
         coreDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetCoreDefinitionResponse {
         let input = GetCoreDefinitionRequest(
             coreDefinitionId: coreDefinitionId
@@ -1373,7 +1373,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a core definition version.
     @Sendable
     @inlinable
-    public func getCoreDefinitionVersion(_ input: GetCoreDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetCoreDefinitionVersionResponse {
+    public func getCoreDefinitionVersion(_ input: GetCoreDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetCoreDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetCoreDefinitionVersion", 
             path: "/greengrass/definition/cores/{CoreDefinitionId}/versions/{CoreDefinitionVersionId}", 
@@ -1393,7 +1393,7 @@ public struct Greengrass: AWSService {
     public func getCoreDefinitionVersion(
         coreDefinitionId: String,
         coreDefinitionVersionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetCoreDefinitionVersionResponse {
         let input = GetCoreDefinitionVersionRequest(
             coreDefinitionId: coreDefinitionId, 
@@ -1405,7 +1405,7 @@ public struct Greengrass: AWSService {
     /// Returns the status of a deployment.
     @Sendable
     @inlinable
-    public func getDeploymentStatus(_ input: GetDeploymentStatusRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentStatusResponse {
+    public func getDeploymentStatus(_ input: GetDeploymentStatusRequest, logger: Logging.Logger = .current) async throws -> GetDeploymentStatusResponse {
         try await self.client.execute(
             operation: "GetDeploymentStatus", 
             path: "/greengrass/groups/{GroupId}/deployments/{DeploymentId}/status", 
@@ -1425,7 +1425,7 @@ public struct Greengrass: AWSService {
     public func getDeploymentStatus(
         deploymentId: String,
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetDeploymentStatusResponse {
         let input = GetDeploymentStatusRequest(
             deploymentId: deploymentId, 
@@ -1437,7 +1437,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a device definition.
     @Sendable
     @inlinable
-    public func getDeviceDefinition(_ input: GetDeviceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetDeviceDefinitionResponse {
+    public func getDeviceDefinition(_ input: GetDeviceDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetDeviceDefinitionResponse {
         try await self.client.execute(
             operation: "GetDeviceDefinition", 
             path: "/greengrass/definition/devices/{DeviceDefinitionId}", 
@@ -1455,7 +1455,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getDeviceDefinition(
         deviceDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetDeviceDefinitionResponse {
         let input = GetDeviceDefinitionRequest(
             deviceDefinitionId: deviceDefinitionId
@@ -1466,7 +1466,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a device definition version.
     @Sendable
     @inlinable
-    public func getDeviceDefinitionVersion(_ input: GetDeviceDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetDeviceDefinitionVersionResponse {
+    public func getDeviceDefinitionVersion(_ input: GetDeviceDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetDeviceDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetDeviceDefinitionVersion", 
             path: "/greengrass/definition/devices/{DeviceDefinitionId}/versions/{DeviceDefinitionVersionId}", 
@@ -1488,7 +1488,7 @@ public struct Greengrass: AWSService {
         deviceDefinitionId: String,
         deviceDefinitionVersionId: String,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetDeviceDefinitionVersionResponse {
         let input = GetDeviceDefinitionVersionRequest(
             deviceDefinitionId: deviceDefinitionId, 
@@ -1501,7 +1501,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a Lambda function definition, including its creation time and latest version.
     @Sendable
     @inlinable
-    public func getFunctionDefinition(_ input: GetFunctionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetFunctionDefinitionResponse {
+    public func getFunctionDefinition(_ input: GetFunctionDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetFunctionDefinitionResponse {
         try await self.client.execute(
             operation: "GetFunctionDefinition", 
             path: "/greengrass/definition/functions/{FunctionDefinitionId}", 
@@ -1519,7 +1519,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getFunctionDefinition(
         functionDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetFunctionDefinitionResponse {
         let input = GetFunctionDefinitionRequest(
             functionDefinitionId: functionDefinitionId
@@ -1530,7 +1530,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a Lambda function definition version, including which Lambda functions are included in the version and their configurations.
     @Sendable
     @inlinable
-    public func getFunctionDefinitionVersion(_ input: GetFunctionDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetFunctionDefinitionVersionResponse {
+    public func getFunctionDefinitionVersion(_ input: GetFunctionDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetFunctionDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetFunctionDefinitionVersion", 
             path: "/greengrass/definition/functions/{FunctionDefinitionId}/versions/{FunctionDefinitionVersionId}", 
@@ -1552,7 +1552,7 @@ public struct Greengrass: AWSService {
         functionDefinitionId: String,
         functionDefinitionVersionId: String,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetFunctionDefinitionVersionResponse {
         let input = GetFunctionDefinitionVersionRequest(
             functionDefinitionId: functionDefinitionId, 
@@ -1565,7 +1565,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a group.
     @Sendable
     @inlinable
-    public func getGroup(_ input: GetGroupRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetGroupResponse {
+    public func getGroup(_ input: GetGroupRequest, logger: Logging.Logger = .current) async throws -> GetGroupResponse {
         try await self.client.execute(
             operation: "GetGroup", 
             path: "/greengrass/groups/{GroupId}", 
@@ -1583,7 +1583,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getGroup(
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetGroupResponse {
         let input = GetGroupRequest(
             groupId: groupId
@@ -1594,7 +1594,7 @@ public struct Greengrass: AWSService {
     /// Retreives the CA associated with a group. Returns the public key of the CA.
     @Sendable
     @inlinable
-    public func getGroupCertificateAuthority(_ input: GetGroupCertificateAuthorityRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetGroupCertificateAuthorityResponse {
+    public func getGroupCertificateAuthority(_ input: GetGroupCertificateAuthorityRequest, logger: Logging.Logger = .current) async throws -> GetGroupCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "GetGroupCertificateAuthority", 
             path: "/greengrass/groups/{GroupId}/certificateauthorities/{CertificateAuthorityId}", 
@@ -1614,7 +1614,7 @@ public struct Greengrass: AWSService {
     public func getGroupCertificateAuthority(
         certificateAuthorityId: String,
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetGroupCertificateAuthorityResponse {
         let input = GetGroupCertificateAuthorityRequest(
             certificateAuthorityId: certificateAuthorityId, 
@@ -1626,7 +1626,7 @@ public struct Greengrass: AWSService {
     /// Retrieves the current configuration for the CA used by the group.
     @Sendable
     @inlinable
-    public func getGroupCertificateConfiguration(_ input: GetGroupCertificateConfigurationRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetGroupCertificateConfigurationResponse {
+    public func getGroupCertificateConfiguration(_ input: GetGroupCertificateConfigurationRequest, logger: Logging.Logger = .current) async throws -> GetGroupCertificateConfigurationResponse {
         try await self.client.execute(
             operation: "GetGroupCertificateConfiguration", 
             path: "/greengrass/groups/{GroupId}/certificateauthorities/configuration/expiry", 
@@ -1644,7 +1644,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getGroupCertificateConfiguration(
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetGroupCertificateConfigurationResponse {
         let input = GetGroupCertificateConfigurationRequest(
             groupId: groupId
@@ -1655,7 +1655,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a group version.
     @Sendable
     @inlinable
-    public func getGroupVersion(_ input: GetGroupVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetGroupVersionResponse {
+    public func getGroupVersion(_ input: GetGroupVersionRequest, logger: Logging.Logger = .current) async throws -> GetGroupVersionResponse {
         try await self.client.execute(
             operation: "GetGroupVersion", 
             path: "/greengrass/groups/{GroupId}/versions/{GroupVersionId}", 
@@ -1675,7 +1675,7 @@ public struct Greengrass: AWSService {
     public func getGroupVersion(
         groupId: String,
         groupVersionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetGroupVersionResponse {
         let input = GetGroupVersionRequest(
             groupId: groupId, 
@@ -1687,7 +1687,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a logger definition.
     @Sendable
     @inlinable
-    public func getLoggerDefinition(_ input: GetLoggerDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetLoggerDefinitionResponse {
+    public func getLoggerDefinition(_ input: GetLoggerDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetLoggerDefinitionResponse {
         try await self.client.execute(
             operation: "GetLoggerDefinition", 
             path: "/greengrass/definition/loggers/{LoggerDefinitionId}", 
@@ -1705,7 +1705,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getLoggerDefinition(
         loggerDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetLoggerDefinitionResponse {
         let input = GetLoggerDefinitionRequest(
             loggerDefinitionId: loggerDefinitionId
@@ -1716,7 +1716,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a logger definition version.
     @Sendable
     @inlinable
-    public func getLoggerDefinitionVersion(_ input: GetLoggerDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetLoggerDefinitionVersionResponse {
+    public func getLoggerDefinitionVersion(_ input: GetLoggerDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetLoggerDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetLoggerDefinitionVersion", 
             path: "/greengrass/definition/loggers/{LoggerDefinitionId}/versions/{LoggerDefinitionVersionId}", 
@@ -1738,7 +1738,7 @@ public struct Greengrass: AWSService {
         loggerDefinitionId: String,
         loggerDefinitionVersionId: String,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetLoggerDefinitionVersionResponse {
         let input = GetLoggerDefinitionVersionRequest(
             loggerDefinitionId: loggerDefinitionId, 
@@ -1751,7 +1751,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a resource definition, including its creation time and latest version.
     @Sendable
     @inlinable
-    public func getResourceDefinition(_ input: GetResourceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetResourceDefinitionResponse {
+    public func getResourceDefinition(_ input: GetResourceDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetResourceDefinitionResponse {
         try await self.client.execute(
             operation: "GetResourceDefinition", 
             path: "/greengrass/definition/resources/{ResourceDefinitionId}", 
@@ -1769,7 +1769,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getResourceDefinition(
         resourceDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetResourceDefinitionResponse {
         let input = GetResourceDefinitionRequest(
             resourceDefinitionId: resourceDefinitionId
@@ -1780,7 +1780,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a resource definition version, including which resources are included in the version.
     @Sendable
     @inlinable
-    public func getResourceDefinitionVersion(_ input: GetResourceDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetResourceDefinitionVersionResponse {
+    public func getResourceDefinitionVersion(_ input: GetResourceDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetResourceDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetResourceDefinitionVersion", 
             path: "/greengrass/definition/resources/{ResourceDefinitionId}/versions/{ResourceDefinitionVersionId}", 
@@ -1800,7 +1800,7 @@ public struct Greengrass: AWSService {
     public func getResourceDefinitionVersion(
         resourceDefinitionId: String,
         resourceDefinitionVersionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetResourceDefinitionVersionResponse {
         let input = GetResourceDefinitionVersionRequest(
             resourceDefinitionId: resourceDefinitionId, 
@@ -1812,7 +1812,7 @@ public struct Greengrass: AWSService {
     /// Retrieves the service role that is attached to your account.
     @Sendable
     @inlinable
-    public func getServiceRoleForAccount(logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetServiceRoleForAccountResponse {
+    public func getServiceRoleForAccount(logger: Logging.Logger = .current) async throws -> GetServiceRoleForAccountResponse {
         try await self.client.execute(
             operation: "GetServiceRoleForAccount", 
             path: "/greengrass/servicerole", 
@@ -1825,7 +1825,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a subscription definition.
     @Sendable
     @inlinable
-    public func getSubscriptionDefinition(_ input: GetSubscriptionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionDefinitionResponse {
+    public func getSubscriptionDefinition(_ input: GetSubscriptionDefinitionRequest, logger: Logging.Logger = .current) async throws -> GetSubscriptionDefinitionResponse {
         try await self.client.execute(
             operation: "GetSubscriptionDefinition", 
             path: "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}", 
@@ -1843,7 +1843,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getSubscriptionDefinition(
         subscriptionDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetSubscriptionDefinitionResponse {
         let input = GetSubscriptionDefinitionRequest(
             subscriptionDefinitionId: subscriptionDefinitionId
@@ -1854,7 +1854,7 @@ public struct Greengrass: AWSService {
     /// Retrieves information about a subscription definition version.
     @Sendable
     @inlinable
-    public func getSubscriptionDefinitionVersion(_ input: GetSubscriptionDefinitionVersionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionDefinitionVersionResponse {
+    public func getSubscriptionDefinitionVersion(_ input: GetSubscriptionDefinitionVersionRequest, logger: Logging.Logger = .current) async throws -> GetSubscriptionDefinitionVersionResponse {
         try await self.client.execute(
             operation: "GetSubscriptionDefinitionVersion", 
             path: "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions/{SubscriptionDefinitionVersionId}", 
@@ -1876,7 +1876,7 @@ public struct Greengrass: AWSService {
         nextToken: String? = nil,
         subscriptionDefinitionId: String,
         subscriptionDefinitionVersionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetSubscriptionDefinitionVersionResponse {
         let input = GetSubscriptionDefinitionVersionRequest(
             nextToken: nextToken, 
@@ -1889,7 +1889,7 @@ public struct Greengrass: AWSService {
     /// Get the runtime configuration of a thing.
     @Sendable
     @inlinable
-    public func getThingRuntimeConfiguration(_ input: GetThingRuntimeConfigurationRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> GetThingRuntimeConfigurationResponse {
+    public func getThingRuntimeConfiguration(_ input: GetThingRuntimeConfigurationRequest, logger: Logging.Logger = .current) async throws -> GetThingRuntimeConfigurationResponse {
         try await self.client.execute(
             operation: "GetThingRuntimeConfiguration", 
             path: "/greengrass/things/{ThingName}/runtimeconfig", 
@@ -1907,7 +1907,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func getThingRuntimeConfiguration(
         thingName: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> GetThingRuntimeConfigurationResponse {
         let input = GetThingRuntimeConfigurationRequest(
             thingName: thingName
@@ -1918,7 +1918,7 @@ public struct Greengrass: AWSService {
     /// Gets a paginated list of the deployments that have been started in a bulk deployment operation, and their current deployment status.
     @Sendable
     @inlinable
-    public func listBulkDeploymentDetailedReports(_ input: ListBulkDeploymentDetailedReportsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListBulkDeploymentDetailedReportsResponse {
+    public func listBulkDeploymentDetailedReports(_ input: ListBulkDeploymentDetailedReportsRequest, logger: Logging.Logger = .current) async throws -> ListBulkDeploymentDetailedReportsResponse {
         try await self.client.execute(
             operation: "ListBulkDeploymentDetailedReports", 
             path: "/greengrass/bulk/deployments/{BulkDeploymentId}/detailed-reports", 
@@ -1940,7 +1940,7 @@ public struct Greengrass: AWSService {
         bulkDeploymentId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListBulkDeploymentDetailedReportsResponse {
         let input = ListBulkDeploymentDetailedReportsRequest(
             bulkDeploymentId: bulkDeploymentId, 
@@ -1953,7 +1953,7 @@ public struct Greengrass: AWSService {
     /// Returns a list of bulk deployments.
     @Sendable
     @inlinable
-    public func listBulkDeployments(_ input: ListBulkDeploymentsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListBulkDeploymentsResponse {
+    public func listBulkDeployments(_ input: ListBulkDeploymentsRequest, logger: Logging.Logger = .current) async throws -> ListBulkDeploymentsResponse {
         try await self.client.execute(
             operation: "ListBulkDeployments", 
             path: "/greengrass/bulk/deployments", 
@@ -1973,7 +1973,7 @@ public struct Greengrass: AWSService {
     public func listBulkDeployments(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListBulkDeploymentsResponse {
         let input = ListBulkDeploymentsRequest(
             maxResults: maxResults, 
@@ -1985,7 +1985,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a connector definition, which are containers for connectors. Connectors run on the Greengrass core and contain built-in integration with local infrastructure, device protocols, AWS, and other cloud services.
     @Sendable
     @inlinable
-    public func listConnectorDefinitionVersions(_ input: ListConnectorDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListConnectorDefinitionVersionsResponse {
+    public func listConnectorDefinitionVersions(_ input: ListConnectorDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListConnectorDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListConnectorDefinitionVersions", 
             path: "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions", 
@@ -2007,7 +2007,7 @@ public struct Greengrass: AWSService {
         connectorDefinitionId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListConnectorDefinitionVersionsResponse {
         let input = ListConnectorDefinitionVersionsRequest(
             connectorDefinitionId: connectorDefinitionId, 
@@ -2020,7 +2020,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of connector definitions.
     @Sendable
     @inlinable
-    public func listConnectorDefinitions(_ input: ListConnectorDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListConnectorDefinitionsResponse {
+    public func listConnectorDefinitions(_ input: ListConnectorDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListConnectorDefinitionsResponse {
         try await self.client.execute(
             operation: "ListConnectorDefinitions", 
             path: "/greengrass/definition/connectors", 
@@ -2040,7 +2040,7 @@ public struct Greengrass: AWSService {
     public func listConnectorDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListConnectorDefinitionsResponse {
         let input = ListConnectorDefinitionsRequest(
             maxResults: maxResults, 
@@ -2052,7 +2052,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a core definition.
     @Sendable
     @inlinable
-    public func listCoreDefinitionVersions(_ input: ListCoreDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListCoreDefinitionVersionsResponse {
+    public func listCoreDefinitionVersions(_ input: ListCoreDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListCoreDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListCoreDefinitionVersions", 
             path: "/greengrass/definition/cores/{CoreDefinitionId}/versions", 
@@ -2074,7 +2074,7 @@ public struct Greengrass: AWSService {
         coreDefinitionId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListCoreDefinitionVersionsResponse {
         let input = ListCoreDefinitionVersionsRequest(
             coreDefinitionId: coreDefinitionId, 
@@ -2087,7 +2087,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of core definitions.
     @Sendable
     @inlinable
-    public func listCoreDefinitions(_ input: ListCoreDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListCoreDefinitionsResponse {
+    public func listCoreDefinitions(_ input: ListCoreDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListCoreDefinitionsResponse {
         try await self.client.execute(
             operation: "ListCoreDefinitions", 
             path: "/greengrass/definition/cores", 
@@ -2107,7 +2107,7 @@ public struct Greengrass: AWSService {
     public func listCoreDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListCoreDefinitionsResponse {
         let input = ListCoreDefinitionsRequest(
             maxResults: maxResults, 
@@ -2119,7 +2119,7 @@ public struct Greengrass: AWSService {
     /// Returns a history of deployments for the group.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsResponse {
+    public func listDeployments(_ input: ListDeploymentsRequest, logger: Logging.Logger = .current) async throws -> ListDeploymentsResponse {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/greengrass/groups/{GroupId}/deployments", 
@@ -2141,7 +2141,7 @@ public struct Greengrass: AWSService {
         groupId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListDeploymentsResponse {
         let input = ListDeploymentsRequest(
             groupId: groupId, 
@@ -2154,7 +2154,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a device definition.
     @Sendable
     @inlinable
-    public func listDeviceDefinitionVersions(_ input: ListDeviceDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListDeviceDefinitionVersionsResponse {
+    public func listDeviceDefinitionVersions(_ input: ListDeviceDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListDeviceDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListDeviceDefinitionVersions", 
             path: "/greengrass/definition/devices/{DeviceDefinitionId}/versions", 
@@ -2176,7 +2176,7 @@ public struct Greengrass: AWSService {
         deviceDefinitionId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListDeviceDefinitionVersionsResponse {
         let input = ListDeviceDefinitionVersionsRequest(
             deviceDefinitionId: deviceDefinitionId, 
@@ -2189,7 +2189,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of device definitions.
     @Sendable
     @inlinable
-    public func listDeviceDefinitions(_ input: ListDeviceDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListDeviceDefinitionsResponse {
+    public func listDeviceDefinitions(_ input: ListDeviceDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListDeviceDefinitionsResponse {
         try await self.client.execute(
             operation: "ListDeviceDefinitions", 
             path: "/greengrass/definition/devices", 
@@ -2209,7 +2209,7 @@ public struct Greengrass: AWSService {
     public func listDeviceDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListDeviceDefinitionsResponse {
         let input = ListDeviceDefinitionsRequest(
             maxResults: maxResults, 
@@ -2221,7 +2221,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a Lambda function definition.
     @Sendable
     @inlinable
-    public func listFunctionDefinitionVersions(_ input: ListFunctionDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListFunctionDefinitionVersionsResponse {
+    public func listFunctionDefinitionVersions(_ input: ListFunctionDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListFunctionDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListFunctionDefinitionVersions", 
             path: "/greengrass/definition/functions/{FunctionDefinitionId}/versions", 
@@ -2243,7 +2243,7 @@ public struct Greengrass: AWSService {
         functionDefinitionId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListFunctionDefinitionVersionsResponse {
         let input = ListFunctionDefinitionVersionsRequest(
             functionDefinitionId: functionDefinitionId, 
@@ -2256,7 +2256,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of Lambda function definitions.
     @Sendable
     @inlinable
-    public func listFunctionDefinitions(_ input: ListFunctionDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListFunctionDefinitionsResponse {
+    public func listFunctionDefinitions(_ input: ListFunctionDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListFunctionDefinitionsResponse {
         try await self.client.execute(
             operation: "ListFunctionDefinitions", 
             path: "/greengrass/definition/functions", 
@@ -2276,7 +2276,7 @@ public struct Greengrass: AWSService {
     public func listFunctionDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListFunctionDefinitionsResponse {
         let input = ListFunctionDefinitionsRequest(
             maxResults: maxResults, 
@@ -2288,7 +2288,7 @@ public struct Greengrass: AWSService {
     /// Retrieves the current CAs for a group.
     @Sendable
     @inlinable
-    public func listGroupCertificateAuthorities(_ input: ListGroupCertificateAuthoritiesRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListGroupCertificateAuthoritiesResponse {
+    public func listGroupCertificateAuthorities(_ input: ListGroupCertificateAuthoritiesRequest, logger: Logging.Logger = .current) async throws -> ListGroupCertificateAuthoritiesResponse {
         try await self.client.execute(
             operation: "ListGroupCertificateAuthorities", 
             path: "/greengrass/groups/{GroupId}/certificateauthorities", 
@@ -2306,7 +2306,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func listGroupCertificateAuthorities(
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListGroupCertificateAuthoritiesResponse {
         let input = ListGroupCertificateAuthoritiesRequest(
             groupId: groupId
@@ -2317,7 +2317,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a group.
     @Sendable
     @inlinable
-    public func listGroupVersions(_ input: ListGroupVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListGroupVersionsResponse {
+    public func listGroupVersions(_ input: ListGroupVersionsRequest, logger: Logging.Logger = .current) async throws -> ListGroupVersionsResponse {
         try await self.client.execute(
             operation: "ListGroupVersions", 
             path: "/greengrass/groups/{GroupId}/versions", 
@@ -2339,7 +2339,7 @@ public struct Greengrass: AWSService {
         groupId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListGroupVersionsResponse {
         let input = ListGroupVersionsRequest(
             groupId: groupId, 
@@ -2352,7 +2352,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of groups.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logging.Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/greengrass/groups", 
@@ -2372,7 +2372,7 @@ public struct Greengrass: AWSService {
     public func listGroups(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             maxResults: maxResults, 
@@ -2384,7 +2384,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a logger definition.
     @Sendable
     @inlinable
-    public func listLoggerDefinitionVersions(_ input: ListLoggerDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListLoggerDefinitionVersionsResponse {
+    public func listLoggerDefinitionVersions(_ input: ListLoggerDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListLoggerDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListLoggerDefinitionVersions", 
             path: "/greengrass/definition/loggers/{LoggerDefinitionId}/versions", 
@@ -2406,7 +2406,7 @@ public struct Greengrass: AWSService {
         loggerDefinitionId: String,
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListLoggerDefinitionVersionsResponse {
         let input = ListLoggerDefinitionVersionsRequest(
             loggerDefinitionId: loggerDefinitionId, 
@@ -2419,7 +2419,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of logger definitions.
     @Sendable
     @inlinable
-    public func listLoggerDefinitions(_ input: ListLoggerDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListLoggerDefinitionsResponse {
+    public func listLoggerDefinitions(_ input: ListLoggerDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListLoggerDefinitionsResponse {
         try await self.client.execute(
             operation: "ListLoggerDefinitions", 
             path: "/greengrass/definition/loggers", 
@@ -2439,7 +2439,7 @@ public struct Greengrass: AWSService {
     public func listLoggerDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListLoggerDefinitionsResponse {
         let input = ListLoggerDefinitionsRequest(
             maxResults: maxResults, 
@@ -2451,7 +2451,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a resource definition.
     @Sendable
     @inlinable
-    public func listResourceDefinitionVersions(_ input: ListResourceDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListResourceDefinitionVersionsResponse {
+    public func listResourceDefinitionVersions(_ input: ListResourceDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListResourceDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListResourceDefinitionVersions", 
             path: "/greengrass/definition/resources/{ResourceDefinitionId}/versions", 
@@ -2473,7 +2473,7 @@ public struct Greengrass: AWSService {
         maxResults: String? = nil,
         nextToken: String? = nil,
         resourceDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListResourceDefinitionVersionsResponse {
         let input = ListResourceDefinitionVersionsRequest(
             maxResults: maxResults, 
@@ -2486,7 +2486,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of resource definitions.
     @Sendable
     @inlinable
-    public func listResourceDefinitions(_ input: ListResourceDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListResourceDefinitionsResponse {
+    public func listResourceDefinitions(_ input: ListResourceDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListResourceDefinitionsResponse {
         try await self.client.execute(
             operation: "ListResourceDefinitions", 
             path: "/greengrass/definition/resources", 
@@ -2506,7 +2506,7 @@ public struct Greengrass: AWSService {
     public func listResourceDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListResourceDefinitionsResponse {
         let input = ListResourceDefinitionsRequest(
             maxResults: maxResults, 
@@ -2518,7 +2518,7 @@ public struct Greengrass: AWSService {
     /// Lists the versions of a subscription definition.
     @Sendable
     @inlinable
-    public func listSubscriptionDefinitionVersions(_ input: ListSubscriptionDefinitionVersionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionDefinitionVersionsResponse {
+    public func listSubscriptionDefinitionVersions(_ input: ListSubscriptionDefinitionVersionsRequest, logger: Logging.Logger = .current) async throws -> ListSubscriptionDefinitionVersionsResponse {
         try await self.client.execute(
             operation: "ListSubscriptionDefinitionVersions", 
             path: "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions", 
@@ -2540,7 +2540,7 @@ public struct Greengrass: AWSService {
         maxResults: String? = nil,
         nextToken: String? = nil,
         subscriptionDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListSubscriptionDefinitionVersionsResponse {
         let input = ListSubscriptionDefinitionVersionsRequest(
             maxResults: maxResults, 
@@ -2553,7 +2553,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of subscription definitions.
     @Sendable
     @inlinable
-    public func listSubscriptionDefinitions(_ input: ListSubscriptionDefinitionsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionDefinitionsResponse {
+    public func listSubscriptionDefinitions(_ input: ListSubscriptionDefinitionsRequest, logger: Logging.Logger = .current) async throws -> ListSubscriptionDefinitionsResponse {
         try await self.client.execute(
             operation: "ListSubscriptionDefinitions", 
             path: "/greengrass/definition/subscriptions", 
@@ -2573,7 +2573,7 @@ public struct Greengrass: AWSService {
     public func listSubscriptionDefinitions(
         maxResults: String? = nil,
         nextToken: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListSubscriptionDefinitionsResponse {
         let input = ListSubscriptionDefinitionsRequest(
             maxResults: maxResults, 
@@ -2585,7 +2585,7 @@ public struct Greengrass: AWSService {
     /// Retrieves a list of resource tags for a resource arn.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logging.Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -2603,7 +2603,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2614,7 +2614,7 @@ public struct Greengrass: AWSService {
     /// Resets a group's deployments.
     @Sendable
     @inlinable
-    public func resetDeployments(_ input: ResetDeploymentsRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> ResetDeploymentsResponse {
+    public func resetDeployments(_ input: ResetDeploymentsRequest, logger: Logging.Logger = .current) async throws -> ResetDeploymentsResponse {
         try await self.client.execute(
             operation: "ResetDeployments", 
             path: "/greengrass/groups/{GroupId}/deployments/$reset", 
@@ -2636,7 +2636,7 @@ public struct Greengrass: AWSService {
         amznClientToken: String? = nil,
         force: Bool? = nil,
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> ResetDeploymentsResponse {
         let input = ResetDeploymentsRequest(
             amznClientToken: amznClientToken, 
@@ -2649,7 +2649,7 @@ public struct Greengrass: AWSService {
     /// Deploys multiple groups in one operation. This action starts the bulk deployment of a specified set of group versions. Each group version deployment will be triggered with an adaptive rate that has a fixed upper limit. We recommend that you include an ''X-Amzn-Client-Token'' token in every ''StartBulkDeployment'' request. These requests are idempotent with respect to the token and the request parameters.
     @Sendable
     @inlinable
-    public func startBulkDeployment(_ input: StartBulkDeploymentRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> StartBulkDeploymentResponse {
+    public func startBulkDeployment(_ input: StartBulkDeploymentRequest, logger: Logging.Logger = .current) async throws -> StartBulkDeploymentResponse {
         try await self.client.execute(
             operation: "StartBulkDeployment", 
             path: "/greengrass/bulk/deployments", 
@@ -2673,7 +2673,7 @@ public struct Greengrass: AWSService {
         executionRoleArn: String? = nil,
         inputFileUri: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> StartBulkDeploymentResponse {
         let input = StartBulkDeploymentRequest(
             amznClientToken: amznClientToken, 
@@ -2687,7 +2687,7 @@ public struct Greengrass: AWSService {
     /// Stops the execution of a bulk deployment. This action returns a status of ''Stopping'' until the deployment is stopped. You cannot start a new bulk deployment while a previous deployment is in the ''Stopping'' state. This action doesn't rollback completed deployments or cancel pending deployments.
     @Sendable
     @inlinable
-    public func stopBulkDeployment(_ input: StopBulkDeploymentRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> StopBulkDeploymentResponse {
+    public func stopBulkDeployment(_ input: StopBulkDeploymentRequest, logger: Logging.Logger = .current) async throws -> StopBulkDeploymentResponse {
         try await self.client.execute(
             operation: "StopBulkDeployment", 
             path: "/greengrass/bulk/deployments/{BulkDeploymentId}/$stop", 
@@ -2705,7 +2705,7 @@ public struct Greengrass: AWSService {
     @inlinable
     public func stopBulkDeployment(
         bulkDeploymentId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> StopBulkDeploymentResponse {
         let input = StopBulkDeploymentRequest(
             bulkDeploymentId: bulkDeploymentId
@@ -2716,7 +2716,7 @@ public struct Greengrass: AWSService {
     /// Adds tags to a Greengrass resource. Valid resources are 'Group', 'ConnectorDefinition', 'CoreDefinition', 'DeviceDefinition', 'FunctionDefinition', 'LoggerDefinition', 'SubscriptionDefinition', 'ResourceDefinition', and 'BulkDeployment'.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logging.Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2736,7 +2736,7 @@ public struct Greengrass: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2748,7 +2748,7 @@ public struct Greengrass: AWSService {
     /// Remove resource tags from a Greengrass Resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logging.Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2768,7 +2768,7 @@ public struct Greengrass: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2780,7 +2780,7 @@ public struct Greengrass: AWSService {
     /// Updates the connectivity information for the core. Any devices that belong to the group which has this core will receive this information in order to find the location of the core and connect to it.
     @Sendable
     @inlinable
-    public func updateConnectivityInfo(_ input: UpdateConnectivityInfoRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectivityInfoResponse {
+    public func updateConnectivityInfo(_ input: UpdateConnectivityInfoRequest, logger: Logging.Logger = .current) async throws -> UpdateConnectivityInfoResponse {
         try await self.client.execute(
             operation: "UpdateConnectivityInfo", 
             path: "/greengrass/things/{ThingName}/connectivityInfo", 
@@ -2800,7 +2800,7 @@ public struct Greengrass: AWSService {
     public func updateConnectivityInfo(
         connectivityInfo: [ConnectivityInfo]? = nil,
         thingName: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateConnectivityInfoResponse {
         let input = UpdateConnectivityInfoRequest(
             connectivityInfo: connectivityInfo, 
@@ -2812,7 +2812,7 @@ public struct Greengrass: AWSService {
     /// Updates a connector definition.
     @Sendable
     @inlinable
-    public func updateConnectorDefinition(_ input: UpdateConnectorDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorDefinitionResponse {
+    public func updateConnectorDefinition(_ input: UpdateConnectorDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateConnectorDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateConnectorDefinition", 
             path: "/greengrass/definition/connectors/{ConnectorDefinitionId}", 
@@ -2832,7 +2832,7 @@ public struct Greengrass: AWSService {
     public func updateConnectorDefinition(
         connectorDefinitionId: String,
         name: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateConnectorDefinitionResponse {
         let input = UpdateConnectorDefinitionRequest(
             connectorDefinitionId: connectorDefinitionId, 
@@ -2844,7 +2844,7 @@ public struct Greengrass: AWSService {
     /// Updates a core definition.
     @Sendable
     @inlinable
-    public func updateCoreDefinition(_ input: UpdateCoreDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateCoreDefinitionResponse {
+    public func updateCoreDefinition(_ input: UpdateCoreDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateCoreDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateCoreDefinition", 
             path: "/greengrass/definition/cores/{CoreDefinitionId}", 
@@ -2864,7 +2864,7 @@ public struct Greengrass: AWSService {
     public func updateCoreDefinition(
         coreDefinitionId: String,
         name: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateCoreDefinitionResponse {
         let input = UpdateCoreDefinitionRequest(
             coreDefinitionId: coreDefinitionId, 
@@ -2876,7 +2876,7 @@ public struct Greengrass: AWSService {
     /// Updates a device definition.
     @Sendable
     @inlinable
-    public func updateDeviceDefinition(_ input: UpdateDeviceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateDeviceDefinitionResponse {
+    public func updateDeviceDefinition(_ input: UpdateDeviceDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateDeviceDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateDeviceDefinition", 
             path: "/greengrass/definition/devices/{DeviceDefinitionId}", 
@@ -2896,7 +2896,7 @@ public struct Greengrass: AWSService {
     public func updateDeviceDefinition(
         deviceDefinitionId: String,
         name: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateDeviceDefinitionResponse {
         let input = UpdateDeviceDefinitionRequest(
             deviceDefinitionId: deviceDefinitionId, 
@@ -2908,7 +2908,7 @@ public struct Greengrass: AWSService {
     /// Updates a Lambda function definition.
     @Sendable
     @inlinable
-    public func updateFunctionDefinition(_ input: UpdateFunctionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateFunctionDefinitionResponse {
+    public func updateFunctionDefinition(_ input: UpdateFunctionDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateFunctionDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateFunctionDefinition", 
             path: "/greengrass/definition/functions/{FunctionDefinitionId}", 
@@ -2928,7 +2928,7 @@ public struct Greengrass: AWSService {
     public func updateFunctionDefinition(
         functionDefinitionId: String,
         name: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateFunctionDefinitionResponse {
         let input = UpdateFunctionDefinitionRequest(
             functionDefinitionId: functionDefinitionId, 
@@ -2940,7 +2940,7 @@ public struct Greengrass: AWSService {
     /// Updates a group.
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResponse {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logging.Logger = .current) async throws -> UpdateGroupResponse {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/greengrass/groups/{GroupId}", 
@@ -2960,7 +2960,7 @@ public struct Greengrass: AWSService {
     public func updateGroup(
         groupId: String,
         name: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateGroupResponse {
         let input = UpdateGroupRequest(
             groupId: groupId, 
@@ -2972,7 +2972,7 @@ public struct Greengrass: AWSService {
     /// Updates the Certificate expiry time for a group.
     @Sendable
     @inlinable
-    public func updateGroupCertificateConfiguration(_ input: UpdateGroupCertificateConfigurationRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupCertificateConfigurationResponse {
+    public func updateGroupCertificateConfiguration(_ input: UpdateGroupCertificateConfigurationRequest, logger: Logging.Logger = .current) async throws -> UpdateGroupCertificateConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateGroupCertificateConfiguration", 
             path: "/greengrass/groups/{GroupId}/certificateauthorities/configuration/expiry", 
@@ -2992,7 +2992,7 @@ public struct Greengrass: AWSService {
     public func updateGroupCertificateConfiguration(
         certificateExpiryInMilliseconds: String? = nil,
         groupId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateGroupCertificateConfigurationResponse {
         let input = UpdateGroupCertificateConfigurationRequest(
             certificateExpiryInMilliseconds: certificateExpiryInMilliseconds, 
@@ -3004,7 +3004,7 @@ public struct Greengrass: AWSService {
     /// Updates a logger definition.
     @Sendable
     @inlinable
-    public func updateLoggerDefinition(_ input: UpdateLoggerDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateLoggerDefinitionResponse {
+    public func updateLoggerDefinition(_ input: UpdateLoggerDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateLoggerDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateLoggerDefinition", 
             path: "/greengrass/definition/loggers/{LoggerDefinitionId}", 
@@ -3024,7 +3024,7 @@ public struct Greengrass: AWSService {
     public func updateLoggerDefinition(
         loggerDefinitionId: String,
         name: String? = nil,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateLoggerDefinitionResponse {
         let input = UpdateLoggerDefinitionRequest(
             loggerDefinitionId: loggerDefinitionId, 
@@ -3036,7 +3036,7 @@ public struct Greengrass: AWSService {
     /// Updates a resource definition.
     @Sendable
     @inlinable
-    public func updateResourceDefinition(_ input: UpdateResourceDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceDefinitionResponse {
+    public func updateResourceDefinition(_ input: UpdateResourceDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateResourceDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateResourceDefinition", 
             path: "/greengrass/definition/resources/{ResourceDefinitionId}", 
@@ -3056,7 +3056,7 @@ public struct Greengrass: AWSService {
     public func updateResourceDefinition(
         name: String? = nil,
         resourceDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateResourceDefinitionResponse {
         let input = UpdateResourceDefinitionRequest(
             name: name, 
@@ -3068,7 +3068,7 @@ public struct Greengrass: AWSService {
     /// Updates a subscription definition.
     @Sendable
     @inlinable
-    public func updateSubscriptionDefinition(_ input: UpdateSubscriptionDefinitionRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionDefinitionResponse {
+    public func updateSubscriptionDefinition(_ input: UpdateSubscriptionDefinitionRequest, logger: Logging.Logger = .current) async throws -> UpdateSubscriptionDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateSubscriptionDefinition", 
             path: "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}", 
@@ -3088,7 +3088,7 @@ public struct Greengrass: AWSService {
     public func updateSubscriptionDefinition(
         name: String? = nil,
         subscriptionDefinitionId: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateSubscriptionDefinitionResponse {
         let input = UpdateSubscriptionDefinitionRequest(
             name: name, 
@@ -3100,7 +3100,7 @@ public struct Greengrass: AWSService {
     /// Updates the runtime configuration of a thing.
     @Sendable
     @inlinable
-    public func updateThingRuntimeConfiguration(_ input: UpdateThingRuntimeConfigurationRequest, logger: Logging.Logger = AWSClient.loggingDisabled) async throws -> UpdateThingRuntimeConfigurationResponse {
+    public func updateThingRuntimeConfiguration(_ input: UpdateThingRuntimeConfigurationRequest, logger: Logging.Logger = .current) async throws -> UpdateThingRuntimeConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateThingRuntimeConfiguration", 
             path: "/greengrass/things/{ThingName}/runtimeconfig", 
@@ -3120,7 +3120,7 @@ public struct Greengrass: AWSService {
     public func updateThingRuntimeConfiguration(
         telemetryConfiguration: TelemetryConfigurationUpdate? = nil,
         thingName: String,
-        logger: Logging.Logger = AWSClient.loggingDisabled        
+        logger: Logging.Logger = .current        
     ) async throws -> UpdateThingRuntimeConfigurationResponse {
         let input = UpdateThingRuntimeConfigurationRequest(
             telemetryConfiguration: telemetryConfiguration, 

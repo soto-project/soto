@@ -119,7 +119,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Create a new configuration set. After you create the configuration set, you can add one or more event destinations to it.
     @Sendable
     @inlinable
-    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetResponse {
+    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = .current) async throws -> CreateConfigurationSetResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSet", 
             path: "/v1/sms-voice/configuration-sets", 
@@ -137,7 +137,7 @@ public struct PinpointSMSVoice: AWSService {
     @inlinable
     public func createConfigurationSet(
         configurationSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetResponse {
         let input = CreateConfigurationSetRequest(
             configurationSetName: configurationSetName
@@ -148,7 +148,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Create a new event destination in a configuration set.
     @Sendable
     @inlinable
-    public func createConfigurationSetEventDestination(_ input: CreateConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetEventDestinationResponse {
+    public func createConfigurationSetEventDestination(_ input: CreateConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> CreateConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSetEventDestination", 
             path: "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations", 
@@ -170,7 +170,7 @@ public struct PinpointSMSVoice: AWSService {
         configurationSetName: String,
         eventDestination: EventDestinationDefinition? = nil,
         eventDestinationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetEventDestinationResponse {
         let input = CreateConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -183,7 +183,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Deletes an existing configuration set.
     @Sendable
     @inlinable
-    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetResponse {
+    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSet", 
             path: "/v1/sms-voice/configuration-sets/{ConfigurationSetName}", 
@@ -201,7 +201,7 @@ public struct PinpointSMSVoice: AWSService {
     @inlinable
     public func deleteConfigurationSet(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetResponse {
         let input = DeleteConfigurationSetRequest(
             configurationSetName: configurationSetName
@@ -212,7 +212,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Deletes an event destination in a configuration set.
     @Sendable
     @inlinable
-    public func deleteConfigurationSetEventDestination(_ input: DeleteConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetEventDestinationResponse {
+    public func deleteConfigurationSetEventDestination(_ input: DeleteConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSetEventDestination", 
             path: "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}", 
@@ -232,7 +232,7 @@ public struct PinpointSMSVoice: AWSService {
     public func deleteConfigurationSetEventDestination(
         configurationSetName: String,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetEventDestinationResponse {
         let input = DeleteConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -244,7 +244,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Obtain information about an event destination, including the types of events it reports, the Amazon Resource Name (ARN) of the destination, and the name of the event destination.
     @Sendable
     @inlinable
-    public func getConfigurationSetEventDestinations(_ input: GetConfigurationSetEventDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationSetEventDestinationsResponse {
+    public func getConfigurationSetEventDestinations(_ input: GetConfigurationSetEventDestinationsRequest, logger: Logger = .current) async throws -> GetConfigurationSetEventDestinationsResponse {
         try await self.client.execute(
             operation: "GetConfigurationSetEventDestinations", 
             path: "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations", 
@@ -262,7 +262,7 @@ public struct PinpointSMSVoice: AWSService {
     @inlinable
     public func getConfigurationSetEventDestinations(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationSetEventDestinationsResponse {
         let input = GetConfigurationSetEventDestinationsRequest(
             configurationSetName: configurationSetName
@@ -273,7 +273,7 @@ public struct PinpointSMSVoice: AWSService {
     /// List all of the configuration sets associated with your Amazon Pinpoint account in the current region.
     @Sendable
     @inlinable
-    public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationSetsResponse {
+    public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = .current) async throws -> ListConfigurationSetsResponse {
         try await self.client.execute(
             operation: "ListConfigurationSets", 
             path: "/v1/sms-voice/configuration-sets", 
@@ -293,7 +293,7 @@ public struct PinpointSMSVoice: AWSService {
     public func listConfigurationSets(
         nextToken: String? = nil,
         pageSize: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationSetsResponse {
         let input = ListConfigurationSetsRequest(
             nextToken: nextToken, 
@@ -305,7 +305,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Create a new voice message and send it to a recipient's phone number.
     @Sendable
     @inlinable
-    public func sendVoiceMessage(_ input: SendVoiceMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendVoiceMessageResponse {
+    public func sendVoiceMessage(_ input: SendVoiceMessageRequest, logger: Logger = .current) async throws -> SendVoiceMessageResponse {
         try await self.client.execute(
             operation: "SendVoiceMessage", 
             path: "/v1/sms-voice/voice/message", 
@@ -331,7 +331,7 @@ public struct PinpointSMSVoice: AWSService {
         content: VoiceMessageContent? = nil,
         destinationPhoneNumber: String? = nil,
         originationPhoneNumber: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendVoiceMessageResponse {
         let input = SendVoiceMessageRequest(
             callerId: callerId, 
@@ -346,7 +346,7 @@ public struct PinpointSMSVoice: AWSService {
     /// Update an event destination in a configuration set. An event destination is a location that you publish information about your voice calls to. For example, you can log an event to an Amazon CloudWatch destination when a call fails.
     @Sendable
     @inlinable
-    public func updateConfigurationSetEventDestination(_ input: UpdateConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationSetEventDestinationResponse {
+    public func updateConfigurationSetEventDestination(_ input: UpdateConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> UpdateConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationSetEventDestination", 
             path: "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}", 
@@ -368,7 +368,7 @@ public struct PinpointSMSVoice: AWSService {
         configurationSetName: String,
         eventDestination: EventDestinationDefinition? = nil,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationSetEventDestinationResponse {
         let input = UpdateConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 

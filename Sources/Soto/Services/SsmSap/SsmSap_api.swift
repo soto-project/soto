@@ -165,7 +165,7 @@ public struct SsmSap: AWSService {
     /// Removes permissions associated with the target database.
     @Sendable
     @inlinable
-    public func deleteResourcePermission(_ input: DeleteResourcePermissionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePermissionOutput {
+    public func deleteResourcePermission(_ input: DeleteResourcePermissionInput, logger: Logger = .current) async throws -> DeleteResourcePermissionOutput {
         try await self.client.execute(
             operation: "DeleteResourcePermission", 
             path: "/delete-resource-permission", 
@@ -187,7 +187,7 @@ public struct SsmSap: AWSService {
         actionType: PermissionActionType? = nil,
         resourceArn: String,
         sourceResourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePermissionOutput {
         let input = DeleteResourcePermissionInput(
             actionType: actionType, 
@@ -200,7 +200,7 @@ public struct SsmSap: AWSService {
     /// Deregister an SAP application with AWS Systems Manager for SAP. This action does not aﬀect the existing setup of your SAP workloads on Amazon EC2.
     @Sendable
     @inlinable
-    public func deregisterApplication(_ input: DeregisterApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterApplicationOutput {
+    public func deregisterApplication(_ input: DeregisterApplicationInput, logger: Logger = .current) async throws -> DeregisterApplicationOutput {
         try await self.client.execute(
             operation: "DeregisterApplication", 
             path: "/deregister-application", 
@@ -218,7 +218,7 @@ public struct SsmSap: AWSService {
     @inlinable
     public func deregisterApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterApplicationOutput {
         let input = DeregisterApplicationInput(
             applicationId: applicationId
@@ -229,7 +229,7 @@ public struct SsmSap: AWSService {
     /// Gets an application registered with AWS Systems Manager for SAP. It also returns the components of the application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationOutput {
+    public func getApplication(_ input: GetApplicationInput, logger: Logger = .current) async throws -> GetApplicationOutput {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/get-application", 
@@ -251,7 +251,7 @@ public struct SsmSap: AWSService {
         applicationArn: String? = nil,
         applicationId: String? = nil,
         appRegistryArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationOutput {
         let input = GetApplicationInput(
             applicationArn: applicationArn, 
@@ -264,7 +264,7 @@ public struct SsmSap: AWSService {
     /// Gets the component of an application registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func getComponent(_ input: GetComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentOutput {
+    public func getComponent(_ input: GetComponentInput, logger: Logger = .current) async throws -> GetComponentOutput {
         try await self.client.execute(
             operation: "GetComponent", 
             path: "/get-component", 
@@ -284,7 +284,7 @@ public struct SsmSap: AWSService {
     public func getComponent(
         applicationId: String,
         componentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentOutput {
         let input = GetComponentInput(
             applicationId: applicationId, 
@@ -296,7 +296,7 @@ public struct SsmSap: AWSService {
     /// Gets the details of a configuration check operation by specifying the operation ID.
     @Sendable
     @inlinable
-    public func getConfigurationCheckOperation(_ input: GetConfigurationCheckOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationCheckOperationOutput {
+    public func getConfigurationCheckOperation(_ input: GetConfigurationCheckOperationInput, logger: Logger = .current) async throws -> GetConfigurationCheckOperationOutput {
         try await self.client.execute(
             operation: "GetConfigurationCheckOperation", 
             path: "/get-configuration-check-operation", 
@@ -314,7 +314,7 @@ public struct SsmSap: AWSService {
     @inlinable
     public func getConfigurationCheckOperation(
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationCheckOperationOutput {
         let input = GetConfigurationCheckOperationInput(
             operationId: operationId
@@ -325,7 +325,7 @@ public struct SsmSap: AWSService {
     /// Gets the SAP HANA database of an application registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func getDatabase(_ input: GetDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatabaseOutput {
+    public func getDatabase(_ input: GetDatabaseInput, logger: Logger = .current) async throws -> GetDatabaseOutput {
         try await self.client.execute(
             operation: "GetDatabase", 
             path: "/get-database", 
@@ -349,7 +349,7 @@ public struct SsmSap: AWSService {
         componentId: String? = nil,
         databaseArn: String? = nil,
         databaseId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatabaseOutput {
         let input = GetDatabaseInput(
             applicationId: applicationId, 
@@ -363,7 +363,7 @@ public struct SsmSap: AWSService {
     /// Gets the details of an operation by specifying the operation ID.
     @Sendable
     @inlinable
-    public func getOperation(_ input: GetOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperationOutput {
+    public func getOperation(_ input: GetOperationInput, logger: Logger = .current) async throws -> GetOperationOutput {
         try await self.client.execute(
             operation: "GetOperation", 
             path: "/get-operation", 
@@ -381,7 +381,7 @@ public struct SsmSap: AWSService {
     @inlinable
     public func getOperation(
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperationOutput {
         let input = GetOperationInput(
             operationId: operationId
@@ -392,7 +392,7 @@ public struct SsmSap: AWSService {
     /// Gets permissions associated with the target database.
     @Sendable
     @inlinable
-    public func getResourcePermission(_ input: GetResourcePermissionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePermissionOutput {
+    public func getResourcePermission(_ input: GetResourcePermissionInput, logger: Logger = .current) async throws -> GetResourcePermissionOutput {
         try await self.client.execute(
             operation: "GetResourcePermission", 
             path: "/get-resource-permission", 
@@ -412,7 +412,7 @@ public struct SsmSap: AWSService {
     public func getResourcePermission(
         actionType: PermissionActionType? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePermissionOutput {
         let input = GetResourcePermissionInput(
             actionType: actionType, 
@@ -424,7 +424,7 @@ public struct SsmSap: AWSService {
     /// Lists all the applications registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsOutput {
+    public func listApplications(_ input: ListApplicationsInput, logger: Logger = .current) async throws -> ListApplicationsOutput {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/list-applications", 
@@ -446,7 +446,7 @@ public struct SsmSap: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsOutput {
         let input = ListApplicationsInput(
             filters: filters, 
@@ -459,7 +459,7 @@ public struct SsmSap: AWSService {
     /// Lists all the components registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsOutput {
+    public func listComponents(_ input: ListComponentsInput, logger: Logger = .current) async throws -> ListComponentsOutput {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/list-components", 
@@ -481,7 +481,7 @@ public struct SsmSap: AWSService {
         applicationId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsOutput {
         let input = ListComponentsInput(
             applicationId: applicationId, 
@@ -494,7 +494,7 @@ public struct SsmSap: AWSService {
     /// Lists all configuration check types supported by AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listConfigurationCheckDefinitions(_ input: ListConfigurationCheckDefinitionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationCheckDefinitionsOutput {
+    public func listConfigurationCheckDefinitions(_ input: ListConfigurationCheckDefinitionsInput, logger: Logger = .current) async throws -> ListConfigurationCheckDefinitionsOutput {
         try await self.client.execute(
             operation: "ListConfigurationCheckDefinitions", 
             path: "/list-configuration-check-definitions", 
@@ -514,7 +514,7 @@ public struct SsmSap: AWSService {
     public func listConfigurationCheckDefinitions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationCheckDefinitionsOutput {
         let input = ListConfigurationCheckDefinitionsInput(
             maxResults: maxResults, 
@@ -526,7 +526,7 @@ public struct SsmSap: AWSService {
     /// Lists the configuration check operations performed by AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listConfigurationCheckOperations(_ input: ListConfigurationCheckOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationCheckOperationsOutput {
+    public func listConfigurationCheckOperations(_ input: ListConfigurationCheckOperationsInput, logger: Logger = .current) async throws -> ListConfigurationCheckOperationsOutput {
         try await self.client.execute(
             operation: "ListConfigurationCheckOperations", 
             path: "/list-configuration-check-operations", 
@@ -552,7 +552,7 @@ public struct SsmSap: AWSService {
         listMode: ConfigurationCheckOperationListingMode? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationCheckOperationsOutput {
         let input = ListConfigurationCheckOperationsInput(
             applicationId: applicationId, 
@@ -567,7 +567,7 @@ public struct SsmSap: AWSService {
     /// Lists the SAP HANA databases of an application registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listDatabases(_ input: ListDatabasesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatabasesOutput {
+    public func listDatabases(_ input: ListDatabasesInput, logger: Logger = .current) async throws -> ListDatabasesOutput {
         try await self.client.execute(
             operation: "ListDatabases", 
             path: "/list-databases", 
@@ -591,7 +591,7 @@ public struct SsmSap: AWSService {
         componentId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatabasesOutput {
         let input = ListDatabasesInput(
             applicationId: applicationId, 
@@ -605,7 +605,7 @@ public struct SsmSap: AWSService {
     /// Returns a list of operations events. Available parameters include OperationID, as well as optional parameters MaxResults, NextToken, and Filters.
     @Sendable
     @inlinable
-    public func listOperationEvents(_ input: ListOperationEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOperationEventsOutput {
+    public func listOperationEvents(_ input: ListOperationEventsInput, logger: Logger = .current) async throws -> ListOperationEventsOutput {
         try await self.client.execute(
             operation: "ListOperationEvents", 
             path: "/list-operation-events", 
@@ -629,7 +629,7 @@ public struct SsmSap: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOperationEventsOutput {
         let input = ListOperationEventsInput(
             filters: filters, 
@@ -643,7 +643,7 @@ public struct SsmSap: AWSService {
     /// Lists the operations performed by AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listOperations(_ input: ListOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOperationsOutput {
+    public func listOperations(_ input: ListOperationsInput, logger: Logger = .current) async throws -> ListOperationsOutput {
         try await self.client.execute(
             operation: "ListOperations", 
             path: "/list-operations", 
@@ -667,7 +667,7 @@ public struct SsmSap: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOperationsOutput {
         let input = ListOperationsInput(
             applicationId: applicationId, 
@@ -681,7 +681,7 @@ public struct SsmSap: AWSService {
     /// Lists the sub-check results of a specified configuration check operation.
     @Sendable
     @inlinable
-    public func listSubCheckResults(_ input: ListSubCheckResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubCheckResultsOutput {
+    public func listSubCheckResults(_ input: ListSubCheckResultsInput, logger: Logger = .current) async throws -> ListSubCheckResultsOutput {
         try await self.client.execute(
             operation: "ListSubCheckResults", 
             path: "/list-sub-check-results", 
@@ -703,7 +703,7 @@ public struct SsmSap: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubCheckResultsOutput {
         let input = ListSubCheckResultsInput(
             maxResults: maxResults, 
@@ -716,7 +716,7 @@ public struct SsmSap: AWSService {
     /// Lists the rules of a specified sub-check belonging to a configuration check operation.
     @Sendable
     @inlinable
-    public func listSubCheckRuleResults(_ input: ListSubCheckRuleResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubCheckRuleResultsOutput {
+    public func listSubCheckRuleResults(_ input: ListSubCheckRuleResultsInput, logger: Logger = .current) async throws -> ListSubCheckRuleResultsOutput {
         try await self.client.execute(
             operation: "ListSubCheckRuleResults", 
             path: "/list-sub-check-rule-results", 
@@ -738,7 +738,7 @@ public struct SsmSap: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         subCheckResultId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubCheckRuleResultsOutput {
         let input = ListSubCheckRuleResultsInput(
             maxResults: maxResults, 
@@ -751,7 +751,7 @@ public struct SsmSap: AWSService {
     /// Lists all tags on an SAP HANA application and/or database registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -769,7 +769,7 @@ public struct SsmSap: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -780,7 +780,7 @@ public struct SsmSap: AWSService {
     /// Adds permissions to the target database.
     @Sendable
     @inlinable
-    public func putResourcePermission(_ input: PutResourcePermissionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePermissionOutput {
+    public func putResourcePermission(_ input: PutResourcePermissionInput, logger: Logger = .current) async throws -> PutResourcePermissionOutput {
         try await self.client.execute(
             operation: "PutResourcePermission", 
             path: "/put-resource-permission", 
@@ -802,7 +802,7 @@ public struct SsmSap: AWSService {
         actionType: PermissionActionType,
         resourceArn: String,
         sourceResourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePermissionOutput {
         let input = PutResourcePermissionInput(
             actionType: actionType, 
@@ -815,7 +815,7 @@ public struct SsmSap: AWSService {
     /// Register an SAP application with AWS Systems Manager for SAP. You must meet the following requirements before registering.  The SAP application you want to register with AWS Systems Manager for SAP is running on Amazon EC2. AWS Systems Manager Agent must be setup on an Amazon EC2 instance along with the required IAM permissions. Amazon EC2 instance(s) must have access to the secrets created in AWS Secrets Manager to manage SAP applications and components.
     @Sendable
     @inlinable
-    public func registerApplication(_ input: RegisterApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterApplicationOutput {
+    public func registerApplication(_ input: RegisterApplicationInput, logger: Logger = .current) async throws -> RegisterApplicationOutput {
         try await self.client.execute(
             operation: "RegisterApplication", 
             path: "/register-application", 
@@ -849,7 +849,7 @@ public struct SsmSap: AWSService {
         sapInstanceNumber: String? = nil,
         sid: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterApplicationOutput {
         let input = RegisterApplicationInput(
             applicationId: applicationId, 
@@ -868,7 +868,7 @@ public struct SsmSap: AWSService {
     /// Request is an operation which starts an application. Parameter ApplicationId is required.
     @Sendable
     @inlinable
-    public func startApplication(_ input: StartApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApplicationOutput {
+    public func startApplication(_ input: StartApplicationInput, logger: Logger = .current) async throws -> StartApplicationOutput {
         try await self.client.execute(
             operation: "StartApplication", 
             path: "/start-application", 
@@ -886,7 +886,7 @@ public struct SsmSap: AWSService {
     @inlinable
     public func startApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApplicationOutput {
         let input = StartApplicationInput(
             applicationId: applicationId
@@ -897,7 +897,7 @@ public struct SsmSap: AWSService {
     /// Refreshes a registered application.
     @Sendable
     @inlinable
-    public func startApplicationRefresh(_ input: StartApplicationRefreshInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApplicationRefreshOutput {
+    public func startApplicationRefresh(_ input: StartApplicationRefreshInput, logger: Logger = .current) async throws -> StartApplicationRefreshOutput {
         try await self.client.execute(
             operation: "StartApplicationRefresh", 
             path: "/start-application-refresh", 
@@ -915,7 +915,7 @@ public struct SsmSap: AWSService {
     @inlinable
     public func startApplicationRefresh(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApplicationRefreshOutput {
         let input = StartApplicationRefreshInput(
             applicationId: applicationId
@@ -926,7 +926,7 @@ public struct SsmSap: AWSService {
     /// Initiates configuration check operations against a specified application.
     @Sendable
     @inlinable
-    public func startConfigurationChecks(_ input: StartConfigurationChecksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConfigurationChecksOutput {
+    public func startConfigurationChecks(_ input: StartConfigurationChecksInput, logger: Logger = .current) async throws -> StartConfigurationChecksOutput {
         try await self.client.execute(
             operation: "StartConfigurationChecks", 
             path: "/start-configuration-checks", 
@@ -946,7 +946,7 @@ public struct SsmSap: AWSService {
     public func startConfigurationChecks(
         applicationId: String,
         configurationCheckIds: [ConfigurationCheckType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConfigurationChecksOutput {
         let input = StartConfigurationChecksInput(
             applicationId: applicationId, 
@@ -958,7 +958,7 @@ public struct SsmSap: AWSService {
     /// Request is an operation to stop an application. Parameter ApplicationId is required. Parameters StopConnectedEntity and IncludeEc2InstanceShutdown are optional.
     @Sendable
     @inlinable
-    public func stopApplication(_ input: StopApplicationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopApplicationOutput {
+    public func stopApplication(_ input: StopApplicationInput, logger: Logger = .current) async throws -> StopApplicationOutput {
         try await self.client.execute(
             operation: "StopApplication", 
             path: "/stop-application", 
@@ -980,7 +980,7 @@ public struct SsmSap: AWSService {
         applicationId: String,
         includeEc2InstanceShutdown: Bool? = nil,
         stopConnectedEntity: ConnectedEntityType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopApplicationOutput {
         let input = StopApplicationInput(
             applicationId: applicationId, 
@@ -993,7 +993,7 @@ public struct SsmSap: AWSService {
     /// Creates tag for a resource by specifying the ARN.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1013,7 +1013,7 @@ public struct SsmSap: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1025,7 +1025,7 @@ public struct SsmSap: AWSService {
     /// Delete the tags for a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1045,7 +1045,7 @@ public struct SsmSap: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1057,7 +1057,7 @@ public struct SsmSap: AWSService {
     /// Updates the settings of an application registered with AWS Systems Manager for SAP.
     @Sendable
     @inlinable
-    public func updateApplicationSettings(_ input: UpdateApplicationSettingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationSettingsOutput {
+    public func updateApplicationSettings(_ input: UpdateApplicationSettingsInput, logger: Logger = .current) async throws -> UpdateApplicationSettingsOutput {
         try await self.client.execute(
             operation: "UpdateApplicationSettings", 
             path: "/update-application-settings", 
@@ -1083,7 +1083,7 @@ public struct SsmSap: AWSService {
         credentialsToAddOrUpdate: [ApplicationCredential]? = nil,
         credentialsToRemove: [ApplicationCredential]? = nil,
         databaseArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationSettingsOutput {
         let input = UpdateApplicationSettingsInput(
             applicationId: applicationId, 
@@ -1117,7 +1117,7 @@ extension SsmSap {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsInput, ListApplicationsOutput> {
         return .init(
             input: input,
@@ -1137,7 +1137,7 @@ extension SsmSap {
     public func listApplicationsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsInput, ListApplicationsOutput> {
         let input = ListApplicationsInput(
             filters: filters, 
@@ -1154,7 +1154,7 @@ extension SsmSap {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsInput, ListComponentsOutput> {
         return .init(
             input: input,
@@ -1174,7 +1174,7 @@ extension SsmSap {
     public func listComponentsPaginator(
         applicationId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsInput, ListComponentsOutput> {
         let input = ListComponentsInput(
             applicationId: applicationId, 
@@ -1191,7 +1191,7 @@ extension SsmSap {
     @inlinable
     public func listConfigurationCheckDefinitionsPaginator(
         _ input: ListConfigurationCheckDefinitionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationCheckDefinitionsInput, ListConfigurationCheckDefinitionsOutput> {
         return .init(
             input: input,
@@ -1209,7 +1209,7 @@ extension SsmSap {
     @inlinable
     public func listConfigurationCheckDefinitionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationCheckDefinitionsInput, ListConfigurationCheckDefinitionsOutput> {
         let input = ListConfigurationCheckDefinitionsInput(
             maxResults: maxResults
@@ -1225,7 +1225,7 @@ extension SsmSap {
     @inlinable
     public func listConfigurationCheckOperationsPaginator(
         _ input: ListConfigurationCheckOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationCheckOperationsInput, ListConfigurationCheckOperationsOutput> {
         return .init(
             input: input,
@@ -1249,7 +1249,7 @@ extension SsmSap {
         filters: [Filter]? = nil,
         listMode: ConfigurationCheckOperationListingMode? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationCheckOperationsInput, ListConfigurationCheckOperationsOutput> {
         let input = ListConfigurationCheckOperationsInput(
             applicationId: applicationId, 
@@ -1268,7 +1268,7 @@ extension SsmSap {
     @inlinable
     public func listDatabasesPaginator(
         _ input: ListDatabasesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatabasesInput, ListDatabasesOutput> {
         return .init(
             input: input,
@@ -1290,7 +1290,7 @@ extension SsmSap {
         applicationId: String? = nil,
         componentId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatabasesInput, ListDatabasesOutput> {
         let input = ListDatabasesInput(
             applicationId: applicationId, 
@@ -1308,7 +1308,7 @@ extension SsmSap {
     @inlinable
     public func listOperationEventsPaginator(
         _ input: ListOperationEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOperationEventsInput, ListOperationEventsOutput> {
         return .init(
             input: input,
@@ -1330,7 +1330,7 @@ extension SsmSap {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOperationEventsInput, ListOperationEventsOutput> {
         let input = ListOperationEventsInput(
             filters: filters, 
@@ -1348,7 +1348,7 @@ extension SsmSap {
     @inlinable
     public func listOperationsPaginator(
         _ input: ListOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOperationsInput, ListOperationsOutput> {
         return .init(
             input: input,
@@ -1370,7 +1370,7 @@ extension SsmSap {
         applicationId: String,
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOperationsInput, ListOperationsOutput> {
         let input = ListOperationsInput(
             applicationId: applicationId, 
@@ -1388,7 +1388,7 @@ extension SsmSap {
     @inlinable
     public func listSubCheckResultsPaginator(
         _ input: ListSubCheckResultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubCheckResultsInput, ListSubCheckResultsOutput> {
         return .init(
             input: input,
@@ -1408,7 +1408,7 @@ extension SsmSap {
     public func listSubCheckResultsPaginator(
         maxResults: Int? = nil,
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubCheckResultsInput, ListSubCheckResultsOutput> {
         let input = ListSubCheckResultsInput(
             maxResults: maxResults, 
@@ -1425,7 +1425,7 @@ extension SsmSap {
     @inlinable
     public func listSubCheckRuleResultsPaginator(
         _ input: ListSubCheckRuleResultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubCheckRuleResultsInput, ListSubCheckRuleResultsOutput> {
         return .init(
             input: input,
@@ -1445,7 +1445,7 @@ extension SsmSap {
     public func listSubCheckRuleResultsPaginator(
         maxResults: Int? = nil,
         subCheckResultId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubCheckRuleResultsInput, ListSubCheckRuleResultsOutput> {
         let input = ListSubCheckRuleResultsInput(
             maxResults: maxResults, 

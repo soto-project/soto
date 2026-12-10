@@ -180,7 +180,7 @@ public struct Rbin: AWSService {
     /// Creates a Recycle Bin retention rule. You can create two types of retention rules:    Tag-level retention rules - These retention rules use  resource tags to identify the resources to protect. For each retention rule, you specify one or  more tag key and value pairs. Resources (of the specified type) that have at least one of these  tag key and value pairs are automatically retained in the Recycle Bin upon deletion. Use this  type of retention rule to protect specific resources in your account based on their tags.    Region-level retention rules - These retention rules,  by default, apply to all of the resources (of the specified type) in the Region, even if the  resources are not tagged. However, you can specify exclusion tags to exclude resources that have  specific tags. Use this type of retention rule to protect all resources of a specific type in a  Region.   For more information, see  Create Recycle Bin retention rules in the Amazon EBS User Guide.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleResponse {
+    public func createRule(_ input: CreateRuleRequest, logger: Logger = .current) async throws -> CreateRuleResponse {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/rules", 
@@ -210,7 +210,7 @@ public struct Rbin: AWSService {
         resourceType: ResourceType,
         retentionPeriod: RetentionPeriod,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleResponse {
         let input = CreateRuleRequest(
             description: description, 
@@ -227,7 +227,7 @@ public struct Rbin: AWSService {
     /// Deletes a Recycle Bin retention rule. For more information, see  Delete Recycle Bin retention rules in the Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleResponse {
+    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = .current) async throws -> DeleteRuleResponse {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/rules/{Identifier}", 
@@ -245,7 +245,7 @@ public struct Rbin: AWSService {
     @inlinable
     public func deleteRule(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleResponse {
         let input = DeleteRuleRequest(
             identifier: identifier
@@ -256,7 +256,7 @@ public struct Rbin: AWSService {
     /// Gets information about a Recycle Bin retention rule.
     @Sendable
     @inlinable
-    public func getRule(_ input: GetRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleResponse {
+    public func getRule(_ input: GetRuleRequest, logger: Logger = .current) async throws -> GetRuleResponse {
         try await self.client.execute(
             operation: "GetRule", 
             path: "/rules/{Identifier}", 
@@ -274,7 +274,7 @@ public struct Rbin: AWSService {
     @inlinable
     public func getRule(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleResponse {
         let input = GetRuleRequest(
             identifier: identifier
@@ -285,7 +285,7 @@ public struct Rbin: AWSService {
     /// Lists the Recycle Bin retention rules in the Region.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesResponse {
+    public func listRules(_ input: ListRulesRequest, logger: Logger = .current) async throws -> ListRulesResponse {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/list-rules", 
@@ -313,7 +313,7 @@ public struct Rbin: AWSService {
         nextToken: String? = nil,
         resourceTags: [ResourceTag]? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesResponse {
         let input = ListRulesRequest(
             excludeResourceTags: excludeResourceTags, 
@@ -329,7 +329,7 @@ public struct Rbin: AWSService {
     /// Lists the tags assigned to a retention rule.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -347,7 +347,7 @@ public struct Rbin: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -358,7 +358,7 @@ public struct Rbin: AWSService {
     /// Locks a Region-level retention rule. A locked retention rule can't be modified or  deleted.  You can't lock tag-level retention rules, or Region-level retention rules that  have exclusion tags.
     @Sendable
     @inlinable
-    public func lockRule(_ input: LockRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LockRuleResponse {
+    public func lockRule(_ input: LockRuleRequest, logger: Logger = .current) async throws -> LockRuleResponse {
         try await self.client.execute(
             operation: "LockRule", 
             path: "/rules/{Identifier}/lock", 
@@ -378,7 +378,7 @@ public struct Rbin: AWSService {
     public func lockRule(
         identifier: String,
         lockConfiguration: LockConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LockRuleResponse {
         let input = LockRuleRequest(
             identifier: identifier, 
@@ -390,7 +390,7 @@ public struct Rbin: AWSService {
     /// Assigns tags to the specified retention rule.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -410,7 +410,7 @@ public struct Rbin: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -422,7 +422,7 @@ public struct Rbin: AWSService {
     /// Unlocks a retention rule. After a retention rule is unlocked, it can be modified or deleted  only after the unlock delay period expires.
     @Sendable
     @inlinable
-    public func unlockRule(_ input: UnlockRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnlockRuleResponse {
+    public func unlockRule(_ input: UnlockRuleRequest, logger: Logger = .current) async throws -> UnlockRuleResponse {
         try await self.client.execute(
             operation: "UnlockRule", 
             path: "/rules/{Identifier}/unlock", 
@@ -440,7 +440,7 @@ public struct Rbin: AWSService {
     @inlinable
     public func unlockRule(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnlockRuleResponse {
         let input = UnlockRuleRequest(
             identifier: identifier
@@ -451,7 +451,7 @@ public struct Rbin: AWSService {
     /// Unassigns a tag from a retention rule.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -471,7 +471,7 @@ public struct Rbin: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -483,7 +483,7 @@ public struct Rbin: AWSService {
     /// Updates an existing Recycle Bin retention rule. You can update a retention rule's description,  resource tags, and retention period at any time after creation. You can't update a retention rule's  resource type after creation. For more information, see  Update Recycle Bin retention rules in the Amazon Elastic Compute Cloud User Guide.
     @Sendable
     @inlinable
-    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleResponse {
+    public func updateRule(_ input: UpdateRuleRequest, logger: Logger = .current) async throws -> UpdateRuleResponse {
         try await self.client.execute(
             operation: "UpdateRule", 
             path: "/rules/{Identifier}", 
@@ -511,7 +511,7 @@ public struct Rbin: AWSService {
         resourceTags: [ResourceTag]? = nil,
         resourceType: ResourceType? = nil,
         retentionPeriod: RetentionPeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleResponse {
         let input = UpdateRuleRequest(
             description: description, 
@@ -546,7 +546,7 @@ extension Rbin {
     @inlinable
     public func listRulesPaginator(
         _ input: ListRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         return .init(
             input: input,
@@ -572,7 +572,7 @@ extension Rbin {
         maxResults: Int? = nil,
         resourceTags: [ResourceTag]? = nil,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         let input = ListRulesRequest(
             excludeResourceTags: excludeResourceTags, 

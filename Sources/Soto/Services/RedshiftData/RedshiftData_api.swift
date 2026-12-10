@@ -119,7 +119,7 @@ public struct RedshiftData: AWSService {
     /// Runs one or more SQL statements, which can be data manipulation language (DML) or data definition language (DDL). Depending on the authorization method, use one of the following combinations of request parameters:    Secrets Manager - when connecting to a cluster, provide the secret-arn of a secret stored in Secrets Manager which has username and password. The specified secret contains credentials to connect to the database you specify. When you are connecting to a cluster, you also supply the database name, If you provide a cluster identifier (dbClusterIdentifier), it must match the cluster identifier stored in the secret. When you are connecting to a serverless workgroup, you also supply the database name.   Temporary credentials - when connecting to your data warehouse, choose one of the following options:   When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift-serverless:GetCredentials operation is required.   When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift:GetClusterCredentialsWithIAM operation is required.   When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the redshift:GetClusterCredentials operation is required.     For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func batchExecuteStatement(_ input: BatchExecuteStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchExecuteStatementOutput {
+    public func batchExecuteStatement(_ input: BatchExecuteStatementInput, logger: Logger = .current) async throws -> BatchExecuteStatementOutput {
         try await self.client.execute(
             operation: "BatchExecuteStatement", 
             path: "/", 
@@ -165,7 +165,7 @@ public struct RedshiftData: AWSService {
         waitTimeSeconds: Int? = nil,
         withEvent: Bool? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchExecuteStatementOutput {
         let input = BatchExecuteStatementInput(
             clientToken: clientToken, 
@@ -190,7 +190,7 @@ public struct RedshiftData: AWSService {
     /// Cancels a running query. To be canceled, a query must be running.  For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func cancelStatement(_ input: CancelStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelStatementResponse {
+    public func cancelStatement(_ input: CancelStatementRequest, logger: Logger = .current) async throws -> CancelStatementResponse {
         try await self.client.execute(
             operation: "CancelStatement", 
             path: "/", 
@@ -208,7 +208,7 @@ public struct RedshiftData: AWSService {
     @inlinable
     public func cancelStatement(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelStatementResponse {
         let input = CancelStatementRequest(
             id: id
@@ -219,7 +219,7 @@ public struct RedshiftData: AWSService {
     /// Describes the details about a specific instance when a query was run by the Amazon Redshift Data API. The information includes when the query started, when it finished, the query status, the number of rows returned, and the SQL statement.  For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func describeStatement(_ input: DescribeStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStatementResponse {
+    public func describeStatement(_ input: DescribeStatementRequest, logger: Logger = .current) async throws -> DescribeStatementResponse {
         try await self.client.execute(
             operation: "DescribeStatement", 
             path: "/", 
@@ -239,7 +239,7 @@ public struct RedshiftData: AWSService {
     public func describeStatement(
         id: String,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStatementResponse {
         let input = DescribeStatementRequest(
             id: id, 
@@ -251,7 +251,7 @@ public struct RedshiftData: AWSService {
     /// Describes the detailed information about a table from metadata in the cluster. The information includes its columns. A token is returned to page through the column list. Depending on the authorization method, use one of the following combinations of request parameters:    Secrets Manager - when connecting to a cluster, provide the secret-arn of a secret stored in Secrets Manager which has username and password. The specified secret contains credentials to connect to the database you specify. When you are connecting to a cluster, you also supply the database name, If you provide a cluster identifier (dbClusterIdentifier), it must match the cluster identifier stored in the secret. When you are connecting to a serverless workgroup, you also supply the database name.   Temporary credentials - when connecting to your data warehouse, choose one of the following options:   When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift-serverless:GetCredentials operation is required.   When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift:GetClusterCredentialsWithIAM operation is required.   When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the redshift:GetClusterCredentials operation is required.     For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func describeTable(_ input: DescribeTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTableResponse {
+    public func describeTable(_ input: DescribeTableRequest, logger: Logger = .current) async throws -> DescribeTableResponse {
         try await self.client.execute(
             operation: "DescribeTable", 
             path: "/", 
@@ -287,7 +287,7 @@ public struct RedshiftData: AWSService {
         secretArn: String? = nil,
         table: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTableResponse {
         let input = DescribeTableRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -307,7 +307,7 @@ public struct RedshiftData: AWSService {
     /// Runs an SQL statement, which can be data manipulation language (DML) or data definition language (DDL). This statement must be a single SQL statement. Depending on the authorization method, use one of the following combinations of request parameters:    Secrets Manager - when connecting to a cluster, provide the secret-arn of a secret stored in Secrets Manager which has username and password. The specified secret contains credentials to connect to the database you specify. When you are connecting to a cluster, you also supply the database name, If you provide a cluster identifier (dbClusterIdentifier), it must match the cluster identifier stored in the secret. When you are connecting to a serverless workgroup, you also supply the database name.   Temporary credentials - when connecting to your data warehouse, choose one of the following options:   When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift-serverless:GetCredentials operation is required.   When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift:GetClusterCredentialsWithIAM operation is required.   When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the redshift:GetClusterCredentials operation is required.     For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func executeStatement(_ input: ExecuteStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteStatementOutput {
+    public func executeStatement(_ input: ExecuteStatementInput, logger: Logger = .current) async throws -> ExecuteStatementOutput {
         try await self.client.execute(
             operation: "ExecuteStatement", 
             path: "/", 
@@ -351,7 +351,7 @@ public struct RedshiftData: AWSService {
         waitTimeSeconds: Int? = nil,
         withEvent: Bool? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteStatementOutput {
         let input = ExecuteStatementInput(
             clientToken: clientToken, 
@@ -375,7 +375,7 @@ public struct RedshiftData: AWSService {
     /// Fetches the temporarily cached result of an SQL statement in JSON format. The ExecuteStatement or BatchExecuteStatement operation that ran the SQL statement must have specified ResultFormat as JSON , or let the format default to JSON. A token is returned to page through the statement results. For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func getStatementResult(_ input: GetStatementResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStatementResultResponse {
+    public func getStatementResult(_ input: GetStatementResultRequest, logger: Logger = .current) async throws -> GetStatementResultResponse {
         try await self.client.execute(
             operation: "GetStatementResult", 
             path: "/", 
@@ -397,7 +397,7 @@ public struct RedshiftData: AWSService {
         id: String,
         nextToken: String? = nil,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStatementResultResponse {
         let input = GetStatementResultRequest(
             id: id, 
@@ -410,7 +410,7 @@ public struct RedshiftData: AWSService {
     /// Fetches the temporarily cached result of an SQL statement in CSV format. The ExecuteStatement or BatchExecuteStatement operation that ran the SQL statement must have specified ResultFormat as CSV. A token is returned to page through the statement results. For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func getStatementResultV2(_ input: GetStatementResultV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStatementResultV2Response {
+    public func getStatementResultV2(_ input: GetStatementResultV2Request, logger: Logger = .current) async throws -> GetStatementResultV2Response {
         try await self.client.execute(
             operation: "GetStatementResultV2", 
             path: "/", 
@@ -432,7 +432,7 @@ public struct RedshiftData: AWSService {
         id: String,
         nextToken: String? = nil,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStatementResultV2Response {
         let input = GetStatementResultV2Request(
             id: id, 
@@ -445,7 +445,7 @@ public struct RedshiftData: AWSService {
     /// List the databases in a cluster. A token is returned to page through the database list. Depending on the authorization method, use one of the following combinations of request parameters:    Secrets Manager - when connecting to a cluster, provide the secret-arn of a secret stored in Secrets Manager which has username and password. The specified secret contains credentials to connect to the database you specify. When you are connecting to a cluster, you also supply the database name, If you provide a cluster identifier (dbClusterIdentifier), it must match the cluster identifier stored in the secret. When you are connecting to a serverless workgroup, you also supply the database name.   Temporary credentials - when connecting to your data warehouse, choose one of the following options:   When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift-serverless:GetCredentials operation is required.   When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift:GetClusterCredentialsWithIAM operation is required.   When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the redshift:GetClusterCredentials operation is required.     For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func listDatabases(_ input: ListDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatabasesResponse {
+    public func listDatabases(_ input: ListDatabasesRequest, logger: Logger = .current) async throws -> ListDatabasesResponse {
         try await self.client.execute(
             operation: "ListDatabases", 
             path: "/", 
@@ -475,7 +475,7 @@ public struct RedshiftData: AWSService {
         nextToken: String? = nil,
         secretArn: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatabasesResponse {
         let input = ListDatabasesRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -492,7 +492,7 @@ public struct RedshiftData: AWSService {
     /// Lists the schemas in a database. A token is returned to page through the schema list. Depending on the authorization method, use one of the following combinations of request parameters:    Secrets Manager - when connecting to a cluster, provide the secret-arn of a secret stored in Secrets Manager which has username and password. The specified secret contains credentials to connect to the database you specify. When you are connecting to a cluster, you also supply the database name, If you provide a cluster identifier (dbClusterIdentifier), it must match the cluster identifier stored in the secret. When you are connecting to a serverless workgroup, you also supply the database name.   Temporary credentials - when connecting to your data warehouse, choose one of the following options:   When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift-serverless:GetCredentials operation is required.   When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift:GetClusterCredentialsWithIAM operation is required.   When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the redshift:GetClusterCredentials operation is required.     For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func listSchemas(_ input: ListSchemasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemasResponse {
+    public func listSchemas(_ input: ListSchemasRequest, logger: Logger = .current) async throws -> ListSchemasResponse {
         try await self.client.execute(
             operation: "ListSchemas", 
             path: "/", 
@@ -526,7 +526,7 @@ public struct RedshiftData: AWSService {
         schemaPattern: String? = nil,
         secretArn: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemasResponse {
         let input = ListSchemasRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -545,7 +545,7 @@ public struct RedshiftData: AWSService {
     /// Lists the sessions that the caller created in the last 24 hours. By default, only sessions with a status of AVAILABLE or BUSY are returned. You can filter the results by session status, compute target (cluster or serverless workgroup), or database. To retrieve the metadata for a single session, provide the SessionId parameter. Use NextToken to page through the session list. Returns only the sessions that the caller created. When identity-enhanced role sessions are used, you must provide either the ClusterIdentifier or WorkgroupName parameter to ensure that the IAM Identity Center user can only access the Amazon Redshift IAM Identity Center applications they are assigned. For more information, see  Trusted identity propagation overview.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/", 
@@ -577,7 +577,7 @@ public struct RedshiftData: AWSService {
         sessionId: String? = nil,
         status: SessionStatusString? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -595,7 +595,7 @@ public struct RedshiftData: AWSService {
     /// List of SQL statements. By default, only finished statements are shown. A token is returned to page through the statement list.  When you use identity-enhanced role sessions to list statements, you must provide either the cluster-identifier or workgroup-name parameter. This ensures that the IdC user can only access the Amazon Redshift IdC applications they are assigned. For more information, see  Trusted identity propagation overview. For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func listStatements(_ input: ListStatementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStatementsResponse {
+    public func listStatements(_ input: ListStatementsRequest, logger: Logger = .current) async throws -> ListStatementsResponse {
         try await self.client.execute(
             operation: "ListStatements", 
             path: "/", 
@@ -627,7 +627,7 @@ public struct RedshiftData: AWSService {
         statementName: String? = nil,
         status: StatusString? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStatementsResponse {
         let input = ListStatementsRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -645,7 +645,7 @@ public struct RedshiftData: AWSService {
     /// List the tables in a database. If neither SchemaPattern nor TablePattern are specified, then all tables in the database are returned. A token is returned to page through the table list. Depending on the authorization method, use one of the following combinations of request parameters:    Secrets Manager - when connecting to a cluster, provide the secret-arn of a secret stored in Secrets Manager which has username and password. The specified secret contains credentials to connect to the database you specify. When you are connecting to a cluster, you also supply the database name, If you provide a cluster identifier (dbClusterIdentifier), it must match the cluster identifier stored in the secret. When you are connecting to a serverless workgroup, you also supply the database name.   Temporary credentials - when connecting to your data warehouse, choose one of the following options:   When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift-serverless:GetCredentials operation is required.   When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, arn:iam::123456789012:user:foo has the database user name IAM:foo. Also, permission to call the redshift:GetClusterCredentialsWithIAM operation is required.   When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the redshift:GetClusterCredentials operation is required.     For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
     @Sendable
     @inlinable
-    public func listTables(_ input: ListTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTablesResponse {
+    public func listTables(_ input: ListTablesRequest, logger: Logger = .current) async throws -> ListTablesResponse {
         try await self.client.execute(
             operation: "ListTables", 
             path: "/", 
@@ -681,7 +681,7 @@ public struct RedshiftData: AWSService {
         secretArn: String? = nil,
         tablePattern: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTablesResponse {
         let input = ListTablesRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -720,7 +720,7 @@ extension RedshiftData {
     @inlinable
     public func describeTablePaginator(
         _ input: DescribeTableRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTableRequest, DescribeTableResponse> {
         return .init(
             input: input,
@@ -754,7 +754,7 @@ extension RedshiftData {
         secretArn: String? = nil,
         table: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTableRequest, DescribeTableResponse> {
         let input = DescribeTableRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -778,7 +778,7 @@ extension RedshiftData {
     @inlinable
     public func getStatementResultPaginator(
         _ input: GetStatementResultRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetStatementResultRequest, GetStatementResultResponse> {
         return .init(
             input: input,
@@ -798,7 +798,7 @@ extension RedshiftData {
     public func getStatementResultPaginator(
         id: String,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetStatementResultRequest, GetStatementResultResponse> {
         let input = GetStatementResultRequest(
             id: id, 
@@ -815,7 +815,7 @@ extension RedshiftData {
     @inlinable
     public func getStatementResultV2Paginator(
         _ input: GetStatementResultV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetStatementResultV2Request, GetStatementResultV2Response> {
         return .init(
             input: input,
@@ -835,7 +835,7 @@ extension RedshiftData {
     public func getStatementResultV2Paginator(
         id: String,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetStatementResultV2Request, GetStatementResultV2Response> {
         let input = GetStatementResultV2Request(
             id: id, 
@@ -852,7 +852,7 @@ extension RedshiftData {
     @inlinable
     public func listDatabasesPaginator(
         _ input: ListDatabasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatabasesRequest, ListDatabasesResponse> {
         return .init(
             input: input,
@@ -880,7 +880,7 @@ extension RedshiftData {
         maxResults: Int? = nil,
         secretArn: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatabasesRequest, ListDatabasesResponse> {
         let input = ListDatabasesRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -901,7 +901,7 @@ extension RedshiftData {
     @inlinable
     public func listSchemasPaginator(
         _ input: ListSchemasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemasRequest, ListSchemasResponse> {
         return .init(
             input: input,
@@ -933,7 +933,7 @@ extension RedshiftData {
         schemaPattern: String? = nil,
         secretArn: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemasRequest, ListSchemasResponse> {
         let input = ListSchemasRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -956,7 +956,7 @@ extension RedshiftData {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -986,7 +986,7 @@ extension RedshiftData {
         sessionId: String? = nil,
         status: SessionStatusString? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -1008,7 +1008,7 @@ extension RedshiftData {
     @inlinable
     public func listStatementsPaginator(
         _ input: ListStatementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStatementsRequest, ListStatementsResponse> {
         return .init(
             input: input,
@@ -1038,7 +1038,7 @@ extension RedshiftData {
         statementName: String? = nil,
         status: StatusString? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStatementsRequest, ListStatementsResponse> {
         let input = ListStatementsRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -1060,7 +1060,7 @@ extension RedshiftData {
     @inlinable
     public func listTablesPaginator(
         _ input: ListTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTablesRequest, ListTablesResponse> {
         return .init(
             input: input,
@@ -1094,7 +1094,7 @@ extension RedshiftData {
         secretArn: String? = nil,
         tablePattern: String? = nil,
         workgroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTablesRequest, ListTablesResponse> {
         let input = ListTablesRequest(
             clusterIdentifier: clusterIdentifier, 

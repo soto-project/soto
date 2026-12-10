@@ -130,7 +130,7 @@ public struct CodeBuild: AWSService {
     /// Deletes one or more builds.
     @Sendable
     @inlinable
-    public func batchDeleteBuilds(_ input: BatchDeleteBuildsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteBuildsOutput {
+    public func batchDeleteBuilds(_ input: BatchDeleteBuildsInput, logger: Logger = .current) async throws -> BatchDeleteBuildsOutput {
         try await self.client.execute(
             operation: "BatchDeleteBuilds", 
             path: "/", 
@@ -148,7 +148,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchDeleteBuilds(
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteBuildsOutput {
         let input = BatchDeleteBuildsInput(
             ids: ids
@@ -159,7 +159,7 @@ public struct CodeBuild: AWSService {
     /// Retrieves information about one or more batch builds.
     @Sendable
     @inlinable
-    public func batchGetBuildBatches(_ input: BatchGetBuildBatchesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetBuildBatchesOutput {
+    public func batchGetBuildBatches(_ input: BatchGetBuildBatchesInput, logger: Logger = .current) async throws -> BatchGetBuildBatchesOutput {
         try await self.client.execute(
             operation: "BatchGetBuildBatches", 
             path: "/", 
@@ -177,7 +177,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetBuildBatches(
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetBuildBatchesOutput {
         let input = BatchGetBuildBatchesInput(
             ids: ids
@@ -188,7 +188,7 @@ public struct CodeBuild: AWSService {
     /// Gets information about one or more builds.
     @Sendable
     @inlinable
-    public func batchGetBuilds(_ input: BatchGetBuildsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetBuildsOutput {
+    public func batchGetBuilds(_ input: BatchGetBuildsInput, logger: Logger = .current) async throws -> BatchGetBuildsOutput {
         try await self.client.execute(
             operation: "BatchGetBuilds", 
             path: "/", 
@@ -206,7 +206,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetBuilds(
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetBuildsOutput {
         let input = BatchGetBuildsInput(
             ids: ids
@@ -217,7 +217,7 @@ public struct CodeBuild: AWSService {
     /// Gets information about the command executions.
     @Sendable
     @inlinable
-    public func batchGetCommandExecutions(_ input: BatchGetCommandExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCommandExecutionsOutput {
+    public func batchGetCommandExecutions(_ input: BatchGetCommandExecutionsInput, logger: Logger = .current) async throws -> BatchGetCommandExecutionsOutput {
         try await self.client.execute(
             operation: "BatchGetCommandExecutions", 
             path: "/", 
@@ -237,7 +237,7 @@ public struct CodeBuild: AWSService {
     public func batchGetCommandExecutions(
         commandExecutionIds: [String],
         sandboxId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCommandExecutionsOutput {
         let input = BatchGetCommandExecutionsInput(
             commandExecutionIds: commandExecutionIds, 
@@ -249,7 +249,7 @@ public struct CodeBuild: AWSService {
     /// Gets information about one or more compute fleets.
     @Sendable
     @inlinable
-    public func batchGetFleets(_ input: BatchGetFleetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetFleetsOutput {
+    public func batchGetFleets(_ input: BatchGetFleetsInput, logger: Logger = .current) async throws -> BatchGetFleetsOutput {
         try await self.client.execute(
             operation: "BatchGetFleets", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetFleets(
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetFleetsOutput {
         let input = BatchGetFleetsInput(
             names: names
@@ -278,7 +278,7 @@ public struct CodeBuild: AWSService {
     /// Gets information about one or more build projects.
     @Sendable
     @inlinable
-    public func batchGetProjects(_ input: BatchGetProjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetProjectsOutput {
+    public func batchGetProjects(_ input: BatchGetProjectsInput, logger: Logger = .current) async throws -> BatchGetProjectsOutput {
         try await self.client.execute(
             operation: "BatchGetProjects", 
             path: "/", 
@@ -296,7 +296,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetProjects(
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetProjectsOutput {
         let input = BatchGetProjectsInput(
             names: names
@@ -307,7 +307,7 @@ public struct CodeBuild: AWSService {
     ///  Returns an array of report groups.
     @Sendable
     @inlinable
-    public func batchGetReportGroups(_ input: BatchGetReportGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetReportGroupsOutput {
+    public func batchGetReportGroups(_ input: BatchGetReportGroupsInput, logger: Logger = .current) async throws -> BatchGetReportGroupsOutput {
         try await self.client.execute(
             operation: "BatchGetReportGroups", 
             path: "/", 
@@ -325,7 +325,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetReportGroups(
         reportGroupArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetReportGroupsOutput {
         let input = BatchGetReportGroupsInput(
             reportGroupArns: reportGroupArns
@@ -336,7 +336,7 @@ public struct CodeBuild: AWSService {
     ///  Returns an array of reports.
     @Sendable
     @inlinable
-    public func batchGetReports(_ input: BatchGetReportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetReportsOutput {
+    public func batchGetReports(_ input: BatchGetReportsInput, logger: Logger = .current) async throws -> BatchGetReportsOutput {
         try await self.client.execute(
             operation: "BatchGetReports", 
             path: "/", 
@@ -354,7 +354,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetReports(
         reportArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetReportsOutput {
         let input = BatchGetReportsInput(
             reportArns: reportArns
@@ -365,7 +365,7 @@ public struct CodeBuild: AWSService {
     /// Gets information about the sandbox status.
     @Sendable
     @inlinable
-    public func batchGetSandboxes(_ input: BatchGetSandboxesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSandboxesOutput {
+    public func batchGetSandboxes(_ input: BatchGetSandboxesInput, logger: Logger = .current) async throws -> BatchGetSandboxesOutput {
         try await self.client.execute(
             operation: "BatchGetSandboxes", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func batchGetSandboxes(
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSandboxesOutput {
         let input = BatchGetSandboxesInput(
             ids: ids
@@ -394,7 +394,7 @@ public struct CodeBuild: AWSService {
     /// Creates a compute fleet.
     @Sendable
     @inlinable
-    public func createFleet(_ input: CreateFleetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFleetOutput {
+    public func createFleet(_ input: CreateFleetInput, logger: Logger = .current) async throws -> CreateFleetOutput {
         try await self.client.execute(
             operation: "CreateFleet", 
             path: "/", 
@@ -434,7 +434,7 @@ public struct CodeBuild: AWSService {
         scalingConfiguration: ScalingConfigurationInput? = nil,
         tags: [Tag]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFleetOutput {
         let input = CreateFleetInput(
             baseCapacity: baseCapacity, 
@@ -456,7 +456,7 @@ public struct CodeBuild: AWSService {
     /// Creates a build project.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectOutput {
+    public func createProject(_ input: CreateProjectInput, logger: Logger = .current) async throws -> CreateProjectOutput {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/", 
@@ -516,7 +516,7 @@ public struct CodeBuild: AWSService {
         tags: [Tag]? = nil,
         timeoutInMinutes: Int? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectOutput {
         let input = CreateProjectInput(
             artifacts: artifacts, 
@@ -548,7 +548,7 @@ public struct CodeBuild: AWSService {
     ///  Creates a report group. A report group contains a collection of reports.
     @Sendable
     @inlinable
-    public func createReportGroup(_ input: CreateReportGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReportGroupOutput {
+    public func createReportGroup(_ input: CreateReportGroupInput, logger: Logger = .current) async throws -> CreateReportGroupOutput {
         try await self.client.execute(
             operation: "CreateReportGroup", 
             path: "/", 
@@ -572,7 +572,7 @@ public struct CodeBuild: AWSService {
         name: String,
         tags: [Tag]? = nil,
         type: ReportType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReportGroupOutput {
         let input = CreateReportGroupInput(
             exportConfig: exportConfig, 
@@ -586,7 +586,7 @@ public struct CodeBuild: AWSService {
     /// For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, enables CodeBuild to start rebuilding the source code every time a code change is pushed to the repository.  If you enable webhooks for an CodeBuild project, and the project is used as a build step in CodePipeline, then two identical builds are created for each commit. One build is triggered through webhooks, and one through CodePipeline. Because billing is on a per-build basis, you are billed for both builds. Therefore, if you are using CodePipeline, we recommend that you disable webhooks in CodeBuild. In the CodeBuild console, clear the Webhook box. For more information, see step 5 in Change a Build Project's Settings.
     @Sendable
     @inlinable
-    public func createWebhook(_ input: CreateWebhookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebhookOutput {
+    public func createWebhook(_ input: CreateWebhookInput, logger: Logger = .current) async throws -> CreateWebhookOutput {
         try await self.client.execute(
             operation: "CreateWebhook", 
             path: "/", 
@@ -616,7 +616,7 @@ public struct CodeBuild: AWSService {
         projectName: String,
         pullRequestBuildPolicy: PullRequestBuildPolicy? = nil,
         scopeConfiguration: ScopeConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebhookOutput {
         let input = CreateWebhookInput(
             branchFilter: branchFilter, 
@@ -633,7 +633,7 @@ public struct CodeBuild: AWSService {
     /// Deletes a batch build.
     @Sendable
     @inlinable
-    public func deleteBuildBatch(_ input: DeleteBuildBatchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBuildBatchOutput {
+    public func deleteBuildBatch(_ input: DeleteBuildBatchInput, logger: Logger = .current) async throws -> DeleteBuildBatchOutput {
         try await self.client.execute(
             operation: "DeleteBuildBatch", 
             path: "/", 
@@ -651,7 +651,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteBuildBatch(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBuildBatchOutput {
         let input = DeleteBuildBatchInput(
             id: id
@@ -662,7 +662,7 @@ public struct CodeBuild: AWSService {
     /// Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted.
     @Sendable
     @inlinable
-    public func deleteFleet(_ input: DeleteFleetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFleetOutput {
+    public func deleteFleet(_ input: DeleteFleetInput, logger: Logger = .current) async throws -> DeleteFleetOutput {
         try await self.client.execute(
             operation: "DeleteFleet", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteFleet(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFleetOutput {
         let input = DeleteFleetInput(
             arn: arn
@@ -691,7 +691,7 @@ public struct CodeBuild: AWSService {
     ///  Deletes a build project. When you delete a project, its builds are not deleted.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectOutput {
+    public func deleteProject(_ input: DeleteProjectInput, logger: Logger = .current) async throws -> DeleteProjectOutput {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/", 
@@ -709,7 +709,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteProject(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectOutput {
         let input = DeleteProjectInput(
             name: name
@@ -720,7 +720,7 @@ public struct CodeBuild: AWSService {
     ///  Deletes a report.
     @Sendable
     @inlinable
-    public func deleteReport(_ input: DeleteReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReportOutput {
+    public func deleteReport(_ input: DeleteReportInput, logger: Logger = .current) async throws -> DeleteReportOutput {
         try await self.client.execute(
             operation: "DeleteReport", 
             path: "/", 
@@ -738,7 +738,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteReport(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReportOutput {
         let input = DeleteReportInput(
             arn: arn
@@ -749,7 +749,7 @@ public struct CodeBuild: AWSService {
     /// Deletes a report group. Before you delete a report group, you must delete its reports.
     @Sendable
     @inlinable
-    public func deleteReportGroup(_ input: DeleteReportGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReportGroupOutput {
+    public func deleteReportGroup(_ input: DeleteReportGroupInput, logger: Logger = .current) async throws -> DeleteReportGroupOutput {
         try await self.client.execute(
             operation: "DeleteReportGroup", 
             path: "/", 
@@ -769,7 +769,7 @@ public struct CodeBuild: AWSService {
     public func deleteReportGroup(
         arn: String,
         deleteReports: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReportGroupOutput {
         let input = DeleteReportGroupInput(
             arn: arn, 
@@ -781,7 +781,7 @@ public struct CodeBuild: AWSService {
     ///  Deletes a resource policy that is identified by its resource ARN.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyOutput {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyInput, logger: Logger = .current) async throws -> DeleteResourcePolicyOutput {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -799,7 +799,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyOutput {
         let input = DeleteResourcePolicyInput(
             resourceArn: resourceArn
@@ -810,7 +810,7 @@ public struct CodeBuild: AWSService {
     ///  Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials.
     @Sendable
     @inlinable
-    public func deleteSourceCredentials(_ input: DeleteSourceCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSourceCredentialsOutput {
+    public func deleteSourceCredentials(_ input: DeleteSourceCredentialsInput, logger: Logger = .current) async throws -> DeleteSourceCredentialsOutput {
         try await self.client.execute(
             operation: "DeleteSourceCredentials", 
             path: "/", 
@@ -828,7 +828,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteSourceCredentials(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSourceCredentialsOutput {
         let input = DeleteSourceCredentialsInput(
             arn: arn
@@ -839,7 +839,7 @@ public struct CodeBuild: AWSService {
     /// For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, stops CodeBuild from rebuilding the source code every time a code change is pushed to the repository.
     @Sendable
     @inlinable
-    public func deleteWebhook(_ input: DeleteWebhookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebhookOutput {
+    public func deleteWebhook(_ input: DeleteWebhookInput, logger: Logger = .current) async throws -> DeleteWebhookOutput {
         try await self.client.execute(
             operation: "DeleteWebhook", 
             path: "/", 
@@ -857,7 +857,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func deleteWebhook(
         projectName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebhookOutput {
         let input = DeleteWebhookInput(
             projectName: projectName
@@ -868,7 +868,7 @@ public struct CodeBuild: AWSService {
     /// Retrieves one or more code coverage reports.
     @Sendable
     @inlinable
-    public func describeCodeCoverages(_ input: DescribeCodeCoveragesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCodeCoveragesOutput {
+    public func describeCodeCoverages(_ input: DescribeCodeCoveragesInput, logger: Logger = .current) async throws -> DescribeCodeCoveragesOutput {
         try await self.client.execute(
             operation: "DescribeCodeCoverages", 
             path: "/", 
@@ -898,7 +898,7 @@ public struct CodeBuild: AWSService {
         reportArn: String,
         sortBy: ReportCodeCoverageSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCodeCoveragesOutput {
         let input = DescribeCodeCoveragesInput(
             maxLineCoveragePercentage: maxLineCoveragePercentage, 
@@ -915,7 +915,7 @@ public struct CodeBuild: AWSService {
     ///  Returns a list of details about test cases for a report.
     @Sendable
     @inlinable
-    public func describeTestCases(_ input: DescribeTestCasesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTestCasesOutput {
+    public func describeTestCases(_ input: DescribeTestCasesInput, logger: Logger = .current) async throws -> DescribeTestCasesOutput {
         try await self.client.execute(
             operation: "DescribeTestCases", 
             path: "/", 
@@ -939,7 +939,7 @@ public struct CodeBuild: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTestCasesOutput {
         let input = DescribeTestCasesInput(
             filter: filter, 
@@ -953,7 +953,7 @@ public struct CodeBuild: AWSService {
     /// Analyzes and accumulates test report values for the specified test reports.
     @Sendable
     @inlinable
-    public func getReportGroupTrend(_ input: GetReportGroupTrendInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReportGroupTrendOutput {
+    public func getReportGroupTrend(_ input: GetReportGroupTrendInput, logger: Logger = .current) async throws -> GetReportGroupTrendOutput {
         try await self.client.execute(
             operation: "GetReportGroupTrend", 
             path: "/", 
@@ -975,7 +975,7 @@ public struct CodeBuild: AWSService {
         numOfReports: Int? = nil,
         reportGroupArn: String,
         trendField: ReportGroupTrendFieldType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReportGroupTrendOutput {
         let input = GetReportGroupTrendInput(
             numOfReports: numOfReports, 
@@ -988,7 +988,7 @@ public struct CodeBuild: AWSService {
     ///  Gets a resource policy that is identified by its resource ARN.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyOutput {
+    public func getResourcePolicy(_ input: GetResourcePolicyInput, logger: Logger = .current) async throws -> GetResourcePolicyOutput {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -1006,7 +1006,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyOutput {
         let input = GetResourcePolicyInput(
             resourceArn: resourceArn
@@ -1017,7 +1017,7 @@ public struct CodeBuild: AWSService {
     ///  Imports the source repository credentials for an CodeBuild project that has its source code stored in a GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket repository.
     @Sendable
     @inlinable
-    public func importSourceCredentials(_ input: ImportSourceCredentialsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportSourceCredentialsOutput {
+    public func importSourceCredentials(_ input: ImportSourceCredentialsInput, logger: Logger = .current) async throws -> ImportSourceCredentialsOutput {
         try await self.client.execute(
             operation: "ImportSourceCredentials", 
             path: "/", 
@@ -1043,7 +1043,7 @@ public struct CodeBuild: AWSService {
         shouldOverwrite: Bool? = nil,
         token: String,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportSourceCredentialsOutput {
         let input = ImportSourceCredentialsInput(
             authType: authType, 
@@ -1058,7 +1058,7 @@ public struct CodeBuild: AWSService {
     /// Resets the cache for a project.
     @Sendable
     @inlinable
-    public func invalidateProjectCache(_ input: InvalidateProjectCacheInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvalidateProjectCacheOutput {
+    public func invalidateProjectCache(_ input: InvalidateProjectCacheInput, logger: Logger = .current) async throws -> InvalidateProjectCacheOutput {
         try await self.client.execute(
             operation: "InvalidateProjectCache", 
             path: "/", 
@@ -1076,7 +1076,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func invalidateProjectCache(
         projectName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvalidateProjectCacheOutput {
         let input = InvalidateProjectCacheInput(
             projectName: projectName
@@ -1087,7 +1087,7 @@ public struct CodeBuild: AWSService {
     /// Retrieves the identifiers of your build batches in the current region.
     @Sendable
     @inlinable
-    public func listBuildBatches(_ input: ListBuildBatchesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBuildBatchesOutput {
+    public func listBuildBatches(_ input: ListBuildBatchesInput, logger: Logger = .current) async throws -> ListBuildBatchesOutput {
         try await self.client.execute(
             operation: "ListBuildBatches", 
             path: "/", 
@@ -1111,7 +1111,7 @@ public struct CodeBuild: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBuildBatchesOutput {
         let input = ListBuildBatchesInput(
             filter: filter, 
@@ -1125,7 +1125,7 @@ public struct CodeBuild: AWSService {
     /// Retrieves the identifiers of the build batches for a specific project.
     @Sendable
     @inlinable
-    public func listBuildBatchesForProject(_ input: ListBuildBatchesForProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBuildBatchesForProjectOutput {
+    public func listBuildBatchesForProject(_ input: ListBuildBatchesForProjectInput, logger: Logger = .current) async throws -> ListBuildBatchesForProjectOutput {
         try await self.client.execute(
             operation: "ListBuildBatchesForProject", 
             path: "/", 
@@ -1151,7 +1151,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         projectName: String? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBuildBatchesForProjectOutput {
         let input = ListBuildBatchesForProjectInput(
             filter: filter, 
@@ -1166,7 +1166,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of build IDs, with each build ID representing a single build.
     @Sendable
     @inlinable
-    public func listBuilds(_ input: ListBuildsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBuildsOutput {
+    public func listBuilds(_ input: ListBuildsInput, logger: Logger = .current) async throws -> ListBuildsOutput {
         try await self.client.execute(
             operation: "ListBuilds", 
             path: "/", 
@@ -1186,7 +1186,7 @@ public struct CodeBuild: AWSService {
     public func listBuilds(
         nextToken: String? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBuildsOutput {
         let input = ListBuildsInput(
             nextToken: nextToken, 
@@ -1198,7 +1198,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of build identifiers for the specified build project, with each build identifier representing a single build.
     @Sendable
     @inlinable
-    public func listBuildsForProject(_ input: ListBuildsForProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBuildsForProjectOutput {
+    public func listBuildsForProject(_ input: ListBuildsForProjectInput, logger: Logger = .current) async throws -> ListBuildsForProjectOutput {
         try await self.client.execute(
             operation: "ListBuildsForProject", 
             path: "/", 
@@ -1220,7 +1220,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         projectName: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBuildsForProjectOutput {
         let input = ListBuildsForProjectInput(
             nextToken: nextToken, 
@@ -1233,7 +1233,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of command executions for a sandbox.
     @Sendable
     @inlinable
-    public func listCommandExecutionsForSandbox(_ input: ListCommandExecutionsForSandboxInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommandExecutionsForSandboxOutput {
+    public func listCommandExecutionsForSandbox(_ input: ListCommandExecutionsForSandboxInput, logger: Logger = .current) async throws -> ListCommandExecutionsForSandboxOutput {
         try await self.client.execute(
             operation: "ListCommandExecutionsForSandbox", 
             path: "/", 
@@ -1257,7 +1257,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         sandboxId: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommandExecutionsForSandboxOutput {
         let input = ListCommandExecutionsForSandboxInput(
             maxResults: maxResults, 
@@ -1271,7 +1271,7 @@ public struct CodeBuild: AWSService {
     /// Gets information about Docker images that are managed by CodeBuild.
     @Sendable
     @inlinable
-    public func listCuratedEnvironmentImages(logger: Logger = AWSClient.loggingDisabled) async throws -> ListCuratedEnvironmentImagesOutput {
+    public func listCuratedEnvironmentImages(logger: Logger = .current) async throws -> ListCuratedEnvironmentImagesOutput {
         try await self.client.execute(
             operation: "ListCuratedEnvironmentImages", 
             path: "/", 
@@ -1284,7 +1284,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of compute fleet names with each compute fleet name representing a single compute fleet.
     @Sendable
     @inlinable
-    public func listFleets(_ input: ListFleetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFleetsOutput {
+    public func listFleets(_ input: ListFleetsInput, logger: Logger = .current) async throws -> ListFleetsOutput {
         try await self.client.execute(
             operation: "ListFleets", 
             path: "/", 
@@ -1308,7 +1308,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         sortBy: FleetSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFleetsOutput {
         let input = ListFleetsInput(
             maxResults: maxResults, 
@@ -1322,7 +1322,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of build project names, with each build project name representing a single build project.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsOutput {
+    public func listProjects(_ input: ListProjectsInput, logger: Logger = .current) async throws -> ListProjectsOutput {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/", 
@@ -1344,7 +1344,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         sortBy: ProjectSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsOutput {
         let input = ListProjectsInput(
             nextToken: nextToken, 
@@ -1357,7 +1357,7 @@ public struct CodeBuild: AWSService {
     ///  Gets a list ARNs for the report groups in the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listReportGroups(_ input: ListReportGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportGroupsOutput {
+    public func listReportGroups(_ input: ListReportGroupsInput, logger: Logger = .current) async throws -> ListReportGroupsOutput {
         try await self.client.execute(
             operation: "ListReportGroups", 
             path: "/", 
@@ -1381,7 +1381,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         sortBy: ReportGroupSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportGroupsOutput {
         let input = ListReportGroupsInput(
             maxResults: maxResults, 
@@ -1395,7 +1395,7 @@ public struct CodeBuild: AWSService {
     ///  Returns a list of ARNs for the reports in the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listReports(_ input: ListReportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportsOutput {
+    public func listReports(_ input: ListReportsInput, logger: Logger = .current) async throws -> ListReportsOutput {
         try await self.client.execute(
             operation: "ListReports", 
             path: "/", 
@@ -1419,7 +1419,7 @@ public struct CodeBuild: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportsOutput {
         let input = ListReportsInput(
             filter: filter, 
@@ -1433,7 +1433,7 @@ public struct CodeBuild: AWSService {
     ///  Returns a list of ARNs for the reports that belong to a ReportGroup.
     @Sendable
     @inlinable
-    public func listReportsForReportGroup(_ input: ListReportsForReportGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportsForReportGroupOutput {
+    public func listReportsForReportGroup(_ input: ListReportsForReportGroupInput, logger: Logger = .current) async throws -> ListReportsForReportGroupOutput {
         try await self.client.execute(
             operation: "ListReportsForReportGroup", 
             path: "/", 
@@ -1459,7 +1459,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         reportGroupArn: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportsForReportGroupOutput {
         let input = ListReportsForReportGroupInput(
             filter: filter, 
@@ -1474,7 +1474,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of sandboxes.
     @Sendable
     @inlinable
-    public func listSandboxes(_ input: ListSandboxesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSandboxesOutput {
+    public func listSandboxes(_ input: ListSandboxesInput, logger: Logger = .current) async throws -> ListSandboxesOutput {
         try await self.client.execute(
             operation: "ListSandboxes", 
             path: "/", 
@@ -1496,7 +1496,7 @@ public struct CodeBuild: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSandboxesOutput {
         let input = ListSandboxesInput(
             maxResults: maxResults, 
@@ -1509,7 +1509,7 @@ public struct CodeBuild: AWSService {
     /// Gets a list of sandboxes for a given project.
     @Sendable
     @inlinable
-    public func listSandboxesForProject(_ input: ListSandboxesForProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSandboxesForProjectOutput {
+    public func listSandboxesForProject(_ input: ListSandboxesForProjectInput, logger: Logger = .current) async throws -> ListSandboxesForProjectOutput {
         try await self.client.execute(
             operation: "ListSandboxesForProject", 
             path: "/", 
@@ -1533,7 +1533,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         projectName: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSandboxesForProjectOutput {
         let input = ListSandboxesForProjectInput(
             maxResults: maxResults, 
@@ -1547,7 +1547,7 @@ public struct CodeBuild: AWSService {
     ///  Gets a list of projects that are shared with other Amazon Web Services accounts or users.
     @Sendable
     @inlinable
-    public func listSharedProjects(_ input: ListSharedProjectsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSharedProjectsOutput {
+    public func listSharedProjects(_ input: ListSharedProjectsInput, logger: Logger = .current) async throws -> ListSharedProjectsOutput {
         try await self.client.execute(
             operation: "ListSharedProjects", 
             path: "/", 
@@ -1571,7 +1571,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         sortBy: SharedResourceSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSharedProjectsOutput {
         let input = ListSharedProjectsInput(
             maxResults: maxResults, 
@@ -1585,7 +1585,7 @@ public struct CodeBuild: AWSService {
     ///  Gets a list of report groups that are shared with other Amazon Web Services accounts or users.
     @Sendable
     @inlinable
-    public func listSharedReportGroups(_ input: ListSharedReportGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSharedReportGroupsOutput {
+    public func listSharedReportGroups(_ input: ListSharedReportGroupsInput, logger: Logger = .current) async throws -> ListSharedReportGroupsOutput {
         try await self.client.execute(
             operation: "ListSharedReportGroups", 
             path: "/", 
@@ -1609,7 +1609,7 @@ public struct CodeBuild: AWSService {
         nextToken: String? = nil,
         sortBy: SharedResourceSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSharedReportGroupsOutput {
         let input = ListSharedReportGroupsInput(
             maxResults: maxResults, 
@@ -1623,7 +1623,7 @@ public struct CodeBuild: AWSService {
     ///  Returns a list of SourceCredentialsInfo objects.
     @Sendable
     @inlinable
-    public func listSourceCredentials(logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceCredentialsOutput {
+    public func listSourceCredentials(logger: Logger = .current) async throws -> ListSourceCredentialsOutput {
         try await self.client.execute(
             operation: "ListSourceCredentials", 
             path: "/", 
@@ -1636,7 +1636,7 @@ public struct CodeBuild: AWSService {
     ///  Stores a resource policy for the ARN of a Project or ReportGroup object.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyOutput {
+    public func putResourcePolicy(_ input: PutResourcePolicyInput, logger: Logger = .current) async throws -> PutResourcePolicyOutput {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -1656,7 +1656,7 @@ public struct CodeBuild: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyOutput {
         let input = PutResourcePolicyInput(
             policy: policy, 
@@ -1668,7 +1668,7 @@ public struct CodeBuild: AWSService {
     /// Restarts a build.
     @Sendable
     @inlinable
-    public func retryBuild(_ input: RetryBuildInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryBuildOutput {
+    public func retryBuild(_ input: RetryBuildInput, logger: Logger = .current) async throws -> RetryBuildOutput {
         try await self.client.execute(
             operation: "RetryBuild", 
             path: "/", 
@@ -1688,7 +1688,7 @@ public struct CodeBuild: AWSService {
     public func retryBuild(
         id: String? = nil,
         idempotencyToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryBuildOutput {
         let input = RetryBuildInput(
             id: id, 
@@ -1700,7 +1700,7 @@ public struct CodeBuild: AWSService {
     /// Restarts a failed batch build. Only batch builds that have failed can be retried.
     @Sendable
     @inlinable
-    public func retryBuildBatch(_ input: RetryBuildBatchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryBuildBatchOutput {
+    public func retryBuildBatch(_ input: RetryBuildBatchInput, logger: Logger = .current) async throws -> RetryBuildBatchOutput {
         try await self.client.execute(
             operation: "RetryBuildBatch", 
             path: "/", 
@@ -1722,7 +1722,7 @@ public struct CodeBuild: AWSService {
         id: String? = nil,
         idempotencyToken: String? = nil,
         retryType: RetryBuildBatchType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryBuildBatchOutput {
         let input = RetryBuildBatchInput(
             id: id, 
@@ -1735,7 +1735,7 @@ public struct CodeBuild: AWSService {
     /// Starts running a build with the settings defined in the project. These setting include: how to run a build,  where to get the source code, which build environment to use, which build commands to run, and where to store the build output. You can also start a build run by overriding some of the build settings in the project. The overrides only apply for that  specific start build request. The settings in the project are unaltered.
     @Sendable
     @inlinable
-    public func startBuild(_ input: StartBuildInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBuildOutput {
+    public func startBuild(_ input: StartBuildInput, logger: Logger = .current) async throws -> StartBuildOutput {
         try await self.client.execute(
             operation: "StartBuild", 
             path: "/", 
@@ -1819,7 +1819,7 @@ public struct CodeBuild: AWSService {
         sourceTypeOverride: SourceType? = nil,
         sourceVersion: String? = nil,
         timeoutInMinutesOverride: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBuildOutput {
         let input = StartBuildInput(
             artifactsOverride: artifactsOverride, 
@@ -1863,7 +1863,7 @@ public struct CodeBuild: AWSService {
     /// Starts a batch build for a project.
     @Sendable
     @inlinable
-    public func startBuildBatch(_ input: StartBuildBatchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBuildBatchOutput {
+    public func startBuildBatch(_ input: StartBuildBatchInput, logger: Logger = .current) async throws -> StartBuildBatchOutput {
         try await self.client.execute(
             operation: "StartBuildBatch", 
             path: "/", 
@@ -1941,7 +1941,7 @@ public struct CodeBuild: AWSService {
         sourceLocationOverride: String? = nil,
         sourceTypeOverride: SourceType? = nil,
         sourceVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBuildBatchOutput {
         let input = StartBuildBatchInput(
             artifactsOverride: artifactsOverride, 
@@ -1982,7 +1982,7 @@ public struct CodeBuild: AWSService {
     /// Starts a command execution.
     @Sendable
     @inlinable
-    public func startCommandExecution(_ input: StartCommandExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCommandExecutionOutput {
+    public func startCommandExecution(_ input: StartCommandExecutionInput, logger: Logger = .current) async throws -> StartCommandExecutionOutput {
         try await self.client.execute(
             operation: "StartCommandExecution", 
             path: "/", 
@@ -2004,7 +2004,7 @@ public struct CodeBuild: AWSService {
         command: String,
         sandboxId: String,
         type: CommandType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCommandExecutionOutput {
         let input = StartCommandExecutionInput(
             command: command, 
@@ -2017,7 +2017,7 @@ public struct CodeBuild: AWSService {
     /// Starts a sandbox.
     @Sendable
     @inlinable
-    public func startSandbox(_ input: StartSandboxInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSandboxOutput {
+    public func startSandbox(_ input: StartSandboxInput, logger: Logger = .current) async throws -> StartSandboxOutput {
         try await self.client.execute(
             operation: "StartSandbox", 
             path: "/", 
@@ -2037,7 +2037,7 @@ public struct CodeBuild: AWSService {
     public func startSandbox(
         idempotencyToken: String? = nil,
         projectName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSandboxOutput {
         let input = StartSandboxInput(
             idempotencyToken: idempotencyToken, 
@@ -2049,7 +2049,7 @@ public struct CodeBuild: AWSService {
     /// Starts a sandbox connection.
     @Sendable
     @inlinable
-    public func startSandboxConnection(_ input: StartSandboxConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSandboxConnectionOutput {
+    public func startSandboxConnection(_ input: StartSandboxConnectionInput, logger: Logger = .current) async throws -> StartSandboxConnectionOutput {
         try await self.client.execute(
             operation: "StartSandboxConnection", 
             path: "/", 
@@ -2067,7 +2067,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func startSandboxConnection(
         sandboxId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSandboxConnectionOutput {
         let input = StartSandboxConnectionInput(
             sandboxId: sandboxId
@@ -2078,7 +2078,7 @@ public struct CodeBuild: AWSService {
     /// Attempts to stop running a build.
     @Sendable
     @inlinable
-    public func stopBuild(_ input: StopBuildInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopBuildOutput {
+    public func stopBuild(_ input: StopBuildInput, logger: Logger = .current) async throws -> StopBuildOutput {
         try await self.client.execute(
             operation: "StopBuild", 
             path: "/", 
@@ -2096,7 +2096,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func stopBuild(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopBuildOutput {
         let input = StopBuildInput(
             id: id
@@ -2107,7 +2107,7 @@ public struct CodeBuild: AWSService {
     /// Stops a running batch build.
     @Sendable
     @inlinable
-    public func stopBuildBatch(_ input: StopBuildBatchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopBuildBatchOutput {
+    public func stopBuildBatch(_ input: StopBuildBatchInput, logger: Logger = .current) async throws -> StopBuildBatchOutput {
         try await self.client.execute(
             operation: "StopBuildBatch", 
             path: "/", 
@@ -2125,7 +2125,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func stopBuildBatch(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopBuildBatchOutput {
         let input = StopBuildBatchInput(
             id: id
@@ -2136,7 +2136,7 @@ public struct CodeBuild: AWSService {
     /// Stops a sandbox.
     @Sendable
     @inlinable
-    public func stopSandbox(_ input: StopSandboxInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSandboxOutput {
+    public func stopSandbox(_ input: StopSandboxInput, logger: Logger = .current) async throws -> StopSandboxOutput {
         try await self.client.execute(
             operation: "StopSandbox", 
             path: "/", 
@@ -2154,7 +2154,7 @@ public struct CodeBuild: AWSService {
     @inlinable
     public func stopSandbox(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSandboxOutput {
         let input = StopSandboxInput(
             id: id
@@ -2165,7 +2165,7 @@ public struct CodeBuild: AWSService {
     /// Updates a compute fleet.
     @Sendable
     @inlinable
-    public func updateFleet(_ input: UpdateFleetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFleetOutput {
+    public func updateFleet(_ input: UpdateFleetInput, logger: Logger = .current) async throws -> UpdateFleetOutput {
         try await self.client.execute(
             operation: "UpdateFleet", 
             path: "/", 
@@ -2205,7 +2205,7 @@ public struct CodeBuild: AWSService {
         scalingConfiguration: ScalingConfigurationInput? = nil,
         tags: [Tag]? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFleetOutput {
         let input = UpdateFleetInput(
             arn: arn, 
@@ -2227,7 +2227,7 @@ public struct CodeBuild: AWSService {
     /// Changes the settings of a build project.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectOutput {
+    public func updateProject(_ input: UpdateProjectInput, logger: Logger = .current) async throws -> UpdateProjectOutput {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/", 
@@ -2287,7 +2287,7 @@ public struct CodeBuild: AWSService {
         tags: [Tag]? = nil,
         timeoutInMinutes: Int? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectOutput {
         let input = UpdateProjectInput(
             artifacts: artifacts, 
@@ -2319,7 +2319,7 @@ public struct CodeBuild: AWSService {
     /// Changes the public visibility for a project. The project's build results, logs, and artifacts are available to the general public.  For more information, see Public build projects in the CodeBuild User Guide.  The following should be kept in mind when making your projects public:   All of a project's build results, logs, and artifacts, including builds that were run when the project was private, are available to the general public.   All build logs and artifacts are available to the public. Environment variables, source code, and other sensitive information may have been output to the build logs and artifacts. You must be careful about what information is output to the build logs. Some best practice are:   Do not store sensitive values in environment variables. We recommend that you use an Amazon EC2 Systems Manager Parameter Store or Secrets Manager to store sensitive values.   Follow Best practices for using webhooks in the CodeBuild User Guide to limit which entities can trigger a build, and do not store the buildspec in the project itself, to ensure that your webhooks are as secure as possible.     A malicious user can use public builds to distribute malicious artifacts. We recommend that you review all pull requests to verify that the pull request is a legitimate change. We also recommend that you validate any artifacts with their checksums to make sure that the correct artifacts are being downloaded.
     @Sendable
     @inlinable
-    public func updateProjectVisibility(_ input: UpdateProjectVisibilityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectVisibilityOutput {
+    public func updateProjectVisibility(_ input: UpdateProjectVisibilityInput, logger: Logger = .current) async throws -> UpdateProjectVisibilityOutput {
         try await self.client.execute(
             operation: "UpdateProjectVisibility", 
             path: "/", 
@@ -2341,7 +2341,7 @@ public struct CodeBuild: AWSService {
         projectArn: String,
         projectVisibility: ProjectVisibilityType,
         resourceAccessRole: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectVisibilityOutput {
         let input = UpdateProjectVisibilityInput(
             projectArn: projectArn, 
@@ -2354,7 +2354,7 @@ public struct CodeBuild: AWSService {
     ///  Updates a report group.
     @Sendable
     @inlinable
-    public func updateReportGroup(_ input: UpdateReportGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReportGroupOutput {
+    public func updateReportGroup(_ input: UpdateReportGroupInput, logger: Logger = .current) async throws -> UpdateReportGroupOutput {
         try await self.client.execute(
             operation: "UpdateReportGroup", 
             path: "/", 
@@ -2376,7 +2376,7 @@ public struct CodeBuild: AWSService {
         arn: String,
         exportConfig: ReportExportConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReportGroupOutput {
         let input = UpdateReportGroupInput(
             arn: arn, 
@@ -2389,7 +2389,7 @@ public struct CodeBuild: AWSService {
     ///  Updates the webhook associated with an CodeBuild build project.   If you use Bitbucket for your repository, rotateSecret is ignored.
     @Sendable
     @inlinable
-    public func updateWebhook(_ input: UpdateWebhookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebhookOutput {
+    public func updateWebhook(_ input: UpdateWebhookInput, logger: Logger = .current) async throws -> UpdateWebhookOutput {
         try await self.client.execute(
             operation: "UpdateWebhook", 
             path: "/", 
@@ -2417,7 +2417,7 @@ public struct CodeBuild: AWSService {
         projectName: String,
         pullRequestBuildPolicy: PullRequestBuildPolicy? = nil,
         rotateSecret: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebhookOutput {
         let input = UpdateWebhookInput(
             branchFilter: branchFilter, 
@@ -2452,7 +2452,7 @@ extension CodeBuild {
     @inlinable
     public func describeCodeCoveragesPaginator(
         _ input: DescribeCodeCoveragesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCodeCoveragesInput, DescribeCodeCoveragesOutput> {
         return .init(
             input: input,
@@ -2480,7 +2480,7 @@ extension CodeBuild {
         reportArn: String,
         sortBy: ReportCodeCoverageSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCodeCoveragesInput, DescribeCodeCoveragesOutput> {
         let input = DescribeCodeCoveragesInput(
             maxLineCoveragePercentage: maxLineCoveragePercentage, 
@@ -2501,7 +2501,7 @@ extension CodeBuild {
     @inlinable
     public func describeTestCasesPaginator(
         _ input: DescribeTestCasesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTestCasesInput, DescribeTestCasesOutput> {
         return .init(
             input: input,
@@ -2523,7 +2523,7 @@ extension CodeBuild {
         filter: TestCaseFilter? = nil,
         maxResults: Int? = nil,
         reportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTestCasesInput, DescribeTestCasesOutput> {
         let input = DescribeTestCasesInput(
             filter: filter, 
@@ -2541,7 +2541,7 @@ extension CodeBuild {
     @inlinable
     public func listBuildBatchesPaginator(
         _ input: ListBuildBatchesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBuildBatchesInput, ListBuildBatchesOutput> {
         return .init(
             input: input,
@@ -2563,7 +2563,7 @@ extension CodeBuild {
         filter: BuildBatchFilter? = nil,
         maxResults: Int? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBuildBatchesInput, ListBuildBatchesOutput> {
         let input = ListBuildBatchesInput(
             filter: filter, 
@@ -2581,7 +2581,7 @@ extension CodeBuild {
     @inlinable
     public func listBuildBatchesForProjectPaginator(
         _ input: ListBuildBatchesForProjectInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBuildBatchesForProjectInput, ListBuildBatchesForProjectOutput> {
         return .init(
             input: input,
@@ -2605,7 +2605,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         projectName: String? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBuildBatchesForProjectInput, ListBuildBatchesForProjectOutput> {
         let input = ListBuildBatchesForProjectInput(
             filter: filter, 
@@ -2624,7 +2624,7 @@ extension CodeBuild {
     @inlinable
     public func listBuildsPaginator(
         _ input: ListBuildsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBuildsInput, ListBuildsOutput> {
         return .init(
             input: input,
@@ -2642,7 +2642,7 @@ extension CodeBuild {
     @inlinable
     public func listBuildsPaginator(
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBuildsInput, ListBuildsOutput> {
         let input = ListBuildsInput(
             sortOrder: sortOrder
@@ -2658,7 +2658,7 @@ extension CodeBuild {
     @inlinable
     public func listBuildsForProjectPaginator(
         _ input: ListBuildsForProjectInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBuildsForProjectInput, ListBuildsForProjectOutput> {
         return .init(
             input: input,
@@ -2678,7 +2678,7 @@ extension CodeBuild {
     public func listBuildsForProjectPaginator(
         projectName: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBuildsForProjectInput, ListBuildsForProjectOutput> {
         let input = ListBuildsForProjectInput(
             projectName: projectName, 
@@ -2695,7 +2695,7 @@ extension CodeBuild {
     @inlinable
     public func listCommandExecutionsForSandboxPaginator(
         _ input: ListCommandExecutionsForSandboxInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommandExecutionsForSandboxInput, ListCommandExecutionsForSandboxOutput> {
         return .init(
             input: input,
@@ -2717,7 +2717,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         sandboxId: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommandExecutionsForSandboxInput, ListCommandExecutionsForSandboxOutput> {
         let input = ListCommandExecutionsForSandboxInput(
             maxResults: maxResults, 
@@ -2735,7 +2735,7 @@ extension CodeBuild {
     @inlinable
     public func listFleetsPaginator(
         _ input: ListFleetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFleetsInput, ListFleetsOutput> {
         return .init(
             input: input,
@@ -2757,7 +2757,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         sortBy: FleetSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFleetsInput, ListFleetsOutput> {
         let input = ListFleetsInput(
             maxResults: maxResults, 
@@ -2775,7 +2775,7 @@ extension CodeBuild {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsInput, ListProjectsOutput> {
         return .init(
             input: input,
@@ -2795,7 +2795,7 @@ extension CodeBuild {
     public func listProjectsPaginator(
         sortBy: ProjectSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsInput, ListProjectsOutput> {
         let input = ListProjectsInput(
             sortBy: sortBy, 
@@ -2812,7 +2812,7 @@ extension CodeBuild {
     @inlinable
     public func listReportGroupsPaginator(
         _ input: ListReportGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportGroupsInput, ListReportGroupsOutput> {
         return .init(
             input: input,
@@ -2834,7 +2834,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         sortBy: ReportGroupSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportGroupsInput, ListReportGroupsOutput> {
         let input = ListReportGroupsInput(
             maxResults: maxResults, 
@@ -2852,7 +2852,7 @@ extension CodeBuild {
     @inlinable
     public func listReportsPaginator(
         _ input: ListReportsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportsInput, ListReportsOutput> {
         return .init(
             input: input,
@@ -2874,7 +2874,7 @@ extension CodeBuild {
         filter: ReportFilter? = nil,
         maxResults: Int? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportsInput, ListReportsOutput> {
         let input = ListReportsInput(
             filter: filter, 
@@ -2892,7 +2892,7 @@ extension CodeBuild {
     @inlinable
     public func listReportsForReportGroupPaginator(
         _ input: ListReportsForReportGroupInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportsForReportGroupInput, ListReportsForReportGroupOutput> {
         return .init(
             input: input,
@@ -2916,7 +2916,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         reportGroupArn: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportsForReportGroupInput, ListReportsForReportGroupOutput> {
         let input = ListReportsForReportGroupInput(
             filter: filter, 
@@ -2935,7 +2935,7 @@ extension CodeBuild {
     @inlinable
     public func listSandboxesPaginator(
         _ input: ListSandboxesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSandboxesInput, ListSandboxesOutput> {
         return .init(
             input: input,
@@ -2955,7 +2955,7 @@ extension CodeBuild {
     public func listSandboxesPaginator(
         maxResults: Int? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSandboxesInput, ListSandboxesOutput> {
         let input = ListSandboxesInput(
             maxResults: maxResults, 
@@ -2972,7 +2972,7 @@ extension CodeBuild {
     @inlinable
     public func listSandboxesForProjectPaginator(
         _ input: ListSandboxesForProjectInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSandboxesForProjectInput, ListSandboxesForProjectOutput> {
         return .init(
             input: input,
@@ -2994,7 +2994,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         projectName: String,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSandboxesForProjectInput, ListSandboxesForProjectOutput> {
         let input = ListSandboxesForProjectInput(
             maxResults: maxResults, 
@@ -3012,7 +3012,7 @@ extension CodeBuild {
     @inlinable
     public func listSharedProjectsPaginator(
         _ input: ListSharedProjectsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSharedProjectsInput, ListSharedProjectsOutput> {
         return .init(
             input: input,
@@ -3034,7 +3034,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         sortBy: SharedResourceSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSharedProjectsInput, ListSharedProjectsOutput> {
         let input = ListSharedProjectsInput(
             maxResults: maxResults, 
@@ -3052,7 +3052,7 @@ extension CodeBuild {
     @inlinable
     public func listSharedReportGroupsPaginator(
         _ input: ListSharedReportGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSharedReportGroupsInput, ListSharedReportGroupsOutput> {
         return .init(
             input: input,
@@ -3074,7 +3074,7 @@ extension CodeBuild {
         maxResults: Int? = nil,
         sortBy: SharedResourceSortByType? = nil,
         sortOrder: SortOrderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSharedReportGroupsInput, ListSharedReportGroupsOutput> {
         let input = ListSharedReportGroupsInput(
             maxResults: maxResults, 

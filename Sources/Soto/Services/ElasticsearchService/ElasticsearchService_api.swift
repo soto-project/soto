@@ -168,7 +168,7 @@ public struct ElasticsearchService: AWSService {
     /// Allows the destination domain owner to accept an inbound cross-cluster search connection request.
     @Sendable
     @inlinable
-    public func acceptInboundCrossClusterSearchConnection(_ input: AcceptInboundCrossClusterSearchConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptInboundCrossClusterSearchConnectionResponse {
+    public func acceptInboundCrossClusterSearchConnection(_ input: AcceptInboundCrossClusterSearchConnectionRequest, logger: Logger = .current) async throws -> AcceptInboundCrossClusterSearchConnectionResponse {
         try await self.client.execute(
             operation: "AcceptInboundCrossClusterSearchConnection", 
             path: "/2015-01-01/es/ccs/inboundConnection/{CrossClusterSearchConnectionId}/accept", 
@@ -186,7 +186,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func acceptInboundCrossClusterSearchConnection(
         crossClusterSearchConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptInboundCrossClusterSearchConnectionResponse {
         let input = AcceptInboundCrossClusterSearchConnectionRequest(
             crossClusterSearchConnectionId: crossClusterSearchConnectionId
@@ -197,7 +197,7 @@ public struct ElasticsearchService: AWSService {
     /// Attaches tags to an existing Elasticsearch domain. Tags are a set of case-sensitive key value pairs. An Elasticsearch domain may have up to 10 tags.  See  Tagging Amazon Elasticsearch Service Domains for more information.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addTags(_ input: AddTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/2015-01-01/tags", 
@@ -217,7 +217,7 @@ public struct ElasticsearchService: AWSService {
     public func addTags(
         arn: String,
         tagList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddTagsRequest(
             arn: arn, 
@@ -229,7 +229,7 @@ public struct ElasticsearchService: AWSService {
     /// Associates a package with an Amazon ES domain.
     @Sendable
     @inlinable
-    public func associatePackage(_ input: AssociatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePackageResponse {
+    public func associatePackage(_ input: AssociatePackageRequest, logger: Logger = .current) async throws -> AssociatePackageResponse {
         try await self.client.execute(
             operation: "AssociatePackage", 
             path: "/2015-01-01/packages/associate/{PackageID}/{DomainName}", 
@@ -249,7 +249,7 @@ public struct ElasticsearchService: AWSService {
     public func associatePackage(
         domainName: String,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePackageResponse {
         let input = AssociatePackageRequest(
             domainName: domainName, 
@@ -261,7 +261,7 @@ public struct ElasticsearchService: AWSService {
     /// Provides access to an Amazon OpenSearch Service domain through the use of an interface VPC endpoint.
     @Sendable
     @inlinable
-    public func authorizeVpcEndpointAccess(_ input: AuthorizeVpcEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizeVpcEndpointAccessResponse {
+    public func authorizeVpcEndpointAccess(_ input: AuthorizeVpcEndpointAccessRequest, logger: Logger = .current) async throws -> AuthorizeVpcEndpointAccessResponse {
         try await self.client.execute(
             operation: "AuthorizeVpcEndpointAccess", 
             path: "/2015-01-01/es/domain/{DomainName}/authorizeVpcEndpointAccess", 
@@ -281,7 +281,7 @@ public struct ElasticsearchService: AWSService {
     public func authorizeVpcEndpointAccess(
         account: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AuthorizeVpcEndpointAccessResponse {
         let input = AuthorizeVpcEndpointAccessRequest(
             account: account, 
@@ -293,7 +293,7 @@ public struct ElasticsearchService: AWSService {
     /// Cancels a pending configuration change on an Amazon OpenSearch Service domain.
     @Sendable
     @inlinable
-    public func cancelDomainConfigChange(_ input: CancelDomainConfigChangeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDomainConfigChangeResponse {
+    public func cancelDomainConfigChange(_ input: CancelDomainConfigChangeRequest, logger: Logger = .current) async throws -> CancelDomainConfigChangeResponse {
         try await self.client.execute(
             operation: "CancelDomainConfigChange", 
             path: "/2015-01-01/es/domain/{DomainName}/config/cancel", 
@@ -313,7 +313,7 @@ public struct ElasticsearchService: AWSService {
     public func cancelDomainConfigChange(
         domainName: String,
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDomainConfigChangeResponse {
         let input = CancelDomainConfigChangeRequest(
             domainName: domainName, 
@@ -325,7 +325,7 @@ public struct ElasticsearchService: AWSService {
     /// Cancels a scheduled service software update for an Amazon ES domain. You can only perform this operation before the AutomatedUpdateDate and when the UpdateStatus is in the PENDING_UPDATE state.
     @Sendable
     @inlinable
-    public func cancelElasticsearchServiceSoftwareUpdate(_ input: CancelElasticsearchServiceSoftwareUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelElasticsearchServiceSoftwareUpdateResponse {
+    public func cancelElasticsearchServiceSoftwareUpdate(_ input: CancelElasticsearchServiceSoftwareUpdateRequest, logger: Logger = .current) async throws -> CancelElasticsearchServiceSoftwareUpdateResponse {
         try await self.client.execute(
             operation: "CancelElasticsearchServiceSoftwareUpdate", 
             path: "/2015-01-01/es/serviceSoftwareUpdate/cancel", 
@@ -343,7 +343,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func cancelElasticsearchServiceSoftwareUpdate(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelElasticsearchServiceSoftwareUpdateResponse {
         let input = CancelElasticsearchServiceSoftwareUpdateRequest(
             domainName: domainName
@@ -354,7 +354,7 @@ public struct ElasticsearchService: AWSService {
     /// Creates a new Elasticsearch domain. For more information, see Creating Elasticsearch Domains in the Amazon Elasticsearch Service Developer Guide.
     @Sendable
     @inlinable
-    public func createElasticsearchDomain(_ input: CreateElasticsearchDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateElasticsearchDomainResponse {
+    public func createElasticsearchDomain(_ input: CreateElasticsearchDomainRequest, logger: Logger = .current) async throws -> CreateElasticsearchDomainResponse {
         try await self.client.execute(
             operation: "CreateElasticsearchDomain", 
             path: "/2015-01-01/es/domain", 
@@ -410,7 +410,7 @@ public struct ElasticsearchService: AWSService {
         tagList: [Tag]? = nil,
         useCase: DomainUseCase? = nil,
         vpcOptions: VPCOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateElasticsearchDomainResponse {
         let input = CreateElasticsearchDomainRequest(
             accessPolicies: accessPolicies, 
@@ -440,7 +440,7 @@ public struct ElasticsearchService: AWSService {
     /// Creates a new cross-cluster search connection from a source domain to a destination domain.
     @Sendable
     @inlinable
-    public func createOutboundCrossClusterSearchConnection(_ input: CreateOutboundCrossClusterSearchConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOutboundCrossClusterSearchConnectionResponse {
+    public func createOutboundCrossClusterSearchConnection(_ input: CreateOutboundCrossClusterSearchConnectionRequest, logger: Logger = .current) async throws -> CreateOutboundCrossClusterSearchConnectionResponse {
         try await self.client.execute(
             operation: "CreateOutboundCrossClusterSearchConnection", 
             path: "/2015-01-01/es/ccs/outboundConnection", 
@@ -462,7 +462,7 @@ public struct ElasticsearchService: AWSService {
         connectionAlias: String,
         destinationDomainInfo: DomainInformation,
         sourceDomainInfo: DomainInformation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOutboundCrossClusterSearchConnectionResponse {
         let input = CreateOutboundCrossClusterSearchConnectionRequest(
             connectionAlias: connectionAlias, 
@@ -475,7 +475,7 @@ public struct ElasticsearchService: AWSService {
     /// Create a package for use with Amazon ES domains.
     @Sendable
     @inlinable
-    public func createPackage(_ input: CreatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackageResponse {
+    public func createPackage(_ input: CreatePackageRequest, logger: Logger = .current) async throws -> CreatePackageResponse {
         try await self.client.execute(
             operation: "CreatePackage", 
             path: "/2015-01-01/packages", 
@@ -499,7 +499,7 @@ public struct ElasticsearchService: AWSService {
         packageName: String,
         packageSource: PackageSource,
         packageType: PackageType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackageResponse {
         let input = CreatePackageRequest(
             packageDescription: packageDescription, 
@@ -513,7 +513,7 @@ public struct ElasticsearchService: AWSService {
     /// Creates an Amazon OpenSearch Service-managed VPC endpoint.
     @Sendable
     @inlinable
-    public func createVpcEndpoint(_ input: CreateVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcEndpointResponse {
+    public func createVpcEndpoint(_ input: CreateVpcEndpointRequest, logger: Logger = .current) async throws -> CreateVpcEndpointResponse {
         try await self.client.execute(
             operation: "CreateVpcEndpoint", 
             path: "/2015-01-01/es/vpcEndpoints", 
@@ -535,7 +535,7 @@ public struct ElasticsearchService: AWSService {
         clientToken: String? = nil,
         domainArn: String,
         vpcOptions: VPCOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcEndpointResponse {
         let input = CreateVpcEndpointRequest(
             clientToken: clientToken, 
@@ -548,7 +548,7 @@ public struct ElasticsearchService: AWSService {
     /// Permanently deletes the specified Elasticsearch domain and all of its data. Once a domain is deleted, it cannot be recovered.
     @Sendable
     @inlinable
-    public func deleteElasticsearchDomain(_ input: DeleteElasticsearchDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteElasticsearchDomainResponse {
+    public func deleteElasticsearchDomain(_ input: DeleteElasticsearchDomainRequest, logger: Logger = .current) async throws -> DeleteElasticsearchDomainResponse {
         try await self.client.execute(
             operation: "DeleteElasticsearchDomain", 
             path: "/2015-01-01/es/domain/{DomainName}", 
@@ -566,7 +566,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func deleteElasticsearchDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteElasticsearchDomainResponse {
         let input = DeleteElasticsearchDomainRequest(
             domainName: domainName
@@ -577,7 +577,7 @@ public struct ElasticsearchService: AWSService {
     /// Deletes the service-linked role that Elasticsearch Service uses to manage and maintain VPC domains. Role deletion will fail if any existing VPC domains use the role. You must delete any such Elasticsearch domains before deleting the role. See Deleting Elasticsearch Service Role in VPC Endpoints for Amazon Elasticsearch Service Domains.
     @Sendable
     @inlinable
-    public func deleteElasticsearchServiceRole(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteElasticsearchServiceRole(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteElasticsearchServiceRole", 
             path: "/2015-01-01/es/role", 
@@ -590,7 +590,7 @@ public struct ElasticsearchService: AWSService {
     /// Allows the destination domain owner to delete an existing inbound cross-cluster search connection.
     @Sendable
     @inlinable
-    public func deleteInboundCrossClusterSearchConnection(_ input: DeleteInboundCrossClusterSearchConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInboundCrossClusterSearchConnectionResponse {
+    public func deleteInboundCrossClusterSearchConnection(_ input: DeleteInboundCrossClusterSearchConnectionRequest, logger: Logger = .current) async throws -> DeleteInboundCrossClusterSearchConnectionResponse {
         try await self.client.execute(
             operation: "DeleteInboundCrossClusterSearchConnection", 
             path: "/2015-01-01/es/ccs/inboundConnection/{CrossClusterSearchConnectionId}", 
@@ -608,7 +608,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func deleteInboundCrossClusterSearchConnection(
         crossClusterSearchConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInboundCrossClusterSearchConnectionResponse {
         let input = DeleteInboundCrossClusterSearchConnectionRequest(
             crossClusterSearchConnectionId: crossClusterSearchConnectionId
@@ -619,7 +619,7 @@ public struct ElasticsearchService: AWSService {
     /// Allows the source domain owner to delete an existing outbound cross-cluster search connection.
     @Sendable
     @inlinable
-    public func deleteOutboundCrossClusterSearchConnection(_ input: DeleteOutboundCrossClusterSearchConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOutboundCrossClusterSearchConnectionResponse {
+    public func deleteOutboundCrossClusterSearchConnection(_ input: DeleteOutboundCrossClusterSearchConnectionRequest, logger: Logger = .current) async throws -> DeleteOutboundCrossClusterSearchConnectionResponse {
         try await self.client.execute(
             operation: "DeleteOutboundCrossClusterSearchConnection", 
             path: "/2015-01-01/es/ccs/outboundConnection/{CrossClusterSearchConnectionId}", 
@@ -637,7 +637,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func deleteOutboundCrossClusterSearchConnection(
         crossClusterSearchConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOutboundCrossClusterSearchConnectionResponse {
         let input = DeleteOutboundCrossClusterSearchConnectionRequest(
             crossClusterSearchConnectionId: crossClusterSearchConnectionId
@@ -648,7 +648,7 @@ public struct ElasticsearchService: AWSService {
     /// Delete the package.
     @Sendable
     @inlinable
-    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageResponse {
+    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = .current) async throws -> DeletePackageResponse {
         try await self.client.execute(
             operation: "DeletePackage", 
             path: "/2015-01-01/packages/{PackageID}", 
@@ -666,7 +666,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func deletePackage(
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageResponse {
         let input = DeletePackageRequest(
             packageID: packageID
@@ -677,7 +677,7 @@ public struct ElasticsearchService: AWSService {
     /// Deletes an Amazon OpenSearch Service-managed interface VPC endpoint.
     @Sendable
     @inlinable
-    public func deleteVpcEndpoint(_ input: DeleteVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcEndpointResponse {
+    public func deleteVpcEndpoint(_ input: DeleteVpcEndpointRequest, logger: Logger = .current) async throws -> DeleteVpcEndpointResponse {
         try await self.client.execute(
             operation: "DeleteVpcEndpoint", 
             path: "/2015-01-01/es/vpcEndpoints/{VpcEndpointId}", 
@@ -695,7 +695,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func deleteVpcEndpoint(
         vpcEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcEndpointResponse {
         let input = DeleteVpcEndpointRequest(
             vpcEndpointId: vpcEndpointId
@@ -706,7 +706,7 @@ public struct ElasticsearchService: AWSService {
     /// Provides scheduled Auto-Tune action details for the Elasticsearch domain, such as Auto-Tune action type, description, severity, and scheduled date.
     @Sendable
     @inlinable
-    public func describeDomainAutoTunes(_ input: DescribeDomainAutoTunesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainAutoTunesResponse {
+    public func describeDomainAutoTunes(_ input: DescribeDomainAutoTunesRequest, logger: Logger = .current) async throws -> DescribeDomainAutoTunesResponse {
         try await self.client.execute(
             operation: "DescribeDomainAutoTunes", 
             path: "/2015-01-01/es/domain/{DomainName}/autoTunes", 
@@ -728,7 +728,7 @@ public struct ElasticsearchService: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainAutoTunesResponse {
         let input = DescribeDomainAutoTunesRequest(
             domainName: domainName, 
@@ -741,7 +741,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns information about the current blue/green deployment happening on a domain, including a change ID, status, and progress stages.
     @Sendable
     @inlinable
-    public func describeDomainChangeProgress(_ input: DescribeDomainChangeProgressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainChangeProgressResponse {
+    public func describeDomainChangeProgress(_ input: DescribeDomainChangeProgressRequest, logger: Logger = .current) async throws -> DescribeDomainChangeProgressResponse {
         try await self.client.execute(
             operation: "DescribeDomainChangeProgress", 
             path: "/2015-01-01/es/domain/{DomainName}/progress", 
@@ -761,7 +761,7 @@ public struct ElasticsearchService: AWSService {
     public func describeDomainChangeProgress(
         changeId: String? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainChangeProgressResponse {
         let input = DescribeDomainChangeProgressRequest(
             changeId: changeId, 
@@ -773,7 +773,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns domain configuration information about the specified Elasticsearch domain, including the domain ID, domain endpoint, and domain ARN.
     @Sendable
     @inlinable
-    public func describeElasticsearchDomain(_ input: DescribeElasticsearchDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeElasticsearchDomainResponse {
+    public func describeElasticsearchDomain(_ input: DescribeElasticsearchDomainRequest, logger: Logger = .current) async throws -> DescribeElasticsearchDomainResponse {
         try await self.client.execute(
             operation: "DescribeElasticsearchDomain", 
             path: "/2015-01-01/es/domain/{DomainName}", 
@@ -791,7 +791,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func describeElasticsearchDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeElasticsearchDomainResponse {
         let input = DescribeElasticsearchDomainRequest(
             domainName: domainName
@@ -802,7 +802,7 @@ public struct ElasticsearchService: AWSService {
     /// Provides cluster configuration information about the specified Elasticsearch domain, such as the state, creation date, update version, and update date for cluster options.
     @Sendable
     @inlinable
-    public func describeElasticsearchDomainConfig(_ input: DescribeElasticsearchDomainConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeElasticsearchDomainConfigResponse {
+    public func describeElasticsearchDomainConfig(_ input: DescribeElasticsearchDomainConfigRequest, logger: Logger = .current) async throws -> DescribeElasticsearchDomainConfigResponse {
         try await self.client.execute(
             operation: "DescribeElasticsearchDomainConfig", 
             path: "/2015-01-01/es/domain/{DomainName}/config", 
@@ -820,7 +820,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func describeElasticsearchDomainConfig(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeElasticsearchDomainConfigResponse {
         let input = DescribeElasticsearchDomainConfigRequest(
             domainName: domainName
@@ -831,7 +831,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns domain configuration information about the specified Elasticsearch domains, including the domain ID, domain endpoint, and domain ARN.
     @Sendable
     @inlinable
-    public func describeElasticsearchDomains(_ input: DescribeElasticsearchDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeElasticsearchDomainsResponse {
+    public func describeElasticsearchDomains(_ input: DescribeElasticsearchDomainsRequest, logger: Logger = .current) async throws -> DescribeElasticsearchDomainsResponse {
         try await self.client.execute(
             operation: "DescribeElasticsearchDomains", 
             path: "/2015-01-01/es/domain-info", 
@@ -849,7 +849,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func describeElasticsearchDomains(
         domainNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeElasticsearchDomainsResponse {
         let input = DescribeElasticsearchDomainsRequest(
             domainNames: domainNames
@@ -860,7 +860,7 @@ public struct ElasticsearchService: AWSService {
     ///  Describe Elasticsearch Limits for a given InstanceType and ElasticsearchVersion. When modifying existing Domain, specify the  DomainName  to know what Limits are supported for modifying.
     @Sendable
     @inlinable
-    public func describeElasticsearchInstanceTypeLimits(_ input: DescribeElasticsearchInstanceTypeLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeElasticsearchInstanceTypeLimitsResponse {
+    public func describeElasticsearchInstanceTypeLimits(_ input: DescribeElasticsearchInstanceTypeLimitsRequest, logger: Logger = .current) async throws -> DescribeElasticsearchInstanceTypeLimitsResponse {
         try await self.client.execute(
             operation: "DescribeElasticsearchInstanceTypeLimits", 
             path: "/2015-01-01/es/instanceTypeLimits/{ElasticsearchVersion}/{InstanceType}", 
@@ -882,7 +882,7 @@ public struct ElasticsearchService: AWSService {
         domainName: String? = nil,
         elasticsearchVersion: String,
         instanceType: ESPartitionInstanceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeElasticsearchInstanceTypeLimitsResponse {
         let input = DescribeElasticsearchInstanceTypeLimitsRequest(
             domainName: domainName, 
@@ -895,7 +895,7 @@ public struct ElasticsearchService: AWSService {
     /// Lists all the inbound cross-cluster search connections for a destination domain.
     @Sendable
     @inlinable
-    public func describeInboundCrossClusterSearchConnections(_ input: DescribeInboundCrossClusterSearchConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInboundCrossClusterSearchConnectionsResponse {
+    public func describeInboundCrossClusterSearchConnections(_ input: DescribeInboundCrossClusterSearchConnectionsRequest, logger: Logger = .current) async throws -> DescribeInboundCrossClusterSearchConnectionsResponse {
         try await self.client.execute(
             operation: "DescribeInboundCrossClusterSearchConnections", 
             path: "/2015-01-01/es/ccs/inboundConnection/search", 
@@ -917,7 +917,7 @@ public struct ElasticsearchService: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInboundCrossClusterSearchConnectionsResponse {
         let input = DescribeInboundCrossClusterSearchConnectionsRequest(
             filters: filters, 
@@ -930,7 +930,7 @@ public struct ElasticsearchService: AWSService {
     /// Lists all the outbound cross-cluster search connections for a source domain.
     @Sendable
     @inlinable
-    public func describeOutboundCrossClusterSearchConnections(_ input: DescribeOutboundCrossClusterSearchConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOutboundCrossClusterSearchConnectionsResponse {
+    public func describeOutboundCrossClusterSearchConnections(_ input: DescribeOutboundCrossClusterSearchConnectionsRequest, logger: Logger = .current) async throws -> DescribeOutboundCrossClusterSearchConnectionsResponse {
         try await self.client.execute(
             operation: "DescribeOutboundCrossClusterSearchConnections", 
             path: "/2015-01-01/es/ccs/outboundConnection/search", 
@@ -952,7 +952,7 @@ public struct ElasticsearchService: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOutboundCrossClusterSearchConnectionsResponse {
         let input = DescribeOutboundCrossClusterSearchConnectionsRequest(
             filters: filters, 
@@ -965,7 +965,7 @@ public struct ElasticsearchService: AWSService {
     /// Describes all packages available to Amazon ES. Includes options for filtering, limiting the number of results, and pagination.
     @Sendable
     @inlinable
-    public func describePackages(_ input: DescribePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackagesResponse {
+    public func describePackages(_ input: DescribePackagesRequest, logger: Logger = .current) async throws -> DescribePackagesResponse {
         try await self.client.execute(
             operation: "DescribePackages", 
             path: "/2015-01-01/packages/describe", 
@@ -987,7 +987,7 @@ public struct ElasticsearchService: AWSService {
         filters: [DescribePackagesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackagesResponse {
         let input = DescribePackagesRequest(
             filters: filters, 
@@ -1000,7 +1000,7 @@ public struct ElasticsearchService: AWSService {
     /// Lists available reserved Elasticsearch instance offerings.
     @Sendable
     @inlinable
-    public func describeReservedElasticsearchInstanceOfferings(_ input: DescribeReservedElasticsearchInstanceOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedElasticsearchInstanceOfferingsResponse {
+    public func describeReservedElasticsearchInstanceOfferings(_ input: DescribeReservedElasticsearchInstanceOfferingsRequest, logger: Logger = .current) async throws -> DescribeReservedElasticsearchInstanceOfferingsResponse {
         try await self.client.execute(
             operation: "DescribeReservedElasticsearchInstanceOfferings", 
             path: "/2015-01-01/es/reservedInstanceOfferings", 
@@ -1022,7 +1022,7 @@ public struct ElasticsearchService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reservedElasticsearchInstanceOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedElasticsearchInstanceOfferingsResponse {
         let input = DescribeReservedElasticsearchInstanceOfferingsRequest(
             maxResults: maxResults, 
@@ -1035,7 +1035,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns information about reserved Elasticsearch instances for this account.
     @Sendable
     @inlinable
-    public func describeReservedElasticsearchInstances(_ input: DescribeReservedElasticsearchInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedElasticsearchInstancesResponse {
+    public func describeReservedElasticsearchInstances(_ input: DescribeReservedElasticsearchInstancesRequest, logger: Logger = .current) async throws -> DescribeReservedElasticsearchInstancesResponse {
         try await self.client.execute(
             operation: "DescribeReservedElasticsearchInstances", 
             path: "/2015-01-01/es/reservedInstances", 
@@ -1057,7 +1057,7 @@ public struct ElasticsearchService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reservedElasticsearchInstanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedElasticsearchInstancesResponse {
         let input = DescribeReservedElasticsearchInstancesRequest(
             maxResults: maxResults, 
@@ -1070,7 +1070,7 @@ public struct ElasticsearchService: AWSService {
     /// Describes one or more Amazon OpenSearch Service-managed VPC endpoints.
     @Sendable
     @inlinable
-    public func describeVpcEndpoints(_ input: DescribeVpcEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVpcEndpointsResponse {
+    public func describeVpcEndpoints(_ input: DescribeVpcEndpointsRequest, logger: Logger = .current) async throws -> DescribeVpcEndpointsResponse {
         try await self.client.execute(
             operation: "DescribeVpcEndpoints", 
             path: "/2015-01-01/es/vpcEndpoints/describe", 
@@ -1088,7 +1088,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func describeVpcEndpoints(
         vpcEndpointIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVpcEndpointsResponse {
         let input = DescribeVpcEndpointsRequest(
             vpcEndpointIds: vpcEndpointIds
@@ -1099,7 +1099,7 @@ public struct ElasticsearchService: AWSService {
     /// Dissociates a package from the Amazon ES domain.
     @Sendable
     @inlinable
-    public func dissociatePackage(_ input: DissociatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DissociatePackageResponse {
+    public func dissociatePackage(_ input: DissociatePackageRequest, logger: Logger = .current) async throws -> DissociatePackageResponse {
         try await self.client.execute(
             operation: "DissociatePackage", 
             path: "/2015-01-01/packages/dissociate/{PackageID}/{DomainName}", 
@@ -1119,7 +1119,7 @@ public struct ElasticsearchService: AWSService {
     public func dissociatePackage(
         domainName: String,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DissociatePackageResponse {
         let input = DissociatePackageRequest(
             domainName: domainName, 
@@ -1131,7 +1131,7 @@ public struct ElasticsearchService: AWSService {
     ///  Returns a list of upgrade compatible Elastisearch versions. You can optionally pass a  DomainName  to get all upgrade compatible Elasticsearch versions for that specific domain.
     @Sendable
     @inlinable
-    public func getCompatibleElasticsearchVersions(_ input: GetCompatibleElasticsearchVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCompatibleElasticsearchVersionsResponse {
+    public func getCompatibleElasticsearchVersions(_ input: GetCompatibleElasticsearchVersionsRequest, logger: Logger = .current) async throws -> GetCompatibleElasticsearchVersionsResponse {
         try await self.client.execute(
             operation: "GetCompatibleElasticsearchVersions", 
             path: "/2015-01-01/es/compatibleVersions", 
@@ -1149,7 +1149,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func getCompatibleElasticsearchVersions(
         domainName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCompatibleElasticsearchVersionsResponse {
         let input = GetCompatibleElasticsearchVersionsRequest(
             domainName: domainName
@@ -1160,7 +1160,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns a list of versions of the package, along with their creation time and commit message.
     @Sendable
     @inlinable
-    public func getPackageVersionHistory(_ input: GetPackageVersionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageVersionHistoryResponse {
+    public func getPackageVersionHistory(_ input: GetPackageVersionHistoryRequest, logger: Logger = .current) async throws -> GetPackageVersionHistoryResponse {
         try await self.client.execute(
             operation: "GetPackageVersionHistory", 
             path: "/2015-01-01/packages/{PackageID}/history", 
@@ -1182,7 +1182,7 @@ public struct ElasticsearchService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPackageVersionHistoryResponse {
         let input = GetPackageVersionHistoryRequest(
             maxResults: maxResults, 
@@ -1195,7 +1195,7 @@ public struct ElasticsearchService: AWSService {
     /// Retrieves the complete history of the last 10 upgrades that were performed on the domain.
     @Sendable
     @inlinable
-    public func getUpgradeHistory(_ input: GetUpgradeHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUpgradeHistoryResponse {
+    public func getUpgradeHistory(_ input: GetUpgradeHistoryRequest, logger: Logger = .current) async throws -> GetUpgradeHistoryResponse {
         try await self.client.execute(
             operation: "GetUpgradeHistory", 
             path: "/2015-01-01/es/upgradeDomain/{DomainName}/history", 
@@ -1217,7 +1217,7 @@ public struct ElasticsearchService: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUpgradeHistoryResponse {
         let input = GetUpgradeHistoryRequest(
             domainName: domainName, 
@@ -1230,7 +1230,7 @@ public struct ElasticsearchService: AWSService {
     /// Retrieves the latest status of the last upgrade or upgrade eligibility check that was performed on the domain.
     @Sendable
     @inlinable
-    public func getUpgradeStatus(_ input: GetUpgradeStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUpgradeStatusResponse {
+    public func getUpgradeStatus(_ input: GetUpgradeStatusRequest, logger: Logger = .current) async throws -> GetUpgradeStatusResponse {
         try await self.client.execute(
             operation: "GetUpgradeStatus", 
             path: "/2015-01-01/es/upgradeDomain/{DomainName}/status", 
@@ -1248,7 +1248,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func getUpgradeStatus(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUpgradeStatusResponse {
         let input = GetUpgradeStatusRequest(
             domainName: domainName
@@ -1259,7 +1259,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns the name of all Elasticsearch domains owned by the current user's account.
     @Sendable
     @inlinable
-    public func listDomainNames(_ input: ListDomainNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainNamesResponse {
+    public func listDomainNames(_ input: ListDomainNamesRequest, logger: Logger = .current) async throws -> ListDomainNamesResponse {
         try await self.client.execute(
             operation: "ListDomainNames", 
             path: "/2015-01-01/domain", 
@@ -1277,7 +1277,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func listDomainNames(
         engineType: EngineType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainNamesResponse {
         let input = ListDomainNamesRequest(
             engineType: engineType
@@ -1288,7 +1288,7 @@ public struct ElasticsearchService: AWSService {
     /// Lists all Amazon ES domains associated with the package.
     @Sendable
     @inlinable
-    public func listDomainsForPackage(_ input: ListDomainsForPackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsForPackageResponse {
+    public func listDomainsForPackage(_ input: ListDomainsForPackageRequest, logger: Logger = .current) async throws -> ListDomainsForPackageResponse {
         try await self.client.execute(
             operation: "ListDomainsForPackage", 
             path: "/2015-01-01/packages/{PackageID}/domains", 
@@ -1310,7 +1310,7 @@ public struct ElasticsearchService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsForPackageResponse {
         let input = ListDomainsForPackageRequest(
             maxResults: maxResults, 
@@ -1323,7 +1323,7 @@ public struct ElasticsearchService: AWSService {
     /// List all Elasticsearch instance types that are supported for given ElasticsearchVersion
     @Sendable
     @inlinable
-    public func listElasticsearchInstanceTypes(_ input: ListElasticsearchInstanceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListElasticsearchInstanceTypesResponse {
+    public func listElasticsearchInstanceTypes(_ input: ListElasticsearchInstanceTypesRequest, logger: Logger = .current) async throws -> ListElasticsearchInstanceTypesResponse {
         try await self.client.execute(
             operation: "ListElasticsearchInstanceTypes", 
             path: "/2015-01-01/es/instanceTypes/{ElasticsearchVersion}", 
@@ -1347,7 +1347,7 @@ public struct ElasticsearchService: AWSService {
         elasticsearchVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListElasticsearchInstanceTypesResponse {
         let input = ListElasticsearchInstanceTypesRequest(
             domainName: domainName, 
@@ -1361,7 +1361,7 @@ public struct ElasticsearchService: AWSService {
     /// List all supported Elasticsearch versions
     @Sendable
     @inlinable
-    public func listElasticsearchVersions(_ input: ListElasticsearchVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListElasticsearchVersionsResponse {
+    public func listElasticsearchVersions(_ input: ListElasticsearchVersionsRequest, logger: Logger = .current) async throws -> ListElasticsearchVersionsResponse {
         try await self.client.execute(
             operation: "ListElasticsearchVersions", 
             path: "/2015-01-01/es/versions", 
@@ -1381,7 +1381,7 @@ public struct ElasticsearchService: AWSService {
     public func listElasticsearchVersions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListElasticsearchVersionsResponse {
         let input = ListElasticsearchVersionsRequest(
             maxResults: maxResults, 
@@ -1393,7 +1393,7 @@ public struct ElasticsearchService: AWSService {
     /// Lists all packages associated with the Amazon ES domain.
     @Sendable
     @inlinable
-    public func listPackagesForDomain(_ input: ListPackagesForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackagesForDomainResponse {
+    public func listPackagesForDomain(_ input: ListPackagesForDomainRequest, logger: Logger = .current) async throws -> ListPackagesForDomainResponse {
         try await self.client.execute(
             operation: "ListPackagesForDomain", 
             path: "/2015-01-01/domain/{DomainName}/packages", 
@@ -1415,7 +1415,7 @@ public struct ElasticsearchService: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackagesForDomainResponse {
         let input = ListPackagesForDomainRequest(
             domainName: domainName, 
@@ -1428,7 +1428,7 @@ public struct ElasticsearchService: AWSService {
     /// Returns all tags for the given Elasticsearch domain.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/2015-01-01/tags", 
@@ -1446,7 +1446,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func listTags(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             arn: arn
@@ -1457,7 +1457,7 @@ public struct ElasticsearchService: AWSService {
     /// Retrieves information about each  principal that is allowed to access a given Amazon OpenSearch Service domain through the use of an interface VPC endpoint.
     @Sendable
     @inlinable
-    public func listVpcEndpointAccess(_ input: ListVpcEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointAccessResponse {
+    public func listVpcEndpointAccess(_ input: ListVpcEndpointAccessRequest, logger: Logger = .current) async throws -> ListVpcEndpointAccessResponse {
         try await self.client.execute(
             operation: "ListVpcEndpointAccess", 
             path: "/2015-01-01/es/domain/{DomainName}/listVpcEndpointAccess", 
@@ -1477,7 +1477,7 @@ public struct ElasticsearchService: AWSService {
     public func listVpcEndpointAccess(
         domainName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointAccessResponse {
         let input = ListVpcEndpointAccessRequest(
             domainName: domainName, 
@@ -1489,7 +1489,7 @@ public struct ElasticsearchService: AWSService {
     /// Retrieves all Amazon OpenSearch Service-managed VPC endpoints in the current account and Region.
     @Sendable
     @inlinable
-    public func listVpcEndpoints(_ input: ListVpcEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointsResponse {
+    public func listVpcEndpoints(_ input: ListVpcEndpointsRequest, logger: Logger = .current) async throws -> ListVpcEndpointsResponse {
         try await self.client.execute(
             operation: "ListVpcEndpoints", 
             path: "/2015-01-01/es/vpcEndpoints", 
@@ -1507,7 +1507,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func listVpcEndpoints(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointsResponse {
         let input = ListVpcEndpointsRequest(
             nextToken: nextToken
@@ -1518,7 +1518,7 @@ public struct ElasticsearchService: AWSService {
     /// Retrieves all Amazon OpenSearch Service-managed VPC endpoints associated with a particular domain.
     @Sendable
     @inlinable
-    public func listVpcEndpointsForDomain(_ input: ListVpcEndpointsForDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointsForDomainResponse {
+    public func listVpcEndpointsForDomain(_ input: ListVpcEndpointsForDomainRequest, logger: Logger = .current) async throws -> ListVpcEndpointsForDomainResponse {
         try await self.client.execute(
             operation: "ListVpcEndpointsForDomain", 
             path: "/2015-01-01/es/domain/{DomainName}/vpcEndpoints", 
@@ -1538,7 +1538,7 @@ public struct ElasticsearchService: AWSService {
     public func listVpcEndpointsForDomain(
         domainName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointsForDomainResponse {
         let input = ListVpcEndpointsForDomainRequest(
             domainName: domainName, 
@@ -1550,7 +1550,7 @@ public struct ElasticsearchService: AWSService {
     /// Allows you to purchase reserved Elasticsearch instances.
     @Sendable
     @inlinable
-    public func purchaseReservedElasticsearchInstanceOffering(_ input: PurchaseReservedElasticsearchInstanceOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseReservedElasticsearchInstanceOfferingResponse {
+    public func purchaseReservedElasticsearchInstanceOffering(_ input: PurchaseReservedElasticsearchInstanceOfferingRequest, logger: Logger = .current) async throws -> PurchaseReservedElasticsearchInstanceOfferingResponse {
         try await self.client.execute(
             operation: "PurchaseReservedElasticsearchInstanceOffering", 
             path: "/2015-01-01/es/purchaseReservedInstanceOffering", 
@@ -1572,7 +1572,7 @@ public struct ElasticsearchService: AWSService {
         instanceCount: Int? = nil,
         reservationName: String,
         reservedElasticsearchInstanceOfferingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseReservedElasticsearchInstanceOfferingResponse {
         let input = PurchaseReservedElasticsearchInstanceOfferingRequest(
             instanceCount: instanceCount, 
@@ -1585,7 +1585,7 @@ public struct ElasticsearchService: AWSService {
     /// Allows the destination domain owner to reject an inbound cross-cluster search connection request.
     @Sendable
     @inlinable
-    public func rejectInboundCrossClusterSearchConnection(_ input: RejectInboundCrossClusterSearchConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectInboundCrossClusterSearchConnectionResponse {
+    public func rejectInboundCrossClusterSearchConnection(_ input: RejectInboundCrossClusterSearchConnectionRequest, logger: Logger = .current) async throws -> RejectInboundCrossClusterSearchConnectionResponse {
         try await self.client.execute(
             operation: "RejectInboundCrossClusterSearchConnection", 
             path: "/2015-01-01/es/ccs/inboundConnection/{CrossClusterSearchConnectionId}/reject", 
@@ -1603,7 +1603,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func rejectInboundCrossClusterSearchConnection(
         crossClusterSearchConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectInboundCrossClusterSearchConnectionResponse {
         let input = RejectInboundCrossClusterSearchConnectionRequest(
             crossClusterSearchConnectionId: crossClusterSearchConnectionId
@@ -1614,7 +1614,7 @@ public struct ElasticsearchService: AWSService {
     /// Removes the specified set of tags from the specified Elasticsearch domain.
     @Sendable
     @inlinable
-    public func removeTags(_ input: RemoveTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeTags(_ input: RemoveTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveTags", 
             path: "/2015-01-01/tags-removal", 
@@ -1634,7 +1634,7 @@ public struct ElasticsearchService: AWSService {
     public func removeTags(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveTagsRequest(
             arn: arn, 
@@ -1646,7 +1646,7 @@ public struct ElasticsearchService: AWSService {
     /// Revokes access to an Amazon OpenSearch Service domain that was provided through an interface VPC endpoint.
     @Sendable
     @inlinable
-    public func revokeVpcEndpointAccess(_ input: RevokeVpcEndpointAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeVpcEndpointAccessResponse {
+    public func revokeVpcEndpointAccess(_ input: RevokeVpcEndpointAccessRequest, logger: Logger = .current) async throws -> RevokeVpcEndpointAccessResponse {
         try await self.client.execute(
             operation: "RevokeVpcEndpointAccess", 
             path: "/2015-01-01/es/domain/{DomainName}/revokeVpcEndpointAccess", 
@@ -1666,7 +1666,7 @@ public struct ElasticsearchService: AWSService {
     public func revokeVpcEndpointAccess(
         account: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeVpcEndpointAccessResponse {
         let input = RevokeVpcEndpointAccessRequest(
             account: account, 
@@ -1678,7 +1678,7 @@ public struct ElasticsearchService: AWSService {
     /// Schedules a service software update for an Amazon ES domain.
     @Sendable
     @inlinable
-    public func startElasticsearchServiceSoftwareUpdate(_ input: StartElasticsearchServiceSoftwareUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartElasticsearchServiceSoftwareUpdateResponse {
+    public func startElasticsearchServiceSoftwareUpdate(_ input: StartElasticsearchServiceSoftwareUpdateRequest, logger: Logger = .current) async throws -> StartElasticsearchServiceSoftwareUpdateResponse {
         try await self.client.execute(
             operation: "StartElasticsearchServiceSoftwareUpdate", 
             path: "/2015-01-01/es/serviceSoftwareUpdate/start", 
@@ -1696,7 +1696,7 @@ public struct ElasticsearchService: AWSService {
     @inlinable
     public func startElasticsearchServiceSoftwareUpdate(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartElasticsearchServiceSoftwareUpdateResponse {
         let input = StartElasticsearchServiceSoftwareUpdateRequest(
             domainName: domainName
@@ -1707,7 +1707,7 @@ public struct ElasticsearchService: AWSService {
     /// Modifies the cluster configuration of the specified Elasticsearch domain, setting as setting the instance type and the number of instances.
     @Sendable
     @inlinable
-    public func updateElasticsearchDomainConfig(_ input: UpdateElasticsearchDomainConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateElasticsearchDomainConfigResponse {
+    public func updateElasticsearchDomainConfig(_ input: UpdateElasticsearchDomainConfigRequest, logger: Logger = .current) async throws -> UpdateElasticsearchDomainConfigResponse {
         try await self.client.execute(
             operation: "UpdateElasticsearchDomainConfig", 
             path: "/2015-01-01/es/domain/{DomainName}/config", 
@@ -1761,7 +1761,7 @@ public struct ElasticsearchService: AWSService {
         snapshotOptions: SnapshotOptions? = nil,
         useCase: DomainUseCase? = nil,
         vpcOptions: VPCOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateElasticsearchDomainConfigResponse {
         let input = UpdateElasticsearchDomainConfigRequest(
             accessPolicies: accessPolicies, 
@@ -1790,7 +1790,7 @@ public struct ElasticsearchService: AWSService {
     /// Updates a package for use with Amazon ES domains.
     @Sendable
     @inlinable
-    public func updatePackage(_ input: UpdatePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageResponse {
+    public func updatePackage(_ input: UpdatePackageRequest, logger: Logger = .current) async throws -> UpdatePackageResponse {
         try await self.client.execute(
             operation: "UpdatePackage", 
             path: "/2015-01-01/packages/update", 
@@ -1814,7 +1814,7 @@ public struct ElasticsearchService: AWSService {
         packageDescription: String? = nil,
         packageID: String,
         packageSource: PackageSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageResponse {
         let input = UpdatePackageRequest(
             commitMessage: commitMessage, 
@@ -1828,7 +1828,7 @@ public struct ElasticsearchService: AWSService {
     /// Modifies an Amazon OpenSearch Service-managed interface VPC endpoint.
     @Sendable
     @inlinable
-    public func updateVpcEndpoint(_ input: UpdateVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVpcEndpointResponse {
+    public func updateVpcEndpoint(_ input: UpdateVpcEndpointRequest, logger: Logger = .current) async throws -> UpdateVpcEndpointResponse {
         try await self.client.execute(
             operation: "UpdateVpcEndpoint", 
             path: "/2015-01-01/es/vpcEndpoints/update", 
@@ -1848,7 +1848,7 @@ public struct ElasticsearchService: AWSService {
     public func updateVpcEndpoint(
         vpcEndpointId: String,
         vpcOptions: VPCOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVpcEndpointResponse {
         let input = UpdateVpcEndpointRequest(
             vpcEndpointId: vpcEndpointId, 
@@ -1860,7 +1860,7 @@ public struct ElasticsearchService: AWSService {
     /// Allows you to either upgrade your domain or perform an Upgrade eligibility check to a compatible Elasticsearch version.
     @Sendable
     @inlinable
-    public func upgradeElasticsearchDomain(_ input: UpgradeElasticsearchDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpgradeElasticsearchDomainResponse {
+    public func upgradeElasticsearchDomain(_ input: UpgradeElasticsearchDomainRequest, logger: Logger = .current) async throws -> UpgradeElasticsearchDomainResponse {
         try await self.client.execute(
             operation: "UpgradeElasticsearchDomain", 
             path: "/2015-01-01/es/upgradeDomain", 
@@ -1882,7 +1882,7 @@ public struct ElasticsearchService: AWSService {
         domainName: String,
         performCheckOnly: Bool? = nil,
         targetVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpgradeElasticsearchDomainResponse {
         let input = UpgradeElasticsearchDomainRequest(
             domainName: domainName, 
@@ -1914,7 +1914,7 @@ extension ElasticsearchService {
     @inlinable
     public func describeDomainAutoTunesPaginator(
         _ input: DescribeDomainAutoTunesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDomainAutoTunesRequest, DescribeDomainAutoTunesResponse> {
         return .init(
             input: input,
@@ -1934,7 +1934,7 @@ extension ElasticsearchService {
     public func describeDomainAutoTunesPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDomainAutoTunesRequest, DescribeDomainAutoTunesResponse> {
         let input = DescribeDomainAutoTunesRequest(
             domainName: domainName, 
@@ -1951,7 +1951,7 @@ extension ElasticsearchService {
     @inlinable
     public func describeInboundCrossClusterSearchConnectionsPaginator(
         _ input: DescribeInboundCrossClusterSearchConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeInboundCrossClusterSearchConnectionsRequest, DescribeInboundCrossClusterSearchConnectionsResponse> {
         return .init(
             input: input,
@@ -1971,7 +1971,7 @@ extension ElasticsearchService {
     public func describeInboundCrossClusterSearchConnectionsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeInboundCrossClusterSearchConnectionsRequest, DescribeInboundCrossClusterSearchConnectionsResponse> {
         let input = DescribeInboundCrossClusterSearchConnectionsRequest(
             filters: filters, 
@@ -1988,7 +1988,7 @@ extension ElasticsearchService {
     @inlinable
     public func describeOutboundCrossClusterSearchConnectionsPaginator(
         _ input: DescribeOutboundCrossClusterSearchConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOutboundCrossClusterSearchConnectionsRequest, DescribeOutboundCrossClusterSearchConnectionsResponse> {
         return .init(
             input: input,
@@ -2008,7 +2008,7 @@ extension ElasticsearchService {
     public func describeOutboundCrossClusterSearchConnectionsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOutboundCrossClusterSearchConnectionsRequest, DescribeOutboundCrossClusterSearchConnectionsResponse> {
         let input = DescribeOutboundCrossClusterSearchConnectionsRequest(
             filters: filters, 
@@ -2025,7 +2025,7 @@ extension ElasticsearchService {
     @inlinable
     public func describePackagesPaginator(
         _ input: DescribePackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePackagesRequest, DescribePackagesResponse> {
         return .init(
             input: input,
@@ -2045,7 +2045,7 @@ extension ElasticsearchService {
     public func describePackagesPaginator(
         filters: [DescribePackagesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePackagesRequest, DescribePackagesResponse> {
         let input = DescribePackagesRequest(
             filters: filters, 
@@ -2062,7 +2062,7 @@ extension ElasticsearchService {
     @inlinable
     public func describeReservedElasticsearchInstanceOfferingsPaginator(
         _ input: DescribeReservedElasticsearchInstanceOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedElasticsearchInstanceOfferingsRequest, DescribeReservedElasticsearchInstanceOfferingsResponse> {
         return .init(
             input: input,
@@ -2082,7 +2082,7 @@ extension ElasticsearchService {
     public func describeReservedElasticsearchInstanceOfferingsPaginator(
         maxResults: Int? = nil,
         reservedElasticsearchInstanceOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedElasticsearchInstanceOfferingsRequest, DescribeReservedElasticsearchInstanceOfferingsResponse> {
         let input = DescribeReservedElasticsearchInstanceOfferingsRequest(
             maxResults: maxResults, 
@@ -2099,7 +2099,7 @@ extension ElasticsearchService {
     @inlinable
     public func describeReservedElasticsearchInstancesPaginator(
         _ input: DescribeReservedElasticsearchInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedElasticsearchInstancesRequest, DescribeReservedElasticsearchInstancesResponse> {
         return .init(
             input: input,
@@ -2119,7 +2119,7 @@ extension ElasticsearchService {
     public func describeReservedElasticsearchInstancesPaginator(
         maxResults: Int? = nil,
         reservedElasticsearchInstanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedElasticsearchInstancesRequest, DescribeReservedElasticsearchInstancesResponse> {
         let input = DescribeReservedElasticsearchInstancesRequest(
             maxResults: maxResults, 
@@ -2136,7 +2136,7 @@ extension ElasticsearchService {
     @inlinable
     public func getPackageVersionHistoryPaginator(
         _ input: GetPackageVersionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPackageVersionHistoryRequest, GetPackageVersionHistoryResponse> {
         return .init(
             input: input,
@@ -2156,7 +2156,7 @@ extension ElasticsearchService {
     public func getPackageVersionHistoryPaginator(
         maxResults: Int? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPackageVersionHistoryRequest, GetPackageVersionHistoryResponse> {
         let input = GetPackageVersionHistoryRequest(
             maxResults: maxResults, 
@@ -2173,7 +2173,7 @@ extension ElasticsearchService {
     @inlinable
     public func getUpgradeHistoryPaginator(
         _ input: GetUpgradeHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUpgradeHistoryRequest, GetUpgradeHistoryResponse> {
         return .init(
             input: input,
@@ -2193,7 +2193,7 @@ extension ElasticsearchService {
     public func getUpgradeHistoryPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUpgradeHistoryRequest, GetUpgradeHistoryResponse> {
         let input = GetUpgradeHistoryRequest(
             domainName: domainName, 
@@ -2210,7 +2210,7 @@ extension ElasticsearchService {
     @inlinable
     public func listDomainsForPackagePaginator(
         _ input: ListDomainsForPackageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsForPackageRequest, ListDomainsForPackageResponse> {
         return .init(
             input: input,
@@ -2230,7 +2230,7 @@ extension ElasticsearchService {
     public func listDomainsForPackagePaginator(
         maxResults: Int? = nil,
         packageID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsForPackageRequest, ListDomainsForPackageResponse> {
         let input = ListDomainsForPackageRequest(
             maxResults: maxResults, 
@@ -2247,7 +2247,7 @@ extension ElasticsearchService {
     @inlinable
     public func listElasticsearchInstanceTypesPaginator(
         _ input: ListElasticsearchInstanceTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListElasticsearchInstanceTypesRequest, ListElasticsearchInstanceTypesResponse> {
         return .init(
             input: input,
@@ -2269,7 +2269,7 @@ extension ElasticsearchService {
         domainName: String? = nil,
         elasticsearchVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListElasticsearchInstanceTypesRequest, ListElasticsearchInstanceTypesResponse> {
         let input = ListElasticsearchInstanceTypesRequest(
             domainName: domainName, 
@@ -2287,7 +2287,7 @@ extension ElasticsearchService {
     @inlinable
     public func listElasticsearchVersionsPaginator(
         _ input: ListElasticsearchVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListElasticsearchVersionsRequest, ListElasticsearchVersionsResponse> {
         return .init(
             input: input,
@@ -2305,7 +2305,7 @@ extension ElasticsearchService {
     @inlinable
     public func listElasticsearchVersionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListElasticsearchVersionsRequest, ListElasticsearchVersionsResponse> {
         let input = ListElasticsearchVersionsRequest(
             maxResults: maxResults
@@ -2321,7 +2321,7 @@ extension ElasticsearchService {
     @inlinable
     public func listPackagesForDomainPaginator(
         _ input: ListPackagesForDomainRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackagesForDomainRequest, ListPackagesForDomainResponse> {
         return .init(
             input: input,
@@ -2341,7 +2341,7 @@ extension ElasticsearchService {
     public func listPackagesForDomainPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackagesForDomainRequest, ListPackagesForDomainResponse> {
         let input = ListPackagesForDomainRequest(
             domainName: domainName, 

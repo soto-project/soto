@@ -125,7 +125,7 @@ public struct Chime: AWSService {
     /// Associates a phone number with the specified Amazon Chime user.
     @Sendable
     @inlinable
-    public func associatePhoneNumberWithUser(_ input: AssociatePhoneNumberWithUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePhoneNumberWithUserResponse {
+    public func associatePhoneNumberWithUser(_ input: AssociatePhoneNumberWithUserRequest, logger: Logger = .current) async throws -> AssociatePhoneNumberWithUserResponse {
         try await self.client.execute(
             operation: "AssociatePhoneNumberWithUser", 
             path: "/accounts/{AccountId}/users/{UserId}?operation=associate-phone-number", 
@@ -147,7 +147,7 @@ public struct Chime: AWSService {
         accountId: String,
         e164PhoneNumber: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePhoneNumberWithUserResponse {
         let input = AssociatePhoneNumberWithUserRequest(
             accountId: accountId, 
@@ -160,7 +160,7 @@ public struct Chime: AWSService {
     /// Associates the specified sign-in delegate groups with the specified Amazon Chime account.
     @Sendable
     @inlinable
-    public func associateSigninDelegateGroupsWithAccount(_ input: AssociateSigninDelegateGroupsWithAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSigninDelegateGroupsWithAccountResponse {
+    public func associateSigninDelegateGroupsWithAccount(_ input: AssociateSigninDelegateGroupsWithAccountRequest, logger: Logger = .current) async throws -> AssociateSigninDelegateGroupsWithAccountResponse {
         try await self.client.execute(
             operation: "AssociateSigninDelegateGroupsWithAccount", 
             path: "/accounts/{AccountId}?operation=associate-signin-delegate-groups", 
@@ -180,7 +180,7 @@ public struct Chime: AWSService {
     public func associateSigninDelegateGroupsWithAccount(
         accountId: String,
         signinDelegateGroups: [SigninDelegateGroup],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSigninDelegateGroupsWithAccountResponse {
         let input = AssociateSigninDelegateGroupsWithAccountRequest(
             accountId: accountId, 
@@ -192,7 +192,7 @@ public struct Chime: AWSService {
     /// Adds up to 50 members to a chat room in an Amazon Chime Enterprise account. Members can be users or bots. The member role designates whether the member is a  chat room administrator or a general chat room member.
     @Sendable
     @inlinable
-    public func batchCreateRoomMembership(_ input: BatchCreateRoomMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateRoomMembershipResponse {
+    public func batchCreateRoomMembership(_ input: BatchCreateRoomMembershipRequest, logger: Logger = .current) async throws -> BatchCreateRoomMembershipResponse {
         try await self.client.execute(
             operation: "BatchCreateRoomMembership", 
             path: "/accounts/{AccountId}/rooms/{RoomId}/memberships?operation=batch-create", 
@@ -214,7 +214,7 @@ public struct Chime: AWSService {
         accountId: String,
         membershipItemList: [MembershipItem],
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateRoomMembershipResponse {
         let input = BatchCreateRoomMembershipRequest(
             accountId: accountId, 
@@ -231,7 +231,7 @@ public struct Chime: AWSService {
     /// Deletion queue for 7 days before they are deleted permanently.
     @Sendable
     @inlinable
-    public func batchDeletePhoneNumber(_ input: BatchDeletePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeletePhoneNumberResponse {
+    public func batchDeletePhoneNumber(_ input: BatchDeletePhoneNumberRequest, logger: Logger = .current) async throws -> BatchDeletePhoneNumberResponse {
         try await self.client.execute(
             operation: "BatchDeletePhoneNumber", 
             path: "/phone-numbers?operation=batch-delete", 
@@ -253,7 +253,7 @@ public struct Chime: AWSService {
     @inlinable
     public func batchDeletePhoneNumber(
         phoneNumberIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeletePhoneNumberResponse {
         let input = BatchDeletePhoneNumberRequest(
             phoneNumberIds: phoneNumberIds
@@ -266,7 +266,7 @@ public struct Chime: AWSService {
     /// LogoutUser action.
     @Sendable
     @inlinable
-    public func batchSuspendUser(_ input: BatchSuspendUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchSuspendUserResponse {
+    public func batchSuspendUser(_ input: BatchSuspendUserRequest, logger: Logger = .current) async throws -> BatchSuspendUserResponse {
         try await self.client.execute(
             operation: "BatchSuspendUser", 
             path: "/accounts/{AccountId}/users?operation=suspend", 
@@ -288,7 +288,7 @@ public struct Chime: AWSService {
     public func batchSuspendUser(
         accountId: String,
         userIdList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchSuspendUserResponse {
         let input = BatchSuspendUserRequest(
             accountId: accountId, 
@@ -303,7 +303,7 @@ public struct Chime: AWSService {
     /// status. Users who are not previously suspended are ignored.
     @Sendable
     @inlinable
-    public func batchUnsuspendUser(_ input: BatchUnsuspendUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUnsuspendUserResponse {
+    public func batchUnsuspendUser(_ input: BatchUnsuspendUserRequest, logger: Logger = .current) async throws -> BatchUnsuspendUserResponse {
         try await self.client.execute(
             operation: "BatchUnsuspendUser", 
             path: "/accounts/{AccountId}/users?operation=unsuspend", 
@@ -326,7 +326,7 @@ public struct Chime: AWSService {
     public func batchUnsuspendUser(
         accountId: String,
         userIdList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUnsuspendUserResponse {
         let input = BatchUnsuspendUserRequest(
             accountId: accountId, 
@@ -338,7 +338,7 @@ public struct Chime: AWSService {
     /// Updates phone number product types or calling names. You can update one attribute at a time for each UpdatePhoneNumberRequestItem. For example, you can update the product type or the calling name. For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type. Updates to outbound calling names can take up to 72 hours to complete. Pending updates to outbound calling names must be complete before you can request another update.
     @Sendable
     @inlinable
-    public func batchUpdatePhoneNumber(_ input: BatchUpdatePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdatePhoneNumberResponse {
+    public func batchUpdatePhoneNumber(_ input: BatchUpdatePhoneNumberRequest, logger: Logger = .current) async throws -> BatchUpdatePhoneNumberResponse {
         try await self.client.execute(
             operation: "BatchUpdatePhoneNumber", 
             path: "/phone-numbers?operation=batch-update", 
@@ -356,7 +356,7 @@ public struct Chime: AWSService {
     @inlinable
     public func batchUpdatePhoneNumber(
         updatePhoneNumberRequestItems: [UpdatePhoneNumberRequestItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdatePhoneNumberResponse {
         let input = BatchUpdatePhoneNumberRequest(
             updatePhoneNumberRequestItems: updatePhoneNumberRequestItems
@@ -367,7 +367,7 @@ public struct Chime: AWSService {
     /// Updates user details within the UpdateUserRequestItem object for up to 20 users for the specified Amazon Chime account. Currently, only LicenseType updates are supported for this action.
     @Sendable
     @inlinable
-    public func batchUpdateUser(_ input: BatchUpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateUserResponse {
+    public func batchUpdateUser(_ input: BatchUpdateUserRequest, logger: Logger = .current) async throws -> BatchUpdateUserResponse {
         try await self.client.execute(
             operation: "BatchUpdateUser", 
             path: "/accounts/{AccountId}/users", 
@@ -387,7 +387,7 @@ public struct Chime: AWSService {
     public func batchUpdateUser(
         accountId: String,
         updateUserRequestItems: [UpdateUserRequestItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateUserResponse {
         let input = BatchUpdateUserRequest(
             accountId: accountId, 
@@ -399,7 +399,7 @@ public struct Chime: AWSService {
     /// Creates an Amazon Chime account under the administrator's AWS account. Only Team account types are currently supported for this action. For more information about different account types, see  Managing Your Amazon Chime Accounts in the Amazon Chime  Administration Guide.
     @Sendable
     @inlinable
-    public func createAccount(_ input: CreateAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountResponse {
+    public func createAccount(_ input: CreateAccountRequest, logger: Logger = .current) async throws -> CreateAccountResponse {
         try await self.client.execute(
             operation: "CreateAccount", 
             path: "/accounts", 
@@ -417,7 +417,7 @@ public struct Chime: AWSService {
     @inlinable
     public func createAccount(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountResponse {
         let input = CreateAccountRequest(
             name: name
@@ -428,7 +428,7 @@ public struct Chime: AWSService {
     /// Creates a bot for an Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func createBot(_ input: CreateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotResponse {
+    public func createBot(_ input: CreateBotRequest, logger: Logger = .current) async throws -> CreateBotResponse {
         try await self.client.execute(
             operation: "CreateBot", 
             path: "/accounts/{AccountId}/bots", 
@@ -450,7 +450,7 @@ public struct Chime: AWSService {
         accountId: String,
         displayName: String,
         domain: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotResponse {
         let input = CreateBotRequest(
             accountId: accountId, 
@@ -464,7 +464,7 @@ public struct Chime: AWSService {
     /// CreateSipMediaApplicationCall action with the corresponding SIP media application ID.   This API is not available in a dedicated namespace.
     @Sendable
     @inlinable
-    public func createMeetingDialOut(_ input: CreateMeetingDialOutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMeetingDialOutResponse {
+    public func createMeetingDialOut(_ input: CreateMeetingDialOutRequest, logger: Logger = .current) async throws -> CreateMeetingDialOutResponse {
         try await self.client.execute(
             operation: "CreateMeetingDialOut", 
             path: "/meetings/{MeetingId}/dial-outs", 
@@ -489,7 +489,7 @@ public struct Chime: AWSService {
         joinToken: String,
         meetingId: String,
         toPhoneNumber: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMeetingDialOutResponse {
         let input = CreateMeetingDialOutRequest(
             fromPhoneNumber: fromPhoneNumber, 
@@ -503,7 +503,7 @@ public struct Chime: AWSService {
     /// Creates an order for phone numbers to be provisioned. For toll-free numbers, you cannot use the Amazon Chime Business Calling product type.  For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type.
     @Sendable
     @inlinable
-    public func createPhoneNumberOrder(_ input: CreatePhoneNumberOrderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePhoneNumberOrderResponse {
+    public func createPhoneNumberOrder(_ input: CreatePhoneNumberOrderRequest, logger: Logger = .current) async throws -> CreatePhoneNumberOrderResponse {
         try await self.client.execute(
             operation: "CreatePhoneNumberOrder", 
             path: "/phone-number-orders", 
@@ -523,7 +523,7 @@ public struct Chime: AWSService {
     public func createPhoneNumberOrder(
         e164PhoneNumbers: [String],
         productType: PhoneNumberProductType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePhoneNumberOrderResponse {
         let input = CreatePhoneNumberOrderRequest(
             e164PhoneNumbers: e164PhoneNumbers, 
@@ -535,7 +535,7 @@ public struct Chime: AWSService {
     /// Creates a chat room for the specified Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func createRoom(_ input: CreateRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoomResponse {
+    public func createRoom(_ input: CreateRoomRequest, logger: Logger = .current) async throws -> CreateRoomResponse {
         try await self.client.execute(
             operation: "CreateRoom", 
             path: "/accounts/{AccountId}/rooms", 
@@ -557,7 +557,7 @@ public struct Chime: AWSService {
         accountId: String,
         clientRequestToken: String? = CreateRoomRequest.idempotencyToken(),
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoomResponse {
         let input = CreateRoomRequest(
             accountId: accountId, 
@@ -570,7 +570,7 @@ public struct Chime: AWSService {
     /// Adds a member to a chat room in an Amazon Chime Enterprise account. A member can be either a user or a bot. The member role designates whether the member is a chat room administrator or a general chat room member.
     @Sendable
     @inlinable
-    public func createRoomMembership(_ input: CreateRoomMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoomMembershipResponse {
+    public func createRoomMembership(_ input: CreateRoomMembershipRequest, logger: Logger = .current) async throws -> CreateRoomMembershipResponse {
         try await self.client.execute(
             operation: "CreateRoomMembership", 
             path: "/accounts/{AccountId}/rooms/{RoomId}/memberships", 
@@ -594,7 +594,7 @@ public struct Chime: AWSService {
         memberId: String,
         role: RoomMembershipRole? = nil,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoomMembershipResponse {
         let input = CreateRoomMembershipRequest(
             accountId: accountId, 
@@ -608,7 +608,7 @@ public struct Chime: AWSService {
     /// Creates a user under the specified Amazon Chime account.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/accounts/{AccountId}/users?operation=create", 
@@ -632,7 +632,7 @@ public struct Chime: AWSService {
         email: String? = nil,
         username: String? = nil,
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             accountId: accountId, 
@@ -647,7 +647,7 @@ public struct Chime: AWSService {
     /// Disabled accounts list.
     @Sendable
     @inlinable
-    public func deleteAccount(_ input: DeleteAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountResponse {
+    public func deleteAccount(_ input: DeleteAccountRequest, logger: Logger = .current) async throws -> DeleteAccountResponse {
         try await self.client.execute(
             operation: "DeleteAccount", 
             path: "/accounts/{AccountId}", 
@@ -666,7 +666,7 @@ public struct Chime: AWSService {
     @inlinable
     public func deleteAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountResponse {
         let input = DeleteAccountRequest(
             accountId: accountId
@@ -677,7 +677,7 @@ public struct Chime: AWSService {
     /// Deletes the events configuration that allows a bot to receive outgoing events.
     @Sendable
     @inlinable
-    public func deleteEventsConfiguration(_ input: DeleteEventsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEventsConfiguration(_ input: DeleteEventsConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEventsConfiguration", 
             path: "/accounts/{AccountId}/bots/{BotId}/events-configuration", 
@@ -697,7 +697,7 @@ public struct Chime: AWSService {
     public func deleteEventsConfiguration(
         accountId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEventsConfigurationRequest(
             accountId: accountId, 
@@ -711,7 +711,7 @@ public struct Chime: AWSService {
     /// for 7 days before they are deleted permanently.
     @Sendable
     @inlinable
-    public func deletePhoneNumber(_ input: DeletePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePhoneNumber(_ input: DeletePhoneNumberRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}", 
@@ -731,7 +731,7 @@ public struct Chime: AWSService {
     @inlinable
     public func deletePhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -742,7 +742,7 @@ public struct Chime: AWSService {
     /// Deletes a chat room in an Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func deleteRoom(_ input: DeleteRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRoom(_ input: DeleteRoomRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRoom", 
             path: "/accounts/{AccountId}/rooms/{RoomId}", 
@@ -762,7 +762,7 @@ public struct Chime: AWSService {
     public func deleteRoom(
         accountId: String,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRoomRequest(
             accountId: accountId, 
@@ -774,7 +774,7 @@ public struct Chime: AWSService {
     /// Removes a member from a chat room in an Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func deleteRoomMembership(_ input: DeleteRoomMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRoomMembership(_ input: DeleteRoomMembershipRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRoomMembership", 
             path: "/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}", 
@@ -796,7 +796,7 @@ public struct Chime: AWSService {
         accountId: String,
         memberId: String,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRoomMembershipRequest(
             accountId: accountId, 
@@ -809,7 +809,7 @@ public struct Chime: AWSService {
     /// Disassociates the primary provisioned phone number from the specified Amazon Chime user.
     @Sendable
     @inlinable
-    public func disassociatePhoneNumberFromUser(_ input: DisassociatePhoneNumberFromUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePhoneNumberFromUserResponse {
+    public func disassociatePhoneNumberFromUser(_ input: DisassociatePhoneNumberFromUserRequest, logger: Logger = .current) async throws -> DisassociatePhoneNumberFromUserResponse {
         try await self.client.execute(
             operation: "DisassociatePhoneNumberFromUser", 
             path: "/accounts/{AccountId}/users/{UserId}?operation=disassociate-phone-number", 
@@ -829,7 +829,7 @@ public struct Chime: AWSService {
     public func disassociatePhoneNumberFromUser(
         accountId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePhoneNumberFromUserResponse {
         let input = DisassociatePhoneNumberFromUserRequest(
             accountId: accountId, 
@@ -841,7 +841,7 @@ public struct Chime: AWSService {
     /// Disassociates the specified sign-in delegate groups from the specified Amazon Chime account.
     @Sendable
     @inlinable
-    public func disassociateSigninDelegateGroupsFromAccount(_ input: DisassociateSigninDelegateGroupsFromAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSigninDelegateGroupsFromAccountResponse {
+    public func disassociateSigninDelegateGroupsFromAccount(_ input: DisassociateSigninDelegateGroupsFromAccountRequest, logger: Logger = .current) async throws -> DisassociateSigninDelegateGroupsFromAccountResponse {
         try await self.client.execute(
             operation: "DisassociateSigninDelegateGroupsFromAccount", 
             path: "/accounts/{AccountId}?operation=disassociate-signin-delegate-groups", 
@@ -861,7 +861,7 @@ public struct Chime: AWSService {
     public func disassociateSigninDelegateGroupsFromAccount(
         accountId: String,
         groupNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSigninDelegateGroupsFromAccountResponse {
         let input = DisassociateSigninDelegateGroupsFromAccountRequest(
             accountId: accountId, 
@@ -873,7 +873,7 @@ public struct Chime: AWSService {
     /// Retrieves details for the specified Amazon Chime account, such as account type and supported licenses.
     @Sendable
     @inlinable
-    public func getAccount(_ input: GetAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountResponse {
+    public func getAccount(_ input: GetAccountRequest, logger: Logger = .current) async throws -> GetAccountResponse {
         try await self.client.execute(
             operation: "GetAccount", 
             path: "/accounts/{AccountId}", 
@@ -891,7 +891,7 @@ public struct Chime: AWSService {
     @inlinable
     public func getAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountResponse {
         let input = GetAccountRequest(
             accountId: accountId
@@ -902,7 +902,7 @@ public struct Chime: AWSService {
     /// Retrieves account settings for the specified Amazon Chime account ID, such as remote control and dialout settings. For more information about these settings, see  Use the Policies Page in the Amazon Chime Administration Guide.
     @Sendable
     @inlinable
-    public func getAccountSettings(_ input: GetAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsResponse {
+    public func getAccountSettings(_ input: GetAccountSettingsRequest, logger: Logger = .current) async throws -> GetAccountSettingsResponse {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/accounts/{AccountId}/settings", 
@@ -920,7 +920,7 @@ public struct Chime: AWSService {
     @inlinable
     public func getAccountSettings(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountSettingsResponse {
         let input = GetAccountSettingsRequest(
             accountId: accountId
@@ -931,7 +931,7 @@ public struct Chime: AWSService {
     /// Retrieves details for the specified bot, such as bot email address, bot type, status, and display name.
     @Sendable
     @inlinable
-    public func getBot(_ input: GetBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotResponse {
+    public func getBot(_ input: GetBotRequest, logger: Logger = .current) async throws -> GetBotResponse {
         try await self.client.execute(
             operation: "GetBot", 
             path: "/accounts/{AccountId}/bots/{BotId}", 
@@ -951,7 +951,7 @@ public struct Chime: AWSService {
     public func getBot(
         accountId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotResponse {
         let input = GetBotRequest(
             accountId: accountId, 
@@ -963,7 +963,7 @@ public struct Chime: AWSService {
     /// Gets details for an events configuration that allows a bot to receive outgoing events, such as an HTTPS endpoint or Lambda function ARN.
     @Sendable
     @inlinable
-    public func getEventsConfiguration(_ input: GetEventsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventsConfigurationResponse {
+    public func getEventsConfiguration(_ input: GetEventsConfigurationRequest, logger: Logger = .current) async throws -> GetEventsConfigurationResponse {
         try await self.client.execute(
             operation: "GetEventsConfiguration", 
             path: "/accounts/{AccountId}/bots/{BotId}/events-configuration", 
@@ -983,7 +983,7 @@ public struct Chime: AWSService {
     public func getEventsConfiguration(
         accountId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventsConfigurationResponse {
         let input = GetEventsConfigurationRequest(
             accountId: accountId, 
@@ -995,7 +995,7 @@ public struct Chime: AWSService {
     /// Retrieves global settings for the administrator's AWS account, such as Amazon Chime Business Calling and Amazon Chime Voice Connector settings.
     @Sendable
     @inlinable
-    public func getGlobalSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlobalSettingsResponse {
+    public func getGlobalSettings(logger: Logger = .current) async throws -> GetGlobalSettingsResponse {
         try await self.client.execute(
             operation: "GetGlobalSettings", 
             path: "/settings", 
@@ -1008,7 +1008,7 @@ public struct Chime: AWSService {
     /// Retrieves details for the specified phone number ID, such as associations, capabilities, and product type.
     @Sendable
     @inlinable
-    public func getPhoneNumber(_ input: GetPhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPhoneNumberResponse {
+    public func getPhoneNumber(_ input: GetPhoneNumberRequest, logger: Logger = .current) async throws -> GetPhoneNumberResponse {
         try await self.client.execute(
             operation: "GetPhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}", 
@@ -1026,7 +1026,7 @@ public struct Chime: AWSService {
     @inlinable
     public func getPhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPhoneNumberResponse {
         let input = GetPhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -1037,7 +1037,7 @@ public struct Chime: AWSService {
     /// Retrieves details for the specified phone number order, such as the order creation timestamp, phone numbers in E.164 format, product type, and order status.
     @Sendable
     @inlinable
-    public func getPhoneNumberOrder(_ input: GetPhoneNumberOrderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPhoneNumberOrderResponse {
+    public func getPhoneNumberOrder(_ input: GetPhoneNumberOrderRequest, logger: Logger = .current) async throws -> GetPhoneNumberOrderResponse {
         try await self.client.execute(
             operation: "GetPhoneNumberOrder", 
             path: "/phone-number-orders/{PhoneNumberOrderId}", 
@@ -1055,7 +1055,7 @@ public struct Chime: AWSService {
     @inlinable
     public func getPhoneNumberOrder(
         phoneNumberOrderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPhoneNumberOrderResponse {
         let input = GetPhoneNumberOrderRequest(
             phoneNumberOrderId: phoneNumberOrderId
@@ -1066,7 +1066,7 @@ public struct Chime: AWSService {
     /// Retrieves the phone number settings for the administrator's AWS account, such as the default outbound calling name.
     @Sendable
     @inlinable
-    public func getPhoneNumberSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPhoneNumberSettingsResponse {
+    public func getPhoneNumberSettings(logger: Logger = .current) async throws -> GetPhoneNumberSettingsResponse {
         try await self.client.execute(
             operation: "GetPhoneNumberSettings", 
             path: "/settings/phone-number", 
@@ -1080,7 +1080,7 @@ public struct Chime: AWSService {
     /// Managing Chat Retention Policies in the Amazon Chime Administration Guide.
     @Sendable
     @inlinable
-    public func getRetentionSettings(_ input: GetRetentionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRetentionSettingsResponse {
+    public func getRetentionSettings(_ input: GetRetentionSettingsRequest, logger: Logger = .current) async throws -> GetRetentionSettingsResponse {
         try await self.client.execute(
             operation: "GetRetentionSettings", 
             path: "/accounts/{AccountId}/retention-settings", 
@@ -1099,7 +1099,7 @@ public struct Chime: AWSService {
     @inlinable
     public func getRetentionSettings(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRetentionSettingsResponse {
         let input = GetRetentionSettingsRequest(
             accountId: accountId
@@ -1110,7 +1110,7 @@ public struct Chime: AWSService {
     /// Retrieves room details, such as the room name, for a room in an Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func getRoom(_ input: GetRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRoomResponse {
+    public func getRoom(_ input: GetRoomRequest, logger: Logger = .current) async throws -> GetRoomResponse {
         try await self.client.execute(
             operation: "GetRoom", 
             path: "/accounts/{AccountId}/rooms/{RoomId}", 
@@ -1130,7 +1130,7 @@ public struct Chime: AWSService {
     public func getRoom(
         accountId: String,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRoomResponse {
         let input = GetRoomRequest(
             accountId: accountId, 
@@ -1144,7 +1144,7 @@ public struct Chime: AWSService {
     /// ListUsers action, and then filter by email address.
     @Sendable
     @inlinable
-    public func getUser(_ input: GetUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserResponse {
+    public func getUser(_ input: GetUserRequest, logger: Logger = .current) async throws -> GetUserResponse {
         try await self.client.execute(
             operation: "GetUser", 
             path: "/accounts/{AccountId}/users/{UserId}", 
@@ -1166,7 +1166,7 @@ public struct Chime: AWSService {
     public func getUser(
         accountId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserResponse {
         let input = GetUserRequest(
             accountId: accountId, 
@@ -1178,7 +1178,7 @@ public struct Chime: AWSService {
     /// Retrieves settings for the specified user ID, such as any associated phone number settings.
     @Sendable
     @inlinable
-    public func getUserSettings(_ input: GetUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserSettingsResponse {
+    public func getUserSettings(_ input: GetUserSettingsRequest, logger: Logger = .current) async throws -> GetUserSettingsResponse {
         try await self.client.execute(
             operation: "GetUserSettings", 
             path: "/accounts/{AccountId}/users/{UserId}/settings", 
@@ -1198,7 +1198,7 @@ public struct Chime: AWSService {
     public func getUserSettings(
         accountId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserSettingsResponse {
         let input = GetUserSettingsRequest(
             accountId: accountId, 
@@ -1210,7 +1210,7 @@ public struct Chime: AWSService {
     /// Sends email to a maximum of 50 users, inviting them to the specified Amazon Chime Team account. Only Team account types are currently supported for this action.
     @Sendable
     @inlinable
-    public func inviteUsers(_ input: InviteUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InviteUsersResponse {
+    public func inviteUsers(_ input: InviteUsersRequest, logger: Logger = .current) async throws -> InviteUsersResponse {
         try await self.client.execute(
             operation: "InviteUsers", 
             path: "/accounts/{AccountId}/users?operation=add", 
@@ -1232,7 +1232,7 @@ public struct Chime: AWSService {
         accountId: String,
         userEmailList: [String],
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InviteUsersResponse {
         let input = InviteUsersRequest(
             accountId: accountId, 
@@ -1245,7 +1245,7 @@ public struct Chime: AWSService {
     /// Lists the Amazon Chime accounts under the administrator's AWS account. You can filter accounts by account name prefix. To find out which Amazon Chime account a user belongs to, you can filter by the user's email address, which returns one account result.
     @Sendable
     @inlinable
-    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsResponse {
+    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = .current) async throws -> ListAccountsResponse {
         try await self.client.execute(
             operation: "ListAccounts", 
             path: "/accounts", 
@@ -1269,7 +1269,7 @@ public struct Chime: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         userEmail: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsResponse {
         let input = ListAccountsRequest(
             maxResults: maxResults, 
@@ -1283,7 +1283,7 @@ public struct Chime: AWSService {
     /// Lists the bots associated with the administrator's Amazon Chime Enterprise account ID.
     @Sendable
     @inlinable
-    public func listBots(_ input: ListBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotsResponse {
+    public func listBots(_ input: ListBotsRequest, logger: Logger = .current) async throws -> ListBotsResponse {
         try await self.client.execute(
             operation: "ListBots", 
             path: "/accounts/{AccountId}/bots", 
@@ -1305,7 +1305,7 @@ public struct Chime: AWSService {
         accountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotsResponse {
         let input = ListBotsRequest(
             accountId: accountId, 
@@ -1318,7 +1318,7 @@ public struct Chime: AWSService {
     /// Lists the phone number orders for the administrator's Amazon Chime account.
     @Sendable
     @inlinable
-    public func listPhoneNumberOrders(_ input: ListPhoneNumberOrdersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPhoneNumberOrdersResponse {
+    public func listPhoneNumberOrders(_ input: ListPhoneNumberOrdersRequest, logger: Logger = .current) async throws -> ListPhoneNumberOrdersResponse {
         try await self.client.execute(
             operation: "ListPhoneNumberOrders", 
             path: "/phone-number-orders", 
@@ -1338,7 +1338,7 @@ public struct Chime: AWSService {
     public func listPhoneNumberOrders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPhoneNumberOrdersResponse {
         let input = ListPhoneNumberOrdersRequest(
             maxResults: maxResults, 
@@ -1350,7 +1350,7 @@ public struct Chime: AWSService {
     /// Lists the phone numbers for the specified Amazon Chime account, Amazon Chime user, Amazon Chime Voice Connector, or Amazon Chime Voice Connector group.
     @Sendable
     @inlinable
-    public func listPhoneNumbers(_ input: ListPhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPhoneNumbersResponse {
+    public func listPhoneNumbers(_ input: ListPhoneNumbersRequest, logger: Logger = .current) async throws -> ListPhoneNumbersResponse {
         try await self.client.execute(
             operation: "ListPhoneNumbers", 
             path: "/phone-numbers", 
@@ -1378,7 +1378,7 @@ public struct Chime: AWSService {
         nextToken: String? = nil,
         productType: PhoneNumberProductType? = nil,
         status: PhoneNumberStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPhoneNumbersResponse {
         let input = ListPhoneNumbersRequest(
             filterName: filterName, 
@@ -1394,7 +1394,7 @@ public struct Chime: AWSService {
     /// Lists the membership details for the specified room in an Amazon Chime Enterprise account, such as the members' IDs, email addresses, and names.
     @Sendable
     @inlinable
-    public func listRoomMemberships(_ input: ListRoomMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoomMembershipsResponse {
+    public func listRoomMemberships(_ input: ListRoomMembershipsRequest, logger: Logger = .current) async throws -> ListRoomMembershipsResponse {
         try await self.client.execute(
             operation: "ListRoomMemberships", 
             path: "/accounts/{AccountId}/rooms/{RoomId}/memberships", 
@@ -1418,7 +1418,7 @@ public struct Chime: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoomMembershipsResponse {
         let input = ListRoomMembershipsRequest(
             accountId: accountId, 
@@ -1432,7 +1432,7 @@ public struct Chime: AWSService {
     /// Lists the room details for the specified Amazon Chime Enterprise account. Optionally, filter the results by a member ID (user ID or bot ID) to see a list of rooms that the member belongs to.
     @Sendable
     @inlinable
-    public func listRooms(_ input: ListRoomsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoomsResponse {
+    public func listRooms(_ input: ListRoomsRequest, logger: Logger = .current) async throws -> ListRoomsResponse {
         try await self.client.execute(
             operation: "ListRooms", 
             path: "/accounts/{AccountId}/rooms", 
@@ -1456,7 +1456,7 @@ public struct Chime: AWSService {
         maxResults: Int? = nil,
         memberId: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoomsResponse {
         let input = ListRoomsRequest(
             accountId: accountId, 
@@ -1470,7 +1470,7 @@ public struct Chime: AWSService {
     /// Lists supported phone number countries.
     @Sendable
     @inlinable
-    public func listSupportedPhoneNumberCountries(_ input: ListSupportedPhoneNumberCountriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportedPhoneNumberCountriesResponse {
+    public func listSupportedPhoneNumberCountries(_ input: ListSupportedPhoneNumberCountriesRequest, logger: Logger = .current) async throws -> ListSupportedPhoneNumberCountriesResponse {
         try await self.client.execute(
             operation: "ListSupportedPhoneNumberCountries", 
             path: "/phone-number-countries", 
@@ -1488,7 +1488,7 @@ public struct Chime: AWSService {
     @inlinable
     public func listSupportedPhoneNumberCountries(
         productType: PhoneNumberProductType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupportedPhoneNumberCountriesResponse {
         let input = ListSupportedPhoneNumberCountriesRequest(
             productType: productType
@@ -1499,7 +1499,7 @@ public struct Chime: AWSService {
     /// Lists the users that belong to the specified Amazon Chime account. You can specify an email address to list only the user that the email address belongs to.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/accounts/{AccountId}/users", 
@@ -1525,7 +1525,7 @@ public struct Chime: AWSService {
         nextToken: String? = nil,
         userEmail: String? = nil,
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             accountId: accountId, 
@@ -1540,7 +1540,7 @@ public struct Chime: AWSService {
     /// Logs out the specified user from all of the devices they are currently logged into.
     @Sendable
     @inlinable
-    public func logoutUser(_ input: LogoutUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LogoutUserResponse {
+    public func logoutUser(_ input: LogoutUserRequest, logger: Logger = .current) async throws -> LogoutUserResponse {
         try await self.client.execute(
             operation: "LogoutUser", 
             path: "/accounts/{AccountId}/users/{UserId}?operation=logout", 
@@ -1560,7 +1560,7 @@ public struct Chime: AWSService {
     public func logoutUser(
         accountId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LogoutUserResponse {
         let input = LogoutUserRequest(
             accountId: accountId, 
@@ -1572,7 +1572,7 @@ public struct Chime: AWSService {
     /// Creates an events configuration that allows a bot to receive outgoing events sent by Amazon Chime. Choose either an HTTPS endpoint or a Lambda function ARN. For more information, see Bot.
     @Sendable
     @inlinable
-    public func putEventsConfiguration(_ input: PutEventsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventsConfigurationResponse {
+    public func putEventsConfiguration(_ input: PutEventsConfigurationRequest, logger: Logger = .current) async throws -> PutEventsConfigurationResponse {
         try await self.client.execute(
             operation: "PutEventsConfiguration", 
             path: "/accounts/{AccountId}/bots/{BotId}/events-configuration", 
@@ -1596,7 +1596,7 @@ public struct Chime: AWSService {
         botId: String,
         lambdaFunctionArn: String? = nil,
         outboundEventsHTTPSEndpoint: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventsConfigurationResponse {
         let input = PutEventsConfigurationRequest(
             accountId: accountId, 
@@ -1619,7 +1619,7 @@ public struct Chime: AWSService {
     /// in the Amazon Chime Administration Guide.
     @Sendable
     @inlinable
-    public func putRetentionSettings(_ input: PutRetentionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRetentionSettingsResponse {
+    public func putRetentionSettings(_ input: PutRetentionSettingsRequest, logger: Logger = .current) async throws -> PutRetentionSettingsResponse {
         try await self.client.execute(
             operation: "PutRetentionSettings", 
             path: "/accounts/{AccountId}/retention-settings", 
@@ -1648,7 +1648,7 @@ public struct Chime: AWSService {
     public func putRetentionSettings(
         accountId: String,
         retentionSettings: RetentionSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRetentionSettingsResponse {
         let input = PutRetentionSettingsRequest(
             accountId: accountId, 
@@ -1660,7 +1660,7 @@ public struct Chime: AWSService {
     /// Redacts the specified message from the specified Amazon Chime conversation.
     @Sendable
     @inlinable
-    public func redactConversationMessage(_ input: RedactConversationMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RedactConversationMessageResponse {
+    public func redactConversationMessage(_ input: RedactConversationMessageRequest, logger: Logger = .current) async throws -> RedactConversationMessageResponse {
         try await self.client.execute(
             operation: "RedactConversationMessage", 
             path: "/accounts/{AccountId}/conversations/{ConversationId}/messages/{MessageId}?operation=redact", 
@@ -1682,7 +1682,7 @@ public struct Chime: AWSService {
         accountId: String,
         conversationId: String,
         messageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RedactConversationMessageResponse {
         let input = RedactConversationMessageRequest(
             accountId: accountId, 
@@ -1695,7 +1695,7 @@ public struct Chime: AWSService {
     /// Redacts the specified message from the specified Amazon Chime channel.
     @Sendable
     @inlinable
-    public func redactRoomMessage(_ input: RedactRoomMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RedactRoomMessageResponse {
+    public func redactRoomMessage(_ input: RedactRoomMessageRequest, logger: Logger = .current) async throws -> RedactRoomMessageResponse {
         try await self.client.execute(
             operation: "RedactRoomMessage", 
             path: "/accounts/{AccountId}/rooms/{RoomId}/messages/{MessageId}?operation=redact", 
@@ -1717,7 +1717,7 @@ public struct Chime: AWSService {
         accountId: String,
         messageId: String,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RedactRoomMessageResponse {
         let input = RedactRoomMessageRequest(
             accountId: accountId, 
@@ -1730,7 +1730,7 @@ public struct Chime: AWSService {
     /// Regenerates the security token for a bot.
     @Sendable
     @inlinable
-    public func regenerateSecurityToken(_ input: RegenerateSecurityTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegenerateSecurityTokenResponse {
+    public func regenerateSecurityToken(_ input: RegenerateSecurityTokenRequest, logger: Logger = .current) async throws -> RegenerateSecurityTokenResponse {
         try await self.client.execute(
             operation: "RegenerateSecurityToken", 
             path: "/accounts/{AccountId}/bots/{BotId}?operation=regenerate-security-token", 
@@ -1750,7 +1750,7 @@ public struct Chime: AWSService {
     public func regenerateSecurityToken(
         accountId: String,
         botId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegenerateSecurityTokenResponse {
         let input = RegenerateSecurityTokenRequest(
             accountId: accountId, 
@@ -1762,7 +1762,7 @@ public struct Chime: AWSService {
     /// Resets the personal meeting PIN for the specified user on an Amazon Chime account. Returns the User object with the updated personal meeting PIN.
     @Sendable
     @inlinable
-    public func resetPersonalPIN(_ input: ResetPersonalPINRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetPersonalPINResponse {
+    public func resetPersonalPIN(_ input: ResetPersonalPINRequest, logger: Logger = .current) async throws -> ResetPersonalPINResponse {
         try await self.client.execute(
             operation: "ResetPersonalPIN", 
             path: "/accounts/{AccountId}/users/{UserId}?operation=reset-personal-pin", 
@@ -1782,7 +1782,7 @@ public struct Chime: AWSService {
     public func resetPersonalPIN(
         accountId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetPersonalPINResponse {
         let input = ResetPersonalPINRequest(
             accountId: accountId, 
@@ -1794,7 +1794,7 @@ public struct Chime: AWSService {
     /// Moves a phone number from the Deletion queue back into the phone number Inventory.
     @Sendable
     @inlinable
-    public func restorePhoneNumber(_ input: RestorePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestorePhoneNumberResponse {
+    public func restorePhoneNumber(_ input: RestorePhoneNumberRequest, logger: Logger = .current) async throws -> RestorePhoneNumberResponse {
         try await self.client.execute(
             operation: "RestorePhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}?operation=restore", 
@@ -1812,7 +1812,7 @@ public struct Chime: AWSService {
     @inlinable
     public func restorePhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestorePhoneNumberResponse {
         let input = RestorePhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -1823,7 +1823,7 @@ public struct Chime: AWSService {
     /// Searches for phone numbers that can be ordered. For US numbers, provide at least one of the following search filters: AreaCode, City, State, or TollFreePrefix. If you provide City, you must also provide State. Numbers outside the US only support the PhoneNumberType filter, which you must use.
     @Sendable
     @inlinable
-    public func searchAvailablePhoneNumbers(_ input: SearchAvailablePhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAvailablePhoneNumbersResponse {
+    public func searchAvailablePhoneNumbers(_ input: SearchAvailablePhoneNumbersRequest, logger: Logger = .current) async throws -> SearchAvailablePhoneNumbersResponse {
         try await self.client.execute(
             operation: "SearchAvailablePhoneNumbers", 
             path: "/search?type=phone-numbers", 
@@ -1855,7 +1855,7 @@ public struct Chime: AWSService {
         phoneNumberType: PhoneNumberType? = nil,
         state: String? = nil,
         tollFreePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAvailablePhoneNumbersResponse {
         let input = SearchAvailablePhoneNumbersRequest(
             areaCode: areaCode, 
@@ -1873,7 +1873,7 @@ public struct Chime: AWSService {
     /// Updates account details for the specified Amazon Chime account. Currently, only account name and default license updates are supported for this action.
     @Sendable
     @inlinable
-    public func updateAccount(_ input: UpdateAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountResponse {
+    public func updateAccount(_ input: UpdateAccountRequest, logger: Logger = .current) async throws -> UpdateAccountResponse {
         try await self.client.execute(
             operation: "UpdateAccount", 
             path: "/accounts/{AccountId}", 
@@ -1895,7 +1895,7 @@ public struct Chime: AWSService {
         accountId: String,
         defaultLicense: License? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountResponse {
         let input = UpdateAccountRequest(
             accountId: accountId, 
@@ -1908,7 +1908,7 @@ public struct Chime: AWSService {
     /// Updates the settings for the specified Amazon Chime account. You can update settings for remote control of shared screens, or for the dial-out option. For more information about these settings, see Use the Policies Page in the Amazon Chime Administration Guide.
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountSettingsResponse {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = .current) async throws -> UpdateAccountSettingsResponse {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/accounts/{AccountId}/settings", 
@@ -1928,7 +1928,7 @@ public struct Chime: AWSService {
     public func updateAccountSettings(
         accountId: String,
         accountSettings: AccountSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountSettingsResponse {
         let input = UpdateAccountSettingsRequest(
             accountId: accountId, 
@@ -1940,7 +1940,7 @@ public struct Chime: AWSService {
     /// Updates the status of the specified bot, such as starting or stopping the bot from running in your Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func updateBot(_ input: UpdateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBotResponse {
+    public func updateBot(_ input: UpdateBotRequest, logger: Logger = .current) async throws -> UpdateBotResponse {
         try await self.client.execute(
             operation: "UpdateBot", 
             path: "/accounts/{AccountId}/bots/{BotId}", 
@@ -1962,7 +1962,7 @@ public struct Chime: AWSService {
         accountId: String,
         botId: String,
         disabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBotResponse {
         let input = UpdateBotRequest(
             accountId: accountId, 
@@ -1975,7 +1975,7 @@ public struct Chime: AWSService {
     /// Updates global settings for the administrator's AWS account, such as Amazon Chime Business Calling and Amazon Chime Voice Connector settings.
     @Sendable
     @inlinable
-    public func updateGlobalSettings(_ input: UpdateGlobalSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateGlobalSettings(_ input: UpdateGlobalSettingsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateGlobalSettings", 
             path: "/settings", 
@@ -1995,7 +1995,7 @@ public struct Chime: AWSService {
     public func updateGlobalSettings(
         businessCalling: BusinessCallingSettings? = nil,
         voiceConnector: VoiceConnectorSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateGlobalSettingsRequest(
             businessCalling: businessCalling, 
@@ -2007,7 +2007,7 @@ public struct Chime: AWSService {
     /// Updates phone number details, such as product type or calling name, for the specified phone number ID. You can update one phone number detail at a time. For example, you can update either the product type or the calling name in one action. For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type. Updates to outbound calling names can take 72 hours to complete. Pending updates to outbound calling names must be complete before you can request another update.
     @Sendable
     @inlinable
-    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePhoneNumberResponse {
+    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = .current) async throws -> UpdatePhoneNumberResponse {
         try await self.client.execute(
             operation: "UpdatePhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}", 
@@ -2029,7 +2029,7 @@ public struct Chime: AWSService {
         callingName: String? = nil,
         phoneNumberId: String,
         productType: PhoneNumberProductType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePhoneNumberResponse {
         let input = UpdatePhoneNumberRequest(
             callingName: callingName, 
@@ -2042,7 +2042,7 @@ public struct Chime: AWSService {
     /// Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.
     @Sendable
     @inlinable
-    public func updatePhoneNumberSettings(_ input: UpdatePhoneNumberSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updatePhoneNumberSettings(_ input: UpdatePhoneNumberSettingsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdatePhoneNumberSettings", 
             path: "/settings/phone-number", 
@@ -2060,7 +2060,7 @@ public struct Chime: AWSService {
     @inlinable
     public func updatePhoneNumberSettings(
         callingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdatePhoneNumberSettingsRequest(
             callingName: callingName
@@ -2071,7 +2071,7 @@ public struct Chime: AWSService {
     /// Updates room details, such as the room name, for a room in an Amazon Chime Enterprise account.
     @Sendable
     @inlinable
-    public func updateRoom(_ input: UpdateRoomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoomResponse {
+    public func updateRoom(_ input: UpdateRoomRequest, logger: Logger = .current) async throws -> UpdateRoomResponse {
         try await self.client.execute(
             operation: "UpdateRoom", 
             path: "/accounts/{AccountId}/rooms/{RoomId}", 
@@ -2093,7 +2093,7 @@ public struct Chime: AWSService {
         accountId: String,
         name: String? = nil,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRoomResponse {
         let input = UpdateRoomRequest(
             accountId: accountId, 
@@ -2106,7 +2106,7 @@ public struct Chime: AWSService {
     /// Updates room membership details, such as the member role, for a room in an Amazon Chime Enterprise account. The member role designates whether the member is a chat room administrator or a general chat room member. The member role can be updated only for user IDs.
     @Sendable
     @inlinable
-    public func updateRoomMembership(_ input: UpdateRoomMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoomMembershipResponse {
+    public func updateRoomMembership(_ input: UpdateRoomMembershipRequest, logger: Logger = .current) async throws -> UpdateRoomMembershipResponse {
         try await self.client.execute(
             operation: "UpdateRoomMembership", 
             path: "/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}", 
@@ -2130,7 +2130,7 @@ public struct Chime: AWSService {
         memberId: String,
         role: RoomMembershipRole? = nil,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRoomMembershipResponse {
         let input = UpdateRoomMembershipRequest(
             accountId: accountId, 
@@ -2144,7 +2144,7 @@ public struct Chime: AWSService {
     /// Updates user details for a specified user ID. Currently, only LicenseType updates are supported for this action.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/accounts/{AccountId}/users/{UserId}", 
@@ -2170,7 +2170,7 @@ public struct Chime: AWSService {
         licenseType: License? = nil,
         userId: String,
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             accountId: accountId, 
@@ -2185,7 +2185,7 @@ public struct Chime: AWSService {
     /// Updates the settings for the specified user, such as phone number settings.
     @Sendable
     @inlinable
-    public func updateUserSettings(_ input: UpdateUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateUserSettings(_ input: UpdateUserSettingsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateUserSettings", 
             path: "/accounts/{AccountId}/users/{UserId}/settings", 
@@ -2207,7 +2207,7 @@ public struct Chime: AWSService {
         accountId: String,
         userId: String,
         userSettings: UserSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateUserSettingsRequest(
             accountId: accountId, 
@@ -2239,7 +2239,7 @@ extension Chime {
     @inlinable
     public func listAccountsPaginator(
         _ input: ListAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         return .init(
             input: input,
@@ -2261,7 +2261,7 @@ extension Chime {
         maxResults: Int? = nil,
         name: String? = nil,
         userEmail: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         let input = ListAccountsRequest(
             maxResults: maxResults, 
@@ -2279,7 +2279,7 @@ extension Chime {
     @inlinable
     public func listBotsPaginator(
         _ input: ListBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         return .init(
             input: input,
@@ -2299,7 +2299,7 @@ extension Chime {
     public func listBotsPaginator(
         accountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         let input = ListBotsRequest(
             accountId: accountId, 
@@ -2316,7 +2316,7 @@ extension Chime {
     @inlinable
     public func listPhoneNumberOrdersPaginator(
         _ input: ListPhoneNumberOrdersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPhoneNumberOrdersRequest, ListPhoneNumberOrdersResponse> {
         return .init(
             input: input,
@@ -2334,7 +2334,7 @@ extension Chime {
     @inlinable
     public func listPhoneNumberOrdersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPhoneNumberOrdersRequest, ListPhoneNumberOrdersResponse> {
         let input = ListPhoneNumberOrdersRequest(
             maxResults: maxResults
@@ -2350,7 +2350,7 @@ extension Chime {
     @inlinable
     public func listPhoneNumbersPaginator(
         _ input: ListPhoneNumbersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersRequest, ListPhoneNumbersResponse> {
         return .init(
             input: input,
@@ -2376,7 +2376,7 @@ extension Chime {
         maxResults: Int? = nil,
         productType: PhoneNumberProductType? = nil,
         status: PhoneNumberStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersRequest, ListPhoneNumbersResponse> {
         let input = ListPhoneNumbersRequest(
             filterName: filterName, 
@@ -2396,7 +2396,7 @@ extension Chime {
     @inlinable
     public func listRoomMembershipsPaginator(
         _ input: ListRoomMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoomMembershipsRequest, ListRoomMembershipsResponse> {
         return .init(
             input: input,
@@ -2418,7 +2418,7 @@ extension Chime {
         accountId: String,
         maxResults: Int? = nil,
         roomId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoomMembershipsRequest, ListRoomMembershipsResponse> {
         let input = ListRoomMembershipsRequest(
             accountId: accountId, 
@@ -2436,7 +2436,7 @@ extension Chime {
     @inlinable
     public func listRoomsPaginator(
         _ input: ListRoomsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoomsRequest, ListRoomsResponse> {
         return .init(
             input: input,
@@ -2458,7 +2458,7 @@ extension Chime {
         accountId: String,
         maxResults: Int? = nil,
         memberId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoomsRequest, ListRoomsResponse> {
         let input = ListRoomsRequest(
             accountId: accountId, 
@@ -2476,7 +2476,7 @@ extension Chime {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -2500,7 +2500,7 @@ extension Chime {
         maxResults: Int? = nil,
         userEmail: String? = nil,
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             accountId: accountId, 
@@ -2519,7 +2519,7 @@ extension Chime {
     @inlinable
     public func searchAvailablePhoneNumbersPaginator(
         _ input: SearchAvailablePhoneNumbersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAvailablePhoneNumbersRequest, SearchAvailablePhoneNumbersResponse> {
         return .init(
             input: input,
@@ -2549,7 +2549,7 @@ extension Chime {
         phoneNumberType: PhoneNumberType? = nil,
         state: String? = nil,
         tollFreePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAvailablePhoneNumbersRequest, SearchAvailablePhoneNumbersResponse> {
         let input = SearchAvailablePhoneNumbersRequest(
             areaCode: areaCode, 

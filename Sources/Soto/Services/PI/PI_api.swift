@@ -181,7 +181,7 @@ public struct PI: AWSService {
     /// Creates a new performance analysis report for a specific time period for the DB instance.
     @Sendable
     @inlinable
-    public func createPerformanceAnalysisReport(_ input: CreatePerformanceAnalysisReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePerformanceAnalysisReportResponse {
+    public func createPerformanceAnalysisReport(_ input: CreatePerformanceAnalysisReportRequest, logger: Logger = .current) async throws -> CreatePerformanceAnalysisReportResponse {
         try await self.client.execute(
             operation: "CreatePerformanceAnalysisReport", 
             path: "/", 
@@ -207,7 +207,7 @@ public struct PI: AWSService {
         serviceType: ServiceType,
         startTime: Date,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePerformanceAnalysisReportResponse {
         let input = CreatePerformanceAnalysisReportRequest(
             endTime: endTime, 
@@ -222,7 +222,7 @@ public struct PI: AWSService {
     /// Deletes a performance analysis report.
     @Sendable
     @inlinable
-    public func deletePerformanceAnalysisReport(_ input: DeletePerformanceAnalysisReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePerformanceAnalysisReportResponse {
+    public func deletePerformanceAnalysisReport(_ input: DeletePerformanceAnalysisReportRequest, logger: Logger = .current) async throws -> DeletePerformanceAnalysisReportResponse {
         try await self.client.execute(
             operation: "DeletePerformanceAnalysisReport", 
             path: "/", 
@@ -244,7 +244,7 @@ public struct PI: AWSService {
         analysisReportId: String,
         identifier: String,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePerformanceAnalysisReportResponse {
         let input = DeletePerformanceAnalysisReportRequest(
             analysisReportId: analysisReportId, 
@@ -257,7 +257,7 @@ public struct PI: AWSService {
     /// For a specific time period, retrieve the top N dimension keys for a metric.   Each response element returns a maximum of 500 bytes. For larger elements, such as SQL statements,  only the first 500 bytes are returned.
     @Sendable
     @inlinable
-    public func describeDimensionKeys(_ input: DescribeDimensionKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDimensionKeysResponse {
+    public func describeDimensionKeys(_ input: DescribeDimensionKeysRequest, logger: Logger = .current) async throws -> DescribeDimensionKeysResponse {
         try await self.client.execute(
             operation: "DescribeDimensionKeys", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct PI: AWSService {
         periodInSeconds: Int? = nil,
         serviceType: ServiceType,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDimensionKeysResponse {
         let input = DescribeDimensionKeysRequest(
             additionalMetrics: additionalMetrics, 
@@ -319,7 +319,7 @@ public struct PI: AWSService {
     /// Get the attributes of the specified dimension group for a DB instance or data source. For example, if you specify a SQL ID, GetDimensionKeyDetails retrieves the full text of the dimension db.sql.statement associated with this ID. This operation is useful because GetResourceMetrics and DescribeDimensionKeys don't support retrieval of large SQL statement text, lock snapshots, and execution plans.
     @Sendable
     @inlinable
-    public func getDimensionKeyDetails(_ input: GetDimensionKeyDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDimensionKeyDetailsResponse {
+    public func getDimensionKeyDetails(_ input: GetDimensionKeyDetailsRequest, logger: Logger = .current) async throws -> GetDimensionKeyDetailsResponse {
         try await self.client.execute(
             operation: "GetDimensionKeyDetails", 
             path: "/", 
@@ -345,7 +345,7 @@ public struct PI: AWSService {
         identifier: String,
         requestedDimensions: [String]? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDimensionKeyDetailsResponse {
         let input = GetDimensionKeyDetailsRequest(
             group: group, 
@@ -360,7 +360,7 @@ public struct PI: AWSService {
     /// Retrieves the report including the report ID, status, time details, and the insights with recommendations. The report status can be RUNNING, SUCCEEDED, or FAILED. The insights include the description and recommendation fields.
     @Sendable
     @inlinable
-    public func getPerformanceAnalysisReport(_ input: GetPerformanceAnalysisReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPerformanceAnalysisReportResponse {
+    public func getPerformanceAnalysisReport(_ input: GetPerformanceAnalysisReportRequest, logger: Logger = .current) async throws -> GetPerformanceAnalysisReportResponse {
         try await self.client.execute(
             operation: "GetPerformanceAnalysisReport", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct PI: AWSService {
         identifier: String,
         serviceType: ServiceType,
         textFormat: TextFormat? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPerformanceAnalysisReportResponse {
         let input = GetPerformanceAnalysisReportRequest(
             acceptLanguage: acceptLanguage, 
@@ -401,7 +401,7 @@ public struct PI: AWSService {
     /// Retrieve the metadata for different features. For example, the metadata might indicate  that a feature is turned on or off on a specific DB instance.
     @Sendable
     @inlinable
-    public func getResourceMetadata(_ input: GetResourceMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceMetadataResponse {
+    public func getResourceMetadata(_ input: GetResourceMetadataRequest, logger: Logger = .current) async throws -> GetResourceMetadataResponse {
         try await self.client.execute(
             operation: "GetResourceMetadata", 
             path: "/", 
@@ -421,7 +421,7 @@ public struct PI: AWSService {
     public func getResourceMetadata(
         identifier: String,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceMetadataResponse {
         let input = GetResourceMetadataRequest(
             identifier: identifier, 
@@ -433,7 +433,7 @@ public struct PI: AWSService {
     /// Retrieve Performance Insights metrics for a set of data sources over a time period. You can provide specific dimension groups and dimensions, and provide filtering criteria for each group. You must specify an aggregate function for each metric.  Each response element returns a maximum of 500 bytes. For larger elements, such as SQL statements,  only the first 500 bytes are returned.
     @Sendable
     @inlinable
-    public func getResourceMetrics(_ input: GetResourceMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceMetricsResponse {
+    public func getResourceMetrics(_ input: GetResourceMetricsRequest, logger: Logger = .current) async throws -> GetResourceMetricsResponse {
         try await self.client.execute(
             operation: "GetResourceMetrics", 
             path: "/", 
@@ -467,7 +467,7 @@ public struct PI: AWSService {
         periodInSeconds: Int? = nil,
         serviceType: ServiceType,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceMetricsResponse {
         let input = GetResourceMetricsRequest(
             endTime: endTime, 
@@ -486,7 +486,7 @@ public struct PI: AWSService {
     /// Retrieve the dimensions that can be queried for each specified metric type on a specified DB instance.
     @Sendable
     @inlinable
-    public func listAvailableResourceDimensions(_ input: ListAvailableResourceDimensionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableResourceDimensionsResponse {
+    public func listAvailableResourceDimensions(_ input: ListAvailableResourceDimensionsRequest, logger: Logger = .current) async throws -> ListAvailableResourceDimensionsResponse {
         try await self.client.execute(
             operation: "ListAvailableResourceDimensions", 
             path: "/", 
@@ -514,7 +514,7 @@ public struct PI: AWSService {
         metrics: [String],
         nextToken: String? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailableResourceDimensionsResponse {
         let input = ListAvailableResourceDimensionsRequest(
             authorizedActions: authorizedActions, 
@@ -530,7 +530,7 @@ public struct PI: AWSService {
     /// Retrieve metrics of the specified types that can be queried for a specified DB instance.
     @Sendable
     @inlinable
-    public func listAvailableResourceMetrics(_ input: ListAvailableResourceMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableResourceMetricsResponse {
+    public func listAvailableResourceMetrics(_ input: ListAvailableResourceMetricsRequest, logger: Logger = .current) async throws -> ListAvailableResourceMetricsResponse {
         try await self.client.execute(
             operation: "ListAvailableResourceMetrics", 
             path: "/", 
@@ -556,7 +556,7 @@ public struct PI: AWSService {
         metricTypes: [String],
         nextToken: String? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailableResourceMetricsResponse {
         let input = ListAvailableResourceMetricsRequest(
             identifier: identifier, 
@@ -571,7 +571,7 @@ public struct PI: AWSService {
     /// Retrieves recommendations for a performance analysis report.
     @Sendable
     @inlinable
-    public func listPerformanceAnalysisReportRecommendations(_ input: ListPerformanceAnalysisReportRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPerformanceAnalysisReportRecommendationsResponse {
+    public func listPerformanceAnalysisReportRecommendations(_ input: ListPerformanceAnalysisReportRecommendationsRequest, logger: Logger = .current) async throws -> ListPerformanceAnalysisReportRecommendationsResponse {
         try await self.client.execute(
             operation: "ListPerformanceAnalysisReportRecommendations", 
             path: "/", 
@@ -599,7 +599,7 @@ public struct PI: AWSService {
         nextToken: String? = nil,
         recommendationIds: [String]? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPerformanceAnalysisReportRecommendationsResponse {
         let input = ListPerformanceAnalysisReportRecommendationsRequest(
             analysisReportId: analysisReportId, 
@@ -615,7 +615,7 @@ public struct PI: AWSService {
     /// Lists all the analysis reports created for the DB instance. The reports are sorted based on the start time of each report.
     @Sendable
     @inlinable
-    public func listPerformanceAnalysisReports(_ input: ListPerformanceAnalysisReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPerformanceAnalysisReportsResponse {
+    public func listPerformanceAnalysisReports(_ input: ListPerformanceAnalysisReportsRequest, logger: Logger = .current) async throws -> ListPerformanceAnalysisReportsResponse {
         try await self.client.execute(
             operation: "ListPerformanceAnalysisReports", 
             path: "/", 
@@ -641,7 +641,7 @@ public struct PI: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPerformanceAnalysisReportsResponse {
         let input = ListPerformanceAnalysisReportsRequest(
             identifier: identifier, 
@@ -656,7 +656,7 @@ public struct PI: AWSService {
     /// Retrieves all the metadata tags associated with Amazon RDS Performance Insights resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -676,7 +676,7 @@ public struct PI: AWSService {
     public func listTagsForResource(
         resourceARN: String,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN, 
@@ -688,7 +688,7 @@ public struct PI: AWSService {
     /// Adds metadata tags to the Amazon RDS Performance Insights resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -710,7 +710,7 @@ public struct PI: AWSService {
         resourceARN: String,
         serviceType: ServiceType,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -723,7 +723,7 @@ public struct PI: AWSService {
     /// Deletes the metadata tags from the Amazon RDS Performance Insights resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -745,7 +745,7 @@ public struct PI: AWSService {
         resourceARN: String,
         serviceType: ServiceType,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -777,7 +777,7 @@ extension PI {
     @inlinable
     public func describeDimensionKeysPaginator(
         _ input: DescribeDimensionKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDimensionKeysRequest, DescribeDimensionKeysResponse> {
         return .init(
             input: input,
@@ -815,7 +815,7 @@ extension PI {
         periodInSeconds: Int? = nil,
         serviceType: ServiceType,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDimensionKeysRequest, DescribeDimensionKeysResponse> {
         let input = DescribeDimensionKeysRequest(
             additionalMetrics: additionalMetrics, 
@@ -841,7 +841,7 @@ extension PI {
     @inlinable
     public func getResourceMetricsPaginator(
         _ input: GetResourceMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourceMetricsRequest, GetResourceMetricsResponse> {
         return .init(
             input: input,
@@ -873,7 +873,7 @@ extension PI {
         periodInSeconds: Int? = nil,
         serviceType: ServiceType,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourceMetricsRequest, GetResourceMetricsResponse> {
         let input = GetResourceMetricsRequest(
             endTime: endTime, 
@@ -896,7 +896,7 @@ extension PI {
     @inlinable
     public func listAvailableResourceDimensionsPaginator(
         _ input: ListAvailableResourceDimensionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAvailableResourceDimensionsRequest, ListAvailableResourceDimensionsResponse> {
         return .init(
             input: input,
@@ -922,7 +922,7 @@ extension PI {
         maxResults: Int? = nil,
         metrics: [String],
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAvailableResourceDimensionsRequest, ListAvailableResourceDimensionsResponse> {
         let input = ListAvailableResourceDimensionsRequest(
             authorizedActions: authorizedActions, 
@@ -942,7 +942,7 @@ extension PI {
     @inlinable
     public func listAvailableResourceMetricsPaginator(
         _ input: ListAvailableResourceMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAvailableResourceMetricsRequest, ListAvailableResourceMetricsResponse> {
         return .init(
             input: input,
@@ -966,7 +966,7 @@ extension PI {
         maxResults: Int? = nil,
         metricTypes: [String],
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAvailableResourceMetricsRequest, ListAvailableResourceMetricsResponse> {
         let input = ListAvailableResourceMetricsRequest(
             identifier: identifier, 
@@ -985,7 +985,7 @@ extension PI {
     @inlinable
     public func listPerformanceAnalysisReportRecommendationsPaginator(
         _ input: ListPerformanceAnalysisReportRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPerformanceAnalysisReportRecommendationsRequest, ListPerformanceAnalysisReportRecommendationsResponse> {
         return .init(
             input: input,
@@ -1011,7 +1011,7 @@ extension PI {
         maxResults: Int? = nil,
         recommendationIds: [String]? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPerformanceAnalysisReportRecommendationsRequest, ListPerformanceAnalysisReportRecommendationsResponse> {
         let input = ListPerformanceAnalysisReportRecommendationsRequest(
             analysisReportId: analysisReportId, 
@@ -1031,7 +1031,7 @@ extension PI {
     @inlinable
     public func listPerformanceAnalysisReportsPaginator(
         _ input: ListPerformanceAnalysisReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPerformanceAnalysisReportsRequest, ListPerformanceAnalysisReportsResponse> {
         return .init(
             input: input,
@@ -1055,7 +1055,7 @@ extension PI {
         listTags: Bool? = nil,
         maxResults: Int? = nil,
         serviceType: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPerformanceAnalysisReportsRequest, ListPerformanceAnalysisReportsResponse> {
         let input = ListPerformanceAnalysisReportsRequest(
             identifier: identifier, 

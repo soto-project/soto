@@ -119,7 +119,7 @@ public struct OSIS: AWSService {
     /// Creates an OpenSearch Ingestion pipeline. For more information, see Creating Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func createPipeline(_ input: CreatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipelineResponse {
+    public func createPipeline(_ input: CreatePipelineRequest, logger: Logger = .current) async throws -> CreatePipelineResponse {
         try await self.client.execute(
             operation: "CreatePipeline", 
             path: "/2022-01-01/osis/createPipeline", 
@@ -155,7 +155,7 @@ public struct OSIS: AWSService {
         pipelineRoleArn: String? = nil,
         tags: [Tag]? = nil,
         vpcOptions: VpcOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipelineResponse {
         let input = CreatePipelineRequest(
             bufferOptions: bufferOptions, 
@@ -175,7 +175,7 @@ public struct OSIS: AWSService {
     /// Creates a VPC endpoint for an OpenSearch Ingestion pipeline. Pipeline endpoints allow you to ingest data from your VPC into pipelines that you have access to.
     @Sendable
     @inlinable
-    public func createPipelineEndpoint(_ input: CreatePipelineEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePipelineEndpointResponse {
+    public func createPipelineEndpoint(_ input: CreatePipelineEndpointRequest, logger: Logger = .current) async throws -> CreatePipelineEndpointResponse {
         try await self.client.execute(
             operation: "CreatePipelineEndpoint", 
             path: "/2022-01-01/osis/createPipelineEndpoint", 
@@ -195,7 +195,7 @@ public struct OSIS: AWSService {
     public func createPipelineEndpoint(
         pipelineArn: String,
         vpcOptions: PipelineEndpointVpcOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePipelineEndpointResponse {
         let input = CreatePipelineEndpointRequest(
             pipelineArn: pipelineArn, 
@@ -207,7 +207,7 @@ public struct OSIS: AWSService {
     /// Deletes an OpenSearch Ingestion pipeline. For more information, see Deleting Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func deletePipeline(_ input: DeletePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePipelineResponse {
+    public func deletePipeline(_ input: DeletePipelineRequest, logger: Logger = .current) async throws -> DeletePipelineResponse {
         try await self.client.execute(
             operation: "DeletePipeline", 
             path: "/2022-01-01/osis/deletePipeline/{PipelineName}", 
@@ -225,7 +225,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func deletePipeline(
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePipelineResponse {
         let input = DeletePipelineRequest(
             pipelineName: pipelineName
@@ -236,7 +236,7 @@ public struct OSIS: AWSService {
     /// Deletes a VPC endpoint for an OpenSearch Ingestion pipeline.
     @Sendable
     @inlinable
-    public func deletePipelineEndpoint(_ input: DeletePipelineEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePipelineEndpointResponse {
+    public func deletePipelineEndpoint(_ input: DeletePipelineEndpointRequest, logger: Logger = .current) async throws -> DeletePipelineEndpointResponse {
         try await self.client.execute(
             operation: "DeletePipelineEndpoint", 
             path: "/2022-01-01/osis/deletePipelineEndpoint/{EndpointId}", 
@@ -254,7 +254,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func deletePipelineEndpoint(
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePipelineEndpointResponse {
         let input = DeletePipelineEndpointRequest(
             endpointId: endpointId
@@ -265,7 +265,7 @@ public struct OSIS: AWSService {
     /// Deletes a resource-based policy from an OpenSearch Ingestion resource.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/2022-01-01/osis/resourcePolicy/{ResourceArn}", 
@@ -283,7 +283,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -294,7 +294,7 @@ public struct OSIS: AWSService {
     /// Retrieves information about an OpenSearch Ingestion pipeline.
     @Sendable
     @inlinable
-    public func getPipeline(_ input: GetPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineResponse {
+    public func getPipeline(_ input: GetPipelineRequest, logger: Logger = .current) async throws -> GetPipelineResponse {
         try await self.client.execute(
             operation: "GetPipeline", 
             path: "/2022-01-01/osis/getPipeline/{PipelineName}", 
@@ -312,7 +312,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func getPipeline(
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineResponse {
         let input = GetPipelineRequest(
             pipelineName: pipelineName
@@ -323,7 +323,7 @@ public struct OSIS: AWSService {
     /// Retrieves information about a specific blueprint for OpenSearch Ingestion. Blueprints are templates for the configuration needed for a CreatePipeline request. For more information, see Using blueprints to create a pipeline.
     @Sendable
     @inlinable
-    public func getPipelineBlueprint(_ input: GetPipelineBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineBlueprintResponse {
+    public func getPipelineBlueprint(_ input: GetPipelineBlueprintRequest, logger: Logger = .current) async throws -> GetPipelineBlueprintResponse {
         try await self.client.execute(
             operation: "GetPipelineBlueprint", 
             path: "/2022-01-01/osis/getPipelineBlueprint/{BlueprintName}", 
@@ -343,7 +343,7 @@ public struct OSIS: AWSService {
     public func getPipelineBlueprint(
         blueprintName: String,
         format: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineBlueprintResponse {
         let input = GetPipelineBlueprintRequest(
             blueprintName: blueprintName, 
@@ -355,7 +355,7 @@ public struct OSIS: AWSService {
     /// Returns progress information for the current change happening on an OpenSearch Ingestion pipeline. Currently, this operation only returns information when a pipeline is being created. For more information, see Tracking the status of pipeline creation.
     @Sendable
     @inlinable
-    public func getPipelineChangeProgress(_ input: GetPipelineChangeProgressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPipelineChangeProgressResponse {
+    public func getPipelineChangeProgress(_ input: GetPipelineChangeProgressRequest, logger: Logger = .current) async throws -> GetPipelineChangeProgressResponse {
         try await self.client.execute(
             operation: "GetPipelineChangeProgress", 
             path: "/2022-01-01/osis/getPipelineChangeProgress/{PipelineName}", 
@@ -373,7 +373,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func getPipelineChangeProgress(
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPipelineChangeProgressResponse {
         let input = GetPipelineChangeProgressRequest(
             pipelineName: pipelineName
@@ -384,7 +384,7 @@ public struct OSIS: AWSService {
     /// Retrieves the resource-based policy attached to an OpenSearch Ingestion resource.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/2022-01-01/osis/resourcePolicy/{ResourceArn}", 
@@ -402,7 +402,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -413,7 +413,7 @@ public struct OSIS: AWSService {
     /// Retrieves a list of all available blueprints for Data Prepper. For more information, see Using blueprints to create a pipeline.
     @Sendable
     @inlinable
-    public func listPipelineBlueprints(logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineBlueprintsResponse {
+    public func listPipelineBlueprints(logger: Logger = .current) async throws -> ListPipelineBlueprintsResponse {
         try await self.client.execute(
             operation: "ListPipelineBlueprints", 
             path: "/2022-01-01/osis/listPipelineBlueprints", 
@@ -426,7 +426,7 @@ public struct OSIS: AWSService {
     /// Lists the pipeline endpoints connected to pipelines in your account.
     @Sendable
     @inlinable
-    public func listPipelineEndpointConnections(_ input: ListPipelineEndpointConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineEndpointConnectionsResponse {
+    public func listPipelineEndpointConnections(_ input: ListPipelineEndpointConnectionsRequest, logger: Logger = .current) async throws -> ListPipelineEndpointConnectionsResponse {
         try await self.client.execute(
             operation: "ListPipelineEndpointConnections", 
             path: "/2022-01-01/osis/listPipelineEndpointConnections", 
@@ -446,7 +446,7 @@ public struct OSIS: AWSService {
     public func listPipelineEndpointConnections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineEndpointConnectionsResponse {
         let input = ListPipelineEndpointConnectionsRequest(
             maxResults: maxResults, 
@@ -458,7 +458,7 @@ public struct OSIS: AWSService {
     /// Lists all pipeline endpoints in your account.
     @Sendable
     @inlinable
-    public func listPipelineEndpoints(_ input: ListPipelineEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelineEndpointsResponse {
+    public func listPipelineEndpoints(_ input: ListPipelineEndpointsRequest, logger: Logger = .current) async throws -> ListPipelineEndpointsResponse {
         try await self.client.execute(
             operation: "ListPipelineEndpoints", 
             path: "/2022-01-01/osis/listPipelineEndpoints", 
@@ -478,7 +478,7 @@ public struct OSIS: AWSService {
     public func listPipelineEndpoints(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelineEndpointsResponse {
         let input = ListPipelineEndpointsRequest(
             maxResults: maxResults, 
@@ -490,7 +490,7 @@ public struct OSIS: AWSService {
     /// Lists all OpenSearch Ingestion pipelines in the current Amazon Web Services account and Region. For more information, see Viewing Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func listPipelines(_ input: ListPipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPipelinesResponse {
+    public func listPipelines(_ input: ListPipelinesRequest, logger: Logger = .current) async throws -> ListPipelinesResponse {
         try await self.client.execute(
             operation: "ListPipelines", 
             path: "/2022-01-01/osis/listPipelines", 
@@ -510,7 +510,7 @@ public struct OSIS: AWSService {
     public func listPipelines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPipelinesResponse {
         let input = ListPipelinesRequest(
             maxResults: maxResults, 
@@ -522,7 +522,7 @@ public struct OSIS: AWSService {
     /// Lists all resource tags associated with an OpenSearch Ingestion pipeline. For more information, see Tagging Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/2022-01-01/osis/listTagsForResource", 
@@ -540,7 +540,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -551,7 +551,7 @@ public struct OSIS: AWSService {
     /// Attaches a resource-based policy to an OpenSearch Ingestion resource. Resource-based policies grant permissions to principals to perform actions on the resource.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/2022-01-01/osis/resourcePolicy/{ResourceArn}", 
@@ -571,7 +571,7 @@ public struct OSIS: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -583,7 +583,7 @@ public struct OSIS: AWSService {
     /// Revokes pipeline endpoints from specified endpoint IDs.
     @Sendable
     @inlinable
-    public func revokePipelineEndpointConnections(_ input: RevokePipelineEndpointConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokePipelineEndpointConnectionsResponse {
+    public func revokePipelineEndpointConnections(_ input: RevokePipelineEndpointConnectionsRequest, logger: Logger = .current) async throws -> RevokePipelineEndpointConnectionsResponse {
         try await self.client.execute(
             operation: "RevokePipelineEndpointConnections", 
             path: "/2022-01-01/osis/revokePipelineEndpointConnections", 
@@ -603,7 +603,7 @@ public struct OSIS: AWSService {
     public func revokePipelineEndpointConnections(
         endpointIds: [String],
         pipelineArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokePipelineEndpointConnectionsResponse {
         let input = RevokePipelineEndpointConnectionsRequest(
             endpointIds: endpointIds, 
@@ -615,7 +615,7 @@ public struct OSIS: AWSService {
     /// Starts an OpenSearch Ingestion pipeline. For more information, see Starting an OpenSearch Ingestion pipeline.
     @Sendable
     @inlinable
-    public func startPipeline(_ input: StartPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPipelineResponse {
+    public func startPipeline(_ input: StartPipelineRequest, logger: Logger = .current) async throws -> StartPipelineResponse {
         try await self.client.execute(
             operation: "StartPipeline", 
             path: "/2022-01-01/osis/startPipeline/{PipelineName}", 
@@ -633,7 +633,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func startPipeline(
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPipelineResponse {
         let input = StartPipelineRequest(
             pipelineName: pipelineName
@@ -644,7 +644,7 @@ public struct OSIS: AWSService {
     /// Stops an OpenSearch Ingestion pipeline. For more information, see Stopping an OpenSearch Ingestion pipeline.
     @Sendable
     @inlinable
-    public func stopPipeline(_ input: StopPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPipelineResponse {
+    public func stopPipeline(_ input: StopPipelineRequest, logger: Logger = .current) async throws -> StopPipelineResponse {
         try await self.client.execute(
             operation: "StopPipeline", 
             path: "/2022-01-01/osis/stopPipeline/{PipelineName}", 
@@ -662,7 +662,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func stopPipeline(
         pipelineName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPipelineResponse {
         let input = StopPipelineRequest(
             pipelineName: pipelineName
@@ -673,7 +673,7 @@ public struct OSIS: AWSService {
     /// Tags an OpenSearch Ingestion pipeline. For more information, see Tagging Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/2022-01-01/osis/tagResource", 
@@ -693,7 +693,7 @@ public struct OSIS: AWSService {
     public func tagResource(
         arn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -705,7 +705,7 @@ public struct OSIS: AWSService {
     /// Removes one or more tags from an OpenSearch Ingestion pipeline. For more information, see Tagging Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/2022-01-01/osis/untagResource", 
@@ -725,7 +725,7 @@ public struct OSIS: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -737,7 +737,7 @@ public struct OSIS: AWSService {
     /// Updates an OpenSearch Ingestion pipeline. For more information, see Updating Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func updatePipeline(_ input: UpdatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePipelineResponse {
+    public func updatePipeline(_ input: UpdatePipelineRequest, logger: Logger = .current) async throws -> UpdatePipelineResponse {
         try await self.client.execute(
             operation: "UpdatePipeline", 
             path: "/2022-01-01/osis/updatePipeline/{PipelineName}", 
@@ -769,7 +769,7 @@ public struct OSIS: AWSService {
         pipelineConfigurationBody: String? = nil,
         pipelineName: String,
         pipelineRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePipelineResponse {
         let input = UpdatePipelineRequest(
             bufferOptions: bufferOptions, 
@@ -787,7 +787,7 @@ public struct OSIS: AWSService {
     /// Checks whether an OpenSearch Ingestion pipeline configuration is valid prior to creation. For more information, see Creating Amazon OpenSearch Ingestion pipelines.
     @Sendable
     @inlinable
-    public func validatePipeline(_ input: ValidatePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidatePipelineResponse {
+    public func validatePipeline(_ input: ValidatePipelineRequest, logger: Logger = .current) async throws -> ValidatePipelineResponse {
         try await self.client.execute(
             operation: "ValidatePipeline", 
             path: "/2022-01-01/osis/validatePipeline", 
@@ -805,7 +805,7 @@ public struct OSIS: AWSService {
     @inlinable
     public func validatePipeline(
         pipelineConfigurationBody: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidatePipelineResponse {
         let input = ValidatePipelineRequest(
             pipelineConfigurationBody: pipelineConfigurationBody
@@ -835,7 +835,7 @@ extension OSIS {
     @inlinable
     public func listPipelineEndpointConnectionsPaginator(
         _ input: ListPipelineEndpointConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineEndpointConnectionsRequest, ListPipelineEndpointConnectionsResponse> {
         return .init(
             input: input,
@@ -853,7 +853,7 @@ extension OSIS {
     @inlinable
     public func listPipelineEndpointConnectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineEndpointConnectionsRequest, ListPipelineEndpointConnectionsResponse> {
         let input = ListPipelineEndpointConnectionsRequest(
             maxResults: maxResults
@@ -869,7 +869,7 @@ extension OSIS {
     @inlinable
     public func listPipelineEndpointsPaginator(
         _ input: ListPipelineEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelineEndpointsRequest, ListPipelineEndpointsResponse> {
         return .init(
             input: input,
@@ -887,7 +887,7 @@ extension OSIS {
     @inlinable
     public func listPipelineEndpointsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelineEndpointsRequest, ListPipelineEndpointsResponse> {
         let input = ListPipelineEndpointsRequest(
             maxResults: maxResults
@@ -903,7 +903,7 @@ extension OSIS {
     @inlinable
     public func listPipelinesPaginator(
         _ input: ListPipelinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPipelinesRequest, ListPipelinesResponse> {
         return .init(
             input: input,
@@ -921,7 +921,7 @@ extension OSIS {
     @inlinable
     public func listPipelinesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPipelinesRequest, ListPipelinesResponse> {
         let input = ListPipelinesRequest(
             maxResults: maxResults

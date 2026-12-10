@@ -118,7 +118,7 @@ public struct PcaConnectorScep: AWSService {
     /// For general-purpose connectors. Creates a challenge password for the specified connector. The SCEP protocol uses a challenge password to authenticate a request before issuing a certificate from a certificate authority (CA). Your SCEP clients include the challenge password as part of their certificate request to Connector for SCEP. To retrieve the connector Amazon Resource Names (ARNs) for the connectors in your account, call ListConnectors. To create additional challenge passwords for the connector, call CreateChallenge again. We recommend frequently rotating your challenge passwords.
     @Sendable
     @inlinable
-    public func createChallenge(_ input: CreateChallengeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChallengeResponse {
+    public func createChallenge(_ input: CreateChallengeRequest, logger: Logger = .current) async throws -> CreateChallengeResponse {
         try await self.client.execute(
             operation: "CreateChallenge", 
             path: "/challenges", 
@@ -140,7 +140,7 @@ public struct PcaConnectorScep: AWSService {
         clientToken: String? = CreateChallengeRequest.idempotencyToken(),
         connectorArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChallengeResponse {
         let input = CreateChallengeRequest(
             clientToken: clientToken, 
@@ -153,7 +153,7 @@ public struct PcaConnectorScep: AWSService {
     /// Creates a SCEP connector. A SCEP connector links Amazon Web Services Private Certificate Authority to your SCEP-compatible devices and mobile device management (MDM) systems. Before you create a connector, you must complete a set of prerequisites, including creation of a private certificate authority (CA) to use with this connector. For more information, see Connector for SCEP prerequisites.
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorResponse {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> CreateConnectorResponse {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/connectors", 
@@ -179,7 +179,7 @@ public struct PcaConnectorScep: AWSService {
         mobileDeviceManagement: MobileDeviceManagement? = nil,
         tags: [String: String]? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorResponse {
         let input = CreateConnectorRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -194,7 +194,7 @@ public struct PcaConnectorScep: AWSService {
     /// Deletes the specified Challenge.
     @Sendable
     @inlinable
-    public func deleteChallenge(_ input: DeleteChallengeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChallenge(_ input: DeleteChallengeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChallenge", 
             path: "/challenges/{ChallengeArn}", 
@@ -212,7 +212,7 @@ public struct PcaConnectorScep: AWSService {
     @inlinable
     public func deleteChallenge(
         challengeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChallengeRequest(
             challengeArn: challengeArn
@@ -223,7 +223,7 @@ public struct PcaConnectorScep: AWSService {
     /// Deletes the specified Connector. This operation also deletes any challenges associated with the connector.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/connectors/{ConnectorArn}", 
@@ -241,7 +241,7 @@ public struct PcaConnectorScep: AWSService {
     @inlinable
     public func deleteConnector(
         connectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectorRequest(
             connectorArn: connectorArn
@@ -252,7 +252,7 @@ public struct PcaConnectorScep: AWSService {
     /// Retrieves the metadata for the specified Challenge.
     @Sendable
     @inlinable
-    public func getChallengeMetadata(_ input: GetChallengeMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChallengeMetadataResponse {
+    public func getChallengeMetadata(_ input: GetChallengeMetadataRequest, logger: Logger = .current) async throws -> GetChallengeMetadataResponse {
         try await self.client.execute(
             operation: "GetChallengeMetadata", 
             path: "/challengeMetadata/{ChallengeArn}", 
@@ -270,7 +270,7 @@ public struct PcaConnectorScep: AWSService {
     @inlinable
     public func getChallengeMetadata(
         challengeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChallengeMetadataResponse {
         let input = GetChallengeMetadataRequest(
             challengeArn: challengeArn
@@ -281,7 +281,7 @@ public struct PcaConnectorScep: AWSService {
     /// Retrieves the challenge password for the specified Challenge.
     @Sendable
     @inlinable
-    public func getChallengePassword(_ input: GetChallengePasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChallengePasswordResponse {
+    public func getChallengePassword(_ input: GetChallengePasswordRequest, logger: Logger = .current) async throws -> GetChallengePasswordResponse {
         try await self.client.execute(
             operation: "GetChallengePassword", 
             path: "/challengePasswords/{ChallengeArn}", 
@@ -299,7 +299,7 @@ public struct PcaConnectorScep: AWSService {
     @inlinable
     public func getChallengePassword(
         challengeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChallengePasswordResponse {
         let input = GetChallengePasswordRequest(
             challengeArn: challengeArn
@@ -310,7 +310,7 @@ public struct PcaConnectorScep: AWSService {
     /// Retrieves details about the specified Connector. Calling this action returns important details about the connector, such as the public SCEP URL where your clients can request certificates.
     @Sendable
     @inlinable
-    public func getConnector(_ input: GetConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorResponse {
+    public func getConnector(_ input: GetConnectorRequest, logger: Logger = .current) async throws -> GetConnectorResponse {
         try await self.client.execute(
             operation: "GetConnector", 
             path: "/connectors/{ConnectorArn}", 
@@ -328,7 +328,7 @@ public struct PcaConnectorScep: AWSService {
     @inlinable
     public func getConnector(
         connectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectorResponse {
         let input = GetConnectorRequest(
             connectorArn: connectorArn
@@ -339,7 +339,7 @@ public struct PcaConnectorScep: AWSService {
     /// Retrieves the challenge metadata for the specified ARN.
     @Sendable
     @inlinable
-    public func listChallengeMetadata(_ input: ListChallengeMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChallengeMetadataResponse {
+    public func listChallengeMetadata(_ input: ListChallengeMetadataRequest, logger: Logger = .current) async throws -> ListChallengeMetadataResponse {
         try await self.client.execute(
             operation: "ListChallengeMetadata", 
             path: "/challengeMetadata", 
@@ -361,7 +361,7 @@ public struct PcaConnectorScep: AWSService {
         connectorArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChallengeMetadataResponse {
         let input = ListChallengeMetadataRequest(
             connectorArn: connectorArn, 
@@ -374,7 +374,7 @@ public struct PcaConnectorScep: AWSService {
     /// Lists the connectors belonging to your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/connectors", 
@@ -394,7 +394,7 @@ public struct PcaConnectorScep: AWSService {
     public func listConnectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             maxResults: maxResults, 
@@ -406,7 +406,7 @@ public struct PcaConnectorScep: AWSService {
     /// Retrieves the tags associated with the specified resource. Tags are key-value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -424,7 +424,7 @@ public struct PcaConnectorScep: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -435,7 +435,7 @@ public struct PcaConnectorScep: AWSService {
     /// Adds one or more tags to your resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -455,7 +455,7 @@ public struct PcaConnectorScep: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -467,7 +467,7 @@ public struct PcaConnectorScep: AWSService {
     /// Removes one or more tags from your resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -487,7 +487,7 @@ public struct PcaConnectorScep: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -518,7 +518,7 @@ extension PcaConnectorScep {
     @inlinable
     public func listChallengeMetadataPaginator(
         _ input: ListChallengeMetadataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChallengeMetadataRequest, ListChallengeMetadataResponse> {
         return .init(
             input: input,
@@ -538,7 +538,7 @@ extension PcaConnectorScep {
     public func listChallengeMetadataPaginator(
         connectorArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChallengeMetadataRequest, ListChallengeMetadataResponse> {
         let input = ListChallengeMetadataRequest(
             connectorArn: connectorArn, 
@@ -555,7 +555,7 @@ extension PcaConnectorScep {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -573,7 +573,7 @@ extension PcaConnectorScep {
     @inlinable
     public func listConnectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             maxResults: maxResults

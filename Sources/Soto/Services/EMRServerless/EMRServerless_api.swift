@@ -130,7 +130,7 @@ public struct EMRServerless: AWSService {
     /// Cancels a job run.
     @Sendable
     @inlinable
-    public func cancelJobRun(_ input: CancelJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobRunResponse {
+    public func cancelJobRun(_ input: CancelJobRunRequest, logger: Logger = .current) async throws -> CancelJobRunResponse {
         try await self.client.execute(
             operation: "CancelJobRun", 
             path: "/applications/{applicationId}/jobruns/{jobRunId}", 
@@ -152,7 +152,7 @@ public struct EMRServerless: AWSService {
         applicationId: String,
         jobRunId: String,
         shutdownGracePeriodInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobRunResponse {
         let input = CancelJobRunRequest(
             applicationId: applicationId, 
@@ -165,7 +165,7 @@ public struct EMRServerless: AWSService {
     /// Creates an application.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -221,7 +221,7 @@ public struct EMRServerless: AWSService {
         tags: [String: String]? = nil,
         type: String,
         workerTypeSpecifications: [String: WorkerTypeSpecificationInput]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             architecture: architecture, 
@@ -251,7 +251,7 @@ public struct EMRServerless: AWSService {
     /// Deletes an application. An application has to be in a stopped or created state in order to be deleted.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{applicationId}", 
@@ -269,7 +269,7 @@ public struct EMRServerless: AWSService {
     @inlinable
     public func deleteApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationId: applicationId
@@ -280,7 +280,7 @@ public struct EMRServerless: AWSService {
     /// Displays detailed information about a specified application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{applicationId}", 
@@ -298,7 +298,7 @@ public struct EMRServerless: AWSService {
     @inlinable
     public func getApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationId: applicationId
@@ -309,7 +309,7 @@ public struct EMRServerless: AWSService {
     /// Creates and returns a URL that you can use to access the application UIs for a job run. For jobs in a running state, the application UI is a live user interface such as the Spark or Tez web UI. For completed jobs, the application UI is a persistent application user interface such as the Spark History Server or persistent Tez UI.  The URL is valid for one hour after you generate it. To access the application UI after that hour elapses, you must invoke the API again to generate a new URL.
     @Sendable
     @inlinable
-    public func getDashboardForJobRun(_ input: GetDashboardForJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardForJobRunResponse {
+    public func getDashboardForJobRun(_ input: GetDashboardForJobRunRequest, logger: Logger = .current) async throws -> GetDashboardForJobRunResponse {
         try await self.client.execute(
             operation: "GetDashboardForJobRun", 
             path: "/applications/{applicationId}/jobruns/{jobRunId}/dashboard", 
@@ -333,7 +333,7 @@ public struct EMRServerless: AWSService {
         applicationId: String,
         attempt: Int? = nil,
         jobRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDashboardForJobRunResponse {
         let input = GetDashboardForJobRunRequest(
             accessSystemProfileLogs: accessSystemProfileLogs, 
@@ -347,7 +347,7 @@ public struct EMRServerless: AWSService {
     /// Displays detailed information about a job run.
     @Sendable
     @inlinable
-    public func getJobRun(_ input: GetJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobRunResponse {
+    public func getJobRun(_ input: GetJobRunRequest, logger: Logger = .current) async throws -> GetJobRunResponse {
         try await self.client.execute(
             operation: "GetJobRun", 
             path: "/applications/{applicationId}/jobruns/{jobRunId}", 
@@ -369,7 +369,7 @@ public struct EMRServerless: AWSService {
         applicationId: String,
         attempt: Int? = nil,
         jobRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobRunResponse {
         let input = GetJobRunRequest(
             applicationId: applicationId, 
@@ -382,7 +382,7 @@ public struct EMRServerless: AWSService {
     /// Returns a URL that you can use to access the application UIs for a specified resource, such as a session. For resources in a running state, the application UI is a live user interface such as the Spark web UI. For terminated resources, the application UI is a persistent application user interface such as the Spark History Server.  The URL is valid for one hour after you generate it. To access the application UI after that hour elapses, you must invoke the API again to generate a new URL.
     @Sendable
     @inlinable
-    public func getResourceDashboard(_ input: GetResourceDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceDashboardResponse {
+    public func getResourceDashboard(_ input: GetResourceDashboardRequest, logger: Logger = .current) async throws -> GetResourceDashboardResponse {
         try await self.client.execute(
             operation: "GetResourceDashboard", 
             path: "/applications/{applicationId}/dashboard", 
@@ -404,7 +404,7 @@ public struct EMRServerless: AWSService {
         applicationId: String,
         resourceId: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceDashboardResponse {
         let input = GetResourceDashboardRequest(
             applicationId: applicationId, 
@@ -417,7 +417,7 @@ public struct EMRServerless: AWSService {
     /// Displays detailed information about a session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/applications/{applicationId}/sessions/{sessionId}", 
@@ -437,7 +437,7 @@ public struct EMRServerless: AWSService {
     public func getSession(
         applicationId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             applicationId: applicationId, 
@@ -449,7 +449,7 @@ public struct EMRServerless: AWSService {
     /// Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token.
     @Sendable
     @inlinable
-    public func getSessionEndpoint(_ input: GetSessionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionEndpointResponse {
+    public func getSessionEndpoint(_ input: GetSessionEndpointRequest, logger: Logger = .current) async throws -> GetSessionEndpointResponse {
         try await self.client.execute(
             operation: "GetSessionEndpoint", 
             path: "/applications/{applicationId}/sessions/{sessionId}/endpoint", 
@@ -469,7 +469,7 @@ public struct EMRServerless: AWSService {
     public func getSessionEndpoint(
         applicationId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionEndpointResponse {
         let input = GetSessionEndpointRequest(
             applicationId: applicationId, 
@@ -481,7 +481,7 @@ public struct EMRServerless: AWSService {
     /// Lists applications based on a set of parameters.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -503,7 +503,7 @@ public struct EMRServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         states: [ApplicationState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -516,7 +516,7 @@ public struct EMRServerless: AWSService {
     /// Lists all attempt of a job run.
     @Sendable
     @inlinable
-    public func listJobRunAttempts(_ input: ListJobRunAttemptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobRunAttemptsResponse {
+    public func listJobRunAttempts(_ input: ListJobRunAttemptsRequest, logger: Logger = .current) async throws -> ListJobRunAttemptsResponse {
         try await self.client.execute(
             operation: "ListJobRunAttempts", 
             path: "/applications/{applicationId}/jobruns/{jobRunId}/attempts", 
@@ -540,7 +540,7 @@ public struct EMRServerless: AWSService {
         jobRunId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobRunAttemptsResponse {
         let input = ListJobRunAttemptsRequest(
             applicationId: applicationId, 
@@ -554,7 +554,7 @@ public struct EMRServerless: AWSService {
     /// Lists job runs based on a set of parameters.
     @Sendable
     @inlinable
-    public func listJobRuns(_ input: ListJobRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobRunsResponse {
+    public func listJobRuns(_ input: ListJobRunsRequest, logger: Logger = .current) async throws -> ListJobRunsResponse {
         try await self.client.execute(
             operation: "ListJobRuns", 
             path: "/applications/{applicationId}/jobruns", 
@@ -584,7 +584,7 @@ public struct EMRServerless: AWSService {
         mode: JobRunMode? = nil,
         nextToken: String? = nil,
         states: [JobRunState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobRunsResponse {
         let input = ListJobRunsRequest(
             applicationId: applicationId, 
@@ -601,7 +601,7 @@ public struct EMRServerless: AWSService {
     /// Lists sessions for the specified application. You can filter sessions by state and creation time.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/applications/{applicationId}/sessions", 
@@ -629,7 +629,7 @@ public struct EMRServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         states: [SessionState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             applicationId: applicationId, 
@@ -645,7 +645,7 @@ public struct EMRServerless: AWSService {
     /// Lists the tags assigned to the resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -663,7 +663,7 @@ public struct EMRServerless: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -674,7 +674,7 @@ public struct EMRServerless: AWSService {
     /// Starts a specified application and initializes initial capacity if configured.
     @Sendable
     @inlinable
-    public func startApplication(_ input: StartApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApplicationResponse {
+    public func startApplication(_ input: StartApplicationRequest, logger: Logger = .current) async throws -> StartApplicationResponse {
         try await self.client.execute(
             operation: "StartApplication", 
             path: "/applications/{applicationId}/start", 
@@ -692,7 +692,7 @@ public struct EMRServerless: AWSService {
     @inlinable
     public func startApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApplicationResponse {
         let input = StartApplicationRequest(
             applicationId: applicationId
@@ -703,7 +703,7 @@ public struct EMRServerless: AWSService {
     /// Starts a job run.
     @Sendable
     @inlinable
-    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobRunResponse {
+    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = .current) async throws -> StartJobRunResponse {
         try await self.client.execute(
             operation: "StartJobRun", 
             path: "/applications/{applicationId}/jobruns", 
@@ -741,7 +741,7 @@ public struct EMRServerless: AWSService {
         name: String? = nil,
         retryPolicy: RetryPolicy? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobRunResponse {
         let input = StartJobRunRequest(
             applicationId: applicationId, 
@@ -762,7 +762,7 @@ public struct EMRServerless: AWSService {
     /// Creates and starts a new session on the specified application. The application must be in the STARTED state or have AutoStart enabled, and have interactive sessions enabled. This operation is supported for EMR release 7.13.0 and later.
     @Sendable
     @inlinable
-    public func startSession(_ input: StartSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSessionResponse {
+    public func startSession(_ input: StartSessionRequest, logger: Logger = .current) async throws -> StartSessionResponse {
         try await self.client.execute(
             operation: "StartSession", 
             path: "/applications/{applicationId}/sessions", 
@@ -792,7 +792,7 @@ public struct EMRServerless: AWSService {
         idleTimeoutMinutes: Int64? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSessionResponse {
         let input = StartSessionRequest(
             applicationId: applicationId, 
@@ -809,7 +809,7 @@ public struct EMRServerless: AWSService {
     /// Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application.
     @Sendable
     @inlinable
-    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopApplicationResponse {
+    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = .current) async throws -> StopApplicationResponse {
         try await self.client.execute(
             operation: "StopApplication", 
             path: "/applications/{applicationId}/stop", 
@@ -827,7 +827,7 @@ public struct EMRServerless: AWSService {
     @inlinable
     public func stopApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopApplicationResponse {
         let input = StopApplicationRequest(
             applicationId: applicationId
@@ -838,7 +838,7 @@ public struct EMRServerless: AWSService {
     /// Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -858,7 +858,7 @@ public struct EMRServerless: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -870,7 +870,7 @@ public struct EMRServerless: AWSService {
     /// Terminates the specified session. After you terminate a session, it enters the TERMINATING state and then the TERMINATED state. You can still access the Spark History Server for a terminated session through the GetResourceDashboard operation.
     @Sendable
     @inlinable
-    public func terminateSession(_ input: TerminateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateSessionResponse {
+    public func terminateSession(_ input: TerminateSessionRequest, logger: Logger = .current) async throws -> TerminateSessionResponse {
         try await self.client.execute(
             operation: "TerminateSession", 
             path: "/applications/{applicationId}/sessions/{sessionId}", 
@@ -890,7 +890,7 @@ public struct EMRServerless: AWSService {
     public func terminateSession(
         applicationId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateSessionResponse {
         let input = TerminateSessionRequest(
             applicationId: applicationId, 
@@ -902,7 +902,7 @@ public struct EMRServerless: AWSService {
     /// Removes tags from resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -922,7 +922,7 @@ public struct EMRServerless: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -934,7 +934,7 @@ public struct EMRServerless: AWSService {
     /// Updates a specified application. An application has to be in a stopped or created state in order to be updated.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{applicationId}", 
@@ -986,7 +986,7 @@ public struct EMRServerless: AWSService {
         runtimeConfiguration: [Configuration]? = nil,
         schedulerConfiguration: SchedulerConfiguration? = nil,
         workerTypeSpecifications: [String: WorkerTypeSpecificationInput]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationId: applicationId, 
@@ -1033,7 +1033,7 @@ extension EMRServerless {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -1053,7 +1053,7 @@ extension EMRServerless {
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
         states: [ApplicationState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -1070,7 +1070,7 @@ extension EMRServerless {
     @inlinable
     public func listJobRunAttemptsPaginator(
         _ input: ListJobRunAttemptsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobRunAttemptsRequest, ListJobRunAttemptsResponse> {
         return .init(
             input: input,
@@ -1092,7 +1092,7 @@ extension EMRServerless {
         applicationId: String,
         jobRunId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobRunAttemptsRequest, ListJobRunAttemptsResponse> {
         let input = ListJobRunAttemptsRequest(
             applicationId: applicationId, 
@@ -1110,7 +1110,7 @@ extension EMRServerless {
     @inlinable
     public func listJobRunsPaginator(
         _ input: ListJobRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobRunsRequest, ListJobRunsResponse> {
         return .init(
             input: input,
@@ -1138,7 +1138,7 @@ extension EMRServerless {
         maxResults: Int? = nil,
         mode: JobRunMode? = nil,
         states: [JobRunState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobRunsRequest, ListJobRunsResponse> {
         let input = ListJobRunsRequest(
             applicationId: applicationId, 
@@ -1159,7 +1159,7 @@ extension EMRServerless {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -1185,7 +1185,7 @@ extension EMRServerless {
         createdAtBefore: Date? = nil,
         maxResults: Int? = nil,
         states: [SessionState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             applicationId: applicationId, 

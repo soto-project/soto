@@ -130,7 +130,7 @@ public struct Outposts: AWSService {
     /// Cancels the capacity task.
     @Sendable
     @inlinable
-    public func cancelCapacityTask(_ input: CancelCapacityTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelCapacityTaskOutput {
+    public func cancelCapacityTask(_ input: CancelCapacityTaskInput, logger: Logger = .current) async throws -> CancelCapacityTaskOutput {
         try await self.client.execute(
             operation: "CancelCapacityTask", 
             path: "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}", 
@@ -150,7 +150,7 @@ public struct Outposts: AWSService {
     public func cancelCapacityTask(
         capacityTaskId: String,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelCapacityTaskOutput {
         let input = CancelCapacityTaskInput(
             capacityTaskId: capacityTaskId, 
@@ -162,7 +162,7 @@ public struct Outposts: AWSService {
     /// Cancels the specified order for an Outpost.
     @Sendable
     @inlinable
-    public func cancelOrder(_ input: CancelOrderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelOrderOutput {
+    public func cancelOrder(_ input: CancelOrderInput, logger: Logger = .current) async throws -> CancelOrderOutput {
         try await self.client.execute(
             operation: "CancelOrder", 
             path: "/orders/{OrderId}/cancel", 
@@ -180,7 +180,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func cancelOrder(
         orderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelOrderOutput {
         let input = CancelOrderInput(
             orderId: orderId
@@ -191,7 +191,7 @@ public struct Outposts: AWSService {
     /// Creates an order for an Outpost.
     @Sendable
     @inlinable
-    public func createOrder(_ input: CreateOrderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOrderOutput {
+    public func createOrder(_ input: CreateOrderInput, logger: Logger = .current) async throws -> CreateOrderOutput {
         try await self.client.execute(
             operation: "CreateOrder", 
             path: "/orders", 
@@ -219,7 +219,7 @@ public struct Outposts: AWSService {
         paymentTerm: PaymentTerm? = nil,
         quoteIdentifier: String? = nil,
         quoteOptionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOrderOutput {
         let input = CreateOrderInput(
             lineItems: lineItems, 
@@ -235,7 +235,7 @@ public struct Outposts: AWSService {
     /// Creates an Outpost. You can specify either an Availability one or an AZ ID.
     @Sendable
     @inlinable
-    public func createOutpost(_ input: CreateOutpostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOutpostOutput {
+    public func createOutpost(_ input: CreateOutpostInput, logger: Logger = .current) async throws -> CreateOutpostOutput {
         try await self.client.execute(
             operation: "CreateOutpost", 
             path: "/outposts", 
@@ -265,7 +265,7 @@ public struct Outposts: AWSService {
         siteId: String,
         supportedHardwareType: SupportedHardwareType? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOutpostOutput {
         let input = CreateOutpostInput(
             availabilityZone: availabilityZone, 
@@ -282,7 +282,7 @@ public struct Outposts: AWSService {
     /// Creates the private connectivity configuration for the specified Outpost. Private connectivity establishes a service link VPN connection between the Outpost and its home Amazon Web Services Region using a VPC and subnet that you specify, which allows the service link traffic to flow through your VPC and minimizes public internet exposure.
     @Sendable
     @inlinable
-    public func createPrivateConnectivityConfig(_ input: CreatePrivateConnectivityConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrivateConnectivityConfigOutput {
+    public func createPrivateConnectivityConfig(_ input: CreatePrivateConnectivityConfigInput, logger: Logger = .current) async throws -> CreatePrivateConnectivityConfigOutput {
         try await self.client.execute(
             operation: "CreatePrivateConnectivityConfig", 
             path: "/outposts/{OutpostId}/privateConnectivity", 
@@ -302,7 +302,7 @@ public struct Outposts: AWSService {
     public func createPrivateConnectivityConfig(
         outpostId: String,
         vpcInformationList: [VpcInformation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrivateConnectivityConfigOutput {
         let input = CreatePrivateConnectivityConfigInput(
             outpostId: outpostId, 
@@ -314,7 +314,7 @@ public struct Outposts: AWSService {
     /// Creates a quote for an Outpost. A quote provides pricing and configuration options based on the requested capacity. You can optionally associate the quote with an existing Outpost or create a standalone quote by specifying only the country code and requested capacities.
     @Sendable
     @inlinable
-    public func createQuote(_ input: CreateQuoteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuoteOutput {
+    public func createQuote(_ input: CreateQuoteInput, logger: Logger = .current) async throws -> CreateQuoteOutput {
         try await self.client.execute(
             operation: "CreateQuote", 
             path: "/quotes", 
@@ -344,7 +344,7 @@ public struct Outposts: AWSService {
         requestedConstraints: [QuoteConstraint]? = nil,
         requestedPaymentOptions: [PaymentOption]? = nil,
         requestedPaymentTerms: [PaymentTerm]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuoteOutput {
         let input = CreateQuoteInput(
             countryCode: countryCode, 
@@ -361,7 +361,7 @@ public struct Outposts: AWSService {
     /// Creates a renewal contract for the specified Outpost.
     @Sendable
     @inlinable
-    public func createRenewal(_ input: CreateRenewalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRenewalOutput {
+    public func createRenewal(_ input: CreateRenewalInput, logger: Logger = .current) async throws -> CreateRenewalOutput {
         try await self.client.execute(
             operation: "CreateRenewal", 
             path: "/renewals", 
@@ -385,7 +385,7 @@ public struct Outposts: AWSService {
         outpostIdentifier: String,
         paymentOption: PaymentOption,
         paymentTerm: PaymentTerm,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRenewalOutput {
         let input = CreateRenewalInput(
             clientToken: clientToken, 
@@ -399,7 +399,7 @@ public struct Outposts: AWSService {
     ///  Creates a site for an Outpost.
     @Sendable
     @inlinable
-    public func createSite(_ input: CreateSiteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSiteOutput {
+    public func createSite(_ input: CreateSiteInput, logger: Logger = .current) async throws -> CreateSiteOutput {
         try await self.client.execute(
             operation: "CreateSite", 
             path: "/sites", 
@@ -429,7 +429,7 @@ public struct Outposts: AWSService {
         rackPhysicalProperties: RackPhysicalProperties? = nil,
         shippingAddress: Address? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSiteOutput {
         let input = CreateSiteInput(
             description: description, 
@@ -446,7 +446,7 @@ public struct Outposts: AWSService {
     /// Deletes the specified Outpost.
     @Sendable
     @inlinable
-    public func deleteOutpost(_ input: DeleteOutpostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOutpostOutput {
+    public func deleteOutpost(_ input: DeleteOutpostInput, logger: Logger = .current) async throws -> DeleteOutpostOutput {
         try await self.client.execute(
             operation: "DeleteOutpost", 
             path: "/outposts/{OutpostId}", 
@@ -464,7 +464,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func deleteOutpost(
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOutpostOutput {
         let input = DeleteOutpostInput(
             outpostId: outpostId
@@ -475,7 +475,7 @@ public struct Outposts: AWSService {
     /// Deletes the specified quote.
     @Sendable
     @inlinable
-    public func deleteQuote(_ input: DeleteQuoteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQuoteOutput {
+    public func deleteQuote(_ input: DeleteQuoteInput, logger: Logger = .current) async throws -> DeleteQuoteOutput {
         try await self.client.execute(
             operation: "DeleteQuote", 
             path: "/quotes/{QuoteIdentifier}", 
@@ -493,7 +493,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func deleteQuote(
         quoteIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQuoteOutput {
         let input = DeleteQuoteInput(
             quoteIdentifier: quoteIdentifier
@@ -504,7 +504,7 @@ public struct Outposts: AWSService {
     /// Deletes the specified site.
     @Sendable
     @inlinable
-    public func deleteSite(_ input: DeleteSiteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSiteOutput {
+    public func deleteSite(_ input: DeleteSiteInput, logger: Logger = .current) async throws -> DeleteSiteOutput {
         try await self.client.execute(
             operation: "DeleteSite", 
             path: "/sites/{SiteId}", 
@@ -522,7 +522,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func deleteSite(
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSiteOutput {
         let input = DeleteSiteInput(
             siteId: siteId
@@ -533,7 +533,7 @@ public struct Outposts: AWSService {
     /// Gets details of the specified capacity task.
     @Sendable
     @inlinable
-    public func getCapacityTask(_ input: GetCapacityTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapacityTaskOutput {
+    public func getCapacityTask(_ input: GetCapacityTaskInput, logger: Logger = .current) async throws -> GetCapacityTaskOutput {
         try await self.client.execute(
             operation: "GetCapacityTask", 
             path: "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}", 
@@ -553,7 +553,7 @@ public struct Outposts: AWSService {
     public func getCapacityTask(
         capacityTaskId: String,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapacityTaskOutput {
         let input = GetCapacityTaskInput(
             capacityTaskId: capacityTaskId, 
@@ -565,7 +565,7 @@ public struct Outposts: AWSService {
     /// Gets information about the specified catalog item.
     @Sendable
     @inlinable
-    public func getCatalogItem(_ input: GetCatalogItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCatalogItemOutput {
+    public func getCatalogItem(_ input: GetCatalogItemInput, logger: Logger = .current) async throws -> GetCatalogItemOutput {
         try await self.client.execute(
             operation: "GetCatalogItem", 
             path: "/catalog/item/{CatalogItemId}", 
@@ -583,7 +583,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getCatalogItem(
         catalogItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCatalogItemOutput {
         let input = GetCatalogItemInput(
             catalogItemId: catalogItemId
@@ -594,7 +594,7 @@ public struct Outposts: AWSService {
     ///   Amazon Web Services uses this action to install Outpost servers.  Gets information about the specified connection.   Use CloudTrail to monitor this action or Amazon Web Services managed policy for Amazon Web Services Outposts to secure it. For  more information, see  Amazon Web Services managed policies for Amazon Web Services Outposts and  Logging Amazon Web Services Outposts API calls with Amazon Web Services CloudTrail in the Amazon Web Services Outposts User Guide.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionResponse {
+    public func getConnection(_ input: GetConnectionRequest, logger: Logger = .current) async throws -> GetConnectionResponse {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/connections/{ConnectionId}", 
@@ -612,7 +612,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionResponse {
         let input = GetConnectionRequest(
             connectionId: connectionId
@@ -623,7 +623,7 @@ public struct Outposts: AWSService {
     /// Gets information about the specified order.
     @Sendable
     @inlinable
-    public func getOrder(_ input: GetOrderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrderOutput {
+    public func getOrder(_ input: GetOrderInput, logger: Logger = .current) async throws -> GetOrderOutput {
         try await self.client.execute(
             operation: "GetOrder", 
             path: "/orders/{OrderId}", 
@@ -641,7 +641,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getOrder(
         orderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOrderOutput {
         let input = GetOrderInput(
             orderId: orderId
@@ -652,7 +652,7 @@ public struct Outposts: AWSService {
     /// Gets information about the specified Outpost.
     @Sendable
     @inlinable
-    public func getOutpost(_ input: GetOutpostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutpostOutput {
+    public func getOutpost(_ input: GetOutpostInput, logger: Logger = .current) async throws -> GetOutpostOutput {
         try await self.client.execute(
             operation: "GetOutpost", 
             path: "/outposts/{OutpostId}", 
@@ -670,7 +670,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getOutpost(
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutpostOutput {
         let input = GetOutpostInput(
             outpostId: outpostId
@@ -681,7 +681,7 @@ public struct Outposts: AWSService {
     /// Gets current and historical billing information about the specified Outpost.
     @Sendable
     @inlinable
-    public func getOutpostBillingInformation(_ input: GetOutpostBillingInformationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutpostBillingInformationOutput {
+    public func getOutpostBillingInformation(_ input: GetOutpostBillingInformationInput, logger: Logger = .current) async throws -> GetOutpostBillingInformationOutput {
         try await self.client.execute(
             operation: "GetOutpostBillingInformation", 
             path: "/outpost/{OutpostIdentifier}/billing-information", 
@@ -703,7 +703,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutpostBillingInformationOutput {
         let input = GetOutpostBillingInformationInput(
             maxResults: maxResults, 
@@ -716,7 +716,7 @@ public struct Outposts: AWSService {
     /// Gets the instance types for the specified Outpost.
     @Sendable
     @inlinable
-    public func getOutpostInstanceTypes(_ input: GetOutpostInstanceTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutpostInstanceTypesOutput {
+    public func getOutpostInstanceTypes(_ input: GetOutpostInstanceTypesInput, logger: Logger = .current) async throws -> GetOutpostInstanceTypesOutput {
         try await self.client.execute(
             operation: "GetOutpostInstanceTypes", 
             path: "/outposts/{OutpostId}/instanceTypes", 
@@ -738,7 +738,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutpostInstanceTypesOutput {
         let input = GetOutpostInstanceTypesInput(
             maxResults: maxResults, 
@@ -751,7 +751,7 @@ public struct Outposts: AWSService {
     /// Gets the instance types that an Outpost can support in InstanceTypeCapacity. This will generally include instance types that are not currently configured and therefore cannot be launched with the current Outpost capacity configuration.
     @Sendable
     @inlinable
-    public func getOutpostSupportedInstanceTypes(_ input: GetOutpostSupportedInstanceTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutpostSupportedInstanceTypesOutput {
+    public func getOutpostSupportedInstanceTypes(_ input: GetOutpostSupportedInstanceTypesInput, logger: Logger = .current) async throws -> GetOutpostSupportedInstanceTypesOutput {
         try await self.client.execute(
             operation: "GetOutpostSupportedInstanceTypes", 
             path: "/outposts/{OutpostIdentifier}/supportedInstanceTypes", 
@@ -777,7 +777,7 @@ public struct Outposts: AWSService {
         nextToken: String? = nil,
         orderId: String? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutpostSupportedInstanceTypesOutput {
         let input = GetOutpostSupportedInstanceTypesInput(
             assetId: assetId, 
@@ -792,7 +792,7 @@ public struct Outposts: AWSService {
     /// Gets the private connectivity configuration for the specified Outpost.
     @Sendable
     @inlinable
-    public func getPrivateConnectivityConfig(_ input: GetPrivateConnectivityConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrivateConnectivityConfigOutput {
+    public func getPrivateConnectivityConfig(_ input: GetPrivateConnectivityConfigInput, logger: Logger = .current) async throws -> GetPrivateConnectivityConfigOutput {
         try await self.client.execute(
             operation: "GetPrivateConnectivityConfig", 
             path: "/outposts/{OutpostId}/privateConnectivity", 
@@ -810,7 +810,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getPrivateConnectivityConfig(
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPrivateConnectivityConfigOutput {
         let input = GetPrivateConnectivityConfigInput(
             outpostId: outpostId
@@ -821,7 +821,7 @@ public struct Outposts: AWSService {
     /// Gets information about the specified quote.
     @Sendable
     @inlinable
-    public func getQuote(_ input: GetQuoteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuoteOutput {
+    public func getQuote(_ input: GetQuoteInput, logger: Logger = .current) async throws -> GetQuoteOutput {
         try await self.client.execute(
             operation: "GetQuote", 
             path: "/quotes/{QuoteIdentifier}", 
@@ -839,7 +839,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getQuote(
         quoteIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQuoteOutput {
         let input = GetQuoteInput(
             quoteIdentifier: quoteIdentifier
@@ -850,7 +850,7 @@ public struct Outposts: AWSService {
     /// Gets all available renewal pricing options for the specified Outpost.
     @Sendable
     @inlinable
-    public func getRenewalPricing(_ input: GetRenewalPricingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRenewalPricingOutput {
+    public func getRenewalPricing(_ input: GetRenewalPricingInput, logger: Logger = .current) async throws -> GetRenewalPricingOutput {
         try await self.client.execute(
             operation: "GetRenewalPricing", 
             path: "/outpost/{OutpostIdentifier}/renewal-pricing", 
@@ -868,7 +868,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getRenewalPricing(
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRenewalPricingOutput {
         let input = GetRenewalPricingInput(
             outpostIdentifier: outpostIdentifier
@@ -879,7 +879,7 @@ public struct Outposts: AWSService {
     /// Gets information about the specified Outpost site.
     @Sendable
     @inlinable
-    public func getSite(_ input: GetSiteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSiteOutput {
+    public func getSite(_ input: GetSiteInput, logger: Logger = .current) async throws -> GetSiteOutput {
         try await self.client.execute(
             operation: "GetSite", 
             path: "/sites/{SiteId}", 
@@ -897,7 +897,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func getSite(
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSiteOutput {
         let input = GetSiteInput(
             siteId: siteId
@@ -908,7 +908,7 @@ public struct Outposts: AWSService {
     ///  Gets the site address of the specified site.
     @Sendable
     @inlinable
-    public func getSiteAddress(_ input: GetSiteAddressInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSiteAddressOutput {
+    public func getSiteAddress(_ input: GetSiteAddressInput, logger: Logger = .current) async throws -> GetSiteAddressOutput {
         try await self.client.execute(
             operation: "GetSiteAddress", 
             path: "/sites/{SiteId}/address", 
@@ -928,7 +928,7 @@ public struct Outposts: AWSService {
     public func getSiteAddress(
         addressType: AddressType,
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSiteAddressOutput {
         let input = GetSiteAddressInput(
             addressType: addressType, 
@@ -940,7 +940,7 @@ public struct Outposts: AWSService {
     /// A list of Amazon EC2 instances, belonging to all accounts, running on the specified Outpost. Does not include Amazon EBS or Amazon S3 instances.
     @Sendable
     @inlinable
-    public func listAssetInstances(_ input: ListAssetInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetInstancesOutput {
+    public func listAssetInstances(_ input: ListAssetInstancesInput, logger: Logger = .current) async throws -> ListAssetInstancesOutput {
         try await self.client.execute(
             operation: "ListAssetInstances", 
             path: "/outposts/{OutpostIdentifier}/assetInstances", 
@@ -970,7 +970,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetInstancesOutput {
         let input = ListAssetInstancesInput(
             accountIdFilter: accountIdFilter, 
@@ -987,7 +987,7 @@ public struct Outposts: AWSService {
     /// Lists the hardware assets for the specified Outpost. Use filters to return specific results. If you specify multiple filters, the results include only the resources that match  all of the specified filters. For a filter where you can specify multiple values, the results include  items that match any of the values that you specify for the filter.
     @Sendable
     @inlinable
-    public func listAssets(_ input: ListAssetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetsOutput {
+    public func listAssets(_ input: ListAssetsInput, logger: Logger = .current) async throws -> ListAssetsOutput {
         try await self.client.execute(
             operation: "ListAssets", 
             path: "/outposts/{OutpostIdentifier}/assets", 
@@ -1015,7 +1015,7 @@ public struct Outposts: AWSService {
         nextToken: String? = nil,
         outpostIdentifier: String,
         statusFilter: [AssetState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetsOutput {
         let input = ListAssetsInput(
             assetTypeFilter: assetTypeFilter, 
@@ -1031,7 +1031,7 @@ public struct Outposts: AWSService {
     /// A list of Amazon EC2 instances running on the Outpost and belonging to the account that initiated the capacity task. Use this list to specify the instances you cannot stop to free up capacity to run the capacity task.
     @Sendable
     @inlinable
-    public func listBlockingInstancesForCapacityTask(_ input: ListBlockingInstancesForCapacityTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBlockingInstancesForCapacityTaskOutput {
+    public func listBlockingInstancesForCapacityTask(_ input: ListBlockingInstancesForCapacityTaskInput, logger: Logger = .current) async throws -> ListBlockingInstancesForCapacityTaskOutput {
         try await self.client.execute(
             operation: "ListBlockingInstancesForCapacityTask", 
             path: "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}/blockingInstances", 
@@ -1055,7 +1055,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBlockingInstancesForCapacityTaskOutput {
         let input = ListBlockingInstancesForCapacityTaskInput(
             capacityTaskId: capacityTaskId, 
@@ -1069,7 +1069,7 @@ public struct Outposts: AWSService {
     /// Lists the capacity tasks for your Amazon Web Services account. Use filters to return specific results. If you specify multiple filters, the results include only the resources that match  all of the specified filters. For a filter where you can specify multiple values, the results include  items that match any of the values that you specify for the filter.
     @Sendable
     @inlinable
-    public func listCapacityTasks(_ input: ListCapacityTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCapacityTasksOutput {
+    public func listCapacityTasks(_ input: ListCapacityTasksInput, logger: Logger = .current) async throws -> ListCapacityTasksOutput {
         try await self.client.execute(
             operation: "ListCapacityTasks", 
             path: "/capacity/tasks", 
@@ -1093,7 +1093,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostIdentifierFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCapacityTasksOutput {
         let input = ListCapacityTasksInput(
             capacityTaskStatusFilter: capacityTaskStatusFilter, 
@@ -1107,7 +1107,7 @@ public struct Outposts: AWSService {
     /// Lists the items in the catalog. Use filters to return specific results. If you specify multiple filters, the results include only the resources that match  all of the specified filters. For a filter where you can specify multiple values, the results include  items that match any of the values that you specify for the filter.
     @Sendable
     @inlinable
-    public func listCatalogItems(_ input: ListCatalogItemsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCatalogItemsOutput {
+    public func listCatalogItems(_ input: ListCatalogItemsInput, logger: Logger = .current) async throws -> ListCatalogItemsOutput {
         try await self.client.execute(
             operation: "ListCatalogItems", 
             path: "/catalog/items", 
@@ -1133,7 +1133,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         supportedStorageFilter: [SupportedStorageEnum]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCatalogItemsOutput {
         let input = ListCatalogItemsInput(
             ec2FamilyFilter: ec2FamilyFilter, 
@@ -1148,7 +1148,7 @@ public struct Outposts: AWSService {
     /// Lists the instance types that can be ordered for an Outpost. You can filter the results by Outpost generation.
     @Sendable
     @inlinable
-    public func listOrderableInstanceTypes(_ input: ListOrderableInstanceTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrderableInstanceTypesOutput {
+    public func listOrderableInstanceTypes(_ input: ListOrderableInstanceTypesInput, logger: Logger = .current) async throws -> ListOrderableInstanceTypesOutput {
         try await self.client.execute(
             operation: "ListOrderableInstanceTypes", 
             path: "/instanceTypes", 
@@ -1170,7 +1170,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostGenerationFilter: OutpostGeneration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrderableInstanceTypesOutput {
         let input = ListOrderableInstanceTypesInput(
             maxResults: maxResults, 
@@ -1183,7 +1183,7 @@ public struct Outposts: AWSService {
     /// Lists the Outpost orders for your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listOrders(_ input: ListOrdersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrdersOutput {
+    public func listOrders(_ input: ListOrdersInput, logger: Logger = .current) async throws -> ListOrdersOutput {
         try await self.client.execute(
             operation: "ListOrders", 
             path: "/list-orders", 
@@ -1205,7 +1205,7 @@ public struct Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostIdentifierFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrdersOutput {
         let input = ListOrdersInput(
             maxResults: maxResults, 
@@ -1218,7 +1218,7 @@ public struct Outposts: AWSService {
     /// Lists the Outposts for your Amazon Web Services account. Use filters to return specific results. If you specify multiple filters, the results include only the resources that match  all of the specified filters. For a filter where you can specify multiple values, the results include  items that match any of the values that you specify for the filter.
     @Sendable
     @inlinable
-    public func listOutposts(_ input: ListOutpostsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOutpostsOutput {
+    public func listOutposts(_ input: ListOutpostsInput, logger: Logger = .current) async throws -> ListOutpostsOutput {
         try await self.client.execute(
             operation: "ListOutposts", 
             path: "/outposts", 
@@ -1244,7 +1244,7 @@ public struct Outposts: AWSService {
         lifeCycleStatusFilter: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOutpostsOutput {
         let input = ListOutpostsInput(
             availabilityZoneFilter: availabilityZoneFilter, 
@@ -1259,7 +1259,7 @@ public struct Outposts: AWSService {
     /// Lists the quotes for your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listQuotes(_ input: ListQuotesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuotesOutput {
+    public func listQuotes(_ input: ListQuotesInput, logger: Logger = .current) async throws -> ListQuotesOutput {
         try await self.client.execute(
             operation: "ListQuotes", 
             path: "/quotes", 
@@ -1279,7 +1279,7 @@ public struct Outposts: AWSService {
     public func listQuotes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQuotesOutput {
         let input = ListQuotesInput(
             maxResults: maxResults, 
@@ -1291,7 +1291,7 @@ public struct Outposts: AWSService {
     /// Lists the Outpost sites for your Amazon Web Services account. Use filters to return specific results. Use filters to return specific results. If you specify multiple filters, the results include only the resources that match  all of the specified filters. For a filter where you can specify multiple values, the results include  items that match any of the values that you specify for the filter.
     @Sendable
     @inlinable
-    public func listSites(_ input: ListSitesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSitesOutput {
+    public func listSites(_ input: ListSitesInput, logger: Logger = .current) async throws -> ListSitesOutput {
         try await self.client.execute(
             operation: "ListSites", 
             path: "/sites", 
@@ -1317,7 +1317,7 @@ public struct Outposts: AWSService {
         operatingAddressCityFilter: [String]? = nil,
         operatingAddressCountryCodeFilter: [String]? = nil,
         operatingAddressStateOrRegionFilter: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSitesOutput {
         let input = ListSitesInput(
             maxResults: maxResults, 
@@ -1332,7 +1332,7 @@ public struct Outposts: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1350,7 +1350,7 @@ public struct Outposts: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1361,7 +1361,7 @@ public struct Outposts: AWSService {
     /// Starts the specified capacity task. You can have one active capacity task for each order and each Outpost.
     @Sendable
     @inlinable
-    public func startCapacityTask(_ input: StartCapacityTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCapacityTaskOutput {
+    public func startCapacityTask(_ input: StartCapacityTaskInput, logger: Logger = .current) async throws -> StartCapacityTaskOutput {
         try await self.client.execute(
             operation: "StartCapacityTask", 
             path: "/outposts/{OutpostIdentifier}/capacity", 
@@ -1391,7 +1391,7 @@ public struct Outposts: AWSService {
         orderId: String? = nil,
         outpostIdentifier: String,
         taskActionOnBlockingInstances: TaskActionOnBlockingInstances? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCapacityTaskOutput {
         let input = StartCapacityTaskInput(
             assetId: assetId, 
@@ -1408,7 +1408,7 @@ public struct Outposts: AWSService {
     ///   Amazon Web Services uses this action to install Outpost servers.  Starts the connection required for Outpost server installation.   Use CloudTrail to monitor this action or Amazon Web Services managed policy for Amazon Web Services Outposts to secure it. For  more information, see  Amazon Web Services managed policies for Amazon Web Services Outposts and  Logging Amazon Web Services Outposts API calls with Amazon Web Services CloudTrail in the Amazon Web Services Outposts User Guide.
     @Sendable
     @inlinable
-    public func startConnection(_ input: StartConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConnectionResponse {
+    public func startConnection(_ input: StartConnectionRequest, logger: Logger = .current) async throws -> StartConnectionResponse {
         try await self.client.execute(
             operation: "StartConnection", 
             path: "/connections", 
@@ -1432,7 +1432,7 @@ public struct Outposts: AWSService {
         clientPublicKey: String,
         deviceSerialNumber: String? = nil,
         networkInterfaceDeviceIndex: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConnectionResponse {
         let input = StartConnectionRequest(
             assetId: assetId, 
@@ -1446,7 +1446,7 @@ public struct Outposts: AWSService {
     /// Starts the decommission process to return the Outposts racks or servers.
     @Sendable
     @inlinable
-    public func startOutpostDecommission(_ input: StartOutpostDecommissionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOutpostDecommissionOutput {
+    public func startOutpostDecommission(_ input: StartOutpostDecommissionInput, logger: Logger = .current) async throws -> StartOutpostDecommissionOutput {
         try await self.client.execute(
             operation: "StartOutpostDecommission", 
             path: "/outposts/{OutpostIdentifier}/decommission", 
@@ -1466,7 +1466,7 @@ public struct Outposts: AWSService {
     public func startOutpostDecommission(
         outpostIdentifier: String,
         validateOnly: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartOutpostDecommissionOutput {
         let input = StartOutpostDecommissionInput(
             outpostIdentifier: outpostIdentifier, 
@@ -1478,7 +1478,7 @@ public struct Outposts: AWSService {
     /// Adds tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1498,7 +1498,7 @@ public struct Outposts: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1510,7 +1510,7 @@ public struct Outposts: AWSService {
     /// Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1530,7 +1530,7 @@ public struct Outposts: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1542,7 +1542,7 @@ public struct Outposts: AWSService {
     ///  Updates an Outpost.
     @Sendable
     @inlinable
-    public func updateOutpost(_ input: UpdateOutpostInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOutpostOutput {
+    public func updateOutpost(_ input: UpdateOutpostInput, logger: Logger = .current) async throws -> UpdateOutpostOutput {
         try await self.client.execute(
             operation: "UpdateOutpost", 
             path: "/outposts/{OutpostId}", 
@@ -1566,7 +1566,7 @@ public struct Outposts: AWSService {
         name: String? = nil,
         outpostId: String,
         supportedHardwareType: SupportedHardwareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOutpostOutput {
         let input = UpdateOutpostInput(
             description: description, 
@@ -1580,7 +1580,7 @@ public struct Outposts: AWSService {
     /// Updates the specified quote. You can modify the requested capacities, constraints, payment options, payment terms, or Outpost association.
     @Sendable
     @inlinable
-    public func updateQuote(_ input: UpdateQuoteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQuoteOutput {
+    public func updateQuote(_ input: UpdateQuoteInput, logger: Logger = .current) async throws -> UpdateQuoteOutput {
         try await self.client.execute(
             operation: "UpdateQuote", 
             path: "/quotes/{QuoteIdentifier}", 
@@ -1612,7 +1612,7 @@ public struct Outposts: AWSService {
         requestedConstraints: [QuoteConstraint]? = nil,
         requestedPaymentOptions: [PaymentOption]? = nil,
         requestedPaymentTerms: [PaymentTerm]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQuoteOutput {
         let input = UpdateQuoteInput(
             countryCode: countryCode, 
@@ -1630,7 +1630,7 @@ public struct Outposts: AWSService {
     /// Updates the specified site.
     @Sendable
     @inlinable
-    public func updateSite(_ input: UpdateSiteInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSiteOutput {
+    public func updateSite(_ input: UpdateSiteInput, logger: Logger = .current) async throws -> UpdateSiteOutput {
         try await self.client.execute(
             operation: "UpdateSite", 
             path: "/sites/{SiteId}", 
@@ -1654,7 +1654,7 @@ public struct Outposts: AWSService {
         name: String? = nil,
         notes: String? = nil,
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSiteOutput {
         let input = UpdateSiteInput(
             description: description, 
@@ -1668,7 +1668,7 @@ public struct Outposts: AWSService {
     /// Updates the address of the specified site. You can't update a site address if there is an order in progress. You must wait for the order to complete or cancel the order. You can update the operating address before you place an order at the site, or after all Outposts that belong to the site have been deactivated.
     @Sendable
     @inlinable
-    public func updateSiteAddress(_ input: UpdateSiteAddressInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSiteAddressOutput {
+    public func updateSiteAddress(_ input: UpdateSiteAddressInput, logger: Logger = .current) async throws -> UpdateSiteAddressOutput {
         try await self.client.execute(
             operation: "UpdateSiteAddress", 
             path: "/sites/{SiteId}/address", 
@@ -1690,7 +1690,7 @@ public struct Outposts: AWSService {
         address: Address,
         addressType: AddressType,
         siteId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSiteAddressOutput {
         let input = UpdateSiteAddressInput(
             address: address, 
@@ -1703,7 +1703,7 @@ public struct Outposts: AWSService {
     /// Update the physical and logistical details for a rack at a site. For more information about hardware requirements for racks, see Network  readiness checklist in the Amazon Web Services Outposts User Guide.  To update a rack at a site with an order of IN_PROGRESS, you must wait for the order to complete or cancel the order.
     @Sendable
     @inlinable
-    public func updateSiteRackPhysicalProperties(_ input: UpdateSiteRackPhysicalPropertiesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSiteRackPhysicalPropertiesOutput {
+    public func updateSiteRackPhysicalProperties(_ input: UpdateSiteRackPhysicalPropertiesInput, logger: Logger = .current) async throws -> UpdateSiteRackPhysicalPropertiesOutput {
         try await self.client.execute(
             operation: "UpdateSiteRackPhysicalProperties", 
             path: "/sites/{SiteId}/rackPhysicalProperties", 
@@ -1739,7 +1739,7 @@ public struct Outposts: AWSService {
         siteId: String,
         uplinkCount: UplinkCount? = nil,
         uplinkGbps: UplinkGbps? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSiteRackPhysicalPropertiesOutput {
         let input = UpdateSiteRackPhysicalPropertiesInput(
             fiberOpticCableType: fiberOpticCableType, 
@@ -1778,7 +1778,7 @@ extension Outposts {
     @inlinable
     public func getOutpostBillingInformationPaginator(
         _ input: GetOutpostBillingInformationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOutpostBillingInformationInput, GetOutpostBillingInformationOutput> {
         return .init(
             input: input,
@@ -1798,7 +1798,7 @@ extension Outposts {
     public func getOutpostBillingInformationPaginator(
         maxResults: Int? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOutpostBillingInformationInput, GetOutpostBillingInformationOutput> {
         let input = GetOutpostBillingInformationInput(
             maxResults: maxResults, 
@@ -1815,7 +1815,7 @@ extension Outposts {
     @inlinable
     public func getOutpostInstanceTypesPaginator(
         _ input: GetOutpostInstanceTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOutpostInstanceTypesInput, GetOutpostInstanceTypesOutput> {
         return .init(
             input: input,
@@ -1835,7 +1835,7 @@ extension Outposts {
     public func getOutpostInstanceTypesPaginator(
         maxResults: Int? = nil,
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOutpostInstanceTypesInput, GetOutpostInstanceTypesOutput> {
         let input = GetOutpostInstanceTypesInput(
             maxResults: maxResults, 
@@ -1852,7 +1852,7 @@ extension Outposts {
     @inlinable
     public func getOutpostSupportedInstanceTypesPaginator(
         _ input: GetOutpostSupportedInstanceTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOutpostSupportedInstanceTypesInput, GetOutpostSupportedInstanceTypesOutput> {
         return .init(
             input: input,
@@ -1876,7 +1876,7 @@ extension Outposts {
         maxResults: Int? = nil,
         orderId: String? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOutpostSupportedInstanceTypesInput, GetOutpostSupportedInstanceTypesOutput> {
         let input = GetOutpostSupportedInstanceTypesInput(
             assetId: assetId, 
@@ -1895,7 +1895,7 @@ extension Outposts {
     @inlinable
     public func listAssetInstancesPaginator(
         _ input: ListAssetInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetInstancesInput, ListAssetInstancesOutput> {
         return .init(
             input: input,
@@ -1923,7 +1923,7 @@ extension Outposts {
         instanceTypeFilter: [String]? = nil,
         maxResults: Int? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetInstancesInput, ListAssetInstancesOutput> {
         let input = ListAssetInstancesInput(
             accountIdFilter: accountIdFilter, 
@@ -1944,7 +1944,7 @@ extension Outposts {
     @inlinable
     public func listAssetsPaginator(
         _ input: ListAssetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetsInput, ListAssetsOutput> {
         return .init(
             input: input,
@@ -1970,7 +1970,7 @@ extension Outposts {
         maxResults: Int? = nil,
         outpostIdentifier: String,
         statusFilter: [AssetState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetsInput, ListAssetsOutput> {
         let input = ListAssetsInput(
             assetTypeFilter: assetTypeFilter, 
@@ -1990,7 +1990,7 @@ extension Outposts {
     @inlinable
     public func listBlockingInstancesForCapacityTaskPaginator(
         _ input: ListBlockingInstancesForCapacityTaskInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBlockingInstancesForCapacityTaskInput, ListBlockingInstancesForCapacityTaskOutput> {
         return .init(
             input: input,
@@ -2012,7 +2012,7 @@ extension Outposts {
         capacityTaskId: String,
         maxResults: Int? = nil,
         outpostIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBlockingInstancesForCapacityTaskInput, ListBlockingInstancesForCapacityTaskOutput> {
         let input = ListBlockingInstancesForCapacityTaskInput(
             capacityTaskId: capacityTaskId, 
@@ -2030,7 +2030,7 @@ extension Outposts {
     @inlinable
     public func listCapacityTasksPaginator(
         _ input: ListCapacityTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCapacityTasksInput, ListCapacityTasksOutput> {
         return .init(
             input: input,
@@ -2052,7 +2052,7 @@ extension Outposts {
         capacityTaskStatusFilter: [CapacityTaskStatus]? = nil,
         maxResults: Int? = nil,
         outpostIdentifierFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCapacityTasksInput, ListCapacityTasksOutput> {
         let input = ListCapacityTasksInput(
             capacityTaskStatusFilter: capacityTaskStatusFilter, 
@@ -2070,7 +2070,7 @@ extension Outposts {
     @inlinable
     public func listCatalogItemsPaginator(
         _ input: ListCatalogItemsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCatalogItemsInput, ListCatalogItemsOutput> {
         return .init(
             input: input,
@@ -2094,7 +2094,7 @@ extension Outposts {
         itemClassFilter: [CatalogItemClass]? = nil,
         maxResults: Int? = nil,
         supportedStorageFilter: [SupportedStorageEnum]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCatalogItemsInput, ListCatalogItemsOutput> {
         let input = ListCatalogItemsInput(
             ec2FamilyFilter: ec2FamilyFilter, 
@@ -2113,7 +2113,7 @@ extension Outposts {
     @inlinable
     public func listOrderableInstanceTypesPaginator(
         _ input: ListOrderableInstanceTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrderableInstanceTypesInput, ListOrderableInstanceTypesOutput> {
         return .init(
             input: input,
@@ -2133,7 +2133,7 @@ extension Outposts {
     public func listOrderableInstanceTypesPaginator(
         maxResults: Int? = nil,
         outpostGenerationFilter: OutpostGeneration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrderableInstanceTypesInput, ListOrderableInstanceTypesOutput> {
         let input = ListOrderableInstanceTypesInput(
             maxResults: maxResults, 
@@ -2150,7 +2150,7 @@ extension Outposts {
     @inlinable
     public func listOrdersPaginator(
         _ input: ListOrdersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrdersInput, ListOrdersOutput> {
         return .init(
             input: input,
@@ -2170,7 +2170,7 @@ extension Outposts {
     public func listOrdersPaginator(
         maxResults: Int? = nil,
         outpostIdentifierFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrdersInput, ListOrdersOutput> {
         let input = ListOrdersInput(
             maxResults: maxResults, 
@@ -2187,7 +2187,7 @@ extension Outposts {
     @inlinable
     public func listOutpostsPaginator(
         _ input: ListOutpostsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOutpostsInput, ListOutpostsOutput> {
         return .init(
             input: input,
@@ -2211,7 +2211,7 @@ extension Outposts {
         availabilityZoneIdFilter: [String]? = nil,
         lifeCycleStatusFilter: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOutpostsInput, ListOutpostsOutput> {
         let input = ListOutpostsInput(
             availabilityZoneFilter: availabilityZoneFilter, 
@@ -2230,7 +2230,7 @@ extension Outposts {
     @inlinable
     public func listQuotesPaginator(
         _ input: ListQuotesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQuotesInput, ListQuotesOutput> {
         return .init(
             input: input,
@@ -2248,7 +2248,7 @@ extension Outposts {
     @inlinable
     public func listQuotesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQuotesInput, ListQuotesOutput> {
         let input = ListQuotesInput(
             maxResults: maxResults
@@ -2264,7 +2264,7 @@ extension Outposts {
     @inlinable
     public func listSitesPaginator(
         _ input: ListSitesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSitesInput, ListSitesOutput> {
         return .init(
             input: input,
@@ -2288,7 +2288,7 @@ extension Outposts {
         operatingAddressCityFilter: [String]? = nil,
         operatingAddressCountryCodeFilter: [String]? = nil,
         operatingAddressStateOrRegionFilter: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSitesInput, ListSitesOutput> {
         let input = ListSitesInput(
             maxResults: maxResults, 

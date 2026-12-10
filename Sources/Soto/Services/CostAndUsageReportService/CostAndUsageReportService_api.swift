@@ -119,7 +119,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Deletes the specified report. Any tags associated with the report are also deleted.
     @Sendable
     @inlinable
-    public func deleteReportDefinition(_ input: DeleteReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReportDefinitionResponse {
+    public func deleteReportDefinition(_ input: DeleteReportDefinitionRequest, logger: Logger = .current) async throws -> DeleteReportDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteReportDefinition", 
             path: "/", 
@@ -137,7 +137,7 @@ public struct CostAndUsageReportService: AWSService {
     @inlinable
     public func deleteReportDefinition(
         reportName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReportDefinitionResponse {
         let input = DeleteReportDefinitionRequest(
             reportName: reportName
@@ -148,7 +148,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Lists the Amazon Web Services Cost and Usage Report available to this account.
     @Sendable
     @inlinable
-    public func describeReportDefinitions(_ input: DescribeReportDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReportDefinitionsResponse {
+    public func describeReportDefinitions(_ input: DescribeReportDefinitionsRequest, logger: Logger = .current) async throws -> DescribeReportDefinitionsResponse {
         try await self.client.execute(
             operation: "DescribeReportDefinitions", 
             path: "/", 
@@ -168,7 +168,7 @@ public struct CostAndUsageReportService: AWSService {
     public func describeReportDefinitions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReportDefinitionsResponse {
         let input = DescribeReportDefinitionsRequest(
             maxResults: maxResults, 
@@ -180,7 +180,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Lists the tags associated with the specified report definition.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -198,7 +198,7 @@ public struct CostAndUsageReportService: AWSService {
     @inlinable
     public func listTagsForResource(
         reportName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             reportName: reportName
@@ -209,7 +209,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Allows you to programmatically update your report preferences.
     @Sendable
     @inlinable
-    public func modifyReportDefinition(_ input: ModifyReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyReportDefinitionResponse {
+    public func modifyReportDefinition(_ input: ModifyReportDefinitionRequest, logger: Logger = .current) async throws -> ModifyReportDefinitionResponse {
         try await self.client.execute(
             operation: "ModifyReportDefinition", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct CostAndUsageReportService: AWSService {
     public func modifyReportDefinition(
         reportDefinition: ReportDefinition,
         reportName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyReportDefinitionResponse {
         let input = ModifyReportDefinitionRequest(
             reportDefinition: reportDefinition, 
@@ -241,7 +241,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Creates a new report using the description that you provide.
     @Sendable
     @inlinable
-    public func putReportDefinition(_ input: PutReportDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutReportDefinitionResponse {
+    public func putReportDefinition(_ input: PutReportDefinitionRequest, logger: Logger = .current) async throws -> PutReportDefinitionResponse {
         try await self.client.execute(
             operation: "PutReportDefinition", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct CostAndUsageReportService: AWSService {
     public func putReportDefinition(
         reportDefinition: ReportDefinition,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutReportDefinitionResponse {
         let input = PutReportDefinitionRequest(
             reportDefinition: reportDefinition, 
@@ -273,7 +273,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Associates a set of tags with a report definition.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -293,7 +293,7 @@ public struct CostAndUsageReportService: AWSService {
     public func tagResource(
         reportName: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             reportName: reportName, 
@@ -305,7 +305,7 @@ public struct CostAndUsageReportService: AWSService {
     /// Disassociates a set of tags from a report definition.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -325,7 +325,7 @@ public struct CostAndUsageReportService: AWSService {
     public func untagResource(
         reportName: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             reportName: reportName, 
@@ -356,7 +356,7 @@ extension CostAndUsageReportService {
     @inlinable
     public func describeReportDefinitionsPaginator(
         _ input: DescribeReportDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReportDefinitionsRequest, DescribeReportDefinitionsResponse> {
         return .init(
             input: input,
@@ -374,7 +374,7 @@ extension CostAndUsageReportService {
     @inlinable
     public func describeReportDefinitionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReportDefinitionsRequest, DescribeReportDefinitionsResponse> {
         let input = DescribeReportDefinitionsRequest(
             maxResults: maxResults

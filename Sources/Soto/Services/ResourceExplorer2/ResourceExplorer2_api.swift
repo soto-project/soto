@@ -137,7 +137,7 @@ public struct ResourceExplorer2: AWSService {
     /// Sets the specified view as the default for the Amazon Web Services Region in which you call this operation. When a user performs a Search that doesn't explicitly specify which view to use, then Amazon Web Services Resource Explorer automatically chooses this default view for searches performed in this Amazon Web Services Region. If an Amazon Web Services Region doesn't have a default view configured, then users must explicitly specify a view with every Search operation performed in that Region.
     @Sendable
     @inlinable
-    public func associateDefaultView(_ input: AssociateDefaultViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDefaultViewOutput {
+    public func associateDefaultView(_ input: AssociateDefaultViewInput, logger: Logger = .current) async throws -> AssociateDefaultViewOutput {
         try await self.client.execute(
             operation: "AssociateDefaultView", 
             path: "/AssociateDefaultView", 
@@ -155,7 +155,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func associateDefaultView(
         viewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDefaultViewOutput {
         let input = AssociateDefaultViewInput(
             viewArn: viewArn
@@ -166,7 +166,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves details about a list of views.
     @Sendable
     @inlinable
-    public func batchGetView(_ input: BatchGetViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetViewOutput {
+    public func batchGetView(_ input: BatchGetViewInput, logger: Logger = .current) async throws -> BatchGetViewOutput {
         try await self.client.execute(
             operation: "BatchGetView", 
             path: "/BatchGetView", 
@@ -184,7 +184,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func batchGetView(
         viewArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetViewOutput {
         let input = BatchGetViewInput(
             viewArns: viewArns
@@ -195,7 +195,7 @@ public struct ResourceExplorer2: AWSService {
     /// Turns on Amazon Web Services Resource Explorer in the Amazon Web Services Region in which you called this operation by creating an index. Resource Explorer begins discovering the resources in this Region and stores the details about the resources in the index so that they can be queried by using the Search operation. You can create only one index in a Region.  This operation creates only a local index. To promote the local index in one Amazon Web Services Region into the aggregator index for the Amazon Web Services account, use the UpdateIndexType operation. For more information, see Turning on cross-Region search by creating an aggregator index in the Amazon Web Services Resource Explorer User Guide.  For more details about what happens when you turn on Resource Explorer in an Amazon Web Services Region, see Turn on Resource Explorer to index your resources in an Amazon Web Services Region in the Amazon Web Services Resource Explorer User Guide. If this is the first Amazon Web Services Region in which you've created an index for Resource Explorer, then this operation also creates a service-linked role in your Amazon Web Services account that allows Resource Explorer to enumerate your resources to populate the index.    Action: resource-explorer-2:CreateIndex   Resource: The ARN of the index (as it will exist after the operation completes) in the Amazon Web Services Region and account in which you're trying to create the index. Use the wildcard character (*) at the end of the string to match the eventual UUID. For example, the following Resource element restricts the role or user to creating an index in only the us-east-2 Region of the specified account.  "Resource": "arn:aws:resource-explorer-2:us-west-2:&lt;account-id&gt;:index/*"  Alternatively, you can use "Resource": "*" to allow the role or user to create an index in any Region.    Action: iam:CreateServiceLinkedRole   Resource: No specific resource (*).  This permission is required only the first time you create an index to turn on Resource Explorer in the account. Resource Explorer uses this to create the service-linked role needed to index the resources in your account. Resource Explorer uses the same service-linked role for all additional indexes you create afterwards.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexOutput {
+    public func createIndex(_ input: CreateIndexInput, logger: Logger = .current) async throws -> CreateIndexOutput {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/CreateIndex", 
@@ -215,7 +215,7 @@ public struct ResourceExplorer2: AWSService {
     public func createIndex(
         clientToken: String? = CreateIndexInput.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexOutput {
         let input = CreateIndexInput(
             clientToken: clientToken, 
@@ -227,7 +227,7 @@ public struct ResourceExplorer2: AWSService {
     /// Creates a Resource Explorer setup configuration across multiple Amazon Web Services Regions. This operation sets up indexes and views in the specified Regions. This operation can also be used to set an aggregator Region for cross-Region resource search.
     @Sendable
     @inlinable
-    public func createResourceExplorerSetup(_ input: CreateResourceExplorerSetupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceExplorerSetupOutput {
+    public func createResourceExplorerSetup(_ input: CreateResourceExplorerSetupInput, logger: Logger = .current) async throws -> CreateResourceExplorerSetupOutput {
         try await self.client.execute(
             operation: "CreateResourceExplorerSetup", 
             path: "/CreateResourceExplorerSetup", 
@@ -249,7 +249,7 @@ public struct ResourceExplorer2: AWSService {
         aggregatorRegions: [String]? = nil,
         regionList: [String],
         viewName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceExplorerSetupOutput {
         let input = CreateResourceExplorerSetupInput(
             aggregatorRegions: aggregatorRegions, 
@@ -262,7 +262,7 @@ public struct ResourceExplorer2: AWSService {
     /// Creates a view that users can query by using the Search operation. Results from queries that you make using this view include only resources that match the view's Filters. For more information about Amazon Web Services Resource Explorer views, see Managing views in the Amazon Web Services Resource Explorer User Guide. Only the principals with an IAM identity-based policy that grants Allow to the Search action on a Resource with the Amazon resource name (ARN) of this view can Search using views you create with this operation.
     @Sendable
     @inlinable
-    public func createView(_ input: CreateViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateViewOutput {
+    public func createView(_ input: CreateViewInput, logger: Logger = .current) async throws -> CreateViewOutput {
         try await self.client.execute(
             operation: "CreateView", 
             path: "/CreateView", 
@@ -290,7 +290,7 @@ public struct ResourceExplorer2: AWSService {
         scope: String? = nil,
         tags: [String: String]? = nil,
         viewName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateViewOutput {
         let input = CreateViewInput(
             clientToken: clientToken, 
@@ -306,7 +306,7 @@ public struct ResourceExplorer2: AWSService {
     /// Deletes the specified index and turns off Amazon Web Services Resource Explorer in the specified Amazon Web Services Region. When you delete an index, Resource Explorer stops discovering and indexing resources in that Region. Resource Explorer also deletes all views in that Region. These actions occur as asynchronous background tasks. You can check to see when the actions are complete by using the GetIndex operation and checking the Status response value.  If the index you delete is the aggregator index for the Amazon Web Services account, you must wait 24 hours before you can promote another local index to be the aggregator index for the account. Users can't perform account-wide searches using Resource Explorer until another aggregator index is configured.
     @Sendable
     @inlinable
-    public func deleteIndex(_ input: DeleteIndexInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexOutput {
+    public func deleteIndex(_ input: DeleteIndexInput, logger: Logger = .current) async throws -> DeleteIndexOutput {
         try await self.client.execute(
             operation: "DeleteIndex", 
             path: "/DeleteIndex", 
@@ -324,7 +324,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func deleteIndex(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexOutput {
         let input = DeleteIndexInput(
             arn: arn
@@ -335,7 +335,7 @@ public struct ResourceExplorer2: AWSService {
     /// Deletes a Resource Explorer setup configuration. This operation removes indexes and views from the specified Regions or all Regions where Resource Explorer is configured.
     @Sendable
     @inlinable
-    public func deleteResourceExplorerSetup(_ input: DeleteResourceExplorerSetupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceExplorerSetupOutput {
+    public func deleteResourceExplorerSetup(_ input: DeleteResourceExplorerSetupInput, logger: Logger = .current) async throws -> DeleteResourceExplorerSetupOutput {
         try await self.client.execute(
             operation: "DeleteResourceExplorerSetup", 
             path: "/DeleteResourceExplorerSetup", 
@@ -355,7 +355,7 @@ public struct ResourceExplorer2: AWSService {
     public func deleteResourceExplorerSetup(
         deleteInAllRegions: Bool? = nil,
         regionList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceExplorerSetupOutput {
         let input = DeleteResourceExplorerSetupInput(
             deleteInAllRegions: deleteInAllRegions, 
@@ -367,7 +367,7 @@ public struct ResourceExplorer2: AWSService {
     /// Deletes the specified view. If the specified view is the default view for its Amazon Web Services Region, then all Search operations in that Region must explicitly specify the view to use until you configure a new default by calling the AssociateDefaultView operation.
     @Sendable
     @inlinable
-    public func deleteView(_ input: DeleteViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteViewOutput {
+    public func deleteView(_ input: DeleteViewInput, logger: Logger = .current) async throws -> DeleteViewOutput {
         try await self.client.execute(
             operation: "DeleteView", 
             path: "/DeleteView", 
@@ -385,7 +385,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func deleteView(
         viewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteViewOutput {
         let input = DeleteViewInput(
             viewArn: viewArn
@@ -396,7 +396,7 @@ public struct ResourceExplorer2: AWSService {
     /// After you call this operation, the affected Amazon Web Services Region no longer has a default view. All Search operations in that Region must explicitly specify a view or the operation fails. You can configure a new default by calling the AssociateDefaultView operation. If an Amazon Web Services Region doesn't have a default view configured, then users must explicitly specify a view with every Search operation performed in that Region.
     @Sendable
     @inlinable
-    public func disassociateDefaultView(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateDefaultView(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateDefaultView", 
             path: "/DisassociateDefaultView", 
@@ -409,7 +409,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves the status of your account's Amazon Web Services service access, and validates the service linked role required to access the multi-account search feature. Only the management account can invoke this API call.
     @Sendable
     @inlinable
-    public func getAccountLevelServiceConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountLevelServiceConfigurationOutput {
+    public func getAccountLevelServiceConfiguration(logger: Logger = .current) async throws -> GetAccountLevelServiceConfigurationOutput {
         try await self.client.execute(
             operation: "GetAccountLevelServiceConfiguration", 
             path: "/GetAccountLevelServiceConfiguration", 
@@ -422,7 +422,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves the Amazon Resource Name (ARN) of the view that is the default for the Amazon Web Services Region in which you call this operation. You can then call GetView to retrieve the details of that view.
     @Sendable
     @inlinable
-    public func getDefaultView(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDefaultViewOutput {
+    public func getDefaultView(logger: Logger = .current) async throws -> GetDefaultViewOutput {
         try await self.client.execute(
             operation: "GetDefaultView", 
             path: "/GetDefaultView", 
@@ -435,7 +435,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves details about the Amazon Web Services Resource Explorer index in the Amazon Web Services Region in which you invoked the operation.
     @Sendable
     @inlinable
-    public func getIndex(logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexOutput {
+    public func getIndex(logger: Logger = .current) async throws -> GetIndexOutput {
         try await self.client.execute(
             operation: "GetIndex", 
             path: "/GetIndex", 
@@ -448,7 +448,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves details of the specified Amazon Web Services-managed view.
     @Sendable
     @inlinable
-    public func getManagedView(_ input: GetManagedViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedViewOutput {
+    public func getManagedView(_ input: GetManagedViewInput, logger: Logger = .current) async throws -> GetManagedViewOutput {
         try await self.client.execute(
             operation: "GetManagedView", 
             path: "/GetManagedView", 
@@ -466,7 +466,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func getManagedView(
         managedViewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedViewOutput {
         let input = GetManagedViewInput(
             managedViewArn: managedViewArn
@@ -477,7 +477,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves the status and details of a Resource Explorer setup operation. This operation returns information about the progress of creating or deleting Resource Explorer configurations across Regions.
     @Sendable
     @inlinable
-    public func getResourceExplorerSetup(_ input: GetResourceExplorerSetupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceExplorerSetupOutput {
+    public func getResourceExplorerSetup(_ input: GetResourceExplorerSetupInput, logger: Logger = .current) async throws -> GetResourceExplorerSetupOutput {
         try await self.client.execute(
             operation: "GetResourceExplorerSetup", 
             path: "/GetResourceExplorerSetup", 
@@ -499,7 +499,7 @@ public struct ResourceExplorer2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceExplorerSetupOutput {
         let input = GetResourceExplorerSetupInput(
             maxResults: maxResults, 
@@ -512,7 +512,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves information about the Resource Explorer index in the current Amazon Web Services Region. This operation returns the ARN and type of the index if one exists.
     @Sendable
     @inlinable
-    public func getServiceIndex(logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceIndexOutput {
+    public func getServiceIndex(logger: Logger = .current) async throws -> GetServiceIndexOutput {
         try await self.client.execute(
             operation: "GetServiceIndex", 
             path: "/GetServiceIndex", 
@@ -525,7 +525,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves details about a specific Resource Explorer service view. This operation returns the configuration and properties of the specified view.
     @Sendable
     @inlinable
-    public func getServiceView(_ input: GetServiceViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceViewOutput {
+    public func getServiceView(_ input: GetServiceViewInput, logger: Logger = .current) async throws -> GetServiceViewOutput {
         try await self.client.execute(
             operation: "GetServiceView", 
             path: "/GetServiceView", 
@@ -543,7 +543,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func getServiceView(
         serviceViewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceViewOutput {
         let input = GetServiceViewInput(
             serviceViewArn: serviceViewArn
@@ -554,7 +554,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves details of the specified view.
     @Sendable
     @inlinable
-    public func getView(_ input: GetViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetViewOutput {
+    public func getView(_ input: GetViewInput, logger: Logger = .current) async throws -> GetViewOutput {
         try await self.client.execute(
             operation: "GetView", 
             path: "/GetView", 
@@ -572,7 +572,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func getView(
         viewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetViewOutput {
         let input = GetViewInput(
             viewArn: viewArn
@@ -583,7 +583,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves a list of all of the indexes in Amazon Web Services Regions that are currently collecting resource information for Amazon Web Services Resource Explorer.
     @Sendable
     @inlinable
-    public func listIndexes(_ input: ListIndexesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndexesOutput {
+    public func listIndexes(_ input: ListIndexesInput, logger: Logger = .current) async throws -> ListIndexesOutput {
         try await self.client.execute(
             operation: "ListIndexes", 
             path: "/ListIndexes", 
@@ -607,7 +607,7 @@ public struct ResourceExplorer2: AWSService {
         nextToken: String? = nil,
         regions: [String]? = nil,
         type: IndexType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndexesOutput {
         let input = ListIndexesInput(
             maxResults: maxResults, 
@@ -621,7 +621,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves a list of a member's indexes in all Amazon Web Services Regions that are currently collecting resource information for Amazon Web Services Resource Explorer. Only the management account or a delegated administrator with service access enabled can invoke this API call.
     @Sendable
     @inlinable
-    public func listIndexesForMembers(_ input: ListIndexesForMembersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndexesForMembersOutput {
+    public func listIndexesForMembers(_ input: ListIndexesForMembersInput, logger: Logger = .current) async throws -> ListIndexesForMembersOutput {
         try await self.client.execute(
             operation: "ListIndexesForMembers", 
             path: "/ListIndexesForMembers", 
@@ -643,7 +643,7 @@ public struct ResourceExplorer2: AWSService {
         accountIdList: [String],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndexesForMembersOutput {
         let input = ListIndexesForMembersInput(
             accountIdList: accountIdList, 
@@ -656,7 +656,7 @@ public struct ResourceExplorer2: AWSService {
     /// Lists the Amazon resource names (ARNs) of the Amazon Web Services-managed views available in the Amazon Web Services Region in which you call this operation.
     @Sendable
     @inlinable
-    public func listManagedViews(_ input: ListManagedViewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedViewsOutput {
+    public func listManagedViews(_ input: ListManagedViewsInput, logger: Logger = .current) async throws -> ListManagedViewsOutput {
         try await self.client.execute(
             operation: "ListManagedViews", 
             path: "/ListManagedViews", 
@@ -678,7 +678,7 @@ public struct ResourceExplorer2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedViewsOutput {
         let input = ListManagedViewsInput(
             maxResults: maxResults, 
@@ -691,7 +691,7 @@ public struct ResourceExplorer2: AWSService {
     /// Returns a list of resources and their details that match the specified criteria. This query must use a view. If you don’t explicitly specify a view, then Resource Explorer uses the default view for the Amazon Web Services Region in which you call this operation.
     @Sendable
     @inlinable
-    public func listResources(_ input: ListResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesOutput {
+    public func listResources(_ input: ListResourcesInput, logger: Logger = .current) async throws -> ListResourcesOutput {
         try await self.client.execute(
             operation: "ListResources", 
             path: "/ListResources", 
@@ -715,7 +715,7 @@ public struct ResourceExplorer2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         viewArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesOutput {
         let input = ListResourcesInput(
             filters: filters, 
@@ -729,7 +729,7 @@ public struct ResourceExplorer2: AWSService {
     /// Lists all Resource Explorer indexes across the specified Amazon Web Services Regions. This operation returns information about indexes including their ARNs, types, and Regions.
     @Sendable
     @inlinable
-    public func listServiceIndexes(_ input: ListServiceIndexesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceIndexesOutput {
+    public func listServiceIndexes(_ input: ListServiceIndexesInput, logger: Logger = .current) async throws -> ListServiceIndexesOutput {
         try await self.client.execute(
             operation: "ListServiceIndexes", 
             path: "/ListServiceIndexes", 
@@ -751,7 +751,7 @@ public struct ResourceExplorer2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceIndexesOutput {
         let input = ListServiceIndexesInput(
             maxResults: maxResults, 
@@ -764,7 +764,7 @@ public struct ResourceExplorer2: AWSService {
     /// Lists all Resource Explorer service views available in the current Amazon Web Services account. This operation returns the ARNs of available service views.
     @Sendable
     @inlinable
-    public func listServiceViews(_ input: ListServiceViewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceViewsOutput {
+    public func listServiceViews(_ input: ListServiceViewsInput, logger: Logger = .current) async throws -> ListServiceViewsOutput {
         try await self.client.execute(
             operation: "ListServiceViews", 
             path: "/ListServiceViews", 
@@ -784,7 +784,7 @@ public struct ResourceExplorer2: AWSService {
     public func listServiceViews(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceViewsOutput {
         let input = ListServiceViewsInput(
             maxResults: maxResults, 
@@ -796,7 +796,7 @@ public struct ResourceExplorer2: AWSService {
     /// Returns a list of Amazon Web Services services that have been granted streaming access to your Resource Explorer data. Streaming access allows Amazon Web Services services to receive real-time updates about your resources as they are indexed by Resource Explorer.
     @Sendable
     @inlinable
-    public func listStreamingAccessForServices(_ input: ListStreamingAccessForServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamingAccessForServicesOutput {
+    public func listStreamingAccessForServices(_ input: ListStreamingAccessForServicesInput, logger: Logger = .current) async throws -> ListStreamingAccessForServicesOutput {
         try await self.client.execute(
             operation: "ListStreamingAccessForServices", 
             path: "/ListStreamingAccessForServices", 
@@ -816,7 +816,7 @@ public struct ResourceExplorer2: AWSService {
     public func listStreamingAccessForServices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamingAccessForServicesOutput {
         let input = ListStreamingAccessForServicesInput(
             maxResults: maxResults, 
@@ -828,7 +828,7 @@ public struct ResourceExplorer2: AWSService {
     /// Retrieves a list of all resource types currently supported by Amazon Web Services Resource Explorer.
     @Sendable
     @inlinable
-    public func listSupportedResourceTypes(_ input: ListSupportedResourceTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportedResourceTypesOutput {
+    public func listSupportedResourceTypes(_ input: ListSupportedResourceTypesInput, logger: Logger = .current) async throws -> ListSupportedResourceTypesOutput {
         try await self.client.execute(
             operation: "ListSupportedResourceTypes", 
             path: "/ListSupportedResourceTypes", 
@@ -848,7 +848,7 @@ public struct ResourceExplorer2: AWSService {
     public func listSupportedResourceTypes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupportedResourceTypesOutput {
         let input = ListSupportedResourceTypesInput(
             maxResults: maxResults, 
@@ -860,7 +860,7 @@ public struct ResourceExplorer2: AWSService {
     /// Lists the tags that are attached to the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -878,7 +878,7 @@ public struct ResourceExplorer2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -889,7 +889,7 @@ public struct ResourceExplorer2: AWSService {
     /// Lists the Amazon resource names (ARNs) of the views available in the Amazon Web Services Region in which you call this operation.  Always check the NextToken response parameter for a null value when calling a paginated operation. These operations can occasionally return an empty set of results even when there are more results available. The NextToken response parameter value is null only when there are no more results to display.
     @Sendable
     @inlinable
-    public func listViews(_ input: ListViewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListViewsOutput {
+    public func listViews(_ input: ListViewsInput, logger: Logger = .current) async throws -> ListViewsOutput {
         try await self.client.execute(
             operation: "ListViews", 
             path: "/ListViews", 
@@ -909,7 +909,7 @@ public struct ResourceExplorer2: AWSService {
     public func listViews(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListViewsOutput {
         let input = ListViewsInput(
             maxResults: maxResults, 
@@ -921,7 +921,7 @@ public struct ResourceExplorer2: AWSService {
     /// Searches for resources and displays details about all resources that match the specified criteria. You must specify a query string. All search queries must use a view. If you don't explicitly specify a view, then Amazon Web Services Resource Explorer uses the default view for the Amazon Web Services Region in which you call this operation. The results are the logical intersection of the results that match both the QueryString parameter supplied to this operation and the SearchFilter parameter attached to the view. For the complete syntax supported by the QueryString parameter, see Search query syntax reference for Resource Explorer. If your search results are empty, or are missing results that you think should be there, see Troubleshooting Resource Explorer search.
     @Sendable
     @inlinable
-    public func search(_ input: SearchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchOutput {
+    public func search(_ input: SearchInput, logger: Logger = .current) async throws -> SearchOutput {
         try await self.client.execute(
             operation: "Search", 
             path: "/Search", 
@@ -945,7 +945,7 @@ public struct ResourceExplorer2: AWSService {
         nextToken: String? = nil,
         queryString: String,
         viewArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchOutput {
         let input = SearchInput(
             maxResults: maxResults, 
@@ -959,7 +959,7 @@ public struct ResourceExplorer2: AWSService {
     /// Adds one or more tag key and value pairs to an Amazon Web Services Resource Explorer view or index.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -979,7 +979,7 @@ public struct ResourceExplorer2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -991,7 +991,7 @@ public struct ResourceExplorer2: AWSService {
     /// Removes one or more tag key and value pairs from an Amazon Web Services Resource Explorer view or index.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1011,7 +1011,7 @@ public struct ResourceExplorer2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1023,7 +1023,7 @@ public struct ResourceExplorer2: AWSService {
     /// Changes the type of the index from one of the following types to the other. For more information about indexes and the role they perform in Amazon Web Services Resource Explorer, see Turning on cross-Region search by creating an aggregator index in the Amazon Web Services Resource Explorer User Guide.     AGGREGATOR index type  The index contains information about resources from all Amazon Web Services Regions in the Amazon Web Services account in which you've created a Resource Explorer index. Resource information from all other Regions is replicated to this Region's index. When you change the index type to AGGREGATOR, Resource Explorer turns on replication of all discovered resource information from the other Amazon Web Services Regions in your account to this index. You can then, from this Region only, perform resource search queries that span all Amazon Web Services Regions in the Amazon Web Services account. Turning on replication from all other Regions is performed by asynchronous background tasks. You can check the status of the asynchronous tasks by using the GetIndex operation. When the asynchronous tasks complete, the Status response of that operation changes from UPDATING to ACTIVE. After that, you can start to see results from other Amazon Web Services Regions in query results. However, it can take several hours for replication from all other Regions to complete.  You can have only one aggregator index per Amazon Web Services account. Before you can promote a different index to be the aggregator index for the account, you must first demote the existing aggregator index to type LOCAL.      LOCAL index type  The index contains information about resources in only the Amazon Web Services Region in which the index exists. If an aggregator index in another Region exists, then information in this local index is replicated to the aggregator index. When you change the index type to LOCAL, Resource Explorer turns off the replication of resource information from all other Amazon Web Services Regions in the Amazon Web Services account to this Region. The aggregator index remains in the UPDATING state until all replication with other Regions successfully stops. You can check the status of the asynchronous task by using the GetIndex operation. When Resource Explorer successfully stops all replication with other Regions, the Status response of that operation changes from UPDATING to ACTIVE. Separately, the resource information from other Regions that was previously stored in the index is deleted within 30 days by another background task. Until that asynchronous task completes, some results from other Regions can continue to appear in search results.  After you demote an aggregator index to a local index, you must wait 24 hours before you can promote another index to be the new aggregator index for the account.
     @Sendable
     @inlinable
-    public func updateIndexType(_ input: UpdateIndexTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexTypeOutput {
+    public func updateIndexType(_ input: UpdateIndexTypeInput, logger: Logger = .current) async throws -> UpdateIndexTypeOutput {
         try await self.client.execute(
             operation: "UpdateIndexType", 
             path: "/UpdateIndexType", 
@@ -1043,7 +1043,7 @@ public struct ResourceExplorer2: AWSService {
     public func updateIndexType(
         arn: String,
         type: IndexType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIndexTypeOutput {
         let input = UpdateIndexTypeInput(
             arn: arn, 
@@ -1055,7 +1055,7 @@ public struct ResourceExplorer2: AWSService {
     /// Modifies some of the details of a view. You can change the filter string and the list of included properties. You can't change the name of the view.
     @Sendable
     @inlinable
-    public func updateView(_ input: UpdateViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateViewOutput {
+    public func updateView(_ input: UpdateViewInput, logger: Logger = .current) async throws -> UpdateViewOutput {
         try await self.client.execute(
             operation: "UpdateView", 
             path: "/UpdateView", 
@@ -1077,7 +1077,7 @@ public struct ResourceExplorer2: AWSService {
         filters: SearchFilter? = nil,
         includedProperties: [IncludedProperty]? = nil,
         viewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateViewOutput {
         let input = UpdateViewInput(
             filters: filters, 
@@ -1109,7 +1109,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func getResourceExplorerSetupPaginator(
         _ input: GetResourceExplorerSetupInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourceExplorerSetupInput, GetResourceExplorerSetupOutput> {
         return .init(
             input: input,
@@ -1129,7 +1129,7 @@ extension ResourceExplorer2 {
     public func getResourceExplorerSetupPaginator(
         maxResults: Int? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourceExplorerSetupInput, GetResourceExplorerSetupOutput> {
         let input = GetResourceExplorerSetupInput(
             maxResults: maxResults, 
@@ -1146,7 +1146,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listIndexesPaginator(
         _ input: ListIndexesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndexesInput, ListIndexesOutput> {
         return .init(
             input: input,
@@ -1168,7 +1168,7 @@ extension ResourceExplorer2 {
         maxResults: Int? = nil,
         regions: [String]? = nil,
         type: IndexType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndexesInput, ListIndexesOutput> {
         let input = ListIndexesInput(
             maxResults: maxResults, 
@@ -1186,7 +1186,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listIndexesForMembersPaginator(
         _ input: ListIndexesForMembersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndexesForMembersInput, ListIndexesForMembersOutput> {
         return .init(
             input: input,
@@ -1206,7 +1206,7 @@ extension ResourceExplorer2 {
     public func listIndexesForMembersPaginator(
         accountIdList: [String],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndexesForMembersInput, ListIndexesForMembersOutput> {
         let input = ListIndexesForMembersInput(
             accountIdList: accountIdList, 
@@ -1223,7 +1223,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listManagedViewsPaginator(
         _ input: ListManagedViewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedViewsInput, ListManagedViewsOutput> {
         return .init(
             input: input,
@@ -1243,7 +1243,7 @@ extension ResourceExplorer2 {
     public func listManagedViewsPaginator(
         maxResults: Int? = nil,
         servicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedViewsInput, ListManagedViewsOutput> {
         let input = ListManagedViewsInput(
             maxResults: maxResults, 
@@ -1260,7 +1260,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listResourcesPaginator(
         _ input: ListResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesInput, ListResourcesOutput> {
         return .init(
             input: input,
@@ -1282,7 +1282,7 @@ extension ResourceExplorer2 {
         filters: SearchFilter? = nil,
         maxResults: Int? = nil,
         viewArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesInput, ListResourcesOutput> {
         let input = ListResourcesInput(
             filters: filters, 
@@ -1300,7 +1300,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listServiceIndexesPaginator(
         _ input: ListServiceIndexesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceIndexesInput, ListServiceIndexesOutput> {
         return .init(
             input: input,
@@ -1320,7 +1320,7 @@ extension ResourceExplorer2 {
     public func listServiceIndexesPaginator(
         maxResults: Int? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceIndexesInput, ListServiceIndexesOutput> {
         let input = ListServiceIndexesInput(
             maxResults: maxResults, 
@@ -1337,7 +1337,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listServiceViewsPaginator(
         _ input: ListServiceViewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceViewsInput, ListServiceViewsOutput> {
         return .init(
             input: input,
@@ -1355,7 +1355,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listServiceViewsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceViewsInput, ListServiceViewsOutput> {
         let input = ListServiceViewsInput(
             maxResults: maxResults
@@ -1371,7 +1371,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listStreamingAccessForServicesPaginator(
         _ input: ListStreamingAccessForServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamingAccessForServicesInput, ListStreamingAccessForServicesOutput> {
         return .init(
             input: input,
@@ -1389,7 +1389,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listStreamingAccessForServicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamingAccessForServicesInput, ListStreamingAccessForServicesOutput> {
         let input = ListStreamingAccessForServicesInput(
             maxResults: maxResults
@@ -1405,7 +1405,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listSupportedResourceTypesPaginator(
         _ input: ListSupportedResourceTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSupportedResourceTypesInput, ListSupportedResourceTypesOutput> {
         return .init(
             input: input,
@@ -1423,7 +1423,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listSupportedResourceTypesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSupportedResourceTypesInput, ListSupportedResourceTypesOutput> {
         let input = ListSupportedResourceTypesInput(
             maxResults: maxResults
@@ -1439,7 +1439,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listViewsPaginator(
         _ input: ListViewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListViewsInput, ListViewsOutput> {
         return .init(
             input: input,
@@ -1457,7 +1457,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func listViewsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListViewsInput, ListViewsOutput> {
         let input = ListViewsInput(
             maxResults: maxResults
@@ -1473,7 +1473,7 @@ extension ResourceExplorer2 {
     @inlinable
     public func searchPaginator(
         _ input: SearchInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchInput, SearchOutput> {
         return .init(
             input: input,
@@ -1495,7 +1495,7 @@ extension ResourceExplorer2 {
         maxResults: Int? = nil,
         queryString: String,
         viewArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchInput, SearchOutput> {
         let input = SearchInput(
             maxResults: maxResults, 

@@ -130,7 +130,7 @@ public struct GuardDuty: AWSService {
     /// Accepts the invitation to be a member account and get monitored by a GuardDuty administrator account that sent the invitation.
     @Sendable
     @inlinable
-    public func acceptAdministratorInvitation(_ input: AcceptAdministratorInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAdministratorInvitationResponse {
+    public func acceptAdministratorInvitation(_ input: AcceptAdministratorInvitationRequest, logger: Logger = .current) async throws -> AcceptAdministratorInvitationResponse {
         try await self.client.execute(
             operation: "AcceptAdministratorInvitation", 
             path: "/detector/{DetectorId}/administrator", 
@@ -152,7 +152,7 @@ public struct GuardDuty: AWSService {
         administratorId: String? = nil,
         detectorId: String,
         invitationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAdministratorInvitationResponse {
         let input = AcceptAdministratorInvitationRequest(
             administratorId: administratorId, 
@@ -166,7 +166,7 @@ public struct GuardDuty: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use AcceptAdministratorInvitation instead")
     @Sendable
     @inlinable
-    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptInvitationResponse {
+    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = .current) async throws -> AcceptInvitationResponse {
         try await self.client.execute(
             operation: "AcceptInvitation", 
             path: "/detector/{DetectorId}/master", 
@@ -189,7 +189,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         invitationId: String? = nil,
         masterId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptInvitationResponse {
         let input = AcceptInvitationRequest(
             detectorId: detectorId, 
@@ -202,7 +202,7 @@ public struct GuardDuty: AWSService {
     /// Archives GuardDuty findings that are specified by the list of finding IDs.  Only the administrator account can archive findings. Member accounts don't have permission to archive findings from their accounts.
     @Sendable
     @inlinable
-    public func archiveFindings(_ input: ArchiveFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ArchiveFindingsResponse {
+    public func archiveFindings(_ input: ArchiveFindingsRequest, logger: Logger = .current) async throws -> ArchiveFindingsResponse {
         try await self.client.execute(
             operation: "ArchiveFindings", 
             path: "/detector/{DetectorId}/findings/archive", 
@@ -222,7 +222,7 @@ public struct GuardDuty: AWSService {
     public func archiveFindings(
         detectorId: String,
         findingIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ArchiveFindingsResponse {
         let input = ArchiveFindingsRequest(
             detectorId: detectorId, 
@@ -234,7 +234,7 @@ public struct GuardDuty: AWSService {
     /// Enables a custom detection rule for your account by creating an association. You specify the rule and the mode in which it operates.
     @Sendable
     @inlinable
-    public func createCustomDetectionRuleAssociation(_ input: CreateCustomDetectionRuleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomDetectionRuleAssociationResponse {
+    public func createCustomDetectionRuleAssociation(_ input: CreateCustomDetectionRuleAssociationRequest, logger: Logger = .current) async throws -> CreateCustomDetectionRuleAssociationResponse {
         try await self.client.execute(
             operation: "CreateCustomDetectionRuleAssociation", 
             path: "/custom-detection-rule/association", 
@@ -258,7 +258,7 @@ public struct GuardDuty: AWSService {
         mode: AssociationMode? = nil,
         ruleId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomDetectionRuleAssociationResponse {
         let input = CreateCustomDetectionRuleAssociationRequest(
             clientToken: clientToken, 
@@ -272,7 +272,7 @@ public struct GuardDuty: AWSService {
     /// Creates an organization-level configuration that enables a custom detection rule across your organization. This operation is available only to the delegated administrator account.
     @Sendable
     @inlinable
-    public func createCustomDetectionRuleOrgConfiguration(_ input: CreateCustomDetectionRuleOrgConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomDetectionRuleOrgConfigurationResponse {
+    public func createCustomDetectionRuleOrgConfiguration(_ input: CreateCustomDetectionRuleOrgConfigurationRequest, logger: Logger = .current) async throws -> CreateCustomDetectionRuleOrgConfigurationResponse {
         try await self.client.execute(
             operation: "CreateCustomDetectionRuleOrgConfiguration", 
             path: "/custom-detection-rule/org-configuration", 
@@ -298,7 +298,7 @@ public struct GuardDuty: AWSService {
         includeAccountIds: [String]? = nil,
         mode: AssociationMode? = nil,
         ruleId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomDetectionRuleOrgConfigurationResponse {
         let input = CreateCustomDetectionRuleOrgConfigurationRequest(
             clientToken: clientToken, 
@@ -313,7 +313,7 @@ public struct GuardDuty: AWSService {
     /// Creates a single GuardDuty detector. A detector is a resource that represents the GuardDuty service. To start using GuardDuty, you must create a detector in each Region where you enable the service. You can have only one detector per account per Region. All data sources are enabled in a new detector by default.   When you don't specify any features, with an exception to RUNTIME_MONITORING, all the optional features are enabled by default.   When you specify some of the features, any feature that is not specified in the API call gets enabled by default, with an exception to RUNTIME_MONITORING.    Specifying both EKS Runtime Monitoring (EKS_RUNTIME_MONITORING) and Runtime Monitoring (RUNTIME_MONITORING) will cause an error. You can add only one of these two features because Runtime Monitoring already includes the threat detection for Amazon EKS resources. For more information, see Runtime Monitoring. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func createDetector(_ input: CreateDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDetectorResponse {
+    public func createDetector(_ input: CreateDetectorRequest, logger: Logger = .current) async throws -> CreateDetectorResponse {
         try await self.client.execute(
             operation: "CreateDetector", 
             path: "/detector", 
@@ -339,7 +339,7 @@ public struct GuardDuty: AWSService {
         features: [DetectorFeatureConfiguration]? = nil,
         findingPublishingFrequency: FindingPublishingFrequency? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDetectorResponse {
         let input = CreateDetectorRequest(
             clientToken: clientToken, 
@@ -354,7 +354,7 @@ public struct GuardDuty: AWSService {
     /// Creates a filter using the specified finding criteria. The maximum number of saved filters per Amazon Web Services account per Region is 100. For more information, see Quotas for GuardDuty.
     @Sendable
     @inlinable
-    public func createFilter(_ input: CreateFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFilterResponse {
+    public func createFilter(_ input: CreateFilterRequest, logger: Logger = .current) async throws -> CreateFilterResponse {
         try await self.client.execute(
             operation: "CreateFilter", 
             path: "/detector/{DetectorId}/filter", 
@@ -386,7 +386,7 @@ public struct GuardDuty: AWSService {
         name: String? = nil,
         rank: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFilterResponse {
         let input = CreateFilterRequest(
             action: action, 
@@ -404,7 +404,7 @@ public struct GuardDuty: AWSService {
     /// Creates a new IPSet, which is called a trusted IP list in the console user interface. An IPSet is a list of IP addresses that are trusted for secure communication with Amazon Web Services infrastructure and applications. GuardDuty doesn't generate findings for IP addresses that are included in IPSets. Only users from the administrator account can use this operation.
     @Sendable
     @inlinable
-    public func createIPSet(_ input: CreateIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIPSetResponse {
+    public func createIPSet(_ input: CreateIPSetRequest, logger: Logger = .current) async throws -> CreateIPSetResponse {
         try await self.client.execute(
             operation: "CreateIPSet", 
             path: "/detector/{DetectorId}/ipset", 
@@ -436,7 +436,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIPSetResponse {
         let input = CreateIPSetRequest(
             activate: activate, 
@@ -454,7 +454,7 @@ public struct GuardDuty: AWSService {
     /// This API is currently available as a preview. During the preview, you can initiate up to 10 investigations per account per day, with a total limit of 100 investigations per account. This feature is available in the following Amazon Web Services Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central), Europe (Frankfurt), Europe (Ireland), Europe (London), Europe (Paris), Europe (Stockholm), and Asia Pacific (Tokyo). Initiates a GuardDuty investigation that automatically analyzes security findings, correlates related activity, performs account-level analysis, and produces a structured investigation summary with recommended next steps. Only the administrator account can create an investigation. Member accounts don't have permission to create investigations from their accounts. To use this operation, the AI_ANALYST feature must be enabled on your detector. This feature uses Amazon Bedrock models that leverage Cross-Region Inference (CRIS), which automatically selects the optimal Amazon Web Services Region within your geography to process the investigation analysis and generate the investigation report. This maximizes available compute resources, model availability, and delivers the best customer experience. Your data remains stored only in the Region where the investigation request originates, however, investigation data and summary results may be processed outside that Region. All data is transmitted encrypted across Amazon's secure network. For more information, see GuardDuty Investigation.
     @Sendable
     @inlinable
-    public func createInvestigation(_ input: CreateInvestigationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvestigationResponse {
+    public func createInvestigation(_ input: CreateInvestigationRequest, logger: Logger = .current) async throws -> CreateInvestigationResponse {
         try await self.client.execute(
             operation: "CreateInvestigation", 
             path: "/detector/{DetectorId}/investigation", 
@@ -476,7 +476,7 @@ public struct GuardDuty: AWSService {
         clientToken: String? = CreateInvestigationRequest.idempotencyToken(),
         detectorId: String,
         triggerPrompt: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvestigationResponse {
         let input = CreateInvestigationRequest(
             clientToken: clientToken, 
@@ -489,7 +489,7 @@ public struct GuardDuty: AWSService {
     /// Creates a new Malware Protection plan for the protected resource. When you create a Malware Protection plan, the Amazon Web Services service terms for GuardDuty Malware Protection apply. For more information, see Amazon Web Services service terms for GuardDuty Malware Protection.
     @Sendable
     @inlinable
-    public func createMalwareProtectionPlan(_ input: CreateMalwareProtectionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMalwareProtectionPlanResponse {
+    public func createMalwareProtectionPlan(_ input: CreateMalwareProtectionPlanRequest, logger: Logger = .current) async throws -> CreateMalwareProtectionPlanResponse {
         try await self.client.execute(
             operation: "CreateMalwareProtectionPlan", 
             path: "/malware-protection-plan", 
@@ -515,7 +515,7 @@ public struct GuardDuty: AWSService {
         protectedResource: CreateProtectedResource? = nil,
         role: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMalwareProtectionPlanResponse {
         let input = CreateMalwareProtectionPlanRequest(
             actions: actions, 
@@ -530,7 +530,7 @@ public struct GuardDuty: AWSService {
     /// Creates member accounts of the current Amazon Web Services account by specifying a list of Amazon Web Services account IDs. This step is a prerequisite for managing the associated member accounts either by invitation or through an organization. As a delegated administrator, using CreateMembers will enable GuardDuty in the added member accounts, with the exception of the organization delegated administrator account. A delegated administrator must enable GuardDuty prior to being added as a member. When you use CreateMembers as an Organizations delegated administrator, GuardDuty applies your organization's auto-enable settings to the member accounts in this request, irrespective of the accounts being new or existing members. For more information about the existing auto-enable settings for your organization, see DescribeOrganizationConfiguration. If you disassociate a member account that was added by invitation, the member account details obtained from this API, including the associated email addresses, will be retained. This is done so that the delegated administrator can invoke the InviteMembers API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the DeleteMembers API.  When the member accounts added through Organizations are later disassociated, you (administrator) can't invite them by calling the InviteMembers API. You can create an association with these member accounts again only by calling the CreateMembers API.
     @Sendable
     @inlinable
-    public func createMembers(_ input: CreateMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMembersResponse {
+    public func createMembers(_ input: CreateMembersRequest, logger: Logger = .current) async throws -> CreateMembersResponse {
         try await self.client.execute(
             operation: "CreateMembers", 
             path: "/detector/{DetectorId}/member", 
@@ -550,7 +550,7 @@ public struct GuardDuty: AWSService {
     public func createMembers(
         accountDetails: [AccountDetail]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMembersResponse {
         let input = CreateMembersRequest(
             accountDetails: accountDetails, 
@@ -562,7 +562,7 @@ public struct GuardDuty: AWSService {
     /// Creates a publishing destination where you can export your GuardDuty findings. Before you start exporting the findings, the destination resource must exist.
     @Sendable
     @inlinable
-    public func createPublishingDestination(_ input: CreatePublishingDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePublishingDestinationResponse {
+    public func createPublishingDestination(_ input: CreatePublishingDestinationRequest, logger: Logger = .current) async throws -> CreatePublishingDestinationResponse {
         try await self.client.execute(
             operation: "CreatePublishingDestination", 
             path: "/detector/{DetectorId}/publishingDestination", 
@@ -588,7 +588,7 @@ public struct GuardDuty: AWSService {
         destinationType: DestinationType? = nil,
         detectorId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePublishingDestinationResponse {
         let input = CreatePublishingDestinationRequest(
             clientToken: clientToken, 
@@ -603,7 +603,7 @@ public struct GuardDuty: AWSService {
     /// Generates sample findings of types specified by the list of finding types. If 'NULL' is specified for findingTypes, the API generates sample findings of all supported finding types.
     @Sendable
     @inlinable
-    public func createSampleFindings(_ input: CreateSampleFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSampleFindingsResponse {
+    public func createSampleFindings(_ input: CreateSampleFindingsRequest, logger: Logger = .current) async throws -> CreateSampleFindingsResponse {
         try await self.client.execute(
             operation: "CreateSampleFindings", 
             path: "/detector/{DetectorId}/findings/create", 
@@ -623,7 +623,7 @@ public struct GuardDuty: AWSService {
     public func createSampleFindings(
         detectorId: String,
         findingTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSampleFindingsResponse {
         let input = CreateSampleFindingsRequest(
             detectorId: detectorId, 
@@ -635,7 +635,7 @@ public struct GuardDuty: AWSService {
     /// Creates a new threat entity set. In a threat entity set, you can provide known malicious threat entities for your Amazon Web Services environment. GuardDuty generates findings based on the entries in the threat entity sets. Only users of the administrator account can manage entity sets, which automatically apply to member accounts.
     @Sendable
     @inlinable
-    public func createThreatEntitySet(_ input: CreateThreatEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThreatEntitySetResponse {
+    public func createThreatEntitySet(_ input: CreateThreatEntitySetRequest, logger: Logger = .current) async throws -> CreateThreatEntitySetResponse {
         try await self.client.execute(
             operation: "CreateThreatEntitySet", 
             path: "/detector/{DetectorId}/threatentityset", 
@@ -667,7 +667,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThreatEntitySetResponse {
         let input = CreateThreatEntitySetRequest(
             activate: activate, 
@@ -685,7 +685,7 @@ public struct GuardDuty: AWSService {
     /// Creates a new ThreatIntelSet. ThreatIntelSets consist of known malicious IP addresses. GuardDuty generates findings based on ThreatIntelSets. Only users of the administrator account can use this operation.
     @Sendable
     @inlinable
-    public func createThreatIntelSet(_ input: CreateThreatIntelSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThreatIntelSetResponse {
+    public func createThreatIntelSet(_ input: CreateThreatIntelSetRequest, logger: Logger = .current) async throws -> CreateThreatIntelSetResponse {
         try await self.client.execute(
             operation: "CreateThreatIntelSet", 
             path: "/detector/{DetectorId}/threatintelset", 
@@ -717,7 +717,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThreatIntelSetResponse {
         let input = CreateThreatIntelSetRequest(
             activate: activate, 
@@ -735,7 +735,7 @@ public struct GuardDuty: AWSService {
     /// Creates a new trusted entity set. In the trusted entity set, you can provide IP addresses and domains that you believe are secure for communication in your Amazon Web Services environment. GuardDuty will not generate findings for the entries that are specified in a trusted entity set. At any given time, you can have only one trusted entity set.  Only users of the administrator account can manage the entity sets, which automatically apply to member accounts.
     @Sendable
     @inlinable
-    public func createTrustedEntitySet(_ input: CreateTrustedEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustedEntitySetResponse {
+    public func createTrustedEntitySet(_ input: CreateTrustedEntitySetRequest, logger: Logger = .current) async throws -> CreateTrustedEntitySetResponse {
         try await self.client.execute(
             operation: "CreateTrustedEntitySet", 
             path: "/detector/{DetectorId}/trustedentityset", 
@@ -767,7 +767,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrustedEntitySetResponse {
         let input = CreateTrustedEntitySetRequest(
             activate: activate, 
@@ -785,7 +785,7 @@ public struct GuardDuty: AWSService {
     /// Declines invitations sent to the current member account by Amazon Web Services accounts specified by their account IDs.
     @Sendable
     @inlinable
-    public func declineInvitations(_ input: DeclineInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeclineInvitationsResponse {
+    public func declineInvitations(_ input: DeclineInvitationsRequest, logger: Logger = .current) async throws -> DeclineInvitationsResponse {
         try await self.client.execute(
             operation: "DeclineInvitations", 
             path: "/invitation/decline", 
@@ -803,7 +803,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func declineInvitations(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeclineInvitationsResponse {
         let input = DeclineInvitationsRequest(
             accountIds: accountIds
@@ -814,7 +814,7 @@ public struct GuardDuty: AWSService {
     /// Disables a custom detection rule by deleting its association. This operation is idempotent.
     @Sendable
     @inlinable
-    public func deleteCustomDetectionRuleAssociation(_ input: DeleteCustomDetectionRuleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomDetectionRuleAssociationResponse {
+    public func deleteCustomDetectionRuleAssociation(_ input: DeleteCustomDetectionRuleAssociationRequest, logger: Logger = .current) async throws -> DeleteCustomDetectionRuleAssociationResponse {
         try await self.client.execute(
             operation: "DeleteCustomDetectionRuleAssociation", 
             path: "/custom-detection-rule/rule/{RuleId}/association/{AssociationId}", 
@@ -834,7 +834,7 @@ public struct GuardDuty: AWSService {
     public func deleteCustomDetectionRuleAssociation(
         associationId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomDetectionRuleAssociationResponse {
         let input = DeleteCustomDetectionRuleAssociationRequest(
             associationId: associationId, 
@@ -846,7 +846,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the organization-level configuration for a custom detection rule. This operation is available only to the delegated administrator account.
     @Sendable
     @inlinable
-    public func deleteCustomDetectionRuleOrgConfiguration(_ input: DeleteCustomDetectionRuleOrgConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomDetectionRuleOrgConfigurationResponse {
+    public func deleteCustomDetectionRuleOrgConfiguration(_ input: DeleteCustomDetectionRuleOrgConfigurationRequest, logger: Logger = .current) async throws -> DeleteCustomDetectionRuleOrgConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteCustomDetectionRuleOrgConfiguration", 
             path: "/custom-detection-rule/org-configuration/{RuleId}", 
@@ -866,7 +866,7 @@ public struct GuardDuty: AWSService {
     public func deleteCustomDetectionRuleOrgConfiguration(
         mode: AssociationMode? = nil,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomDetectionRuleOrgConfigurationResponse {
         let input = DeleteCustomDetectionRuleOrgConfigurationRequest(
             mode: mode, 
@@ -878,7 +878,7 @@ public struct GuardDuty: AWSService {
     /// Deletes an Amazon GuardDuty detector that is specified by the detector ID.
     @Sendable
     @inlinable
-    public func deleteDetector(_ input: DeleteDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDetectorResponse {
+    public func deleteDetector(_ input: DeleteDetectorRequest, logger: Logger = .current) async throws -> DeleteDetectorResponse {
         try await self.client.execute(
             operation: "DeleteDetector", 
             path: "/detector/{DetectorId}", 
@@ -896,7 +896,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func deleteDetector(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDetectorResponse {
         let input = DeleteDetectorRequest(
             detectorId: detectorId
@@ -907,7 +907,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the filter specified by the filter name.
     @Sendable
     @inlinable
-    public func deleteFilter(_ input: DeleteFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFilterResponse {
+    public func deleteFilter(_ input: DeleteFilterRequest, logger: Logger = .current) async throws -> DeleteFilterResponse {
         try await self.client.execute(
             operation: "DeleteFilter", 
             path: "/detector/{DetectorId}/filter/{FilterName}", 
@@ -927,7 +927,7 @@ public struct GuardDuty: AWSService {
     public func deleteFilter(
         detectorId: String,
         filterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFilterResponse {
         let input = DeleteFilterRequest(
             detectorId: detectorId, 
@@ -939,7 +939,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the IPSet specified by the ipSetId. IPSets are called trusted IP lists in the console user interface.
     @Sendable
     @inlinable
-    public func deleteIPSet(_ input: DeleteIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIPSetResponse {
+    public func deleteIPSet(_ input: DeleteIPSetRequest, logger: Logger = .current) async throws -> DeleteIPSetResponse {
         try await self.client.execute(
             operation: "DeleteIPSet", 
             path: "/detector/{DetectorId}/ipset/{IpSetId}", 
@@ -959,7 +959,7 @@ public struct GuardDuty: AWSService {
     public func deleteIPSet(
         detectorId: String,
         ipSetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIPSetResponse {
         let input = DeleteIPSetRequest(
             detectorId: detectorId, 
@@ -971,7 +971,7 @@ public struct GuardDuty: AWSService {
     /// Deletes invitations sent to the current member account by Amazon Web Services accounts specified by their account IDs.
     @Sendable
     @inlinable
-    public func deleteInvitations(_ input: DeleteInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInvitationsResponse {
+    public func deleteInvitations(_ input: DeleteInvitationsRequest, logger: Logger = .current) async throws -> DeleteInvitationsResponse {
         try await self.client.execute(
             operation: "DeleteInvitations", 
             path: "/invitation/delete", 
@@ -989,7 +989,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func deleteInvitations(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInvitationsResponse {
         let input = DeleteInvitationsRequest(
             accountIds: accountIds
@@ -1000,7 +1000,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the Malware Protection plan ID associated with the Malware Protection plan resource. Use this API only when you no longer want to protect the resource associated with this Malware Protection plan ID.
     @Sendable
     @inlinable
-    public func deleteMalwareProtectionPlan(_ input: DeleteMalwareProtectionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMalwareProtectionPlan(_ input: DeleteMalwareProtectionPlanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMalwareProtectionPlan", 
             path: "/malware-protection-plan/{MalwareProtectionPlanId}", 
@@ -1018,7 +1018,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func deleteMalwareProtectionPlan(
         malwareProtectionPlanId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMalwareProtectionPlanRequest(
             malwareProtectionPlanId: malwareProtectionPlanId
@@ -1029,7 +1029,7 @@ public struct GuardDuty: AWSService {
     /// Deletes GuardDuty member accounts (to the current GuardDuty administrator account) specified by the account IDs. With autoEnableOrganizationMembers configuration for your organization set to ALL, you'll receive an error if you attempt to disable GuardDuty for a member account in your organization.
     @Sendable
     @inlinable
-    public func deleteMembers(_ input: DeleteMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMembersResponse {
+    public func deleteMembers(_ input: DeleteMembersRequest, logger: Logger = .current) async throws -> DeleteMembersResponse {
         try await self.client.execute(
             operation: "DeleteMembers", 
             path: "/detector/{DetectorId}/member/delete", 
@@ -1049,7 +1049,7 @@ public struct GuardDuty: AWSService {
     public func deleteMembers(
         accountIds: [String]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMembersResponse {
         let input = DeleteMembersRequest(
             accountIds: accountIds, 
@@ -1061,7 +1061,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the publishing definition with the specified destinationId.
     @Sendable
     @inlinable
-    public func deletePublishingDestination(_ input: DeletePublishingDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePublishingDestinationResponse {
+    public func deletePublishingDestination(_ input: DeletePublishingDestinationRequest, logger: Logger = .current) async throws -> DeletePublishingDestinationResponse {
         try await self.client.execute(
             operation: "DeletePublishingDestination", 
             path: "/detector/{DetectorId}/publishingDestination/{DestinationId}", 
@@ -1081,7 +1081,7 @@ public struct GuardDuty: AWSService {
     public func deletePublishingDestination(
         destinationId: String,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePublishingDestinationResponse {
         let input = DeletePublishingDestinationRequest(
             destinationId: destinationId, 
@@ -1093,7 +1093,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the threat entity set that is associated with the specified threatEntitySetId.
     @Sendable
     @inlinable
-    public func deleteThreatEntitySet(_ input: DeleteThreatEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThreatEntitySetResponse {
+    public func deleteThreatEntitySet(_ input: DeleteThreatEntitySetRequest, logger: Logger = .current) async throws -> DeleteThreatEntitySetResponse {
         try await self.client.execute(
             operation: "DeleteThreatEntitySet", 
             path: "/detector/{DetectorId}/threatentityset/{ThreatEntitySetId}", 
@@ -1113,7 +1113,7 @@ public struct GuardDuty: AWSService {
     public func deleteThreatEntitySet(
         detectorId: String,
         threatEntitySetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThreatEntitySetResponse {
         let input = DeleteThreatEntitySetRequest(
             detectorId: detectorId, 
@@ -1125,7 +1125,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the ThreatIntelSet specified by the ThreatIntelSet ID.
     @Sendable
     @inlinable
-    public func deleteThreatIntelSet(_ input: DeleteThreatIntelSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThreatIntelSetResponse {
+    public func deleteThreatIntelSet(_ input: DeleteThreatIntelSetRequest, logger: Logger = .current) async throws -> DeleteThreatIntelSetResponse {
         try await self.client.execute(
             operation: "DeleteThreatIntelSet", 
             path: "/detector/{DetectorId}/threatintelset/{ThreatIntelSetId}", 
@@ -1145,7 +1145,7 @@ public struct GuardDuty: AWSService {
     public func deleteThreatIntelSet(
         detectorId: String,
         threatIntelSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThreatIntelSetResponse {
         let input = DeleteThreatIntelSetRequest(
             detectorId: detectorId, 
@@ -1157,7 +1157,7 @@ public struct GuardDuty: AWSService {
     /// Deletes the trusted entity set that is associated with the specified trustedEntitySetId.
     @Sendable
     @inlinable
-    public func deleteTrustedEntitySet(_ input: DeleteTrustedEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrustedEntitySetResponse {
+    public func deleteTrustedEntitySet(_ input: DeleteTrustedEntitySetRequest, logger: Logger = .current) async throws -> DeleteTrustedEntitySetResponse {
         try await self.client.execute(
             operation: "DeleteTrustedEntitySet", 
             path: "/detector/{DetectorId}/trustedentityset/{TrustedEntitySetId}", 
@@ -1177,7 +1177,7 @@ public struct GuardDuty: AWSService {
     public func deleteTrustedEntitySet(
         detectorId: String,
         trustedEntitySetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrustedEntitySetResponse {
         let input = DeleteTrustedEntitySetRequest(
             detectorId: detectorId, 
@@ -1189,7 +1189,7 @@ public struct GuardDuty: AWSService {
     /// Returns a list of malware scans. Each member account can view the malware scans for their own accounts. An administrator can view the malware scans for all the member accounts. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func describeMalwareScans(_ input: DescribeMalwareScansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMalwareScansResponse {
+    public func describeMalwareScans(_ input: DescribeMalwareScansRequest, logger: Logger = .current) async throws -> DescribeMalwareScansResponse {
         try await self.client.execute(
             operation: "DescribeMalwareScans", 
             path: "/detector/{DetectorId}/malware-scans", 
@@ -1215,7 +1215,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMalwareScansResponse {
         let input = DescribeMalwareScansRequest(
             detectorId: detectorId, 
@@ -1230,7 +1230,7 @@ public struct GuardDuty: AWSService {
     /// Returns information about the account selected as the delegated administrator for GuardDuty. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func describeOrganizationConfiguration(_ input: DescribeOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigurationResponse {
+    public func describeOrganizationConfiguration(_ input: DescribeOrganizationConfigurationRequest, logger: Logger = .current) async throws -> DescribeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfiguration", 
             path: "/detector/{DetectorId}/admin", 
@@ -1252,7 +1252,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationConfigurationResponse {
         let input = DescribeOrganizationConfigurationRequest(
             detectorId: detectorId, 
@@ -1265,7 +1265,7 @@ public struct GuardDuty: AWSService {
     /// Returns information about the publishing destination specified by the provided destinationId.
     @Sendable
     @inlinable
-    public func describePublishingDestination(_ input: DescribePublishingDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePublishingDestinationResponse {
+    public func describePublishingDestination(_ input: DescribePublishingDestinationRequest, logger: Logger = .current) async throws -> DescribePublishingDestinationResponse {
         try await self.client.execute(
             operation: "DescribePublishingDestination", 
             path: "/detector/{DetectorId}/publishingDestination/{DestinationId}", 
@@ -1285,7 +1285,7 @@ public struct GuardDuty: AWSService {
     public func describePublishingDestination(
         destinationId: String,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePublishingDestinationResponse {
         let input = DescribePublishingDestinationRequest(
             destinationId: destinationId, 
@@ -1297,7 +1297,7 @@ public struct GuardDuty: AWSService {
     /// Removes the existing GuardDuty delegated administrator of the organization. Only the organization's management account can run this API operation.
     @Sendable
     @inlinable
-    public func disableOrganizationAdminAccount(_ input: DisableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableOrganizationAdminAccountResponse {
+    public func disableOrganizationAdminAccount(_ input: DisableOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> DisableOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "DisableOrganizationAdminAccount", 
             path: "/admin/disable", 
@@ -1315,7 +1315,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func disableOrganizationAdminAccount(
         adminAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableOrganizationAdminAccountResponse {
         let input = DisableOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId
@@ -1326,7 +1326,7 @@ public struct GuardDuty: AWSService {
     /// Disassociates the current GuardDuty member account from its administrator account. When you disassociate an invited member from a GuardDuty delegated administrator, the member account details obtained from the CreateMembers API, including the associated email addresses, are retained. This is done so that the delegated administrator can invoke the InviteMembers API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the DeleteMembers API.  With autoEnableOrganizationMembers configuration for your organization set to ALL, you'll receive an error if you attempt to disable GuardDuty in a member account.
     @Sendable
     @inlinable
-    public func disassociateFromAdministratorAccount(_ input: DisassociateFromAdministratorAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromAdministratorAccountResponse {
+    public func disassociateFromAdministratorAccount(_ input: DisassociateFromAdministratorAccountRequest, logger: Logger = .current) async throws -> DisassociateFromAdministratorAccountResponse {
         try await self.client.execute(
             operation: "DisassociateFromAdministratorAccount", 
             path: "/detector/{DetectorId}/administrator/disassociate", 
@@ -1344,7 +1344,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func disassociateFromAdministratorAccount(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFromAdministratorAccountResponse {
         let input = DisassociateFromAdministratorAccountRequest(
             detectorId: detectorId
@@ -1356,7 +1356,7 @@ public struct GuardDuty: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use DisassociateFromAdministratorAccount instead")
     @Sendable
     @inlinable
-    public func disassociateFromMasterAccount(_ input: DisassociateFromMasterAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromMasterAccountResponse {
+    public func disassociateFromMasterAccount(_ input: DisassociateFromMasterAccountRequest, logger: Logger = .current) async throws -> DisassociateFromMasterAccountResponse {
         try await self.client.execute(
             operation: "DisassociateFromMasterAccount", 
             path: "/detector/{DetectorId}/master/disassociate", 
@@ -1375,7 +1375,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func disassociateFromMasterAccount(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFromMasterAccountResponse {
         let input = DisassociateFromMasterAccountRequest(
             detectorId: detectorId
@@ -1386,7 +1386,7 @@ public struct GuardDuty: AWSService {
     /// Disassociates GuardDuty member accounts (from the current administrator account) specified by the account IDs. When you disassociate an invited member from a GuardDuty delegated administrator, the member account details obtained from the CreateMembers API, including the associated email addresses, are retained. This is done so that the delegated administrator can invoke the InviteMembers API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the DeleteMembers API.  With autoEnableOrganizationMembers configuration for your organization set to ALL, you'll receive an error if you attempt to disassociate a member account before removing them from your organization. If you disassociate a member account that was added by invitation, the member account details obtained from this API, including the associated email addresses, will be retained. This is done so that the delegated administrator can invoke the InviteMembers API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the DeleteMembers API.  When the member accounts added through Organizations are later disassociated, you (administrator) can't invite them by calling the InviteMembers API. You can create an association with these member accounts again only by calling the CreateMembers API.
     @Sendable
     @inlinable
-    public func disassociateMembers(_ input: DisassociateMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMembersResponse {
+    public func disassociateMembers(_ input: DisassociateMembersRequest, logger: Logger = .current) async throws -> DisassociateMembersResponse {
         try await self.client.execute(
             operation: "DisassociateMembers", 
             path: "/detector/{DetectorId}/member/disassociate", 
@@ -1406,7 +1406,7 @@ public struct GuardDuty: AWSService {
     public func disassociateMembers(
         accountIds: [String]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMembersResponse {
         let input = DisassociateMembersRequest(
             accountIds: accountIds, 
@@ -1418,7 +1418,7 @@ public struct GuardDuty: AWSService {
     /// Designates an Amazon Web Services account within the organization as your GuardDuty delegated administrator. Only the organization's management account can run this API operation.
     @Sendable
     @inlinable
-    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableOrganizationAdminAccountResponse {
+    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = .current) async throws -> EnableOrganizationAdminAccountResponse {
         try await self.client.execute(
             operation: "EnableOrganizationAdminAccount", 
             path: "/admin/enable", 
@@ -1436,7 +1436,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func enableOrganizationAdminAccount(
         adminAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableOrganizationAdminAccountResponse {
         let input = EnableOrganizationAdminAccountRequest(
             adminAccountId: adminAccountId
@@ -1447,7 +1447,7 @@ public struct GuardDuty: AWSService {
     /// Provides the details of the GuardDuty administrator account associated with the current GuardDuty member account. Based on the type of account that runs this API, the following list shows how the API behavior varies:   When the GuardDuty administrator account runs this API, it will return success (HTTP 200) but no content.   When a member account runs this API, it will return the details of the GuardDuty administrator account that is associated with this calling member account.   When an individual account (not associated with an organization) runs this API, it will return success (HTTP 200) but no content.
     @Sendable
     @inlinable
-    public func getAdministratorAccount(_ input: GetAdministratorAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdministratorAccountResponse {
+    public func getAdministratorAccount(_ input: GetAdministratorAccountRequest, logger: Logger = .current) async throws -> GetAdministratorAccountResponse {
         try await self.client.execute(
             operation: "GetAdministratorAccount", 
             path: "/detector/{DetectorId}/administrator", 
@@ -1465,7 +1465,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getAdministratorAccount(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAdministratorAccountResponse {
         let input = GetAdministratorAccountRequest(
             detectorId: detectorId
@@ -1476,7 +1476,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves aggregated statistics for your account. If you are a GuardDuty administrator, you can retrieve the statistics for all the resources associated with the active member accounts in your organization who have enabled Runtime Monitoring and have the GuardDuty security agent running on their resources.
     @Sendable
     @inlinable
-    public func getCoverageStatistics(_ input: GetCoverageStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoverageStatisticsResponse {
+    public func getCoverageStatistics(_ input: GetCoverageStatisticsRequest, logger: Logger = .current) async throws -> GetCoverageStatisticsResponse {
         try await self.client.execute(
             operation: "GetCoverageStatistics", 
             path: "/detector/{DetectorId}/coverage/statistics", 
@@ -1498,7 +1498,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         filterCriteria: CoverageFilterCriteria? = nil,
         statisticsType: [CoverageStatisticsType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCoverageStatisticsResponse {
         let input = GetCoverageStatisticsRequest(
             detectorId: detectorId, 
@@ -1511,7 +1511,7 @@ public struct GuardDuty: AWSService {
     /// Returns details for a custom detection rule in GuardDuty, including its detection logic.
     @Sendable
     @inlinable
-    public func getCustomDetectionRule(_ input: GetCustomDetectionRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomDetectionRuleResponse {
+    public func getCustomDetectionRule(_ input: GetCustomDetectionRuleRequest, logger: Logger = .current) async throws -> GetCustomDetectionRuleResponse {
         try await self.client.execute(
             operation: "GetCustomDetectionRule", 
             path: "/custom-detection-rule/rule/{RuleId}", 
@@ -1529,7 +1529,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getCustomDetectionRule(
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomDetectionRuleResponse {
         let input = GetCustomDetectionRuleRequest(
             ruleId: ruleId
@@ -1540,7 +1540,7 @@ public struct GuardDuty: AWSService {
     /// Returns details for a custom detection rule association.
     @Sendable
     @inlinable
-    public func getCustomDetectionRuleAssociation(_ input: GetCustomDetectionRuleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomDetectionRuleAssociationResponse {
+    public func getCustomDetectionRuleAssociation(_ input: GetCustomDetectionRuleAssociationRequest, logger: Logger = .current) async throws -> GetCustomDetectionRuleAssociationResponse {
         try await self.client.execute(
             operation: "GetCustomDetectionRuleAssociation", 
             path: "/custom-detection-rule/rule/{RuleId}/association/{AssociationId}", 
@@ -1560,7 +1560,7 @@ public struct GuardDuty: AWSService {
     public func getCustomDetectionRuleAssociation(
         associationId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomDetectionRuleAssociationResponse {
         let input = GetCustomDetectionRuleAssociationRequest(
             associationId: associationId, 
@@ -1572,7 +1572,7 @@ public struct GuardDuty: AWSService {
     /// Returns the organization-level configuration for a custom detection rule.
     @Sendable
     @inlinable
-    public func getCustomDetectionRuleOrgConfiguration(_ input: GetCustomDetectionRuleOrgConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomDetectionRuleOrgConfigurationResponse {
+    public func getCustomDetectionRuleOrgConfiguration(_ input: GetCustomDetectionRuleOrgConfigurationRequest, logger: Logger = .current) async throws -> GetCustomDetectionRuleOrgConfigurationResponse {
         try await self.client.execute(
             operation: "GetCustomDetectionRuleOrgConfiguration", 
             path: "/custom-detection-rule/org-configuration/{RuleId}", 
@@ -1592,7 +1592,7 @@ public struct GuardDuty: AWSService {
     public func getCustomDetectionRuleOrgConfiguration(
         mode: AssociationMode? = nil,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomDetectionRuleOrgConfigurationResponse {
         let input = GetCustomDetectionRuleOrgConfigurationRequest(
             mode: mode, 
@@ -1604,7 +1604,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves a GuardDuty detector specified by the detectorId. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func getDetector(_ input: GetDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDetectorResponse {
+    public func getDetector(_ input: GetDetectorRequest, logger: Logger = .current) async throws -> GetDetectorResponse {
         try await self.client.execute(
             operation: "GetDetector", 
             path: "/detector/{DetectorId}", 
@@ -1622,7 +1622,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getDetector(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDetectorResponse {
         let input = GetDetectorRequest(
             detectorId: detectorId
@@ -1633,7 +1633,7 @@ public struct GuardDuty: AWSService {
     /// Returns the details of the filter specified by the filter name.
     @Sendable
     @inlinable
-    public func getFilter(_ input: GetFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFilterResponse {
+    public func getFilter(_ input: GetFilterRequest, logger: Logger = .current) async throws -> GetFilterResponse {
         try await self.client.execute(
             operation: "GetFilter", 
             path: "/detector/{DetectorId}/filter/{FilterName}", 
@@ -1653,7 +1653,7 @@ public struct GuardDuty: AWSService {
     public func getFilter(
         detectorId: String,
         filterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFilterResponse {
         let input = GetFilterRequest(
             detectorId: detectorId, 
@@ -1665,7 +1665,7 @@ public struct GuardDuty: AWSService {
     /// Describes Amazon GuardDuty findings specified by finding IDs.
     @Sendable
     @inlinable
-    public func getFindings(_ input: GetFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsResponse {
+    public func getFindings(_ input: GetFindingsRequest, logger: Logger = .current) async throws -> GetFindingsResponse {
         try await self.client.execute(
             operation: "GetFindings", 
             path: "/detector/{DetectorId}/findings/get", 
@@ -1687,7 +1687,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         findingIds: [String]? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsResponse {
         let input = GetFindingsRequest(
             detectorId: detectorId, 
@@ -1700,7 +1700,7 @@ public struct GuardDuty: AWSService {
     /// Lists GuardDuty findings statistics for the specified detector ID. You must provide either findingStatisticTypes or groupBy parameter, and not both. You can use the maxResults and orderBy parameters only when using groupBy. There might be regional differences because some flags might not be available in all the Regions where GuardDuty is currently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func getFindingsStatistics(_ input: GetFindingsStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsStatisticsResponse {
+    public func getFindingsStatistics(_ input: GetFindingsStatisticsRequest, logger: Logger = .current) async throws -> GetFindingsStatisticsResponse {
         try await self.client.execute(
             operation: "GetFindingsStatistics", 
             path: "/detector/{DetectorId}/findings/statistics", 
@@ -1726,7 +1726,7 @@ public struct GuardDuty: AWSService {
         groupBy: GroupByType? = nil,
         maxResults: Int? = nil,
         orderBy: OrderBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsStatisticsResponse {
         let input = GetFindingsStatisticsRequest(
             detectorId: detectorId, 
@@ -1741,7 +1741,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves the IPSet specified by the ipSetId.
     @Sendable
     @inlinable
-    public func getIPSet(_ input: GetIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIPSetResponse {
+    public func getIPSet(_ input: GetIPSetRequest, logger: Logger = .current) async throws -> GetIPSetResponse {
         try await self.client.execute(
             operation: "GetIPSet", 
             path: "/detector/{DetectorId}/ipset/{IpSetId}", 
@@ -1761,7 +1761,7 @@ public struct GuardDuty: AWSService {
     public func getIPSet(
         detectorId: String,
         ipSetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIPSetResponse {
         let input = GetIPSetRequest(
             detectorId: detectorId, 
@@ -1773,7 +1773,7 @@ public struct GuardDuty: AWSService {
     /// This API is currently available as a preview. This feature is available in the following Amazon Web Services Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central), Europe (Frankfurt), Europe (Ireland), Europe (London), Europe (Paris), Europe (Stockholm), and Asia Pacific (Tokyo). Retrieves the results and status of a specific GuardDuty investigation. An administrator account can retrieve any investigation within the organization. Member accounts can only retrieve investigations that belong to them.
     @Sendable
     @inlinable
-    public func getInvestigation(_ input: GetInvestigationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvestigationResponse {
+    public func getInvestigation(_ input: GetInvestigationRequest, logger: Logger = .current) async throws -> GetInvestigationResponse {
         try await self.client.execute(
             operation: "GetInvestigation", 
             path: "/detector/{DetectorId}/investigation/{InvestigationId}", 
@@ -1793,7 +1793,7 @@ public struct GuardDuty: AWSService {
     public func getInvestigation(
         detectorId: String,
         investigationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvestigationResponse {
         let input = GetInvestigationRequest(
             detectorId: detectorId, 
@@ -1805,7 +1805,7 @@ public struct GuardDuty: AWSService {
     /// Returns the count of all GuardDuty membership invitations that were sent to the current member account except the currently accepted invitation.
     @Sendable
     @inlinable
-    public func getInvitationsCount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvitationsCountResponse {
+    public func getInvitationsCount(logger: Logger = .current) async throws -> GetInvitationsCountResponse {
         try await self.client.execute(
             operation: "GetInvitationsCount", 
             path: "/invitation/count", 
@@ -1818,7 +1818,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves the Malware Protection plan details associated with a Malware Protection plan ID.
     @Sendable
     @inlinable
-    public func getMalwareProtectionPlan(_ input: GetMalwareProtectionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMalwareProtectionPlanResponse {
+    public func getMalwareProtectionPlan(_ input: GetMalwareProtectionPlanRequest, logger: Logger = .current) async throws -> GetMalwareProtectionPlanResponse {
         try await self.client.execute(
             operation: "GetMalwareProtectionPlan", 
             path: "/malware-protection-plan/{MalwareProtectionPlanId}", 
@@ -1836,7 +1836,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getMalwareProtectionPlan(
         malwareProtectionPlanId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMalwareProtectionPlanResponse {
         let input = GetMalwareProtectionPlanRequest(
             malwareProtectionPlanId: malwareProtectionPlanId
@@ -1847,7 +1847,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves the detailed information for a specific malware scan. Each member account can view the malware scan details for their own account. An administrator can view malware scan details for all accounts in the organization. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func getMalwareScan(_ input: GetMalwareScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMalwareScanResponse {
+    public func getMalwareScan(_ input: GetMalwareScanRequest, logger: Logger = .current) async throws -> GetMalwareScanResponse {
         try await self.client.execute(
             operation: "GetMalwareScan", 
             path: "/malware-scan/{ScanId}", 
@@ -1865,7 +1865,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getMalwareScan(
         scanId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMalwareScanResponse {
         let input = GetMalwareScanRequest(
             scanId: scanId
@@ -1876,7 +1876,7 @@ public struct GuardDuty: AWSService {
     /// Returns the details of the malware scan settings. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func getMalwareScanSettings(_ input: GetMalwareScanSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMalwareScanSettingsResponse {
+    public func getMalwareScanSettings(_ input: GetMalwareScanSettingsRequest, logger: Logger = .current) async throws -> GetMalwareScanSettingsResponse {
         try await self.client.execute(
             operation: "GetMalwareScanSettings", 
             path: "/detector/{DetectorId}/malware-scan-settings", 
@@ -1894,7 +1894,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getMalwareScanSettings(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMalwareScanSettingsResponse {
         let input = GetMalwareScanSettingsRequest(
             detectorId: detectorId
@@ -1906,7 +1906,7 @@ public struct GuardDuty: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use GetAdministratorAccount instead")
     @Sendable
     @inlinable
-    public func getMasterAccount(_ input: GetMasterAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMasterAccountResponse {
+    public func getMasterAccount(_ input: GetMasterAccountRequest, logger: Logger = .current) async throws -> GetMasterAccountResponse {
         try await self.client.execute(
             operation: "GetMasterAccount", 
             path: "/detector/{DetectorId}/master", 
@@ -1925,7 +1925,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func getMasterAccount(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMasterAccountResponse {
         let input = GetMasterAccountRequest(
             detectorId: detectorId
@@ -1936,7 +1936,7 @@ public struct GuardDuty: AWSService {
     /// Describes which data sources are enabled for the member account's detector. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func getMemberDetectors(_ input: GetMemberDetectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMemberDetectorsResponse {
+    public func getMemberDetectors(_ input: GetMemberDetectorsRequest, logger: Logger = .current) async throws -> GetMemberDetectorsResponse {
         try await self.client.execute(
             operation: "GetMemberDetectors", 
             path: "/detector/{DetectorId}/member/detector/get", 
@@ -1956,7 +1956,7 @@ public struct GuardDuty: AWSService {
     public func getMemberDetectors(
         accountIds: [String]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMemberDetectorsResponse {
         let input = GetMemberDetectorsRequest(
             accountIds: accountIds, 
@@ -1968,7 +1968,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves GuardDuty member accounts (of the current GuardDuty administrator account) specified by the account IDs.
     @Sendable
     @inlinable
-    public func getMembers(_ input: GetMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMembersResponse {
+    public func getMembers(_ input: GetMembersRequest, logger: Logger = .current) async throws -> GetMembersResponse {
         try await self.client.execute(
             operation: "GetMembers", 
             path: "/detector/{DetectorId}/member/get", 
@@ -1988,7 +1988,7 @@ public struct GuardDuty: AWSService {
     public func getMembers(
         accountIds: [String]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMembersResponse {
         let input = GetMembersRequest(
             accountIds: accountIds, 
@@ -2000,7 +2000,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves how many active member accounts have each feature enabled within GuardDuty. Only a delegated GuardDuty administrator of an organization can run this API. When you create a new organization, it might take up to 24 hours to generate the statistics for the entire organization.
     @Sendable
     @inlinable
-    public func getOrganizationStatistics(logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationStatisticsResponse {
+    public func getOrganizationStatistics(logger: Logger = .current) async throws -> GetOrganizationStatisticsResponse {
         try await self.client.execute(
             operation: "GetOrganizationStatistics", 
             path: "/organization/statistics", 
@@ -2013,7 +2013,7 @@ public struct GuardDuty: AWSService {
     /// Provides the number of days left for each data source used in the free trial period.
     @Sendable
     @inlinable
-    public func getRemainingFreeTrialDays(_ input: GetRemainingFreeTrialDaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRemainingFreeTrialDaysResponse {
+    public func getRemainingFreeTrialDays(_ input: GetRemainingFreeTrialDaysRequest, logger: Logger = .current) async throws -> GetRemainingFreeTrialDaysResponse {
         try await self.client.execute(
             operation: "GetRemainingFreeTrialDays", 
             path: "/detector/{DetectorId}/freeTrial/daysRemaining", 
@@ -2033,7 +2033,7 @@ public struct GuardDuty: AWSService {
     public func getRemainingFreeTrialDays(
         accountIds: [String],
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRemainingFreeTrialDaysResponse {
         let input = GetRemainingFreeTrialDaysRequest(
             accountIds: accountIds, 
@@ -2045,7 +2045,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves the threat entity set associated with the specified threatEntitySetId.
     @Sendable
     @inlinable
-    public func getThreatEntitySet(_ input: GetThreatEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThreatEntitySetResponse {
+    public func getThreatEntitySet(_ input: GetThreatEntitySetRequest, logger: Logger = .current) async throws -> GetThreatEntitySetResponse {
         try await self.client.execute(
             operation: "GetThreatEntitySet", 
             path: "/detector/{DetectorId}/threatentityset/{ThreatEntitySetId}", 
@@ -2065,7 +2065,7 @@ public struct GuardDuty: AWSService {
     public func getThreatEntitySet(
         detectorId: String,
         threatEntitySetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThreatEntitySetResponse {
         let input = GetThreatEntitySetRequest(
             detectorId: detectorId, 
@@ -2077,7 +2077,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves the ThreatIntelSet that is specified by the ThreatIntelSet ID.
     @Sendable
     @inlinable
-    public func getThreatIntelSet(_ input: GetThreatIntelSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThreatIntelSetResponse {
+    public func getThreatIntelSet(_ input: GetThreatIntelSetRequest, logger: Logger = .current) async throws -> GetThreatIntelSetResponse {
         try await self.client.execute(
             operation: "GetThreatIntelSet", 
             path: "/detector/{DetectorId}/threatintelset/{ThreatIntelSetId}", 
@@ -2097,7 +2097,7 @@ public struct GuardDuty: AWSService {
     public func getThreatIntelSet(
         detectorId: String,
         threatIntelSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThreatIntelSetResponse {
         let input = GetThreatIntelSetRequest(
             detectorId: detectorId, 
@@ -2109,7 +2109,7 @@ public struct GuardDuty: AWSService {
     /// Retrieves the trusted entity set associated with the specified trustedEntitySetId.
     @Sendable
     @inlinable
-    public func getTrustedEntitySet(_ input: GetTrustedEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustedEntitySetResponse {
+    public func getTrustedEntitySet(_ input: GetTrustedEntitySetRequest, logger: Logger = .current) async throws -> GetTrustedEntitySetResponse {
         try await self.client.execute(
             operation: "GetTrustedEntitySet", 
             path: "/detector/{DetectorId}/trustedentityset/{TrustedEntitySetId}", 
@@ -2129,7 +2129,7 @@ public struct GuardDuty: AWSService {
     public func getTrustedEntitySet(
         detectorId: String,
         trustedEntitySetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrustedEntitySetResponse {
         let input = GetTrustedEntitySetRequest(
             detectorId: detectorId, 
@@ -2141,7 +2141,7 @@ public struct GuardDuty: AWSService {
     /// Lists Amazon GuardDuty usage statistics over the last 30 days for the specified detector ID. For newly enabled detectors or data sources, the cost returned will include only the usage so far under 30 days. This may differ from the cost metrics in the console, which project usage over 30 days to provide a monthly cost estimate. For more information, see Understanding How Usage Costs are Calculated.
     @Sendable
     @inlinable
-    public func getUsageStatistics(_ input: GetUsageStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageStatisticsResponse {
+    public func getUsageStatistics(_ input: GetUsageStatisticsRequest, logger: Logger = .current) async throws -> GetUsageStatisticsResponse {
         try await self.client.execute(
             operation: "GetUsageStatistics", 
             path: "/detector/{DetectorId}/usage/statistics", 
@@ -2169,7 +2169,7 @@ public struct GuardDuty: AWSService {
         unit: String? = nil,
         usageCriteria: UsageCriteria? = nil,
         usageStatisticType: UsageStatisticType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsageStatisticsResponse {
         let input = GetUsageStatisticsRequest(
             detectorId: detectorId, 
@@ -2185,7 +2185,7 @@ public struct GuardDuty: AWSService {
     /// Invites Amazon Web Services accounts to become members of an organization administered by the Amazon Web Services account that invokes this API. If you are using Amazon Web Services Organizations to manage your GuardDuty environment, this step is not needed. For more information, see Managing accounts with organizations. To invite Amazon Web Services accounts, the first step is to ensure that GuardDuty has been enabled in the potential member accounts. You can now invoke this API to add accounts by invitation. The invited accounts can either accept or decline the invitation from their GuardDuty accounts. Each invited Amazon Web Services account can choose to accept the invitation from only one Amazon Web Services account. For more information, see Managing GuardDuty accounts by invitation. After the invite has been accepted and you choose to disassociate a member account (by using DisassociateMembers) from your account, the details of the member account obtained by invoking CreateMembers, including the associated email addresses, will be retained. This is done so that you can invoke InviteMembers without the need to invoke CreateMembers again. To remove the details associated with a member account, you must also invoke DeleteMembers.  If you disassociate a member account that was added by invitation, the member account details obtained from this API, including the associated email addresses, will be retained. This is done so that the delegated administrator can invoke the InviteMembers API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the DeleteMembers API.  When the member accounts added through Organizations are later disassociated, you (administrator) can't invite them by calling the InviteMembers API. You can create an association with these member accounts again only by calling the CreateMembers API.
     @Sendable
     @inlinable
-    public func inviteMembers(_ input: InviteMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InviteMembersResponse {
+    public func inviteMembers(_ input: InviteMembersRequest, logger: Logger = .current) async throws -> InviteMembersResponse {
         try await self.client.execute(
             operation: "InviteMembers", 
             path: "/detector/{DetectorId}/member/invite", 
@@ -2209,7 +2209,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         disableEmailNotification: Bool? = nil,
         message: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InviteMembersResponse {
         let input = InviteMembersRequest(
             accountIds: accountIds, 
@@ -2223,7 +2223,7 @@ public struct GuardDuty: AWSService {
     /// Lists coverage details for your GuardDuty account. If you're a GuardDuty administrator, you can retrieve all resources associated with the active member accounts in your organization. Make sure the accounts have Runtime Monitoring enabled and GuardDuty agent running on their resources.
     @Sendable
     @inlinable
-    public func listCoverage(_ input: ListCoverageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoverageResponse {
+    public func listCoverage(_ input: ListCoverageRequest, logger: Logger = .current) async throws -> ListCoverageResponse {
         try await self.client.execute(
             operation: "ListCoverage", 
             path: "/detector/{DetectorId}/coverage", 
@@ -2249,7 +2249,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: CoverageSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoverageResponse {
         let input = ListCoverageRequest(
             detectorId: detectorId, 
@@ -2264,7 +2264,7 @@ public struct GuardDuty: AWSService {
     /// Returns all custom detection rule associations for your account. You can filter by rule ID and mode.
     @Sendable
     @inlinable
-    public func listCustomDetectionRuleAssociations(_ input: ListCustomDetectionRuleAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomDetectionRuleAssociationsResponse {
+    public func listCustomDetectionRuleAssociations(_ input: ListCustomDetectionRuleAssociationsRequest, logger: Logger = .current) async throws -> ListCustomDetectionRuleAssociationsResponse {
         try await self.client.execute(
             operation: "ListCustomDetectionRuleAssociations", 
             path: "/custom-detection-rule/association", 
@@ -2288,7 +2288,7 @@ public struct GuardDuty: AWSService {
         mode: AssociationMode? = nil,
         nextToken: String? = nil,
         ruleId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomDetectionRuleAssociationsResponse {
         let input = ListCustomDetectionRuleAssociationsRequest(
             maxResults: maxResults, 
@@ -2302,7 +2302,7 @@ public struct GuardDuty: AWSService {
     /// Returns all organization-level configurations for custom detection rules. You can filter the results by status.
     @Sendable
     @inlinable
-    public func listCustomDetectionRuleOrgConfigurations(_ input: ListCustomDetectionRuleOrgConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomDetectionRuleOrgConfigurationsResponse {
+    public func listCustomDetectionRuleOrgConfigurations(_ input: ListCustomDetectionRuleOrgConfigurationsRequest, logger: Logger = .current) async throws -> ListCustomDetectionRuleOrgConfigurationsResponse {
         try await self.client.execute(
             operation: "ListCustomDetectionRuleOrgConfigurations", 
             path: "/custom-detection-rule/org-configuration", 
@@ -2324,7 +2324,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: DetectionRuleConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomDetectionRuleOrgConfigurationsResponse {
         let input = ListCustomDetectionRuleOrgConfigurationsRequest(
             maxResults: maxResults, 
@@ -2337,7 +2337,7 @@ public struct GuardDuty: AWSService {
     /// Returns all available custom detection rules in GuardDuty. You can filter the results by data source, severity, tactic, technique, and service.
     @Sendable
     @inlinable
-    public func listCustomDetectionRules(_ input: ListCustomDetectionRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomDetectionRulesResponse {
+    public func listCustomDetectionRules(_ input: ListCustomDetectionRulesRequest, logger: Logger = .current) async throws -> ListCustomDetectionRulesResponse {
         try await self.client.execute(
             operation: "ListCustomDetectionRules", 
             path: "/custom-detection-rule/rule", 
@@ -2359,7 +2359,7 @@ public struct GuardDuty: AWSService {
         filters: [DetectionRuleFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomDetectionRulesResponse {
         let input = ListCustomDetectionRulesRequest(
             filters: filters, 
@@ -2372,7 +2372,7 @@ public struct GuardDuty: AWSService {
     /// Lists detectorIds of all the existing Amazon GuardDuty detector resources.
     @Sendable
     @inlinable
-    public func listDetectors(_ input: ListDetectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDetectorsResponse {
+    public func listDetectors(_ input: ListDetectorsRequest, logger: Logger = .current) async throws -> ListDetectorsResponse {
         try await self.client.execute(
             operation: "ListDetectors", 
             path: "/detector", 
@@ -2392,7 +2392,7 @@ public struct GuardDuty: AWSService {
     public func listDetectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDetectorsResponse {
         let input = ListDetectorsRequest(
             maxResults: maxResults, 
@@ -2404,7 +2404,7 @@ public struct GuardDuty: AWSService {
     /// Returns a paginated list of the current filters.
     @Sendable
     @inlinable
-    public func listFilters(_ input: ListFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFiltersResponse {
+    public func listFilters(_ input: ListFiltersRequest, logger: Logger = .current) async throws -> ListFiltersResponse {
         try await self.client.execute(
             operation: "ListFilters", 
             path: "/detector/{DetectorId}/filter", 
@@ -2426,7 +2426,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFiltersResponse {
         let input = ListFiltersRequest(
             detectorId: detectorId, 
@@ -2439,7 +2439,7 @@ public struct GuardDuty: AWSService {
     /// Lists GuardDuty findings for the specified detector ID. There might be regional differences because some flags might not be available in all the Regions where GuardDuty is currently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func listFindings(_ input: ListFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsResponse {
+    public func listFindings(_ input: ListFindingsRequest, logger: Logger = .current) async throws -> ListFindingsResponse {
         try await self.client.execute(
             operation: "ListFindings", 
             path: "/detector/{DetectorId}/findings", 
@@ -2465,7 +2465,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsResponse {
         let input = ListFindingsRequest(
             detectorId: detectorId, 
@@ -2480,7 +2480,7 @@ public struct GuardDuty: AWSService {
     /// Lists the IPSets of the GuardDuty service specified by the detector ID. If you use this operation from a member account, the IPSets returned are the IPSets from the associated administrator account.
     @Sendable
     @inlinable
-    public func listIPSets(_ input: ListIPSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIPSetsResponse {
+    public func listIPSets(_ input: ListIPSetsRequest, logger: Logger = .current) async throws -> ListIPSetsResponse {
         try await self.client.execute(
             operation: "ListIPSets", 
             path: "/detector/{DetectorId}/ipset", 
@@ -2502,7 +2502,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIPSetsResponse {
         let input = ListIPSetsRequest(
             detectorId: detectorId, 
@@ -2515,7 +2515,7 @@ public struct GuardDuty: AWSService {
     /// This API is currently available as a preview. This feature is available in the following Amazon Web Services Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central), Europe (Frankfurt), Europe (Ireland), Europe (London), Europe (Paris), Europe (Stockholm), and Asia Pacific (Tokyo). Returns a list of investigations associated with the specified GuardDuty detector. An administrator account sees all investigations across the organization. Member accounts see only the investigations that belong to them.
     @Sendable
     @inlinable
-    public func listInvestigations(_ input: ListInvestigationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvestigationsResponse {
+    public func listInvestigations(_ input: ListInvestigationsRequest, logger: Logger = .current) async throws -> ListInvestigationsResponse {
         try await self.client.execute(
             operation: "ListInvestigations", 
             path: "/detector/{DetectorId}/investigation/list", 
@@ -2539,7 +2539,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: InvestigationSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvestigationsResponse {
         let input = ListInvestigationsRequest(
             detectorId: detectorId, 
@@ -2553,7 +2553,7 @@ public struct GuardDuty: AWSService {
     /// Lists all GuardDuty membership invitations that were sent to the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvitationsResponse {
+    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = .current) async throws -> ListInvitationsResponse {
         try await self.client.execute(
             operation: "ListInvitations", 
             path: "/invitation", 
@@ -2573,7 +2573,7 @@ public struct GuardDuty: AWSService {
     public func listInvitations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvitationsResponse {
         let input = ListInvitationsRequest(
             maxResults: maxResults, 
@@ -2585,7 +2585,7 @@ public struct GuardDuty: AWSService {
     /// Lists the Malware Protection plan IDs associated with the protected resources in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listMalwareProtectionPlans(_ input: ListMalwareProtectionPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMalwareProtectionPlansResponse {
+    public func listMalwareProtectionPlans(_ input: ListMalwareProtectionPlansRequest, logger: Logger = .current) async throws -> ListMalwareProtectionPlansResponse {
         try await self.client.execute(
             operation: "ListMalwareProtectionPlans", 
             path: "/malware-protection-plan", 
@@ -2603,7 +2603,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func listMalwareProtectionPlans(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMalwareProtectionPlansResponse {
         let input = ListMalwareProtectionPlansRequest(
             nextToken: nextToken
@@ -2614,7 +2614,7 @@ public struct GuardDuty: AWSService {
     /// Returns a list of malware scans. Each member account can view the malware scans for their own accounts. An administrator can view the malware scans for all of its members' accounts.
     @Sendable
     @inlinable
-    public func listMalwareScans(_ input: ListMalwareScansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMalwareScansResponse {
+    public func listMalwareScans(_ input: ListMalwareScansRequest, logger: Logger = .current) async throws -> ListMalwareScansResponse {
         try await self.client.execute(
             operation: "ListMalwareScans", 
             path: "/malware-scan", 
@@ -2638,7 +2638,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMalwareScansResponse {
         let input = ListMalwareScansRequest(
             filterCriteria: filterCriteria, 
@@ -2652,7 +2652,7 @@ public struct GuardDuty: AWSService {
     /// Lists details about all member accounts for the current GuardDuty administrator account.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersResponse {
+    public func listMembers(_ input: ListMembersRequest, logger: Logger = .current) async throws -> ListMembersResponse {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/detector/{DetectorId}/member", 
@@ -2676,7 +2676,7 @@ public struct GuardDuty: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         onlyAssociated: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersResponse {
         let input = ListMembersRequest(
             detectorId: detectorId, 
@@ -2690,7 +2690,7 @@ public struct GuardDuty: AWSService {
     /// Lists the accounts designated as GuardDuty delegated administrators. Only the organization's management account can run this API operation.
     @Sendable
     @inlinable
-    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationAdminAccountsResponse {
+    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = .current) async throws -> ListOrganizationAdminAccountsResponse {
         try await self.client.execute(
             operation: "ListOrganizationAdminAccounts", 
             path: "/admin", 
@@ -2710,7 +2710,7 @@ public struct GuardDuty: AWSService {
     public func listOrganizationAdminAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationAdminAccountsResponse {
         let input = ListOrganizationAdminAccountsRequest(
             maxResults: maxResults, 
@@ -2722,7 +2722,7 @@ public struct GuardDuty: AWSService {
     /// Returns a list of publishing destinations associated with the specified detectorId.
     @Sendable
     @inlinable
-    public func listPublishingDestinations(_ input: ListPublishingDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublishingDestinationsResponse {
+    public func listPublishingDestinations(_ input: ListPublishingDestinationsRequest, logger: Logger = .current) async throws -> ListPublishingDestinationsResponse {
         try await self.client.execute(
             operation: "ListPublishingDestinations", 
             path: "/detector/{DetectorId}/publishingDestination", 
@@ -2744,7 +2744,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPublishingDestinationsResponse {
         let input = ListPublishingDestinationsRequest(
             detectorId: detectorId, 
@@ -2757,7 +2757,7 @@ public struct GuardDuty: AWSService {
     /// Lists tags for a resource. Tagging is currently supported for detectors, finding filters, IP sets, threat intel sets, and publishing destination, with a limit of 50 tags per resource. When invoked, this operation returns all assigned tags for a given resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -2775,7 +2775,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2786,7 +2786,7 @@ public struct GuardDuty: AWSService {
     /// Lists the threat entity sets associated with the specified GuardDuty detector ID. If you use this operation from a member account, the threat entity sets that are returned as a response, belong to the administrator account.
     @Sendable
     @inlinable
-    public func listThreatEntitySets(_ input: ListThreatEntitySetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThreatEntitySetsResponse {
+    public func listThreatEntitySets(_ input: ListThreatEntitySetsRequest, logger: Logger = .current) async throws -> ListThreatEntitySetsResponse {
         try await self.client.execute(
             operation: "ListThreatEntitySets", 
             path: "/detector/{DetectorId}/threatentityset", 
@@ -2808,7 +2808,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThreatEntitySetsResponse {
         let input = ListThreatEntitySetsRequest(
             detectorId: detectorId, 
@@ -2821,7 +2821,7 @@ public struct GuardDuty: AWSService {
     /// Lists the ThreatIntelSets of the GuardDuty service specified by the detector ID. If you use this operation from a member account, the ThreatIntelSets associated with the administrator account are returned.
     @Sendable
     @inlinable
-    public func listThreatIntelSets(_ input: ListThreatIntelSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThreatIntelSetsResponse {
+    public func listThreatIntelSets(_ input: ListThreatIntelSetsRequest, logger: Logger = .current) async throws -> ListThreatIntelSetsResponse {
         try await self.client.execute(
             operation: "ListThreatIntelSets", 
             path: "/detector/{DetectorId}/threatintelset", 
@@ -2843,7 +2843,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThreatIntelSetsResponse {
         let input = ListThreatIntelSetsRequest(
             detectorId: detectorId, 
@@ -2856,7 +2856,7 @@ public struct GuardDuty: AWSService {
     /// Lists the trusted entity sets associated with the specified GuardDuty detector ID. If you use this operation from a member account, the trusted entity sets that are returned as a response, belong to the administrator account.
     @Sendable
     @inlinable
-    public func listTrustedEntitySets(_ input: ListTrustedEntitySetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustedEntitySetsResponse {
+    public func listTrustedEntitySets(_ input: ListTrustedEntitySetsRequest, logger: Logger = .current) async throws -> ListTrustedEntitySetsResponse {
         try await self.client.execute(
             operation: "ListTrustedEntitySets", 
             path: "/detector/{DetectorId}/trustedentityset", 
@@ -2878,7 +2878,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrustedEntitySetsResponse {
         let input = ListTrustedEntitySetsRequest(
             detectorId: detectorId, 
@@ -2891,7 +2891,7 @@ public struct GuardDuty: AWSService {
     /// Initiates a malware scan for a specific S3 object. This API allows you to perform on-demand malware scanning of individual objects in S3 buckets that have Malware Protection for S3 enabled. When you use this API, the Amazon Web Services service terms for GuardDuty Malware Protection apply. For more information, see Amazon Web Services service terms for GuardDuty Malware Protection.
     @Sendable
     @inlinable
-    public func sendObjectMalwareScan(_ input: SendObjectMalwareScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendObjectMalwareScanResponse {
+    public func sendObjectMalwareScan(_ input: SendObjectMalwareScanRequest, logger: Logger = .current) async throws -> SendObjectMalwareScanResponse {
         try await self.client.execute(
             operation: "SendObjectMalwareScan", 
             path: "/object-malware-scan/send", 
@@ -2909,7 +2909,7 @@ public struct GuardDuty: AWSService {
     @inlinable
     public func sendObjectMalwareScan(
         s3Object: S3ObjectForSendObjectMalwareScan? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendObjectMalwareScanResponse {
         let input = SendObjectMalwareScanRequest(
             s3Object: s3Object
@@ -2920,7 +2920,7 @@ public struct GuardDuty: AWSService {
     /// Initiates the malware scan. Invoking this API will automatically create the Service-linked role in the corresponding account if the resourceArn belongs to an EC2 instance. When the malware scan starts, you can use the associated scan ID to track the status of the scan. For more information, see ListMalwareScans and GetMalwareScan. When you use this API, the Amazon Web Services service terms for GuardDuty Malware Protection apply. For more information, see Amazon Web Services service terms for GuardDuty Malware Protection.
     @Sendable
     @inlinable
-    public func startMalwareScan(_ input: StartMalwareScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMalwareScanResponse {
+    public func startMalwareScan(_ input: StartMalwareScanRequest, logger: Logger = .current) async throws -> StartMalwareScanResponse {
         try await self.client.execute(
             operation: "StartMalwareScan", 
             path: "/malware-scan/start", 
@@ -2942,7 +2942,7 @@ public struct GuardDuty: AWSService {
         clientToken: String? = StartMalwareScanRequest.idempotencyToken(),
         resourceArn: String? = nil,
         scanConfiguration: StartMalwareScanConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMalwareScanResponse {
         let input = StartMalwareScanRequest(
             clientToken: clientToken, 
@@ -2955,7 +2955,7 @@ public struct GuardDuty: AWSService {
     /// Turns on GuardDuty monitoring of the specified member accounts. Use this operation to restart monitoring of accounts that you stopped monitoring with the StopMonitoringMembers operation.
     @Sendable
     @inlinable
-    public func startMonitoringMembers(_ input: StartMonitoringMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMonitoringMembersResponse {
+    public func startMonitoringMembers(_ input: StartMonitoringMembersRequest, logger: Logger = .current) async throws -> StartMonitoringMembersResponse {
         try await self.client.execute(
             operation: "StartMonitoringMembers", 
             path: "/detector/{DetectorId}/member/start", 
@@ -2975,7 +2975,7 @@ public struct GuardDuty: AWSService {
     public func startMonitoringMembers(
         accountIds: [String]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMonitoringMembersResponse {
         let input = StartMonitoringMembersRequest(
             accountIds: accountIds, 
@@ -2987,7 +2987,7 @@ public struct GuardDuty: AWSService {
     /// Stops GuardDuty monitoring for the specified member accounts. Use the StartMonitoringMembers operation to restart monitoring for those accounts. With autoEnableOrganizationMembers configuration for your organization set to ALL, you'll receive an error if you attempt to stop monitoring the member accounts in your organization.
     @Sendable
     @inlinable
-    public func stopMonitoringMembers(_ input: StopMonitoringMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopMonitoringMembersResponse {
+    public func stopMonitoringMembers(_ input: StopMonitoringMembersRequest, logger: Logger = .current) async throws -> StopMonitoringMembersResponse {
         try await self.client.execute(
             operation: "StopMonitoringMembers", 
             path: "/detector/{DetectorId}/member/stop", 
@@ -3007,7 +3007,7 @@ public struct GuardDuty: AWSService {
     public func stopMonitoringMembers(
         accountIds: [String]? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopMonitoringMembersResponse {
         let input = StopMonitoringMembersRequest(
             accountIds: accountIds, 
@@ -3019,7 +3019,7 @@ public struct GuardDuty: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -3039,7 +3039,7 @@ public struct GuardDuty: AWSService {
     public func tagResource(
         resourceArn: String? = nil,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3051,7 +3051,7 @@ public struct GuardDuty: AWSService {
     /// Unarchives GuardDuty findings specified by the findingIds.
     @Sendable
     @inlinable
-    public func unarchiveFindings(_ input: UnarchiveFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnarchiveFindingsResponse {
+    public func unarchiveFindings(_ input: UnarchiveFindingsRequest, logger: Logger = .current) async throws -> UnarchiveFindingsResponse {
         try await self.client.execute(
             operation: "UnarchiveFindings", 
             path: "/detector/{DetectorId}/findings/unarchive", 
@@ -3071,7 +3071,7 @@ public struct GuardDuty: AWSService {
     public func unarchiveFindings(
         detectorId: String,
         findingIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnarchiveFindingsResponse {
         let input = UnarchiveFindingsRequest(
             detectorId: detectorId, 
@@ -3083,7 +3083,7 @@ public struct GuardDuty: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -3103,7 +3103,7 @@ public struct GuardDuty: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3115,7 +3115,7 @@ public struct GuardDuty: AWSService {
     /// Updates the mode of an existing custom detection rule association.
     @Sendable
     @inlinable
-    public func updateCustomDetectionRuleAssociation(_ input: UpdateCustomDetectionRuleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomDetectionRuleAssociationResponse {
+    public func updateCustomDetectionRuleAssociation(_ input: UpdateCustomDetectionRuleAssociationRequest, logger: Logger = .current) async throws -> UpdateCustomDetectionRuleAssociationResponse {
         try await self.client.execute(
             operation: "UpdateCustomDetectionRuleAssociation", 
             path: "/custom-detection-rule/rule/{RuleId}/association/{AssociationId}", 
@@ -3137,7 +3137,7 @@ public struct GuardDuty: AWSService {
         associationId: String,
         mode: AssociationMode? = nil,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomDetectionRuleAssociationResponse {
         let input = UpdateCustomDetectionRuleAssociationRequest(
             associationId: associationId, 
@@ -3150,7 +3150,7 @@ public struct GuardDuty: AWSService {
     /// Updates the organization-level configuration for a custom detection rule, including the mode and include/exclude account lists.
     @Sendable
     @inlinable
-    public func updateCustomDetectionRuleOrgConfiguration(_ input: UpdateCustomDetectionRuleOrgConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomDetectionRuleOrgConfigurationResponse {
+    public func updateCustomDetectionRuleOrgConfiguration(_ input: UpdateCustomDetectionRuleOrgConfigurationRequest, logger: Logger = .current) async throws -> UpdateCustomDetectionRuleOrgConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateCustomDetectionRuleOrgConfiguration", 
             path: "/custom-detection-rule/org-configuration/{RuleId}", 
@@ -3174,7 +3174,7 @@ public struct GuardDuty: AWSService {
         includeAccountIds: [String]? = nil,
         mode: AssociationMode? = nil,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomDetectionRuleOrgConfigurationResponse {
         let input = UpdateCustomDetectionRuleOrgConfigurationRequest(
             excludeAccountIds: excludeAccountIds, 
@@ -3188,7 +3188,7 @@ public struct GuardDuty: AWSService {
     /// Updates the GuardDuty detector specified by the detector ID. Specifying both EKS Runtime Monitoring (EKS_RUNTIME_MONITORING) and Runtime Monitoring (RUNTIME_MONITORING) will cause an error. You can add only one of these two features because Runtime Monitoring already includes the threat detection for Amazon EKS resources. For more information, see Runtime Monitoring. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func updateDetector(_ input: UpdateDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDetectorResponse {
+    public func updateDetector(_ input: UpdateDetectorRequest, logger: Logger = .current) async throws -> UpdateDetectorResponse {
         try await self.client.execute(
             operation: "UpdateDetector", 
             path: "/detector/{DetectorId}", 
@@ -3212,7 +3212,7 @@ public struct GuardDuty: AWSService {
         enable: Bool? = nil,
         features: [DetectorFeatureConfiguration]? = nil,
         findingPublishingFrequency: FindingPublishingFrequency? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDetectorResponse {
         let input = UpdateDetectorRequest(
             detectorId: detectorId, 
@@ -3226,7 +3226,7 @@ public struct GuardDuty: AWSService {
     /// Updates the filter specified by the filter name.
     @Sendable
     @inlinable
-    public func updateFilter(_ input: UpdateFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFilterResponse {
+    public func updateFilter(_ input: UpdateFilterRequest, logger: Logger = .current) async throws -> UpdateFilterResponse {
         try await self.client.execute(
             operation: "UpdateFilter", 
             path: "/detector/{DetectorId}/filter/{FilterName}", 
@@ -3254,7 +3254,7 @@ public struct GuardDuty: AWSService {
         filterName: String,
         findingCriteria: FindingCriteria? = nil,
         rank: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFilterResponse {
         let input = UpdateFilterRequest(
             action: action, 
@@ -3270,7 +3270,7 @@ public struct GuardDuty: AWSService {
     /// Marks the specified GuardDuty findings as useful or not useful.
     @Sendable
     @inlinable
-    public func updateFindingsFeedback(_ input: UpdateFindingsFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFindingsFeedbackResponse {
+    public func updateFindingsFeedback(_ input: UpdateFindingsFeedbackRequest, logger: Logger = .current) async throws -> UpdateFindingsFeedbackResponse {
         try await self.client.execute(
             operation: "UpdateFindingsFeedback", 
             path: "/detector/{DetectorId}/findings/feedback", 
@@ -3294,7 +3294,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         feedback: Feedback? = nil,
         findingIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFindingsFeedbackResponse {
         let input = UpdateFindingsFeedbackRequest(
             comments: comments, 
@@ -3308,7 +3308,7 @@ public struct GuardDuty: AWSService {
     /// Updates the IPSet specified by the IPSet ID.
     @Sendable
     @inlinable
-    public func updateIPSet(_ input: UpdateIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIPSetResponse {
+    public func updateIPSet(_ input: UpdateIPSetRequest, logger: Logger = .current) async throws -> UpdateIPSetResponse {
         try await self.client.execute(
             operation: "UpdateIPSet", 
             path: "/detector/{DetectorId}/ipset/{IpSetId}", 
@@ -3336,7 +3336,7 @@ public struct GuardDuty: AWSService {
         ipSetId: String? = nil,
         location: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIPSetResponse {
         let input = UpdateIPSetRequest(
             activate: activate, 
@@ -3352,7 +3352,7 @@ public struct GuardDuty: AWSService {
     /// Updates an existing Malware Protection plan resource.
     @Sendable
     @inlinable
-    public func updateMalwareProtectionPlan(_ input: UpdateMalwareProtectionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateMalwareProtectionPlan(_ input: UpdateMalwareProtectionPlanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateMalwareProtectionPlan", 
             path: "/malware-protection-plan/{MalwareProtectionPlanId}", 
@@ -3376,7 +3376,7 @@ public struct GuardDuty: AWSService {
         malwareProtectionPlanId: String,
         protectedResource: UpdateProtectedResource? = nil,
         role: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateMalwareProtectionPlanRequest(
             actions: actions, 
@@ -3390,7 +3390,7 @@ public struct GuardDuty: AWSService {
     /// Updates the malware scan settings. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func updateMalwareScanSettings(_ input: UpdateMalwareScanSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMalwareScanSettingsResponse {
+    public func updateMalwareScanSettings(_ input: UpdateMalwareScanSettingsRequest, logger: Logger = .current) async throws -> UpdateMalwareScanSettingsResponse {
         try await self.client.execute(
             operation: "UpdateMalwareScanSettings", 
             path: "/detector/{DetectorId}/malware-scan-settings", 
@@ -3412,7 +3412,7 @@ public struct GuardDuty: AWSService {
         detectorId: String,
         ebsSnapshotPreservation: EbsSnapshotPreservation? = nil,
         scanResourceCriteria: ScanResourceCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMalwareScanSettingsResponse {
         let input = UpdateMalwareScanSettingsRequest(
             detectorId: detectorId, 
@@ -3425,7 +3425,7 @@ public struct GuardDuty: AWSService {
     /// Contains information on member accounts to be updated. Specifying both EKS Runtime Monitoring (EKS_RUNTIME_MONITORING) and Runtime Monitoring (RUNTIME_MONITORING) will cause an error. You can add only one of these two features because Runtime Monitoring already includes the threat detection for Amazon EKS resources. For more information, see Runtime Monitoring. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func updateMemberDetectors(_ input: UpdateMemberDetectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMemberDetectorsResponse {
+    public func updateMemberDetectors(_ input: UpdateMemberDetectorsRequest, logger: Logger = .current) async throws -> UpdateMemberDetectorsResponse {
         try await self.client.execute(
             operation: "UpdateMemberDetectors", 
             path: "/detector/{DetectorId}/member/detector/update", 
@@ -3447,7 +3447,7 @@ public struct GuardDuty: AWSService {
         accountIds: [String]? = nil,
         detectorId: String,
         features: [MemberFeaturesConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMemberDetectorsResponse {
         let input = UpdateMemberDetectorsRequest(
             accountIds: accountIds, 
@@ -3460,7 +3460,7 @@ public struct GuardDuty: AWSService {
     /// Configures the delegated administrator account with the provided values. You must provide a value for either autoEnableOrganizationMembers or autoEnable, but not both.  Specifying both EKS Runtime Monitoring (EKS_RUNTIME_MONITORING) and Runtime Monitoring (RUNTIME_MONITORING) will cause an error. You can add only one of these two features because Runtime Monitoring already includes the threat detection for Amazon EKS resources. For more information, see Runtime Monitoring. There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see Regions and endpoints.
     @Sendable
     @inlinable
-    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOrganizationConfigurationResponse {
+    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = .current) async throws -> UpdateOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateOrganizationConfiguration", 
             path: "/detector/{DetectorId}/admin", 
@@ -3482,7 +3482,7 @@ public struct GuardDuty: AWSService {
         autoEnableOrganizationMembers: AutoEnableMembers? = nil,
         detectorId: String,
         features: [OrganizationFeatureConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOrganizationConfigurationResponse {
         let input = UpdateOrganizationConfigurationRequest(
             autoEnableOrganizationMembers: autoEnableOrganizationMembers, 
@@ -3495,7 +3495,7 @@ public struct GuardDuty: AWSService {
     /// Updates information about the publishing destination specified by the destinationId.
     @Sendable
     @inlinable
-    public func updatePublishingDestination(_ input: UpdatePublishingDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePublishingDestinationResponse {
+    public func updatePublishingDestination(_ input: UpdatePublishingDestinationRequest, logger: Logger = .current) async throws -> UpdatePublishingDestinationResponse {
         try await self.client.execute(
             operation: "UpdatePublishingDestination", 
             path: "/detector/{DetectorId}/publishingDestination/{DestinationId}", 
@@ -3517,7 +3517,7 @@ public struct GuardDuty: AWSService {
         destinationId: String,
         destinationProperties: DestinationProperties? = nil,
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePublishingDestinationResponse {
         let input = UpdatePublishingDestinationRequest(
             destinationId: destinationId, 
@@ -3530,7 +3530,7 @@ public struct GuardDuty: AWSService {
     /// Updates the threat entity set associated with the specified threatEntitySetId.
     @Sendable
     @inlinable
-    public func updateThreatEntitySet(_ input: UpdateThreatEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThreatEntitySetResponse {
+    public func updateThreatEntitySet(_ input: UpdateThreatEntitySetRequest, logger: Logger = .current) async throws -> UpdateThreatEntitySetResponse {
         try await self.client.execute(
             operation: "UpdateThreatEntitySet", 
             path: "/detector/{DetectorId}/threatentityset/{ThreatEntitySetId}", 
@@ -3558,7 +3558,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         threatEntitySetId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThreatEntitySetResponse {
         let input = UpdateThreatEntitySetRequest(
             activate: activate, 
@@ -3574,7 +3574,7 @@ public struct GuardDuty: AWSService {
     /// Updates the ThreatIntelSet specified by the ThreatIntelSet ID.
     @Sendable
     @inlinable
-    public func updateThreatIntelSet(_ input: UpdateThreatIntelSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThreatIntelSetResponse {
+    public func updateThreatIntelSet(_ input: UpdateThreatIntelSetRequest, logger: Logger = .current) async throws -> UpdateThreatIntelSetResponse {
         try await self.client.execute(
             operation: "UpdateThreatIntelSet", 
             path: "/detector/{DetectorId}/threatintelset/{ThreatIntelSetId}", 
@@ -3602,7 +3602,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         threatIntelSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThreatIntelSetResponse {
         let input = UpdateThreatIntelSetRequest(
             activate: activate, 
@@ -3618,7 +3618,7 @@ public struct GuardDuty: AWSService {
     /// Updates the trusted entity set associated with the specified trustedEntitySetId.
     @Sendable
     @inlinable
-    public func updateTrustedEntitySet(_ input: UpdateTrustedEntitySetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrustedEntitySetResponse {
+    public func updateTrustedEntitySet(_ input: UpdateTrustedEntitySetRequest, logger: Logger = .current) async throws -> UpdateTrustedEntitySetResponse {
         try await self.client.execute(
             operation: "UpdateTrustedEntitySet", 
             path: "/detector/{DetectorId}/trustedentityset/{TrustedEntitySetId}", 
@@ -3646,7 +3646,7 @@ public struct GuardDuty: AWSService {
         location: String? = nil,
         name: String? = nil,
         trustedEntitySetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrustedEntitySetResponse {
         let input = UpdateTrustedEntitySetRequest(
             activate: activate, 
@@ -3681,7 +3681,7 @@ extension GuardDuty {
     @inlinable
     public func describeMalwareScansPaginator(
         _ input: DescribeMalwareScansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMalwareScansRequest, DescribeMalwareScansResponse> {
         return .init(
             input: input,
@@ -3705,7 +3705,7 @@ extension GuardDuty {
         filterCriteria: FilterCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMalwareScansRequest, DescribeMalwareScansResponse> {
         let input = DescribeMalwareScansRequest(
             detectorId: detectorId, 
@@ -3724,7 +3724,7 @@ extension GuardDuty {
     @inlinable
     public func describeOrganizationConfigurationPaginator(
         _ input: DescribeOrganizationConfigurationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConfigurationRequest, DescribeOrganizationConfigurationResponse> {
         return .init(
             input: input,
@@ -3744,7 +3744,7 @@ extension GuardDuty {
     public func describeOrganizationConfigurationPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationConfigurationRequest, DescribeOrganizationConfigurationResponse> {
         let input = DescribeOrganizationConfigurationRequest(
             detectorId: detectorId, 
@@ -3761,7 +3761,7 @@ extension GuardDuty {
     @inlinable
     public func getUsageStatisticsPaginator(
         _ input: GetUsageStatisticsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUsageStatisticsRequest, GetUsageStatisticsResponse> {
         return .init(
             input: input,
@@ -3787,7 +3787,7 @@ extension GuardDuty {
         unit: String? = nil,
         usageCriteria: UsageCriteria? = nil,
         usageStatisticType: UsageStatisticType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUsageStatisticsRequest, GetUsageStatisticsResponse> {
         let input = GetUsageStatisticsRequest(
             detectorId: detectorId, 
@@ -3807,7 +3807,7 @@ extension GuardDuty {
     @inlinable
     public func listCoveragePaginator(
         _ input: ListCoverageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoverageRequest, ListCoverageResponse> {
         return .init(
             input: input,
@@ -3831,7 +3831,7 @@ extension GuardDuty {
         filterCriteria: CoverageFilterCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: CoverageSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoverageRequest, ListCoverageResponse> {
         let input = ListCoverageRequest(
             detectorId: detectorId, 
@@ -3850,7 +3850,7 @@ extension GuardDuty {
     @inlinable
     public func listCustomDetectionRuleAssociationsPaginator(
         _ input: ListCustomDetectionRuleAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomDetectionRuleAssociationsRequest, ListCustomDetectionRuleAssociationsResponse> {
         return .init(
             input: input,
@@ -3872,7 +3872,7 @@ extension GuardDuty {
         maxResults: Int? = nil,
         mode: AssociationMode? = nil,
         ruleId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomDetectionRuleAssociationsRequest, ListCustomDetectionRuleAssociationsResponse> {
         let input = ListCustomDetectionRuleAssociationsRequest(
             maxResults: maxResults, 
@@ -3890,7 +3890,7 @@ extension GuardDuty {
     @inlinable
     public func listCustomDetectionRuleOrgConfigurationsPaginator(
         _ input: ListCustomDetectionRuleOrgConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomDetectionRuleOrgConfigurationsRequest, ListCustomDetectionRuleOrgConfigurationsResponse> {
         return .init(
             input: input,
@@ -3910,7 +3910,7 @@ extension GuardDuty {
     public func listCustomDetectionRuleOrgConfigurationsPaginator(
         maxResults: Int? = nil,
         status: DetectionRuleConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomDetectionRuleOrgConfigurationsRequest, ListCustomDetectionRuleOrgConfigurationsResponse> {
         let input = ListCustomDetectionRuleOrgConfigurationsRequest(
             maxResults: maxResults, 
@@ -3927,7 +3927,7 @@ extension GuardDuty {
     @inlinable
     public func listCustomDetectionRulesPaginator(
         _ input: ListCustomDetectionRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomDetectionRulesRequest, ListCustomDetectionRulesResponse> {
         return .init(
             input: input,
@@ -3947,7 +3947,7 @@ extension GuardDuty {
     public func listCustomDetectionRulesPaginator(
         filters: [DetectionRuleFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomDetectionRulesRequest, ListCustomDetectionRulesResponse> {
         let input = ListCustomDetectionRulesRequest(
             filters: filters, 
@@ -3964,7 +3964,7 @@ extension GuardDuty {
     @inlinable
     public func listDetectorsPaginator(
         _ input: ListDetectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDetectorsRequest, ListDetectorsResponse> {
         return .init(
             input: input,
@@ -3982,7 +3982,7 @@ extension GuardDuty {
     @inlinable
     public func listDetectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDetectorsRequest, ListDetectorsResponse> {
         let input = ListDetectorsRequest(
             maxResults: maxResults
@@ -3998,7 +3998,7 @@ extension GuardDuty {
     @inlinable
     public func listFiltersPaginator(
         _ input: ListFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFiltersRequest, ListFiltersResponse> {
         return .init(
             input: input,
@@ -4018,7 +4018,7 @@ extension GuardDuty {
     public func listFiltersPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFiltersRequest, ListFiltersResponse> {
         let input = ListFiltersRequest(
             detectorId: detectorId, 
@@ -4035,7 +4035,7 @@ extension GuardDuty {
     @inlinable
     public func listFindingsPaginator(
         _ input: ListFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingsRequest, ListFindingsResponse> {
         return .init(
             input: input,
@@ -4059,7 +4059,7 @@ extension GuardDuty {
         findingCriteria: FindingCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingsRequest, ListFindingsResponse> {
         let input = ListFindingsRequest(
             detectorId: detectorId, 
@@ -4078,7 +4078,7 @@ extension GuardDuty {
     @inlinable
     public func listIPSetsPaginator(
         _ input: ListIPSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIPSetsRequest, ListIPSetsResponse> {
         return .init(
             input: input,
@@ -4098,7 +4098,7 @@ extension GuardDuty {
     public func listIPSetsPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIPSetsRequest, ListIPSetsResponse> {
         let input = ListIPSetsRequest(
             detectorId: detectorId, 
@@ -4115,7 +4115,7 @@ extension GuardDuty {
     @inlinable
     public func listInvestigationsPaginator(
         _ input: ListInvestigationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvestigationsRequest, ListInvestigationsResponse> {
         return .init(
             input: input,
@@ -4137,7 +4137,7 @@ extension GuardDuty {
         detectorId: String,
         maxResults: Int? = nil,
         sortCriteria: InvestigationSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvestigationsRequest, ListInvestigationsResponse> {
         let input = ListInvestigationsRequest(
             detectorId: detectorId, 
@@ -4155,7 +4155,7 @@ extension GuardDuty {
     @inlinable
     public func listInvitationsPaginator(
         _ input: ListInvitationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         return .init(
             input: input,
@@ -4173,7 +4173,7 @@ extension GuardDuty {
     @inlinable
     public func listInvitationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         let input = ListInvitationsRequest(
             maxResults: maxResults
@@ -4189,7 +4189,7 @@ extension GuardDuty {
     @inlinable
     public func listMalwareScansPaginator(
         _ input: ListMalwareScansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMalwareScansRequest, ListMalwareScansResponse> {
         return .init(
             input: input,
@@ -4211,7 +4211,7 @@ extension GuardDuty {
         filterCriteria: ListMalwareScansFilterCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMalwareScansRequest, ListMalwareScansResponse> {
         let input = ListMalwareScansRequest(
             filterCriteria: filterCriteria, 
@@ -4229,7 +4229,7 @@ extension GuardDuty {
     @inlinable
     public func listMembersPaginator(
         _ input: ListMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         return .init(
             input: input,
@@ -4251,7 +4251,7 @@ extension GuardDuty {
         detectorId: String,
         maxResults: Int? = nil,
         onlyAssociated: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         let input = ListMembersRequest(
             detectorId: detectorId, 
@@ -4269,7 +4269,7 @@ extension GuardDuty {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         _ input: ListOrganizationAdminAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         return .init(
             input: input,
@@ -4287,7 +4287,7 @@ extension GuardDuty {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         let input = ListOrganizationAdminAccountsRequest(
             maxResults: maxResults
@@ -4303,7 +4303,7 @@ extension GuardDuty {
     @inlinable
     public func listPublishingDestinationsPaginator(
         _ input: ListPublishingDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPublishingDestinationsRequest, ListPublishingDestinationsResponse> {
         return .init(
             input: input,
@@ -4323,7 +4323,7 @@ extension GuardDuty {
     public func listPublishingDestinationsPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPublishingDestinationsRequest, ListPublishingDestinationsResponse> {
         let input = ListPublishingDestinationsRequest(
             detectorId: detectorId, 
@@ -4340,7 +4340,7 @@ extension GuardDuty {
     @inlinable
     public func listThreatEntitySetsPaginator(
         _ input: ListThreatEntitySetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThreatEntitySetsRequest, ListThreatEntitySetsResponse> {
         return .init(
             input: input,
@@ -4360,7 +4360,7 @@ extension GuardDuty {
     public func listThreatEntitySetsPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThreatEntitySetsRequest, ListThreatEntitySetsResponse> {
         let input = ListThreatEntitySetsRequest(
             detectorId: detectorId, 
@@ -4377,7 +4377,7 @@ extension GuardDuty {
     @inlinable
     public func listThreatIntelSetsPaginator(
         _ input: ListThreatIntelSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThreatIntelSetsRequest, ListThreatIntelSetsResponse> {
         return .init(
             input: input,
@@ -4397,7 +4397,7 @@ extension GuardDuty {
     public func listThreatIntelSetsPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThreatIntelSetsRequest, ListThreatIntelSetsResponse> {
         let input = ListThreatIntelSetsRequest(
             detectorId: detectorId, 
@@ -4414,7 +4414,7 @@ extension GuardDuty {
     @inlinable
     public func listTrustedEntitySetsPaginator(
         _ input: ListTrustedEntitySetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrustedEntitySetsRequest, ListTrustedEntitySetsResponse> {
         return .init(
             input: input,
@@ -4434,7 +4434,7 @@ extension GuardDuty {
     public func listTrustedEntitySetsPaginator(
         detectorId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrustedEntitySetsRequest, ListTrustedEntitySetsResponse> {
         let input = ListTrustedEntitySetsRequest(
             detectorId: detectorId, 

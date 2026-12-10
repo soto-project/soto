@@ -118,7 +118,7 @@ public struct SecurityAgent: AWSService {
     /// Uploads an artifact to an agent space. Artifacts provide additional context for security testing, such as architecture diagrams, API specifications, or configuration files.
     @Sendable
     @inlinable
-    public func addArtifact(_ input: AddArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddArtifactOutput {
+    public func addArtifact(_ input: AddArtifactInput, logger: Logger = .current) async throws -> AddArtifactOutput {
         try await self.client.execute(
             operation: "AddArtifact", 
             path: "/AddArtifact", 
@@ -142,7 +142,7 @@ public struct SecurityAgent: AWSService {
         artifactContent: AWSBase64Data,
         artifactType: ArtifactType,
         fileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddArtifactOutput {
         let input = AddArtifactInput(
             agentSpaceId: agentSpaceId, 
@@ -156,7 +156,7 @@ public struct SecurityAgent: AWSService {
     /// Batch creates security requirements in a customer managed pack.
     @Sendable
     @inlinable
-    public func batchCreateSecurityRequirements(_ input: BatchCreateSecurityRequirementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateSecurityRequirementsOutput {
+    public func batchCreateSecurityRequirements(_ input: BatchCreateSecurityRequirementsInput, logger: Logger = .current) async throws -> BatchCreateSecurityRequirementsOutput {
         try await self.client.execute(
             operation: "BatchCreateSecurityRequirements", 
             path: "/BatchCreateSecurityRequirements", 
@@ -176,7 +176,7 @@ public struct SecurityAgent: AWSService {
     public func batchCreateSecurityRequirements(
         packId: String,
         securityRequirements: [CreateSecurityRequirementEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateSecurityRequirementsOutput {
         let input = BatchCreateSecurityRequirementsInput(
             packId: packId, 
@@ -188,7 +188,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes one or more code reviews from an agent space.
     @Sendable
     @inlinable
-    public func batchDeleteCodeReviews(_ input: BatchDeleteCodeReviewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteCodeReviewsOutput {
+    public func batchDeleteCodeReviews(_ input: BatchDeleteCodeReviewsInput, logger: Logger = .current) async throws -> BatchDeleteCodeReviewsOutput {
         try await self.client.execute(
             operation: "BatchDeleteCodeReviews", 
             path: "/BatchDeleteCodeReviews", 
@@ -208,7 +208,7 @@ public struct SecurityAgent: AWSService {
     public func batchDeleteCodeReviews(
         agentSpaceId: String,
         codeReviewIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteCodeReviewsOutput {
         let input = BatchDeleteCodeReviewsInput(
             agentSpaceId: agentSpaceId, 
@@ -220,7 +220,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes one or more pentests from an agent space.
     @Sendable
     @inlinable
-    public func batchDeletePentests(_ input: BatchDeletePentestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeletePentestsOutput {
+    public func batchDeletePentests(_ input: BatchDeletePentestsInput, logger: Logger = .current) async throws -> BatchDeletePentestsOutput {
         try await self.client.execute(
             operation: "BatchDeletePentests", 
             path: "/BatchDeletePentests", 
@@ -240,7 +240,7 @@ public struct SecurityAgent: AWSService {
     public func batchDeletePentests(
         agentSpaceId: String,
         pentestIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeletePentestsOutput {
         let input = BatchDeletePentestsInput(
             agentSpaceId: agentSpaceId, 
@@ -252,7 +252,7 @@ public struct SecurityAgent: AWSService {
     /// Batch deletes security requirements from a customer managed pack.
     @Sendable
     @inlinable
-    public func batchDeleteSecurityRequirements(_ input: BatchDeleteSecurityRequirementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteSecurityRequirementsOutput {
+    public func batchDeleteSecurityRequirements(_ input: BatchDeleteSecurityRequirementsInput, logger: Logger = .current) async throws -> BatchDeleteSecurityRequirementsOutput {
         try await self.client.execute(
             operation: "BatchDeleteSecurityRequirements", 
             path: "/BatchDeleteSecurityRequirements", 
@@ -272,7 +272,7 @@ public struct SecurityAgent: AWSService {
     public func batchDeleteSecurityRequirements(
         packId: String,
         securityRequirementNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteSecurityRequirementsOutput {
         let input = BatchDeleteSecurityRequirementsInput(
             packId: packId, 
@@ -284,7 +284,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes one or more threat models from an agent space.
     @Sendable
     @inlinable
-    public func batchDeleteThreatModels(_ input: BatchDeleteThreatModelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteThreatModelsOutput {
+    public func batchDeleteThreatModels(_ input: BatchDeleteThreatModelsInput, logger: Logger = .current) async throws -> BatchDeleteThreatModelsOutput {
         try await self.client.execute(
             operation: "BatchDeleteThreatModels", 
             path: "/BatchDeleteThreatModels", 
@@ -304,7 +304,7 @@ public struct SecurityAgent: AWSService {
     public func batchDeleteThreatModels(
         agentSpaceId: String,
         threatModelIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteThreatModelsOutput {
         let input = BatchDeleteThreatModelsInput(
             agentSpaceId: agentSpaceId, 
@@ -316,7 +316,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more agent spaces.
     @Sendable
     @inlinable
-    public func batchGetAgentSpaces(_ input: BatchGetAgentSpacesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAgentSpacesOutput {
+    public func batchGetAgentSpaces(_ input: BatchGetAgentSpacesInput, logger: Logger = .current) async throws -> BatchGetAgentSpacesOutput {
         try await self.client.execute(
             operation: "BatchGetAgentSpaces", 
             path: "/BatchGetAgentSpaces", 
@@ -334,7 +334,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func batchGetAgentSpaces(
         agentSpaceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAgentSpacesOutput {
         let input = BatchGetAgentSpacesInput(
             agentSpaceIds: agentSpaceIds
@@ -345,7 +345,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves metadata for one or more artifacts in an agent space.
     @Sendable
     @inlinable
-    public func batchGetArtifactMetadata(_ input: BatchGetArtifactMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetArtifactMetadataOutput {
+    public func batchGetArtifactMetadata(_ input: BatchGetArtifactMetadataInput, logger: Logger = .current) async throws -> BatchGetArtifactMetadataOutput {
         try await self.client.execute(
             operation: "BatchGetArtifactMetadata", 
             path: "/BatchGetArtifactMetadata", 
@@ -365,7 +365,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetArtifactMetadata(
         agentSpaceId: String,
         artifactIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetArtifactMetadataOutput {
         let input = BatchGetArtifactMetadataInput(
             agentSpaceId: agentSpaceId, 
@@ -377,7 +377,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more tasks within a code review job.
     @Sendable
     @inlinable
-    public func batchGetCodeReviewJobTasks(_ input: BatchGetCodeReviewJobTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCodeReviewJobTasksOutput {
+    public func batchGetCodeReviewJobTasks(_ input: BatchGetCodeReviewJobTasksInput, logger: Logger = .current) async throws -> BatchGetCodeReviewJobTasksOutput {
         try await self.client.execute(
             operation: "BatchGetCodeReviewJobTasks", 
             path: "/BatchGetCodeReviewJobTasks", 
@@ -397,7 +397,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetCodeReviewJobTasks(
         agentSpaceId: String,
         codeReviewJobTaskIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCodeReviewJobTasksOutput {
         let input = BatchGetCodeReviewJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -409,7 +409,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more code review jobs in an agent space.
     @Sendable
     @inlinable
-    public func batchGetCodeReviewJobs(_ input: BatchGetCodeReviewJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCodeReviewJobsOutput {
+    public func batchGetCodeReviewJobs(_ input: BatchGetCodeReviewJobsInput, logger: Logger = .current) async throws -> BatchGetCodeReviewJobsOutput {
         try await self.client.execute(
             operation: "BatchGetCodeReviewJobs", 
             path: "/BatchGetCodeReviewJobs", 
@@ -429,7 +429,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetCodeReviewJobs(
         agentSpaceId: String,
         codeReviewJobIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCodeReviewJobsOutput {
         let input = BatchGetCodeReviewJobsInput(
             agentSpaceId: agentSpaceId, 
@@ -441,7 +441,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more code reviews in an agent space.
     @Sendable
     @inlinable
-    public func batchGetCodeReviews(_ input: BatchGetCodeReviewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCodeReviewsOutput {
+    public func batchGetCodeReviews(_ input: BatchGetCodeReviewsInput, logger: Logger = .current) async throws -> BatchGetCodeReviewsOutput {
         try await self.client.execute(
             operation: "BatchGetCodeReviews", 
             path: "/BatchGetCodeReviews", 
@@ -461,7 +461,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetCodeReviews(
         agentSpaceId: String,
         codeReviewIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCodeReviewsOutput {
         let input = BatchGetCodeReviewsInput(
             agentSpaceId: agentSpaceId, 
@@ -473,7 +473,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more security findings in an agent space.
     @Sendable
     @inlinable
-    public func batchGetFindings(_ input: BatchGetFindingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetFindingsOutput {
+    public func batchGetFindings(_ input: BatchGetFindingsInput, logger: Logger = .current) async throws -> BatchGetFindingsOutput {
         try await self.client.execute(
             operation: "BatchGetFindings", 
             path: "/BatchGetFindings", 
@@ -493,7 +493,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetFindings(
         agentSpaceId: String,
         findingIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetFindingsOutput {
         let input = BatchGetFindingsInput(
             agentSpaceId: agentSpaceId, 
@@ -505,7 +505,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more tasks within a pentest job.
     @Sendable
     @inlinable
-    public func batchGetPentestJobTasks(_ input: BatchGetPentestJobTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetPentestJobTasksOutput {
+    public func batchGetPentestJobTasks(_ input: BatchGetPentestJobTasksInput, logger: Logger = .current) async throws -> BatchGetPentestJobTasksOutput {
         try await self.client.execute(
             operation: "BatchGetPentestJobTasks", 
             path: "/BatchGetPentestJobTasks", 
@@ -525,7 +525,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetPentestJobTasks(
         agentSpaceId: String,
         taskIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetPentestJobTasksOutput {
         let input = BatchGetPentestJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -537,7 +537,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more pentest jobs in an agent space.
     @Sendable
     @inlinable
-    public func batchGetPentestJobs(_ input: BatchGetPentestJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetPentestJobsOutput {
+    public func batchGetPentestJobs(_ input: BatchGetPentestJobsInput, logger: Logger = .current) async throws -> BatchGetPentestJobsOutput {
         try await self.client.execute(
             operation: "BatchGetPentestJobs", 
             path: "/BatchGetPentestJobs", 
@@ -557,7 +557,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetPentestJobs(
         agentSpaceId: String,
         pentestJobIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetPentestJobsOutput {
         let input = BatchGetPentestJobsInput(
             agentSpaceId: agentSpaceId, 
@@ -569,7 +569,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more pentests in an agent space.
     @Sendable
     @inlinable
-    public func batchGetPentests(_ input: BatchGetPentestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetPentestsOutput {
+    public func batchGetPentests(_ input: BatchGetPentestsInput, logger: Logger = .current) async throws -> BatchGetPentestsOutput {
         try await self.client.execute(
             operation: "BatchGetPentests", 
             path: "/BatchGetPentests", 
@@ -589,7 +589,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetPentests(
         agentSpaceId: String,
         pentestIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetPentestsOutput {
         let input = BatchGetPentestsInput(
             agentSpaceId: agentSpaceId, 
@@ -601,7 +601,7 @@ public struct SecurityAgent: AWSService {
     /// Batch retrieves security requirements from a pack.
     @Sendable
     @inlinable
-    public func batchGetSecurityRequirements(_ input: BatchGetSecurityRequirementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSecurityRequirementsOutput {
+    public func batchGetSecurityRequirements(_ input: BatchGetSecurityRequirementsInput, logger: Logger = .current) async throws -> BatchGetSecurityRequirementsOutput {
         try await self.client.execute(
             operation: "BatchGetSecurityRequirements", 
             path: "/BatchGetSecurityRequirements", 
@@ -621,7 +621,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetSecurityRequirements(
         packId: String,
         securityRequirementNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSecurityRequirementsOutput {
         let input = BatchGetSecurityRequirementsInput(
             packId: packId, 
@@ -633,7 +633,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more target domains.
     @Sendable
     @inlinable
-    public func batchGetTargetDomains(_ input: BatchGetTargetDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTargetDomainsOutput {
+    public func batchGetTargetDomains(_ input: BatchGetTargetDomainsInput, logger: Logger = .current) async throws -> BatchGetTargetDomainsOutput {
         try await self.client.execute(
             operation: "BatchGetTargetDomains", 
             path: "/BatchGetTargetDomains", 
@@ -651,7 +651,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func batchGetTargetDomains(
         targetDomainIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTargetDomainsOutput {
         let input = BatchGetTargetDomainsInput(
             targetDomainIds: targetDomainIds
@@ -662,7 +662,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more tasks within a threat model job.
     @Sendable
     @inlinable
-    public func batchGetThreatModelJobTasks(_ input: BatchGetThreatModelJobTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetThreatModelJobTasksOutput {
+    public func batchGetThreatModelJobTasks(_ input: BatchGetThreatModelJobTasksInput, logger: Logger = .current) async throws -> BatchGetThreatModelJobTasksOutput {
         try await self.client.execute(
             operation: "BatchGetThreatModelJobTasks", 
             path: "/BatchGetThreatModelJobTasks", 
@@ -682,7 +682,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetThreatModelJobTasks(
         agentSpaceId: String,
         threatModelJobTaskIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetThreatModelJobTasksOutput {
         let input = BatchGetThreatModelJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -694,7 +694,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more threat model jobs in an agent space.
     @Sendable
     @inlinable
-    public func batchGetThreatModelJobs(_ input: BatchGetThreatModelJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetThreatModelJobsOutput {
+    public func batchGetThreatModelJobs(_ input: BatchGetThreatModelJobsInput, logger: Logger = .current) async throws -> BatchGetThreatModelJobsOutput {
         try await self.client.execute(
             operation: "BatchGetThreatModelJobs", 
             path: "/BatchGetThreatModelJobs", 
@@ -714,7 +714,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetThreatModelJobs(
         agentSpaceId: String,
         threatModelJobIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetThreatModelJobsOutput {
         let input = BatchGetThreatModelJobsInput(
             agentSpaceId: agentSpaceId, 
@@ -726,7 +726,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more threat models in an agent space.
     @Sendable
     @inlinable
-    public func batchGetThreatModels(_ input: BatchGetThreatModelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetThreatModelsOutput {
+    public func batchGetThreatModels(_ input: BatchGetThreatModelsInput, logger: Logger = .current) async throws -> BatchGetThreatModelsOutput {
         try await self.client.execute(
             operation: "BatchGetThreatModels", 
             path: "/BatchGetThreatModels", 
@@ -746,7 +746,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetThreatModels(
         agentSpaceId: String,
         threatModelIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetThreatModelsOutput {
         let input = BatchGetThreatModelsInput(
             agentSpaceId: agentSpaceId, 
@@ -758,7 +758,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about one or more threats.
     @Sendable
     @inlinable
-    public func batchGetThreats(_ input: BatchGetThreatsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetThreatsOutput {
+    public func batchGetThreats(_ input: BatchGetThreatsInput, logger: Logger = .current) async throws -> BatchGetThreatsOutput {
         try await self.client.execute(
             operation: "BatchGetThreats", 
             path: "/BatchGetThreats", 
@@ -778,7 +778,7 @@ public struct SecurityAgent: AWSService {
     public func batchGetThreats(
         agentSpaceId: String,
         threatIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetThreatsOutput {
         let input = BatchGetThreatsInput(
             agentSpaceId: agentSpaceId, 
@@ -790,7 +790,7 @@ public struct SecurityAgent: AWSService {
     /// Batch updates security requirements within a customer managed pack.
     @Sendable
     @inlinable
-    public func batchUpdateSecurityRequirements(_ input: BatchUpdateSecurityRequirementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateSecurityRequirementsOutput {
+    public func batchUpdateSecurityRequirements(_ input: BatchUpdateSecurityRequirementsInput, logger: Logger = .current) async throws -> BatchUpdateSecurityRequirementsOutput {
         try await self.client.execute(
             operation: "BatchUpdateSecurityRequirements", 
             path: "/BatchUpdateSecurityRequirements", 
@@ -810,7 +810,7 @@ public struct SecurityAgent: AWSService {
     public func batchUpdateSecurityRequirements(
         packId: String,
         securityRequirements: [UpdateSecurityRequirementEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateSecurityRequirementsOutput {
         let input = BatchUpdateSecurityRequirementsInput(
             packId: packId, 
@@ -822,7 +822,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new agent space. An agent space is a dedicated workspace for securing a specific application.
     @Sendable
     @inlinable
-    public func createAgentSpace(_ input: CreateAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentSpaceOutput {
+    public func createAgentSpace(_ input: CreateAgentSpaceInput, logger: Logger = .current) async throws -> CreateAgentSpaceOutput {
         try await self.client.execute(
             operation: "CreateAgentSpace", 
             path: "/CreateAgentSpace", 
@@ -852,7 +852,7 @@ public struct SecurityAgent: AWSService {
         name: String,
         tags: [String: String]? = nil,
         targetDomainIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentSpaceOutput {
         let input = CreateAgentSpaceInput(
             awsResources: awsResources, 
@@ -869,7 +869,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new application. An application is the top-level organizational unit that supports IAM Identity Center integration.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/CreateApplication", 
@@ -893,7 +893,7 @@ public struct SecurityAgent: AWSService {
         idcInstanceArn: String? = nil,
         roleArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             defaultKmsKeyId: defaultKmsKeyId, 
@@ -907,7 +907,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new code review configuration in an agent space. A code review defines the parameters for automated security-focused code analysis.
     @Sendable
     @inlinable
-    public func createCodeReview(_ input: CreateCodeReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeReviewOutput {
+    public func createCodeReview(_ input: CreateCodeReviewInput, logger: Logger = .current) async throws -> CreateCodeReviewOutput {
         try await self.client.execute(
             operation: "CreateCodeReview", 
             path: "/CreateCodeReview", 
@@ -943,7 +943,7 @@ public struct SecurityAgent: AWSService {
         serviceRole: String? = nil,
         title: String,
         validationMode: ValidationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeReviewOutput {
         let input = CreateCodeReviewInput(
             agentSpaceId: agentSpaceId, 
@@ -963,7 +963,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new integration with a third-party provider, such as GitHub, for code review and remediation.
     @Sendable
     @inlinable
-    public func createIntegration(_ input: CreateIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationOutput {
+    public func createIntegration(_ input: CreateIntegrationInput, logger: Logger = .current) async throws -> CreateIntegrationOutput {
         try await self.client.execute(
             operation: "CreateIntegration", 
             path: "/CreateIntegration", 
@@ -991,7 +991,7 @@ public struct SecurityAgent: AWSService {
         privateConnectionName: String? = nil,
         provider: Provider,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationOutput {
         let input = CreateIntegrationInput(
             input: input, 
@@ -1007,7 +1007,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new membership, granting a user access to an agent space within an application.
     @Sendable
     @inlinable
-    public func createMembership(_ input: CreateMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMembershipResponse {
+    public func createMembership(_ input: CreateMembershipRequest, logger: Logger = .current) async throws -> CreateMembershipResponse {
         try await self.client.execute(
             operation: "CreateMembership", 
             path: "/CreateMembership", 
@@ -1033,7 +1033,7 @@ public struct SecurityAgent: AWSService {
         config: MembershipConfig? = nil,
         membershipId: String,
         memberType: MembershipType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMembershipResponse {
         let input = CreateMembershipRequest(
             agentSpaceId: agentSpaceId, 
@@ -1048,7 +1048,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new pentest configuration in an agent space. A pentest defines the security test parameters, including target assets, risk type exclusions, and logging configuration.
     @Sendable
     @inlinable
-    public func createPentest(_ input: CreatePentestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePentestOutput {
+    public func createPentest(_ input: CreatePentestInput, logger: Logger = .current) async throws -> CreatePentestOutput {
         try await self.client.execute(
             operation: "CreatePentest", 
             path: "/CreatePentest", 
@@ -1092,7 +1092,7 @@ public struct SecurityAgent: AWSService {
         serviceRole: String? = nil,
         title: String,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePentestOutput {
         let input = CreatePentestInput(
             agentSpaceId: agentSpaceId, 
@@ -1116,7 +1116,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a private connection for reaching a self-hosted provider instance over private networking using Amazon VPC Lattice.
     @Sendable
     @inlinable
-    public func createPrivateConnection(_ input: CreatePrivateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrivateConnectionOutput {
+    public func createPrivateConnection(_ input: CreatePrivateConnectionInput, logger: Logger = .current) async throws -> CreatePrivateConnectionOutput {
         try await self.client.execute(
             operation: "CreatePrivateConnection", 
             path: "/CreatePrivateConnection", 
@@ -1138,7 +1138,7 @@ public struct SecurityAgent: AWSService {
         mode: PrivateConnectionMode,
         privateConnectionName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrivateConnectionOutput {
         let input = CreatePrivateConnectionInput(
             mode: mode, 
@@ -1151,7 +1151,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a customer managed security requirement pack.
     @Sendable
     @inlinable
-    public func createSecurityRequirementPack(_ input: CreateSecurityRequirementPackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityRequirementPackOutput {
+    public func createSecurityRequirementPack(_ input: CreateSecurityRequirementPackInput, logger: Logger = .current) async throws -> CreateSecurityRequirementPackOutput {
         try await self.client.execute(
             operation: "CreateSecurityRequirementPack", 
             path: "/CreateSecurityRequirementPack", 
@@ -1177,7 +1177,7 @@ public struct SecurityAgent: AWSService {
         name: String,
         status: SecurityRequirementPackStatus? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityRequirementPackOutput {
         let input = CreateSecurityRequirementPackInput(
             description: description, 
@@ -1192,7 +1192,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new target domain for penetration testing. A target domain is a web domain that must be registered and verified before it can be tested.
     @Sendable
     @inlinable
-    public func createTargetDomain(_ input: CreateTargetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTargetDomainOutput {
+    public func createTargetDomain(_ input: CreateTargetDomainInput, logger: Logger = .current) async throws -> CreateTargetDomainOutput {
         try await self.client.execute(
             operation: "CreateTargetDomain", 
             path: "/CreateTargetDomain", 
@@ -1214,7 +1214,7 @@ public struct SecurityAgent: AWSService {
         tags: [String: String]? = nil,
         targetDomainName: String,
         verificationMethod: DomainVerificationMethod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTargetDomainOutput {
         let input = CreateTargetDomainInput(
             tags: tags, 
@@ -1227,7 +1227,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new threat under a threat model job.
     @Sendable
     @inlinable
-    public func createThreat(_ input: CreateThreatInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThreatOutput {
+    public func createThreat(_ input: CreateThreatInput, logger: Logger = .current) async throws -> CreateThreatOutput {
         try await self.client.execute(
             operation: "CreateThreat", 
             path: "/CreateThreat", 
@@ -1275,7 +1275,7 @@ public struct SecurityAgent: AWSService {
         threatJobId: String,
         threatSource: String? = nil,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThreatOutput {
         let input = CreateThreatInput(
             agentSpaceId: agentSpaceId, 
@@ -1301,7 +1301,7 @@ public struct SecurityAgent: AWSService {
     /// Creates a new threat model configuration in an agent space. A threat model defines the parameters for automated threat analysis.
     @Sendable
     @inlinable
-    public func createThreatModel(_ input: CreateThreatModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThreatModelOutput {
+    public func createThreatModel(_ input: CreateThreatModelInput, logger: Logger = .current) async throws -> CreateThreatModelOutput {
         try await self.client.execute(
             operation: "CreateThreatModel", 
             path: "/CreateThreatModel", 
@@ -1333,7 +1333,7 @@ public struct SecurityAgent: AWSService {
         scopeDocs: [DocumentInfo]? = nil,
         serviceRole: String,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThreatModelOutput {
         let input = CreateThreatModelInput(
             agentSpaceId: agentSpaceId, 
@@ -1351,7 +1351,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.
     @Sendable
     @inlinable
-    public func deleteAgentSpace(_ input: DeleteAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentSpaceOutput {
+    public func deleteAgentSpace(_ input: DeleteAgentSpaceInput, logger: Logger = .current) async throws -> DeleteAgentSpaceOutput {
         try await self.client.execute(
             operation: "DeleteAgentSpace", 
             path: "/DeleteAgentSpace", 
@@ -1369,7 +1369,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func deleteAgentSpace(
         agentSpaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentSpaceOutput {
         let input = DeleteAgentSpaceInput(
             agentSpaceId: agentSpaceId
@@ -1380,7 +1380,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes an application and its associated configuration, including IAM Identity Center settings.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/DeleteApplication", 
@@ -1398,7 +1398,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func deleteApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationRequest(
             applicationId: applicationId
@@ -1409,7 +1409,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes an artifact from an agent space.
     @Sendable
     @inlinable
-    public func deleteArtifact(_ input: DeleteArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteArtifactOutput {
+    public func deleteArtifact(_ input: DeleteArtifactInput, logger: Logger = .current) async throws -> DeleteArtifactOutput {
         try await self.client.execute(
             operation: "DeleteArtifact", 
             path: "/DeleteArtifact", 
@@ -1429,7 +1429,7 @@ public struct SecurityAgent: AWSService {
     public func deleteArtifact(
         agentSpaceId: String,
         artifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteArtifactOutput {
         let input = DeleteArtifactInput(
             agentSpaceId: agentSpaceId, 
@@ -1441,7 +1441,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes an integration with a third-party provider.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationOutput {
+    public func deleteIntegration(_ input: DeleteIntegrationInput, logger: Logger = .current) async throws -> DeleteIntegrationOutput {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/DeleteIntegration", 
@@ -1459,7 +1459,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func deleteIntegration(
         integrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationOutput {
         let input = DeleteIntegrationInput(
             integrationId: integrationId
@@ -1470,7 +1470,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes a membership, revoking a user's access to an agent space.
     @Sendable
     @inlinable
-    public func deleteMembership(_ input: DeleteMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMembershipResponse {
+    public func deleteMembership(_ input: DeleteMembershipRequest, logger: Logger = .current) async throws -> DeleteMembershipResponse {
         try await self.client.execute(
             operation: "DeleteMembership", 
             path: "/DeleteMembership", 
@@ -1494,7 +1494,7 @@ public struct SecurityAgent: AWSService {
         applicationId: String,
         membershipId: String,
         memberType: MembershipType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMembershipResponse {
         let input = DeleteMembershipRequest(
             agentSpaceId: agentSpaceId, 
@@ -1508,7 +1508,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes a private connection.
     @Sendable
     @inlinable
-    public func deletePrivateConnection(_ input: DeletePrivateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePrivateConnectionOutput {
+    public func deletePrivateConnection(_ input: DeletePrivateConnectionInput, logger: Logger = .current) async throws -> DeletePrivateConnectionOutput {
         try await self.client.execute(
             operation: "DeletePrivateConnection", 
             path: "/DeletePrivateConnection", 
@@ -1526,7 +1526,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func deletePrivateConnection(
         privateConnectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePrivateConnectionOutput {
         let input = DeletePrivateConnectionInput(
             privateConnectionName: privateConnectionName
@@ -1537,7 +1537,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes a customer managed security requirement pack and all its associated security requirements.
     @Sendable
     @inlinable
-    public func deleteSecurityRequirementPack(_ input: DeleteSecurityRequirementPackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityRequirementPackOutput {
+    public func deleteSecurityRequirementPack(_ input: DeleteSecurityRequirementPackInput, logger: Logger = .current) async throws -> DeleteSecurityRequirementPackOutput {
         try await self.client.execute(
             operation: "DeleteSecurityRequirementPack", 
             path: "/DeleteSecurityRequirementPack", 
@@ -1555,7 +1555,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func deleteSecurityRequirementPack(
         packId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityRequirementPackOutput {
         let input = DeleteSecurityRequirementPackInput(
             packId: packId
@@ -1566,7 +1566,7 @@ public struct SecurityAgent: AWSService {
     /// Deletes a target domain registration. After deletion, the domain can no longer be used for penetration testing.
     @Sendable
     @inlinable
-    public func deleteTargetDomain(_ input: DeleteTargetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTargetDomainOutput {
+    public func deleteTargetDomain(_ input: DeleteTargetDomainInput, logger: Logger = .current) async throws -> DeleteTargetDomainOutput {
         try await self.client.execute(
             operation: "DeleteTargetDomain", 
             path: "/DeleteTargetDomain", 
@@ -1584,7 +1584,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func deleteTargetDomain(
         targetDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTargetDomainOutput {
         let input = DeleteTargetDomainInput(
             targetDomainId: targetDomainId
@@ -1595,7 +1595,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves the details of a private connection.
     @Sendable
     @inlinable
-    public func describePrivateConnection(_ input: DescribePrivateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePrivateConnectionOutput {
+    public func describePrivateConnection(_ input: DescribePrivateConnectionInput, logger: Logger = .current) async throws -> DescribePrivateConnectionOutput {
         try await self.client.execute(
             operation: "DescribePrivateConnection", 
             path: "/DescribePrivateConnection", 
@@ -1613,7 +1613,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func describePrivateConnection(
         privateConnectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePrivateConnectionOutput {
         let input = DescribePrivateConnectionInput(
             privateConnectionName: privateConnectionName
@@ -1624,7 +1624,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about an application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/GetApplication", 
@@ -1642,7 +1642,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func getApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationId: applicationId
@@ -1653,7 +1653,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves an artifact from an agent space.
     @Sendable
     @inlinable
-    public func getArtifact(_ input: GetArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArtifactOutput {
+    public func getArtifact(_ input: GetArtifactInput, logger: Logger = .current) async throws -> GetArtifactOutput {
         try await self.client.execute(
             operation: "GetArtifact", 
             path: "/GetArtifact", 
@@ -1673,7 +1673,7 @@ public struct SecurityAgent: AWSService {
     public func getArtifact(
         agentSpaceId: String,
         artifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArtifactOutput {
         let input = GetArtifactInput(
             agentSpaceId: agentSpaceId, 
@@ -1685,7 +1685,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about an integration.
     @Sendable
     @inlinable
-    public func getIntegration(_ input: GetIntegrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntegrationOutput {
+    public func getIntegration(_ input: GetIntegrationInput, logger: Logger = .current) async throws -> GetIntegrationOutput {
         try await self.client.execute(
             operation: "GetIntegration", 
             path: "/GetIntegration", 
@@ -1703,7 +1703,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func getIntegration(
         integrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntegrationOutput {
         let input = GetIntegrationInput(
             integrationId: integrationId
@@ -1714,7 +1714,7 @@ public struct SecurityAgent: AWSService {
     /// Retrieves information about a security requirement pack.
     @Sendable
     @inlinable
-    public func getSecurityRequirementPack(_ input: GetSecurityRequirementPackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityRequirementPackOutput {
+    public func getSecurityRequirementPack(_ input: GetSecurityRequirementPackInput, logger: Logger = .current) async throws -> GetSecurityRequirementPackOutput {
         try await self.client.execute(
             operation: "GetSecurityRequirementPack", 
             path: "/GetSecurityRequirementPack", 
@@ -1732,7 +1732,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func getSecurityRequirementPack(
         packId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityRequirementPackOutput {
         let input = GetSecurityRequirementPackInput(
             packId: packId
@@ -1743,7 +1743,7 @@ public struct SecurityAgent: AWSService {
     /// Imports security requirements from uploaded documents into a customer managed security requirement pack. The import process asynchronously extracts and generates structured security requirements from the provided source files.
     @Sendable
     @inlinable
-    public func importSecurityRequirements(_ input: ImportSecurityRequirementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportSecurityRequirementsOutput {
+    public func importSecurityRequirements(_ input: ImportSecurityRequirementsInput, logger: Logger = .current) async throws -> ImportSecurityRequirementsOutput {
         try await self.client.execute(
             operation: "ImportSecurityRequirements", 
             path: "/ImportSecurityRequirements", 
@@ -1763,7 +1763,7 @@ public struct SecurityAgent: AWSService {
     public func importSecurityRequirements(
         input: ImportSource,
         packId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportSecurityRequirementsOutput {
         let input = ImportSecurityRequirementsInput(
             input: input, 
@@ -1775,7 +1775,7 @@ public struct SecurityAgent: AWSService {
     /// Initiates the OAuth registration flow with a third-party provider. Returns a redirect URL and CSRF state token for completing the authorization.
     @Sendable
     @inlinable
-    public func initiateProviderRegistration(_ input: InitiateProviderRegistrationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateProviderRegistrationOutput {
+    public func initiateProviderRegistration(_ input: InitiateProviderRegistrationInput, logger: Logger = .current) async throws -> InitiateProviderRegistrationOutput {
         try await self.client.execute(
             operation: "InitiateProviderRegistration", 
             path: "/oauth2/provider/register", 
@@ -1793,7 +1793,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func initiateProviderRegistration(
         provider: Provider,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateProviderRegistrationOutput {
         let input = InitiateProviderRegistrationInput(
             provider: provider
@@ -1804,7 +1804,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of the email MFA messages received for an actor at its server-generated email address, most recent first.
     @Sendable
     @inlinable
-    public func listActorMessages(_ input: ListActorMessagesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActorMessagesOutput {
+    public func listActorMessages(_ input: ListActorMessagesInput, logger: Logger = .current) async throws -> ListActorMessagesOutput {
         try await self.client.execute(
             operation: "ListActorMessages", 
             path: "/ListActorMessages", 
@@ -1830,7 +1830,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pentestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActorMessagesOutput {
         let input = ListActorMessagesInput(
             actorIdentifier: actorIdentifier, 
@@ -1845,7 +1845,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of agent space summaries in your account.
     @Sendable
     @inlinable
-    public func listAgentSpaces(_ input: ListAgentSpacesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentSpacesOutput {
+    public func listAgentSpaces(_ input: ListAgentSpacesInput, logger: Logger = .current) async throws -> ListAgentSpacesOutput {
         try await self.client.execute(
             operation: "ListAgentSpaces", 
             path: "/ListAgentSpaces", 
@@ -1865,7 +1865,7 @@ public struct SecurityAgent: AWSService {
     public func listAgentSpaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentSpacesOutput {
         let input = ListAgentSpacesInput(
             maxResults: maxResults, 
@@ -1877,7 +1877,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of application summaries in your account.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/ListApplications", 
@@ -1897,7 +1897,7 @@ public struct SecurityAgent: AWSService {
     public func listApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -1909,7 +1909,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of artifact summaries for the specified agent space.
     @Sendable
     @inlinable
-    public func listArtifacts(_ input: ListArtifactsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArtifactsOutput {
+    public func listArtifacts(_ input: ListArtifactsInput, logger: Logger = .current) async throws -> ListArtifactsOutput {
         try await self.client.execute(
             operation: "ListArtifacts", 
             path: "/ListArtifacts", 
@@ -1931,7 +1931,7 @@ public struct SecurityAgent: AWSService {
         agentSpaceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArtifactsOutput {
         let input = ListArtifactsInput(
             agentSpaceId: agentSpaceId, 
@@ -1944,7 +1944,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of task summaries for the specified code review job, optionally filtered by step name or category.
     @Sendable
     @inlinable
-    public func listCodeReviewJobTasks(_ input: ListCodeReviewJobTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeReviewJobTasksOutput {
+    public func listCodeReviewJobTasks(_ input: ListCodeReviewJobTasksInput, logger: Logger = .current) async throws -> ListCodeReviewJobTasksOutput {
         try await self.client.execute(
             operation: "ListCodeReviewJobTasks", 
             path: "/ListCodeReviewJobTasks", 
@@ -1972,7 +1972,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stepName: StepName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeReviewJobTasksOutput {
         let input = ListCodeReviewJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -1988,7 +1988,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of code review job summaries for the specified code review configuration.
     @Sendable
     @inlinable
-    public func listCodeReviewJobsForCodeReview(_ input: ListCodeReviewJobsForCodeReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeReviewJobsForCodeReviewOutput {
+    public func listCodeReviewJobsForCodeReview(_ input: ListCodeReviewJobsForCodeReviewInput, logger: Logger = .current) async throws -> ListCodeReviewJobsForCodeReviewOutput {
         try await self.client.execute(
             operation: "ListCodeReviewJobsForCodeReview", 
             path: "/ListCodeReviewJobsForCodeReview", 
@@ -2012,7 +2012,7 @@ public struct SecurityAgent: AWSService {
         codeReviewId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeReviewJobsForCodeReviewOutput {
         let input = ListCodeReviewJobsForCodeReviewInput(
             agentSpaceId: agentSpaceId, 
@@ -2026,7 +2026,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of code review summaries for the specified agent space.
     @Sendable
     @inlinable
-    public func listCodeReviews(_ input: ListCodeReviewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeReviewsOutput {
+    public func listCodeReviews(_ input: ListCodeReviewsInput, logger: Logger = .current) async throws -> ListCodeReviewsOutput {
         try await self.client.execute(
             operation: "ListCodeReviews", 
             path: "/ListCodeReviews", 
@@ -2048,7 +2048,7 @@ public struct SecurityAgent: AWSService {
         agentSpaceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeReviewsOutput {
         let input = ListCodeReviewsInput(
             agentSpaceId: agentSpaceId, 
@@ -2061,7 +2061,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of endpoints discovered during a pentest job execution.
     @Sendable
     @inlinable
-    public func listDiscoveredEndpoints(_ input: ListDiscoveredEndpointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoveredEndpointsOutput {
+    public func listDiscoveredEndpoints(_ input: ListDiscoveredEndpointsInput, logger: Logger = .current) async throws -> ListDiscoveredEndpointsOutput {
         try await self.client.execute(
             operation: "ListDiscoveredEndpoints", 
             path: "/ListDiscoveredEndpoints", 
@@ -2087,7 +2087,7 @@ public struct SecurityAgent: AWSService {
         nextToken: String? = nil,
         pentestJobId: String,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoveredEndpointsOutput {
         let input = ListDiscoveredEndpointsInput(
             agentSpaceId: agentSpaceId, 
@@ -2102,7 +2102,7 @@ public struct SecurityAgent: AWSService {
     /// Lists the security findings for a pentest job.
     @Sendable
     @inlinable
-    public func listFindings(_ input: ListFindingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsOutput {
+    public func listFindings(_ input: ListFindingsInput, logger: Logger = .current) async throws -> ListFindingsOutput {
         try await self.client.execute(
             operation: "ListFindings", 
             path: "/ListFindings", 
@@ -2138,7 +2138,7 @@ public struct SecurityAgent: AWSService {
         riskLevel: RiskLevel? = nil,
         riskType: String? = nil,
         status: FindingStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsOutput {
         let input = ListFindingsInput(
             agentSpaceId: agentSpaceId, 
@@ -2158,7 +2158,7 @@ public struct SecurityAgent: AWSService {
     /// Lists the integrated resources for an agent space, optionally filtered by integration or resource type.
     @Sendable
     @inlinable
-    public func listIntegratedResources(_ input: ListIntegratedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegratedResourcesOutput {
+    public func listIntegratedResources(_ input: ListIntegratedResourcesInput, logger: Logger = .current) async throws -> ListIntegratedResourcesOutput {
         try await self.client.execute(
             operation: "ListIntegratedResources", 
             path: "/ListIntegratedResources", 
@@ -2184,7 +2184,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegratedResourcesOutput {
         let input = ListIntegratedResourcesInput(
             agentSpaceId: agentSpaceId, 
@@ -2199,7 +2199,7 @@ public struct SecurityAgent: AWSService {
     /// Lists the integrations in your account, optionally filtered by provider or provider type.
     @Sendable
     @inlinable
-    public func listIntegrations(_ input: ListIntegrationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationsOutput {
+    public func listIntegrations(_ input: ListIntegrationsInput, logger: Logger = .current) async throws -> ListIntegrationsOutput {
         try await self.client.execute(
             operation: "ListIntegrations", 
             path: "/ListIntegrations", 
@@ -2221,7 +2221,7 @@ public struct SecurityAgent: AWSService {
         filter: IntegrationFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationsOutput {
         let input = ListIntegrationsInput(
             filter: filter, 
@@ -2234,7 +2234,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of membership summaries for the specified agent space within an application.
     @Sendable
     @inlinable
-    public func listMemberships(_ input: ListMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembershipsResponse {
+    public func listMemberships(_ input: ListMembershipsRequest, logger: Logger = .current) async throws -> ListMembershipsResponse {
         try await self.client.execute(
             operation: "ListMemberships", 
             path: "/ListMemberships", 
@@ -2260,7 +2260,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         memberType: MembershipTypeFilter? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembershipsResponse {
         let input = ListMembershipsRequest(
             agentSpaceId: agentSpaceId, 
@@ -2275,7 +2275,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of task summaries for the specified pentest job, optionally filtered by step name or category.
     @Sendable
     @inlinable
-    public func listPentestJobTasks(_ input: ListPentestJobTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPentestJobTasksOutput {
+    public func listPentestJobTasks(_ input: ListPentestJobTasksInput, logger: Logger = .current) async throws -> ListPentestJobTasksOutput {
         try await self.client.execute(
             operation: "ListPentestJobTasks", 
             path: "/ListPentestJobTasks", 
@@ -2303,7 +2303,7 @@ public struct SecurityAgent: AWSService {
         nextToken: String? = nil,
         pentestJobId: String? = nil,
         stepName: StepName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPentestJobTasksOutput {
         let input = ListPentestJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -2319,7 +2319,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of pentest job summaries for the specified pentest configuration.
     @Sendable
     @inlinable
-    public func listPentestJobsForPentest(_ input: ListPentestJobsForPentestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPentestJobsForPentestOutput {
+    public func listPentestJobsForPentest(_ input: ListPentestJobsForPentestInput, logger: Logger = .current) async throws -> ListPentestJobsForPentestOutput {
         try await self.client.execute(
             operation: "ListPentestJobsForPentest", 
             path: "/ListPentestJobsForPentest", 
@@ -2345,7 +2345,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pentestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPentestJobsForPentestOutput {
         let input = ListPentestJobsForPentestInput(
             agentSpaceId: agentSpaceId, 
@@ -2360,7 +2360,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of pentest summaries for the specified agent space.
     @Sendable
     @inlinable
-    public func listPentests(_ input: ListPentestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPentestsOutput {
+    public func listPentests(_ input: ListPentestsInput, logger: Logger = .current) async throws -> ListPentestsOutput {
         try await self.client.execute(
             operation: "ListPentests", 
             path: "/ListPentests", 
@@ -2382,7 +2382,7 @@ public struct SecurityAgent: AWSService {
         agentSpaceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPentestsOutput {
         let input = ListPentestsInput(
             agentSpaceId: agentSpaceId, 
@@ -2395,7 +2395,7 @@ public struct SecurityAgent: AWSService {
     /// Lists the private connections in your account.
     @Sendable
     @inlinable
-    public func listPrivateConnections(_ input: ListPrivateConnectionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrivateConnectionsOutput {
+    public func listPrivateConnections(_ input: ListPrivateConnectionsInput, logger: Logger = .current) async throws -> ListPrivateConnectionsOutput {
         try await self.client.execute(
             operation: "ListPrivateConnections", 
             path: "/ListPrivateConnections", 
@@ -2415,7 +2415,7 @@ public struct SecurityAgent: AWSService {
     public func listPrivateConnections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrivateConnectionsOutput {
         let input = ListPrivateConnectionsInput(
             maxResults: maxResults, 
@@ -2427,7 +2427,7 @@ public struct SecurityAgent: AWSService {
     /// Lists all security requirement packs in the caller's account.
     @Sendable
     @inlinable
-    public func listSecurityRequirementPacks(_ input: ListSecurityRequirementPacksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityRequirementPacksOutput {
+    public func listSecurityRequirementPacks(_ input: ListSecurityRequirementPacksInput, logger: Logger = .current) async throws -> ListSecurityRequirementPacksOutput {
         try await self.client.execute(
             operation: "ListSecurityRequirementPacks", 
             path: "/ListSecurityRequirementPacks", 
@@ -2449,7 +2449,7 @@ public struct SecurityAgent: AWSService {
         filter: ListSecurityRequirementPackFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityRequirementPacksOutput {
         let input = ListSecurityRequirementPacksInput(
             filter: filter, 
@@ -2462,7 +2462,7 @@ public struct SecurityAgent: AWSService {
     /// Lists security requirements within a pack.
     @Sendable
     @inlinable
-    public func listSecurityRequirements(_ input: ListSecurityRequirementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityRequirementsOutput {
+    public func listSecurityRequirements(_ input: ListSecurityRequirementsInput, logger: Logger = .current) async throws -> ListSecurityRequirementsOutput {
         try await self.client.execute(
             operation: "ListSecurityRequirements", 
             path: "/ListSecurityRequirements", 
@@ -2484,7 +2484,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityRequirementsOutput {
         let input = ListSecurityRequirementsInput(
             maxResults: maxResults, 
@@ -2497,7 +2497,7 @@ public struct SecurityAgent: AWSService {
     /// Returns the tags associated with the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2515,7 +2515,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -2526,7 +2526,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of target domain summaries in your account.
     @Sendable
     @inlinable
-    public func listTargetDomains(_ input: ListTargetDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetDomainsOutput {
+    public func listTargetDomains(_ input: ListTargetDomainsInput, logger: Logger = .current) async throws -> ListTargetDomainsOutput {
         try await self.client.execute(
             operation: "ListTargetDomains", 
             path: "/ListTargetDomains", 
@@ -2546,7 +2546,7 @@ public struct SecurityAgent: AWSService {
     public func listTargetDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetDomainsOutput {
         let input = ListTargetDomainsInput(
             maxResults: maxResults, 
@@ -2558,7 +2558,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of task summaries for the specified threat model job.
     @Sendable
     @inlinable
-    public func listThreatModelJobTasks(_ input: ListThreatModelJobTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThreatModelJobTasksOutput {
+    public func listThreatModelJobTasks(_ input: ListThreatModelJobTasksInput, logger: Logger = .current) async throws -> ListThreatModelJobTasksOutput {
         try await self.client.execute(
             operation: "ListThreatModelJobTasks", 
             path: "/ListThreatModelJobTasks", 
@@ -2582,7 +2582,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         threatModelJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThreatModelJobTasksOutput {
         let input = ListThreatModelJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -2596,7 +2596,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of threat model job summaries for the specified threat model.
     @Sendable
     @inlinable
-    public func listThreatModelJobs(_ input: ListThreatModelJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThreatModelJobsOutput {
+    public func listThreatModelJobs(_ input: ListThreatModelJobsInput, logger: Logger = .current) async throws -> ListThreatModelJobsOutput {
         try await self.client.execute(
             operation: "ListThreatModelJobs", 
             path: "/ListThreatModelJobs", 
@@ -2620,7 +2620,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         threatModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThreatModelJobsOutput {
         let input = ListThreatModelJobsInput(
             agentSpaceId: agentSpaceId, 
@@ -2634,7 +2634,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of threat model summaries for the specified agent space.
     @Sendable
     @inlinable
-    public func listThreatModels(_ input: ListThreatModelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThreatModelsOutput {
+    public func listThreatModels(_ input: ListThreatModelsInput, logger: Logger = .current) async throws -> ListThreatModelsOutput {
         try await self.client.execute(
             operation: "ListThreatModels", 
             path: "/ListThreatModels", 
@@ -2656,7 +2656,7 @@ public struct SecurityAgent: AWSService {
         agentSpaceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThreatModelsOutput {
         let input = ListThreatModelsInput(
             agentSpaceId: agentSpaceId, 
@@ -2669,7 +2669,7 @@ public struct SecurityAgent: AWSService {
     /// Returns a paginated list of threats for a threat model job.
     @Sendable
     @inlinable
-    public func listThreats(_ input: ListThreatsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThreatsOutput {
+    public func listThreats(_ input: ListThreatsInput, logger: Logger = .current) async throws -> ListThreatsOutput {
         try await self.client.execute(
             operation: "ListThreats", 
             path: "/ListThreats", 
@@ -2693,7 +2693,7 @@ public struct SecurityAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         threatJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThreatsOutput {
         let input = ListThreatsInput(
             agentSpaceId: agentSpaceId, 
@@ -2707,7 +2707,7 @@ public struct SecurityAgent: AWSService {
     /// Initiates code remediation for one or more security findings. This creates pull requests in integrated repositories to fix the identified vulnerabilities.
     @Sendable
     @inlinable
-    public func startCodeRemediation(_ input: StartCodeRemediationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCodeRemediationOutput {
+    public func startCodeRemediation(_ input: StartCodeRemediationInput, logger: Logger = .current) async throws -> StartCodeRemediationOutput {
         try await self.client.execute(
             operation: "StartCodeRemediation", 
             path: "/StartCodeRemediation", 
@@ -2731,7 +2731,7 @@ public struct SecurityAgent: AWSService {
         codeReviewJobId: String? = nil,
         findingIds: [String],
         pentestJobId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCodeRemediationOutput {
         let input = StartCodeRemediationInput(
             agentSpaceId: agentSpaceId, 
@@ -2745,7 +2745,7 @@ public struct SecurityAgent: AWSService {
     /// Starts a new code review job for a code review configuration. The job executes the security-focused code analysis defined in the code review.
     @Sendable
     @inlinable
-    public func startCodeReviewJob(_ input: StartCodeReviewJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCodeReviewJobOutput {
+    public func startCodeReviewJob(_ input: StartCodeReviewJobInput, logger: Logger = .current) async throws -> StartCodeReviewJobOutput {
         try await self.client.execute(
             operation: "StartCodeReviewJob", 
             path: "/StartCodeReviewJob", 
@@ -2767,7 +2767,7 @@ public struct SecurityAgent: AWSService {
         agentSpaceId: String,
         codeReviewId: String,
         diffSource: DiffSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCodeReviewJobOutput {
         let input = StartCodeReviewJobInput(
             agentSpaceId: agentSpaceId, 
@@ -2780,7 +2780,7 @@ public struct SecurityAgent: AWSService {
     /// Starts a new pentest job for a pentest configuration. The job executes the security tests defined in the pentest.
     @Sendable
     @inlinable
-    public func startPentestJob(_ input: StartPentestJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPentestJobOutput {
+    public func startPentestJob(_ input: StartPentestJobInput, logger: Logger = .current) async throws -> StartPentestJobOutput {
         try await self.client.execute(
             operation: "StartPentestJob", 
             path: "/StartPentestJob", 
@@ -2806,7 +2806,7 @@ public struct SecurityAgent: AWSService {
         pentestId: String,
         scopeChanges: [ScopeChange]? = nil,
         selectedFindingIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPentestJobOutput {
         let input = StartPentestJobInput(
             agentSpaceId: agentSpaceId, 
@@ -2821,7 +2821,7 @@ public struct SecurityAgent: AWSService {
     /// Starts a new threat model job for a threat model configuration.
     @Sendable
     @inlinable
-    public func startThreatModelJob(_ input: StartThreatModelJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartThreatModelJobOutput {
+    public func startThreatModelJob(_ input: StartThreatModelJobInput, logger: Logger = .current) async throws -> StartThreatModelJobOutput {
         try await self.client.execute(
             operation: "StartThreatModelJob", 
             path: "/StartThreatModelJob", 
@@ -2841,7 +2841,7 @@ public struct SecurityAgent: AWSService {
     public func startThreatModelJob(
         agentSpaceId: String,
         threatModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartThreatModelJobOutput {
         let input = StartThreatModelJobInput(
             agentSpaceId: agentSpaceId, 
@@ -2853,7 +2853,7 @@ public struct SecurityAgent: AWSService {
     /// Stops a running code review job. The job transitions to a stopping state and then to stopped after cleanup completes.
     @Sendable
     @inlinable
-    public func stopCodeReviewJob(_ input: StopCodeReviewJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCodeReviewJobOutput {
+    public func stopCodeReviewJob(_ input: StopCodeReviewJobInput, logger: Logger = .current) async throws -> StopCodeReviewJobOutput {
         try await self.client.execute(
             operation: "StopCodeReviewJob", 
             path: "/StopCodeReviewJob", 
@@ -2873,7 +2873,7 @@ public struct SecurityAgent: AWSService {
     public func stopCodeReviewJob(
         agentSpaceId: String,
         codeReviewJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCodeReviewJobOutput {
         let input = StopCodeReviewJobInput(
             agentSpaceId: agentSpaceId, 
@@ -2885,7 +2885,7 @@ public struct SecurityAgent: AWSService {
     /// Stops a running pentest job. The job transitions to a stopping state and then to stopped after cleanup completes.
     @Sendable
     @inlinable
-    public func stopPentestJob(_ input: StopPentestJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPentestJobOutput {
+    public func stopPentestJob(_ input: StopPentestJobInput, logger: Logger = .current) async throws -> StopPentestJobOutput {
         try await self.client.execute(
             operation: "StopPentestJob", 
             path: "/StopPentestJob", 
@@ -2905,7 +2905,7 @@ public struct SecurityAgent: AWSService {
     public func stopPentestJob(
         agentSpaceId: String,
         pentestJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPentestJobOutput {
         let input = StopPentestJobInput(
             agentSpaceId: agentSpaceId, 
@@ -2917,7 +2917,7 @@ public struct SecurityAgent: AWSService {
     /// Stops a running threat model job.
     @Sendable
     @inlinable
-    public func stopThreatModelJob(_ input: StopThreatModelJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopThreatModelJobOutput {
+    public func stopThreatModelJob(_ input: StopThreatModelJobInput, logger: Logger = .current) async throws -> StopThreatModelJobOutput {
         try await self.client.execute(
             operation: "StopThreatModelJob", 
             path: "/StopThreatModelJob", 
@@ -2937,7 +2937,7 @@ public struct SecurityAgent: AWSService {
     public func stopThreatModelJob(
         agentSpaceId: String,
         threatModelJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopThreatModelJobOutput {
         let input = StopThreatModelJobInput(
             agentSpaceId: agentSpaceId, 
@@ -2949,7 +2949,7 @@ public struct SecurityAgent: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2969,7 +2969,7 @@ public struct SecurityAgent: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -2981,7 +2981,7 @@ public struct SecurityAgent: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3001,7 +3001,7 @@ public struct SecurityAgent: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -3013,7 +3013,7 @@ public struct SecurityAgent: AWSService {
     /// Updates the configuration of an existing agent space, including its name, description, AWS resources, target domains, and code review settings.
     @Sendable
     @inlinable
-    public func updateAgentSpace(_ input: UpdateAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentSpaceOutput {
+    public func updateAgentSpace(_ input: UpdateAgentSpaceInput, logger: Logger = .current) async throws -> UpdateAgentSpaceOutput {
         try await self.client.execute(
             operation: "UpdateAgentSpace", 
             path: "/UpdateAgentSpace", 
@@ -3041,7 +3041,7 @@ public struct SecurityAgent: AWSService {
         description: String? = nil,
         name: String? = nil,
         targetDomainIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentSpaceOutput {
         let input = UpdateAgentSpaceInput(
             agentSpaceId: agentSpaceId, 
@@ -3057,7 +3057,7 @@ public struct SecurityAgent: AWSService {
     /// Updates the configuration of an existing application, including the IAM role and default KMS key.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/UpdateApplication", 
@@ -3079,7 +3079,7 @@ public struct SecurityAgent: AWSService {
         applicationId: String,
         defaultKmsKeyId: String? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationId: applicationId, 
@@ -3092,7 +3092,7 @@ public struct SecurityAgent: AWSService {
     /// Updates an existing code review configuration.
     @Sendable
     @inlinable
-    public func updateCodeReview(_ input: UpdateCodeReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCodeReviewOutput {
+    public func updateCodeReview(_ input: UpdateCodeReviewInput, logger: Logger = .current) async throws -> UpdateCodeReviewOutput {
         try await self.client.execute(
             operation: "UpdateCodeReview", 
             path: "/UpdateCodeReview", 
@@ -3130,7 +3130,7 @@ public struct SecurityAgent: AWSService {
         serviceRole: String? = nil,
         title: String? = nil,
         validationMode: ValidationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCodeReviewOutput {
         let input = UpdateCodeReviewInput(
             agentSpaceId: agentSpaceId, 
@@ -3151,7 +3151,7 @@ public struct SecurityAgent: AWSService {
     /// Updates the status or risk level of a security finding.
     @Sendable
     @inlinable
-    public func updateFinding(_ input: UpdateFindingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFindingOutput {
+    public func updateFinding(_ input: UpdateFindingInput, logger: Logger = .current) async throws -> UpdateFindingOutput {
         try await self.client.execute(
             operation: "UpdateFinding", 
             path: "/UpdateFinding", 
@@ -3189,7 +3189,7 @@ public struct SecurityAgent: AWSService {
         riskScore: String? = nil,
         riskType: String? = nil,
         status: FindingStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFindingOutput {
         let input = UpdateFindingInput(
             agentSpaceId: agentSpaceId, 
@@ -3210,7 +3210,7 @@ public struct SecurityAgent: AWSService {
     /// Updates the integrated resources for an agent space, including their capabilities.
     @Sendable
     @inlinable
-    public func updateIntegratedResources(_ input: UpdateIntegratedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntegratedResourcesOutput {
+    public func updateIntegratedResources(_ input: UpdateIntegratedResourcesInput, logger: Logger = .current) async throws -> UpdateIntegratedResourcesOutput {
         try await self.client.execute(
             operation: "UpdateIntegratedResources", 
             path: "/UpdateIntegratedResources", 
@@ -3232,7 +3232,7 @@ public struct SecurityAgent: AWSService {
         agentSpaceId: String,
         integrationId: String,
         items: [IntegratedResourceInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntegratedResourcesOutput {
         let input = UpdateIntegratedResourcesInput(
             agentSpaceId: agentSpaceId, 
@@ -3245,7 +3245,7 @@ public struct SecurityAgent: AWSService {
     /// Updates an existing pentest configuration.
     @Sendable
     @inlinable
-    public func updatePentest(_ input: UpdatePentestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePentestOutput {
+    public func updatePentest(_ input: UpdatePentestInput, logger: Logger = .current) async throws -> UpdatePentestOutput {
         try await self.client.execute(
             operation: "UpdatePentest", 
             path: "/UpdatePentest", 
@@ -3291,7 +3291,7 @@ public struct SecurityAgent: AWSService {
         serviceRole: String? = nil,
         title: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePentestOutput {
         let input = UpdatePentestInput(
             agentSpaceId: agentSpaceId, 
@@ -3316,7 +3316,7 @@ public struct SecurityAgent: AWSService {
     /// Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.
     @Sendable
     @inlinable
-    public func updatePrivateConnectionCertificate(_ input: UpdatePrivateConnectionCertificateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePrivateConnectionCertificateOutput {
+    public func updatePrivateConnectionCertificate(_ input: UpdatePrivateConnectionCertificateInput, logger: Logger = .current) async throws -> UpdatePrivateConnectionCertificateOutput {
         try await self.client.execute(
             operation: "UpdatePrivateConnectionCertificate", 
             path: "/UpdatePrivateConnectionCertificate", 
@@ -3336,7 +3336,7 @@ public struct SecurityAgent: AWSService {
     public func updatePrivateConnectionCertificate(
         certificate: String,
         privateConnectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePrivateConnectionCertificateOutput {
         let input = UpdatePrivateConnectionCertificateInput(
             certificate: certificate, 
@@ -3348,7 +3348,7 @@ public struct SecurityAgent: AWSService {
     /// Updates a security requirement pack. For customer managed packs, both metadata and status can be updated. For AWS managed packs, only status can be updated.
     @Sendable
     @inlinable
-    public func updateSecurityRequirementPack(_ input: UpdateSecurityRequirementPackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityRequirementPackOutput {
+    public func updateSecurityRequirementPack(_ input: UpdateSecurityRequirementPackInput, logger: Logger = .current) async throws -> UpdateSecurityRequirementPackOutput {
         try await self.client.execute(
             operation: "UpdateSecurityRequirementPack", 
             path: "/UpdateSecurityRequirementPack", 
@@ -3372,7 +3372,7 @@ public struct SecurityAgent: AWSService {
         name: String? = nil,
         packId: String,
         status: SecurityRequirementPackStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityRequirementPackOutput {
         let input = UpdateSecurityRequirementPackInput(
             description: description, 
@@ -3386,7 +3386,7 @@ public struct SecurityAgent: AWSService {
     /// Updates the verification method for a target domain.
     @Sendable
     @inlinable
-    public func updateTargetDomain(_ input: UpdateTargetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTargetDomainOutput {
+    public func updateTargetDomain(_ input: UpdateTargetDomainInput, logger: Logger = .current) async throws -> UpdateTargetDomainOutput {
         try await self.client.execute(
             operation: "UpdateTargetDomain", 
             path: "/UpdateTargetDomain", 
@@ -3406,7 +3406,7 @@ public struct SecurityAgent: AWSService {
     public func updateTargetDomain(
         targetDomainId: String,
         verificationMethod: DomainVerificationMethod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTargetDomainOutput {
         let input = UpdateTargetDomainInput(
             targetDomainId: targetDomainId, 
@@ -3418,7 +3418,7 @@ public struct SecurityAgent: AWSService {
     /// Updates a threat.
     @Sendable
     @inlinable
-    public func updateThreat(_ input: UpdateThreatInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThreatOutput {
+    public func updateThreat(_ input: UpdateThreatInput, logger: Logger = .current) async throws -> UpdateThreatOutput {
         try await self.client.execute(
             operation: "UpdateThreat", 
             path: "/UpdateThreat", 
@@ -3466,7 +3466,7 @@ public struct SecurityAgent: AWSService {
         threatImpact: String? = nil,
         threatSource: String? = nil,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThreatOutput {
         let input = UpdateThreatInput(
             agentSpaceId: agentSpaceId, 
@@ -3492,7 +3492,7 @@ public struct SecurityAgent: AWSService {
     /// Updates an existing threat model configuration.
     @Sendable
     @inlinable
-    public func updateThreatModel(_ input: UpdateThreatModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThreatModelOutput {
+    public func updateThreatModel(_ input: UpdateThreatModelInput, logger: Logger = .current) async throws -> UpdateThreatModelOutput {
         try await self.client.execute(
             operation: "UpdateThreatModel", 
             path: "/UpdateThreatModel", 
@@ -3526,7 +3526,7 @@ public struct SecurityAgent: AWSService {
         serviceRole: String? = nil,
         threatModelId: String,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThreatModelOutput {
         let input = UpdateThreatModelInput(
             agentSpaceId: agentSpaceId, 
@@ -3545,7 +3545,7 @@ public struct SecurityAgent: AWSService {
     /// Initiates verification of a target domain. This checks whether the domain ownership verification token has been properly configured.
     @Sendable
     @inlinable
-    public func verifyTargetDomain(_ input: VerifyTargetDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyTargetDomainOutput {
+    public func verifyTargetDomain(_ input: VerifyTargetDomainInput, logger: Logger = .current) async throws -> VerifyTargetDomainOutput {
         try await self.client.execute(
             operation: "VerifyTargetDomain", 
             path: "/VerifyTargetDomain", 
@@ -3563,7 +3563,7 @@ public struct SecurityAgent: AWSService {
     @inlinable
     public func verifyTargetDomain(
         targetDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyTargetDomainOutput {
         let input = VerifyTargetDomainInput(
             targetDomainId: targetDomainId
@@ -3593,7 +3593,7 @@ extension SecurityAgent {
     @inlinable
     public func listActorMessagesPaginator(
         _ input: ListActorMessagesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActorMessagesInput, ListActorMessagesOutput> {
         return .init(
             input: input,
@@ -3617,7 +3617,7 @@ extension SecurityAgent {
         agentSpaceId: String,
         maxResults: Int? = nil,
         pentestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActorMessagesInput, ListActorMessagesOutput> {
         let input = ListActorMessagesInput(
             actorIdentifier: actorIdentifier, 
@@ -3636,7 +3636,7 @@ extension SecurityAgent {
     @inlinable
     public func listAgentSpacesPaginator(
         _ input: ListAgentSpacesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentSpacesInput, ListAgentSpacesOutput> {
         return .init(
             input: input,
@@ -3654,7 +3654,7 @@ extension SecurityAgent {
     @inlinable
     public func listAgentSpacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentSpacesInput, ListAgentSpacesOutput> {
         let input = ListAgentSpacesInput(
             maxResults: maxResults
@@ -3670,7 +3670,7 @@ extension SecurityAgent {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -3688,7 +3688,7 @@ extension SecurityAgent {
     @inlinable
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults
@@ -3704,7 +3704,7 @@ extension SecurityAgent {
     @inlinable
     public func listArtifactsPaginator(
         _ input: ListArtifactsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListArtifactsInput, ListArtifactsOutput> {
         return .init(
             input: input,
@@ -3724,7 +3724,7 @@ extension SecurityAgent {
     public func listArtifactsPaginator(
         agentSpaceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListArtifactsInput, ListArtifactsOutput> {
         let input = ListArtifactsInput(
             agentSpaceId: agentSpaceId, 
@@ -3741,7 +3741,7 @@ extension SecurityAgent {
     @inlinable
     public func listCodeReviewJobTasksPaginator(
         _ input: ListCodeReviewJobTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodeReviewJobTasksInput, ListCodeReviewJobTasksOutput> {
         return .init(
             input: input,
@@ -3767,7 +3767,7 @@ extension SecurityAgent {
         codeReviewJobId: String? = nil,
         maxResults: Int? = nil,
         stepName: StepName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodeReviewJobTasksInput, ListCodeReviewJobTasksOutput> {
         let input = ListCodeReviewJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -3787,7 +3787,7 @@ extension SecurityAgent {
     @inlinable
     public func listCodeReviewJobsForCodeReviewPaginator(
         _ input: ListCodeReviewJobsForCodeReviewInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodeReviewJobsForCodeReviewInput, ListCodeReviewJobsForCodeReviewOutput> {
         return .init(
             input: input,
@@ -3809,7 +3809,7 @@ extension SecurityAgent {
         agentSpaceId: String,
         codeReviewId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodeReviewJobsForCodeReviewInput, ListCodeReviewJobsForCodeReviewOutput> {
         let input = ListCodeReviewJobsForCodeReviewInput(
             agentSpaceId: agentSpaceId, 
@@ -3827,7 +3827,7 @@ extension SecurityAgent {
     @inlinable
     public func listCodeReviewsPaginator(
         _ input: ListCodeReviewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodeReviewsInput, ListCodeReviewsOutput> {
         return .init(
             input: input,
@@ -3847,7 +3847,7 @@ extension SecurityAgent {
     public func listCodeReviewsPaginator(
         agentSpaceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodeReviewsInput, ListCodeReviewsOutput> {
         let input = ListCodeReviewsInput(
             agentSpaceId: agentSpaceId, 
@@ -3864,7 +3864,7 @@ extension SecurityAgent {
     @inlinable
     public func listDiscoveredEndpointsPaginator(
         _ input: ListDiscoveredEndpointsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDiscoveredEndpointsInput, ListDiscoveredEndpointsOutput> {
         return .init(
             input: input,
@@ -3888,7 +3888,7 @@ extension SecurityAgent {
         maxResults: Int? = nil,
         pentestJobId: String,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDiscoveredEndpointsInput, ListDiscoveredEndpointsOutput> {
         let input = ListDiscoveredEndpointsInput(
             agentSpaceId: agentSpaceId, 
@@ -3907,7 +3907,7 @@ extension SecurityAgent {
     @inlinable
     public func listFindingsPaginator(
         _ input: ListFindingsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingsInput, ListFindingsOutput> {
         return .init(
             input: input,
@@ -3941,7 +3941,7 @@ extension SecurityAgent {
         riskLevel: RiskLevel? = nil,
         riskType: String? = nil,
         status: FindingStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingsInput, ListFindingsOutput> {
         let input = ListFindingsInput(
             agentSpaceId: agentSpaceId, 
@@ -3965,7 +3965,7 @@ extension SecurityAgent {
     @inlinable
     public func listIntegratedResourcesPaginator(
         _ input: ListIntegratedResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntegratedResourcesInput, ListIntegratedResourcesOutput> {
         return .init(
             input: input,
@@ -3989,7 +3989,7 @@ extension SecurityAgent {
         integrationId: String? = nil,
         maxResults: Int? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntegratedResourcesInput, ListIntegratedResourcesOutput> {
         let input = ListIntegratedResourcesInput(
             agentSpaceId: agentSpaceId, 
@@ -4008,7 +4008,7 @@ extension SecurityAgent {
     @inlinable
     public func listIntegrationsPaginator(
         _ input: ListIntegrationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIntegrationsInput, ListIntegrationsOutput> {
         return .init(
             input: input,
@@ -4028,7 +4028,7 @@ extension SecurityAgent {
     public func listIntegrationsPaginator(
         filter: IntegrationFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIntegrationsInput, ListIntegrationsOutput> {
         let input = ListIntegrationsInput(
             filter: filter, 
@@ -4045,7 +4045,7 @@ extension SecurityAgent {
     @inlinable
     public func listMembershipsPaginator(
         _ input: ListMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembershipsRequest, ListMembershipsResponse> {
         return .init(
             input: input,
@@ -4069,7 +4069,7 @@ extension SecurityAgent {
         applicationId: String,
         maxResults: Int? = nil,
         memberType: MembershipTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembershipsRequest, ListMembershipsResponse> {
         let input = ListMembershipsRequest(
             agentSpaceId: agentSpaceId, 
@@ -4088,7 +4088,7 @@ extension SecurityAgent {
     @inlinable
     public func listPentestJobTasksPaginator(
         _ input: ListPentestJobTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPentestJobTasksInput, ListPentestJobTasksOutput> {
         return .init(
             input: input,
@@ -4114,7 +4114,7 @@ extension SecurityAgent {
         maxResults: Int? = nil,
         pentestJobId: String? = nil,
         stepName: StepName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPentestJobTasksInput, ListPentestJobTasksOutput> {
         let input = ListPentestJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -4134,7 +4134,7 @@ extension SecurityAgent {
     @inlinable
     public func listPentestJobsForPentestPaginator(
         _ input: ListPentestJobsForPentestInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPentestJobsForPentestInput, ListPentestJobsForPentestOutput> {
         return .init(
             input: input,
@@ -4158,7 +4158,7 @@ extension SecurityAgent {
         jobType: JobType? = nil,
         maxResults: Int? = nil,
         pentestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPentestJobsForPentestInput, ListPentestJobsForPentestOutput> {
         let input = ListPentestJobsForPentestInput(
             agentSpaceId: agentSpaceId, 
@@ -4177,7 +4177,7 @@ extension SecurityAgent {
     @inlinable
     public func listPentestsPaginator(
         _ input: ListPentestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPentestsInput, ListPentestsOutput> {
         return .init(
             input: input,
@@ -4197,7 +4197,7 @@ extension SecurityAgent {
     public func listPentestsPaginator(
         agentSpaceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPentestsInput, ListPentestsOutput> {
         let input = ListPentestsInput(
             agentSpaceId: agentSpaceId, 
@@ -4214,7 +4214,7 @@ extension SecurityAgent {
     @inlinable
     public func listPrivateConnectionsPaginator(
         _ input: ListPrivateConnectionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrivateConnectionsInput, ListPrivateConnectionsOutput> {
         return .init(
             input: input,
@@ -4232,7 +4232,7 @@ extension SecurityAgent {
     @inlinable
     public func listPrivateConnectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrivateConnectionsInput, ListPrivateConnectionsOutput> {
         let input = ListPrivateConnectionsInput(
             maxResults: maxResults
@@ -4248,7 +4248,7 @@ extension SecurityAgent {
     @inlinable
     public func listSecurityRequirementPacksPaginator(
         _ input: ListSecurityRequirementPacksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityRequirementPacksInput, ListSecurityRequirementPacksOutput> {
         return .init(
             input: input,
@@ -4268,7 +4268,7 @@ extension SecurityAgent {
     public func listSecurityRequirementPacksPaginator(
         filter: ListSecurityRequirementPackFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityRequirementPacksInput, ListSecurityRequirementPacksOutput> {
         let input = ListSecurityRequirementPacksInput(
             filter: filter, 
@@ -4285,7 +4285,7 @@ extension SecurityAgent {
     @inlinable
     public func listSecurityRequirementsPaginator(
         _ input: ListSecurityRequirementsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityRequirementsInput, ListSecurityRequirementsOutput> {
         return .init(
             input: input,
@@ -4305,7 +4305,7 @@ extension SecurityAgent {
     public func listSecurityRequirementsPaginator(
         maxResults: Int? = nil,
         packId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityRequirementsInput, ListSecurityRequirementsOutput> {
         let input = ListSecurityRequirementsInput(
             maxResults: maxResults, 
@@ -4322,7 +4322,7 @@ extension SecurityAgent {
     @inlinable
     public func listTargetDomainsPaginator(
         _ input: ListTargetDomainsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetDomainsInput, ListTargetDomainsOutput> {
         return .init(
             input: input,
@@ -4340,7 +4340,7 @@ extension SecurityAgent {
     @inlinable
     public func listTargetDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetDomainsInput, ListTargetDomainsOutput> {
         let input = ListTargetDomainsInput(
             maxResults: maxResults
@@ -4356,7 +4356,7 @@ extension SecurityAgent {
     @inlinable
     public func listThreatModelJobTasksPaginator(
         _ input: ListThreatModelJobTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThreatModelJobTasksInput, ListThreatModelJobTasksOutput> {
         return .init(
             input: input,
@@ -4378,7 +4378,7 @@ extension SecurityAgent {
         agentSpaceId: String,
         maxResults: Int? = nil,
         threatModelJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThreatModelJobTasksInput, ListThreatModelJobTasksOutput> {
         let input = ListThreatModelJobTasksInput(
             agentSpaceId: agentSpaceId, 
@@ -4396,7 +4396,7 @@ extension SecurityAgent {
     @inlinable
     public func listThreatModelJobsPaginator(
         _ input: ListThreatModelJobsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThreatModelJobsInput, ListThreatModelJobsOutput> {
         return .init(
             input: input,
@@ -4418,7 +4418,7 @@ extension SecurityAgent {
         agentSpaceId: String,
         maxResults: Int? = nil,
         threatModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThreatModelJobsInput, ListThreatModelJobsOutput> {
         let input = ListThreatModelJobsInput(
             agentSpaceId: agentSpaceId, 
@@ -4436,7 +4436,7 @@ extension SecurityAgent {
     @inlinable
     public func listThreatModelsPaginator(
         _ input: ListThreatModelsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThreatModelsInput, ListThreatModelsOutput> {
         return .init(
             input: input,
@@ -4456,7 +4456,7 @@ extension SecurityAgent {
     public func listThreatModelsPaginator(
         agentSpaceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThreatModelsInput, ListThreatModelsOutput> {
         let input = ListThreatModelsInput(
             agentSpaceId: agentSpaceId, 
@@ -4473,7 +4473,7 @@ extension SecurityAgent {
     @inlinable
     public func listThreatsPaginator(
         _ input: ListThreatsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThreatsInput, ListThreatsOutput> {
         return .init(
             input: input,
@@ -4495,7 +4495,7 @@ extension SecurityAgent {
         agentSpaceId: String,
         maxResults: Int? = nil,
         threatJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThreatsInput, ListThreatsOutput> {
         let input = ListThreatsInput(
             agentSpaceId: agentSpaceId, 

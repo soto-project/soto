@@ -118,7 +118,7 @@ public struct Uxc: AWSService {
     /// Returns the current account customization settings, including account color, visible services, and visible Regions. Settings that you have not configured return their default values: visible Regions and visible services return `null`, and account color returns `none`.  The visibleServices and visibleRegions settings control only the appearance of services and Regions in the Amazon Web Services Management Console. They do not restrict access through the CLI, SDKs, or other APIs.
     @Sendable
     @inlinable
-    public func getAccountCustomizations(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountCustomizationsOutput {
+    public func getAccountCustomizations(logger: Logger = .current) async throws -> GetAccountCustomizationsOutput {
         try await self.client.execute(
             operation: "GetAccountCustomizations", 
             path: "/v1/account-customizations", 
@@ -131,7 +131,7 @@ public struct Uxc: AWSService {
     /// Returns a paginated list of Amazon Web Services service identifiers that you can use as values for the visibleServices setting in UpdateAccountCustomizations. The available services vary by Amazon Web Services partition. Use pagination to retrieve all results.  The visibleServices setting controls only the appearance of services in the Amazon Web Services Management Console. It does not restrict access through the CLI, SDKs, or other APIs.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesOutput {
+    public func listServices(_ input: ListServicesInput, logger: Logger = .current) async throws -> ListServicesOutput {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/v1/services", 
@@ -151,7 +151,7 @@ public struct Uxc: AWSService {
     public func listServices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesOutput {
         let input = ListServicesInput(
             maxResults: maxResults, 
@@ -163,7 +163,7 @@ public struct Uxc: AWSService {
     /// Updates one or more account customization settings. You can update account color, visible services, and visible Regions in a single request. Only the settings that you include in the request body are modified. Omitted settings remain unchanged. To reset a setting to its default behavior, set the value to null for visible Regions and visible services, or none for account color. This operation is idempotent.  The visibleServices and visibleRegions settings control only the appearance of services and Regions in the Amazon Web Services Management Console. They do not restrict access through the CLI, SDKs, or other APIs.
     @Sendable
     @inlinable
-    public func updateAccountCustomizations(_ input: UpdateAccountCustomizationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountCustomizationsOutput {
+    public func updateAccountCustomizations(_ input: UpdateAccountCustomizationsInput, logger: Logger = .current) async throws -> UpdateAccountCustomizationsOutput {
         try await self.client.execute(
             operation: "UpdateAccountCustomizations", 
             path: "/v1/account-customizations", 
@@ -185,7 +185,7 @@ public struct Uxc: AWSService {
         accountColor: AccountColor? = nil,
         visibleRegions: [String]? = nil,
         visibleServices: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountCustomizationsOutput {
         let input = UpdateAccountCustomizationsInput(
             accountColor: accountColor, 
@@ -217,7 +217,7 @@ extension Uxc {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         return .init(
             input: input,
@@ -235,7 +235,7 @@ extension Uxc {
     @inlinable
     public func listServicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         let input = ListServicesInput(
             maxResults: maxResults

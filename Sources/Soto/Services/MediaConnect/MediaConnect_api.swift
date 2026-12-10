@@ -118,7 +118,7 @@ public struct MediaConnect: AWSService {
     ///  Adds outputs to an existing bridge.
     @Sendable
     @inlinable
-    public func addBridgeOutputs(_ input: AddBridgeOutputsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddBridgeOutputsResponse {
+    public func addBridgeOutputs(_ input: AddBridgeOutputsRequest, logger: Logger = .current) async throws -> AddBridgeOutputsResponse {
         try await self.client.execute(
             operation: "AddBridgeOutputs", 
             path: "/v1/bridges/{BridgeArn}/outputs", 
@@ -138,7 +138,7 @@ public struct MediaConnect: AWSService {
     public func addBridgeOutputs(
         bridgeArn: String,
         outputs: [AddBridgeOutputRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddBridgeOutputsResponse {
         let input = AddBridgeOutputsRequest(
             bridgeArn: bridgeArn, 
@@ -150,7 +150,7 @@ public struct MediaConnect: AWSService {
     ///  Adds sources to an existing bridge.
     @Sendable
     @inlinable
-    public func addBridgeSources(_ input: AddBridgeSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddBridgeSourcesResponse {
+    public func addBridgeSources(_ input: AddBridgeSourcesRequest, logger: Logger = .current) async throws -> AddBridgeSourcesResponse {
         try await self.client.execute(
             operation: "AddBridgeSources", 
             path: "/v1/bridges/{BridgeArn}/sources", 
@@ -170,7 +170,7 @@ public struct MediaConnect: AWSService {
     public func addBridgeSources(
         bridgeArn: String,
         sources: [AddBridgeSourceRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddBridgeSourcesResponse {
         let input = AddBridgeSourcesRequest(
             bridgeArn: bridgeArn, 
@@ -182,7 +182,7 @@ public struct MediaConnect: AWSService {
     ///  Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol.
     @Sendable
     @inlinable
-    public func addFlowMediaStreams(_ input: AddFlowMediaStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddFlowMediaStreamsResponse {
+    public func addFlowMediaStreams(_ input: AddFlowMediaStreamsRequest, logger: Logger = .current) async throws -> AddFlowMediaStreamsResponse {
         try await self.client.execute(
             operation: "AddFlowMediaStreams", 
             path: "/v1/flows/{FlowArn}/mediaStreams", 
@@ -202,7 +202,7 @@ public struct MediaConnect: AWSService {
     public func addFlowMediaStreams(
         flowArn: String,
         mediaStreams: [AddMediaStreamRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddFlowMediaStreamsResponse {
         let input = AddFlowMediaStreamsRequest(
             flowArn: flowArn, 
@@ -214,7 +214,7 @@ public struct MediaConnect: AWSService {
     ///  Adds outputs to an existing flow. You can create up to 50 outputs per flow.
     @Sendable
     @inlinable
-    public func addFlowOutputs(_ input: AddFlowOutputsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddFlowOutputsResponse {
+    public func addFlowOutputs(_ input: AddFlowOutputsRequest, logger: Logger = .current) async throws -> AddFlowOutputsResponse {
         try await self.client.execute(
             operation: "AddFlowOutputs", 
             path: "/v1/flows/{FlowArn}/outputs", 
@@ -234,7 +234,7 @@ public struct MediaConnect: AWSService {
     public func addFlowOutputs(
         flowArn: String,
         outputs: [AddOutputRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddFlowOutputsResponse {
         let input = AddFlowOutputsRequest(
             flowArn: flowArn, 
@@ -246,7 +246,7 @@ public struct MediaConnect: AWSService {
     ///  Adds sources to a flow.
     @Sendable
     @inlinable
-    public func addFlowSources(_ input: AddFlowSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddFlowSourcesResponse {
+    public func addFlowSources(_ input: AddFlowSourcesRequest, logger: Logger = .current) async throws -> AddFlowSourcesResponse {
         try await self.client.execute(
             operation: "AddFlowSources", 
             path: "/v1/flows/{FlowArn}/source", 
@@ -266,7 +266,7 @@ public struct MediaConnect: AWSService {
     public func addFlowSources(
         flowArn: String,
         sources: [SetSourceRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddFlowSourcesResponse {
         let input = AddFlowSourcesRequest(
             flowArn: flowArn, 
@@ -278,7 +278,7 @@ public struct MediaConnect: AWSService {
     ///  Adds VPC interfaces to a flow.
     @Sendable
     @inlinable
-    public func addFlowVpcInterfaces(_ input: AddFlowVpcInterfacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddFlowVpcInterfacesResponse {
+    public func addFlowVpcInterfaces(_ input: AddFlowVpcInterfacesRequest, logger: Logger = .current) async throws -> AddFlowVpcInterfacesResponse {
         try await self.client.execute(
             operation: "AddFlowVpcInterfaces", 
             path: "/v1/flows/{FlowArn}/vpcInterfaces", 
@@ -298,7 +298,7 @@ public struct MediaConnect: AWSService {
     public func addFlowVpcInterfaces(
         flowArn: String,
         vpcInterfaces: [VpcInterfaceRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddFlowVpcInterfacesResponse {
         let input = AddFlowVpcInterfacesRequest(
             flowArn: flowArn, 
@@ -310,7 +310,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves information about multiple router inputs in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func batchGetRouterInput(_ input: BatchGetRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRouterInputResponse {
+    public func batchGetRouterInput(_ input: BatchGetRouterInputRequest, logger: Logger = .current) async throws -> BatchGetRouterInputResponse {
         try await self.client.execute(
             operation: "BatchGetRouterInput", 
             path: "/v1/routerInputs", 
@@ -328,7 +328,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func batchGetRouterInput(
         arns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRouterInputResponse {
         let input = BatchGetRouterInputRequest(
             arns: arns
@@ -339,7 +339,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func batchGetRouterNetworkInterface(_ input: BatchGetRouterNetworkInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRouterNetworkInterfaceResponse {
+    public func batchGetRouterNetworkInterface(_ input: BatchGetRouterNetworkInterfaceRequest, logger: Logger = .current) async throws -> BatchGetRouterNetworkInterfaceResponse {
         try await self.client.execute(
             operation: "BatchGetRouterNetworkInterface", 
             path: "/v1/routerNetworkInterfaces", 
@@ -357,7 +357,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func batchGetRouterNetworkInterface(
         arns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRouterNetworkInterfaceResponse {
         let input = BatchGetRouterNetworkInterfaceRequest(
             arns: arns
@@ -368,7 +368,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves information about multiple router outputs in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func batchGetRouterOutput(_ input: BatchGetRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetRouterOutputResponse {
+    public func batchGetRouterOutput(_ input: BatchGetRouterOutputRequest, logger: Logger = .current) async throws -> BatchGetRouterOutputResponse {
         try await self.client.execute(
             operation: "BatchGetRouterOutput", 
             path: "/v1/routerOutputs", 
@@ -386,7 +386,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func batchGetRouterOutput(
         arns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetRouterOutputResponse {
         let input = BatchGetRouterOutputRequest(
             arns: arns
@@ -397,7 +397,7 @@ public struct MediaConnect: AWSService {
     ///  Creates a new bridge. The request must include one source.
     @Sendable
     @inlinable
-    public func createBridge(_ input: CreateBridgeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBridgeResponse {
+    public func createBridge(_ input: CreateBridgeRequest, logger: Logger = .current) async throws -> CreateBridgeResponse {
         try await self.client.execute(
             operation: "CreateBridge", 
             path: "/v1/bridges", 
@@ -427,7 +427,7 @@ public struct MediaConnect: AWSService {
         placementArn: String? = nil,
         sourceFailoverConfig: FailoverConfig? = nil,
         sources: [AddBridgeSourceRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBridgeResponse {
         let input = CreateBridgeRequest(
             egressGatewayBridge: egressGatewayBridge, 
@@ -444,7 +444,7 @@ public struct MediaConnect: AWSService {
     ///  Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50).
     @Sendable
     @inlinable
-    public func createFlow(_ input: CreateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowResponse {
+    public func createFlow(_ input: CreateFlowRequest, logger: Logger = .current) async throws -> CreateFlowResponse {
         try await self.client.execute(
             operation: "CreateFlow", 
             path: "/v1/flows", 
@@ -490,7 +490,7 @@ public struct MediaConnect: AWSService {
         sourceMonitoringConfig: MonitoringConfig? = nil,
         sources: [SetSourceRequest]? = nil,
         vpcInterfaces: [VpcInterfaceRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowResponse {
         let input = CreateFlowRequest(
             availabilityZone: availabilityZone, 
@@ -515,7 +515,7 @@ public struct MediaConnect: AWSService {
     ///  Creates a new gateway. The request must include at least one network (up to four).
     @Sendable
     @inlinable
-    public func createGateway(_ input: CreateGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayResponse {
+    public func createGateway(_ input: CreateGatewayRequest, logger: Logger = .current) async throws -> CreateGatewayResponse {
         try await self.client.execute(
             operation: "CreateGateway", 
             path: "/v1/gateways", 
@@ -537,7 +537,7 @@ public struct MediaConnect: AWSService {
         egressCidrBlocks: [String]? = nil,
         name: String? = nil,
         networks: [GatewayNetwork]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayResponse {
         let input = CreateGatewayRequest(
             egressCidrBlocks: egressCidrBlocks, 
@@ -550,7 +550,7 @@ public struct MediaConnect: AWSService {
     /// Creates a new router input in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func createRouterInput(_ input: CreateRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRouterInputResponse {
+    public func createRouterInput(_ input: CreateRouterInputRequest, logger: Logger = .current) async throws -> CreateRouterInputResponse {
         try await self.client.execute(
             operation: "CreateRouterInput", 
             path: "/v1/routerInput", 
@@ -590,7 +590,7 @@ public struct MediaConnect: AWSService {
         tags: [String: String]? = nil,
         tier: RouterInputTier,
         transitEncryption: RouterInputTransitEncryption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRouterInputResponse {
         let input = CreateRouterInputRequest(
             availabilityZone: availabilityZone, 
@@ -612,7 +612,7 @@ public struct MediaConnect: AWSService {
     /// Creates a new router network interface in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func createRouterNetworkInterface(_ input: CreateRouterNetworkInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRouterNetworkInterfaceResponse {
+    public func createRouterNetworkInterface(_ input: CreateRouterNetworkInterfaceRequest, logger: Logger = .current) async throws -> CreateRouterNetworkInterfaceResponse {
         try await self.client.execute(
             operation: "CreateRouterNetworkInterface", 
             path: "/v1/routerNetworkInterface", 
@@ -638,7 +638,7 @@ public struct MediaConnect: AWSService {
         name: String,
         regionName: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRouterNetworkInterfaceResponse {
         let input = CreateRouterNetworkInterfaceRequest(
             clientToken: clientToken, 
@@ -653,7 +653,7 @@ public struct MediaConnect: AWSService {
     /// Creates a new router output in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func createRouterOutput(_ input: CreateRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRouterOutputResponse {
+    public func createRouterOutput(_ input: CreateRouterOutputRequest, logger: Logger = .current) async throws -> CreateRouterOutputResponse {
         try await self.client.execute(
             operation: "CreateRouterOutput", 
             path: "/v1/routerOutput", 
@@ -691,7 +691,7 @@ public struct MediaConnect: AWSService {
         routingScope: RoutingScope,
         tags: [String: String]? = nil,
         tier: RouterOutputTier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRouterOutputResponse {
         let input = CreateRouterOutputRequest(
             availabilityZone: availabilityZone, 
@@ -712,7 +712,7 @@ public struct MediaConnect: AWSService {
     ///  Deletes a bridge. Before you can delete a bridge, you must stop the bridge.
     @Sendable
     @inlinable
-    public func deleteBridge(_ input: DeleteBridgeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBridgeResponse {
+    public func deleteBridge(_ input: DeleteBridgeRequest, logger: Logger = .current) async throws -> DeleteBridgeResponse {
         try await self.client.execute(
             operation: "DeleteBridge", 
             path: "/v1/bridges/{BridgeArn}", 
@@ -730,7 +730,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func deleteBridge(
         bridgeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBridgeResponse {
         let input = DeleteBridgeRequest(
             bridgeArn: bridgeArn
@@ -741,7 +741,7 @@ public struct MediaConnect: AWSService {
     ///  Deletes a flow. Before you can delete a flow, you must stop the flow.
     @Sendable
     @inlinable
-    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowResponse {
+    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = .current) async throws -> DeleteFlowResponse {
         try await self.client.execute(
             operation: "DeleteFlow", 
             path: "/v1/flows/{FlowArn}", 
@@ -759,7 +759,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func deleteFlow(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowResponse {
         let input = DeleteFlowRequest(
             flowArn: flowArn
@@ -770,7 +770,7 @@ public struct MediaConnect: AWSService {
     ///  Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges.
     @Sendable
     @inlinable
-    public func deleteGateway(_ input: DeleteGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayResponse {
+    public func deleteGateway(_ input: DeleteGatewayRequest, logger: Logger = .current) async throws -> DeleteGatewayResponse {
         try await self.client.execute(
             operation: "DeleteGateway", 
             path: "/v1/gateways/{GatewayArn}", 
@@ -788,7 +788,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func deleteGateway(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayResponse {
         let input = DeleteGatewayRequest(
             gatewayArn: gatewayArn
@@ -799,7 +799,7 @@ public struct MediaConnect: AWSService {
     /// Deletes a router input from AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func deleteRouterInput(_ input: DeleteRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRouterInputResponse {
+    public func deleteRouterInput(_ input: DeleteRouterInputRequest, logger: Logger = .current) async throws -> DeleteRouterInputResponse {
         try await self.client.execute(
             operation: "DeleteRouterInput", 
             path: "/v1/routerInput/{Arn}", 
@@ -817,7 +817,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func deleteRouterInput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRouterInputResponse {
         let input = DeleteRouterInputRequest(
             arn: arn
@@ -828,7 +828,7 @@ public struct MediaConnect: AWSService {
     /// Deletes a router network interface from AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func deleteRouterNetworkInterface(_ input: DeleteRouterNetworkInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRouterNetworkInterfaceResponse {
+    public func deleteRouterNetworkInterface(_ input: DeleteRouterNetworkInterfaceRequest, logger: Logger = .current) async throws -> DeleteRouterNetworkInterfaceResponse {
         try await self.client.execute(
             operation: "DeleteRouterNetworkInterface", 
             path: "/v1/routerNetworkInterface/{Arn}", 
@@ -846,7 +846,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func deleteRouterNetworkInterface(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRouterNetworkInterfaceResponse {
         let input = DeleteRouterNetworkInterfaceRequest(
             arn: arn
@@ -857,7 +857,7 @@ public struct MediaConnect: AWSService {
     /// Deletes a router output from AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func deleteRouterOutput(_ input: DeleteRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRouterOutputResponse {
+    public func deleteRouterOutput(_ input: DeleteRouterOutputRequest, logger: Logger = .current) async throws -> DeleteRouterOutputResponse {
         try await self.client.execute(
             operation: "DeleteRouterOutput", 
             path: "/v1/routerOutput/{Arn}", 
@@ -875,7 +875,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func deleteRouterOutput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRouterOutputResponse {
         let input = DeleteRouterOutputRequest(
             arn: arn
@@ -886,7 +886,7 @@ public struct MediaConnect: AWSService {
     ///  Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option.
     @Sendable
     @inlinable
-    public func deregisterGatewayInstance(_ input: DeregisterGatewayInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterGatewayInstanceResponse {
+    public func deregisterGatewayInstance(_ input: DeregisterGatewayInstanceRequest, logger: Logger = .current) async throws -> DeregisterGatewayInstanceResponse {
         try await self.client.execute(
             operation: "DeregisterGatewayInstance", 
             path: "/v1/gateway-instances/{GatewayInstanceArn}", 
@@ -906,7 +906,7 @@ public struct MediaConnect: AWSService {
     public func deregisterGatewayInstance(
         force: Bool? = nil,
         gatewayInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterGatewayInstanceResponse {
         let input = DeregisterGatewayInstanceRequest(
             force: force, 
@@ -918,7 +918,7 @@ public struct MediaConnect: AWSService {
     ///  Displays the details of a bridge.
     @Sendable
     @inlinable
-    public func describeBridge(_ input: DescribeBridgeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBridgeResponse {
+    public func describeBridge(_ input: DescribeBridgeRequest, logger: Logger = .current) async throws -> DescribeBridgeResponse {
         try await self.client.execute(
             operation: "DescribeBridge", 
             path: "/v1/bridges/{BridgeArn}", 
@@ -936,7 +936,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeBridge(
         bridgeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBridgeResponse {
         let input = DescribeBridgeRequest(
             bridgeArn: bridgeArn
@@ -947,7 +947,7 @@ public struct MediaConnect: AWSService {
     ///  Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.
     @Sendable
     @inlinable
-    public func describeFlow(_ input: DescribeFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowResponse {
+    public func describeFlow(_ input: DescribeFlowRequest, logger: Logger = .current) async throws -> DescribeFlowResponse {
         try await self.client.execute(
             operation: "DescribeFlow", 
             path: "/v1/flows/{FlowArn}", 
@@ -965,7 +965,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeFlow(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowResponse {
         let input = DescribeFlowRequest(
             flowArn: flowArn
@@ -976,7 +976,7 @@ public struct MediaConnect: AWSService {
     ///  The DescribeFlowSourceMetadata API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data.
     @Sendable
     @inlinable
-    public func describeFlowSourceMetadata(_ input: DescribeFlowSourceMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowSourceMetadataResponse {
+    public func describeFlowSourceMetadata(_ input: DescribeFlowSourceMetadataRequest, logger: Logger = .current) async throws -> DescribeFlowSourceMetadataResponse {
         try await self.client.execute(
             operation: "DescribeFlowSourceMetadata", 
             path: "/v1/flows/{FlowArn}/source-metadata", 
@@ -994,7 +994,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeFlowSourceMetadata(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowSourceMetadataResponse {
         let input = DescribeFlowSourceMetadataRequest(
             flowArn: flowArn
@@ -1005,7 +1005,7 @@ public struct MediaConnect: AWSService {
     ///  Describes the thumbnail for the flow source.
     @Sendable
     @inlinable
-    public func describeFlowSourceThumbnail(_ input: DescribeFlowSourceThumbnailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowSourceThumbnailResponse {
+    public func describeFlowSourceThumbnail(_ input: DescribeFlowSourceThumbnailRequest, logger: Logger = .current) async throws -> DescribeFlowSourceThumbnailResponse {
         try await self.client.execute(
             operation: "DescribeFlowSourceThumbnail", 
             path: "/v1/flows/{FlowArn}/source-thumbnail", 
@@ -1023,7 +1023,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeFlowSourceThumbnail(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowSourceThumbnailResponse {
         let input = DescribeFlowSourceThumbnailRequest(
             flowArn: flowArn
@@ -1034,7 +1034,7 @@ public struct MediaConnect: AWSService {
     ///  Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks.
     @Sendable
     @inlinable
-    public func describeGateway(_ input: DescribeGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGatewayResponse {
+    public func describeGateway(_ input: DescribeGatewayRequest, logger: Logger = .current) async throws -> DescribeGatewayResponse {
         try await self.client.execute(
             operation: "DescribeGateway", 
             path: "/v1/gateways/{GatewayArn}", 
@@ -1052,7 +1052,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeGateway(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGatewayResponse {
         let input = DescribeGatewayRequest(
             gatewayArn: gatewayArn
@@ -1063,7 +1063,7 @@ public struct MediaConnect: AWSService {
     ///  Displays the details of an instance.
     @Sendable
     @inlinable
-    public func describeGatewayInstance(_ input: DescribeGatewayInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGatewayInstanceResponse {
+    public func describeGatewayInstance(_ input: DescribeGatewayInstanceRequest, logger: Logger = .current) async throws -> DescribeGatewayInstanceResponse {
         try await self.client.execute(
             operation: "DescribeGatewayInstance", 
             path: "/v1/gateway-instances/{GatewayInstanceArn}", 
@@ -1081,7 +1081,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeGatewayInstance(
         gatewayInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGatewayInstanceResponse {
         let input = DescribeGatewayInstanceRequest(
             gatewayInstanceArn: gatewayInstanceArn
@@ -1092,7 +1092,7 @@ public struct MediaConnect: AWSService {
     ///  Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func describeOffering(_ input: DescribeOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOfferingResponse {
+    public func describeOffering(_ input: DescribeOfferingRequest, logger: Logger = .current) async throws -> DescribeOfferingResponse {
         try await self.client.execute(
             operation: "DescribeOffering", 
             path: "/v1/offerings/{OfferingArn}", 
@@ -1110,7 +1110,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeOffering(
         offeringArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOfferingResponse {
         let input = DescribeOfferingRequest(
             offeringArn: offeringArn
@@ -1121,7 +1121,7 @@ public struct MediaConnect: AWSService {
     ///  Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth).
     @Sendable
     @inlinable
-    public func describeReservation(_ input: DescribeReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservationResponse {
+    public func describeReservation(_ input: DescribeReservationRequest, logger: Logger = .current) async throws -> DescribeReservationResponse {
         try await self.client.execute(
             operation: "DescribeReservation", 
             path: "/v1/reservations/{ReservationArn}", 
@@ -1139,7 +1139,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func describeReservation(
         reservationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservationResponse {
         let input = DescribeReservationRequest(
             reservationArn: reservationArn
@@ -1150,7 +1150,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves information about a specific router input in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func getRouterInput(_ input: GetRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouterInputResponse {
+    public func getRouterInput(_ input: GetRouterInputRequest, logger: Logger = .current) async throws -> GetRouterInputResponse {
         try await self.client.execute(
             operation: "GetRouterInput", 
             path: "/v1/routerInput/{Arn}", 
@@ -1168,7 +1168,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func getRouterInput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouterInputResponse {
         let input = GetRouterInputRequest(
             arn: arn
@@ -1179,7 +1179,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves detailed metadata information about a specific router input source, including stream details and connection state.
     @Sendable
     @inlinable
-    public func getRouterInputSourceMetadata(_ input: GetRouterInputSourceMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouterInputSourceMetadataResponse {
+    public func getRouterInputSourceMetadata(_ input: GetRouterInputSourceMetadataRequest, logger: Logger = .current) async throws -> GetRouterInputSourceMetadataResponse {
         try await self.client.execute(
             operation: "GetRouterInputSourceMetadata", 
             path: "/v1/routerInput/{Arn}/source-metadata", 
@@ -1197,7 +1197,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func getRouterInputSourceMetadata(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouterInputSourceMetadataResponse {
         let input = GetRouterInputSourceMetadataRequest(
             arn: arn
@@ -1208,7 +1208,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func getRouterInputThumbnail(_ input: GetRouterInputThumbnailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouterInputThumbnailResponse {
+    public func getRouterInputThumbnail(_ input: GetRouterInputThumbnailRequest, logger: Logger = .current) async throws -> GetRouterInputThumbnailResponse {
         try await self.client.execute(
             operation: "GetRouterInputThumbnail", 
             path: "/v1/routerInput/{Arn}/thumbnail", 
@@ -1226,7 +1226,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func getRouterInputThumbnail(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouterInputThumbnailResponse {
         let input = GetRouterInputThumbnailRequest(
             arn: arn
@@ -1237,7 +1237,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves information about a specific router network interface in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func getRouterNetworkInterface(_ input: GetRouterNetworkInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouterNetworkInterfaceResponse {
+    public func getRouterNetworkInterface(_ input: GetRouterNetworkInterfaceRequest, logger: Logger = .current) async throws -> GetRouterNetworkInterfaceResponse {
         try await self.client.execute(
             operation: "GetRouterNetworkInterface", 
             path: "/v1/routerNetworkInterface/{Arn}", 
@@ -1255,7 +1255,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func getRouterNetworkInterface(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouterNetworkInterfaceResponse {
         let input = GetRouterNetworkInterfaceRequest(
             arn: arn
@@ -1266,7 +1266,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves information about a specific router output in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func getRouterOutput(_ input: GetRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouterOutputResponse {
+    public func getRouterOutput(_ input: GetRouterOutputRequest, logger: Logger = .current) async throws -> GetRouterOutputResponse {
         try await self.client.execute(
             operation: "GetRouterOutput", 
             path: "/v1/routerOutput/{Arn}", 
@@ -1284,7 +1284,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func getRouterOutput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouterOutputResponse {
         let input = GetRouterOutputRequest(
             arn: arn
@@ -1295,7 +1295,7 @@ public struct MediaConnect: AWSService {
     ///  Grants entitlements to an existing flow.
     @Sendable
     @inlinable
-    public func grantFlowEntitlements(_ input: GrantFlowEntitlementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GrantFlowEntitlementsResponse {
+    public func grantFlowEntitlements(_ input: GrantFlowEntitlementsRequest, logger: Logger = .current) async throws -> GrantFlowEntitlementsResponse {
         try await self.client.execute(
             operation: "GrantFlowEntitlements", 
             path: "/v1/flows/{FlowArn}/entitlements", 
@@ -1315,7 +1315,7 @@ public struct MediaConnect: AWSService {
     public func grantFlowEntitlements(
         entitlements: [GrantEntitlementRequest]? = nil,
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GrantFlowEntitlementsResponse {
         let input = GrantFlowEntitlementsRequest(
             entitlements: entitlements, 
@@ -1327,7 +1327,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result.
     @Sendable
     @inlinable
-    public func listBridges(_ input: ListBridgesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBridgesResponse {
+    public func listBridges(_ input: ListBridgesRequest, logger: Logger = .current) async throws -> ListBridgesResponse {
         try await self.client.execute(
             operation: "ListBridges", 
             path: "/v1/bridges", 
@@ -1349,7 +1349,7 @@ public struct MediaConnect: AWSService {
         filterArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBridgesResponse {
         let input = ListBridgesRequest(
             filterArn: filterArn, 
@@ -1362,7 +1362,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of all entitlements that have been granted to this account. This request returns 20 results per page.
     @Sendable
     @inlinable
-    public func listEntitlements(_ input: ListEntitlementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitlementsResponse {
+    public func listEntitlements(_ input: ListEntitlementsRequest, logger: Logger = .current) async throws -> ListEntitlementsResponse {
         try await self.client.execute(
             operation: "ListEntitlements", 
             path: "/v1/entitlements", 
@@ -1382,7 +1382,7 @@ public struct MediaConnect: AWSService {
     public func listEntitlements(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitlementsResponse {
         let input = ListEntitlementsRequest(
             maxResults: maxResults, 
@@ -1394,7 +1394,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of flows that are associated with this account. This request returns a paginated result.
     @Sendable
     @inlinable
-    public func listFlows(_ input: ListFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowsResponse {
+    public func listFlows(_ input: ListFlowsRequest, logger: Logger = .current) async throws -> ListFlowsResponse {
         try await self.client.execute(
             operation: "ListFlows", 
             path: "/v1/flows", 
@@ -1414,7 +1414,7 @@ public struct MediaConnect: AWSService {
     public func listFlows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowsResponse {
         let input = ListFlowsRequest(
             maxResults: maxResults, 
@@ -1426,7 +1426,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func listGatewayInstances(_ input: ListGatewayInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewayInstancesResponse {
+    public func listGatewayInstances(_ input: ListGatewayInstancesRequest, logger: Logger = .current) async throws -> ListGatewayInstancesResponse {
         try await self.client.execute(
             operation: "ListGatewayInstances", 
             path: "/v1/gateway-instances", 
@@ -1448,7 +1448,7 @@ public struct MediaConnect: AWSService {
         filterArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewayInstancesResponse {
         let input = ListGatewayInstancesRequest(
             filterArn: filterArn, 
@@ -1461,7 +1461,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of gateways that are associated with this account. This request returns a paginated result.
     @Sendable
     @inlinable
-    public func listGateways(_ input: ListGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewaysResponse {
+    public func listGateways(_ input: ListGatewaysRequest, logger: Logger = .current) async throws -> ListGatewaysResponse {
         try await self.client.execute(
             operation: "ListGateways", 
             path: "/v1/gateways", 
@@ -1481,7 +1481,7 @@ public struct MediaConnect: AWSService {
     public func listGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewaysResponse {
         let input = ListGatewaysRequest(
             maxResults: maxResults, 
@@ -1493,7 +1493,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of all offerings that are available to this account in the current Amazon Web Services Region. If you have an active reservation (which means you've purchased an offering that has already started and hasn't expired yet), your account isn't eligible for other offerings.
     @Sendable
     @inlinable
-    public func listOfferings(_ input: ListOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOfferingsResponse {
+    public func listOfferings(_ input: ListOfferingsRequest, logger: Logger = .current) async throws -> ListOfferingsResponse {
         try await self.client.execute(
             operation: "ListOfferings", 
             path: "/v1/offerings", 
@@ -1513,7 +1513,7 @@ public struct MediaConnect: AWSService {
     public func listOfferings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOfferingsResponse {
         let input = ListOfferingsRequest(
             maxResults: maxResults, 
@@ -1525,7 +1525,7 @@ public struct MediaConnect: AWSService {
     ///  Displays a list of all reservations that have been purchased by this account in the current Amazon Web Services Region. This list includes all reservations in all states (such as active and expired).
     @Sendable
     @inlinable
-    public func listReservations(_ input: ListReservationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReservationsResponse {
+    public func listReservations(_ input: ListReservationsRequest, logger: Logger = .current) async throws -> ListReservationsResponse {
         try await self.client.execute(
             operation: "ListReservations", 
             path: "/v1/reservations", 
@@ -1545,7 +1545,7 @@ public struct MediaConnect: AWSService {
     public func listReservations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReservationsResponse {
         let input = ListReservationsRequest(
             maxResults: maxResults, 
@@ -1557,7 +1557,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves a list of router inputs in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func listRouterInputs(_ input: ListRouterInputsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRouterInputsResponse {
+    public func listRouterInputs(_ input: ListRouterInputsRequest, logger: Logger = .current) async throws -> ListRouterInputsResponse {
         try await self.client.execute(
             operation: "ListRouterInputs", 
             path: "/v1/routerInputs", 
@@ -1579,7 +1579,7 @@ public struct MediaConnect: AWSService {
         filters: [RouterInputFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRouterInputsResponse {
         let input = ListRouterInputsRequest(
             filters: filters, 
@@ -1592,7 +1592,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves a list of router network interfaces in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func listRouterNetworkInterfaces(_ input: ListRouterNetworkInterfacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRouterNetworkInterfacesResponse {
+    public func listRouterNetworkInterfaces(_ input: ListRouterNetworkInterfacesRequest, logger: Logger = .current) async throws -> ListRouterNetworkInterfacesResponse {
         try await self.client.execute(
             operation: "ListRouterNetworkInterfaces", 
             path: "/v1/routerNetworkInterfaces", 
@@ -1614,7 +1614,7 @@ public struct MediaConnect: AWSService {
         filters: [RouterNetworkInterfaceFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRouterNetworkInterfacesResponse {
         let input = ListRouterNetworkInterfacesRequest(
             filters: filters, 
@@ -1627,7 +1627,7 @@ public struct MediaConnect: AWSService {
     /// Retrieves a list of router outputs in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func listRouterOutputs(_ input: ListRouterOutputsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRouterOutputsResponse {
+    public func listRouterOutputs(_ input: ListRouterOutputsRequest, logger: Logger = .current) async throws -> ListRouterOutputsResponse {
         try await self.client.execute(
             operation: "ListRouterOutputs", 
             path: "/v1/routerOutputs", 
@@ -1649,7 +1649,7 @@ public struct MediaConnect: AWSService {
         filters: [RouterOutputFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRouterOutputsResponse {
         let input = ListRouterOutputsRequest(
             filters: filters, 
@@ -1662,7 +1662,7 @@ public struct MediaConnect: AWSService {
     /// Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces.
     @Sendable
     @inlinable
-    public func listTagsForGlobalResource(_ input: ListTagsForGlobalResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForGlobalResourceResponse {
+    public func listTagsForGlobalResource(_ input: ListTagsForGlobalResourceRequest, logger: Logger = .current) async throws -> ListTagsForGlobalResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForGlobalResource", 
             path: "/tags/global/{ResourceArn}", 
@@ -1680,7 +1680,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func listTagsForGlobalResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForGlobalResourceResponse {
         let input = ListTagsForGlobalResourceRequest(
             resourceArn: resourceArn
@@ -1691,7 +1691,7 @@ public struct MediaConnect: AWSService {
     ///  List all tags on a MediaConnect resource in the current region.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1709,7 +1709,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1720,7 +1720,7 @@ public struct MediaConnect: AWSService {
     ///  Submits a request to purchase an offering. If you already have an active reservation, you can't purchase another offering.
     @Sendable
     @inlinable
-    public func purchaseOffering(_ input: PurchaseOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseOfferingResponse {
+    public func purchaseOffering(_ input: PurchaseOfferingRequest, logger: Logger = .current) async throws -> PurchaseOfferingResponse {
         try await self.client.execute(
             operation: "PurchaseOffering", 
             path: "/v1/offerings/{OfferingArn}", 
@@ -1742,7 +1742,7 @@ public struct MediaConnect: AWSService {
         offeringArn: String,
         reservationName: String? = nil,
         start: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseOfferingResponse {
         let input = PurchaseOfferingRequest(
             offeringArn: offeringArn, 
@@ -1755,7 +1755,7 @@ public struct MediaConnect: AWSService {
     ///  Removes an output from a bridge.
     @Sendable
     @inlinable
-    public func removeBridgeOutput(_ input: RemoveBridgeOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveBridgeOutputResponse {
+    public func removeBridgeOutput(_ input: RemoveBridgeOutputRequest, logger: Logger = .current) async throws -> RemoveBridgeOutputResponse {
         try await self.client.execute(
             operation: "RemoveBridgeOutput", 
             path: "/v1/bridges/{BridgeArn}/outputs/{OutputName}", 
@@ -1775,7 +1775,7 @@ public struct MediaConnect: AWSService {
     public func removeBridgeOutput(
         bridgeArn: String,
         outputName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveBridgeOutputResponse {
         let input = RemoveBridgeOutputRequest(
             bridgeArn: bridgeArn, 
@@ -1787,7 +1787,7 @@ public struct MediaConnect: AWSService {
     ///  Removes a source from a bridge.
     @Sendable
     @inlinable
-    public func removeBridgeSource(_ input: RemoveBridgeSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveBridgeSourceResponse {
+    public func removeBridgeSource(_ input: RemoveBridgeSourceRequest, logger: Logger = .current) async throws -> RemoveBridgeSourceResponse {
         try await self.client.execute(
             operation: "RemoveBridgeSource", 
             path: "/v1/bridges/{BridgeArn}/sources/{SourceName}", 
@@ -1807,7 +1807,7 @@ public struct MediaConnect: AWSService {
     public func removeBridgeSource(
         bridgeArn: String,
         sourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveBridgeSourceResponse {
         let input = RemoveBridgeSourceRequest(
             bridgeArn: bridgeArn, 
@@ -1819,7 +1819,7 @@ public struct MediaConnect: AWSService {
     ///  Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.
     @Sendable
     @inlinable
-    public func removeFlowMediaStream(_ input: RemoveFlowMediaStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveFlowMediaStreamResponse {
+    public func removeFlowMediaStream(_ input: RemoveFlowMediaStreamRequest, logger: Logger = .current) async throws -> RemoveFlowMediaStreamResponse {
         try await self.client.execute(
             operation: "RemoveFlowMediaStream", 
             path: "/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}", 
@@ -1839,7 +1839,7 @@ public struct MediaConnect: AWSService {
     public func removeFlowMediaStream(
         flowArn: String,
         mediaStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveFlowMediaStreamResponse {
         let input = RemoveFlowMediaStreamRequest(
             flowArn: flowArn, 
@@ -1851,7 +1851,7 @@ public struct MediaConnect: AWSService {
     ///  Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.
     @Sendable
     @inlinable
-    public func removeFlowOutput(_ input: RemoveFlowOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveFlowOutputResponse {
+    public func removeFlowOutput(_ input: RemoveFlowOutputRequest, logger: Logger = .current) async throws -> RemoveFlowOutputResponse {
         try await self.client.execute(
             operation: "RemoveFlowOutput", 
             path: "/v1/flows/{FlowArn}/outputs/{OutputArn}", 
@@ -1871,7 +1871,7 @@ public struct MediaConnect: AWSService {
     public func removeFlowOutput(
         flowArn: String,
         outputArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveFlowOutputResponse {
         let input = RemoveFlowOutputRequest(
             flowArn: flowArn, 
@@ -1883,7 +1883,7 @@ public struct MediaConnect: AWSService {
     ///  Removes a source from an existing flow. This request can be made only if there is more than one source on the flow.
     @Sendable
     @inlinable
-    public func removeFlowSource(_ input: RemoveFlowSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveFlowSourceResponse {
+    public func removeFlowSource(_ input: RemoveFlowSourceRequest, logger: Logger = .current) async throws -> RemoveFlowSourceResponse {
         try await self.client.execute(
             operation: "RemoveFlowSource", 
             path: "/v1/flows/{FlowArn}/source/{SourceArn}", 
@@ -1903,7 +1903,7 @@ public struct MediaConnect: AWSService {
     public func removeFlowSource(
         flowArn: String,
         sourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveFlowSourceResponse {
         let input = RemoveFlowSourceRequest(
             flowArn: flowArn, 
@@ -1915,7 +1915,7 @@ public struct MediaConnect: AWSService {
     ///  Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.
     @Sendable
     @inlinable
-    public func removeFlowVpcInterface(_ input: RemoveFlowVpcInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveFlowVpcInterfaceResponse {
+    public func removeFlowVpcInterface(_ input: RemoveFlowVpcInterfaceRequest, logger: Logger = .current) async throws -> RemoveFlowVpcInterfaceResponse {
         try await self.client.execute(
             operation: "RemoveFlowVpcInterface", 
             path: "/v1/flows/{FlowArn}/vpcInterfaces/{VpcInterfaceName}", 
@@ -1935,7 +1935,7 @@ public struct MediaConnect: AWSService {
     public func removeFlowVpcInterface(
         flowArn: String,
         vpcInterfaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveFlowVpcInterfaceResponse {
         let input = RemoveFlowVpcInterfaceRequest(
             flowArn: flowArn, 
@@ -1947,7 +1947,7 @@ public struct MediaConnect: AWSService {
     /// Restarts a router input. This operation can be used to recover from errors or refresh the input state.
     @Sendable
     @inlinable
-    public func restartRouterInput(_ input: RestartRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestartRouterInputResponse {
+    public func restartRouterInput(_ input: RestartRouterInputRequest, logger: Logger = .current) async throws -> RestartRouterInputResponse {
         try await self.client.execute(
             operation: "RestartRouterInput", 
             path: "/v1/routerInput/restart/{Arn}", 
@@ -1965,7 +1965,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func restartRouterInput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestartRouterInputResponse {
         let input = RestartRouterInputRequest(
             arn: arn
@@ -1976,7 +1976,7 @@ public struct MediaConnect: AWSService {
     /// Restarts a router output. This operation can be used to recover from errors or refresh the output state.
     @Sendable
     @inlinable
-    public func restartRouterOutput(_ input: RestartRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestartRouterOutputResponse {
+    public func restartRouterOutput(_ input: RestartRouterOutputRequest, logger: Logger = .current) async throws -> RestartRouterOutputResponse {
         try await self.client.execute(
             operation: "RestartRouterOutput", 
             path: "/v1/routerOutput/restart/{Arn}", 
@@ -1994,7 +1994,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func restartRouterOutput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestartRouterOutputResponse {
         let input = RestartRouterOutputRequest(
             arn: arn
@@ -2005,7 +2005,7 @@ public struct MediaConnect: AWSService {
     ///  Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.
     @Sendable
     @inlinable
-    public func revokeFlowEntitlement(_ input: RevokeFlowEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeFlowEntitlementResponse {
+    public func revokeFlowEntitlement(_ input: RevokeFlowEntitlementRequest, logger: Logger = .current) async throws -> RevokeFlowEntitlementResponse {
         try await self.client.execute(
             operation: "RevokeFlowEntitlement", 
             path: "/v1/flows/{FlowArn}/entitlements/{EntitlementArn}", 
@@ -2025,7 +2025,7 @@ public struct MediaConnect: AWSService {
     public func revokeFlowEntitlement(
         entitlementArn: String,
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeFlowEntitlementResponse {
         let input = RevokeFlowEntitlementRequest(
             entitlementArn: entitlementArn, 
@@ -2037,7 +2037,7 @@ public struct MediaConnect: AWSService {
     ///  Starts a flow.
     @Sendable
     @inlinable
-    public func startFlow(_ input: StartFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFlowResponse {
+    public func startFlow(_ input: StartFlowRequest, logger: Logger = .current) async throws -> StartFlowResponse {
         try await self.client.execute(
             operation: "StartFlow", 
             path: "/v1/flows/start/{FlowArn}", 
@@ -2055,7 +2055,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func startFlow(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFlowResponse {
         let input = StartFlowRequest(
             flowArn: flowArn
@@ -2066,7 +2066,7 @@ public struct MediaConnect: AWSService {
     /// Starts a router input in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func startRouterInput(_ input: StartRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRouterInputResponse {
+    public func startRouterInput(_ input: StartRouterInputRequest, logger: Logger = .current) async throws -> StartRouterInputResponse {
         try await self.client.execute(
             operation: "StartRouterInput", 
             path: "/v1/routerInput/start/{Arn}", 
@@ -2084,7 +2084,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func startRouterInput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRouterInputResponse {
         let input = StartRouterInputRequest(
             arn: arn
@@ -2095,7 +2095,7 @@ public struct MediaConnect: AWSService {
     /// Starts a router output in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func startRouterOutput(_ input: StartRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRouterOutputResponse {
+    public func startRouterOutput(_ input: StartRouterOutputRequest, logger: Logger = .current) async throws -> StartRouterOutputResponse {
         try await self.client.execute(
             operation: "StartRouterOutput", 
             path: "/v1/routerOutput/start/{Arn}", 
@@ -2113,7 +2113,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func startRouterOutput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRouterOutputResponse {
         let input = StartRouterOutputRequest(
             arn: arn
@@ -2124,7 +2124,7 @@ public struct MediaConnect: AWSService {
     ///  Stops a flow.
     @Sendable
     @inlinable
-    public func stopFlow(_ input: StopFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopFlowResponse {
+    public func stopFlow(_ input: StopFlowRequest, logger: Logger = .current) async throws -> StopFlowResponse {
         try await self.client.execute(
             operation: "StopFlow", 
             path: "/v1/flows/stop/{FlowArn}", 
@@ -2142,7 +2142,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func stopFlow(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopFlowResponse {
         let input = StopFlowRequest(
             flowArn: flowArn
@@ -2153,7 +2153,7 @@ public struct MediaConnect: AWSService {
     /// Stops a router input in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func stopRouterInput(_ input: StopRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRouterInputResponse {
+    public func stopRouterInput(_ input: StopRouterInputRequest, logger: Logger = .current) async throws -> StopRouterInputResponse {
         try await self.client.execute(
             operation: "StopRouterInput", 
             path: "/v1/routerInput/stop/{Arn}", 
@@ -2171,7 +2171,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func stopRouterInput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRouterInputResponse {
         let input = StopRouterInputRequest(
             arn: arn
@@ -2182,7 +2182,7 @@ public struct MediaConnect: AWSService {
     /// Stops a router output in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func stopRouterOutput(_ input: StopRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRouterOutputResponse {
+    public func stopRouterOutput(_ input: StopRouterOutputRequest, logger: Logger = .current) async throws -> StopRouterOutputResponse {
         try await self.client.execute(
             operation: "StopRouterOutput", 
             path: "/v1/routerOutput/stop/{Arn}", 
@@ -2200,7 +2200,7 @@ public struct MediaConnect: AWSService {
     @inlinable
     public func stopRouterOutput(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRouterOutputResponse {
         let input = StopRouterOutputRequest(
             arn: arn
@@ -2211,7 +2211,7 @@ public struct MediaConnect: AWSService {
     /// Adds tags to a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces.
     @Sendable
     @inlinable
-    public func tagGlobalResource(_ input: TagGlobalResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagGlobalResource(_ input: TagGlobalResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagGlobalResource", 
             path: "/tags/global/{ResourceArn}", 
@@ -2231,7 +2231,7 @@ public struct MediaConnect: AWSService {
     public func tagGlobalResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagGlobalResourceRequest(
             resourceArn: resourceArn, 
@@ -2243,7 +2243,7 @@ public struct MediaConnect: AWSService {
     ///  Associates the specified tags to a resource with the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are deleted as well.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2263,7 +2263,7 @@ public struct MediaConnect: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2275,7 +2275,7 @@ public struct MediaConnect: AWSService {
     /// Associates a router input with a router output in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func takeRouterInput(_ input: TakeRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TakeRouterInputResponse {
+    public func takeRouterInput(_ input: TakeRouterInputRequest, logger: Logger = .current) async throws -> TakeRouterInputResponse {
         try await self.client.execute(
             operation: "TakeRouterInput", 
             path: "/v1/routerOutput/takeRouterInput/{RouterOutputArn}", 
@@ -2295,7 +2295,7 @@ public struct MediaConnect: AWSService {
     public func takeRouterInput(
         routerInputArn: String? = nil,
         routerOutputArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TakeRouterInputResponse {
         let input = TakeRouterInputRequest(
             routerInputArn: routerInputArn, 
@@ -2307,7 +2307,7 @@ public struct MediaConnect: AWSService {
     /// Removes tags from a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces.
     @Sendable
     @inlinable
-    public func untagGlobalResource(_ input: UntagGlobalResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagGlobalResource(_ input: UntagGlobalResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagGlobalResource", 
             path: "/tags/global/{ResourceArn}", 
@@ -2327,7 +2327,7 @@ public struct MediaConnect: AWSService {
     public func untagGlobalResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagGlobalResourceRequest(
             resourceArn: resourceArn, 
@@ -2339,7 +2339,7 @@ public struct MediaConnect: AWSService {
     ///  Deletes specified tags from a resource in the current region.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2359,7 +2359,7 @@ public struct MediaConnect: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2371,7 +2371,7 @@ public struct MediaConnect: AWSService {
     ///  Updates the bridge.
     @Sendable
     @inlinable
-    public func updateBridge(_ input: UpdateBridgeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBridgeResponse {
+    public func updateBridge(_ input: UpdateBridgeRequest, logger: Logger = .current) async throws -> UpdateBridgeResponse {
         try await self.client.execute(
             operation: "UpdateBridge", 
             path: "/v1/bridges/{BridgeArn}", 
@@ -2395,7 +2395,7 @@ public struct MediaConnect: AWSService {
         egressGatewayBridge: UpdateEgressGatewayBridgeRequest? = nil,
         ingressGatewayBridge: UpdateIngressGatewayBridgeRequest? = nil,
         sourceFailoverConfig: UpdateFailoverConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBridgeResponse {
         let input = UpdateBridgeRequest(
             bridgeArn: bridgeArn, 
@@ -2409,7 +2409,7 @@ public struct MediaConnect: AWSService {
     ///  Updates an existing bridge output.
     @Sendable
     @inlinable
-    public func updateBridgeOutput(_ input: UpdateBridgeOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBridgeOutputResponse {
+    public func updateBridgeOutput(_ input: UpdateBridgeOutputRequest, logger: Logger = .current) async throws -> UpdateBridgeOutputResponse {
         try await self.client.execute(
             operation: "UpdateBridgeOutput", 
             path: "/v1/bridges/{BridgeArn}/outputs/{OutputName}", 
@@ -2431,7 +2431,7 @@ public struct MediaConnect: AWSService {
         bridgeArn: String,
         networkOutput: UpdateBridgeNetworkOutputRequest? = nil,
         outputName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBridgeOutputResponse {
         let input = UpdateBridgeOutputRequest(
             bridgeArn: bridgeArn, 
@@ -2444,7 +2444,7 @@ public struct MediaConnect: AWSService {
     ///  Updates an existing bridge source.
     @Sendable
     @inlinable
-    public func updateBridgeSource(_ input: UpdateBridgeSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBridgeSourceResponse {
+    public func updateBridgeSource(_ input: UpdateBridgeSourceRequest, logger: Logger = .current) async throws -> UpdateBridgeSourceResponse {
         try await self.client.execute(
             operation: "UpdateBridgeSource", 
             path: "/v1/bridges/{BridgeArn}/sources/{SourceName}", 
@@ -2468,7 +2468,7 @@ public struct MediaConnect: AWSService {
         flowSource: UpdateBridgeFlowSourceRequest? = nil,
         networkSource: UpdateBridgeNetworkSourceRequest? = nil,
         sourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBridgeSourceResponse {
         let input = UpdateBridgeSourceRequest(
             bridgeArn: bridgeArn, 
@@ -2482,7 +2482,7 @@ public struct MediaConnect: AWSService {
     ///  Updates the bridge state.
     @Sendable
     @inlinable
-    public func updateBridgeState(_ input: UpdateBridgeStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBridgeStateResponse {
+    public func updateBridgeState(_ input: UpdateBridgeStateRequest, logger: Logger = .current) async throws -> UpdateBridgeStateResponse {
         try await self.client.execute(
             operation: "UpdateBridgeState", 
             path: "/v1/bridges/{BridgeArn}/state", 
@@ -2502,7 +2502,7 @@ public struct MediaConnect: AWSService {
     public func updateBridgeState(
         bridgeArn: String,
         desiredState: DesiredState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBridgeStateResponse {
         let input = UpdateBridgeStateRequest(
             bridgeArn: bridgeArn, 
@@ -2514,7 +2514,7 @@ public struct MediaConnect: AWSService {
     ///  Updates an existing flow.   Because UpdateFlowSources and UpdateFlow are separate operations, you can't change both the source type AND the flow size in a single request.    If you have a MEDIUM flow and you want to change the flow source to NDI®:   First, use the UpdateFlow operation to upgrade the flow size to LARGE.    After that, you can then use the UpdateFlowSource operation to configure the NDI source.      If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size:    First, use the UpdateFlowSource operation to change the flow source type.    After that, you can then use the UpdateFlow operation to downgrade the flow size to MEDIUM.
     @Sendable
     @inlinable
-    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowResponse {
+    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = .current) async throws -> UpdateFlowResponse {
         try await self.client.execute(
             operation: "UpdateFlow", 
             path: "/v1/flows/{FlowArn}", 
@@ -2544,7 +2544,7 @@ public struct MediaConnect: AWSService {
         ndiConfig: NdiConfig? = nil,
         sourceFailoverConfig: UpdateFailoverConfig? = nil,
         sourceMonitoringConfig: MonitoringConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowResponse {
         let input = UpdateFlowRequest(
             encodingConfig: encodingConfig, 
@@ -2561,7 +2561,7 @@ public struct MediaConnect: AWSService {
     ///  Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed.
     @Sendable
     @inlinable
-    public func updateFlowEntitlement(_ input: UpdateFlowEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowEntitlementResponse {
+    public func updateFlowEntitlement(_ input: UpdateFlowEntitlementRequest, logger: Logger = .current) async throws -> UpdateFlowEntitlementResponse {
         try await self.client.execute(
             operation: "UpdateFlowEntitlement", 
             path: "/v1/flows/{FlowArn}/entitlements/{EntitlementArn}", 
@@ -2589,7 +2589,7 @@ public struct MediaConnect: AWSService {
         entitlementStatus: EntitlementStatus? = nil,
         flowArn: String,
         subscribers: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowEntitlementResponse {
         let input = UpdateFlowEntitlementRequest(
             description: description, 
@@ -2605,7 +2605,7 @@ public struct MediaConnect: AWSService {
     ///  Updates an existing media stream.
     @Sendable
     @inlinable
-    public func updateFlowMediaStream(_ input: UpdateFlowMediaStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowMediaStreamResponse {
+    public func updateFlowMediaStream(_ input: UpdateFlowMediaStreamRequest, logger: Logger = .current) async throws -> UpdateFlowMediaStreamResponse {
         try await self.client.execute(
             operation: "UpdateFlowMediaStream", 
             path: "/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}", 
@@ -2635,7 +2635,7 @@ public struct MediaConnect: AWSService {
         mediaStreamName: String,
         mediaStreamType: MediaStreamType? = nil,
         videoFormat: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowMediaStreamResponse {
         let input = UpdateFlowMediaStreamRequest(
             attributes: attributes, 
@@ -2652,7 +2652,7 @@ public struct MediaConnect: AWSService {
     ///  Updates an existing flow output.
     @Sendable
     @inlinable
-    public func updateFlowOutput(_ input: UpdateFlowOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowOutputResponse {
+    public func updateFlowOutput(_ input: UpdateFlowOutputRequest, logger: Logger = .current) async throws -> UpdateFlowOutputResponse {
         try await self.client.execute(
             operation: "UpdateFlowOutput", 
             path: "/v1/flows/{FlowArn}/outputs/{OutputArn}", 
@@ -2714,7 +2714,7 @@ public struct MediaConnect: AWSService {
         smoothingLatency: Int? = nil,
         streamId: String? = nil,
         vpcInterfaceAttachment: VpcInterfaceAttachment? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowOutputResponse {
         let input = UpdateFlowOutputRequest(
             cidrAllowList: cidrAllowList, 
@@ -2747,7 +2747,7 @@ public struct MediaConnect: AWSService {
     ///  Updates the source of a flow.   Because UpdateFlowSources and UpdateFlow are separate operations, you can't change both the source type AND the flow size in a single request.    If you have a MEDIUM flow and you want to change the flow source to NDI®:   First, use the UpdateFlow operation to upgrade the flow size to LARGE.    After that, you can then use the UpdateFlowSource operation to configure the NDI source.      If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size:    First, use the UpdateFlowSource operation to change the flow source type.    After that, you can then use the UpdateFlow operation to downgrade the flow size to MEDIUM.
     @Sendable
     @inlinable
-    public func updateFlowSource(_ input: UpdateFlowSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowSourceResponse {
+    public func updateFlowSource(_ input: UpdateFlowSourceRequest, logger: Logger = .current) async throws -> UpdateFlowSourceResponse {
         try await self.client.execute(
             operation: "UpdateFlowSource", 
             path: "/v1/flows/{FlowArn}/source/{SourceArn}", 
@@ -2809,7 +2809,7 @@ public struct MediaConnect: AWSService {
         streamId: String? = nil,
         vpcInterfaceName: String? = nil,
         whitelistCidr: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowSourceResponse {
         let input = UpdateFlowSourceRequest(
             decryption: decryption, 
@@ -2842,7 +2842,7 @@ public struct MediaConnect: AWSService {
     /// Updates an existing gateway instance.
     @Sendable
     @inlinable
-    public func updateGatewayInstance(_ input: UpdateGatewayInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayInstanceResponse {
+    public func updateGatewayInstance(_ input: UpdateGatewayInstanceRequest, logger: Logger = .current) async throws -> UpdateGatewayInstanceResponse {
         try await self.client.execute(
             operation: "UpdateGatewayInstance", 
             path: "/v1/gateway-instances/{GatewayInstanceArn}", 
@@ -2862,7 +2862,7 @@ public struct MediaConnect: AWSService {
     public func updateGatewayInstance(
         bridgePlacement: BridgePlacement? = nil,
         gatewayInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayInstanceResponse {
         let input = UpdateGatewayInstanceRequest(
             bridgePlacement: bridgePlacement, 
@@ -2874,7 +2874,7 @@ public struct MediaConnect: AWSService {
     /// Updates the configuration of an existing router input in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func updateRouterInput(_ input: UpdateRouterInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRouterInputResponse {
+    public func updateRouterInput(_ input: UpdateRouterInputRequest, logger: Logger = .current) async throws -> UpdateRouterInputResponse {
         try await self.client.execute(
             operation: "UpdateRouterInput", 
             path: "/v1/routerInput/{Arn}", 
@@ -2908,7 +2908,7 @@ public struct MediaConnect: AWSService {
         routingScope: RoutingScope? = nil,
         tier: RouterInputTier? = nil,
         transitEncryption: RouterInputTransitEncryption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRouterInputResponse {
         let input = UpdateRouterInputRequest(
             arn: arn, 
@@ -2927,7 +2927,7 @@ public struct MediaConnect: AWSService {
     /// Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func updateRouterNetworkInterface(_ input: UpdateRouterNetworkInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRouterNetworkInterfaceResponse {
+    public func updateRouterNetworkInterface(_ input: UpdateRouterNetworkInterfaceRequest, logger: Logger = .current) async throws -> UpdateRouterNetworkInterfaceResponse {
         try await self.client.execute(
             operation: "UpdateRouterNetworkInterface", 
             path: "/v1/routerNetworkInterface/{Arn}", 
@@ -2949,7 +2949,7 @@ public struct MediaConnect: AWSService {
         arn: String,
         configuration: RouterNetworkInterfaceConfiguration? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRouterNetworkInterfaceResponse {
         let input = UpdateRouterNetworkInterfaceRequest(
             arn: arn, 
@@ -2962,7 +2962,7 @@ public struct MediaConnect: AWSService {
     /// Updates the configuration of an existing router output in AWS Elemental MediaConnect.
     @Sendable
     @inlinable
-    public func updateRouterOutput(_ input: UpdateRouterOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRouterOutputResponse {
+    public func updateRouterOutput(_ input: UpdateRouterOutputRequest, logger: Logger = .current) async throws -> UpdateRouterOutputResponse {
         try await self.client.execute(
             operation: "UpdateRouterOutput", 
             path: "/v1/routerOutput/{Arn}", 
@@ -2994,7 +2994,7 @@ public struct MediaConnect: AWSService {
         name: String? = nil,
         routingScope: RoutingScope? = nil,
         tier: RouterOutputTier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRouterOutputResponse {
         let input = UpdateRouterOutputRequest(
             arn: arn, 
@@ -3031,7 +3031,7 @@ extension MediaConnect {
     @inlinable
     public func listBridgesPaginator(
         _ input: ListBridgesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBridgesRequest, ListBridgesResponse> {
         return .init(
             input: input,
@@ -3051,7 +3051,7 @@ extension MediaConnect {
     public func listBridgesPaginator(
         filterArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBridgesRequest, ListBridgesResponse> {
         let input = ListBridgesRequest(
             filterArn: filterArn, 
@@ -3068,7 +3068,7 @@ extension MediaConnect {
     @inlinable
     public func listEntitlementsPaginator(
         _ input: ListEntitlementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitlementsRequest, ListEntitlementsResponse> {
         return .init(
             input: input,
@@ -3086,7 +3086,7 @@ extension MediaConnect {
     @inlinable
     public func listEntitlementsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitlementsRequest, ListEntitlementsResponse> {
         let input = ListEntitlementsRequest(
             maxResults: maxResults
@@ -3102,7 +3102,7 @@ extension MediaConnect {
     @inlinable
     public func listFlowsPaginator(
         _ input: ListFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowsRequest, ListFlowsResponse> {
         return .init(
             input: input,
@@ -3120,7 +3120,7 @@ extension MediaConnect {
     @inlinable
     public func listFlowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowsRequest, ListFlowsResponse> {
         let input = ListFlowsRequest(
             maxResults: maxResults
@@ -3136,7 +3136,7 @@ extension MediaConnect {
     @inlinable
     public func listGatewayInstancesPaginator(
         _ input: ListGatewayInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewayInstancesRequest, ListGatewayInstancesResponse> {
         return .init(
             input: input,
@@ -3156,7 +3156,7 @@ extension MediaConnect {
     public func listGatewayInstancesPaginator(
         filterArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewayInstancesRequest, ListGatewayInstancesResponse> {
         let input = ListGatewayInstancesRequest(
             filterArn: filterArn, 
@@ -3173,7 +3173,7 @@ extension MediaConnect {
     @inlinable
     public func listGatewaysPaginator(
         _ input: ListGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewaysRequest, ListGatewaysResponse> {
         return .init(
             input: input,
@@ -3191,7 +3191,7 @@ extension MediaConnect {
     @inlinable
     public func listGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewaysRequest, ListGatewaysResponse> {
         let input = ListGatewaysRequest(
             maxResults: maxResults
@@ -3207,7 +3207,7 @@ extension MediaConnect {
     @inlinable
     public func listOfferingsPaginator(
         _ input: ListOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOfferingsRequest, ListOfferingsResponse> {
         return .init(
             input: input,
@@ -3225,7 +3225,7 @@ extension MediaConnect {
     @inlinable
     public func listOfferingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOfferingsRequest, ListOfferingsResponse> {
         let input = ListOfferingsRequest(
             maxResults: maxResults
@@ -3241,7 +3241,7 @@ extension MediaConnect {
     @inlinable
     public func listReservationsPaginator(
         _ input: ListReservationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReservationsRequest, ListReservationsResponse> {
         return .init(
             input: input,
@@ -3259,7 +3259,7 @@ extension MediaConnect {
     @inlinable
     public func listReservationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReservationsRequest, ListReservationsResponse> {
         let input = ListReservationsRequest(
             maxResults: maxResults
@@ -3275,7 +3275,7 @@ extension MediaConnect {
     @inlinable
     public func listRouterInputsPaginator(
         _ input: ListRouterInputsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRouterInputsRequest, ListRouterInputsResponse> {
         return .init(
             input: input,
@@ -3295,7 +3295,7 @@ extension MediaConnect {
     public func listRouterInputsPaginator(
         filters: [RouterInputFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRouterInputsRequest, ListRouterInputsResponse> {
         let input = ListRouterInputsRequest(
             filters: filters, 
@@ -3312,7 +3312,7 @@ extension MediaConnect {
     @inlinable
     public func listRouterNetworkInterfacesPaginator(
         _ input: ListRouterNetworkInterfacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRouterNetworkInterfacesRequest, ListRouterNetworkInterfacesResponse> {
         return .init(
             input: input,
@@ -3332,7 +3332,7 @@ extension MediaConnect {
     public func listRouterNetworkInterfacesPaginator(
         filters: [RouterNetworkInterfaceFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRouterNetworkInterfacesRequest, ListRouterNetworkInterfacesResponse> {
         let input = ListRouterNetworkInterfacesRequest(
             filters: filters, 
@@ -3349,7 +3349,7 @@ extension MediaConnect {
     @inlinable
     public func listRouterOutputsPaginator(
         _ input: ListRouterOutputsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRouterOutputsRequest, ListRouterOutputsResponse> {
         return .init(
             input: input,
@@ -3369,7 +3369,7 @@ extension MediaConnect {
     public func listRouterOutputsPaginator(
         filters: [RouterOutputFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRouterOutputsRequest, ListRouterOutputsResponse> {
         let input = ListRouterOutputsRequest(
             filters: filters, 
@@ -3497,7 +3497,7 @@ extension MediaConnect {
     public func waitUntilFlowActive(
         _ input: DescribeFlowRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFlowRequest, _>(
             acceptors: [
@@ -3522,7 +3522,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilFlowActive(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFlowRequest(
             flowArn: flowArn
@@ -3539,7 +3539,7 @@ extension MediaConnect {
     public func waitUntilFlowDeleted(
         _ input: DescribeFlowRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFlowRequest, _>(
             acceptors: [
@@ -3562,7 +3562,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilFlowDeleted(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFlowRequest(
             flowArn: flowArn
@@ -3579,7 +3579,7 @@ extension MediaConnect {
     public func waitUntilFlowStandby(
         _ input: DescribeFlowRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFlowRequest, _>(
             acceptors: [
@@ -3602,7 +3602,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilFlowStandby(
         flowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFlowRequest(
             flowArn: flowArn
@@ -3619,7 +3619,7 @@ extension MediaConnect {
     public func waitUntilInputActive(
         _ input: GetRouterInputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterInputRequest, _>(
             acceptors: [
@@ -3644,7 +3644,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilInputActive(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterInputRequest(
             arn: arn
@@ -3661,7 +3661,7 @@ extension MediaConnect {
     public func waitUntilInputDeleted(
         _ input: GetRouterInputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterInputRequest, _>(
             acceptors: [
@@ -3684,7 +3684,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilInputDeleted(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterInputRequest(
             arn: arn
@@ -3701,7 +3701,7 @@ extension MediaConnect {
     public func waitUntilInputStandby(
         _ input: GetRouterInputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterInputRequest, _>(
             acceptors: [
@@ -3724,7 +3724,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilInputStandby(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterInputRequest(
             arn: arn
@@ -3741,7 +3741,7 @@ extension MediaConnect {
     public func waitUntilOutputActive(
         _ input: GetRouterOutputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterOutputRequest, _>(
             acceptors: [
@@ -3766,7 +3766,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilOutputActive(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterOutputRequest(
             arn: arn
@@ -3783,7 +3783,7 @@ extension MediaConnect {
     public func waitUntilOutputDeleted(
         _ input: GetRouterOutputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterOutputRequest, _>(
             acceptors: [
@@ -3806,7 +3806,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilOutputDeleted(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterOutputRequest(
             arn: arn
@@ -3823,7 +3823,7 @@ extension MediaConnect {
     public func waitUntilOutputRouted(
         _ input: GetRouterOutputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterOutputRequest, _>(
             acceptors: [
@@ -3845,7 +3845,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilOutputRouted(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterOutputRequest(
             arn: arn
@@ -3862,7 +3862,7 @@ extension MediaConnect {
     public func waitUntilOutputStandby(
         _ input: GetRouterOutputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterOutputRequest, _>(
             acceptors: [
@@ -3885,7 +3885,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilOutputStandby(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterOutputRequest(
             arn: arn
@@ -3902,7 +3902,7 @@ extension MediaConnect {
     public func waitUntilOutputUnrouted(
         _ input: GetRouterOutputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRouterOutputRequest, _>(
             acceptors: [
@@ -3924,7 +3924,7 @@ extension MediaConnect {
     @inlinable
     public func waitUntilOutputUnrouted(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRouterOutputRequest(
             arn: arn

@@ -131,7 +131,7 @@ public struct Grafana: AWSService {
     /// Assigns a Grafana Enterprise license to a workspace. To upgrade, you must use ENTERPRISE for the licenseType, and pass in a valid Grafana Labs token for the grafanaToken. Upgrading to Grafana Enterprise incurs additional fees. For more information, see Upgrade a workspace to Grafana Enterprise.
     @Sendable
     @inlinable
-    public func associateLicense(_ input: AssociateLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateLicenseResponse {
+    public func associateLicense(_ input: AssociateLicenseRequest, logger: Logger = .current) async throws -> AssociateLicenseResponse {
         try await self.client.execute(
             operation: "AssociateLicense", 
             path: "/workspaces/{workspaceId}/licenses/{licenseType}", 
@@ -153,7 +153,7 @@ public struct Grafana: AWSService {
         grafanaToken: String? = nil,
         licenseType: LicenseType,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateLicenseResponse {
         let input = AssociateLicenseRequest(
             grafanaToken: grafanaToken, 
@@ -166,7 +166,7 @@ public struct Grafana: AWSService {
     /// Creates a workspace. In a workspace, you can create Grafana dashboards and visualizations to analyze your metrics, logs, and traces. You don't have to build, package, or deploy any hardware to run the Grafana server. Don't use CreateWorkspace to modify an existing workspace. Instead, use UpdateWorkspace.
     @Sendable
     @inlinable
-    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceResponse {
+    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = .current) async throws -> CreateWorkspaceResponse {
         try await self.client.execute(
             operation: "CreateWorkspace", 
             path: "/workspaces", 
@@ -220,7 +220,7 @@ public struct Grafana: AWSService {
         workspaceNotificationDestinations: [NotificationDestinationType]? = nil,
         workspaceOrganizationalUnits: [String]? = nil,
         workspaceRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceResponse {
         let input = CreateWorkspaceRequest(
             accountAccessType: accountAccessType, 
@@ -249,7 +249,7 @@ public struct Grafana: AWSService {
     /// Creates a Grafana API key for the workspace. This key can be used to authenticate requests sent to the workspace's HTTP API. See https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html for available APIs and example requests.  In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.
     @Sendable
     @inlinable
-    public func createWorkspaceApiKey(_ input: CreateWorkspaceApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceApiKeyResponse {
+    public func createWorkspaceApiKey(_ input: CreateWorkspaceApiKeyRequest, logger: Logger = .current) async throws -> CreateWorkspaceApiKeyResponse {
         try await self.client.execute(
             operation: "CreateWorkspaceApiKey", 
             path: "/workspaces/{workspaceId}/apikeys", 
@@ -273,7 +273,7 @@ public struct Grafana: AWSService {
         keyRole: String,
         secondsToLive: Int,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceApiKeyResponse {
         let input = CreateWorkspaceApiKeyRequest(
             keyName: keyName, 
@@ -287,7 +287,7 @@ public struct Grafana: AWSService {
     /// Creates a service account for the workspace. A service account can be used to call Grafana HTTP APIs, and run automated workloads. After creating the service account with the correct GrafanaRole for your use case, use CreateWorkspaceServiceAccountToken to create a token that can be used to authenticate and authorize Grafana HTTP API calls. You can only create service accounts for workspaces that are compatible with Grafana version 9 and above.  For more information about service accounts, see Service accounts in the Amazon Managed Grafana User Guide. For more information about the Grafana HTTP APIs, see Using Grafana HTTP APIs in the Amazon Managed Grafana User Guide.
     @Sendable
     @inlinable
-    public func createWorkspaceServiceAccount(_ input: CreateWorkspaceServiceAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceServiceAccountResponse {
+    public func createWorkspaceServiceAccount(_ input: CreateWorkspaceServiceAccountRequest, logger: Logger = .current) async throws -> CreateWorkspaceServiceAccountResponse {
         try await self.client.execute(
             operation: "CreateWorkspaceServiceAccount", 
             path: "/workspaces/{workspaceId}/serviceaccounts", 
@@ -309,7 +309,7 @@ public struct Grafana: AWSService {
         grafanaRole: Role,
         name: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceServiceAccountResponse {
         let input = CreateWorkspaceServiceAccountRequest(
             grafanaRole: grafanaRole, 
@@ -322,7 +322,7 @@ public struct Grafana: AWSService {
     /// Creates a token that can be used to authenticate and authorize Grafana HTTP API operations for the given workspace service account. The service account acts as a user for the API operations, and defines the permissions that are used by the API.  When you create the service account token, you will receive a key that is used when calling Grafana APIs. Do not lose this key, as it will not be retrievable again. If you do lose the key, you can delete the token and recreate it to receive a new key. This will disable the initial key.  Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.
     @Sendable
     @inlinable
-    public func createWorkspaceServiceAccountToken(_ input: CreateWorkspaceServiceAccountTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceServiceAccountTokenResponse {
+    public func createWorkspaceServiceAccountToken(_ input: CreateWorkspaceServiceAccountTokenRequest, logger: Logger = .current) async throws -> CreateWorkspaceServiceAccountTokenResponse {
         try await self.client.execute(
             operation: "CreateWorkspaceServiceAccountToken", 
             path: "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens", 
@@ -346,7 +346,7 @@ public struct Grafana: AWSService {
         secondsToLive: Int,
         serviceAccountId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceServiceAccountTokenResponse {
         let input = CreateWorkspaceServiceAccountTokenRequest(
             name: name, 
@@ -360,7 +360,7 @@ public struct Grafana: AWSService {
     /// Deletes an Amazon Managed Grafana workspace.
     @Sendable
     @inlinable
-    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceResponse {
+    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = .current) async throws -> DeleteWorkspaceResponse {
         try await self.client.execute(
             operation: "DeleteWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -378,7 +378,7 @@ public struct Grafana: AWSService {
     @inlinable
     public func deleteWorkspace(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceResponse {
         let input = DeleteWorkspaceRequest(
             workspaceId: workspaceId
@@ -389,7 +389,7 @@ public struct Grafana: AWSService {
     /// Deletes a Grafana API key for the workspace.  In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.
     @Sendable
     @inlinable
-    public func deleteWorkspaceApiKey(_ input: DeleteWorkspaceApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceApiKeyResponse {
+    public func deleteWorkspaceApiKey(_ input: DeleteWorkspaceApiKeyRequest, logger: Logger = .current) async throws -> DeleteWorkspaceApiKeyResponse {
         try await self.client.execute(
             operation: "DeleteWorkspaceApiKey", 
             path: "/workspaces/{workspaceId}/apikeys/{keyName}", 
@@ -409,7 +409,7 @@ public struct Grafana: AWSService {
     public func deleteWorkspaceApiKey(
         keyName: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceApiKeyResponse {
         let input = DeleteWorkspaceApiKeyRequest(
             keyName: keyName, 
@@ -421,7 +421,7 @@ public struct Grafana: AWSService {
     /// Deletes a workspace service account from the workspace. This will delete any tokens created for the service account, as well. If the tokens are currently in use, the will fail to authenticate / authorize after they are deleted. Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.
     @Sendable
     @inlinable
-    public func deleteWorkspaceServiceAccount(_ input: DeleteWorkspaceServiceAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceServiceAccountResponse {
+    public func deleteWorkspaceServiceAccount(_ input: DeleteWorkspaceServiceAccountRequest, logger: Logger = .current) async throws -> DeleteWorkspaceServiceAccountResponse {
         try await self.client.execute(
             operation: "DeleteWorkspaceServiceAccount", 
             path: "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}", 
@@ -441,7 +441,7 @@ public struct Grafana: AWSService {
     public func deleteWorkspaceServiceAccount(
         serviceAccountId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceServiceAccountResponse {
         let input = DeleteWorkspaceServiceAccountRequest(
             serviceAccountId: serviceAccountId, 
@@ -453,7 +453,7 @@ public struct Grafana: AWSService {
     /// Deletes a token for the workspace service account. This will disable the key associated with the token. If any automation is currently using the key, it will no longer be authenticated or authorized to perform actions with the Grafana HTTP APIs. Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.
     @Sendable
     @inlinable
-    public func deleteWorkspaceServiceAccountToken(_ input: DeleteWorkspaceServiceAccountTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceServiceAccountTokenResponse {
+    public func deleteWorkspaceServiceAccountToken(_ input: DeleteWorkspaceServiceAccountTokenRequest, logger: Logger = .current) async throws -> DeleteWorkspaceServiceAccountTokenResponse {
         try await self.client.execute(
             operation: "DeleteWorkspaceServiceAccountToken", 
             path: "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens/{tokenId}", 
@@ -475,7 +475,7 @@ public struct Grafana: AWSService {
         serviceAccountId: String,
         tokenId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceServiceAccountTokenResponse {
         let input = DeleteWorkspaceServiceAccountTokenRequest(
             serviceAccountId: serviceAccountId, 
@@ -488,7 +488,7 @@ public struct Grafana: AWSService {
     /// Displays information about one Amazon Managed Grafana workspace.
     @Sendable
     @inlinable
-    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceResponse {
+    public func describeWorkspace(_ input: DescribeWorkspaceRequest, logger: Logger = .current) async throws -> DescribeWorkspaceResponse {
         try await self.client.execute(
             operation: "DescribeWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -506,7 +506,7 @@ public struct Grafana: AWSService {
     @inlinable
     public func describeWorkspace(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceResponse {
         let input = DescribeWorkspaceRequest(
             workspaceId: workspaceId
@@ -517,7 +517,7 @@ public struct Grafana: AWSService {
     /// Displays information about the authentication methods used in one Amazon Managed Grafana workspace.
     @Sendable
     @inlinable
-    public func describeWorkspaceAuthentication(_ input: DescribeWorkspaceAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceAuthenticationResponse {
+    public func describeWorkspaceAuthentication(_ input: DescribeWorkspaceAuthenticationRequest, logger: Logger = .current) async throws -> DescribeWorkspaceAuthenticationResponse {
         try await self.client.execute(
             operation: "DescribeWorkspaceAuthentication", 
             path: "/workspaces/{workspaceId}/authentication", 
@@ -535,7 +535,7 @@ public struct Grafana: AWSService {
     @inlinable
     public func describeWorkspaceAuthentication(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceAuthenticationResponse {
         let input = DescribeWorkspaceAuthenticationRequest(
             workspaceId: workspaceId
@@ -546,7 +546,7 @@ public struct Grafana: AWSService {
     /// Gets the current configuration string for the given workspace.
     @Sendable
     @inlinable
-    public func describeWorkspaceConfiguration(_ input: DescribeWorkspaceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceConfigurationResponse {
+    public func describeWorkspaceConfiguration(_ input: DescribeWorkspaceConfigurationRequest, logger: Logger = .current) async throws -> DescribeWorkspaceConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeWorkspaceConfiguration", 
             path: "/workspaces/{workspaceId}/configuration", 
@@ -564,7 +564,7 @@ public struct Grafana: AWSService {
     @inlinable
     public func describeWorkspaceConfiguration(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceConfigurationResponse {
         let input = DescribeWorkspaceConfigurationRequest(
             workspaceId: workspaceId
@@ -575,7 +575,7 @@ public struct Grafana: AWSService {
     /// Removes the Grafana Enterprise license from a workspace.
     @Sendable
     @inlinable
-    public func disassociateLicense(_ input: DisassociateLicenseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateLicenseResponse {
+    public func disassociateLicense(_ input: DisassociateLicenseRequest, logger: Logger = .current) async throws -> DisassociateLicenseResponse {
         try await self.client.execute(
             operation: "DisassociateLicense", 
             path: "/workspaces/{workspaceId}/licenses/{licenseType}", 
@@ -595,7 +595,7 @@ public struct Grafana: AWSService {
     public func disassociateLicense(
         licenseType: LicenseType,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateLicenseResponse {
         let input = DisassociateLicenseRequest(
             licenseType: licenseType, 
@@ -607,7 +607,7 @@ public struct Grafana: AWSService {
     /// Lists the users and groups who have the Grafana Admin and Editor roles in this workspace. If you use this operation without specifying userId or groupId, the operation returns the roles of all users and groups. If you specify a userId or a groupId, only the roles for that user or group are returned. If you do this, you can specify only one userId or one groupId.
     @Sendable
     @inlinable
-    public func listPermissions(_ input: ListPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionsResponse {
+    public func listPermissions(_ input: ListPermissionsRequest, logger: Logger = .current) async throws -> ListPermissionsResponse {
         try await self.client.execute(
             operation: "ListPermissions", 
             path: "/workspaces/{workspaceId}/permissions", 
@@ -635,7 +635,7 @@ public struct Grafana: AWSService {
         userId: String? = nil,
         userType: UserType? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionsResponse {
         let input = ListPermissionsRequest(
             groupId: groupId, 
@@ -651,7 +651,7 @@ public struct Grafana: AWSService {
     /// The ListTagsForResource operation returns the tags that are associated with the Amazon Managed Service for Grafana resource specified by the resourceArn. Currently, the only resource that can be tagged is a workspace.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -669,7 +669,7 @@ public struct Grafana: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -680,7 +680,7 @@ public struct Grafana: AWSService {
     /// Lists available versions of Grafana. These are available when calling CreateWorkspace. Optionally, include a workspace to list the versions to which it can be upgraded.
     @Sendable
     @inlinable
-    public func listVersions(_ input: ListVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVersionsResponse {
+    public func listVersions(_ input: ListVersionsRequest, logger: Logger = .current) async throws -> ListVersionsResponse {
         try await self.client.execute(
             operation: "ListVersions", 
             path: "/versions", 
@@ -702,7 +702,7 @@ public struct Grafana: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVersionsResponse {
         let input = ListVersionsRequest(
             maxResults: maxResults, 
@@ -715,7 +715,7 @@ public struct Grafana: AWSService {
     /// Returns a list of tokens for a workspace service account.  This does not return the key for each token. You cannot access keys after they are created. To create a new key, delete the token and recreate it.  Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.
     @Sendable
     @inlinable
-    public func listWorkspaceServiceAccountTokens(_ input: ListWorkspaceServiceAccountTokensRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspaceServiceAccountTokensResponse {
+    public func listWorkspaceServiceAccountTokens(_ input: ListWorkspaceServiceAccountTokensRequest, logger: Logger = .current) async throws -> ListWorkspaceServiceAccountTokensResponse {
         try await self.client.execute(
             operation: "ListWorkspaceServiceAccountTokens", 
             path: "/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens", 
@@ -739,7 +739,7 @@ public struct Grafana: AWSService {
         nextToken: String? = nil,
         serviceAccountId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspaceServiceAccountTokensResponse {
         let input = ListWorkspaceServiceAccountTokensRequest(
             maxResults: maxResults, 
@@ -753,7 +753,7 @@ public struct Grafana: AWSService {
     /// Returns a list of service accounts for a workspace. Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.
     @Sendable
     @inlinable
-    public func listWorkspaceServiceAccounts(_ input: ListWorkspaceServiceAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspaceServiceAccountsResponse {
+    public func listWorkspaceServiceAccounts(_ input: ListWorkspaceServiceAccountsRequest, logger: Logger = .current) async throws -> ListWorkspaceServiceAccountsResponse {
         try await self.client.execute(
             operation: "ListWorkspaceServiceAccounts", 
             path: "/workspaces/{workspaceId}/serviceaccounts", 
@@ -775,7 +775,7 @@ public struct Grafana: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspaceServiceAccountsResponse {
         let input = ListWorkspaceServiceAccountsRequest(
             maxResults: maxResults, 
@@ -788,7 +788,7 @@ public struct Grafana: AWSService {
     /// Returns a list of Amazon Managed Grafana workspaces in the account, with some information about each workspace. For more complete information about one workspace, use DescribeWorkspace.
     @Sendable
     @inlinable
-    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspacesResponse {
+    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = .current) async throws -> ListWorkspacesResponse {
         try await self.client.execute(
             operation: "ListWorkspaces", 
             path: "/workspaces", 
@@ -808,7 +808,7 @@ public struct Grafana: AWSService {
     public func listWorkspaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspacesResponse {
         let input = ListWorkspacesRequest(
             maxResults: maxResults, 
@@ -820,7 +820,7 @@ public struct Grafana: AWSService {
     /// The TagResource operation associates tags with an Amazon Managed Grafana resource. Currently, the only resource that can be tagged is workspaces.  If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -840,7 +840,7 @@ public struct Grafana: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -852,7 +852,7 @@ public struct Grafana: AWSService {
     /// The UntagResource operation removes the association of the tag with the Amazon Managed Grafana resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -872,7 +872,7 @@ public struct Grafana: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -884,7 +884,7 @@ public struct Grafana: AWSService {
     /// Updates which users in a workspace have the Grafana Admin or Editor roles.
     @Sendable
     @inlinable
-    public func updatePermissions(_ input: UpdatePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePermissionsResponse {
+    public func updatePermissions(_ input: UpdatePermissionsRequest, logger: Logger = .current) async throws -> UpdatePermissionsResponse {
         try await self.client.execute(
             operation: "UpdatePermissions", 
             path: "/workspaces/{workspaceId}/permissions", 
@@ -904,7 +904,7 @@ public struct Grafana: AWSService {
     public func updatePermissions(
         updateInstructionBatch: [UpdateInstruction],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePermissionsResponse {
         let input = UpdatePermissionsRequest(
             updateInstructionBatch: updateInstructionBatch, 
@@ -916,7 +916,7 @@ public struct Grafana: AWSService {
     /// Modifies an existing Amazon Managed Grafana workspace. If you use this operation and omit any optional parameters, the existing values of those parameters are not changed. To modify the user authentication methods that the workspace uses, such as SAML or IAM Identity Center, use UpdateWorkspaceAuthentication. To modify which users in the workspace have the Admin and Editor Grafana roles, use UpdatePermissions.
     @Sendable
     @inlinable
-    public func updateWorkspace(_ input: UpdateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceResponse {
+    public func updateWorkspace(_ input: UpdateWorkspaceRequest, logger: Logger = .current) async throws -> UpdateWorkspaceResponse {
         try await self.client.execute(
             operation: "UpdateWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -964,7 +964,7 @@ public struct Grafana: AWSService {
         workspaceNotificationDestinations: [NotificationDestinationType]? = nil,
         workspaceOrganizationalUnits: [String]? = nil,
         workspaceRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceResponse {
         let input = UpdateWorkspaceRequest(
             accountAccessType: accountAccessType, 
@@ -990,7 +990,7 @@ public struct Grafana: AWSService {
     /// Use this operation to define the identity provider (IdP) that this workspace authenticates users from, using SAML. You can also map SAML assertion attributes to workspace user information and define which groups in the assertion attribute are to have the Admin and Editor roles in the workspace.  Changes to the authentication method for a workspace may take a few minutes to take effect.
     @Sendable
     @inlinable
-    public func updateWorkspaceAuthentication(_ input: UpdateWorkspaceAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceAuthenticationResponse {
+    public func updateWorkspaceAuthentication(_ input: UpdateWorkspaceAuthenticationRequest, logger: Logger = .current) async throws -> UpdateWorkspaceAuthenticationResponse {
         try await self.client.execute(
             operation: "UpdateWorkspaceAuthentication", 
             path: "/workspaces/{workspaceId}/authentication", 
@@ -1012,7 +1012,7 @@ public struct Grafana: AWSService {
         authenticationProviders: [AuthenticationProviderTypes],
         samlConfiguration: SamlConfiguration? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceAuthenticationResponse {
         let input = UpdateWorkspaceAuthenticationRequest(
             authenticationProviders: authenticationProviders, 
@@ -1025,7 +1025,7 @@ public struct Grafana: AWSService {
     /// Updates the configuration string for the given workspace
     @Sendable
     @inlinable
-    public func updateWorkspaceConfiguration(_ input: UpdateWorkspaceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceConfigurationResponse {
+    public func updateWorkspaceConfiguration(_ input: UpdateWorkspaceConfigurationRequest, logger: Logger = .current) async throws -> UpdateWorkspaceConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateWorkspaceConfiguration", 
             path: "/workspaces/{workspaceId}/configuration", 
@@ -1047,7 +1047,7 @@ public struct Grafana: AWSService {
         configuration: String,
         grafanaVersion: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceConfigurationResponse {
         let input = UpdateWorkspaceConfigurationRequest(
             configuration: configuration, 
@@ -1079,7 +1079,7 @@ extension Grafana {
     @inlinable
     public func listPermissionsPaginator(
         _ input: ListPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionsRequest, ListPermissionsResponse> {
         return .init(
             input: input,
@@ -1105,7 +1105,7 @@ extension Grafana {
         userId: String? = nil,
         userType: UserType? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionsRequest, ListPermissionsResponse> {
         let input = ListPermissionsRequest(
             groupId: groupId, 
@@ -1125,7 +1125,7 @@ extension Grafana {
     @inlinable
     public func listVersionsPaginator(
         _ input: ListVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVersionsRequest, ListVersionsResponse> {
         return .init(
             input: input,
@@ -1145,7 +1145,7 @@ extension Grafana {
     public func listVersionsPaginator(
         maxResults: Int? = nil,
         workspaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVersionsRequest, ListVersionsResponse> {
         let input = ListVersionsRequest(
             maxResults: maxResults, 
@@ -1162,7 +1162,7 @@ extension Grafana {
     @inlinable
     public func listWorkspaceServiceAccountTokensPaginator(
         _ input: ListWorkspaceServiceAccountTokensRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspaceServiceAccountTokensRequest, ListWorkspaceServiceAccountTokensResponse> {
         return .init(
             input: input,
@@ -1184,7 +1184,7 @@ extension Grafana {
         maxResults: Int? = nil,
         serviceAccountId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspaceServiceAccountTokensRequest, ListWorkspaceServiceAccountTokensResponse> {
         let input = ListWorkspaceServiceAccountTokensRequest(
             maxResults: maxResults, 
@@ -1202,7 +1202,7 @@ extension Grafana {
     @inlinable
     public func listWorkspaceServiceAccountsPaginator(
         _ input: ListWorkspaceServiceAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspaceServiceAccountsRequest, ListWorkspaceServiceAccountsResponse> {
         return .init(
             input: input,
@@ -1222,7 +1222,7 @@ extension Grafana {
     public func listWorkspaceServiceAccountsPaginator(
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspaceServiceAccountsRequest, ListWorkspaceServiceAccountsResponse> {
         let input = ListWorkspaceServiceAccountsRequest(
             maxResults: maxResults, 
@@ -1239,7 +1239,7 @@ extension Grafana {
     @inlinable
     public func listWorkspacesPaginator(
         _ input: ListWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         return .init(
             input: input,
@@ -1257,7 +1257,7 @@ extension Grafana {
     @inlinable
     public func listWorkspacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         let input = ListWorkspacesRequest(
             maxResults: maxResults

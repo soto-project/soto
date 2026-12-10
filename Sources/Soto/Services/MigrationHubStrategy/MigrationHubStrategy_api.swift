@@ -118,7 +118,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves details about an application component.
     @Sendable
     @inlinable
-    public func getApplicationComponentDetails(_ input: GetApplicationComponentDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationComponentDetailsResponse {
+    public func getApplicationComponentDetails(_ input: GetApplicationComponentDetailsRequest, logger: Logger = .current) async throws -> GetApplicationComponentDetailsResponse {
         try await self.client.execute(
             operation: "GetApplicationComponentDetails", 
             path: "/get-applicationcomponent-details/{applicationComponentId}", 
@@ -136,7 +136,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func getApplicationComponentDetails(
         applicationComponentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationComponentDetailsResponse {
         let input = GetApplicationComponentDetailsRequest(
             applicationComponentId: applicationComponentId
@@ -147,7 +147,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves a list of all the recommended strategies and tools for an application component running on a server.
     @Sendable
     @inlinable
-    public func getApplicationComponentStrategies(_ input: GetApplicationComponentStrategiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationComponentStrategiesResponse {
+    public func getApplicationComponentStrategies(_ input: GetApplicationComponentStrategiesRequest, logger: Logger = .current) async throws -> GetApplicationComponentStrategiesResponse {
         try await self.client.execute(
             operation: "GetApplicationComponentStrategies", 
             path: "/get-applicationcomponent-strategies/{applicationComponentId}", 
@@ -165,7 +165,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func getApplicationComponentStrategies(
         applicationComponentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationComponentStrategiesResponse {
         let input = GetApplicationComponentStrategiesRequest(
             applicationComponentId: applicationComponentId
@@ -176,7 +176,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves the status of an on-going assessment.
     @Sendable
     @inlinable
-    public func getAssessment(_ input: GetAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssessmentResponse {
+    public func getAssessment(_ input: GetAssessmentRequest, logger: Logger = .current) async throws -> GetAssessmentResponse {
         try await self.client.execute(
             operation: "GetAssessment", 
             path: "/get-assessment/{id}", 
@@ -194,7 +194,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func getAssessment(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssessmentResponse {
         let input = GetAssessmentRequest(
             id: id
@@ -205,7 +205,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves the details about a specific import task.
     @Sendable
     @inlinable
-    public func getImportFileTask(_ input: GetImportFileTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportFileTaskResponse {
+    public func getImportFileTask(_ input: GetImportFileTaskRequest, logger: Logger = .current) async throws -> GetImportFileTaskResponse {
         try await self.client.execute(
             operation: "GetImportFileTask", 
             path: "/get-import-file-task/{id}", 
@@ -223,7 +223,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func getImportFileTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportFileTaskResponse {
         let input = GetImportFileTaskRequest(
             id: id
@@ -234,7 +234,7 @@ public struct MigrationHubStrategy: AWSService {
     /// Retrieve the latest ID of a specific assessment task.
     @Sendable
     @inlinable
-    public func getLatestAssessmentId(logger: Logger = AWSClient.loggingDisabled) async throws -> GetLatestAssessmentIdResponse {
+    public func getLatestAssessmentId(logger: Logger = .current) async throws -> GetLatestAssessmentIdResponse {
         try await self.client.execute(
             operation: "GetLatestAssessmentId", 
             path: "/get-latest-assessment-id", 
@@ -247,7 +247,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves your migration and modernization preferences.
     @Sendable
     @inlinable
-    public func getPortfolioPreferences(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPortfolioPreferencesResponse {
+    public func getPortfolioPreferences(logger: Logger = .current) async throws -> GetPortfolioPreferencesResponse {
         try await self.client.execute(
             operation: "GetPortfolioPreferences", 
             path: "/get-portfolio-preferences", 
@@ -260,7 +260,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves overall summary including the number of servers to rehost and the overall number of anti-patterns.
     @Sendable
     @inlinable
-    public func getPortfolioSummary(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPortfolioSummaryResponse {
+    public func getPortfolioSummary(logger: Logger = .current) async throws -> GetPortfolioSummaryResponse {
         try await self.client.execute(
             operation: "GetPortfolioSummary", 
             path: "/get-portfolio-summary", 
@@ -273,7 +273,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves detailed information about the specified recommendation report.
     @Sendable
     @inlinable
-    public func getRecommendationReportDetails(_ input: GetRecommendationReportDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationReportDetailsResponse {
+    public func getRecommendationReportDetails(_ input: GetRecommendationReportDetailsRequest, logger: Logger = .current) async throws -> GetRecommendationReportDetailsResponse {
         try await self.client.execute(
             operation: "GetRecommendationReportDetails", 
             path: "/get-recommendation-report-details/{id}", 
@@ -291,7 +291,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func getRecommendationReportDetails(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationReportDetailsResponse {
         let input = GetRecommendationReportDetailsRequest(
             id: id
@@ -302,7 +302,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves detailed information about a specified server.
     @Sendable
     @inlinable
-    public func getServerDetails(_ input: GetServerDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServerDetailsResponse {
+    public func getServerDetails(_ input: GetServerDetailsRequest, logger: Logger = .current) async throws -> GetServerDetailsResponse {
         try await self.client.execute(
             operation: "GetServerDetails", 
             path: "/get-server-details/{serverId}", 
@@ -324,7 +324,7 @@ public struct MigrationHubStrategy: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServerDetailsResponse {
         let input = GetServerDetailsRequest(
             maxResults: maxResults, 
@@ -337,7 +337,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves recommended strategies and tools for the specified server.
     @Sendable
     @inlinable
-    public func getServerStrategies(_ input: GetServerStrategiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServerStrategiesResponse {
+    public func getServerStrategies(_ input: GetServerStrategiesRequest, logger: Logger = .current) async throws -> GetServerStrategiesResponse {
         try await self.client.execute(
             operation: "GetServerStrategies", 
             path: "/get-server-strategies/{serverId}", 
@@ -355,7 +355,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func getServerStrategies(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServerStrategiesResponse {
         let input = GetServerStrategiesRequest(
             serverId: serverId
@@ -366,7 +366,7 @@ public struct MigrationHubStrategy: AWSService {
     /// Retrieves a list of all the servers fetched from customer vCenter using Strategy Recommendation Collector.
     @Sendable
     @inlinable
-    public func listAnalyzableServers(_ input: ListAnalyzableServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalyzableServersResponse {
+    public func listAnalyzableServers(_ input: ListAnalyzableServersRequest, logger: Logger = .current) async throws -> ListAnalyzableServersResponse {
         try await self.client.execute(
             operation: "ListAnalyzableServers", 
             path: "/list-analyzable-servers", 
@@ -388,7 +388,7 @@ public struct MigrationHubStrategy: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalyzableServersResponse {
         let input = ListAnalyzableServersRequest(
             maxResults: maxResults, 
@@ -401,7 +401,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves a list of all the application components (processes).
     @Sendable
     @inlinable
-    public func listApplicationComponents(_ input: ListApplicationComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationComponentsResponse {
+    public func listApplicationComponents(_ input: ListApplicationComponentsRequest, logger: Logger = .current) async throws -> ListApplicationComponentsResponse {
         try await self.client.execute(
             operation: "ListApplicationComponents", 
             path: "/list-applicationcomponents", 
@@ -429,7 +429,7 @@ public struct MigrationHubStrategy: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationComponentsResponse {
         let input = ListApplicationComponentsRequest(
             applicationComponentCriteria: applicationComponentCriteria, 
@@ -445,7 +445,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves a list of all the installed collectors.
     @Sendable
     @inlinable
-    public func listCollectors(_ input: ListCollectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollectorsResponse {
+    public func listCollectors(_ input: ListCollectorsRequest, logger: Logger = .current) async throws -> ListCollectorsResponse {
         try await self.client.execute(
             operation: "ListCollectors", 
             path: "/list-collectors", 
@@ -465,7 +465,7 @@ public struct MigrationHubStrategy: AWSService {
     public func listCollectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollectorsResponse {
         let input = ListCollectorsRequest(
             maxResults: maxResults, 
@@ -477,7 +477,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Retrieves a list of all the imports performed.
     @Sendable
     @inlinable
-    public func listImportFileTask(_ input: ListImportFileTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportFileTaskResponse {
+    public func listImportFileTask(_ input: ListImportFileTaskRequest, logger: Logger = .current) async throws -> ListImportFileTaskResponse {
         try await self.client.execute(
             operation: "ListImportFileTask", 
             path: "/list-import-file-task", 
@@ -497,7 +497,7 @@ public struct MigrationHubStrategy: AWSService {
     public func listImportFileTask(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportFileTaskResponse {
         let input = ListImportFileTaskRequest(
             maxResults: maxResults, 
@@ -509,7 +509,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Returns a list of all the servers.
     @Sendable
     @inlinable
-    public func listServers(_ input: ListServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServersResponse {
+    public func listServers(_ input: ListServersRequest, logger: Logger = .current) async throws -> ListServersResponse {
         try await self.client.execute(
             operation: "ListServers", 
             path: "/list-servers", 
@@ -537,7 +537,7 @@ public struct MigrationHubStrategy: AWSService {
         nextToken: String? = nil,
         serverCriteria: ServerCriteria? = nil,
         sort: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServersResponse {
         let input = ListServersRequest(
             filterValue: filterValue, 
@@ -553,7 +553,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Saves the specified migration and modernization preferences.
     @Sendable
     @inlinable
-    public func putPortfolioPreferences(_ input: PutPortfolioPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPortfolioPreferencesResponse {
+    public func putPortfolioPreferences(_ input: PutPortfolioPreferencesRequest, logger: Logger = .current) async throws -> PutPortfolioPreferencesResponse {
         try await self.client.execute(
             operation: "PutPortfolioPreferences", 
             path: "/put-portfolio-preferences", 
@@ -577,7 +577,7 @@ public struct MigrationHubStrategy: AWSService {
         applicationPreferences: ApplicationPreferences? = nil,
         databasePreferences: DatabasePreferences? = nil,
         prioritizeBusinessGoals: PrioritizeBusinessGoals? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPortfolioPreferencesResponse {
         let input = PutPortfolioPreferencesRequest(
             applicationMode: applicationMode, 
@@ -591,7 +591,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Starts the assessment of an on-premises environment.
     @Sendable
     @inlinable
-    public func startAssessment(_ input: StartAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssessmentResponse {
+    public func startAssessment(_ input: StartAssessmentRequest, logger: Logger = .current) async throws -> StartAssessmentResponse {
         try await self.client.execute(
             operation: "StartAssessment", 
             path: "/start-assessment", 
@@ -615,7 +615,7 @@ public struct MigrationHubStrategy: AWSService {
         assessmentTargets: [AssessmentTarget]? = nil,
         s3bucketForAnalysisData: String? = nil,
         s3bucketForReportData: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAssessmentResponse {
         let input = StartAssessmentRequest(
             assessmentDataSourceType: assessmentDataSourceType, 
@@ -629,7 +629,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Starts a file import.
     @Sendable
     @inlinable
-    public func startImportFileTask(_ input: StartImportFileTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportFileTaskResponse {
+    public func startImportFileTask(_ input: StartImportFileTaskRequest, logger: Logger = .current) async throws -> StartImportFileTaskResponse {
         try await self.client.execute(
             operation: "StartImportFileTask", 
             path: "/start-import-file-task", 
@@ -657,7 +657,7 @@ public struct MigrationHubStrategy: AWSService {
         s3Bucket: String,
         s3bucketForReportData: String? = nil,
         s3key: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportFileTaskResponse {
         let input = StartImportFileTaskRequest(
             dataSourceType: dataSourceType, 
@@ -673,7 +673,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Starts generating a recommendation report.
     @Sendable
     @inlinable
-    public func startRecommendationReportGeneration(_ input: StartRecommendationReportGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRecommendationReportGenerationResponse {
+    public func startRecommendationReportGeneration(_ input: StartRecommendationReportGenerationRequest, logger: Logger = .current) async throws -> StartRecommendationReportGenerationResponse {
         try await self.client.execute(
             operation: "StartRecommendationReportGeneration", 
             path: "/start-recommendation-report-generation", 
@@ -693,7 +693,7 @@ public struct MigrationHubStrategy: AWSService {
     public func startRecommendationReportGeneration(
         groupIdFilter: [Group]? = nil,
         outputFormat: OutputFormat? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRecommendationReportGenerationResponse {
         let input = StartRecommendationReportGenerationRequest(
             groupIdFilter: groupIdFilter, 
@@ -705,7 +705,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Stops the assessment of an on-premises environment.
     @Sendable
     @inlinable
-    public func stopAssessment(_ input: StopAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAssessmentResponse {
+    public func stopAssessment(_ input: StopAssessmentRequest, logger: Logger = .current) async throws -> StopAssessmentResponse {
         try await self.client.execute(
             operation: "StopAssessment", 
             path: "/stop-assessment", 
@@ -723,7 +723,7 @@ public struct MigrationHubStrategy: AWSService {
     @inlinable
     public func stopAssessment(
         assessmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAssessmentResponse {
         let input = StopAssessmentRequest(
             assessmentId: assessmentId
@@ -734,7 +734,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Updates the configuration of an application component.
     @Sendable
     @inlinable
-    public func updateApplicationComponentConfig(_ input: UpdateApplicationComponentConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationComponentConfigResponse {
+    public func updateApplicationComponentConfig(_ input: UpdateApplicationComponentConfigRequest, logger: Logger = .current) async throws -> UpdateApplicationComponentConfigResponse {
         try await self.client.execute(
             operation: "UpdateApplicationComponentConfig", 
             path: "/update-applicationcomponent-config/", 
@@ -764,7 +764,7 @@ public struct MigrationHubStrategy: AWSService {
         secretsManagerKey: String? = nil,
         sourceCodeList: [SourceCode]? = nil,
         strategyOption: StrategyOption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationComponentConfigResponse {
         let input = UpdateApplicationComponentConfigRequest(
             applicationComponentId: applicationComponentId, 
@@ -781,7 +781,7 @@ public struct MigrationHubStrategy: AWSService {
     ///  Updates the configuration of the specified server.
     @Sendable
     @inlinable
-    public func updateServerConfig(_ input: UpdateServerConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServerConfigResponse {
+    public func updateServerConfig(_ input: UpdateServerConfigRequest, logger: Logger = .current) async throws -> UpdateServerConfigResponse {
         try await self.client.execute(
             operation: "UpdateServerConfig", 
             path: "/update-server-config/", 
@@ -801,7 +801,7 @@ public struct MigrationHubStrategy: AWSService {
     public func updateServerConfig(
         serverId: String,
         strategyOption: StrategyOption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServerConfigResponse {
         let input = UpdateServerConfigRequest(
             serverId: serverId, 
@@ -832,7 +832,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func getServerDetailsPaginator(
         _ input: GetServerDetailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetServerDetailsRequest, GetServerDetailsResponse> {
         return .init(
             input: input,
@@ -852,7 +852,7 @@ extension MigrationHubStrategy {
     public func getServerDetailsPaginator(
         maxResults: Int? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetServerDetailsRequest, GetServerDetailsResponse> {
         let input = GetServerDetailsRequest(
             maxResults: maxResults, 
@@ -869,7 +869,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listAnalyzableServersPaginator(
         _ input: ListAnalyzableServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnalyzableServersRequest, ListAnalyzableServersResponse> {
         return .init(
             input: input,
@@ -889,7 +889,7 @@ extension MigrationHubStrategy {
     public func listAnalyzableServersPaginator(
         maxResults: Int? = nil,
         sort: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnalyzableServersRequest, ListAnalyzableServersResponse> {
         let input = ListAnalyzableServersRequest(
             maxResults: maxResults, 
@@ -906,7 +906,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listApplicationComponentsPaginator(
         _ input: ListApplicationComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationComponentsRequest, ListApplicationComponentsResponse> {
         return .init(
             input: input,
@@ -932,7 +932,7 @@ extension MigrationHubStrategy {
         groupIdFilter: [Group]? = nil,
         maxResults: Int? = nil,
         sort: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationComponentsRequest, ListApplicationComponentsResponse> {
         let input = ListApplicationComponentsRequest(
             applicationComponentCriteria: applicationComponentCriteria, 
@@ -952,7 +952,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listCollectorsPaginator(
         _ input: ListCollectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollectorsRequest, ListCollectorsResponse> {
         return .init(
             input: input,
@@ -970,7 +970,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listCollectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollectorsRequest, ListCollectorsResponse> {
         let input = ListCollectorsRequest(
             maxResults: maxResults
@@ -986,7 +986,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listImportFileTaskPaginator(
         _ input: ListImportFileTaskRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportFileTaskRequest, ListImportFileTaskResponse> {
         return .init(
             input: input,
@@ -1004,7 +1004,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listImportFileTaskPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportFileTaskRequest, ListImportFileTaskResponse> {
         let input = ListImportFileTaskRequest(
             maxResults: maxResults
@@ -1020,7 +1020,7 @@ extension MigrationHubStrategy {
     @inlinable
     public func listServersPaginator(
         _ input: ListServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServersRequest, ListServersResponse> {
         return .init(
             input: input,
@@ -1046,7 +1046,7 @@ extension MigrationHubStrategy {
         maxResults: Int? = nil,
         serverCriteria: ServerCriteria? = nil,
         sort: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServersRequest, ListServersResponse> {
         let input = ListServersRequest(
             filterValue: filterValue, 

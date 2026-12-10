@@ -127,7 +127,7 @@ public struct IoTFleetWise: AWSService {
     ///  Adds, or associates, a vehicle with a fleet.
     @Sendable
     @inlinable
-    public func associateVehicleFleet(_ input: AssociateVehicleFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateVehicleFleetResponse {
+    public func associateVehicleFleet(_ input: AssociateVehicleFleetRequest, logger: Logger = .current) async throws -> AssociateVehicleFleetResponse {
         try await self.client.execute(
             operation: "AssociateVehicleFleet", 
             path: "/vehicles/{vehicleName}/associate", 
@@ -147,7 +147,7 @@ public struct IoTFleetWise: AWSService {
     public func associateVehicleFleet(
         fleetId: String,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateVehicleFleetResponse {
         let input = AssociateVehicleFleetRequest(
             fleetId: fleetId, 
@@ -159,7 +159,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a group, or batch, of vehicles.   You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle.   For more information, see Create multiple vehicles (AWS CLI) in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func batchCreateVehicle(_ input: BatchCreateVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateVehicleResponse {
+    public func batchCreateVehicle(_ input: BatchCreateVehicleRequest, logger: Logger = .current) async throws -> BatchCreateVehicleResponse {
         try await self.client.execute(
             operation: "BatchCreateVehicle", 
             path: "/vehicles", 
@@ -177,7 +177,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func batchCreateVehicle(
         vehicles: [CreateVehicleRequestItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateVehicleResponse {
         let input = BatchCreateVehicleRequest(
             vehicles: vehicles
@@ -188,7 +188,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates a group, or batch, of vehicles.  You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle.   For more information, see Update multiple vehicles (AWS CLI) in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func batchUpdateVehicle(_ input: BatchUpdateVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateVehicleResponse {
+    public func batchUpdateVehicle(_ input: BatchUpdateVehicleRequest, logger: Logger = .current) async throws -> BatchUpdateVehicleResponse {
         try await self.client.execute(
             operation: "BatchUpdateVehicle", 
             path: "/vehicles", 
@@ -206,7 +206,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func batchUpdateVehicle(
         vehicles: [UpdateVehicleRequestItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateVehicleResponse {
         let input = BatchUpdateVehicleRequest(
             vehicles: vehicles
@@ -217,7 +217,7 @@ public struct IoTFleetWise: AWSService {
     /// Creates an orchestration of data collection rules. The Amazon Web Services IoT FleetWise Edge Agent software running in vehicles uses campaigns to decide how to collect and transfer data to the cloud. You create campaigns in the cloud. After you or your team approve campaigns, Amazon Web Services IoT FleetWise automatically deploys them to vehicles.  For more information, see Collect and transfer data with campaigns in the Amazon Web Services IoT FleetWise Developer Guide.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func createCampaign(_ input: CreateCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCampaignResponse {
+    public func createCampaign(_ input: CreateCampaignRequest, logger: Logger = .current) async throws -> CreateCampaignResponse {
         try await self.client.execute(
             operation: "CreateCampaign", 
             path: "/campaigns/{name}", 
@@ -267,7 +267,7 @@ public struct IoTFleetWise: AWSService {
         startTime: Date? = nil,
         tags: [Tag]? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCampaignResponse {
         let input = CreateCampaignRequest(
             collectionScheme: collectionScheme, 
@@ -294,7 +294,7 @@ public struct IoTFleetWise: AWSService {
     /// Creates the decoder manifest associated with a model manifest. To create a decoder manifest, the following must be true:   Every signal decoder has a unique name.   Each signal decoder is associated with a network interface.   Each network interface has a unique ID.   The signal decoders are specified in the model manifest.
     @Sendable
     @inlinable
-    public func createDecoderManifest(_ input: CreateDecoderManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDecoderManifestResponse {
+    public func createDecoderManifest(_ input: CreateDecoderManifestRequest, logger: Logger = .current) async throws -> CreateDecoderManifestResponse {
         try await self.client.execute(
             operation: "CreateDecoderManifest", 
             path: "/decoder-manifests/{name}", 
@@ -324,7 +324,7 @@ public struct IoTFleetWise: AWSService {
         networkInterfaces: [NetworkInterface]? = nil,
         signalDecoders: [SignalDecoder]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDecoderManifestResponse {
         let input = CreateDecoderManifestRequest(
             defaultForUnmappedSignals: defaultForUnmappedSignals, 
@@ -341,7 +341,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a fleet that represents a group of vehicles.   You must create both a signal catalog and vehicles before you can create a fleet.   For more information, see Fleets in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func createFleet(_ input: CreateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFleetResponse {
+    public func createFleet(_ input: CreateFleetRequest, logger: Logger = .current) async throws -> CreateFleetResponse {
         try await self.client.execute(
             operation: "CreateFleet", 
             path: "/fleets/{fleetId}", 
@@ -365,7 +365,7 @@ public struct IoTFleetWise: AWSService {
         fleetId: String,
         signalCatalogArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFleetResponse {
         let input = CreateFleetRequest(
             description: description, 
@@ -379,7 +379,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a vehicle model (model manifest) that specifies signals (attributes, branches, sensors, and actuators).  For more information, see Vehicle models in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func createModelManifest(_ input: CreateModelManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelManifestResponse {
+    public func createModelManifest(_ input: CreateModelManifestRequest, logger: Logger = .current) async throws -> CreateModelManifestResponse {
         try await self.client.execute(
             operation: "CreateModelManifest", 
             path: "/model-manifests/{name}", 
@@ -405,7 +405,7 @@ public struct IoTFleetWise: AWSService {
         nodes: [String],
         signalCatalogArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelManifestResponse {
         let input = CreateModelManifestRequest(
             description: description, 
@@ -420,7 +420,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a collection of standardized signals that can be reused to create vehicle models.
     @Sendable
     @inlinable
-    public func createSignalCatalog(_ input: CreateSignalCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSignalCatalogResponse {
+    public func createSignalCatalog(_ input: CreateSignalCatalogRequest, logger: Logger = .current) async throws -> CreateSignalCatalogResponse {
         try await self.client.execute(
             operation: "CreateSignalCatalog", 
             path: "/signal-catalogs/{name}", 
@@ -444,7 +444,7 @@ public struct IoTFleetWise: AWSService {
         name: String,
         nodes: [Node]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSignalCatalogResponse {
         let input = CreateSignalCatalogRequest(
             description: description, 
@@ -458,7 +458,7 @@ public struct IoTFleetWise: AWSService {
     /// Creates a state template. State templates contain state properties, which are signals that belong to a signal catalog that is synchronized between the Amazon Web Services IoT FleetWise Edge and the Amazon Web Services Cloud.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func createStateTemplate(_ input: CreateStateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStateTemplateResponse {
+    public func createStateTemplate(_ input: CreateStateTemplateRequest, logger: Logger = .current) async throws -> CreateStateTemplateResponse {
         try await self.client.execute(
             operation: "CreateStateTemplate", 
             path: "/state-templates/{name}", 
@@ -488,7 +488,7 @@ public struct IoTFleetWise: AWSService {
         signalCatalogArn: String,
         stateTemplateProperties: [String],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStateTemplateResponse {
         let input = CreateStateTemplateRequest(
             dataExtraDimensions: dataExtraDimensions, 
@@ -505,7 +505,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a vehicle, which is an instance of a vehicle model (model manifest). Vehicles created from the same vehicle model consist of the same signals inherited from the vehicle model.  If you have an existing Amazon Web Services IoT thing, you can use Amazon Web Services IoT FleetWise to create a vehicle and collect data from your thing.   For more information, see Create a vehicle (AWS CLI) in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func createVehicle(_ input: CreateVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVehicleResponse {
+    public func createVehicle(_ input: CreateVehicleRequest, logger: Logger = .current) async throws -> CreateVehicleResponse {
         try await self.client.execute(
             operation: "CreateVehicle", 
             path: "/vehicles/{vehicleName}", 
@@ -535,7 +535,7 @@ public struct IoTFleetWise: AWSService {
         stateTemplates: [StateTemplateAssociation]? = nil,
         tags: [Tag]? = nil,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVehicleResponse {
         let input = CreateVehicleRequest(
             associationBehavior: associationBehavior, 
@@ -552,7 +552,7 @@ public struct IoTFleetWise: AWSService {
     ///  Deletes a data collection campaign. Deleting a campaign suspends all data collection and removes it from any vehicles.
     @Sendable
     @inlinable
-    public func deleteCampaign(_ input: DeleteCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCampaignResponse {
+    public func deleteCampaign(_ input: DeleteCampaignRequest, logger: Logger = .current) async throws -> DeleteCampaignResponse {
         try await self.client.execute(
             operation: "DeleteCampaign", 
             path: "/campaigns/{name}", 
@@ -570,7 +570,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteCampaign(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCampaignResponse {
         let input = DeleteCampaignRequest(
             name: name
@@ -581,7 +581,7 @@ public struct IoTFleetWise: AWSService {
     ///  Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated with it.
     @Sendable
     @inlinable
-    public func deleteDecoderManifest(_ input: DeleteDecoderManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDecoderManifestResponse {
+    public func deleteDecoderManifest(_ input: DeleteDecoderManifestRequest, logger: Logger = .current) async throws -> DeleteDecoderManifestResponse {
         try await self.client.execute(
             operation: "DeleteDecoderManifest", 
             path: "/decoder-manifests/{name}", 
@@ -599,7 +599,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteDecoderManifest(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDecoderManifestResponse {
         let input = DeleteDecoderManifestRequest(
             name: name
@@ -610,7 +610,7 @@ public struct IoTFleetWise: AWSService {
     ///  Deletes a fleet. Before you delete a fleet, all vehicles must be dissociated from the fleet. For more information, see Delete a fleet (AWS CLI) in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func deleteFleet(_ input: DeleteFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFleetResponse {
+    public func deleteFleet(_ input: DeleteFleetRequest, logger: Logger = .current) async throws -> DeleteFleetResponse {
         try await self.client.execute(
             operation: "DeleteFleet", 
             path: "/fleets/{fleetId}", 
@@ -628,7 +628,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteFleet(
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFleetResponse {
         let input = DeleteFleetRequest(
             fleetId: fleetId
@@ -639,7 +639,7 @@ public struct IoTFleetWise: AWSService {
     ///  Deletes a vehicle model (model manifest).
     @Sendable
     @inlinable
-    public func deleteModelManifest(_ input: DeleteModelManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteModelManifestResponse {
+    public func deleteModelManifest(_ input: DeleteModelManifestRequest, logger: Logger = .current) async throws -> DeleteModelManifestResponse {
         try await self.client.execute(
             operation: "DeleteModelManifest", 
             path: "/model-manifests/{name}", 
@@ -657,7 +657,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteModelManifest(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteModelManifestResponse {
         let input = DeleteModelManifestRequest(
             name: name
@@ -668,7 +668,7 @@ public struct IoTFleetWise: AWSService {
     ///  Deletes a signal catalog.
     @Sendable
     @inlinable
-    public func deleteSignalCatalog(_ input: DeleteSignalCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSignalCatalogResponse {
+    public func deleteSignalCatalog(_ input: DeleteSignalCatalogRequest, logger: Logger = .current) async throws -> DeleteSignalCatalogResponse {
         try await self.client.execute(
             operation: "DeleteSignalCatalog", 
             path: "/signal-catalogs/{name}", 
@@ -686,7 +686,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteSignalCatalog(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSignalCatalogResponse {
         let input = DeleteSignalCatalogRequest(
             name: name
@@ -697,7 +697,7 @@ public struct IoTFleetWise: AWSService {
     /// Deletes a state template.
     @Sendable
     @inlinable
-    public func deleteStateTemplate(_ input: DeleteStateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStateTemplateResponse {
+    public func deleteStateTemplate(_ input: DeleteStateTemplateRequest, logger: Logger = .current) async throws -> DeleteStateTemplateResponse {
         try await self.client.execute(
             operation: "DeleteStateTemplate", 
             path: "/state-templates/{identifier}", 
@@ -715,7 +715,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteStateTemplate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStateTemplateResponse {
         let input = DeleteStateTemplateRequest(
             identifier: identifier
@@ -726,7 +726,7 @@ public struct IoTFleetWise: AWSService {
     ///  Deletes a vehicle and removes it from any campaigns.
     @Sendable
     @inlinable
-    public func deleteVehicle(_ input: DeleteVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVehicleResponse {
+    public func deleteVehicle(_ input: DeleteVehicleRequest, logger: Logger = .current) async throws -> DeleteVehicleResponse {
         try await self.client.execute(
             operation: "DeleteVehicle", 
             path: "/vehicles/{vehicleName}", 
@@ -744,7 +744,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func deleteVehicle(
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVehicleResponse {
         let input = DeleteVehicleRequest(
             vehicleName: vehicleName
@@ -755,7 +755,7 @@ public struct IoTFleetWise: AWSService {
     /// Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet doesn't delete the vehicle.
     @Sendable
     @inlinable
-    public func disassociateVehicleFleet(_ input: DisassociateVehicleFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateVehicleFleetResponse {
+    public func disassociateVehicleFleet(_ input: DisassociateVehicleFleetRequest, logger: Logger = .current) async throws -> DisassociateVehicleFleetResponse {
         try await self.client.execute(
             operation: "DisassociateVehicleFleet", 
             path: "/vehicles/{vehicleName}/disassociate", 
@@ -775,7 +775,7 @@ public struct IoTFleetWise: AWSService {
     public func disassociateVehicleFleet(
         fleetId: String,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateVehicleFleetResponse {
         let input = DisassociateVehicleFleetRequest(
             fleetId: fleetId, 
@@ -787,7 +787,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about a campaign.   Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func getCampaign(_ input: GetCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCampaignResponse {
+    public func getCampaign(_ input: GetCampaignRequest, logger: Logger = .current) async throws -> GetCampaignResponse {
         try await self.client.execute(
             operation: "GetCampaign", 
             path: "/campaigns/{name}", 
@@ -805,7 +805,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getCampaign(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCampaignResponse {
         let input = GetCampaignRequest(
             name: name
@@ -816,7 +816,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about a created decoder manifest.
     @Sendable
     @inlinable
-    public func getDecoderManifest(_ input: GetDecoderManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDecoderManifestResponse {
+    public func getDecoderManifest(_ input: GetDecoderManifestRequest, logger: Logger = .current) async throws -> GetDecoderManifestResponse {
         try await self.client.execute(
             operation: "GetDecoderManifest", 
             path: "/decoder-manifests/{name}", 
@@ -834,7 +834,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getDecoderManifest(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDecoderManifestResponse {
         let input = GetDecoderManifestRequest(
             name: name
@@ -845,7 +845,7 @@ public struct IoTFleetWise: AWSService {
     /// Retrieves the encryption configuration for resources and data in Amazon Web Services IoT FleetWise.
     @Sendable
     @inlinable
-    public func getEncryptionConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEncryptionConfigurationResponse {
+    public func getEncryptionConfiguration(logger: Logger = .current) async throws -> GetEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "GetEncryptionConfiguration", 
             path: "/encryptionConfiguration", 
@@ -858,7 +858,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about a fleet.
     @Sendable
     @inlinable
-    public func getFleet(_ input: GetFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFleetResponse {
+    public func getFleet(_ input: GetFleetRequest, logger: Logger = .current) async throws -> GetFleetResponse {
         try await self.client.execute(
             operation: "GetFleet", 
             path: "/fleets/{fleetId}", 
@@ -876,7 +876,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getFleet(
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFleetResponse {
         let input = GetFleetRequest(
             fleetId: fleetId
@@ -887,7 +887,7 @@ public struct IoTFleetWise: AWSService {
     /// Retrieves the logging options.
     @Sendable
     @inlinable
-    public func getLoggingOptions(logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoggingOptionsResponse {
+    public func getLoggingOptions(logger: Logger = .current) async throws -> GetLoggingOptionsResponse {
         try await self.client.execute(
             operation: "GetLoggingOptions", 
             path: "/loggingOptions", 
@@ -900,7 +900,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about a vehicle model (model manifest).
     @Sendable
     @inlinable
-    public func getModelManifest(_ input: GetModelManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelManifestResponse {
+    public func getModelManifest(_ input: GetModelManifestRequest, logger: Logger = .current) async throws -> GetModelManifestResponse {
         try await self.client.execute(
             operation: "GetModelManifest", 
             path: "/model-manifests/{name}", 
@@ -918,7 +918,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getModelManifest(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelManifestResponse {
         let input = GetModelManifestRequest(
             name: name
@@ -929,7 +929,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about the status of registering your Amazon Web Services account, IAM, and Amazon Timestream resources so that Amazon Web Services IoT FleetWise can transfer your vehicle data to the Amazon Web Services Cloud.  For more information, including step-by-step procedures, see Setting up Amazon Web Services IoT FleetWise.   This API operation doesn't require input parameters.
     @Sendable
     @inlinable
-    public func getRegisterAccountStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegisterAccountStatusResponse {
+    public func getRegisterAccountStatus(logger: Logger = .current) async throws -> GetRegisterAccountStatusResponse {
         try await self.client.execute(
             operation: "GetRegisterAccountStatus", 
             path: "/account/registration_status", 
@@ -942,7 +942,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about a signal catalog.
     @Sendable
     @inlinable
-    public func getSignalCatalog(_ input: GetSignalCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSignalCatalogResponse {
+    public func getSignalCatalog(_ input: GetSignalCatalogRequest, logger: Logger = .current) async throws -> GetSignalCatalogResponse {
         try await self.client.execute(
             operation: "GetSignalCatalog", 
             path: "/signal-catalogs/{name}", 
@@ -960,7 +960,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getSignalCatalog(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSignalCatalogResponse {
         let input = GetSignalCatalogRequest(
             name: name
@@ -971,7 +971,7 @@ public struct IoTFleetWise: AWSService {
     /// Retrieves information about a state template.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func getStateTemplate(_ input: GetStateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStateTemplateResponse {
+    public func getStateTemplate(_ input: GetStateTemplateRequest, logger: Logger = .current) async throws -> GetStateTemplateResponse {
         try await self.client.execute(
             operation: "GetStateTemplate", 
             path: "/state-templates/{identifier}", 
@@ -989,7 +989,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getStateTemplate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStateTemplateResponse {
         let input = GetStateTemplateRequest(
             identifier: identifier
@@ -1000,7 +1000,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about a vehicle.
     @Sendable
     @inlinable
-    public func getVehicle(_ input: GetVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVehicleResponse {
+    public func getVehicle(_ input: GetVehicleRequest, logger: Logger = .current) async throws -> GetVehicleResponse {
         try await self.client.execute(
             operation: "GetVehicle", 
             path: "/vehicles/{vehicleName}", 
@@ -1018,7 +1018,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func getVehicle(
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVehicleResponse {
         let input = GetVehicleRequest(
             vehicleName: vehicleName
@@ -1029,7 +1029,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information about the status of campaigns, decoder manifests, or state templates associated with a vehicle.
     @Sendable
     @inlinable
-    public func getVehicleStatus(_ input: GetVehicleStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVehicleStatusResponse {
+    public func getVehicleStatus(_ input: GetVehicleStatusRequest, logger: Logger = .current) async throws -> GetVehicleStatusResponse {
         try await self.client.execute(
             operation: "GetVehicleStatus", 
             path: "/vehicles/{vehicleName}/status", 
@@ -1051,7 +1051,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVehicleStatusResponse {
         let input = GetVehicleStatusRequest(
             maxResults: maxResults, 
@@ -1064,7 +1064,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a decoder manifest using your existing CAN DBC file from your local device.  The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc file.
     @Sendable
     @inlinable
-    public func importDecoderManifest(_ input: ImportDecoderManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportDecoderManifestResponse {
+    public func importDecoderManifest(_ input: ImportDecoderManifestRequest, logger: Logger = .current) async throws -> ImportDecoderManifestResponse {
         try await self.client.execute(
             operation: "ImportDecoderManifest", 
             path: "/decoder-manifests/{name}", 
@@ -1084,7 +1084,7 @@ public struct IoTFleetWise: AWSService {
     public func importDecoderManifest(
         name: String,
         networkFileDefinitions: [NetworkFileDefinition],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportDecoderManifestResponse {
         let input = ImportDecoderManifestRequest(
             name: name, 
@@ -1096,7 +1096,7 @@ public struct IoTFleetWise: AWSService {
     ///  Creates a signal catalog using your existing VSS formatted content from your local device.
     @Sendable
     @inlinable
-    public func importSignalCatalog(_ input: ImportSignalCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportSignalCatalogResponse {
+    public func importSignalCatalog(_ input: ImportSignalCatalogRequest, logger: Logger = .current) async throws -> ImportSignalCatalogResponse {
         try await self.client.execute(
             operation: "ImportSignalCatalog", 
             path: "/signal-catalogs/{name}/nodes", 
@@ -1120,7 +1120,7 @@ public struct IoTFleetWise: AWSService {
         name: String,
         tags: [Tag]? = nil,
         vss: FormattedVss? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportSignalCatalogResponse {
         let input = ImportSignalCatalogRequest(
             description: description, 
@@ -1134,7 +1134,7 @@ public struct IoTFleetWise: AWSService {
     ///  Lists information about created campaigns.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listCampaigns(_ input: ListCampaignsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCampaignsResponse {
+    public func listCampaigns(_ input: ListCampaignsRequest, logger: Logger = .current) async throws -> ListCampaignsResponse {
         try await self.client.execute(
             operation: "ListCampaigns", 
             path: "/campaigns", 
@@ -1158,7 +1158,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCampaignsResponse {
         let input = ListCampaignsRequest(
             listResponseScope: listResponseScope, 
@@ -1172,7 +1172,7 @@ public struct IoTFleetWise: AWSService {
     ///  Lists the network interfaces specified in a decoder manifest.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listDecoderManifestNetworkInterfaces(_ input: ListDecoderManifestNetworkInterfacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDecoderManifestNetworkInterfacesResponse {
+    public func listDecoderManifestNetworkInterfaces(_ input: ListDecoderManifestNetworkInterfacesRequest, logger: Logger = .current) async throws -> ListDecoderManifestNetworkInterfacesResponse {
         try await self.client.execute(
             operation: "ListDecoderManifestNetworkInterfaces", 
             path: "/decoder-manifests/{name}/network-interfaces", 
@@ -1194,7 +1194,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDecoderManifestNetworkInterfacesResponse {
         let input = ListDecoderManifestNetworkInterfacesRequest(
             maxResults: maxResults, 
@@ -1207,7 +1207,7 @@ public struct IoTFleetWise: AWSService {
     ///  A list of information about signal decoders specified in a decoder manifest.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listDecoderManifestSignals(_ input: ListDecoderManifestSignalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDecoderManifestSignalsResponse {
+    public func listDecoderManifestSignals(_ input: ListDecoderManifestSignalsRequest, logger: Logger = .current) async throws -> ListDecoderManifestSignalsResponse {
         try await self.client.execute(
             operation: "ListDecoderManifestSignals", 
             path: "/decoder-manifests/{name}/signals", 
@@ -1229,7 +1229,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDecoderManifestSignalsResponse {
         let input = ListDecoderManifestSignalsRequest(
             maxResults: maxResults, 
@@ -1242,7 +1242,7 @@ public struct IoTFleetWise: AWSService {
     ///  Lists decoder manifests.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listDecoderManifests(_ input: ListDecoderManifestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDecoderManifestsResponse {
+    public func listDecoderManifests(_ input: ListDecoderManifestsRequest, logger: Logger = .current) async throws -> ListDecoderManifestsResponse {
         try await self.client.execute(
             operation: "ListDecoderManifests", 
             path: "/decoder-manifests", 
@@ -1266,7 +1266,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         modelManifestArn: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDecoderManifestsResponse {
         let input = ListDecoderManifestsRequest(
             listResponseScope: listResponseScope, 
@@ -1280,7 +1280,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves information for each created fleet in an Amazon Web Services account.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listFleets(_ input: ListFleetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFleetsResponse {
+    public func listFleets(_ input: ListFleetsRequest, logger: Logger = .current) async throws -> ListFleetsResponse {
         try await self.client.execute(
             operation: "ListFleets", 
             path: "/fleets", 
@@ -1302,7 +1302,7 @@ public struct IoTFleetWise: AWSService {
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFleetsResponse {
         let input = ListFleetsRequest(
             listResponseScope: listResponseScope, 
@@ -1315,7 +1315,7 @@ public struct IoTFleetWise: AWSService {
     /// Retrieves a list of IDs for all fleets that the vehicle is associated with.  This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listFleetsForVehicle(_ input: ListFleetsForVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFleetsForVehicleResponse {
+    public func listFleetsForVehicle(_ input: ListFleetsForVehicleRequest, logger: Logger = .current) async throws -> ListFleetsForVehicleResponse {
         try await self.client.execute(
             operation: "ListFleetsForVehicle", 
             path: "/vehicles/{vehicleName}/fleets", 
@@ -1337,7 +1337,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFleetsForVehicleResponse {
         let input = ListFleetsForVehicleRequest(
             maxResults: maxResults, 
@@ -1350,7 +1350,7 @@ public struct IoTFleetWise: AWSService {
     ///  Lists information about nodes specified in a vehicle model (model manifest).   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listModelManifestNodes(_ input: ListModelManifestNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelManifestNodesResponse {
+    public func listModelManifestNodes(_ input: ListModelManifestNodesRequest, logger: Logger = .current) async throws -> ListModelManifestNodesResponse {
         try await self.client.execute(
             operation: "ListModelManifestNodes", 
             path: "/model-manifests/{name}/nodes", 
@@ -1372,7 +1372,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelManifestNodesResponse {
         let input = ListModelManifestNodesRequest(
             maxResults: maxResults, 
@@ -1385,7 +1385,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves a list of vehicle models (model manifests).   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listModelManifests(_ input: ListModelManifestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelManifestsResponse {
+    public func listModelManifests(_ input: ListModelManifestsRequest, logger: Logger = .current) async throws -> ListModelManifestsResponse {
         try await self.client.execute(
             operation: "ListModelManifests", 
             path: "/model-manifests", 
@@ -1409,7 +1409,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         signalCatalogArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelManifestsResponse {
         let input = ListModelManifestsRequest(
             listResponseScope: listResponseScope, 
@@ -1423,7 +1423,7 @@ public struct IoTFleetWise: AWSService {
     ///  Lists of information about the signals (nodes) specified in a signal catalog.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listSignalCatalogNodes(_ input: ListSignalCatalogNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSignalCatalogNodesResponse {
+    public func listSignalCatalogNodes(_ input: ListSignalCatalogNodesRequest, logger: Logger = .current) async throws -> ListSignalCatalogNodesResponse {
         try await self.client.execute(
             operation: "ListSignalCatalogNodes", 
             path: "/signal-catalogs/{name}/nodes", 
@@ -1447,7 +1447,7 @@ public struct IoTFleetWise: AWSService {
         name: String,
         nextToken: String? = nil,
         signalNodeType: SignalNodeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSignalCatalogNodesResponse {
         let input = ListSignalCatalogNodesRequest(
             maxResults: maxResults, 
@@ -1461,7 +1461,7 @@ public struct IoTFleetWise: AWSService {
     ///  Lists all the created signal catalogs in an Amazon Web Services account.  You can use  to list information about each signal (node) specified in a signal catalog.  This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listSignalCatalogs(_ input: ListSignalCatalogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSignalCatalogsResponse {
+    public func listSignalCatalogs(_ input: ListSignalCatalogsRequest, logger: Logger = .current) async throws -> ListSignalCatalogsResponse {
         try await self.client.execute(
             operation: "ListSignalCatalogs", 
             path: "/signal-catalogs", 
@@ -1481,7 +1481,7 @@ public struct IoTFleetWise: AWSService {
     public func listSignalCatalogs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSignalCatalogsResponse {
         let input = ListSignalCatalogsRequest(
             maxResults: maxResults, 
@@ -1493,7 +1493,7 @@ public struct IoTFleetWise: AWSService {
     /// Lists information about created state templates.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func listStateTemplates(_ input: ListStateTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStateTemplatesResponse {
+    public func listStateTemplates(_ input: ListStateTemplatesRequest, logger: Logger = .current) async throws -> ListStateTemplatesResponse {
         try await self.client.execute(
             operation: "ListStateTemplates", 
             path: "/state-templates", 
@@ -1515,7 +1515,7 @@ public struct IoTFleetWise: AWSService {
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStateTemplatesResponse {
         let input = ListStateTemplatesRequest(
             listResponseScope: listResponseScope, 
@@ -1528,7 +1528,7 @@ public struct IoTFleetWise: AWSService {
     /// Lists the tags (metadata) you have assigned to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -1546,7 +1546,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1557,7 +1557,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves a list of summaries of created vehicles.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listVehicles(_ input: ListVehiclesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVehiclesResponse {
+    public func listVehicles(_ input: ListVehiclesRequest, logger: Logger = .current) async throws -> ListVehiclesResponse {
         try await self.client.execute(
             operation: "ListVehicles", 
             path: "/vehicles", 
@@ -1585,7 +1585,7 @@ public struct IoTFleetWise: AWSService {
         maxResults: Int? = nil,
         modelManifestArn: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVehiclesResponse {
         let input = ListVehiclesRequest(
             attributeNames: attributeNames, 
@@ -1601,7 +1601,7 @@ public struct IoTFleetWise: AWSService {
     ///  Retrieves a list of summaries of all vehicles associated with a fleet.   This API operation uses pagination. Specify the nextToken parameter in the request to return more results.
     @Sendable
     @inlinable
-    public func listVehiclesInFleet(_ input: ListVehiclesInFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVehiclesInFleetResponse {
+    public func listVehiclesInFleet(_ input: ListVehiclesInFleetRequest, logger: Logger = .current) async throws -> ListVehiclesInFleetResponse {
         try await self.client.execute(
             operation: "ListVehiclesInFleet", 
             path: "/fleets/{fleetId}/vehicles", 
@@ -1623,7 +1623,7 @@ public struct IoTFleetWise: AWSService {
         fleetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVehiclesInFleetResponse {
         let input = ListVehiclesInFleetRequest(
             fleetId: fleetId, 
@@ -1636,7 +1636,7 @@ public struct IoTFleetWise: AWSService {
     /// Creates or updates the encryption configuration. Amazon Web Services IoT FleetWise can encrypt your data and resources using an Amazon Web Services managed key. Or, you can use a KMS key that you own and manage. For more information, see Data encryption in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func putEncryptionConfiguration(_ input: PutEncryptionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEncryptionConfigurationResponse {
+    public func putEncryptionConfiguration(_ input: PutEncryptionConfigurationRequest, logger: Logger = .current) async throws -> PutEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "PutEncryptionConfiguration", 
             path: "/encryptionConfiguration", 
@@ -1656,7 +1656,7 @@ public struct IoTFleetWise: AWSService {
     public func putEncryptionConfiguration(
         encryptionType: EncryptionType,
         kmsKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEncryptionConfigurationResponse {
         let input = PutEncryptionConfigurationRequest(
             encryptionType: encryptionType, 
@@ -1668,7 +1668,7 @@ public struct IoTFleetWise: AWSService {
     /// Creates or updates the logging option.
     @Sendable
     @inlinable
-    public func putLoggingOptions(_ input: PutLoggingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLoggingOptionsResponse {
+    public func putLoggingOptions(_ input: PutLoggingOptionsRequest, logger: Logger = .current) async throws -> PutLoggingOptionsResponse {
         try await self.client.execute(
             operation: "PutLoggingOptions", 
             path: "/loggingOptions", 
@@ -1686,7 +1686,7 @@ public struct IoTFleetWise: AWSService {
     @inlinable
     public func putLoggingOptions(
         cloudWatchLogDelivery: CloudWatchLogDeliveryOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLoggingOptionsResponse {
         let input = PutLoggingOptionsRequest(
             cloudWatchLogDelivery: cloudWatchLogDelivery
@@ -1697,7 +1697,7 @@ public struct IoTFleetWise: AWSService {
     ///  This API operation contains deprecated parameters. Register your account again without the Timestream resources parameter so that Amazon Web Services IoT FleetWise can remove the Timestream metadata stored. You should then pass the data destination into the CreateCampaign API operation. You must delete any existing campaigns that include an empty data destination before you register your account again. For more information, see the DeleteCampaign API operation. If you want to delete the Timestream inline policy from the service-linked role, such as to mitigate an overly permissive policy, you must first delete any existing campaigns. Then delete the service-linked role and register your account again to enable CloudWatch metrics. For more information, see DeleteServiceLinkedRole in the Identity and Access Management API Reference.  Registers your Amazon Web Services account, IAM, and Amazon Timestream resources so Amazon Web Services IoT FleetWise can transfer your vehicle data to the Amazon Web Services Cloud. For more information, including step-by-step procedures, see Setting up Amazon Web Services IoT FleetWise.   An Amazon Web Services account is not the same thing as a "user." An Amazon Web Services user is an identity that you create using Identity and Access Management (IAM) and takes the form of either an IAM user or an IAM role, both with credentials. A single Amazon Web Services account can, and typically does, contain many users and roles.
     @Sendable
     @inlinable
-    public func registerAccount(_ input: RegisterAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterAccountResponse {
+    public func registerAccount(_ input: RegisterAccountRequest, logger: Logger = .current) async throws -> RegisterAccountResponse {
         try await self.client.execute(
             operation: "RegisterAccount", 
             path: "/account/registration", 
@@ -1713,7 +1713,7 @@ public struct IoTFleetWise: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func registerAccount(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterAccountResponse {
         let input = RegisterAccountRequest(
         )
@@ -1723,7 +1723,7 @@ public struct IoTFleetWise: AWSService {
     /// Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags", 
@@ -1743,7 +1743,7 @@ public struct IoTFleetWise: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1755,7 +1755,7 @@ public struct IoTFleetWise: AWSService {
     /// Removes the given tags (metadata) from the resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags", 
@@ -1775,7 +1775,7 @@ public struct IoTFleetWise: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1787,7 +1787,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates a campaign.
     @Sendable
     @inlinable
-    public func updateCampaign(_ input: UpdateCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCampaignResponse {
+    public func updateCampaign(_ input: UpdateCampaignRequest, logger: Logger = .current) async throws -> UpdateCampaignResponse {
         try await self.client.execute(
             operation: "UpdateCampaign", 
             path: "/campaigns/{name}", 
@@ -1811,7 +1811,7 @@ public struct IoTFleetWise: AWSService {
         dataExtraDimensions: [String]? = nil,
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCampaignResponse {
         let input = UpdateCampaignRequest(
             action: action, 
@@ -1825,7 +1825,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates a decoder manifest. A decoder manifest can only be updated when the status is DRAFT. Only ACTIVE decoder manifests can be associated with vehicles.
     @Sendable
     @inlinable
-    public func updateDecoderManifest(_ input: UpdateDecoderManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDecoderManifestResponse {
+    public func updateDecoderManifest(_ input: UpdateDecoderManifestRequest, logger: Logger = .current) async throws -> UpdateDecoderManifestResponse {
         try await self.client.execute(
             operation: "UpdateDecoderManifest", 
             path: "/decoder-manifests/{name}", 
@@ -1861,7 +1861,7 @@ public struct IoTFleetWise: AWSService {
         signalDecodersToRemove: [String]? = nil,
         signalDecodersToUpdate: [SignalDecoder]? = nil,
         status: ManifestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDecoderManifestResponse {
         let input = UpdateDecoderManifestRequest(
             defaultForUnmappedSignals: defaultForUnmappedSignals, 
@@ -1881,7 +1881,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates the description of an existing fleet.
     @Sendable
     @inlinable
-    public func updateFleet(_ input: UpdateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFleetResponse {
+    public func updateFleet(_ input: UpdateFleetRequest, logger: Logger = .current) async throws -> UpdateFleetResponse {
         try await self.client.execute(
             operation: "UpdateFleet", 
             path: "/fleets/{fleetId}", 
@@ -1901,7 +1901,7 @@ public struct IoTFleetWise: AWSService {
     public func updateFleet(
         description: String? = nil,
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFleetResponse {
         let input = UpdateFleetRequest(
             description: description, 
@@ -1913,7 +1913,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates a vehicle model (model manifest). If created vehicles are associated with a vehicle model, it can't be updated.
     @Sendable
     @inlinable
-    public func updateModelManifest(_ input: UpdateModelManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateModelManifestResponse {
+    public func updateModelManifest(_ input: UpdateModelManifestRequest, logger: Logger = .current) async throws -> UpdateModelManifestResponse {
         try await self.client.execute(
             operation: "UpdateModelManifest", 
             path: "/model-manifests/{name}", 
@@ -1939,7 +1939,7 @@ public struct IoTFleetWise: AWSService {
         nodesToAdd: [String]? = nil,
         nodesToRemove: [String]? = nil,
         status: ManifestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateModelManifestResponse {
         let input = UpdateModelManifestRequest(
             description: description, 
@@ -1954,7 +1954,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates a signal catalog.
     @Sendable
     @inlinable
-    public func updateSignalCatalog(_ input: UpdateSignalCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSignalCatalogResponse {
+    public func updateSignalCatalog(_ input: UpdateSignalCatalogRequest, logger: Logger = .current) async throws -> UpdateSignalCatalogResponse {
         try await self.client.execute(
             operation: "UpdateSignalCatalog", 
             path: "/signal-catalogs/{name}", 
@@ -1980,7 +1980,7 @@ public struct IoTFleetWise: AWSService {
         nodesToAdd: [Node]? = nil,
         nodesToRemove: [String]? = nil,
         nodesToUpdate: [Node]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSignalCatalogResponse {
         let input = UpdateSignalCatalogRequest(
             description: description, 
@@ -1995,7 +1995,7 @@ public struct IoTFleetWise: AWSService {
     /// Updates a state template.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func updateStateTemplate(_ input: UpdateStateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStateTemplateResponse {
+    public func updateStateTemplate(_ input: UpdateStateTemplateRequest, logger: Logger = .current) async throws -> UpdateStateTemplateResponse {
         try await self.client.execute(
             operation: "UpdateStateTemplate", 
             path: "/state-templates/{identifier}", 
@@ -2023,7 +2023,7 @@ public struct IoTFleetWise: AWSService {
         metadataExtraDimensions: [String]? = nil,
         stateTemplatePropertiesToAdd: [String]? = nil,
         stateTemplatePropertiesToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStateTemplateResponse {
         let input = UpdateStateTemplateRequest(
             dataExtraDimensions: dataExtraDimensions, 
@@ -2039,7 +2039,7 @@ public struct IoTFleetWise: AWSService {
     ///  Updates a vehicle.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
     @Sendable
     @inlinable
-    public func updateVehicle(_ input: UpdateVehicleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVehicleResponse {
+    public func updateVehicle(_ input: UpdateVehicleRequest, logger: Logger = .current) async throws -> UpdateVehicleResponse {
         try await self.client.execute(
             operation: "UpdateVehicle", 
             path: "/vehicles/{vehicleName}", 
@@ -2071,7 +2071,7 @@ public struct IoTFleetWise: AWSService {
         stateTemplatesToRemove: [String]? = nil,
         stateTemplatesToUpdate: [StateTemplateAssociation]? = nil,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVehicleResponse {
         let input = UpdateVehicleRequest(
             attributes: attributes, 
@@ -2108,7 +2108,7 @@ extension IoTFleetWise {
     @inlinable
     public func getVehicleStatusPaginator(
         _ input: GetVehicleStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetVehicleStatusRequest, GetVehicleStatusResponse> {
         return .init(
             input: input,
@@ -2128,7 +2128,7 @@ extension IoTFleetWise {
     public func getVehicleStatusPaginator(
         maxResults: Int? = nil,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetVehicleStatusRequest, GetVehicleStatusResponse> {
         let input = GetVehicleStatusRequest(
             maxResults: maxResults, 
@@ -2145,7 +2145,7 @@ extension IoTFleetWise {
     @inlinable
     public func listCampaignsPaginator(
         _ input: ListCampaignsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCampaignsRequest, ListCampaignsResponse> {
         return .init(
             input: input,
@@ -2167,7 +2167,7 @@ extension IoTFleetWise {
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCampaignsRequest, ListCampaignsResponse> {
         let input = ListCampaignsRequest(
             listResponseScope: listResponseScope, 
@@ -2185,7 +2185,7 @@ extension IoTFleetWise {
     @inlinable
     public func listDecoderManifestNetworkInterfacesPaginator(
         _ input: ListDecoderManifestNetworkInterfacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDecoderManifestNetworkInterfacesRequest, ListDecoderManifestNetworkInterfacesResponse> {
         return .init(
             input: input,
@@ -2205,7 +2205,7 @@ extension IoTFleetWise {
     public func listDecoderManifestNetworkInterfacesPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDecoderManifestNetworkInterfacesRequest, ListDecoderManifestNetworkInterfacesResponse> {
         let input = ListDecoderManifestNetworkInterfacesRequest(
             maxResults: maxResults, 
@@ -2222,7 +2222,7 @@ extension IoTFleetWise {
     @inlinable
     public func listDecoderManifestSignalsPaginator(
         _ input: ListDecoderManifestSignalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDecoderManifestSignalsRequest, ListDecoderManifestSignalsResponse> {
         return .init(
             input: input,
@@ -2242,7 +2242,7 @@ extension IoTFleetWise {
     public func listDecoderManifestSignalsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDecoderManifestSignalsRequest, ListDecoderManifestSignalsResponse> {
         let input = ListDecoderManifestSignalsRequest(
             maxResults: maxResults, 
@@ -2259,7 +2259,7 @@ extension IoTFleetWise {
     @inlinable
     public func listDecoderManifestsPaginator(
         _ input: ListDecoderManifestsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDecoderManifestsRequest, ListDecoderManifestsResponse> {
         return .init(
             input: input,
@@ -2281,7 +2281,7 @@ extension IoTFleetWise {
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
         modelManifestArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDecoderManifestsRequest, ListDecoderManifestsResponse> {
         let input = ListDecoderManifestsRequest(
             listResponseScope: listResponseScope, 
@@ -2299,7 +2299,7 @@ extension IoTFleetWise {
     @inlinable
     public func listFleetsPaginator(
         _ input: ListFleetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFleetsRequest, ListFleetsResponse> {
         return .init(
             input: input,
@@ -2319,7 +2319,7 @@ extension IoTFleetWise {
     public func listFleetsPaginator(
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFleetsRequest, ListFleetsResponse> {
         let input = ListFleetsRequest(
             listResponseScope: listResponseScope, 
@@ -2336,7 +2336,7 @@ extension IoTFleetWise {
     @inlinable
     public func listFleetsForVehiclePaginator(
         _ input: ListFleetsForVehicleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFleetsForVehicleRequest, ListFleetsForVehicleResponse> {
         return .init(
             input: input,
@@ -2356,7 +2356,7 @@ extension IoTFleetWise {
     public func listFleetsForVehiclePaginator(
         maxResults: Int? = nil,
         vehicleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFleetsForVehicleRequest, ListFleetsForVehicleResponse> {
         let input = ListFleetsForVehicleRequest(
             maxResults: maxResults, 
@@ -2373,7 +2373,7 @@ extension IoTFleetWise {
     @inlinable
     public func listModelManifestNodesPaginator(
         _ input: ListModelManifestNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelManifestNodesRequest, ListModelManifestNodesResponse> {
         return .init(
             input: input,
@@ -2393,7 +2393,7 @@ extension IoTFleetWise {
     public func listModelManifestNodesPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelManifestNodesRequest, ListModelManifestNodesResponse> {
         let input = ListModelManifestNodesRequest(
             maxResults: maxResults, 
@@ -2410,7 +2410,7 @@ extension IoTFleetWise {
     @inlinable
     public func listModelManifestsPaginator(
         _ input: ListModelManifestsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelManifestsRequest, ListModelManifestsResponse> {
         return .init(
             input: input,
@@ -2432,7 +2432,7 @@ extension IoTFleetWise {
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
         signalCatalogArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelManifestsRequest, ListModelManifestsResponse> {
         let input = ListModelManifestsRequest(
             listResponseScope: listResponseScope, 
@@ -2450,7 +2450,7 @@ extension IoTFleetWise {
     @inlinable
     public func listSignalCatalogNodesPaginator(
         _ input: ListSignalCatalogNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSignalCatalogNodesRequest, ListSignalCatalogNodesResponse> {
         return .init(
             input: input,
@@ -2472,7 +2472,7 @@ extension IoTFleetWise {
         maxResults: Int? = nil,
         name: String,
         signalNodeType: SignalNodeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSignalCatalogNodesRequest, ListSignalCatalogNodesResponse> {
         let input = ListSignalCatalogNodesRequest(
             maxResults: maxResults, 
@@ -2490,7 +2490,7 @@ extension IoTFleetWise {
     @inlinable
     public func listSignalCatalogsPaginator(
         _ input: ListSignalCatalogsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSignalCatalogsRequest, ListSignalCatalogsResponse> {
         return .init(
             input: input,
@@ -2508,7 +2508,7 @@ extension IoTFleetWise {
     @inlinable
     public func listSignalCatalogsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSignalCatalogsRequest, ListSignalCatalogsResponse> {
         let input = ListSignalCatalogsRequest(
             maxResults: maxResults
@@ -2524,7 +2524,7 @@ extension IoTFleetWise {
     @inlinable
     public func listStateTemplatesPaginator(
         _ input: ListStateTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStateTemplatesRequest, ListStateTemplatesResponse> {
         return .init(
             input: input,
@@ -2544,7 +2544,7 @@ extension IoTFleetWise {
     public func listStateTemplatesPaginator(
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStateTemplatesRequest, ListStateTemplatesResponse> {
         let input = ListStateTemplatesRequest(
             listResponseScope: listResponseScope, 
@@ -2561,7 +2561,7 @@ extension IoTFleetWise {
     @inlinable
     public func listVehiclesPaginator(
         _ input: ListVehiclesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVehiclesRequest, ListVehiclesResponse> {
         return .init(
             input: input,
@@ -2587,7 +2587,7 @@ extension IoTFleetWise {
         listResponseScope: ListResponseScope? = nil,
         maxResults: Int? = nil,
         modelManifestArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVehiclesRequest, ListVehiclesResponse> {
         let input = ListVehiclesRequest(
             attributeNames: attributeNames, 
@@ -2607,7 +2607,7 @@ extension IoTFleetWise {
     @inlinable
     public func listVehiclesInFleetPaginator(
         _ input: ListVehiclesInFleetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVehiclesInFleetRequest, ListVehiclesInFleetResponse> {
         return .init(
             input: input,
@@ -2627,7 +2627,7 @@ extension IoTFleetWise {
     public func listVehiclesInFleetPaginator(
         fleetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVehiclesInFleetRequest, ListVehiclesInFleetResponse> {
         let input = ListVehiclesInFleetRequest(
             fleetId: fleetId, 

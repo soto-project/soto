@@ -125,7 +125,7 @@ public struct Billingconductor: AWSService {
     /// Connects an array of account IDs in a consolidated billing family to a predefined billing group. The account IDs must be a part of the consolidated billing family during the current month, and not already associated with another billing group. The maximum number of accounts that can be associated in one call is 30.
     @Sendable
     @inlinable
-    public func associateAccounts(_ input: AssociateAccountsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAccountsOutput {
+    public func associateAccounts(_ input: AssociateAccountsInput, logger: Logger = .current) async throws -> AssociateAccountsOutput {
         try await self.client.execute(
             operation: "AssociateAccounts", 
             path: "/associate-accounts", 
@@ -145,7 +145,7 @@ public struct Billingconductor: AWSService {
     public func associateAccounts(
         accountIds: [String],
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAccountsOutput {
         let input = AssociateAccountsInput(
             accountIds: accountIds, 
@@ -157,7 +157,7 @@ public struct Billingconductor: AWSService {
     /// Connects an array of PricingRuleArns to a defined PricingPlan. The maximum number PricingRuleArn that can be associated in one call is 30.
     @Sendable
     @inlinable
-    public func associatePricingRules(_ input: AssociatePricingRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePricingRulesOutput {
+    public func associatePricingRules(_ input: AssociatePricingRulesInput, logger: Logger = .current) async throws -> AssociatePricingRulesOutput {
         try await self.client.execute(
             operation: "AssociatePricingRules", 
             path: "/associate-pricing-rules", 
@@ -177,7 +177,7 @@ public struct Billingconductor: AWSService {
     public func associatePricingRules(
         arn: String,
         pricingRuleArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePricingRulesOutput {
         let input = AssociatePricingRulesInput(
             arn: arn, 
@@ -189,7 +189,7 @@ public struct Billingconductor: AWSService {
     ///  Associates a batch of resources to a percentage custom line item.
     @Sendable
     @inlinable
-    public func batchAssociateResourcesToCustomLineItem(_ input: BatchAssociateResourcesToCustomLineItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateResourcesToCustomLineItemOutput {
+    public func batchAssociateResourcesToCustomLineItem(_ input: BatchAssociateResourcesToCustomLineItemInput, logger: Logger = .current) async throws -> BatchAssociateResourcesToCustomLineItemOutput {
         try await self.client.execute(
             operation: "BatchAssociateResourcesToCustomLineItem", 
             path: "/batch-associate-resources-to-custom-line-item", 
@@ -211,7 +211,7 @@ public struct Billingconductor: AWSService {
         billingPeriodRange: CustomLineItemBillingPeriodRange? = nil,
         resourceArns: [String],
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateResourcesToCustomLineItemOutput {
         let input = BatchAssociateResourcesToCustomLineItemInput(
             billingPeriodRange: billingPeriodRange, 
@@ -224,7 +224,7 @@ public struct Billingconductor: AWSService {
     ///  Disassociates a batch of resources from a percentage custom line item.
     @Sendable
     @inlinable
-    public func batchDisassociateResourcesFromCustomLineItem(_ input: BatchDisassociateResourcesFromCustomLineItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateResourcesFromCustomLineItemOutput {
+    public func batchDisassociateResourcesFromCustomLineItem(_ input: BatchDisassociateResourcesFromCustomLineItemInput, logger: Logger = .current) async throws -> BatchDisassociateResourcesFromCustomLineItemOutput {
         try await self.client.execute(
             operation: "BatchDisassociateResourcesFromCustomLineItem", 
             path: "/batch-disassociate-resources-from-custom-line-item", 
@@ -246,7 +246,7 @@ public struct Billingconductor: AWSService {
         billingPeriodRange: CustomLineItemBillingPeriodRange? = nil,
         resourceArns: [String],
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateResourcesFromCustomLineItemOutput {
         let input = BatchDisassociateResourcesFromCustomLineItemInput(
             billingPeriodRange: billingPeriodRange, 
@@ -259,7 +259,7 @@ public struct Billingconductor: AWSService {
     ///  Creates a billing group that resembles a consolidated billing family that Amazon Web Services charges, based off of the predefined pricing plan computation.
     @Sendable
     @inlinable
-    public func createBillingGroup(_ input: CreateBillingGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBillingGroupOutput {
+    public func createBillingGroup(_ input: CreateBillingGroupInput, logger: Logger = .current) async throws -> CreateBillingGroupOutput {
         try await self.client.execute(
             operation: "CreateBillingGroup", 
             path: "/create-billing-group", 
@@ -289,7 +289,7 @@ public struct Billingconductor: AWSService {
         name: String,
         primaryAccountId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBillingGroupOutput {
         let input = CreateBillingGroupInput(
             accountGrouping: accountGrouping, 
@@ -306,7 +306,7 @@ public struct Billingconductor: AWSService {
     /// Creates a custom line item that can be used to create a one-time fixed charge that can be applied to a single billing group for the current or previous billing period. The one-time fixed charge is either a fee or discount.
     @Sendable
     @inlinable
-    public func createCustomLineItem(_ input: CreateCustomLineItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomLineItemOutput {
+    public func createCustomLineItem(_ input: CreateCustomLineItemInput, logger: Logger = .current) async throws -> CreateCustomLineItemOutput {
         try await self.client.execute(
             operation: "CreateCustomLineItem", 
             path: "/create-custom-line-item", 
@@ -342,7 +342,7 @@ public struct Billingconductor: AWSService {
         name: String,
         presentationDetails: PresentationObject? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomLineItemOutput {
         let input = CreateCustomLineItemInput(
             accountId: accountId, 
@@ -362,7 +362,7 @@ public struct Billingconductor: AWSService {
     /// Creates a pricing plan that is used for computing Amazon Web Services charges for billing groups.
     @Sendable
     @inlinable
-    public func createPricingPlan(_ input: CreatePricingPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePricingPlanOutput {
+    public func createPricingPlan(_ input: CreatePricingPlanInput, logger: Logger = .current) async throws -> CreatePricingPlanOutput {
         try await self.client.execute(
             operation: "CreatePricingPlan", 
             path: "/create-pricing-plan", 
@@ -388,7 +388,7 @@ public struct Billingconductor: AWSService {
         name: String,
         pricingRuleArns: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePricingPlanOutput {
         let input = CreatePricingPlanInput(
             clientToken: clientToken, 
@@ -403,7 +403,7 @@ public struct Billingconductor: AWSService {
     ///  Creates a pricing rule can be associated to a pricing plan, or a set of pricing plans.
     @Sendable
     @inlinable
-    public func createPricingRule(_ input: CreatePricingRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePricingRuleOutput {
+    public func createPricingRule(_ input: CreatePricingRuleInput, logger: Logger = .current) async throws -> CreatePricingRuleOutput {
         try await self.client.execute(
             operation: "CreatePricingRule", 
             path: "/create-pricing-rule", 
@@ -443,7 +443,7 @@ public struct Billingconductor: AWSService {
         tiering: CreateTieringInput? = nil,
         type: PricingRuleType,
         usageType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePricingRuleOutput {
         let input = CreatePricingRuleInput(
             billingEntity: billingEntity, 
@@ -465,7 +465,7 @@ public struct Billingconductor: AWSService {
     ///  Deletes a billing group.
     @Sendable
     @inlinable
-    public func deleteBillingGroup(_ input: DeleteBillingGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBillingGroupOutput {
+    public func deleteBillingGroup(_ input: DeleteBillingGroupInput, logger: Logger = .current) async throws -> DeleteBillingGroupOutput {
         try await self.client.execute(
             operation: "DeleteBillingGroup", 
             path: "/delete-billing-group", 
@@ -483,7 +483,7 @@ public struct Billingconductor: AWSService {
     @inlinable
     public func deleteBillingGroup(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBillingGroupOutput {
         let input = DeleteBillingGroupInput(
             arn: arn
@@ -494,7 +494,7 @@ public struct Billingconductor: AWSService {
     ///  Deletes the custom line item identified by the given ARN in the current, or previous billing period.
     @Sendable
     @inlinable
-    public func deleteCustomLineItem(_ input: DeleteCustomLineItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomLineItemOutput {
+    public func deleteCustomLineItem(_ input: DeleteCustomLineItemInput, logger: Logger = .current) async throws -> DeleteCustomLineItemOutput {
         try await self.client.execute(
             operation: "DeleteCustomLineItem", 
             path: "/delete-custom-line-item", 
@@ -514,7 +514,7 @@ public struct Billingconductor: AWSService {
     public func deleteCustomLineItem(
         arn: String,
         billingPeriodRange: CustomLineItemBillingPeriodRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomLineItemOutput {
         let input = DeleteCustomLineItemInput(
             arn: arn, 
@@ -526,7 +526,7 @@ public struct Billingconductor: AWSService {
     /// Deletes a pricing plan. The pricing plan must not be associated with any billing groups to delete successfully.
     @Sendable
     @inlinable
-    public func deletePricingPlan(_ input: DeletePricingPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePricingPlanOutput {
+    public func deletePricingPlan(_ input: DeletePricingPlanInput, logger: Logger = .current) async throws -> DeletePricingPlanOutput {
         try await self.client.execute(
             operation: "DeletePricingPlan", 
             path: "/delete-pricing-plan", 
@@ -544,7 +544,7 @@ public struct Billingconductor: AWSService {
     @inlinable
     public func deletePricingPlan(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePricingPlanOutput {
         let input = DeletePricingPlanInput(
             arn: arn
@@ -555,7 +555,7 @@ public struct Billingconductor: AWSService {
     ///  Deletes the pricing rule that's identified by the input Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func deletePricingRule(_ input: DeletePricingRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePricingRuleOutput {
+    public func deletePricingRule(_ input: DeletePricingRuleInput, logger: Logger = .current) async throws -> DeletePricingRuleOutput {
         try await self.client.execute(
             operation: "DeletePricingRule", 
             path: "/delete-pricing-rule", 
@@ -573,7 +573,7 @@ public struct Billingconductor: AWSService {
     @inlinable
     public func deletePricingRule(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePricingRuleOutput {
         let input = DeletePricingRuleInput(
             arn: arn
@@ -584,7 +584,7 @@ public struct Billingconductor: AWSService {
     /// Removes the specified list of account IDs from the given billing group.
     @Sendable
     @inlinable
-    public func disassociateAccounts(_ input: DisassociateAccountsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAccountsOutput {
+    public func disassociateAccounts(_ input: DisassociateAccountsInput, logger: Logger = .current) async throws -> DisassociateAccountsOutput {
         try await self.client.execute(
             operation: "DisassociateAccounts", 
             path: "/disassociate-accounts", 
@@ -604,7 +604,7 @@ public struct Billingconductor: AWSService {
     public func disassociateAccounts(
         accountIds: [String],
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAccountsOutput {
         let input = DisassociateAccountsInput(
             accountIds: accountIds, 
@@ -616,7 +616,7 @@ public struct Billingconductor: AWSService {
     ///  Disassociates a list of pricing rules from a pricing plan.
     @Sendable
     @inlinable
-    public func disassociatePricingRules(_ input: DisassociatePricingRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePricingRulesOutput {
+    public func disassociatePricingRules(_ input: DisassociatePricingRulesInput, logger: Logger = .current) async throws -> DisassociatePricingRulesOutput {
         try await self.client.execute(
             operation: "DisassociatePricingRules", 
             path: "/disassociate-pricing-rules", 
@@ -636,7 +636,7 @@ public struct Billingconductor: AWSService {
     public func disassociatePricingRules(
         arn: String,
         pricingRuleArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePricingRulesOutput {
         let input = DisassociatePricingRulesInput(
             arn: arn, 
@@ -648,7 +648,7 @@ public struct Billingconductor: AWSService {
     /// Retrieves the margin summary report, which includes the Amazon Web Services cost and charged amount (pro forma cost) by Amazon Web Services service for a specific billing group.
     @Sendable
     @inlinable
-    public func getBillingGroupCostReport(_ input: GetBillingGroupCostReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillingGroupCostReportOutput {
+    public func getBillingGroupCostReport(_ input: GetBillingGroupCostReportInput, logger: Logger = .current) async throws -> GetBillingGroupCostReportOutput {
         try await self.client.execute(
             operation: "GetBillingGroupCostReport", 
             path: "/get-billing-group-cost-report", 
@@ -674,7 +674,7 @@ public struct Billingconductor: AWSService {
         groupBy: [GroupByAttributeName]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillingGroupCostReportOutput {
         let input = GetBillingGroupCostReportInput(
             arn: arn, 
@@ -689,7 +689,7 @@ public struct Billingconductor: AWSService {
     /// Retrieves the auto billing group creation preference for a billing transfer.
     @Sendable
     @inlinable
-    public func getBillingTransferPreference(_ input: GetBillingTransferPreferenceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillingTransferPreferenceOutput {
+    public func getBillingTransferPreference(_ input: GetBillingTransferPreferenceInput, logger: Logger = .current) async throws -> GetBillingTransferPreferenceOutput {
         try await self.client.execute(
             operation: "GetBillingTransferPreference", 
             path: "/get-billing-transfer-preference", 
@@ -707,7 +707,7 @@ public struct Billingconductor: AWSService {
     @inlinable
     public func getBillingTransferPreference(
         responsibilityTransferArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillingTransferPreferenceOutput {
         let input = GetBillingTransferPreferenceInput(
             responsibilityTransferArn: responsibilityTransferArn
@@ -718,7 +718,7 @@ public struct Billingconductor: AWSService {
     ///  This is a paginated call to list linked accounts that are linked to the payer account for the specified time period. If no information is provided, the current billing period is used. The response will optionally include the billing group that's associated with the linked account.
     @Sendable
     @inlinable
-    public func listAccountAssociations(_ input: ListAccountAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountAssociationsOutput {
+    public func listAccountAssociations(_ input: ListAccountAssociationsInput, logger: Logger = .current) async throws -> ListAccountAssociationsOutput {
         try await self.client.execute(
             operation: "ListAccountAssociations", 
             path: "/list-account-associations", 
@@ -740,7 +740,7 @@ public struct Billingconductor: AWSService {
         billingPeriod: String? = nil,
         filters: ListAccountAssociationsFilter? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountAssociationsOutput {
         let input = ListAccountAssociationsInput(
             billingPeriod: billingPeriod, 
@@ -753,7 +753,7 @@ public struct Billingconductor: AWSService {
     /// A paginated call to retrieve a summary report of actual Amazon Web Services charges and the calculated Amazon Web Services charges based on the associated pricing plan of a billing group.
     @Sendable
     @inlinable
-    public func listBillingGroupCostReports(_ input: ListBillingGroupCostReportsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillingGroupCostReportsOutput {
+    public func listBillingGroupCostReports(_ input: ListBillingGroupCostReportsInput, logger: Logger = .current) async throws -> ListBillingGroupCostReportsOutput {
         try await self.client.execute(
             operation: "ListBillingGroupCostReports", 
             path: "/list-billing-group-cost-reports", 
@@ -777,7 +777,7 @@ public struct Billingconductor: AWSService {
         filters: ListBillingGroupCostReportsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillingGroupCostReportsOutput {
         let input = ListBillingGroupCostReportsInput(
             billingPeriod: billingPeriod, 
@@ -791,7 +791,7 @@ public struct Billingconductor: AWSService {
     /// A paginated call to retrieve a list of billing groups for the given billing period. If you don't provide a billing group, the current billing period is used.
     @Sendable
     @inlinable
-    public func listBillingGroups(_ input: ListBillingGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillingGroupsOutput {
+    public func listBillingGroups(_ input: ListBillingGroupsInput, logger: Logger = .current) async throws -> ListBillingGroupsOutput {
         try await self.client.execute(
             operation: "ListBillingGroups", 
             path: "/list-billing-groups", 
@@ -815,7 +815,7 @@ public struct Billingconductor: AWSService {
         filters: ListBillingGroupsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillingGroupsOutput {
         let input = ListBillingGroupsInput(
             billingPeriod: billingPeriod, 
@@ -829,7 +829,7 @@ public struct Billingconductor: AWSService {
     /// A paginated call to get a list of all custom line item versions.
     @Sendable
     @inlinable
-    public func listCustomLineItemVersions(_ input: ListCustomLineItemVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomLineItemVersionsOutput {
+    public func listCustomLineItemVersions(_ input: ListCustomLineItemVersionsInput, logger: Logger = .current) async throws -> ListCustomLineItemVersionsOutput {
         try await self.client.execute(
             operation: "ListCustomLineItemVersions", 
             path: "/list-custom-line-item-versions", 
@@ -853,7 +853,7 @@ public struct Billingconductor: AWSService {
         filters: ListCustomLineItemVersionsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomLineItemVersionsOutput {
         let input = ListCustomLineItemVersionsInput(
             arn: arn, 
@@ -867,7 +867,7 @@ public struct Billingconductor: AWSService {
     ///  A paginated call to get a list of all custom line items (FFLIs) for the given billing period. If you don't provide a billing period, the current billing period is used.
     @Sendable
     @inlinable
-    public func listCustomLineItems(_ input: ListCustomLineItemsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomLineItemsOutput {
+    public func listCustomLineItems(_ input: ListCustomLineItemsInput, logger: Logger = .current) async throws -> ListCustomLineItemsOutput {
         try await self.client.execute(
             operation: "ListCustomLineItems", 
             path: "/list-custom-line-items", 
@@ -891,7 +891,7 @@ public struct Billingconductor: AWSService {
         filters: ListCustomLineItemsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomLineItemsOutput {
         let input = ListCustomLineItemsInput(
             billingPeriod: billingPeriod, 
@@ -905,7 +905,7 @@ public struct Billingconductor: AWSService {
     /// A paginated call to get pricing plans for the given billing period. If you don't provide a billing period, the current billing period is used.
     @Sendable
     @inlinable
-    public func listPricingPlans(_ input: ListPricingPlansInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPricingPlansOutput {
+    public func listPricingPlans(_ input: ListPricingPlansInput, logger: Logger = .current) async throws -> ListPricingPlansOutput {
         try await self.client.execute(
             operation: "ListPricingPlans", 
             path: "/list-pricing-plans", 
@@ -929,7 +929,7 @@ public struct Billingconductor: AWSService {
         filters: ListPricingPlansFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPricingPlansOutput {
         let input = ListPricingPlansInput(
             billingPeriod: billingPeriod, 
@@ -943,7 +943,7 @@ public struct Billingconductor: AWSService {
     ///  A list of the pricing plans that are associated with a pricing rule.
     @Sendable
     @inlinable
-    public func listPricingPlansAssociatedWithPricingRule(_ input: ListPricingPlansAssociatedWithPricingRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPricingPlansAssociatedWithPricingRuleOutput {
+    public func listPricingPlansAssociatedWithPricingRule(_ input: ListPricingPlansAssociatedWithPricingRuleInput, logger: Logger = .current) async throws -> ListPricingPlansAssociatedWithPricingRuleOutput {
         try await self.client.execute(
             operation: "ListPricingPlansAssociatedWithPricingRule", 
             path: "/list-pricing-plans-associated-with-pricing-rule", 
@@ -967,7 +967,7 @@ public struct Billingconductor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pricingRuleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPricingPlansAssociatedWithPricingRuleOutput {
         let input = ListPricingPlansAssociatedWithPricingRuleInput(
             billingPeriod: billingPeriod, 
@@ -981,7 +981,7 @@ public struct Billingconductor: AWSService {
     ///  Describes a pricing rule that can be associated to a pricing plan, or set of pricing plans.
     @Sendable
     @inlinable
-    public func listPricingRules(_ input: ListPricingRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPricingRulesOutput {
+    public func listPricingRules(_ input: ListPricingRulesInput, logger: Logger = .current) async throws -> ListPricingRulesOutput {
         try await self.client.execute(
             operation: "ListPricingRules", 
             path: "/list-pricing-rules", 
@@ -1005,7 +1005,7 @@ public struct Billingconductor: AWSService {
         filters: ListPricingRulesFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPricingRulesOutput {
         let input = ListPricingRulesInput(
             billingPeriod: billingPeriod, 
@@ -1019,7 +1019,7 @@ public struct Billingconductor: AWSService {
     ///  Lists the pricing rules that are associated with a pricing plan.
     @Sendable
     @inlinable
-    public func listPricingRulesAssociatedToPricingPlan(_ input: ListPricingRulesAssociatedToPricingPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPricingRulesAssociatedToPricingPlanOutput {
+    public func listPricingRulesAssociatedToPricingPlan(_ input: ListPricingRulesAssociatedToPricingPlanInput, logger: Logger = .current) async throws -> ListPricingRulesAssociatedToPricingPlanOutput {
         try await self.client.execute(
             operation: "ListPricingRulesAssociatedToPricingPlan", 
             path: "/list-pricing-rules-associated-to-pricing-plan", 
@@ -1043,7 +1043,7 @@ public struct Billingconductor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pricingPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPricingRulesAssociatedToPricingPlanOutput {
         let input = ListPricingRulesAssociatedToPricingPlanInput(
             billingPeriod: billingPeriod, 
@@ -1057,7 +1057,7 @@ public struct Billingconductor: AWSService {
     ///  List the resources that are associated to a custom line item.
     @Sendable
     @inlinable
-    public func listResourcesAssociatedToCustomLineItem(_ input: ListResourcesAssociatedToCustomLineItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesAssociatedToCustomLineItemOutput {
+    public func listResourcesAssociatedToCustomLineItem(_ input: ListResourcesAssociatedToCustomLineItemInput, logger: Logger = .current) async throws -> ListResourcesAssociatedToCustomLineItemOutput {
         try await self.client.execute(
             operation: "ListResourcesAssociatedToCustomLineItem", 
             path: "/list-resources-associated-to-custom-line-item", 
@@ -1083,7 +1083,7 @@ public struct Billingconductor: AWSService {
         filters: ListResourcesAssociatedToCustomLineItemFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesAssociatedToCustomLineItemOutput {
         let input = ListResourcesAssociatedToCustomLineItemInput(
             arn: arn, 
@@ -1098,7 +1098,7 @@ public struct Billingconductor: AWSService {
     ///  A list the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1116,7 +1116,7 @@ public struct Billingconductor: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1127,7 +1127,7 @@ public struct Billingconductor: AWSService {
     ///  Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1147,7 +1147,7 @@ public struct Billingconductor: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1159,7 +1159,7 @@ public struct Billingconductor: AWSService {
     ///  Deletes specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1179,7 +1179,7 @@ public struct Billingconductor: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1191,7 +1191,7 @@ public struct Billingconductor: AWSService {
     /// This updates an existing billing group.
     @Sendable
     @inlinable
-    public func updateBillingGroup(_ input: UpdateBillingGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillingGroupOutput {
+    public func updateBillingGroup(_ input: UpdateBillingGroupInput, logger: Logger = .current) async throws -> UpdateBillingGroupOutput {
         try await self.client.execute(
             operation: "UpdateBillingGroup", 
             path: "/update-billing-group", 
@@ -1219,7 +1219,7 @@ public struct Billingconductor: AWSService {
         description: String? = nil,
         name: String? = nil,
         status: BillingGroupStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillingGroupOutput {
         let input = UpdateBillingGroupInput(
             accountGrouping: accountGrouping, 
@@ -1235,7 +1235,7 @@ public struct Billingconductor: AWSService {
     /// Sets the auto billing group creation preference for a billing transfer. When the preference is enabled, Billing Conductor automatically creates an indirect billing transfer billing group in your account, with the pricing plan that you specify, for each account that transfers its bill to the bill source account of this billing transfer. The preference applies only to billing groups that are created after you enable it. Enabling the preference requires the iam:CreateServiceLinkedRole permission. While a pricing plan is specified in an enabled preference, you can't delete that pricing plan.
     @Sendable
     @inlinable
-    public func updateBillingTransferPreference(_ input: UpdateBillingTransferPreferenceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillingTransferPreferenceOutput {
+    public func updateBillingTransferPreference(_ input: UpdateBillingTransferPreferenceInput, logger: Logger = .current) async throws -> UpdateBillingTransferPreferenceOutput {
         try await self.client.execute(
             operation: "UpdateBillingTransferPreference", 
             path: "/update-billing-transfer-preference", 
@@ -1257,7 +1257,7 @@ public struct Billingconductor: AWSService {
         autoBillingTransferBillingGroupCreation: AutoTransferBillingGroupCreationPreference,
         clientToken: String? = UpdateBillingTransferPreferenceInput.idempotencyToken(),
         responsibilityTransferArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillingTransferPreferenceOutput {
         let input = UpdateBillingTransferPreferenceInput(
             autoBillingTransferBillingGroupCreation: autoBillingTransferBillingGroupCreation, 
@@ -1270,7 +1270,7 @@ public struct Billingconductor: AWSService {
     ///  Update an existing custom line item in the current or previous billing period.
     @Sendable
     @inlinable
-    public func updateCustomLineItem(_ input: UpdateCustomLineItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomLineItemOutput {
+    public func updateCustomLineItem(_ input: UpdateCustomLineItemInput, logger: Logger = .current) async throws -> UpdateCustomLineItemOutput {
         try await self.client.execute(
             operation: "UpdateCustomLineItem", 
             path: "/update-custom-line-item", 
@@ -1296,7 +1296,7 @@ public struct Billingconductor: AWSService {
         chargeDetails: UpdateCustomLineItemChargeDetails? = nil,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomLineItemOutput {
         let input = UpdateCustomLineItemInput(
             arn: arn, 
@@ -1311,7 +1311,7 @@ public struct Billingconductor: AWSService {
     /// This updates an existing pricing plan.
     @Sendable
     @inlinable
-    public func updatePricingPlan(_ input: UpdatePricingPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePricingPlanOutput {
+    public func updatePricingPlan(_ input: UpdatePricingPlanInput, logger: Logger = .current) async throws -> UpdatePricingPlanOutput {
         try await self.client.execute(
             operation: "UpdatePricingPlan", 
             path: "/update-pricing-plan", 
@@ -1333,7 +1333,7 @@ public struct Billingconductor: AWSService {
         arn: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePricingPlanOutput {
         let input = UpdatePricingPlanInput(
             arn: arn, 
@@ -1346,7 +1346,7 @@ public struct Billingconductor: AWSService {
     ///  Updates an existing pricing rule.
     @Sendable
     @inlinable
-    public func updatePricingRule(_ input: UpdatePricingRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePricingRuleOutput {
+    public func updatePricingRule(_ input: UpdatePricingRuleInput, logger: Logger = .current) async throws -> UpdatePricingRuleOutput {
         try await self.client.execute(
             operation: "UpdatePricingRule", 
             path: "/update-pricing-rule", 
@@ -1374,7 +1374,7 @@ public struct Billingconductor: AWSService {
         name: String? = nil,
         tiering: UpdateTieringInput? = nil,
         type: PricingRuleType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePricingRuleOutput {
         let input = UpdatePricingRuleInput(
             arn: arn, 
@@ -1409,7 +1409,7 @@ extension Billingconductor {
     @inlinable
     public func getBillingGroupCostReportPaginator(
         _ input: GetBillingGroupCostReportInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBillingGroupCostReportInput, GetBillingGroupCostReportOutput> {
         return .init(
             input: input,
@@ -1433,7 +1433,7 @@ extension Billingconductor {
         billingPeriodRange: BillingPeriodRange? = nil,
         groupBy: [GroupByAttributeName]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBillingGroupCostReportInput, GetBillingGroupCostReportOutput> {
         let input = GetBillingGroupCostReportInput(
             arn: arn, 
@@ -1452,7 +1452,7 @@ extension Billingconductor {
     @inlinable
     public func listAccountAssociationsPaginator(
         _ input: ListAccountAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountAssociationsInput, ListAccountAssociationsOutput> {
         return .init(
             input: input,
@@ -1472,7 +1472,7 @@ extension Billingconductor {
     public func listAccountAssociationsPaginator(
         billingPeriod: String? = nil,
         filters: ListAccountAssociationsFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountAssociationsInput, ListAccountAssociationsOutput> {
         let input = ListAccountAssociationsInput(
             billingPeriod: billingPeriod, 
@@ -1489,7 +1489,7 @@ extension Billingconductor {
     @inlinable
     public func listBillingGroupCostReportsPaginator(
         _ input: ListBillingGroupCostReportsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillingGroupCostReportsInput, ListBillingGroupCostReportsOutput> {
         return .init(
             input: input,
@@ -1511,7 +1511,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         filters: ListBillingGroupCostReportsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillingGroupCostReportsInput, ListBillingGroupCostReportsOutput> {
         let input = ListBillingGroupCostReportsInput(
             billingPeriod: billingPeriod, 
@@ -1529,7 +1529,7 @@ extension Billingconductor {
     @inlinable
     public func listBillingGroupsPaginator(
         _ input: ListBillingGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillingGroupsInput, ListBillingGroupsOutput> {
         return .init(
             input: input,
@@ -1551,7 +1551,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         filters: ListBillingGroupsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillingGroupsInput, ListBillingGroupsOutput> {
         let input = ListBillingGroupsInput(
             billingPeriod: billingPeriod, 
@@ -1569,7 +1569,7 @@ extension Billingconductor {
     @inlinable
     public func listCustomLineItemVersionsPaginator(
         _ input: ListCustomLineItemVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomLineItemVersionsInput, ListCustomLineItemVersionsOutput> {
         return .init(
             input: input,
@@ -1591,7 +1591,7 @@ extension Billingconductor {
         arn: String,
         filters: ListCustomLineItemVersionsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomLineItemVersionsInput, ListCustomLineItemVersionsOutput> {
         let input = ListCustomLineItemVersionsInput(
             arn: arn, 
@@ -1609,7 +1609,7 @@ extension Billingconductor {
     @inlinable
     public func listCustomLineItemsPaginator(
         _ input: ListCustomLineItemsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomLineItemsInput, ListCustomLineItemsOutput> {
         return .init(
             input: input,
@@ -1631,7 +1631,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         filters: ListCustomLineItemsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomLineItemsInput, ListCustomLineItemsOutput> {
         let input = ListCustomLineItemsInput(
             billingPeriod: billingPeriod, 
@@ -1649,7 +1649,7 @@ extension Billingconductor {
     @inlinable
     public func listPricingPlansPaginator(
         _ input: ListPricingPlansInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPricingPlansInput, ListPricingPlansOutput> {
         return .init(
             input: input,
@@ -1671,7 +1671,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         filters: ListPricingPlansFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPricingPlansInput, ListPricingPlansOutput> {
         let input = ListPricingPlansInput(
             billingPeriod: billingPeriod, 
@@ -1689,7 +1689,7 @@ extension Billingconductor {
     @inlinable
     public func listPricingPlansAssociatedWithPricingRulePaginator(
         _ input: ListPricingPlansAssociatedWithPricingRuleInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPricingPlansAssociatedWithPricingRuleInput, ListPricingPlansAssociatedWithPricingRuleOutput> {
         return .init(
             input: input,
@@ -1711,7 +1711,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         maxResults: Int? = nil,
         pricingRuleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPricingPlansAssociatedWithPricingRuleInput, ListPricingPlansAssociatedWithPricingRuleOutput> {
         let input = ListPricingPlansAssociatedWithPricingRuleInput(
             billingPeriod: billingPeriod, 
@@ -1729,7 +1729,7 @@ extension Billingconductor {
     @inlinable
     public func listPricingRulesPaginator(
         _ input: ListPricingRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPricingRulesInput, ListPricingRulesOutput> {
         return .init(
             input: input,
@@ -1751,7 +1751,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         filters: ListPricingRulesFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPricingRulesInput, ListPricingRulesOutput> {
         let input = ListPricingRulesInput(
             billingPeriod: billingPeriod, 
@@ -1769,7 +1769,7 @@ extension Billingconductor {
     @inlinable
     public func listPricingRulesAssociatedToPricingPlanPaginator(
         _ input: ListPricingRulesAssociatedToPricingPlanInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPricingRulesAssociatedToPricingPlanInput, ListPricingRulesAssociatedToPricingPlanOutput> {
         return .init(
             input: input,
@@ -1791,7 +1791,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         maxResults: Int? = nil,
         pricingPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPricingRulesAssociatedToPricingPlanInput, ListPricingRulesAssociatedToPricingPlanOutput> {
         let input = ListPricingRulesAssociatedToPricingPlanInput(
             billingPeriod: billingPeriod, 
@@ -1809,7 +1809,7 @@ extension Billingconductor {
     @inlinable
     public func listResourcesAssociatedToCustomLineItemPaginator(
         _ input: ListResourcesAssociatedToCustomLineItemInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesAssociatedToCustomLineItemInput, ListResourcesAssociatedToCustomLineItemOutput> {
         return .init(
             input: input,
@@ -1833,7 +1833,7 @@ extension Billingconductor {
         billingPeriod: String? = nil,
         filters: ListResourcesAssociatedToCustomLineItemFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesAssociatedToCustomLineItemInput, ListResourcesAssociatedToCustomLineItemOutput> {
         let input = ListResourcesAssociatedToCustomLineItemInput(
             arn: arn, 

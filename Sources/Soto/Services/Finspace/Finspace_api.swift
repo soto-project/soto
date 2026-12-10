@@ -119,7 +119,7 @@ public struct Finspace: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentResponse {
+    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = .current) async throws -> CreateEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/environment", 
@@ -152,7 +152,7 @@ public struct Finspace: AWSService {
         name: String,
         superuserParameters: SuperuserParameters? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentResponse {
         let input = CreateEnvironmentRequest(
             dataBundles: dataBundles, 
@@ -170,7 +170,7 @@ public struct Finspace: AWSService {
     ///  Creates a changeset for a kdb database. A changeset allows you to add and delete existing files by using an ordered list of change requests.
     @Sendable
     @inlinable
-    public func createKxChangeset(_ input: CreateKxChangesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxChangesetResponse {
+    public func createKxChangeset(_ input: CreateKxChangesetRequest, logger: Logger = .current) async throws -> CreateKxChangesetResponse {
         try await self.client.execute(
             operation: "CreateKxChangeset", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/changesets", 
@@ -194,7 +194,7 @@ public struct Finspace: AWSService {
         clientToken: String = CreateKxChangesetRequest.idempotencyToken(),
         databaseName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxChangesetResponse {
         let input = CreateKxChangesetRequest(
             changeRequests: changeRequests, 
@@ -208,7 +208,7 @@ public struct Finspace: AWSService {
     /// Creates a new kdb cluster.
     @Sendable
     @inlinable
-    public func createKxCluster(_ input: CreateKxClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxClusterResponse {
+    public func createKxCluster(_ input: CreateKxClusterRequest, logger: Logger = .current) async throws -> CreateKxClusterResponse {
         try await self.client.execute(
             operation: "CreateKxCluster", 
             path: "/kx/environments/{environmentId}/clusters", 
@@ -266,7 +266,7 @@ public struct Finspace: AWSService {
         tags: [String: String]? = nil,
         tickerplantLogConfiguration: TickerplantLogConfiguration? = nil,
         vpcConfiguration: VpcConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxClusterResponse {
         let input = CreateKxClusterRequest(
             autoScalingConfiguration: autoScalingConfiguration, 
@@ -297,7 +297,7 @@ public struct Finspace: AWSService {
     /// Creates a new kdb database in the environment.
     @Sendable
     @inlinable
-    public func createKxDatabase(_ input: CreateKxDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxDatabaseResponse {
+    public func createKxDatabase(_ input: CreateKxDatabaseRequest, logger: Logger = .current) async throws -> CreateKxDatabaseResponse {
         try await self.client.execute(
             operation: "CreateKxDatabase", 
             path: "/kx/environments/{environmentId}/databases", 
@@ -323,7 +323,7 @@ public struct Finspace: AWSService {
         description: String? = nil,
         environmentId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxDatabaseResponse {
         let input = CreateKxDatabaseRequest(
             clientToken: clientToken, 
@@ -338,7 +338,7 @@ public struct Finspace: AWSService {
     /// Creates a snapshot of kdb database with tiered storage capabilities and a pre-warmed cache, ready for mounting on kdb clusters.  Dataviews are only available for clusters running on a scaling group. They are not supported on dedicated clusters.
     @Sendable
     @inlinable
-    public func createKxDataview(_ input: CreateKxDataviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxDataviewResponse {
+    public func createKxDataview(_ input: CreateKxDataviewRequest, logger: Logger = .current) async throws -> CreateKxDataviewResponse {
         try await self.client.execute(
             operation: "CreateKxDataview", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/dataviews", 
@@ -378,7 +378,7 @@ public struct Finspace: AWSService {
         readWrite: Bool? = nil,
         segmentConfigurations: [KxDataviewSegmentConfiguration]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxDataviewResponse {
         let input = CreateKxDataviewRequest(
             autoUpdate: autoUpdate, 
@@ -400,7 +400,7 @@ public struct Finspace: AWSService {
     /// Creates a managed kdb environment for the account.
     @Sendable
     @inlinable
-    public func createKxEnvironment(_ input: CreateKxEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxEnvironmentResponse {
+    public func createKxEnvironment(_ input: CreateKxEnvironmentRequest, logger: Logger = .current) async throws -> CreateKxEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateKxEnvironment", 
             path: "/kx/environments", 
@@ -426,7 +426,7 @@ public struct Finspace: AWSService {
         kmsKeyId: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxEnvironmentResponse {
         let input = CreateKxEnvironmentRequest(
             clientToken: clientToken, 
@@ -441,7 +441,7 @@ public struct Finspace: AWSService {
     /// Creates a new scaling group.
     @Sendable
     @inlinable
-    public func createKxScalingGroup(_ input: CreateKxScalingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxScalingGroupResponse {
+    public func createKxScalingGroup(_ input: CreateKxScalingGroupRequest, logger: Logger = .current) async throws -> CreateKxScalingGroupResponse {
         try await self.client.execute(
             operation: "CreateKxScalingGroup", 
             path: "/kx/environments/{environmentId}/scalingGroups", 
@@ -469,7 +469,7 @@ public struct Finspace: AWSService {
         hostType: String,
         scalingGroupName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxScalingGroupResponse {
         let input = CreateKxScalingGroupRequest(
             availabilityZoneId: availabilityZoneId, 
@@ -485,7 +485,7 @@ public struct Finspace: AWSService {
     /// Creates a user in FinSpace kdb environment with an associated IAM role.
     @Sendable
     @inlinable
-    public func createKxUser(_ input: CreateKxUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxUserResponse {
+    public func createKxUser(_ input: CreateKxUserRequest, logger: Logger = .current) async throws -> CreateKxUserResponse {
         try await self.client.execute(
             operation: "CreateKxUser", 
             path: "/kx/environments/{environmentId}/users", 
@@ -511,7 +511,7 @@ public struct Finspace: AWSService {
         iamRole: String,
         tags: [String: String]? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxUserResponse {
         let input = CreateKxUserRequest(
             clientToken: clientToken, 
@@ -526,7 +526,7 @@ public struct Finspace: AWSService {
     /// Creates a new volume with a specific amount of throughput and storage capacity.
     @Sendable
     @inlinable
-    public func createKxVolume(_ input: CreateKxVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKxVolumeResponse {
+    public func createKxVolume(_ input: CreateKxVolumeRequest, logger: Logger = .current) async throws -> CreateKxVolumeResponse {
         try await self.client.execute(
             operation: "CreateKxVolume", 
             path: "/kx/environments/{environmentId}/kxvolumes", 
@@ -560,7 +560,7 @@ public struct Finspace: AWSService {
         tags: [String: String]? = nil,
         volumeName: String,
         volumeType: KxVolumeType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKxVolumeResponse {
         let input = CreateKxVolumeRequest(
             availabilityZoneIds: availabilityZoneIds, 
@@ -580,7 +580,7 @@ public struct Finspace: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentResponse {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws -> DeleteEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/environment/{environmentId}", 
@@ -599,7 +599,7 @@ public struct Finspace: AWSService {
     @inlinable
     public func deleteEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentResponse {
         let input = DeleteEnvironmentRequest(
             environmentId: environmentId
@@ -610,7 +610,7 @@ public struct Finspace: AWSService {
     /// Deletes a kdb cluster.
     @Sendable
     @inlinable
-    public func deleteKxCluster(_ input: DeleteKxClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxClusterResponse {
+    public func deleteKxCluster(_ input: DeleteKxClusterRequest, logger: Logger = .current) async throws -> DeleteKxClusterResponse {
         try await self.client.execute(
             operation: "DeleteKxCluster", 
             path: "/kx/environments/{environmentId}/clusters/{clusterName}", 
@@ -632,7 +632,7 @@ public struct Finspace: AWSService {
         clientToken: String? = DeleteKxClusterRequest.idempotencyToken(),
         clusterName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxClusterResponse {
         let input = DeleteKxClusterRequest(
             clientToken: clientToken, 
@@ -645,7 +645,7 @@ public struct Finspace: AWSService {
     /// Deletes the specified nodes from a cluster.
     @Sendable
     @inlinable
-    public func deleteKxClusterNode(_ input: DeleteKxClusterNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxClusterNodeResponse {
+    public func deleteKxClusterNode(_ input: DeleteKxClusterNodeRequest, logger: Logger = .current) async throws -> DeleteKxClusterNodeResponse {
         try await self.client.execute(
             operation: "DeleteKxClusterNode", 
             path: "/kx/environments/{environmentId}/clusters/{clusterName}/nodes/{nodeId}", 
@@ -667,7 +667,7 @@ public struct Finspace: AWSService {
         clusterName: String,
         environmentId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxClusterNodeResponse {
         let input = DeleteKxClusterNodeRequest(
             clusterName: clusterName, 
@@ -680,7 +680,7 @@ public struct Finspace: AWSService {
     /// Deletes the specified database and all of its associated data. This action is irreversible. You must copy any data out of the database before deleting it if the data is to be retained.
     @Sendable
     @inlinable
-    public func deleteKxDatabase(_ input: DeleteKxDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxDatabaseResponse {
+    public func deleteKxDatabase(_ input: DeleteKxDatabaseRequest, logger: Logger = .current) async throws -> DeleteKxDatabaseResponse {
         try await self.client.execute(
             operation: "DeleteKxDatabase", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}", 
@@ -702,7 +702,7 @@ public struct Finspace: AWSService {
         clientToken: String = DeleteKxDatabaseRequest.idempotencyToken(),
         databaseName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxDatabaseResponse {
         let input = DeleteKxDatabaseRequest(
             clientToken: clientToken, 
@@ -715,7 +715,7 @@ public struct Finspace: AWSService {
     /// Deletes the specified dataview. Before deleting a dataview, make sure that it is not in use by any cluster.
     @Sendable
     @inlinable
-    public func deleteKxDataview(_ input: DeleteKxDataviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxDataviewResponse {
+    public func deleteKxDataview(_ input: DeleteKxDataviewRequest, logger: Logger = .current) async throws -> DeleteKxDataviewResponse {
         try await self.client.execute(
             operation: "DeleteKxDataview", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/dataviews/{dataviewName}", 
@@ -739,7 +739,7 @@ public struct Finspace: AWSService {
         databaseName: String,
         dataviewName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxDataviewResponse {
         let input = DeleteKxDataviewRequest(
             clientToken: clientToken, 
@@ -753,7 +753,7 @@ public struct Finspace: AWSService {
     /// Deletes the kdb environment. This action is irreversible. Deleting a kdb environment will remove all the associated data and any services running in it.
     @Sendable
     @inlinable
-    public func deleteKxEnvironment(_ input: DeleteKxEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxEnvironmentResponse {
+    public func deleteKxEnvironment(_ input: DeleteKxEnvironmentRequest, logger: Logger = .current) async throws -> DeleteKxEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteKxEnvironment", 
             path: "/kx/environments/{environmentId}", 
@@ -773,7 +773,7 @@ public struct Finspace: AWSService {
     public func deleteKxEnvironment(
         clientToken: String? = DeleteKxEnvironmentRequest.idempotencyToken(),
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxEnvironmentResponse {
         let input = DeleteKxEnvironmentRequest(
             clientToken: clientToken, 
@@ -785,7 +785,7 @@ public struct Finspace: AWSService {
     /// Deletes the specified scaling group. This action is irreversible. You cannot delete a scaling group until all the clusters running on it have been deleted.
     @Sendable
     @inlinable
-    public func deleteKxScalingGroup(_ input: DeleteKxScalingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxScalingGroupResponse {
+    public func deleteKxScalingGroup(_ input: DeleteKxScalingGroupRequest, logger: Logger = .current) async throws -> DeleteKxScalingGroupResponse {
         try await self.client.execute(
             operation: "DeleteKxScalingGroup", 
             path: "/kx/environments/{environmentId}/scalingGroups/{scalingGroupName}", 
@@ -807,7 +807,7 @@ public struct Finspace: AWSService {
         clientToken: String? = DeleteKxScalingGroupRequest.idempotencyToken(),
         environmentId: String,
         scalingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxScalingGroupResponse {
         let input = DeleteKxScalingGroupRequest(
             clientToken: clientToken, 
@@ -820,7 +820,7 @@ public struct Finspace: AWSService {
     /// Deletes a user in the specified kdb environment.
     @Sendable
     @inlinable
-    public func deleteKxUser(_ input: DeleteKxUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxUserResponse {
+    public func deleteKxUser(_ input: DeleteKxUserRequest, logger: Logger = .current) async throws -> DeleteKxUserResponse {
         try await self.client.execute(
             operation: "DeleteKxUser", 
             path: "/kx/environments/{environmentId}/users/{userName}", 
@@ -842,7 +842,7 @@ public struct Finspace: AWSService {
         clientToken: String? = DeleteKxUserRequest.idempotencyToken(),
         environmentId: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxUserResponse {
         let input = DeleteKxUserRequest(
             clientToken: clientToken, 
@@ -855,7 +855,7 @@ public struct Finspace: AWSService {
     ///  Deletes a volume. You can only delete a volume if it's not attached to a cluster or a dataview. When a volume is deleted, any data on the volume is lost. This action is irreversible.
     @Sendable
     @inlinable
-    public func deleteKxVolume(_ input: DeleteKxVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKxVolumeResponse {
+    public func deleteKxVolume(_ input: DeleteKxVolumeRequest, logger: Logger = .current) async throws -> DeleteKxVolumeResponse {
         try await self.client.execute(
             operation: "DeleteKxVolume", 
             path: "/kx/environments/{environmentId}/kxvolumes/{volumeName}", 
@@ -877,7 +877,7 @@ public struct Finspace: AWSService {
         clientToken: String? = DeleteKxVolumeRequest.idempotencyToken(),
         environmentId: String,
         volumeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKxVolumeResponse {
         let input = DeleteKxVolumeRequest(
             clientToken: clientToken, 
@@ -891,7 +891,7 @@ public struct Finspace: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentResponse {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> GetEnvironmentResponse {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/environment/{environmentId}", 
@@ -910,7 +910,7 @@ public struct Finspace: AWSService {
     @inlinable
     public func getEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentResponse {
         let input = GetEnvironmentRequest(
             environmentId: environmentId
@@ -921,7 +921,7 @@ public struct Finspace: AWSService {
     /// Returns information about a kdb changeset.
     @Sendable
     @inlinable
-    public func getKxChangeset(_ input: GetKxChangesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxChangesetResponse {
+    public func getKxChangeset(_ input: GetKxChangesetRequest, logger: Logger = .current) async throws -> GetKxChangesetResponse {
         try await self.client.execute(
             operation: "GetKxChangeset", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/changesets/{changesetId}", 
@@ -943,7 +943,7 @@ public struct Finspace: AWSService {
         changesetId: String,
         databaseName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxChangesetResponse {
         let input = GetKxChangesetRequest(
             changesetId: changesetId, 
@@ -956,7 +956,7 @@ public struct Finspace: AWSService {
     /// Retrieves information about a kdb cluster.
     @Sendable
     @inlinable
-    public func getKxCluster(_ input: GetKxClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxClusterResponse {
+    public func getKxCluster(_ input: GetKxClusterRequest, logger: Logger = .current) async throws -> GetKxClusterResponse {
         try await self.client.execute(
             operation: "GetKxCluster", 
             path: "/kx/environments/{environmentId}/clusters/{clusterName}", 
@@ -976,7 +976,7 @@ public struct Finspace: AWSService {
     public func getKxCluster(
         clusterName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxClusterResponse {
         let input = GetKxClusterRequest(
             clusterName: clusterName, 
@@ -988,7 +988,7 @@ public struct Finspace: AWSService {
     /// Retrieves a connection string for a user to connect to a kdb cluster. You must call this API using the same role that you have defined while creating a user.
     @Sendable
     @inlinable
-    public func getKxConnectionString(_ input: GetKxConnectionStringRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxConnectionStringResponse {
+    public func getKxConnectionString(_ input: GetKxConnectionStringRequest, logger: Logger = .current) async throws -> GetKxConnectionStringResponse {
         try await self.client.execute(
             operation: "GetKxConnectionString", 
             path: "/kx/environments/{environmentId}/connectionString", 
@@ -1010,7 +1010,7 @@ public struct Finspace: AWSService {
         clusterName: String,
         environmentId: String,
         userArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxConnectionStringResponse {
         let input = GetKxConnectionStringRequest(
             clusterName: clusterName, 
@@ -1023,7 +1023,7 @@ public struct Finspace: AWSService {
     /// Returns database information for the specified environment ID.
     @Sendable
     @inlinable
-    public func getKxDatabase(_ input: GetKxDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxDatabaseResponse {
+    public func getKxDatabase(_ input: GetKxDatabaseRequest, logger: Logger = .current) async throws -> GetKxDatabaseResponse {
         try await self.client.execute(
             operation: "GetKxDatabase", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}", 
@@ -1043,7 +1043,7 @@ public struct Finspace: AWSService {
     public func getKxDatabase(
         databaseName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxDatabaseResponse {
         let input = GetKxDatabaseRequest(
             databaseName: databaseName, 
@@ -1055,7 +1055,7 @@ public struct Finspace: AWSService {
     /// Retrieves details of the dataview.
     @Sendable
     @inlinable
-    public func getKxDataview(_ input: GetKxDataviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxDataviewResponse {
+    public func getKxDataview(_ input: GetKxDataviewRequest, logger: Logger = .current) async throws -> GetKxDataviewResponse {
         try await self.client.execute(
             operation: "GetKxDataview", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/dataviews/{dataviewName}", 
@@ -1077,7 +1077,7 @@ public struct Finspace: AWSService {
         databaseName: String,
         dataviewName: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxDataviewResponse {
         let input = GetKxDataviewRequest(
             databaseName: databaseName, 
@@ -1090,7 +1090,7 @@ public struct Finspace: AWSService {
     /// Retrieves all the information for the specified kdb environment.
     @Sendable
     @inlinable
-    public func getKxEnvironment(_ input: GetKxEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxEnvironmentResponse {
+    public func getKxEnvironment(_ input: GetKxEnvironmentRequest, logger: Logger = .current) async throws -> GetKxEnvironmentResponse {
         try await self.client.execute(
             operation: "GetKxEnvironment", 
             path: "/kx/environments/{environmentId}", 
@@ -1108,7 +1108,7 @@ public struct Finspace: AWSService {
     @inlinable
     public func getKxEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxEnvironmentResponse {
         let input = GetKxEnvironmentRequest(
             environmentId: environmentId
@@ -1119,7 +1119,7 @@ public struct Finspace: AWSService {
     /// Retrieves details of a scaling group.
     @Sendable
     @inlinable
-    public func getKxScalingGroup(_ input: GetKxScalingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxScalingGroupResponse {
+    public func getKxScalingGroup(_ input: GetKxScalingGroupRequest, logger: Logger = .current) async throws -> GetKxScalingGroupResponse {
         try await self.client.execute(
             operation: "GetKxScalingGroup", 
             path: "/kx/environments/{environmentId}/scalingGroups/{scalingGroupName}", 
@@ -1139,7 +1139,7 @@ public struct Finspace: AWSService {
     public func getKxScalingGroup(
         environmentId: String,
         scalingGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxScalingGroupResponse {
         let input = GetKxScalingGroupRequest(
             environmentId: environmentId, 
@@ -1151,7 +1151,7 @@ public struct Finspace: AWSService {
     /// Retrieves information about the specified kdb user.
     @Sendable
     @inlinable
-    public func getKxUser(_ input: GetKxUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxUserResponse {
+    public func getKxUser(_ input: GetKxUserRequest, logger: Logger = .current) async throws -> GetKxUserResponse {
         try await self.client.execute(
             operation: "GetKxUser", 
             path: "/kx/environments/{environmentId}/users/{userName}", 
@@ -1171,7 +1171,7 @@ public struct Finspace: AWSService {
     public func getKxUser(
         environmentId: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxUserResponse {
         let input = GetKxUserRequest(
             environmentId: environmentId, 
@@ -1183,7 +1183,7 @@ public struct Finspace: AWSService {
     /// Retrieves the information about the volume.
     @Sendable
     @inlinable
-    public func getKxVolume(_ input: GetKxVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKxVolumeResponse {
+    public func getKxVolume(_ input: GetKxVolumeRequest, logger: Logger = .current) async throws -> GetKxVolumeResponse {
         try await self.client.execute(
             operation: "GetKxVolume", 
             path: "/kx/environments/{environmentId}/kxvolumes/{volumeName}", 
@@ -1203,7 +1203,7 @@ public struct Finspace: AWSService {
     public func getKxVolume(
         environmentId: String,
         volumeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKxVolumeResponse {
         let input = GetKxVolumeRequest(
             environmentId: environmentId, 
@@ -1216,7 +1216,7 @@ public struct Finspace: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/environment", 
@@ -1237,7 +1237,7 @@ public struct Finspace: AWSService {
     public func listEnvironments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResponse {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults, 
@@ -1249,7 +1249,7 @@ public struct Finspace: AWSService {
     /// Returns a list of all the changesets for a database.
     @Sendable
     @inlinable
-    public func listKxChangesets(_ input: ListKxChangesetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxChangesetsResponse {
+    public func listKxChangesets(_ input: ListKxChangesetsRequest, logger: Logger = .current) async throws -> ListKxChangesetsResponse {
         try await self.client.execute(
             operation: "ListKxChangesets", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/changesets", 
@@ -1273,7 +1273,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxChangesetsResponse {
         let input = ListKxChangesetsRequest(
             databaseName: databaseName, 
@@ -1287,7 +1287,7 @@ public struct Finspace: AWSService {
     /// Lists all the nodes in a kdb cluster.
     @Sendable
     @inlinable
-    public func listKxClusterNodes(_ input: ListKxClusterNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxClusterNodesResponse {
+    public func listKxClusterNodes(_ input: ListKxClusterNodesRequest, logger: Logger = .current) async throws -> ListKxClusterNodesResponse {
         try await self.client.execute(
             operation: "ListKxClusterNodes", 
             path: "/kx/environments/{environmentId}/clusters/{clusterName}/nodes", 
@@ -1311,7 +1311,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxClusterNodesResponse {
         let input = ListKxClusterNodesRequest(
             clusterName: clusterName, 
@@ -1325,7 +1325,7 @@ public struct Finspace: AWSService {
     /// Returns a list of clusters.
     @Sendable
     @inlinable
-    public func listKxClusters(_ input: ListKxClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxClustersResponse {
+    public func listKxClusters(_ input: ListKxClustersRequest, logger: Logger = .current) async throws -> ListKxClustersResponse {
         try await self.client.execute(
             operation: "ListKxClusters", 
             path: "/kx/environments/{environmentId}/clusters", 
@@ -1349,7 +1349,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxClustersResponse {
         let input = ListKxClustersRequest(
             clusterType: clusterType, 
@@ -1363,7 +1363,7 @@ public struct Finspace: AWSService {
     /// Returns a list of all the databases in the kdb environment.
     @Sendable
     @inlinable
-    public func listKxDatabases(_ input: ListKxDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxDatabasesResponse {
+    public func listKxDatabases(_ input: ListKxDatabasesRequest, logger: Logger = .current) async throws -> ListKxDatabasesResponse {
         try await self.client.execute(
             operation: "ListKxDatabases", 
             path: "/kx/environments/{environmentId}/databases", 
@@ -1385,7 +1385,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxDatabasesResponse {
         let input = ListKxDatabasesRequest(
             environmentId: environmentId, 
@@ -1398,7 +1398,7 @@ public struct Finspace: AWSService {
     /// Returns a list of all the dataviews in the database.
     @Sendable
     @inlinable
-    public func listKxDataviews(_ input: ListKxDataviewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxDataviewsResponse {
+    public func listKxDataviews(_ input: ListKxDataviewsRequest, logger: Logger = .current) async throws -> ListKxDataviewsResponse {
         try await self.client.execute(
             operation: "ListKxDataviews", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/dataviews", 
@@ -1422,7 +1422,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxDataviewsResponse {
         let input = ListKxDataviewsRequest(
             databaseName: databaseName, 
@@ -1436,7 +1436,7 @@ public struct Finspace: AWSService {
     /// Returns a list of kdb environments created in an account.
     @Sendable
     @inlinable
-    public func listKxEnvironments(_ input: ListKxEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxEnvironmentsResponse {
+    public func listKxEnvironments(_ input: ListKxEnvironmentsRequest, logger: Logger = .current) async throws -> ListKxEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListKxEnvironments", 
             path: "/kx/environments", 
@@ -1456,7 +1456,7 @@ public struct Finspace: AWSService {
     public func listKxEnvironments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxEnvironmentsResponse {
         let input = ListKxEnvironmentsRequest(
             maxResults: maxResults, 
@@ -1468,7 +1468,7 @@ public struct Finspace: AWSService {
     /// Returns a list of scaling groups in a kdb environment.
     @Sendable
     @inlinable
-    public func listKxScalingGroups(_ input: ListKxScalingGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxScalingGroupsResponse {
+    public func listKxScalingGroups(_ input: ListKxScalingGroupsRequest, logger: Logger = .current) async throws -> ListKxScalingGroupsResponse {
         try await self.client.execute(
             operation: "ListKxScalingGroups", 
             path: "/kx/environments/{environmentId}/scalingGroups", 
@@ -1490,7 +1490,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxScalingGroupsResponse {
         let input = ListKxScalingGroupsRequest(
             environmentId: environmentId, 
@@ -1503,7 +1503,7 @@ public struct Finspace: AWSService {
     /// Lists all the users in a kdb environment.
     @Sendable
     @inlinable
-    public func listKxUsers(_ input: ListKxUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxUsersResponse {
+    public func listKxUsers(_ input: ListKxUsersRequest, logger: Logger = .current) async throws -> ListKxUsersResponse {
         try await self.client.execute(
             operation: "ListKxUsers", 
             path: "/kx/environments/{environmentId}/users", 
@@ -1525,7 +1525,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxUsersResponse {
         let input = ListKxUsersRequest(
             environmentId: environmentId, 
@@ -1538,7 +1538,7 @@ public struct Finspace: AWSService {
     /// Lists all the volumes in a kdb environment.
     @Sendable
     @inlinable
-    public func listKxVolumes(_ input: ListKxVolumesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKxVolumesResponse {
+    public func listKxVolumes(_ input: ListKxVolumesRequest, logger: Logger = .current) async throws -> ListKxVolumesResponse {
         try await self.client.execute(
             operation: "ListKxVolumes", 
             path: "/kx/environments/{environmentId}/kxvolumes", 
@@ -1562,7 +1562,7 @@ public struct Finspace: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         volumeType: KxVolumeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKxVolumesResponse {
         let input = ListKxVolumesRequest(
             environmentId: environmentId, 
@@ -1576,7 +1576,7 @@ public struct Finspace: AWSService {
     /// A list of all tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1594,7 +1594,7 @@ public struct Finspace: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1605,7 +1605,7 @@ public struct Finspace: AWSService {
     /// Adds metadata tags to a FinSpace resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1625,7 +1625,7 @@ public struct Finspace: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1637,7 +1637,7 @@ public struct Finspace: AWSService {
     /// Removes metadata tags from a FinSpace resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1657,7 +1657,7 @@ public struct Finspace: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1670,7 +1670,7 @@ public struct Finspace: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentResponse {
+    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = .current) async throws -> UpdateEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/environment/{environmentId}", 
@@ -1697,7 +1697,7 @@ public struct Finspace: AWSService {
         federationMode: FederationMode? = nil,
         federationParameters: FederationParameters? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentResponse {
         let input = UpdateEnvironmentRequest(
             description: description, 
@@ -1712,7 +1712,7 @@ public struct Finspace: AWSService {
     ///  Allows you to update code configuration on a running cluster. By using this API you can update the code, the initialization script path, and the command line arguments for a specific cluster.  The configuration that you want to update will override any existing configurations on the cluster.
     @Sendable
     @inlinable
-    public func updateKxClusterCodeConfiguration(_ input: UpdateKxClusterCodeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxClusterCodeConfigurationResponse {
+    public func updateKxClusterCodeConfiguration(_ input: UpdateKxClusterCodeConfigurationRequest, logger: Logger = .current) async throws -> UpdateKxClusterCodeConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateKxClusterCodeConfiguration", 
             path: "/kx/environments/{environmentId}/clusters/{clusterName}/configuration/code", 
@@ -1742,7 +1742,7 @@ public struct Finspace: AWSService {
         deploymentConfiguration: KxClusterCodeDeploymentConfiguration? = nil,
         environmentId: String,
         initializationScript: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxClusterCodeConfigurationResponse {
         let input = UpdateKxClusterCodeConfigurationRequest(
             clientToken: clientToken, 
@@ -1759,7 +1759,7 @@ public struct Finspace: AWSService {
     /// Updates the databases mounted on a kdb cluster, which includes the changesetId and all the dbPaths to be cached. This API does not allow you to change a database name or add a database if you created a cluster without one.  Using this API you can point a cluster to a different changeset and modify a list of partitions being cached.
     @Sendable
     @inlinable
-    public func updateKxClusterDatabases(_ input: UpdateKxClusterDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxClusterDatabasesResponse {
+    public func updateKxClusterDatabases(_ input: UpdateKxClusterDatabasesRequest, logger: Logger = .current) async throws -> UpdateKxClusterDatabasesResponse {
         try await self.client.execute(
             operation: "UpdateKxClusterDatabases", 
             path: "/kx/environments/{environmentId}/clusters/{clusterName}/configuration/databases", 
@@ -1785,7 +1785,7 @@ public struct Finspace: AWSService {
         databases: [KxDatabaseConfiguration],
         deploymentConfiguration: KxDeploymentConfiguration? = nil,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxClusterDatabasesResponse {
         let input = UpdateKxClusterDatabasesRequest(
             clientToken: clientToken, 
@@ -1800,7 +1800,7 @@ public struct Finspace: AWSService {
     /// Updates information for the given kdb database.
     @Sendable
     @inlinable
-    public func updateKxDatabase(_ input: UpdateKxDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxDatabaseResponse {
+    public func updateKxDatabase(_ input: UpdateKxDatabaseRequest, logger: Logger = .current) async throws -> UpdateKxDatabaseResponse {
         try await self.client.execute(
             operation: "UpdateKxDatabase", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}", 
@@ -1824,7 +1824,7 @@ public struct Finspace: AWSService {
         databaseName: String,
         description: String? = nil,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxDatabaseResponse {
         let input = UpdateKxDatabaseRequest(
             clientToken: clientToken, 
@@ -1838,7 +1838,7 @@ public struct Finspace: AWSService {
     /// Updates the specified dataview. The dataviews get automatically updated when any new changesets are ingested. Each update of the dataview creates a new version, including changeset details and cache configurations
     @Sendable
     @inlinable
-    public func updateKxDataview(_ input: UpdateKxDataviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxDataviewResponse {
+    public func updateKxDataview(_ input: UpdateKxDataviewRequest, logger: Logger = .current) async throws -> UpdateKxDataviewResponse {
         try await self.client.execute(
             operation: "UpdateKxDataview", 
             path: "/kx/environments/{environmentId}/databases/{databaseName}/dataviews/{dataviewName}", 
@@ -1868,7 +1868,7 @@ public struct Finspace: AWSService {
         description: String? = nil,
         environmentId: String,
         segmentConfigurations: [KxDataviewSegmentConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxDataviewResponse {
         let input = UpdateKxDataviewRequest(
             changesetId: changesetId, 
@@ -1885,7 +1885,7 @@ public struct Finspace: AWSService {
     /// Updates information for the given kdb environment.
     @Sendable
     @inlinable
-    public func updateKxEnvironment(_ input: UpdateKxEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxEnvironmentResponse {
+    public func updateKxEnvironment(_ input: UpdateKxEnvironmentRequest, logger: Logger = .current) async throws -> UpdateKxEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateKxEnvironment", 
             path: "/kx/environments/{environmentId}", 
@@ -1909,7 +1909,7 @@ public struct Finspace: AWSService {
         description: String? = nil,
         environmentId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxEnvironmentResponse {
         let input = UpdateKxEnvironmentRequest(
             clientToken: clientToken, 
@@ -1923,7 +1923,7 @@ public struct Finspace: AWSService {
     /// Updates environment network to connect to your internal network by using a transit gateway. This API supports request to create a transit gateway attachment from FinSpace VPC to your transit gateway ID and create a custom Route-53 outbound resolvers. Once you send a request to update a network, you cannot change it again. Network update might require termination of any clusters that are running in the existing network.
     @Sendable
     @inlinable
-    public func updateKxEnvironmentNetwork(_ input: UpdateKxEnvironmentNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxEnvironmentNetworkResponse {
+    public func updateKxEnvironmentNetwork(_ input: UpdateKxEnvironmentNetworkRequest, logger: Logger = .current) async throws -> UpdateKxEnvironmentNetworkResponse {
         try await self.client.execute(
             operation: "UpdateKxEnvironmentNetwork", 
             path: "/kx/environments/{environmentId}/network", 
@@ -1947,7 +1947,7 @@ public struct Finspace: AWSService {
         customDNSConfiguration: [CustomDNSServer]? = nil,
         environmentId: String,
         transitGatewayConfiguration: TransitGatewayConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxEnvironmentNetworkResponse {
         let input = UpdateKxEnvironmentNetworkRequest(
             clientToken: clientToken, 
@@ -1961,7 +1961,7 @@ public struct Finspace: AWSService {
     /// Updates the user details. You can only update the IAM role associated with a user.
     @Sendable
     @inlinable
-    public func updateKxUser(_ input: UpdateKxUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxUserResponse {
+    public func updateKxUser(_ input: UpdateKxUserRequest, logger: Logger = .current) async throws -> UpdateKxUserResponse {
         try await self.client.execute(
             operation: "UpdateKxUser", 
             path: "/kx/environments/{environmentId}/users/{userName}", 
@@ -1985,7 +1985,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         iamRole: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxUserResponse {
         let input = UpdateKxUserRequest(
             clientToken: clientToken, 
@@ -2000,7 +2000,7 @@ public struct Finspace: AWSService {
     /// might be unavailable for a few minutes. You can retry any operations after the update is complete.
     @Sendable
     @inlinable
-    public func updateKxVolume(_ input: UpdateKxVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKxVolumeResponse {
+    public func updateKxVolume(_ input: UpdateKxVolumeRequest, logger: Logger = .current) async throws -> UpdateKxVolumeResponse {
         try await self.client.execute(
             operation: "UpdateKxVolume", 
             path: "/kx/environments/{environmentId}/kxvolumes/{volumeName}", 
@@ -2027,7 +2027,7 @@ public struct Finspace: AWSService {
         environmentId: String,
         nas1Configuration: KxNAS1Configuration? = nil,
         volumeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKxVolumeResponse {
         let input = UpdateKxVolumeRequest(
             clientToken: clientToken, 
@@ -2061,7 +2061,7 @@ extension Finspace {
     @inlinable
     public func listKxChangesetsPaginator(
         _ input: ListKxChangesetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKxChangesetsRequest, ListKxChangesetsResponse> {
         return .init(
             input: input,
@@ -2083,7 +2083,7 @@ extension Finspace {
         databaseName: String,
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKxChangesetsRequest, ListKxChangesetsResponse> {
         let input = ListKxChangesetsRequest(
             databaseName: databaseName, 
@@ -2101,7 +2101,7 @@ extension Finspace {
     @inlinable
     public func listKxClusterNodesPaginator(
         _ input: ListKxClusterNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKxClusterNodesRequest, ListKxClusterNodesResponse> {
         return .init(
             input: input,
@@ -2123,7 +2123,7 @@ extension Finspace {
         clusterName: String,
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKxClusterNodesRequest, ListKxClusterNodesResponse> {
         let input = ListKxClusterNodesRequest(
             clusterName: clusterName, 
@@ -2141,7 +2141,7 @@ extension Finspace {
     @inlinable
     public func listKxDatabasesPaginator(
         _ input: ListKxDatabasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKxDatabasesRequest, ListKxDatabasesResponse> {
         return .init(
             input: input,
@@ -2161,7 +2161,7 @@ extension Finspace {
     public func listKxDatabasesPaginator(
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKxDatabasesRequest, ListKxDatabasesResponse> {
         let input = ListKxDatabasesRequest(
             environmentId: environmentId, 
@@ -2178,7 +2178,7 @@ extension Finspace {
     @inlinable
     public func listKxDataviewsPaginator(
         _ input: ListKxDataviewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKxDataviewsRequest, ListKxDataviewsResponse> {
         return .init(
             input: input,
@@ -2200,7 +2200,7 @@ extension Finspace {
         databaseName: String,
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKxDataviewsRequest, ListKxDataviewsResponse> {
         let input = ListKxDataviewsRequest(
             databaseName: databaseName, 
@@ -2218,7 +2218,7 @@ extension Finspace {
     @inlinable
     public func listKxEnvironmentsPaginator(
         _ input: ListKxEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKxEnvironmentsRequest, ListKxEnvironmentsResponse> {
         return .init(
             input: input,
@@ -2236,7 +2236,7 @@ extension Finspace {
     @inlinable
     public func listKxEnvironmentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKxEnvironmentsRequest, ListKxEnvironmentsResponse> {
         let input = ListKxEnvironmentsRequest(
             maxResults: maxResults
@@ -2252,7 +2252,7 @@ extension Finspace {
     @inlinable
     public func listKxScalingGroupsPaginator(
         _ input: ListKxScalingGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKxScalingGroupsRequest, ListKxScalingGroupsResponse> {
         return .init(
             input: input,
@@ -2272,7 +2272,7 @@ extension Finspace {
     public func listKxScalingGroupsPaginator(
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKxScalingGroupsRequest, ListKxScalingGroupsResponse> {
         let input = ListKxScalingGroupsRequest(
             environmentId: environmentId, 

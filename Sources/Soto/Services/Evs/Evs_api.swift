@@ -119,7 +119,7 @@ public struct Evs: AWSService {
     /// Associates an Elastic IP address with a public HCX VLAN. This operation is only allowed for public HCX VLANs at this time.
     @Sendable
     @inlinable
-    public func associateEipToVlan(_ input: AssociateEipToVlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEipToVlanResponse {
+    public func associateEipToVlan(_ input: AssociateEipToVlanRequest, logger: Logger = .current) async throws -> AssociateEipToVlanResponse {
         try await self.client.execute(
             operation: "AssociateEipToVlan", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct Evs: AWSService {
         clientToken: String? = AssociateEipToVlanRequest.idempotencyToken(),
         environmentId: String,
         vlanName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEipToVlanResponse {
         let input = AssociateEipToVlanRequest(
             allocationId: allocationId, 
@@ -157,7 +157,7 @@ public struct Evs: AWSService {
     /// Creates a Windows Server License entitlement for virtual machines in an Amazon EVS environment using the provided vCenter Server connector. This is an asynchronous operation. Amazon EVS validates the specified virtual machines before starting usage tracking.
     @Sendable
     @inlinable
-    public func createEntitlement(_ input: CreateEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEntitlementResponse {
+    public func createEntitlement(_ input: CreateEntitlementRequest, logger: Logger = .current) async throws -> CreateEntitlementResponse {
         try await self.client.execute(
             operation: "CreateEntitlement", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct Evs: AWSService {
         entitlementType: EntitlementType,
         environmentId: String,
         vmIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEntitlementResponse {
         let input = CreateEntitlementRequest(
             clientToken: clientToken, 
@@ -198,7 +198,7 @@ public struct Evs: AWSService {
     /// Creates an Amazon EVS environment that runs VCF software, such as SDDC Manager, NSX Manager, and vCenter Server.  When you specify SELF_DEPLOYED for vcfVersion, Amazon EVS provisions only the VLAN subnets; no hosts are added and no VCF installation is performed. After the environment is created, you can add hosts with CreateEnvironmentHost and install VCF yourself. The licenseInfo, hosts, vcfHostnames, siteId, and connectivityInfo parameters are not supported in this mode.  When you specify any other VCF version, Amazon EVS installs and configures VCF for you. For more information, see Self-deployed mode in the Amazon EVS User Guide.  When Amazon EVS installs VCF, the default ESX version for the selected VCF version will be used. After a host is added with a specific ESX version, it can only be upgraded using vCenter Lifecycle Manager.   You cannot use the dedicatedHostId and placementGroupId parameters together in the same CreateEnvironment action. This results in a ValidationException response.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentResponse {
+    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = .current) async throws -> CreateEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/", 
@@ -244,7 +244,7 @@ public struct Evs: AWSService {
         vcfHostnames: VcfHostnames? = nil,
         vcfVersion: VcfVersion,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentResponse {
         let input = CreateEnvironmentRequest(
             clientToken: clientToken, 
@@ -269,7 +269,7 @@ public struct Evs: AWSService {
     /// Creates a connector for an Amazon EVS environment. A connector allows the Amazon EVS control plane to interface with VCF appliances using a fully qualified domain name. You can create only one connector of each type per environment. For environments where Amazon EVS installs VCF, the SDDC_MANAGER connector is created automatically.  Amazon EVS requires an active connector to SDDC Manager or VCF Operations Manager to monitor environment health and license compliance.
     @Sendable
     @inlinable
-    public func createEnvironmentConnector(_ input: CreateEnvironmentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentConnectorResponse {
+    public func createEnvironmentConnector(_ input: CreateEnvironmentConnectorRequest, logger: Logger = .current) async throws -> CreateEnvironmentConnectorResponse {
         try await self.client.execute(
             operation: "CreateEnvironmentConnector", 
             path: "/", 
@@ -295,7 +295,7 @@ public struct Evs: AWSService {
         environmentId: String,
         secretIdentifier: String,
         type: ConnectorType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentConnectorResponse {
         let input = CreateEnvironmentConnectorRequest(
             applianceFqdn: applianceFqdn, 
@@ -310,7 +310,7 @@ public struct Evs: AWSService {
     /// Creates an ESX host and adds it to an Amazon EVS environment. This action can only be used after the Amazon EVS environment is deployed. You can use the dedicatedHostId parameter to specify an Amazon EC2 Dedicated Host for ESX host creation.  You can use the placementGroupId parameter to specify a cluster or partition placement group to launch EC2 instances into.  If you don't specify an ESX version when adding hosts using CreateEnvironmentHost action, Amazon EVS automatically uses the default ESX version for your environment's VCF version. To find the available ESX versions for a particular VCF version, use the GetVersions action. You cannot use the dedicatedHostId and placementGroupId parameters together in the same CreateEnvironmentHost action. This results in a ValidationException response.
     @Sendable
     @inlinable
-    public func createEnvironmentHost(_ input: CreateEnvironmentHostRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentHostResponse {
+    public func createEnvironmentHost(_ input: CreateEnvironmentHostRequest, logger: Logger = .current) async throws -> CreateEnvironmentHostResponse {
         try await self.client.execute(
             operation: "CreateEnvironmentHost", 
             path: "/", 
@@ -334,7 +334,7 @@ public struct Evs: AWSService {
         environmentId: String,
         esxVersion: String? = nil,
         host: HostInfoForCreate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentHostResponse {
         let input = CreateEnvironmentHostRequest(
             clientToken: clientToken, 
@@ -348,7 +348,7 @@ public struct Evs: AWSService {
     /// Deletes a Windows Server License entitlement for virtual machines in an Amazon EVS environment. Deleting an entitlement stops usage tracking for the specified virtual machines.
     @Sendable
     @inlinable
-    public func deleteEntitlement(_ input: DeleteEntitlementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEntitlementResponse {
+    public func deleteEntitlement(_ input: DeleteEntitlementRequest, logger: Logger = .current) async throws -> DeleteEntitlementResponse {
         try await self.client.execute(
             operation: "DeleteEntitlement", 
             path: "/", 
@@ -374,7 +374,7 @@ public struct Evs: AWSService {
         entitlementType: EntitlementType,
         environmentId: String,
         vmIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEntitlementResponse {
         let input = DeleteEntitlementRequest(
             clientToken: clientToken, 
@@ -389,7 +389,7 @@ public struct Evs: AWSService {
     /// Deletes an Amazon EVS environment. Amazon EVS environments will only be enabled for deletion once the hosts are deleted. You can delete hosts using the DeleteEnvironmentHost action. Environment deletion also deletes the associated Amazon EVS VLAN subnets and Amazon Web Services Secrets Manager secrets that Amazon EVS created. Amazon Web Services resources that you create are not deleted. These resources may continue to incur costs.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentResponse {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws -> DeleteEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/", 
@@ -409,7 +409,7 @@ public struct Evs: AWSService {
     public func deleteEnvironment(
         clientToken: String? = DeleteEnvironmentRequest.idempotencyToken(),
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentResponse {
         let input = DeleteEnvironmentRequest(
             clientToken: clientToken, 
@@ -421,7 +421,7 @@ public struct Evs: AWSService {
     /// Deletes a connector from an Amazon EVS environment.  Before deleting a connector, you must remove all entitlements that are associated with the same vCenter.
     @Sendable
     @inlinable
-    public func deleteEnvironmentConnector(_ input: DeleteEnvironmentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentConnectorResponse {
+    public func deleteEnvironmentConnector(_ input: DeleteEnvironmentConnectorRequest, logger: Logger = .current) async throws -> DeleteEnvironmentConnectorResponse {
         try await self.client.execute(
             operation: "DeleteEnvironmentConnector", 
             path: "/", 
@@ -443,7 +443,7 @@ public struct Evs: AWSService {
         clientToken: String? = DeleteEnvironmentConnectorRequest.idempotencyToken(),
         connectorId: String,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentConnectorResponse {
         let input = DeleteEnvironmentConnectorRequest(
             clientToken: clientToken, 
@@ -456,7 +456,7 @@ public struct Evs: AWSService {
     /// Deletes a host from an Amazon EVS environment.  Before deleting a host, you must unassign and decommission the host from within the SDDC Manager user interface. Not doing so could impact the availability of your virtual machines or result in data loss.
     @Sendable
     @inlinable
-    public func deleteEnvironmentHost(_ input: DeleteEnvironmentHostRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentHostResponse {
+    public func deleteEnvironmentHost(_ input: DeleteEnvironmentHostRequest, logger: Logger = .current) async throws -> DeleteEnvironmentHostResponse {
         try await self.client.execute(
             operation: "DeleteEnvironmentHost", 
             path: "/", 
@@ -478,7 +478,7 @@ public struct Evs: AWSService {
         clientToken: String? = DeleteEnvironmentHostRequest.idempotencyToken(),
         environmentId: String,
         hostName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentHostResponse {
         let input = DeleteEnvironmentHostRequest(
             clientToken: clientToken, 
@@ -491,7 +491,7 @@ public struct Evs: AWSService {
     /// Disassociates an Elastic IP address from a public HCX VLAN. This operation is only allowed for public HCX VLANs at this time.
     @Sendable
     @inlinable
-    public func disassociateEipFromVlan(_ input: DisassociateEipFromVlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateEipFromVlanResponse {
+    public func disassociateEipFromVlan(_ input: DisassociateEipFromVlanRequest, logger: Logger = .current) async throws -> DisassociateEipFromVlanResponse {
         try await self.client.execute(
             operation: "DisassociateEipFromVlan", 
             path: "/", 
@@ -515,7 +515,7 @@ public struct Evs: AWSService {
         clientToken: String? = DisassociateEipFromVlanRequest.idempotencyToken(),
         environmentId: String,
         vlanName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateEipFromVlanResponse {
         let input = DisassociateEipFromVlanRequest(
             associationId: associationId, 
@@ -529,7 +529,7 @@ public struct Evs: AWSService {
     /// Returns the configured EVS settings for your Amazon Web Services account in the specified Amazon Web Services Region. If no settings have been set, an empty list is returned.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsResponse {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsResponse {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/", 
@@ -542,7 +542,7 @@ public struct Evs: AWSService {
     /// Returns a URL and authentication token for accessing the Amazon EVS Custom Addon depot. Configure the depot URL as a download source in vSphere Lifecycle Manager (vLCM) to sync and install the Amazon EVS Custom Addon. The depot URL remains active until you rotate the authentication token by calling this action with rotate set to true.
     @Sendable
     @inlinable
-    public func getDepotUrl(_ input: GetDepotUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDepotUrlResponse {
+    public func getDepotUrl(_ input: GetDepotUrlRequest, logger: Logger = .current) async throws -> GetDepotUrlResponse {
         try await self.client.execute(
             operation: "GetDepotUrl", 
             path: "/", 
@@ -562,7 +562,7 @@ public struct Evs: AWSService {
     public func getDepotUrl(
         environmentId: String,
         rotate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDepotUrlResponse {
         let input = GetDepotUrlRequest(
             environmentId: environmentId, 
@@ -574,7 +574,7 @@ public struct Evs: AWSService {
     /// Returns a description of the specified environment.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentResponse {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> GetEnvironmentResponse {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/", 
@@ -592,7 +592,7 @@ public struct Evs: AWSService {
     @inlinable
     public func getEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentResponse {
         let input = GetEnvironmentRequest(
             environmentId: environmentId
@@ -603,7 +603,7 @@ public struct Evs: AWSService {
     /// Returns information about VCF versions, ESX versions and EC2 instance types provided by Amazon EVS. For each VCF version, the response also includes the default ESX version and provided EC2 instance types.
     @Sendable
     @inlinable
-    public func getVersions(logger: Logger = AWSClient.loggingDisabled) async throws -> GetVersionsResponse {
+    public func getVersions(logger: Logger = .current) async throws -> GetVersionsResponse {
         try await self.client.execute(
             operation: "GetVersions", 
             path: "/", 
@@ -616,7 +616,7 @@ public struct Evs: AWSService {
     /// Lists the connectors within an environment. Returns the status of each connector and its applicable checks, among other connector details.
     @Sendable
     @inlinable
-    public func listEnvironmentConnectors(_ input: ListEnvironmentConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentConnectorsResponse {
+    public func listEnvironmentConnectors(_ input: ListEnvironmentConnectorsRequest, logger: Logger = .current) async throws -> ListEnvironmentConnectorsResponse {
         try await self.client.execute(
             operation: "ListEnvironmentConnectors", 
             path: "/", 
@@ -638,7 +638,7 @@ public struct Evs: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentConnectorsResponse {
         let input = ListEnvironmentConnectorsRequest(
             environmentId: environmentId, 
@@ -651,7 +651,7 @@ public struct Evs: AWSService {
     /// List the hosts within an environment.
     @Sendable
     @inlinable
-    public func listEnvironmentHosts(_ input: ListEnvironmentHostsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentHostsResponse {
+    public func listEnvironmentHosts(_ input: ListEnvironmentHostsRequest, logger: Logger = .current) async throws -> ListEnvironmentHostsResponse {
         try await self.client.execute(
             operation: "ListEnvironmentHosts", 
             path: "/", 
@@ -673,7 +673,7 @@ public struct Evs: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentHostsResponse {
         let input = ListEnvironmentHostsRequest(
             environmentId: environmentId, 
@@ -686,7 +686,7 @@ public struct Evs: AWSService {
     /// Lists environment VLANs that are associated with the specified environment.
     @Sendable
     @inlinable
-    public func listEnvironmentVlans(_ input: ListEnvironmentVlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentVlansResponse {
+    public func listEnvironmentVlans(_ input: ListEnvironmentVlansRequest, logger: Logger = .current) async throws -> ListEnvironmentVlansResponse {
         try await self.client.execute(
             operation: "ListEnvironmentVlans", 
             path: "/", 
@@ -708,7 +708,7 @@ public struct Evs: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentVlansResponse {
         let input = ListEnvironmentVlansRequest(
             environmentId: environmentId, 
@@ -721,7 +721,7 @@ public struct Evs: AWSService {
     /// Lists the Amazon EVS environments in your Amazon Web Services account in the specified Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/", 
@@ -743,7 +743,7 @@ public struct Evs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         state: [EnvironmentState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResponse {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults, 
@@ -756,7 +756,7 @@ public struct Evs: AWSService {
     /// Lists the tags for an Amazon EVS resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -774,7 +774,7 @@ public struct Evs: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -785,7 +785,7 @@ public struct Evs: AWSService {
     /// Lists the Windows Server License entitlements for virtual machines in an Amazon EVS environment. Returns existing entitlements for virtual machines associated with the specified environment and connector.
     @Sendable
     @inlinable
-    public func listVmEntitlements(_ input: ListVmEntitlementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVmEntitlementsResponse {
+    public func listVmEntitlements(_ input: ListVmEntitlementsRequest, logger: Logger = .current) async throws -> ListVmEntitlementsResponse {
         try await self.client.execute(
             operation: "ListVmEntitlements", 
             path: "/", 
@@ -811,7 +811,7 @@ public struct Evs: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVmEntitlementsResponse {
         let input = ListVmEntitlementsRequest(
             connectorId: connectorId, 
@@ -826,7 +826,7 @@ public struct Evs: AWSService {
     /// Creates or updates account-level EVS settings for your Amazon Web Services account in the specified Amazon Web Services Region. EVS settings included in the request are created or overwritten. Settings omitted from the request retain their current values.
     @Sendable
     @inlinable
-    public func putAccountSettings(_ input: PutAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountSettingsResponse {
+    public func putAccountSettings(_ input: PutAccountSettingsRequest, logger: Logger = .current) async throws -> PutAccountSettingsResponse {
         try await self.client.execute(
             operation: "PutAccountSettings", 
             path: "/", 
@@ -844,7 +844,7 @@ public struct Evs: AWSService {
     @inlinable
     public func putAccountSettings(
         settings: [AccountSetting],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountSettingsResponse {
         let input = PutAccountSettingsRequest(
             settings: settings
@@ -855,7 +855,7 @@ public struct Evs: AWSService {
     /// Associates the specified tags to an Amazon EVS resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted. Tags that you create for Amazon EVS resources don't propagate to any other resources associated with the environment. For example, if you tag an environment with this operation, that tag doesn't automatically propagate to the VLAN subnets and hosts associated with the environment.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -875,7 +875,7 @@ public struct Evs: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -887,7 +887,7 @@ public struct Evs: AWSService {
     /// Deletes specified tags from an Amazon EVS resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -907,7 +907,7 @@ public struct Evs: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -919,7 +919,7 @@ public struct Evs: AWSService {
     /// Updates a connector for an Amazon EVS environment. You can update the Amazon Web Services Secrets Manager secret ARN or the appliance FQDN to reconfigure the connector metadata.  You cannot update both the secret and the FQDN in the same request.
     @Sendable
     @inlinable
-    public func updateEnvironmentConnector(_ input: UpdateEnvironmentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentConnectorResponse {
+    public func updateEnvironmentConnector(_ input: UpdateEnvironmentConnectorRequest, logger: Logger = .current) async throws -> UpdateEnvironmentConnectorResponse {
         try await self.client.execute(
             operation: "UpdateEnvironmentConnector", 
             path: "/", 
@@ -945,7 +945,7 @@ public struct Evs: AWSService {
         connectorId: String,
         environmentId: String,
         secretIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentConnectorResponse {
         let input = UpdateEnvironmentConnectorRequest(
             applianceFqdn: applianceFqdn, 
@@ -979,7 +979,7 @@ extension Evs {
     @inlinable
     public func listEnvironmentConnectorsPaginator(
         _ input: ListEnvironmentConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentConnectorsRequest, ListEnvironmentConnectorsResponse> {
         return .init(
             input: input,
@@ -999,7 +999,7 @@ extension Evs {
     public func listEnvironmentConnectorsPaginator(
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentConnectorsRequest, ListEnvironmentConnectorsResponse> {
         let input = ListEnvironmentConnectorsRequest(
             environmentId: environmentId, 
@@ -1016,7 +1016,7 @@ extension Evs {
     @inlinable
     public func listEnvironmentHostsPaginator(
         _ input: ListEnvironmentHostsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentHostsRequest, ListEnvironmentHostsResponse> {
         return .init(
             input: input,
@@ -1036,7 +1036,7 @@ extension Evs {
     public func listEnvironmentHostsPaginator(
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentHostsRequest, ListEnvironmentHostsResponse> {
         let input = ListEnvironmentHostsRequest(
             environmentId: environmentId, 
@@ -1053,7 +1053,7 @@ extension Evs {
     @inlinable
     public func listEnvironmentVlansPaginator(
         _ input: ListEnvironmentVlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentVlansRequest, ListEnvironmentVlansResponse> {
         return .init(
             input: input,
@@ -1073,7 +1073,7 @@ extension Evs {
     public func listEnvironmentVlansPaginator(
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentVlansRequest, ListEnvironmentVlansResponse> {
         let input = ListEnvironmentVlansRequest(
             environmentId: environmentId, 
@@ -1090,7 +1090,7 @@ extension Evs {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         return .init(
             input: input,
@@ -1110,7 +1110,7 @@ extension Evs {
     public func listEnvironmentsPaginator(
         maxResults: Int? = nil,
         state: [EnvironmentState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults, 
@@ -1127,7 +1127,7 @@ extension Evs {
     @inlinable
     public func listVmEntitlementsPaginator(
         _ input: ListVmEntitlementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVmEntitlementsRequest, ListVmEntitlementsResponse> {
         return .init(
             input: input,
@@ -1151,7 +1151,7 @@ extension Evs {
         entitlementType: EntitlementType,
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVmEntitlementsRequest, ListVmEntitlementsResponse> {
         let input = ListVmEntitlementsRequest(
             connectorId: connectorId, 

@@ -125,7 +125,7 @@ public struct CostOptimizationHub: AWSService {
     /// Returns a set of preferences for an account in order to add account-specific preferences into the service. These preferences impact how the savings associated with recommendations are presented—estimated savings after discounts or estimated savings before discounts, for example.
     @Sendable
     @inlinable
-    public func getPreferences(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPreferencesResponse {
+    public func getPreferences(logger: Logger = .current) async throws -> GetPreferencesResponse {
         try await self.client.execute(
             operation: "GetPreferences", 
             path: "/", 
@@ -138,7 +138,7 @@ public struct CostOptimizationHub: AWSService {
     /// Returns both the current and recommended resource configuration and the estimated cost impact for a recommendation. The recommendationId is only valid for up to a maximum of 24 hours as recommendations are refreshed daily. To retrieve the recommendationId, use the ListRecommendations API.
     @Sendable
     @inlinable
-    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationResponse {
+    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = .current) async throws -> GetRecommendationResponse {
         try await self.client.execute(
             operation: "GetRecommendation", 
             path: "/", 
@@ -156,7 +156,7 @@ public struct CostOptimizationHub: AWSService {
     @inlinable
     public func getRecommendation(
         recommendationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationResponse {
         let input = GetRecommendationRequest(
             recommendationId: recommendationId
@@ -167,7 +167,7 @@ public struct CostOptimizationHub: AWSService {
     /// Returns cost efficiency metrics aggregated over time and optionally grouped by a specified dimension. The metrics provide insights into your cost optimization progress by tracking estimated savings, spending, and measures how effectively you're optimizing your Cloud resources. The operation supports both daily and monthly time granularities and allows grouping results by account ID, Amazon Web Services Region. Results are returned as time-series data, enabling you to analyze trends in your cost optimization performance over the specified time period.
     @Sendable
     @inlinable
-    public func listEfficiencyMetrics(_ input: ListEfficiencyMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEfficiencyMetricsResponse {
+    public func listEfficiencyMetrics(_ input: ListEfficiencyMetricsRequest, logger: Logger = .current) async throws -> ListEfficiencyMetricsResponse {
         try await self.client.execute(
             operation: "ListEfficiencyMetrics", 
             path: "/", 
@@ -195,7 +195,7 @@ public struct CostOptimizationHub: AWSService {
         nextToken: String? = nil,
         orderBy: OrderBy? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEfficiencyMetricsResponse {
         let input = ListEfficiencyMetricsRequest(
             granularity: granularity, 
@@ -211,7 +211,7 @@ public struct CostOptimizationHub: AWSService {
     /// Retrieves the enrollment status for an account. It can also return the list of accounts that are enrolled under the organization.
     @Sendable
     @inlinable
-    public func listEnrollmentStatuses(_ input: ListEnrollmentStatusesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnrollmentStatusesResponse {
+    public func listEnrollmentStatuses(_ input: ListEnrollmentStatusesRequest, logger: Logger = .current) async throws -> ListEnrollmentStatusesResponse {
         try await self.client.execute(
             operation: "ListEnrollmentStatuses", 
             path: "/", 
@@ -235,7 +235,7 @@ public struct CostOptimizationHub: AWSService {
         includeOrganizationInfo: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnrollmentStatusesResponse {
         let input = ListEnrollmentStatusesRequest(
             accountId: accountId, 
@@ -249,7 +249,7 @@ public struct CostOptimizationHub: AWSService {
     /// Returns a concise representation of savings estimates for resources. Also returns de-duped savings across different types of recommendations.  The following filters are not supported for this API: recommendationIds, resourceArns, and resourceIds.
     @Sendable
     @inlinable
-    public func listRecommendationSummaries(_ input: ListRecommendationSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationSummariesResponse {
+    public func listRecommendationSummaries(_ input: ListRecommendationSummariesRequest, logger: Logger = .current) async throws -> ListRecommendationSummariesResponse {
         try await self.client.execute(
             operation: "ListRecommendationSummaries", 
             path: "/", 
@@ -275,7 +275,7 @@ public struct CostOptimizationHub: AWSService {
         maxResults: Int? = nil,
         metrics: [SummaryMetrics]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationSummariesResponse {
         let input = ListRecommendationSummariesRequest(
             filter: filter, 
@@ -290,7 +290,7 @@ public struct CostOptimizationHub: AWSService {
     /// Returns a list of recommendations.
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResponse {
+    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = .current) async throws -> ListRecommendationsResponse {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/", 
@@ -316,7 +316,7 @@ public struct CostOptimizationHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         orderBy: OrderBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResponse {
         let input = ListRecommendationsRequest(
             filter: filter, 
@@ -331,7 +331,7 @@ public struct CostOptimizationHub: AWSService {
     /// Updates the enrollment (opt in and opt out) status of an account to the Cost Optimization Hub service. If the account is a management account of an organization, this action can also be used to enroll member accounts of the organization. You must have the appropriate permissions to opt in to Cost Optimization Hub and to view its recommendations. When you opt in, Cost Optimization Hub automatically creates a service-linked role in your account to access its data.
     @Sendable
     @inlinable
-    public func updateEnrollmentStatus(_ input: UpdateEnrollmentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnrollmentStatusResponse {
+    public func updateEnrollmentStatus(_ input: UpdateEnrollmentStatusRequest, logger: Logger = .current) async throws -> UpdateEnrollmentStatusResponse {
         try await self.client.execute(
             operation: "UpdateEnrollmentStatus", 
             path: "/", 
@@ -351,7 +351,7 @@ public struct CostOptimizationHub: AWSService {
     public func updateEnrollmentStatus(
         includeMemberAccounts: Bool? = nil,
         status: EnrollmentStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnrollmentStatusResponse {
         let input = UpdateEnrollmentStatusRequest(
             includeMemberAccounts: includeMemberAccounts, 
@@ -363,7 +363,7 @@ public struct CostOptimizationHub: AWSService {
     /// Updates a set of preferences for an account in order to add account-specific preferences into the service. These preferences impact how the savings associated with recommendations are presented.
     @Sendable
     @inlinable
-    public func updatePreferences(_ input: UpdatePreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePreferencesResponse {
+    public func updatePreferences(_ input: UpdatePreferencesRequest, logger: Logger = .current) async throws -> UpdatePreferencesResponse {
         try await self.client.execute(
             operation: "UpdatePreferences", 
             path: "/", 
@@ -385,7 +385,7 @@ public struct CostOptimizationHub: AWSService {
         memberAccountDiscountVisibility: MemberAccountDiscountVisibility? = nil,
         preferredCommitment: PreferredCommitment? = nil,
         savingsEstimationMode: SavingsEstimationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePreferencesResponse {
         let input = UpdatePreferencesRequest(
             memberAccountDiscountVisibility: memberAccountDiscountVisibility, 
@@ -417,7 +417,7 @@ extension CostOptimizationHub {
     @inlinable
     public func listEfficiencyMetricsPaginator(
         _ input: ListEfficiencyMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEfficiencyMetricsRequest, ListEfficiencyMetricsResponse> {
         return .init(
             input: input,
@@ -443,7 +443,7 @@ extension CostOptimizationHub {
         maxResults: Int? = nil,
         orderBy: OrderBy? = nil,
         timePeriod: TimePeriod,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEfficiencyMetricsRequest, ListEfficiencyMetricsResponse> {
         let input = ListEfficiencyMetricsRequest(
             granularity: granularity, 
@@ -463,7 +463,7 @@ extension CostOptimizationHub {
     @inlinable
     public func listEnrollmentStatusesPaginator(
         _ input: ListEnrollmentStatusesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnrollmentStatusesRequest, ListEnrollmentStatusesResponse> {
         return .init(
             input: input,
@@ -485,7 +485,7 @@ extension CostOptimizationHub {
         accountId: String? = nil,
         includeOrganizationInfo: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnrollmentStatusesRequest, ListEnrollmentStatusesResponse> {
         let input = ListEnrollmentStatusesRequest(
             accountId: accountId, 
@@ -503,7 +503,7 @@ extension CostOptimizationHub {
     @inlinable
     public func listRecommendationSummariesPaginator(
         _ input: ListRecommendationSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationSummariesRequest, ListRecommendationSummariesResponse> {
         return .init(
             input: input,
@@ -527,7 +527,7 @@ extension CostOptimizationHub {
         groupBy: String,
         maxResults: Int? = nil,
         metrics: [SummaryMetrics]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationSummariesRequest, ListRecommendationSummariesResponse> {
         let input = ListRecommendationSummariesRequest(
             filter: filter, 
@@ -546,7 +546,7 @@ extension CostOptimizationHub {
     @inlinable
     public func listRecommendationsPaginator(
         _ input: ListRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         return .init(
             input: input,
@@ -570,7 +570,7 @@ extension CostOptimizationHub {
         includeAllRecommendations: Bool? = nil,
         maxResults: Int? = nil,
         orderBy: OrderBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         let input = ListRecommendationsRequest(
             filter: filter, 

@@ -125,7 +125,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Associates a channel flow with a channel. Once associated, all messages to that channel go through channel flow processors. To stop processing, use the  DisassociateChannelFlow API.  Only administrators or channel moderators can associate a channel flow. The  x-amz-chime-bearer request header is mandatory. Use the ARN of the  AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func associateChannelFlow(_ input: AssociateChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateChannelFlow(_ input: AssociateChannelFlowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateChannelFlow", 
             path: "/channels/{ChannelArn}/channel-flow", 
@@ -147,7 +147,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         channelFlowArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateChannelFlowRequest(
             channelArn: channelArn, 
@@ -160,7 +160,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Adds a specified number of users and bots to a channel.
     @Sendable
     @inlinable
-    public func batchCreateChannelMembership(_ input: BatchCreateChannelMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateChannelMembershipResponse {
+    public func batchCreateChannelMembership(_ input: BatchCreateChannelMembershipRequest, logger: Logger = .current) async throws -> BatchCreateChannelMembershipResponse {
         try await self.client.execute(
             operation: "BatchCreateChannelMembership", 
             path: "/channels/{ChannelArn}/memberships?operation=batch-create", 
@@ -186,7 +186,7 @@ public struct ChimeSDKMessaging: AWSService {
         memberArns: [String],
         subChannelId: String? = nil,
         type: ChannelMembershipType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateChannelMembershipResponse {
         let input = BatchCreateChannelMembershipRequest(
             channelArn: channelArn, 
@@ -201,7 +201,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Calls back Amazon Chime SDK messaging with a processing response message. This should be invoked from the processor Lambda. This is a developer API. You can return one of the following processing responses:   Update message content or metadata   Deny a message   Make no changes to the message
     @Sendable
     @inlinable
-    public func channelFlowCallback(_ input: ChannelFlowCallbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ChannelFlowCallbackResponse {
+    public func channelFlowCallback(_ input: ChannelFlowCallbackRequest, logger: Logger = .current) async throws -> ChannelFlowCallbackResponse {
         try await self.client.execute(
             operation: "ChannelFlowCallback", 
             path: "/channels/{ChannelArn}?operation=channel-flow-callback", 
@@ -225,7 +225,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         channelMessage: ChannelMessageCallback,
         deleteResource: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChannelFlowCallbackResponse {
         let input = ChannelFlowCallbackRequest(
             callbackId: callbackId, 
@@ -239,7 +239,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Creates a channel to which you can add users and send messages.  Restriction: You can't change a channel's privacy.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/channels", 
@@ -281,7 +281,7 @@ public struct ChimeSDKMessaging: AWSService {
         name: String,
         privacy: ChannelPrivacy? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             appInstanceArn: appInstanceArn, 
@@ -304,7 +304,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Permanently bans a member from a channel. Moderators can't add banned members to a channel. To undo a ban, you first have to DeleteChannelBan, and then CreateChannelMembership. Bans are cleaned up when you delete users or channels. If you ban a user who is already part of a channel, that user is automatically kicked from the channel.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func createChannelBan(_ input: CreateChannelBanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelBanResponse {
+    public func createChannelBan(_ input: CreateChannelBanRequest, logger: Logger = .current) async throws -> CreateChannelBanResponse {
         try await self.client.execute(
             operation: "CreateChannelBan", 
             path: "/channels/{ChannelArn}/bans", 
@@ -326,7 +326,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         chimeBearer: String,
         memberArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelBanResponse {
         let input = CreateChannelBanRequest(
             channelArn: channelArn, 
@@ -339,7 +339,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Creates a channel flow, a container for processors. Processors are AWS Lambda functions that perform actions on chat messages, such as stripping out profanity. You can associate channel flows with channels, and the processors in the channel flow then take action on all messages sent to that channel. This is a developer API. Channel flows process the following items:   New and updated messages   Persistent and non-persistent messages   The Standard message type    Channel flows don't process Control or System messages. For more information about the message types provided by Chime SDK messaging, refer to  Message types in the Amazon Chime developer guide.
     @Sendable
     @inlinable
-    public func createChannelFlow(_ input: CreateChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelFlowResponse {
+    public func createChannelFlow(_ input: CreateChannelFlowRequest, logger: Logger = .current) async throws -> CreateChannelFlowResponse {
         try await self.client.execute(
             operation: "CreateChannelFlow", 
             path: "/channel-flows", 
@@ -365,7 +365,7 @@ public struct ChimeSDKMessaging: AWSService {
         name: String,
         processors: [Processor],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelFlowResponse {
         let input = CreateChannelFlowRequest(
             appInstanceArn: appInstanceArn, 
@@ -380,7 +380,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Adds a member to a channel. The InvitedBy field in ChannelMembership  is derived from the request header. A channel member can:   List messages   Send messages   Receive messages   Edit their own messages   Leave the channel   Privacy settings impact this action as follows:   Public Channels: You do not need to be a member to list messages, but you must be a member to send messages.   Private Channels: You must be a member to list or send messages.    The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUserArn or AppInstanceBot that makes the API call  as the value in the header.
     @Sendable
     @inlinable
-    public func createChannelMembership(_ input: CreateChannelMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelMembershipResponse {
+    public func createChannelMembership(_ input: CreateChannelMembershipRequest, logger: Logger = .current) async throws -> CreateChannelMembershipResponse {
         try await self.client.execute(
             operation: "CreateChannelMembership", 
             path: "/channels/{ChannelArn}/memberships", 
@@ -406,7 +406,7 @@ public struct ChimeSDKMessaging: AWSService {
         memberArn: String,
         subChannelId: String? = nil,
         type: ChannelMembershipType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelMembershipResponse {
         let input = CreateChannelMembershipRequest(
             channelArn: channelArn, 
@@ -421,7 +421,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Creates a new ChannelModerator. A channel moderator can:   Add and remove other members of the channel.   Add and remove other moderators of the channel.   Add and remove user bans for the channel.   Redact messages in the channel.   List messages in the channel.    The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBotof the user that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func createChannelModerator(_ input: CreateChannelModeratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelModeratorResponse {
+    public func createChannelModerator(_ input: CreateChannelModeratorRequest, logger: Logger = .current) async throws -> CreateChannelModeratorResponse {
         try await self.client.execute(
             operation: "CreateChannelModerator", 
             path: "/channels/{ChannelArn}/moderators", 
@@ -443,7 +443,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         channelModeratorArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelModeratorResponse {
         let input = CreateChannelModeratorRequest(
             channelArn: channelArn, 
@@ -456,7 +456,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Immediately makes a channel and its memberships inaccessible and marks them for deletion. This is an irreversible process.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUserArn or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/channels/{ChannelArn}", 
@@ -476,7 +476,7 @@ public struct ChimeSDKMessaging: AWSService {
     public func deleteChannel(
         channelArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelRequest(
             channelArn: channelArn, 
@@ -488,7 +488,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Removes a member from a channel's ban list.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func deleteChannelBan(_ input: DeleteChannelBanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannelBan(_ input: DeleteChannelBanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannelBan", 
             path: "/channels/{ChannelArn}/bans/{MemberArn}", 
@@ -510,7 +510,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         chimeBearer: String,
         memberArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelBanRequest(
             channelArn: channelArn, 
@@ -523,7 +523,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Deletes a channel flow, an irreversible process. This is a developer API.  This API works only when the channel flow is not associated with any channel. To get a list of all channels that a channel flow is associated with, use the  ListChannelsAssociatedWithChannelFlow API. Use the DisassociateChannelFlow API to disassociate a channel flow from all channels.
     @Sendable
     @inlinable
-    public func deleteChannelFlow(_ input: DeleteChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannelFlow(_ input: DeleteChannelFlowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannelFlow", 
             path: "/channel-flows/{ChannelFlowArn}", 
@@ -541,7 +541,7 @@ public struct ChimeSDKMessaging: AWSService {
     @inlinable
     public func deleteChannelFlow(
         channelFlowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelFlowRequest(
             channelFlowArn: channelFlowArn
@@ -552,7 +552,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Removes a member from a channel.  The x-amz-chime-bearer request header is mandatory. Use the AppInstanceUserArn of the user that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func deleteChannelMembership(_ input: DeleteChannelMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannelMembership(_ input: DeleteChannelMembershipRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannelMembership", 
             path: "/channels/{ChannelArn}/memberships/{MemberArn}", 
@@ -576,7 +576,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         memberArn: String,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelMembershipRequest(
             channelArn: channelArn, 
@@ -590,7 +590,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Deletes a channel message. Only admins can perform this action. Deletion makes messages inaccessible immediately. A background process deletes any revisions created by UpdateChannelMessage.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func deleteChannelMessage(_ input: DeleteChannelMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannelMessage(_ input: DeleteChannelMessageRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannelMessage", 
             path: "/channels/{ChannelArn}/messages/{MessageId}", 
@@ -614,7 +614,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         messageId: String,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelMessageRequest(
             channelArn: channelArn, 
@@ -628,7 +628,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Deletes a channel moderator.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func deleteChannelModerator(_ input: DeleteChannelModeratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannelModerator(_ input: DeleteChannelModeratorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannelModerator", 
             path: "/channels/{ChannelArn}/moderators/{ChannelModeratorArn}", 
@@ -650,7 +650,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         channelModeratorArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelModeratorRequest(
             channelArn: channelArn, 
@@ -663,7 +663,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Deletes the streaming configurations for an AppInstance. For more information, see  Streaming messaging data in the Amazon Chime SDK Developer Guide.
     @Sendable
     @inlinable
-    public func deleteMessagingStreamingConfigurations(_ input: DeleteMessagingStreamingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMessagingStreamingConfigurations(_ input: DeleteMessagingStreamingConfigurationsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMessagingStreamingConfigurations", 
             path: "/app-instances/{AppInstanceArn}/streaming-configurations", 
@@ -681,7 +681,7 @@ public struct ChimeSDKMessaging: AWSService {
     @inlinable
     public func deleteMessagingStreamingConfigurations(
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMessagingStreamingConfigurationsRequest(
             appInstanceArn: appInstanceArn
@@ -692,7 +692,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns the full details of a channel in an Amazon Chime AppInstance.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelResponse {
+    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = .current) async throws -> DescribeChannelResponse {
         try await self.client.execute(
             operation: "DescribeChannel", 
             path: "/channels/{ChannelArn}", 
@@ -712,7 +712,7 @@ public struct ChimeSDKMessaging: AWSService {
     public func describeChannel(
         channelArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelResponse {
         let input = DescribeChannelRequest(
             channelArn: channelArn, 
@@ -724,7 +724,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns the full details of a channel ban.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func describeChannelBan(_ input: DescribeChannelBanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelBanResponse {
+    public func describeChannelBan(_ input: DescribeChannelBanRequest, logger: Logger = .current) async throws -> DescribeChannelBanResponse {
         try await self.client.execute(
             operation: "DescribeChannelBan", 
             path: "/channels/{ChannelArn}/bans/{MemberArn}", 
@@ -746,7 +746,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         chimeBearer: String,
         memberArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelBanResponse {
         let input = DescribeChannelBanRequest(
             channelArn: channelArn, 
@@ -759,7 +759,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns the full details of a channel flow in an Amazon Chime AppInstance. This is a developer API.
     @Sendable
     @inlinable
-    public func describeChannelFlow(_ input: DescribeChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelFlowResponse {
+    public func describeChannelFlow(_ input: DescribeChannelFlowRequest, logger: Logger = .current) async throws -> DescribeChannelFlowResponse {
         try await self.client.execute(
             operation: "DescribeChannelFlow", 
             path: "/channel-flows/{ChannelFlowArn}", 
@@ -777,7 +777,7 @@ public struct ChimeSDKMessaging: AWSService {
     @inlinable
     public func describeChannelFlow(
         channelFlowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelFlowResponse {
         let input = DescribeChannelFlowRequest(
             channelFlowArn: channelFlowArn
@@ -788,7 +788,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns the full details of a user's channel membership.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func describeChannelMembership(_ input: DescribeChannelMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelMembershipResponse {
+    public func describeChannelMembership(_ input: DescribeChannelMembershipRequest, logger: Logger = .current) async throws -> DescribeChannelMembershipResponse {
         try await self.client.execute(
             operation: "DescribeChannelMembership", 
             path: "/channels/{ChannelArn}/memberships/{MemberArn}", 
@@ -812,7 +812,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         memberArn: String,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelMembershipResponse {
         let input = DescribeChannelMembershipRequest(
             channelArn: channelArn, 
@@ -826,7 +826,7 @@ public struct ChimeSDKMessaging: AWSService {
     ///  Returns the details of a channel based on the membership of the specified AppInstanceUser or AppInstanceBot.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func describeChannelMembershipForAppInstanceUser(_ input: DescribeChannelMembershipForAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelMembershipForAppInstanceUserResponse {
+    public func describeChannelMembershipForAppInstanceUser(_ input: DescribeChannelMembershipForAppInstanceUserRequest, logger: Logger = .current) async throws -> DescribeChannelMembershipForAppInstanceUserResponse {
         try await self.client.execute(
             operation: "DescribeChannelMembershipForAppInstanceUser", 
             path: "/channels/{ChannelArn}?scope=app-instance-user-membership", 
@@ -848,7 +848,7 @@ public struct ChimeSDKMessaging: AWSService {
         appInstanceUserArn: String,
         channelArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelMembershipForAppInstanceUserResponse {
         let input = DescribeChannelMembershipForAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -861,7 +861,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns the full details of a channel moderated by the specified AppInstanceUser or AppInstanceBot.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func describeChannelModeratedByAppInstanceUser(_ input: DescribeChannelModeratedByAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelModeratedByAppInstanceUserResponse {
+    public func describeChannelModeratedByAppInstanceUser(_ input: DescribeChannelModeratedByAppInstanceUserRequest, logger: Logger = .current) async throws -> DescribeChannelModeratedByAppInstanceUserResponse {
         try await self.client.execute(
             operation: "DescribeChannelModeratedByAppInstanceUser", 
             path: "/channels/{ChannelArn}?scope=app-instance-user-moderated-channel", 
@@ -883,7 +883,7 @@ public struct ChimeSDKMessaging: AWSService {
         appInstanceUserArn: String,
         channelArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelModeratedByAppInstanceUserResponse {
         let input = DescribeChannelModeratedByAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -896,7 +896,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns the full details of a single ChannelModerator.  The x-amz-chime-bearer request header is mandatory. Use the AppInstanceUserArn of the user that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func describeChannelModerator(_ input: DescribeChannelModeratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelModeratorResponse {
+    public func describeChannelModerator(_ input: DescribeChannelModeratorRequest, logger: Logger = .current) async throws -> DescribeChannelModeratorResponse {
         try await self.client.execute(
             operation: "DescribeChannelModerator", 
             path: "/channels/{ChannelArn}/moderators/{ChannelModeratorArn}", 
@@ -918,7 +918,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         channelModeratorArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelModeratorResponse {
         let input = DescribeChannelModeratorRequest(
             channelArn: channelArn, 
@@ -931,7 +931,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor.  Only administrators or channel moderators can disassociate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func disassociateChannelFlow(_ input: DisassociateChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateChannelFlow(_ input: DisassociateChannelFlowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateChannelFlow", 
             path: "/channels/{ChannelArn}/channel-flow/{ChannelFlowArn}", 
@@ -953,7 +953,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         channelFlowArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateChannelFlowRequest(
             channelArn: channelArn, 
@@ -966,7 +966,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Gets the membership preferences of an AppInstanceUser or AppInstanceBot  for the specified channel. A user or a bot must be a member of the channel and own the membership in order to retrieve membership preferences.  Users or bots in the AppInstanceAdmin and channel moderator roles can't  retrieve preferences for other users or bots. Banned users or bots can't retrieve membership preferences for the  channel from which they are banned.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func getChannelMembershipPreferences(_ input: GetChannelMembershipPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelMembershipPreferencesResponse {
+    public func getChannelMembershipPreferences(_ input: GetChannelMembershipPreferencesRequest, logger: Logger = .current) async throws -> GetChannelMembershipPreferencesResponse {
         try await self.client.execute(
             operation: "GetChannelMembershipPreferences", 
             path: "/channels/{ChannelArn}/memberships/{MemberArn}/preferences", 
@@ -988,7 +988,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         chimeBearer: String,
         memberArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelMembershipPreferencesResponse {
         let input = GetChannelMembershipPreferencesRequest(
             channelArn: channelArn, 
@@ -1001,7 +1001,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Gets the full details of a channel message.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func getChannelMessage(_ input: GetChannelMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelMessageResponse {
+    public func getChannelMessage(_ input: GetChannelMessageRequest, logger: Logger = .current) async throws -> GetChannelMessageResponse {
         try await self.client.execute(
             operation: "GetChannelMessage", 
             path: "/channels/{ChannelArn}/messages/{MessageId}", 
@@ -1025,7 +1025,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         messageId: String,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelMessageResponse {
         let input = GetChannelMessageRequest(
             channelArn: channelArn, 
@@ -1039,7 +1039,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Gets message status for a specified messageId. Use this API to determine the intermediate status of messages going through channel flow processing. The API provides an alternative to  retrieving message status if the event was not received because a client wasn't connected to a websocket.  Messages can have any one of these statuses.  SENT  Message processed successfully  PENDING  Ongoing processing  FAILED  Processing failed  DENIED  Message denied by the processor      This API does not return statuses for denied messages, because we don't store them once the processor denies them.    Only the message sender can invoke this API.   The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func getChannelMessageStatus(_ input: GetChannelMessageStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelMessageStatusResponse {
+    public func getChannelMessageStatus(_ input: GetChannelMessageStatusRequest, logger: Logger = .current) async throws -> GetChannelMessageStatusResponse {
         try await self.client.execute(
             operation: "GetChannelMessageStatus", 
             path: "/channels/{ChannelArn}/messages/{MessageId}?scope=message-status", 
@@ -1063,7 +1063,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         messageId: String,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelMessageStatusResponse {
         let input = GetChannelMessageStatusRequest(
             channelArn: channelArn, 
@@ -1077,7 +1077,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// The details of the endpoint for the messaging session.
     @Sendable
     @inlinable
-    public func getMessagingSessionEndpoint(_ input: GetMessagingSessionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMessagingSessionEndpointResponse {
+    public func getMessagingSessionEndpoint(_ input: GetMessagingSessionEndpointRequest, logger: Logger = .current) async throws -> GetMessagingSessionEndpointResponse {
         try await self.client.execute(
             operation: "GetMessagingSessionEndpoint", 
             path: "/endpoints/messaging-session", 
@@ -1095,7 +1095,7 @@ public struct ChimeSDKMessaging: AWSService {
     @inlinable
     public func getMessagingSessionEndpoint(
         networkType: NetworkType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMessagingSessionEndpointResponse {
         let input = GetMessagingSessionEndpointRequest(
             networkType: networkType
@@ -1106,7 +1106,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Retrieves the data streaming configuration for an AppInstance. For more information, see  Streaming messaging data in the Amazon Chime SDK Developer Guide.
     @Sendable
     @inlinable
-    public func getMessagingStreamingConfigurations(_ input: GetMessagingStreamingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMessagingStreamingConfigurationsResponse {
+    public func getMessagingStreamingConfigurations(_ input: GetMessagingStreamingConfigurationsRequest, logger: Logger = .current) async throws -> GetMessagingStreamingConfigurationsResponse {
         try await self.client.execute(
             operation: "GetMessagingStreamingConfigurations", 
             path: "/app-instances/{AppInstanceArn}/streaming-configurations", 
@@ -1124,7 +1124,7 @@ public struct ChimeSDKMessaging: AWSService {
     @inlinable
     public func getMessagingStreamingConfigurations(
         appInstanceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMessagingStreamingConfigurationsResponse {
         let input = GetMessagingStreamingConfigurationsRequest(
             appInstanceArn: appInstanceArn
@@ -1135,7 +1135,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists all the users and bots banned from a particular channel.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func listChannelBans(_ input: ListChannelBansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelBansResponse {
+    public func listChannelBans(_ input: ListChannelBansRequest, logger: Logger = .current) async throws -> ListChannelBansResponse {
         try await self.client.execute(
             operation: "ListChannelBans", 
             path: "/channels/{ChannelArn}/bans", 
@@ -1159,7 +1159,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelBansResponse {
         let input = ListChannelBansRequest(
             channelArn: channelArn, 
@@ -1173,7 +1173,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Returns a paginated lists of all the channel flows created under a single Chime. This is a developer API.
     @Sendable
     @inlinable
-    public func listChannelFlows(_ input: ListChannelFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelFlowsResponse {
+    public func listChannelFlows(_ input: ListChannelFlowsRequest, logger: Logger = .current) async throws -> ListChannelFlowsResponse {
         try await self.client.execute(
             operation: "ListChannelFlows", 
             path: "/channel-flows", 
@@ -1195,7 +1195,7 @@ public struct ChimeSDKMessaging: AWSService {
         appInstanceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelFlowsResponse {
         let input = ListChannelFlowsRequest(
             appInstanceArn: appInstanceArn, 
@@ -1208,7 +1208,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists all channel memberships in a channel.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.  If you want to list the channels to which a specific app instance user belongs, see the  ListChannelMembershipsForAppInstanceUser API.
     @Sendable
     @inlinable
-    public func listChannelMemberships(_ input: ListChannelMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelMembershipsResponse {
+    public func listChannelMemberships(_ input: ListChannelMembershipsRequest, logger: Logger = .current) async throws -> ListChannelMembershipsResponse {
         try await self.client.execute(
             operation: "ListChannelMemberships", 
             path: "/channels/{ChannelArn}/memberships", 
@@ -1236,7 +1236,7 @@ public struct ChimeSDKMessaging: AWSService {
         nextToken: String? = nil,
         subChannelId: String? = nil,
         type: ChannelMembershipType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelMembershipsResponse {
         let input = ListChannelMembershipsRequest(
             channelArn: channelArn, 
@@ -1252,7 +1252,7 @@ public struct ChimeSDKMessaging: AWSService {
     ///  Lists all channels that an AppInstanceUser or AppInstanceBot is a part of.  Only an AppInstanceAdmin can call the API with a user ARN that is not their own.   The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func listChannelMembershipsForAppInstanceUser(_ input: ListChannelMembershipsForAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelMembershipsForAppInstanceUserResponse {
+    public func listChannelMembershipsForAppInstanceUser(_ input: ListChannelMembershipsForAppInstanceUserRequest, logger: Logger = .current) async throws -> ListChannelMembershipsForAppInstanceUserResponse {
         try await self.client.execute(
             operation: "ListChannelMembershipsForAppInstanceUser", 
             path: "/channels?scope=app-instance-user-memberships", 
@@ -1276,7 +1276,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelMembershipsForAppInstanceUserResponse {
         let input = ListChannelMembershipsForAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -1290,7 +1290,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// List all the messages in a channel. Returns a paginated list of ChannelMessages. By default, sorted by creation timestamp in descending order.  Redacted messages appear in the results as empty, since they are only redacted, not deleted. Deleted messages do not appear in the results. This action always returns the latest version of an edited message. Also, the x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func listChannelMessages(_ input: ListChannelMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelMessagesResponse {
+    public func listChannelMessages(_ input: ListChannelMessagesRequest, logger: Logger = .current) async throws -> ListChannelMessagesResponse {
         try await self.client.execute(
             operation: "ListChannelMessages", 
             path: "/channels/{ChannelArn}/messages", 
@@ -1322,7 +1322,7 @@ public struct ChimeSDKMessaging: AWSService {
         notBefore: Date? = nil,
         sortOrder: SortOrder? = nil,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelMessagesResponse {
         let input = ListChannelMessagesRequest(
             channelArn: channelArn, 
@@ -1340,7 +1340,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists all the moderators for a channel.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func listChannelModerators(_ input: ListChannelModeratorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelModeratorsResponse {
+    public func listChannelModerators(_ input: ListChannelModeratorsRequest, logger: Logger = .current) async throws -> ListChannelModeratorsResponse {
         try await self.client.execute(
             operation: "ListChannelModerators", 
             path: "/channels/{ChannelArn}/moderators", 
@@ -1364,7 +1364,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelModeratorsResponse {
         let input = ListChannelModeratorsRequest(
             channelArn: channelArn, 
@@ -1378,7 +1378,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists all Channels created under a single Chime App as a paginated list. You can specify filters to narrow results.  Functionality & restrictions    Use privacy = PUBLIC to retrieve all public channels in the account.   Only an AppInstanceAdmin can set privacy = PRIVATE to list the private channels in an account.    The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/channels", 
@@ -1404,7 +1404,7 @@ public struct ChimeSDKMessaging: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         privacy: ChannelPrivacy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             appInstanceArn: appInstanceArn, 
@@ -1419,7 +1419,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists all channels associated with a specified channel flow. You can associate a channel flow with multiple channels, but you can only associate a channel with one channel flow. This is a developer API.
     @Sendable
     @inlinable
-    public func listChannelsAssociatedWithChannelFlow(_ input: ListChannelsAssociatedWithChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsAssociatedWithChannelFlowResponse {
+    public func listChannelsAssociatedWithChannelFlow(_ input: ListChannelsAssociatedWithChannelFlowRequest, logger: Logger = .current) async throws -> ListChannelsAssociatedWithChannelFlowResponse {
         try await self.client.execute(
             operation: "ListChannelsAssociatedWithChannelFlow", 
             path: "/channels?scope=channel-flow-associations", 
@@ -1441,7 +1441,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelFlowArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsAssociatedWithChannelFlowResponse {
         let input = ListChannelsAssociatedWithChannelFlowRequest(
             channelFlowArn: channelFlowArn, 
@@ -1454,7 +1454,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// A list of the channels moderated by an AppInstanceUser.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func listChannelsModeratedByAppInstanceUser(_ input: ListChannelsModeratedByAppInstanceUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsModeratedByAppInstanceUserResponse {
+    public func listChannelsModeratedByAppInstanceUser(_ input: ListChannelsModeratedByAppInstanceUserRequest, logger: Logger = .current) async throws -> ListChannelsModeratedByAppInstanceUserResponse {
         try await self.client.execute(
             operation: "ListChannelsModeratedByAppInstanceUser", 
             path: "/channels?scope=app-instance-user-moderated-channels", 
@@ -1478,7 +1478,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsModeratedByAppInstanceUserResponse {
         let input = ListChannelsModeratedByAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -1492,7 +1492,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists all the SubChannels in an elastic channel when given a channel ID. Available only to the app instance admins and channel moderators of elastic channels.
     @Sendable
     @inlinable
-    public func listSubChannels(_ input: ListSubChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubChannelsResponse {
+    public func listSubChannels(_ input: ListSubChannelsRequest, logger: Logger = .current) async throws -> ListSubChannelsResponse {
         try await self.client.execute(
             operation: "ListSubChannels", 
             path: "/channels/{ChannelArn}/subchannels", 
@@ -1516,7 +1516,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubChannelsResponse {
         let input = ListSubChannelsRequest(
             channelArn: channelArn, 
@@ -1530,7 +1530,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Lists the tags applied to an Amazon Chime SDK messaging resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -1548,7 +1548,7 @@ public struct ChimeSDKMessaging: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1559,7 +1559,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Sets the number of days before the channel is automatically deleted.    A background process deletes expired channels within 6 hours of expiration.  Actual deletion times may vary.   Expired channels that have not yet been deleted appear as active, and you can update  their expiration settings. The system honors the new settings.   The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func putChannelExpirationSettings(_ input: PutChannelExpirationSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutChannelExpirationSettingsResponse {
+    public func putChannelExpirationSettings(_ input: PutChannelExpirationSettingsRequest, logger: Logger = .current) async throws -> PutChannelExpirationSettingsResponse {
         try await self.client.execute(
             operation: "PutChannelExpirationSettings", 
             path: "/channels/{ChannelArn}/expiration-settings", 
@@ -1581,7 +1581,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelArn: String,
         chimeBearer: String? = nil,
         expirationSettings: ExpirationSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutChannelExpirationSettingsResponse {
         let input = PutChannelExpirationSettingsRequest(
             channelArn: channelArn, 
@@ -1594,7 +1594,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Sets the membership preferences of an AppInstanceUser or AppInstanceBot  for the specified channel. The user or bot must be a member of the channel. Only the user or bot who owns the  membership can set preferences. Users or bots in the AppInstanceAdmin and channel moderator roles can't set  preferences for other users. Banned users or bots can't set membership preferences for the channel from  which they are banned.  The x-amz-chime-bearer request header is mandatory. Use the ARN of an  AppInstanceUser or AppInstanceBot that makes the API call as the value in the  header.
     @Sendable
     @inlinable
-    public func putChannelMembershipPreferences(_ input: PutChannelMembershipPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutChannelMembershipPreferencesResponse {
+    public func putChannelMembershipPreferences(_ input: PutChannelMembershipPreferencesRequest, logger: Logger = .current) async throws -> PutChannelMembershipPreferencesResponse {
         try await self.client.execute(
             operation: "PutChannelMembershipPreferences", 
             path: "/channels/{ChannelArn}/memberships/{MemberArn}/preferences", 
@@ -1618,7 +1618,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         memberArn: String,
         preferences: ChannelMembershipPreferences,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutChannelMembershipPreferencesResponse {
         let input = PutChannelMembershipPreferencesRequest(
             channelArn: channelArn, 
@@ -1632,7 +1632,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Sets the data streaming configuration for an AppInstance. For more information, see  Streaming messaging data in the Amazon Chime SDK Developer Guide.
     @Sendable
     @inlinable
-    public func putMessagingStreamingConfigurations(_ input: PutMessagingStreamingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMessagingStreamingConfigurationsResponse {
+    public func putMessagingStreamingConfigurations(_ input: PutMessagingStreamingConfigurationsRequest, logger: Logger = .current) async throws -> PutMessagingStreamingConfigurationsResponse {
         try await self.client.execute(
             operation: "PutMessagingStreamingConfigurations", 
             path: "/app-instances/{AppInstanceArn}/streaming-configurations", 
@@ -1652,7 +1652,7 @@ public struct ChimeSDKMessaging: AWSService {
     public func putMessagingStreamingConfigurations(
         appInstanceArn: String,
         streamingConfigurations: [StreamingConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMessagingStreamingConfigurationsResponse {
         let input = PutMessagingStreamingConfigurationsRequest(
             appInstanceArn: appInstanceArn, 
@@ -1664,7 +1664,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Redacts message content and metadata. The message exists in the back end, but the action returns null content, and the state shows as redacted.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func redactChannelMessage(_ input: RedactChannelMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RedactChannelMessageResponse {
+    public func redactChannelMessage(_ input: RedactChannelMessageRequest, logger: Logger = .current) async throws -> RedactChannelMessageResponse {
         try await self.client.execute(
             operation: "RedactChannelMessage", 
             path: "/channels/{ChannelArn}/messages/{MessageId}?operation=redact", 
@@ -1688,7 +1688,7 @@ public struct ChimeSDKMessaging: AWSService {
         chimeBearer: String,
         messageId: String,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RedactChannelMessageResponse {
         let input = RedactChannelMessageRequest(
             channelArn: channelArn, 
@@ -1702,7 +1702,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Allows the ChimeBearer to search channels by channel members. Users or bots can search  across the channels that they belong to. Users in the AppInstanceAdmin role can search across  all channels. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.  This operation isn't supported for AppInstanceUsers with a large number of memberships.
     @Sendable
     @inlinable
-    public func searchChannels(_ input: SearchChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchChannelsResponse {
+    public func searchChannels(_ input: SearchChannelsRequest, logger: Logger = .current) async throws -> SearchChannelsResponse {
         try await self.client.execute(
             operation: "SearchChannels", 
             path: "/channels?operation=search", 
@@ -1726,7 +1726,7 @@ public struct ChimeSDKMessaging: AWSService {
         fields: [SearchField],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchChannelsResponse {
         let input = SearchChannelsRequest(
             chimeBearer: chimeBearer, 
@@ -1740,7 +1740,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Sends a message to a particular channel that the member is a part of.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header. Also, STANDARD messages can be up to 4KB in size and contain metadata. Metadata is arbitrary,  and you can use it in a variety of ways, such as containing a link to an attachment.  CONTROL messages are limited to 30 bytes and do not contain metadata.
     @Sendable
     @inlinable
-    public func sendChannelMessage(_ input: SendChannelMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendChannelMessageResponse {
+    public func sendChannelMessage(_ input: SendChannelMessageRequest, logger: Logger = .current) async throws -> SendChannelMessageResponse {
         try await self.client.execute(
             operation: "SendChannelMessage", 
             path: "/channels/{ChannelArn}/messages", 
@@ -1780,7 +1780,7 @@ public struct ChimeSDKMessaging: AWSService {
         subChannelId: String? = nil,
         target: [Target]? = nil,
         type: ChannelMessageType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendChannelMessageResponse {
         let input = SendChannelMessageRequest(
             channelArn: channelArn, 
@@ -1802,7 +1802,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Applies the specified tags to the specified Amazon Chime SDK messaging resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags?operation=tag-resource", 
@@ -1822,7 +1822,7 @@ public struct ChimeSDKMessaging: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1834,7 +1834,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Removes the specified tags from the specified Amazon Chime SDK messaging resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags?operation=untag-resource", 
@@ -1854,7 +1854,7 @@ public struct ChimeSDKMessaging: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1866,7 +1866,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Update a channel's attributes.  Restriction: You can't change a channel's privacy.   The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/channels/{ChannelArn}", 
@@ -1892,7 +1892,7 @@ public struct ChimeSDKMessaging: AWSService {
         metadata: String? = nil,
         mode: ChannelMode? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             channelArn: channelArn, 
@@ -1907,7 +1907,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Updates channel flow attributes. This is a developer API.
     @Sendable
     @inlinable
-    public func updateChannelFlow(_ input: UpdateChannelFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelFlowResponse {
+    public func updateChannelFlow(_ input: UpdateChannelFlowRequest, logger: Logger = .current) async throws -> UpdateChannelFlowResponse {
         try await self.client.execute(
             operation: "UpdateChannelFlow", 
             path: "/channel-flows/{ChannelFlowArn}", 
@@ -1929,7 +1929,7 @@ public struct ChimeSDKMessaging: AWSService {
         channelFlowArn: String,
         name: String,
         processors: [Processor],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelFlowResponse {
         let input = UpdateChannelFlowRequest(
             channelFlowArn: channelFlowArn, 
@@ -1942,7 +1942,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// Updates the content of a message.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func updateChannelMessage(_ input: UpdateChannelMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelMessageResponse {
+    public func updateChannelMessage(_ input: UpdateChannelMessageRequest, logger: Logger = .current) async throws -> UpdateChannelMessageResponse {
         try await self.client.execute(
             operation: "UpdateChannelMessage", 
             path: "/channels/{ChannelArn}/messages/{MessageId}", 
@@ -1972,7 +1972,7 @@ public struct ChimeSDKMessaging: AWSService {
         messageId: String,
         metadata: String? = nil,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelMessageResponse {
         let input = UpdateChannelMessageRequest(
             channelArn: channelArn, 
@@ -1989,7 +1989,7 @@ public struct ChimeSDKMessaging: AWSService {
     /// The details of the time when a user last read messages in a channel.  The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
     @Sendable
     @inlinable
-    public func updateChannelReadMarker(_ input: UpdateChannelReadMarkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelReadMarkerResponse {
+    public func updateChannelReadMarker(_ input: UpdateChannelReadMarkerRequest, logger: Logger = .current) async throws -> UpdateChannelReadMarkerResponse {
         try await self.client.execute(
             operation: "UpdateChannelReadMarker", 
             path: "/channels/{ChannelArn}/readMarker", 
@@ -2009,7 +2009,7 @@ public struct ChimeSDKMessaging: AWSService {
     public func updateChannelReadMarker(
         channelArn: String,
         chimeBearer: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelReadMarkerResponse {
         let input = UpdateChannelReadMarkerRequest(
             channelArn: channelArn, 
@@ -2040,7 +2040,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelBansPaginator(
         _ input: ListChannelBansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelBansRequest, ListChannelBansResponse> {
         return .init(
             input: input,
@@ -2062,7 +2062,7 @@ extension ChimeSDKMessaging {
         channelArn: String,
         chimeBearer: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelBansRequest, ListChannelBansResponse> {
         let input = ListChannelBansRequest(
             channelArn: channelArn, 
@@ -2080,7 +2080,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelFlowsPaginator(
         _ input: ListChannelFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelFlowsRequest, ListChannelFlowsResponse> {
         return .init(
             input: input,
@@ -2100,7 +2100,7 @@ extension ChimeSDKMessaging {
     public func listChannelFlowsPaginator(
         appInstanceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelFlowsRequest, ListChannelFlowsResponse> {
         let input = ListChannelFlowsRequest(
             appInstanceArn: appInstanceArn, 
@@ -2117,7 +2117,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelMembershipsPaginator(
         _ input: ListChannelMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelMembershipsRequest, ListChannelMembershipsResponse> {
         return .init(
             input: input,
@@ -2143,7 +2143,7 @@ extension ChimeSDKMessaging {
         maxResults: Int? = nil,
         subChannelId: String? = nil,
         type: ChannelMembershipType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelMembershipsRequest, ListChannelMembershipsResponse> {
         let input = ListChannelMembershipsRequest(
             channelArn: channelArn, 
@@ -2163,7 +2163,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelMembershipsForAppInstanceUserPaginator(
         _ input: ListChannelMembershipsForAppInstanceUserRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelMembershipsForAppInstanceUserRequest, ListChannelMembershipsForAppInstanceUserResponse> {
         return .init(
             input: input,
@@ -2185,7 +2185,7 @@ extension ChimeSDKMessaging {
         appInstanceUserArn: String? = nil,
         chimeBearer: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelMembershipsForAppInstanceUserRequest, ListChannelMembershipsForAppInstanceUserResponse> {
         let input = ListChannelMembershipsForAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -2203,7 +2203,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelMessagesPaginator(
         _ input: ListChannelMessagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelMessagesRequest, ListChannelMessagesResponse> {
         return .init(
             input: input,
@@ -2233,7 +2233,7 @@ extension ChimeSDKMessaging {
         notBefore: Date? = nil,
         sortOrder: SortOrder? = nil,
         subChannelId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelMessagesRequest, ListChannelMessagesResponse> {
         let input = ListChannelMessagesRequest(
             channelArn: channelArn, 
@@ -2255,7 +2255,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelModeratorsPaginator(
         _ input: ListChannelModeratorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelModeratorsRequest, ListChannelModeratorsResponse> {
         return .init(
             input: input,
@@ -2277,7 +2277,7 @@ extension ChimeSDKMessaging {
         channelArn: String,
         chimeBearer: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelModeratorsRequest, ListChannelModeratorsResponse> {
         let input = ListChannelModeratorsRequest(
             channelArn: channelArn, 
@@ -2295,7 +2295,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -2319,7 +2319,7 @@ extension ChimeSDKMessaging {
         chimeBearer: String,
         maxResults: Int? = nil,
         privacy: ChannelPrivacy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             appInstanceArn: appInstanceArn, 
@@ -2338,7 +2338,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelsAssociatedWithChannelFlowPaginator(
         _ input: ListChannelsAssociatedWithChannelFlowRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsAssociatedWithChannelFlowRequest, ListChannelsAssociatedWithChannelFlowResponse> {
         return .init(
             input: input,
@@ -2358,7 +2358,7 @@ extension ChimeSDKMessaging {
     public func listChannelsAssociatedWithChannelFlowPaginator(
         channelFlowArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsAssociatedWithChannelFlowRequest, ListChannelsAssociatedWithChannelFlowResponse> {
         let input = ListChannelsAssociatedWithChannelFlowRequest(
             channelFlowArn: channelFlowArn, 
@@ -2375,7 +2375,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listChannelsModeratedByAppInstanceUserPaginator(
         _ input: ListChannelsModeratedByAppInstanceUserRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsModeratedByAppInstanceUserRequest, ListChannelsModeratedByAppInstanceUserResponse> {
         return .init(
             input: input,
@@ -2397,7 +2397,7 @@ extension ChimeSDKMessaging {
         appInstanceUserArn: String? = nil,
         chimeBearer: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsModeratedByAppInstanceUserRequest, ListChannelsModeratedByAppInstanceUserResponse> {
         let input = ListChannelsModeratedByAppInstanceUserRequest(
             appInstanceUserArn: appInstanceUserArn, 
@@ -2415,7 +2415,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func listSubChannelsPaginator(
         _ input: ListSubChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubChannelsRequest, ListSubChannelsResponse> {
         return .init(
             input: input,
@@ -2437,7 +2437,7 @@ extension ChimeSDKMessaging {
         channelArn: String,
         chimeBearer: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubChannelsRequest, ListSubChannelsResponse> {
         let input = ListSubChannelsRequest(
             channelArn: channelArn, 
@@ -2455,7 +2455,7 @@ extension ChimeSDKMessaging {
     @inlinable
     public func searchChannelsPaginator(
         _ input: SearchChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchChannelsRequest, SearchChannelsResponse> {
         return .init(
             input: input,
@@ -2477,7 +2477,7 @@ extension ChimeSDKMessaging {
         chimeBearer: String? = nil,
         fields: [SearchField],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchChannelsRequest, SearchChannelsResponse> {
         let input = SearchChannelsRequest(
             chimeBearer: chimeBearer, 

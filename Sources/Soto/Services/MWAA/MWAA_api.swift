@@ -118,7 +118,7 @@ public struct MWAA: AWSService {
     /// Creates a CLI token for the Airflow CLI. To learn more, see Creating an Apache Airflow CLI token.
     @Sendable
     @inlinable
-    public func createCliToken(_ input: CreateCliTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCliTokenResponse {
+    public func createCliToken(_ input: CreateCliTokenRequest, logger: Logger = .current) async throws -> CreateCliTokenResponse {
         try await self.client.execute(
             operation: "CreateCliToken", 
             path: "/clitoken/{Name}", 
@@ -137,7 +137,7 @@ public struct MWAA: AWSService {
     @inlinable
     public func createCliToken(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCliTokenResponse {
         let input = CreateCliTokenRequest(
             name: name
@@ -148,7 +148,7 @@ public struct MWAA: AWSService {
     /// Creates an Amazon Managed Workflows for Apache Airflow (Amazon MWAA) environment.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentOutput {
+    public func createEnvironment(_ input: CreateEnvironmentInput, logger: Logger = .current) async throws -> CreateEnvironmentOutput {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/environments/{Name}", 
@@ -215,7 +215,7 @@ public struct MWAA: AWSService {
         tags: [String: String]? = nil,
         webserverAccessMode: WebserverAccessMode? = nil,
         weeklyMaintenanceWindowStart: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentOutput {
         let input = CreateEnvironmentInput(
             airflowConfigurationOptions: airflowConfigurationOptions, 
@@ -250,7 +250,7 @@ public struct MWAA: AWSService {
     /// Creates a web login token for the Airflow Web UI. To learn more, see Creating an Apache Airflow web login token.
     @Sendable
     @inlinable
-    public func createWebLoginToken(_ input: CreateWebLoginTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebLoginTokenResponse {
+    public func createWebLoginToken(_ input: CreateWebLoginTokenRequest, logger: Logger = .current) async throws -> CreateWebLoginTokenResponse {
         try await self.client.execute(
             operation: "CreateWebLoginToken", 
             path: "/webtoken/{Name}", 
@@ -269,7 +269,7 @@ public struct MWAA: AWSService {
     @inlinable
     public func createWebLoginToken(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebLoginTokenResponse {
         let input = CreateWebLoginTokenRequest(
             name: name
@@ -280,7 +280,7 @@ public struct MWAA: AWSService {
     /// Deletes an Amazon Managed Workflows for Apache Airflow (Amazon MWAA) environment.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentOutput {
+    public func deleteEnvironment(_ input: DeleteEnvironmentInput, logger: Logger = .current) async throws -> DeleteEnvironmentOutput {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/environments/{Name}", 
@@ -299,7 +299,7 @@ public struct MWAA: AWSService {
     @inlinable
     public func deleteEnvironment(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentOutput {
         let input = DeleteEnvironmentInput(
             name: name
@@ -310,7 +310,7 @@ public struct MWAA: AWSService {
     /// Describes an Amazon Managed Workflows for Apache Airflow (MWAA) environment.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentOutput {
+    public func getEnvironment(_ input: GetEnvironmentInput, logger: Logger = .current) async throws -> GetEnvironmentOutput {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/environments/{Name}", 
@@ -329,7 +329,7 @@ public struct MWAA: AWSService {
     @inlinable
     public func getEnvironment(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentOutput {
         let input = GetEnvironmentInput(
             name: name
@@ -340,7 +340,7 @@ public struct MWAA: AWSService {
     /// Invokes the Apache Airflow REST API on the webserver with the specified inputs. To learn more, see Using the Apache Airflow REST API
     @Sendable
     @inlinable
-    public func invokeRestApi(_ input: InvokeRestApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeRestApiResponse {
+    public func invokeRestApi(_ input: InvokeRestApiRequest, logger: Logger = .current) async throws -> InvokeRestApiResponse {
         try await self.client.execute(
             operation: "InvokeRestApi", 
             path: "/restapi/{Name}", 
@@ -367,7 +367,7 @@ public struct MWAA: AWSService {
         name: String,
         path: String,
         queryParameters: AWSDocument? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeRestApiResponse {
         let input = InvokeRestApiRequest(
             body: body, 
@@ -382,7 +382,7 @@ public struct MWAA: AWSService {
     /// Lists the Amazon Managed Workflows for Apache Airflow (MWAA) environments.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsOutput {
+    public func listEnvironments(_ input: ListEnvironmentsInput, logger: Logger = .current) async throws -> ListEnvironmentsOutput {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/environments", 
@@ -403,7 +403,7 @@ public struct MWAA: AWSService {
     public func listEnvironments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsOutput {
         let input = ListEnvironmentsInput(
             maxResults: maxResults, 
@@ -415,7 +415,7 @@ public struct MWAA: AWSService {
     /// Lists the key-value tag pairs associated to the Amazon Managed Workflows for Apache Airflow (MWAA) environment. For example, "Environment": "Staging".
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -434,7 +434,7 @@ public struct MWAA: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -446,7 +446,7 @@ public struct MWAA: AWSService {
     @available(*, deprecated, message: "This API is for internal use and not meant for public use, and is no longer available.")
     @Sendable
     @inlinable
-    public func publishMetrics(_ input: PublishMetricsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishMetricsOutput {
+    public func publishMetrics(_ input: PublishMetricsInput, logger: Logger = .current) async throws -> PublishMetricsOutput {
         try await self.client.execute(
             operation: "PublishMetrics", 
             path: "/metrics/environments/{EnvironmentName}", 
@@ -468,7 +468,7 @@ public struct MWAA: AWSService {
     public func publishMetrics(
         environmentName: String,
         metricData: [MetricDatum],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishMetricsOutput {
         let input = PublishMetricsInput(
             environmentName: environmentName, 
@@ -480,7 +480,7 @@ public struct MWAA: AWSService {
     /// Associates key-value tag pairs to your Amazon Managed Workflows for Apache Airflow (MWAA) environment.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -501,7 +501,7 @@ public struct MWAA: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -513,7 +513,7 @@ public struct MWAA: AWSService {
     /// Removes key-value tag pairs associated to your Amazon Managed Workflows for Apache Airflow (MWAA) environment. For example, "Environment": "Staging".
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -534,7 +534,7 @@ public struct MWAA: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -546,7 +546,7 @@ public struct MWAA: AWSService {
     /// Updates an Amazon Managed Workflows for Apache Airflow (MWAA) environment.
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentOutput {
+    public func updateEnvironment(_ input: UpdateEnvironmentInput, logger: Logger = .current) async throws -> UpdateEnvironmentOutput {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/environments/{Name}", 
@@ -609,7 +609,7 @@ public struct MWAA: AWSService {
         webserverAccessMode: WebserverAccessMode? = nil,
         weeklyMaintenanceWindowStart: String? = nil,
         workerReplacementStrategy: WorkerReplacementStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentOutput {
         let input = UpdateEnvironmentInput(
             airflowConfigurationOptions: airflowConfigurationOptions, 
@@ -661,7 +661,7 @@ extension MWAA {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsInput, ListEnvironmentsOutput> {
         return .init(
             input: input,
@@ -679,7 +679,7 @@ extension MWAA {
     @inlinable
     public func listEnvironmentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsInput, ListEnvironmentsOutput> {
         let input = ListEnvironmentsInput(
             maxResults: maxResults

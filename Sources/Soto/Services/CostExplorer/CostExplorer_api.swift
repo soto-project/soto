@@ -134,7 +134,7 @@ public struct CostExplorer: AWSService {
     /// Creates a new cost anomaly detection monitor with the requested type and monitor specification.
     @Sendable
     @inlinable
-    public func createAnomalyMonitor(_ input: CreateAnomalyMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnomalyMonitorResponse {
+    public func createAnomalyMonitor(_ input: CreateAnomalyMonitorRequest, logger: Logger = .current) async throws -> CreateAnomalyMonitorResponse {
         try await self.client.execute(
             operation: "CreateAnomalyMonitor", 
             path: "/", 
@@ -154,7 +154,7 @@ public struct CostExplorer: AWSService {
     public func createAnomalyMonitor(
         anomalyMonitor: AnomalyMonitor,
         resourceTags: [ResourceTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnomalyMonitorResponse {
         let input = CreateAnomalyMonitorRequest(
             anomalyMonitor: anomalyMonitor, 
@@ -166,7 +166,7 @@ public struct CostExplorer: AWSService {
     /// Adds an alert subscription to a cost anomaly detection monitor. You can use each subscription to define subscribers with email or SNS notifications. Email subscribers can set an absolute or percentage threshold and a time frequency for receiving notifications.
     @Sendable
     @inlinable
-    public func createAnomalySubscription(_ input: CreateAnomalySubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnomalySubscriptionResponse {
+    public func createAnomalySubscription(_ input: CreateAnomalySubscriptionRequest, logger: Logger = .current) async throws -> CreateAnomalySubscriptionResponse {
         try await self.client.execute(
             operation: "CreateAnomalySubscription", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct CostExplorer: AWSService {
     public func createAnomalySubscription(
         anomalySubscription: AnomalySubscription,
         resourceTags: [ResourceTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnomalySubscriptionResponse {
         let input = CreateAnomalySubscriptionRequest(
             anomalySubscription: anomalySubscription, 
@@ -198,7 +198,7 @@ public struct CostExplorer: AWSService {
     /// Creates a new cost category with the requested name and rules.
     @Sendable
     @inlinable
-    public func createCostCategoryDefinition(_ input: CreateCostCategoryDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCostCategoryDefinitionResponse {
+    public func createCostCategoryDefinition(_ input: CreateCostCategoryDefinitionRequest, logger: Logger = .current) async throws -> CreateCostCategoryDefinitionResponse {
         try await self.client.execute(
             operation: "CreateCostCategoryDefinition", 
             path: "/", 
@@ -228,7 +228,7 @@ public struct CostExplorer: AWSService {
         rules: [CostCategoryRule],
         ruleVersion: CostCategoryRuleVersion,
         splitChargeRules: [CostCategorySplitChargeRule]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCostCategoryDefinitionResponse {
         let input = CreateCostCategoryDefinitionRequest(
             defaultValue: defaultValue, 
@@ -245,7 +245,7 @@ public struct CostExplorer: AWSService {
     /// Deletes a cost anomaly monitor.
     @Sendable
     @inlinable
-    public func deleteAnomalyMonitor(_ input: DeleteAnomalyMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnomalyMonitorResponse {
+    public func deleteAnomalyMonitor(_ input: DeleteAnomalyMonitorRequest, logger: Logger = .current) async throws -> DeleteAnomalyMonitorResponse {
         try await self.client.execute(
             operation: "DeleteAnomalyMonitor", 
             path: "/", 
@@ -263,7 +263,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func deleteAnomalyMonitor(
         monitorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnomalyMonitorResponse {
         let input = DeleteAnomalyMonitorRequest(
             monitorArn: monitorArn
@@ -274,7 +274,7 @@ public struct CostExplorer: AWSService {
     /// Deletes a cost anomaly subscription.
     @Sendable
     @inlinable
-    public func deleteAnomalySubscription(_ input: DeleteAnomalySubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnomalySubscriptionResponse {
+    public func deleteAnomalySubscription(_ input: DeleteAnomalySubscriptionRequest, logger: Logger = .current) async throws -> DeleteAnomalySubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteAnomalySubscription", 
             path: "/", 
@@ -292,7 +292,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func deleteAnomalySubscription(
         subscriptionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnomalySubscriptionResponse {
         let input = DeleteAnomalySubscriptionRequest(
             subscriptionArn: subscriptionArn
@@ -303,7 +303,7 @@ public struct CostExplorer: AWSService {
     /// Deletes a cost category. Expenses from this month going forward will no longer be categorized with this cost category.
     @Sendable
     @inlinable
-    public func deleteCostCategoryDefinition(_ input: DeleteCostCategoryDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCostCategoryDefinitionResponse {
+    public func deleteCostCategoryDefinition(_ input: DeleteCostCategoryDefinitionRequest, logger: Logger = .current) async throws -> DeleteCostCategoryDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteCostCategoryDefinition", 
             path: "/", 
@@ -321,7 +321,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func deleteCostCategoryDefinition(
         costCategoryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCostCategoryDefinitionResponse {
         let input = DeleteCostCategoryDefinitionRequest(
             costCategoryArn: costCategoryArn
@@ -332,7 +332,7 @@ public struct CostExplorer: AWSService {
     /// Returns the name, Amazon Resource Name (ARN), rules, definition, and effective dates of a cost category that's defined in the account. You have the option to use EffectiveOn to return a cost category that's active on a specific date. If there's no EffectiveOn specified, you see a Cost Category that's effective on the current date. If cost category is still effective, EffectiveEnd is omitted in the response.
     @Sendable
     @inlinable
-    public func describeCostCategoryDefinition(_ input: DescribeCostCategoryDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCostCategoryDefinitionResponse {
+    public func describeCostCategoryDefinition(_ input: DescribeCostCategoryDefinitionRequest, logger: Logger = .current) async throws -> DescribeCostCategoryDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeCostCategoryDefinition", 
             path: "/", 
@@ -352,7 +352,7 @@ public struct CostExplorer: AWSService {
     public func describeCostCategoryDefinition(
         costCategoryArn: String,
         effectiveOn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCostCategoryDefinitionResponse {
         let input = DescribeCostCategoryDefinitionRequest(
             costCategoryArn: costCategoryArn, 
@@ -364,7 +364,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves all of the cost anomalies detected on your account during the time period that's specified by the DateInterval object. Anomalies are available for up to 90 days.
     @Sendable
     @inlinable
-    public func getAnomalies(_ input: GetAnomaliesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnomaliesResponse {
+    public func getAnomalies(_ input: GetAnomaliesRequest, logger: Logger = .current) async throws -> GetAnomaliesResponse {
         try await self.client.execute(
             operation: "GetAnomalies", 
             path: "/", 
@@ -392,7 +392,7 @@ public struct CostExplorer: AWSService {
         monitorArn: String? = nil,
         nextPageToken: String? = nil,
         totalImpact: TotalImpactFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnomaliesResponse {
         let input = GetAnomaliesRequest(
             dateInterval: dateInterval, 
@@ -408,7 +408,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the cost anomaly monitor definitions for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs).
     @Sendable
     @inlinable
-    public func getAnomalyMonitors(_ input: GetAnomalyMonitorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnomalyMonitorsResponse {
+    public func getAnomalyMonitors(_ input: GetAnomalyMonitorsRequest, logger: Logger = .current) async throws -> GetAnomalyMonitorsResponse {
         try await self.client.execute(
             operation: "GetAnomalyMonitors", 
             path: "/", 
@@ -430,7 +430,7 @@ public struct CostExplorer: AWSService {
         maxResults: Int? = nil,
         monitorArnList: [String]? = nil,
         nextPageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnomalyMonitorsResponse {
         let input = GetAnomalyMonitorsRequest(
             maxResults: maxResults, 
@@ -443,7 +443,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the cost anomaly subscription objects for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs).
     @Sendable
     @inlinable
-    public func getAnomalySubscriptions(_ input: GetAnomalySubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnomalySubscriptionsResponse {
+    public func getAnomalySubscriptions(_ input: GetAnomalySubscriptionsRequest, logger: Logger = .current) async throws -> GetAnomalySubscriptionsResponse {
         try await self.client.execute(
             operation: "GetAnomalySubscriptions", 
             path: "/", 
@@ -467,7 +467,7 @@ public struct CostExplorer: AWSService {
         monitorArn: String? = nil,
         nextPageToken: String? = nil,
         subscriptionArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnomalySubscriptionsResponse {
         let input = GetAnomalySubscriptionsRequest(
             maxResults: maxResults, 
@@ -481,7 +481,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves estimated usage records for hourly granularity or resource-level data at daily granularity.
     @Sendable
     @inlinable
-    public func getApproximateUsageRecords(_ input: GetApproximateUsageRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApproximateUsageRecordsResponse {
+    public func getApproximateUsageRecords(_ input: GetApproximateUsageRecordsRequest, logger: Logger = .current) async throws -> GetApproximateUsageRecordsResponse {
         try await self.client.execute(
             operation: "GetApproximateUsageRecords", 
             path: "/", 
@@ -503,7 +503,7 @@ public struct CostExplorer: AWSService {
         approximationDimension: ApproximationDimension,
         granularity: Granularity,
         services: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApproximateUsageRecordsResponse {
         let input = GetApproximateUsageRecordsRequest(
             approximationDimension: approximationDimension, 
@@ -516,7 +516,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves a commitment purchase analysis result based on the AnalysisId.
     @Sendable
     @inlinable
-    public func getCommitmentPurchaseAnalysis(_ input: GetCommitmentPurchaseAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCommitmentPurchaseAnalysisResponse {
+    public func getCommitmentPurchaseAnalysis(_ input: GetCommitmentPurchaseAnalysisRequest, logger: Logger = .current) async throws -> GetCommitmentPurchaseAnalysisResponse {
         try await self.client.execute(
             operation: "GetCommitmentPurchaseAnalysis", 
             path: "/", 
@@ -534,7 +534,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func getCommitmentPurchaseAnalysis(
         analysisId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCommitmentPurchaseAnalysisResponse {
         let input = GetCommitmentPurchaseAnalysisRequest(
             analysisId: analysisId
@@ -545,7 +545,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves cost and usage metrics for your account. You can specify which cost and usage-related metric that you want the request to return. For example, you can specify BlendedCosts or UsageQuantity. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. For information about filter limitations, see Quotas and restrictions in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func getCostAndUsage(_ input: GetCostAndUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostAndUsageResponse {
+    public func getCostAndUsage(_ input: GetCostAndUsageRequest, logger: Logger = .current) async throws -> GetCostAndUsageResponse {
         try await self.client.execute(
             operation: "GetCostAndUsage", 
             path: "/", 
@@ -575,7 +575,7 @@ public struct CostExplorer: AWSService {
         metrics: [String],
         nextPageToken: String? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostAndUsageResponse {
         let input = GetCostAndUsageRequest(
             billingViewArn: billingViewArn, 
@@ -592,7 +592,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves cost and usage comparisons for your account between two periods within the last 13 months. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months.
     @Sendable
     @inlinable
-    public func getCostAndUsageComparisons(_ input: GetCostAndUsageComparisonsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostAndUsageComparisonsResponse {
+    public func getCostAndUsageComparisons(_ input: GetCostAndUsageComparisonsRequest, logger: Logger = .current) async throws -> GetCostAndUsageComparisonsResponse {
         try await self.client.execute(
             operation: "GetCostAndUsageComparisons", 
             path: "/", 
@@ -624,7 +624,7 @@ public struct CostExplorer: AWSService {
         maxResults: Int? = nil,
         metricForComparison: String,
         nextPageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostAndUsageComparisonsResponse {
         let input = GetCostAndUsageComparisonsRequest(
             baselineTimePeriod: baselineTimePeriod, 
@@ -642,7 +642,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves cost and usage metrics with resources for your account. You can specify which cost and usage-related metric, such as BlendedCosts or UsageQuantity, that you want the request to return. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. Hourly granularity is only available for EC2-Instances (Elastic Compute Cloud) resource-level data. All other resource-level data is available at daily granularity.  This is an opt-in only feature. You can enable this feature from the Cost Explorer Settings page. For information about how to access the Settings page, see Controlling Access for Cost Explorer in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func getCostAndUsageWithResources(_ input: GetCostAndUsageWithResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostAndUsageWithResourcesResponse {
+    public func getCostAndUsageWithResources(_ input: GetCostAndUsageWithResourcesRequest, logger: Logger = .current) async throws -> GetCostAndUsageWithResourcesResponse {
         try await self.client.execute(
             operation: "GetCostAndUsageWithResources", 
             path: "/", 
@@ -672,7 +672,7 @@ public struct CostExplorer: AWSService {
         metrics: [String]? = nil,
         nextPageToken: String? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostAndUsageWithResourcesResponse {
         let input = GetCostAndUsageWithResourcesRequest(
             billingViewArn: billingViewArn, 
@@ -689,7 +689,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves an array of cost category names and values incurred cost.  If some cost category names and values are not associated with any cost, they will not be returned by this API.
     @Sendable
     @inlinable
-    public func getCostCategories(_ input: GetCostCategoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostCategoriesResponse {
+    public func getCostCategories(_ input: GetCostCategoriesRequest, logger: Logger = .current) async throws -> GetCostCategoriesResponse {
         try await self.client.execute(
             operation: "GetCostCategories", 
             path: "/", 
@@ -721,7 +721,7 @@ public struct CostExplorer: AWSService {
         searchString: String? = nil,
         sortBy: [SortDefinition]? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostCategoriesResponse {
         let input = GetCostCategoriesRequest(
             billingViewArn: billingViewArn, 
@@ -739,7 +739,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves key factors driving cost changes between two time periods within the last 13 months, such as usage changes, discount changes, and commitment-based savings. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months.
     @Sendable
     @inlinable
-    public func getCostComparisonDrivers(_ input: GetCostComparisonDriversRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostComparisonDriversResponse {
+    public func getCostComparisonDrivers(_ input: GetCostComparisonDriversRequest, logger: Logger = .current) async throws -> GetCostComparisonDriversResponse {
         try await self.client.execute(
             operation: "GetCostComparisonDrivers", 
             path: "/", 
@@ -771,7 +771,7 @@ public struct CostExplorer: AWSService {
         maxResults: Int? = nil,
         metricForComparison: String,
         nextPageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostComparisonDriversResponse {
         let input = GetCostComparisonDriversRequest(
             baselineTimePeriod: baselineTimePeriod, 
@@ -789,7 +789,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves a forecast for how much Amazon Web Services predicts that you will spend over the forecast time period that you select, based on your past costs.
     @Sendable
     @inlinable
-    public func getCostForecast(_ input: GetCostForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostForecastResponse {
+    public func getCostForecast(_ input: GetCostForecastRequest, logger: Logger = .current) async throws -> GetCostForecastResponse {
         try await self.client.execute(
             operation: "GetCostForecast", 
             path: "/", 
@@ -817,7 +817,7 @@ public struct CostExplorer: AWSService {
         metric: Metric,
         predictionIntervalLevel: Int? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostForecastResponse {
         let input = GetCostForecastRequest(
             billingViewArn: billingViewArn, 
@@ -833,7 +833,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves all available filter values for a specified filter over a period of time. You can search the dimension values for an arbitrary string.
     @Sendable
     @inlinable
-    public func getDimensionValues(_ input: GetDimensionValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDimensionValuesResponse {
+    public func getDimensionValues(_ input: GetDimensionValuesRequest, logger: Logger = .current) async throws -> GetDimensionValuesResponse {
         try await self.client.execute(
             operation: "GetDimensionValues", 
             path: "/", 
@@ -867,7 +867,7 @@ public struct CostExplorer: AWSService {
         searchString: String? = nil,
         sortBy: [SortDefinition]? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDimensionValuesResponse {
         let input = GetDimensionValuesRequest(
             billingViewArn: billingViewArn, 
@@ -886,7 +886,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the reservation coverage for your account, which you can use to see how much of your Amazon Elastic Compute Cloud, Amazon ElastiCache, Amazon Relational Database Service, or Amazon Redshift usage is covered by a reservation. An organization's management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data about reservation usage by the following dimensions:   AZ   CACHE_ENGINE   DATABASE_ENGINE   DEPLOYMENT_OPTION   INSTANCE_TYPE   LINKED_ACCOUNT   OPERATING_SYSTEM   PLATFORM   REGION   SERVICE   TAG   TENANCY   To determine valid values for a dimension, use the GetDimensionValues operation.
     @Sendable
     @inlinable
-    public func getReservationCoverage(_ input: GetReservationCoverageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservationCoverageResponse {
+    public func getReservationCoverage(_ input: GetReservationCoverageRequest, logger: Logger = .current) async throws -> GetReservationCoverageResponse {
         try await self.client.execute(
             operation: "GetReservationCoverage", 
             path: "/", 
@@ -918,7 +918,7 @@ public struct CostExplorer: AWSService {
         nextPageToken: String? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservationCoverageResponse {
         let input = GetReservationCoverageRequest(
             filter: filter, 
@@ -936,7 +936,7 @@ public struct CostExplorer: AWSService {
     /// Gets recommendations for reservation purchases. These recommendations might help you to reduce your costs. Reservations provide a discounted hourly rate (up to 75%) compared to On-Demand pricing. Amazon Web Services generates your recommendations by identifying your On-Demand usage during a specific time period and collecting your usage into categories that are eligible for a reservation. After Amazon Web Services has these categories, it simulates every combination of reservations in each category of usage to identify the best number of each type of Reserved Instance (RI) to purchase to maximize your estimated savings.  For example, Amazon Web Services automatically aggregates your Amazon EC2 Linux, shared tenancy, and c4 family usage in the US West (Oregon) Region and recommends that you buy size-flexible regional reservations to apply to the c4 family usage. Amazon Web Services recommends the smallest size instance in an instance family. This makes it easier to purchase a size-flexible Reserved Instance (RI). Amazon Web Services also shows the equal number of normalized units. This way, you can purchase any instance size that you want. For this example, your RI recommendation is for c4.large because that is the smallest size instance in the c4 instance family.
     @Sendable
     @inlinable
-    public func getReservationPurchaseRecommendation(_ input: GetReservationPurchaseRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservationPurchaseRecommendationResponse {
+    public func getReservationPurchaseRecommendation(_ input: GetReservationPurchaseRecommendationRequest, logger: Logger = .current) async throws -> GetReservationPurchaseRecommendationResponse {
         try await self.client.execute(
             operation: "GetReservationPurchaseRecommendation", 
             path: "/", 
@@ -972,7 +972,7 @@ public struct CostExplorer: AWSService {
         service: String,
         serviceSpecification: ServiceSpecification? = nil,
         termInYears: TermInYears? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservationPurchaseRecommendationResponse {
         let input = GetReservationPurchaseRecommendationRequest(
             accountId: accountId, 
@@ -992,7 +992,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the reservation utilization for your account. Management account in an organization have access to member accounts. You can filter data by dimensions in a time period. You can use GetDimensionValues to determine the possible dimension values. Currently, you can group only by SUBSCRIPTION_ID.
     @Sendable
     @inlinable
-    public func getReservationUtilization(_ input: GetReservationUtilizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReservationUtilizationResponse {
+    public func getReservationUtilization(_ input: GetReservationUtilizationRequest, logger: Logger = .current) async throws -> GetReservationUtilizationResponse {
         try await self.client.execute(
             operation: "GetReservationUtilization", 
             path: "/", 
@@ -1022,7 +1022,7 @@ public struct CostExplorer: AWSService {
         nextPageToken: String? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReservationUtilizationResponse {
         let input = GetReservationUtilizationRequest(
             filter: filter, 
@@ -1039,7 +1039,7 @@ public struct CostExplorer: AWSService {
     /// Creates recommendations that help you save cost by identifying idle and underutilized Amazon EC2 instances. Recommendations are generated to either downsize or terminate instances, along with providing savings detail and metrics. For more information about calculation and function, see Optimizing Your Cost with Rightsizing Recommendations in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func getRightsizingRecommendation(_ input: GetRightsizingRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRightsizingRecommendationResponse {
+    public func getRightsizingRecommendation(_ input: GetRightsizingRecommendationRequest, logger: Logger = .current) async throws -> GetRightsizingRecommendationResponse {
         try await self.client.execute(
             operation: "GetRightsizingRecommendation", 
             path: "/", 
@@ -1065,7 +1065,7 @@ public struct CostExplorer: AWSService {
         nextPageToken: String? = nil,
         pageSize: Int? = nil,
         service: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRightsizingRecommendationResponse {
         let input = GetRightsizingRecommendationRequest(
             configuration: configuration, 
@@ -1080,7 +1080,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the details for a Savings Plan recommendation. These details include the hourly data-points that construct the cost, coverage, and utilization charts.
     @Sendable
     @inlinable
-    public func getSavingsPlanPurchaseRecommendationDetails(_ input: GetSavingsPlanPurchaseRecommendationDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSavingsPlanPurchaseRecommendationDetailsResponse {
+    public func getSavingsPlanPurchaseRecommendationDetails(_ input: GetSavingsPlanPurchaseRecommendationDetailsRequest, logger: Logger = .current) async throws -> GetSavingsPlanPurchaseRecommendationDetailsResponse {
         try await self.client.execute(
             operation: "GetSavingsPlanPurchaseRecommendationDetails", 
             path: "/", 
@@ -1098,7 +1098,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func getSavingsPlanPurchaseRecommendationDetails(
         recommendationDetailId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSavingsPlanPurchaseRecommendationDetailsResponse {
         let input = GetSavingsPlanPurchaseRecommendationDetailsRequest(
             recommendationDetailId: recommendationDetailId
@@ -1109,7 +1109,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data for Savings Plans usage with the following dimensions:    LINKED_ACCOUNT     REGION     SERVICE     INSTANCE_FAMILY    To determine valid values for a dimension, use the GetDimensionValues operation.
     @Sendable
     @inlinable
-    public func getSavingsPlansCoverage(_ input: GetSavingsPlansCoverageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSavingsPlansCoverageResponse {
+    public func getSavingsPlansCoverage(_ input: GetSavingsPlansCoverageRequest, logger: Logger = .current) async throws -> GetSavingsPlansCoverageResponse {
         try await self.client.execute(
             operation: "GetSavingsPlansCoverage", 
             path: "/", 
@@ -1141,7 +1141,7 @@ public struct CostExplorer: AWSService {
         nextToken: String? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSavingsPlansCoverageResponse {
         let input = GetSavingsPlansCoverageRequest(
             filter: filter, 
@@ -1159,7 +1159,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the Savings Plans recommendations for your account. First use StartSavingsPlansPurchaseRecommendationGeneration to generate a new set of recommendations, and then use GetSavingsPlansPurchaseRecommendation to retrieve them.
     @Sendable
     @inlinable
-    public func getSavingsPlansPurchaseRecommendation(_ input: GetSavingsPlansPurchaseRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSavingsPlansPurchaseRecommendationResponse {
+    public func getSavingsPlansPurchaseRecommendation(_ input: GetSavingsPlansPurchaseRecommendationRequest, logger: Logger = .current) async throws -> GetSavingsPlansPurchaseRecommendationResponse {
         try await self.client.execute(
             operation: "GetSavingsPlansPurchaseRecommendation", 
             path: "/", 
@@ -1191,7 +1191,7 @@ public struct CostExplorer: AWSService {
         paymentOption: PaymentOption,
         savingsPlansType: SupportedSavingsPlansType,
         termInYears: TermInYears,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSavingsPlansPurchaseRecommendationResponse {
         let input = GetSavingsPlansPurchaseRecommendationRequest(
             accountScope: accountScope, 
@@ -1209,7 +1209,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves the Savings Plans utilization for your account across date ranges with daily or monthly granularity. Management account in an organization have access to member accounts. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values.  You can't group by any dimension values for GetSavingsPlansUtilization.
     @Sendable
     @inlinable
-    public func getSavingsPlansUtilization(_ input: GetSavingsPlansUtilizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSavingsPlansUtilizationResponse {
+    public func getSavingsPlansUtilization(_ input: GetSavingsPlansUtilizationRequest, logger: Logger = .current) async throws -> GetSavingsPlansUtilizationResponse {
         try await self.client.execute(
             operation: "GetSavingsPlansUtilization", 
             path: "/", 
@@ -1233,7 +1233,7 @@ public struct CostExplorer: AWSService {
         granularity: Granularity? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSavingsPlansUtilizationResponse {
         let input = GetSavingsPlansUtilizationRequest(
             filter: filter, 
@@ -1247,7 +1247,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves attribute data along with aggregate utilization and savings data for a given time period. This doesn't support granular or grouped data (daily/monthly) in response. You can't retrieve data by dates in a single response similar to GetSavingsPlanUtilization, but you have the option to make multiple calls to GetSavingsPlanUtilizationDetails by providing individual dates. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values.   GetSavingsPlanUtilizationDetails internally groups data by SavingsPlansArn.
     @Sendable
     @inlinable
-    public func getSavingsPlansUtilizationDetails(_ input: GetSavingsPlansUtilizationDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSavingsPlansUtilizationDetailsResponse {
+    public func getSavingsPlansUtilizationDetails(_ input: GetSavingsPlansUtilizationDetailsRequest, logger: Logger = .current) async throws -> GetSavingsPlansUtilizationDetailsResponse {
         try await self.client.execute(
             operation: "GetSavingsPlansUtilizationDetails", 
             path: "/", 
@@ -1275,7 +1275,7 @@ public struct CostExplorer: AWSService {
         nextToken: String? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSavingsPlansUtilizationDetailsResponse {
         let input = GetSavingsPlansUtilizationDetailsRequest(
             dataType: dataType, 
@@ -1291,7 +1291,7 @@ public struct CostExplorer: AWSService {
     /// Queries for available tag keys and tag values for a specified period. You can search the tag values for an arbitrary string.
     @Sendable
     @inlinable
-    public func getTags(_ input: GetTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTagsResponse {
+    public func getTags(_ input: GetTagsRequest, logger: Logger = .current) async throws -> GetTagsResponse {
         try await self.client.execute(
             operation: "GetTags", 
             path: "/", 
@@ -1323,7 +1323,7 @@ public struct CostExplorer: AWSService {
         sortBy: [SortDefinition]? = nil,
         tagKey: String? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTagsResponse {
         let input = GetTagsRequest(
             billingViewArn: billingViewArn, 
@@ -1341,7 +1341,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves a forecast for how much Amazon Web Services predicts that you will use over the forecast time period that you select, based on your past usage.
     @Sendable
     @inlinable
-    public func getUsageForecast(_ input: GetUsageForecastRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageForecastResponse {
+    public func getUsageForecast(_ input: GetUsageForecastRequest, logger: Logger = .current) async throws -> GetUsageForecastResponse {
         try await self.client.execute(
             operation: "GetUsageForecast", 
             path: "/", 
@@ -1369,7 +1369,7 @@ public struct CostExplorer: AWSService {
         metric: Metric,
         predictionIntervalLevel: Int? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsageForecastResponse {
         let input = GetUsageForecastRequest(
             billingViewArn: billingViewArn, 
@@ -1385,7 +1385,7 @@ public struct CostExplorer: AWSService {
     /// Lists the commitment purchase analyses for your account.
     @Sendable
     @inlinable
-    public func listCommitmentPurchaseAnalyses(_ input: ListCommitmentPurchaseAnalysesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommitmentPurchaseAnalysesResponse {
+    public func listCommitmentPurchaseAnalyses(_ input: ListCommitmentPurchaseAnalysesRequest, logger: Logger = .current) async throws -> ListCommitmentPurchaseAnalysesResponse {
         try await self.client.execute(
             operation: "ListCommitmentPurchaseAnalyses", 
             path: "/", 
@@ -1409,7 +1409,7 @@ public struct CostExplorer: AWSService {
         analysisStatus: AnalysisStatus? = nil,
         nextPageToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommitmentPurchaseAnalysesResponse {
         let input = ListCommitmentPurchaseAnalysesRequest(
             analysisIds: analysisIds, 
@@ -1423,7 +1423,7 @@ public struct CostExplorer: AWSService {
     ///  Retrieves a list of your historical cost allocation tag backfill requests.
     @Sendable
     @inlinable
-    public func listCostAllocationTagBackfillHistory(_ input: ListCostAllocationTagBackfillHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCostAllocationTagBackfillHistoryResponse {
+    public func listCostAllocationTagBackfillHistory(_ input: ListCostAllocationTagBackfillHistoryRequest, logger: Logger = .current) async throws -> ListCostAllocationTagBackfillHistoryResponse {
         try await self.client.execute(
             operation: "ListCostAllocationTagBackfillHistory", 
             path: "/", 
@@ -1443,7 +1443,7 @@ public struct CostExplorer: AWSService {
     public func listCostAllocationTagBackfillHistory(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCostAllocationTagBackfillHistoryResponse {
         let input = ListCostAllocationTagBackfillHistoryRequest(
             maxResults: maxResults, 
@@ -1455,7 +1455,7 @@ public struct CostExplorer: AWSService {
     /// Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By default, all cost allocation tags are returned.
     @Sendable
     @inlinable
-    public func listCostAllocationTags(_ input: ListCostAllocationTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCostAllocationTagsResponse {
+    public func listCostAllocationTags(_ input: ListCostAllocationTagsRequest, logger: Logger = .current) async throws -> ListCostAllocationTagsResponse {
         try await self.client.execute(
             operation: "ListCostAllocationTags", 
             path: "/", 
@@ -1481,7 +1481,7 @@ public struct CostExplorer: AWSService {
         status: CostAllocationTagStatus? = nil,
         tagKeys: [String]? = nil,
         type: CostAllocationTagType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCostAllocationTagsResponse {
         let input = ListCostAllocationTagsRequest(
             maxResults: maxResults, 
@@ -1496,7 +1496,7 @@ public struct CostExplorer: AWSService {
     /// Returns the name, Amazon Resource Name (ARN), NumberOfRules and effective dates of all cost categories defined in the account. You have the option to use EffectiveOn and SupportedResourceTypes to return a list of cost categories that were active on a specific date. If there is no EffectiveOn specified, you’ll see cost categories that are effective on the current date. If cost category is still effective, EffectiveEnd is omitted in the response. ListCostCategoryDefinitions supports pagination. The request can have a MaxResults range up to 100.
     @Sendable
     @inlinable
-    public func listCostCategoryDefinitions(_ input: ListCostCategoryDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCostCategoryDefinitionsResponse {
+    public func listCostCategoryDefinitions(_ input: ListCostCategoryDefinitionsRequest, logger: Logger = .current) async throws -> ListCostCategoryDefinitionsResponse {
         try await self.client.execute(
             operation: "ListCostCategoryDefinitions", 
             path: "/", 
@@ -1520,7 +1520,7 @@ public struct CostExplorer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         supportedResourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCostCategoryDefinitionsResponse {
         let input = ListCostCategoryDefinitionsRequest(
             effectiveOn: effectiveOn, 
@@ -1534,7 +1534,7 @@ public struct CostExplorer: AWSService {
     /// Returns resource associations of all cost categories defined in the account. You have the option to use CostCategoryArn to get the association for a specific cost category. ListCostCategoryResourceAssociations supports pagination. The request can have a MaxResults range up to 100.
     @Sendable
     @inlinable
-    public func listCostCategoryResourceAssociations(_ input: ListCostCategoryResourceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCostCategoryResourceAssociationsResponse {
+    public func listCostCategoryResourceAssociations(_ input: ListCostCategoryResourceAssociationsRequest, logger: Logger = .current) async throws -> ListCostCategoryResourceAssociationsResponse {
         try await self.client.execute(
             operation: "ListCostCategoryResourceAssociations", 
             path: "/", 
@@ -1556,7 +1556,7 @@ public struct CostExplorer: AWSService {
         costCategoryArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCostCategoryResourceAssociationsResponse {
         let input = ListCostCategoryResourceAssociationsRequest(
             costCategoryArn: costCategoryArn, 
@@ -1569,7 +1569,7 @@ public struct CostExplorer: AWSService {
     /// Retrieves a list of your historical recommendation generations within the past 30 days.
     @Sendable
     @inlinable
-    public func listSavingsPlansPurchaseRecommendationGeneration(_ input: ListSavingsPlansPurchaseRecommendationGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSavingsPlansPurchaseRecommendationGenerationResponse {
+    public func listSavingsPlansPurchaseRecommendationGeneration(_ input: ListSavingsPlansPurchaseRecommendationGenerationRequest, logger: Logger = .current) async throws -> ListSavingsPlansPurchaseRecommendationGenerationResponse {
         try await self.client.execute(
             operation: "ListSavingsPlansPurchaseRecommendationGeneration", 
             path: "/", 
@@ -1593,7 +1593,7 @@ public struct CostExplorer: AWSService {
         nextPageToken: String? = nil,
         pageSize: Int? = nil,
         recommendationIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSavingsPlansPurchaseRecommendationGenerationResponse {
         let input = ListSavingsPlansPurchaseRecommendationGenerationRequest(
             generationStatus: generationStatus, 
@@ -1607,7 +1607,7 @@ public struct CostExplorer: AWSService {
     /// Returns a list of resource tags associated with the resource specified by the Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1625,7 +1625,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1636,7 +1636,7 @@ public struct CostExplorer: AWSService {
     /// Modifies the feedback property of a given cost anomaly.
     @Sendable
     @inlinable
-    public func provideAnomalyFeedback(_ input: ProvideAnomalyFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProvideAnomalyFeedbackResponse {
+    public func provideAnomalyFeedback(_ input: ProvideAnomalyFeedbackRequest, logger: Logger = .current) async throws -> ProvideAnomalyFeedbackResponse {
         try await self.client.execute(
             operation: "ProvideAnomalyFeedback", 
             path: "/", 
@@ -1656,7 +1656,7 @@ public struct CostExplorer: AWSService {
     public func provideAnomalyFeedback(
         anomalyId: String,
         feedback: AnomalyFeedbackType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProvideAnomalyFeedbackResponse {
         let input = ProvideAnomalyFeedbackRequest(
             anomalyId: anomalyId, 
@@ -1668,7 +1668,7 @@ public struct CostExplorer: AWSService {
     /// Specifies the parameters of a planned commitment purchase and starts the generation of the analysis. This enables you to estimate the cost, coverage, and utilization impact of your planned commitment purchases.
     @Sendable
     @inlinable
-    public func startCommitmentPurchaseAnalysis(_ input: StartCommitmentPurchaseAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCommitmentPurchaseAnalysisResponse {
+    public func startCommitmentPurchaseAnalysis(_ input: StartCommitmentPurchaseAnalysisRequest, logger: Logger = .current) async throws -> StartCommitmentPurchaseAnalysisResponse {
         try await self.client.execute(
             operation: "StartCommitmentPurchaseAnalysis", 
             path: "/", 
@@ -1686,7 +1686,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func startCommitmentPurchaseAnalysis(
         commitmentPurchaseAnalysisConfiguration: CommitmentPurchaseAnalysisConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCommitmentPurchaseAnalysisResponse {
         let input = StartCommitmentPurchaseAnalysisRequest(
             commitmentPurchaseAnalysisConfiguration: commitmentPurchaseAnalysisConfiguration
@@ -1697,7 +1697,7 @@ public struct CostExplorer: AWSService {
     ///  Request a cost allocation tag backfill. This will backfill the activation status (either active or inactive) for all tag keys from para:BackfillFrom up to the time this request is made. You can request a backfill once every 24 hours.
     @Sendable
     @inlinable
-    public func startCostAllocationTagBackfill(_ input: StartCostAllocationTagBackfillRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCostAllocationTagBackfillResponse {
+    public func startCostAllocationTagBackfill(_ input: StartCostAllocationTagBackfillRequest, logger: Logger = .current) async throws -> StartCostAllocationTagBackfillResponse {
         try await self.client.execute(
             operation: "StartCostAllocationTagBackfill", 
             path: "/", 
@@ -1715,7 +1715,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func startCostAllocationTagBackfill(
         backfillFrom: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCostAllocationTagBackfillResponse {
         let input = StartCostAllocationTagBackfillRequest(
             backfillFrom: backfillFrom
@@ -1726,7 +1726,7 @@ public struct CostExplorer: AWSService {
     /// Requests a Savings Plans recommendation generation. This enables you to calculate a fresh set of Savings Plans recommendations that takes your latest usage data and current Savings Plans inventory into account. You can refresh Savings Plans recommendations up to three times daily for a consolidated billing family.   StartSavingsPlansPurchaseRecommendationGeneration has no request syntax because no input parameters are needed to support this operation.
     @Sendable
     @inlinable
-    public func startSavingsPlansPurchaseRecommendationGeneration(logger: Logger = AWSClient.loggingDisabled) async throws -> StartSavingsPlansPurchaseRecommendationGenerationResponse {
+    public func startSavingsPlansPurchaseRecommendationGeneration(logger: Logger = .current) async throws -> StartSavingsPlansPurchaseRecommendationGenerationResponse {
         try await self.client.execute(
             operation: "StartSavingsPlansPurchaseRecommendationGeneration", 
             path: "/", 
@@ -1739,7 +1739,7 @@ public struct CostExplorer: AWSService {
     /// An API operation for adding one or more tags (key-value pairs) to a resource. You can use the TagResource operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value you specify replaces the previous value for that tag. Although the maximum number of array members is 200, user-tag maximum is 50. The remaining are reserved for Amazon Web Services use.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1759,7 +1759,7 @@ public struct CostExplorer: AWSService {
     public func tagResource(
         resourceArn: String,
         resourceTags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1771,7 +1771,7 @@ public struct CostExplorer: AWSService {
     /// Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1791,7 +1791,7 @@ public struct CostExplorer: AWSService {
     public func untagResource(
         resourceArn: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1803,7 +1803,7 @@ public struct CostExplorer: AWSService {
     /// Updates an existing cost anomaly monitor. The changes made are applied going forward, and doesn't change anomalies detected in the past.
     @Sendable
     @inlinable
-    public func updateAnomalyMonitor(_ input: UpdateAnomalyMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnomalyMonitorResponse {
+    public func updateAnomalyMonitor(_ input: UpdateAnomalyMonitorRequest, logger: Logger = .current) async throws -> UpdateAnomalyMonitorResponse {
         try await self.client.execute(
             operation: "UpdateAnomalyMonitor", 
             path: "/", 
@@ -1823,7 +1823,7 @@ public struct CostExplorer: AWSService {
     public func updateAnomalyMonitor(
         monitorArn: String,
         monitorName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnomalyMonitorResponse {
         let input = UpdateAnomalyMonitorRequest(
             monitorArn: monitorArn, 
@@ -1835,7 +1835,7 @@ public struct CostExplorer: AWSService {
     /// Updates an existing cost anomaly subscription. Specify the fields that you want to update. Omitted fields are unchanged.  The JSON below describes the generic construct for each type. See Request Parameters for possible values as they apply to AnomalySubscription.
     @Sendable
     @inlinable
-    public func updateAnomalySubscription(_ input: UpdateAnomalySubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnomalySubscriptionResponse {
+    public func updateAnomalySubscription(_ input: UpdateAnomalySubscriptionRequest, logger: Logger = .current) async throws -> UpdateAnomalySubscriptionResponse {
         try await self.client.execute(
             operation: "UpdateAnomalySubscription", 
             path: "/", 
@@ -1863,7 +1863,7 @@ public struct CostExplorer: AWSService {
         subscriptionArn: String,
         subscriptionName: String? = nil,
         thresholdExpression: Expression? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnomalySubscriptionResponse {
         let input = UpdateAnomalySubscriptionRequest(
             frequency: frequency, 
@@ -1879,7 +1879,7 @@ public struct CostExplorer: AWSService {
     /// Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't have any effect on the tag status (for example, activating the active tag).
     @Sendable
     @inlinable
-    public func updateCostAllocationTagsStatus(_ input: UpdateCostAllocationTagsStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCostAllocationTagsStatusResponse {
+    public func updateCostAllocationTagsStatus(_ input: UpdateCostAllocationTagsStatusRequest, logger: Logger = .current) async throws -> UpdateCostAllocationTagsStatusResponse {
         try await self.client.execute(
             operation: "UpdateCostAllocationTagsStatus", 
             path: "/", 
@@ -1897,7 +1897,7 @@ public struct CostExplorer: AWSService {
     @inlinable
     public func updateCostAllocationTagsStatus(
         costAllocationTagsStatus: [CostAllocationTagStatusEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCostAllocationTagsStatusResponse {
         let input = UpdateCostAllocationTagsStatusRequest(
             costAllocationTagsStatus: costAllocationTagsStatus
@@ -1908,7 +1908,7 @@ public struct CostExplorer: AWSService {
     /// Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months.
     @Sendable
     @inlinable
-    public func updateCostCategoryDefinition(_ input: UpdateCostCategoryDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCostCategoryDefinitionResponse {
+    public func updateCostCategoryDefinition(_ input: UpdateCostCategoryDefinitionRequest, logger: Logger = .current) async throws -> UpdateCostCategoryDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateCostCategoryDefinition", 
             path: "/", 
@@ -1936,7 +1936,7 @@ public struct CostExplorer: AWSService {
         rules: [CostCategoryRule],
         ruleVersion: CostCategoryRuleVersion,
         splitChargeRules: [CostCategorySplitChargeRule]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCostCategoryDefinitionResponse {
         let input = UpdateCostCategoryDefinitionRequest(
             costCategoryArn: costCategoryArn, 
@@ -1971,7 +1971,7 @@ extension CostExplorer {
     @inlinable
     public func getAnomaliesPaginator(
         _ input: GetAnomaliesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAnomaliesRequest, GetAnomaliesResponse> {
         return .init(
             input: input,
@@ -1997,7 +1997,7 @@ extension CostExplorer {
         maxResults: Int? = nil,
         monitorArn: String? = nil,
         totalImpact: TotalImpactFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAnomaliesRequest, GetAnomaliesResponse> {
         let input = GetAnomaliesRequest(
             dateInterval: dateInterval, 
@@ -2017,7 +2017,7 @@ extension CostExplorer {
     @inlinable
     public func getAnomalyMonitorsPaginator(
         _ input: GetAnomalyMonitorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAnomalyMonitorsRequest, GetAnomalyMonitorsResponse> {
         return .init(
             input: input,
@@ -2037,7 +2037,7 @@ extension CostExplorer {
     public func getAnomalyMonitorsPaginator(
         maxResults: Int? = nil,
         monitorArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAnomalyMonitorsRequest, GetAnomalyMonitorsResponse> {
         let input = GetAnomalyMonitorsRequest(
             maxResults: maxResults, 
@@ -2054,7 +2054,7 @@ extension CostExplorer {
     @inlinable
     public func getAnomalySubscriptionsPaginator(
         _ input: GetAnomalySubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAnomalySubscriptionsRequest, GetAnomalySubscriptionsResponse> {
         return .init(
             input: input,
@@ -2076,7 +2076,7 @@ extension CostExplorer {
         maxResults: Int? = nil,
         monitorArn: String? = nil,
         subscriptionArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAnomalySubscriptionsRequest, GetAnomalySubscriptionsResponse> {
         let input = GetAnomalySubscriptionsRequest(
             maxResults: maxResults, 
@@ -2094,7 +2094,7 @@ extension CostExplorer {
     @inlinable
     public func getCostAndUsageComparisonsPaginator(
         _ input: GetCostAndUsageComparisonsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCostAndUsageComparisonsRequest, GetCostAndUsageComparisonsResponse> {
         return .init(
             input: input,
@@ -2124,7 +2124,7 @@ extension CostExplorer {
         groupBy: [GroupDefinition]? = nil,
         maxResults: Int? = nil,
         metricForComparison: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCostAndUsageComparisonsRequest, GetCostAndUsageComparisonsResponse> {
         let input = GetCostAndUsageComparisonsRequest(
             baselineTimePeriod: baselineTimePeriod, 
@@ -2146,7 +2146,7 @@ extension CostExplorer {
     @inlinable
     public func getCostComparisonDriversPaginator(
         _ input: GetCostComparisonDriversRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCostComparisonDriversRequest, GetCostComparisonDriversResponse> {
         return .init(
             input: input,
@@ -2176,7 +2176,7 @@ extension CostExplorer {
         groupBy: [GroupDefinition]? = nil,
         maxResults: Int? = nil,
         metricForComparison: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCostComparisonDriversRequest, GetCostComparisonDriversResponse> {
         let input = GetCostComparisonDriversRequest(
             baselineTimePeriod: baselineTimePeriod, 
@@ -2198,7 +2198,7 @@ extension CostExplorer {
     @inlinable
     public func getReservationPurchaseRecommendationPaginator(
         _ input: GetReservationPurchaseRecommendationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetReservationPurchaseRecommendationRequest, GetReservationPurchaseRecommendationResponse> {
         return .init(
             input: input,
@@ -2232,7 +2232,7 @@ extension CostExplorer {
         service: String,
         serviceSpecification: ServiceSpecification? = nil,
         termInYears: TermInYears? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetReservationPurchaseRecommendationRequest, GetReservationPurchaseRecommendationResponse> {
         let input = GetReservationPurchaseRecommendationRequest(
             accountId: accountId, 
@@ -2256,7 +2256,7 @@ extension CostExplorer {
     @inlinable
     public func getRightsizingRecommendationPaginator(
         _ input: GetRightsizingRecommendationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRightsizingRecommendationRequest, GetRightsizingRecommendationResponse> {
         return .init(
             input: input,
@@ -2280,7 +2280,7 @@ extension CostExplorer {
         filter: Expression? = nil,
         pageSize: Int? = nil,
         service: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRightsizingRecommendationRequest, GetRightsizingRecommendationResponse> {
         let input = GetRightsizingRecommendationRequest(
             configuration: configuration, 
@@ -2299,7 +2299,7 @@ extension CostExplorer {
     @inlinable
     public func getSavingsPlansCoveragePaginator(
         _ input: GetSavingsPlansCoverageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSavingsPlansCoverageRequest, GetSavingsPlansCoverageResponse> {
         return .init(
             input: input,
@@ -2329,7 +2329,7 @@ extension CostExplorer {
         metrics: [String]? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSavingsPlansCoverageRequest, GetSavingsPlansCoverageResponse> {
         let input = GetSavingsPlansCoverageRequest(
             filter: filter, 
@@ -2351,7 +2351,7 @@ extension CostExplorer {
     @inlinable
     public func getSavingsPlansUtilizationDetailsPaginator(
         _ input: GetSavingsPlansUtilizationDetailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSavingsPlansUtilizationDetailsRequest, GetSavingsPlansUtilizationDetailsResponse> {
         return .init(
             input: input,
@@ -2377,7 +2377,7 @@ extension CostExplorer {
         maxResults: Int? = nil,
         sortBy: SortDefinition? = nil,
         timePeriod: DateInterval,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSavingsPlansUtilizationDetailsRequest, GetSavingsPlansUtilizationDetailsResponse> {
         let input = GetSavingsPlansUtilizationDetailsRequest(
             dataType: dataType, 
@@ -2397,7 +2397,7 @@ extension CostExplorer {
     @inlinable
     public func listCommitmentPurchaseAnalysesPaginator(
         _ input: ListCommitmentPurchaseAnalysesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommitmentPurchaseAnalysesRequest, ListCommitmentPurchaseAnalysesResponse> {
         return .init(
             input: input,
@@ -2419,7 +2419,7 @@ extension CostExplorer {
         analysisIds: [String]? = nil,
         analysisStatus: AnalysisStatus? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommitmentPurchaseAnalysesRequest, ListCommitmentPurchaseAnalysesResponse> {
         let input = ListCommitmentPurchaseAnalysesRequest(
             analysisIds: analysisIds, 
@@ -2437,7 +2437,7 @@ extension CostExplorer {
     @inlinable
     public func listCostAllocationTagBackfillHistoryPaginator(
         _ input: ListCostAllocationTagBackfillHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCostAllocationTagBackfillHistoryRequest, ListCostAllocationTagBackfillHistoryResponse> {
         return .init(
             input: input,
@@ -2455,7 +2455,7 @@ extension CostExplorer {
     @inlinable
     public func listCostAllocationTagBackfillHistoryPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCostAllocationTagBackfillHistoryRequest, ListCostAllocationTagBackfillHistoryResponse> {
         let input = ListCostAllocationTagBackfillHistoryRequest(
             maxResults: maxResults
@@ -2471,7 +2471,7 @@ extension CostExplorer {
     @inlinable
     public func listCostAllocationTagsPaginator(
         _ input: ListCostAllocationTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCostAllocationTagsRequest, ListCostAllocationTagsResponse> {
         return .init(
             input: input,
@@ -2495,7 +2495,7 @@ extension CostExplorer {
         status: CostAllocationTagStatus? = nil,
         tagKeys: [String]? = nil,
         type: CostAllocationTagType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCostAllocationTagsRequest, ListCostAllocationTagsResponse> {
         let input = ListCostAllocationTagsRequest(
             maxResults: maxResults, 
@@ -2514,7 +2514,7 @@ extension CostExplorer {
     @inlinable
     public func listCostCategoryDefinitionsPaginator(
         _ input: ListCostCategoryDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCostCategoryDefinitionsRequest, ListCostCategoryDefinitionsResponse> {
         return .init(
             input: input,
@@ -2536,7 +2536,7 @@ extension CostExplorer {
         effectiveOn: String? = nil,
         maxResults: Int? = nil,
         supportedResourceTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCostCategoryDefinitionsRequest, ListCostCategoryDefinitionsResponse> {
         let input = ListCostCategoryDefinitionsRequest(
             effectiveOn: effectiveOn, 
@@ -2554,7 +2554,7 @@ extension CostExplorer {
     @inlinable
     public func listCostCategoryResourceAssociationsPaginator(
         _ input: ListCostCategoryResourceAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCostCategoryResourceAssociationsRequest, ListCostCategoryResourceAssociationsResponse> {
         return .init(
             input: input,
@@ -2574,7 +2574,7 @@ extension CostExplorer {
     public func listCostCategoryResourceAssociationsPaginator(
         costCategoryArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCostCategoryResourceAssociationsRequest, ListCostCategoryResourceAssociationsResponse> {
         let input = ListCostCategoryResourceAssociationsRequest(
             costCategoryArn: costCategoryArn, 
@@ -2591,7 +2591,7 @@ extension CostExplorer {
     @inlinable
     public func listSavingsPlansPurchaseRecommendationGenerationPaginator(
         _ input: ListSavingsPlansPurchaseRecommendationGenerationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSavingsPlansPurchaseRecommendationGenerationRequest, ListSavingsPlansPurchaseRecommendationGenerationResponse> {
         return .init(
             input: input,
@@ -2613,7 +2613,7 @@ extension CostExplorer {
         generationStatus: GenerationStatus? = nil,
         pageSize: Int? = nil,
         recommendationIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSavingsPlansPurchaseRecommendationGenerationRequest, ListSavingsPlansPurchaseRecommendationGenerationResponse> {
         let input = ListSavingsPlansPurchaseRecommendationGenerationRequest(
             generationStatus: generationStatus, 

@@ -196,7 +196,7 @@ public struct KendraRanking: AWSService {
     /// Creates a rescore execution plan. A rescore execution  plan is an Amazon Kendra Intelligent Ranking resource  used for provisioning the Rescore API. You set  the number of capacity units that you require for  Amazon Kendra Intelligent Ranking to rescore or re-rank  a search service's results. For an example of using the  CreateRescoreExecutionPlan API, including using  the Python and Java SDKs, see Semantically  ranking a search service's results.
     @Sendable
     @inlinable
-    public func createRescoreExecutionPlan(_ input: CreateRescoreExecutionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRescoreExecutionPlanResponse {
+    public func createRescoreExecutionPlan(_ input: CreateRescoreExecutionPlanRequest, logger: Logger = .current) async throws -> CreateRescoreExecutionPlanResponse {
         try await self.client.execute(
             operation: "CreateRescoreExecutionPlan", 
             path: "/rescore-execution-plans", 
@@ -222,7 +222,7 @@ public struct KendraRanking: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRescoreExecutionPlanResponse {
         let input = CreateRescoreExecutionPlanRequest(
             capacityUnits: capacityUnits, 
@@ -237,7 +237,7 @@ public struct KendraRanking: AWSService {
     /// Deletes a rescore execution plan. A rescore execution  plan is an Amazon Kendra Intelligent Ranking resource  used for provisioning the Rescore API.
     @Sendable
     @inlinable
-    public func deleteRescoreExecutionPlan(_ input: DeleteRescoreExecutionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRescoreExecutionPlan(_ input: DeleteRescoreExecutionPlanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRescoreExecutionPlan", 
             path: "/rescore-execution-plans/{Id}", 
@@ -255,7 +255,7 @@ public struct KendraRanking: AWSService {
     @inlinable
     public func deleteRescoreExecutionPlan(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRescoreExecutionPlanRequest(
             id: id
@@ -266,7 +266,7 @@ public struct KendraRanking: AWSService {
     /// Gets information about a rescore execution plan. A rescore  execution plan is an Amazon Kendra Intelligent Ranking  resource used for provisioning the Rescore API.
     @Sendable
     @inlinable
-    public func describeRescoreExecutionPlan(_ input: DescribeRescoreExecutionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRescoreExecutionPlanResponse {
+    public func describeRescoreExecutionPlan(_ input: DescribeRescoreExecutionPlanRequest, logger: Logger = .current) async throws -> DescribeRescoreExecutionPlanResponse {
         try await self.client.execute(
             operation: "DescribeRescoreExecutionPlan", 
             path: "/rescore-execution-plans/{Id}", 
@@ -284,7 +284,7 @@ public struct KendraRanking: AWSService {
     @inlinable
     public func describeRescoreExecutionPlan(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRescoreExecutionPlanResponse {
         let input = DescribeRescoreExecutionPlanRequest(
             id: id
@@ -295,7 +295,7 @@ public struct KendraRanking: AWSService {
     /// Lists your rescore execution plans. A rescore execution plan  is an Amazon Kendra Intelligent Ranking resource used for  provisioning the Rescore API.
     @Sendable
     @inlinable
-    public func listRescoreExecutionPlans(_ input: ListRescoreExecutionPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRescoreExecutionPlansResponse {
+    public func listRescoreExecutionPlans(_ input: ListRescoreExecutionPlansRequest, logger: Logger = .current) async throws -> ListRescoreExecutionPlansResponse {
         try await self.client.execute(
             operation: "ListRescoreExecutionPlans", 
             path: "/rescore-execution-plans", 
@@ -315,7 +315,7 @@ public struct KendraRanking: AWSService {
     public func listRescoreExecutionPlans(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRescoreExecutionPlansResponse {
         let input = ListRescoreExecutionPlansRequest(
             maxResults: maxResults, 
@@ -327,7 +327,7 @@ public struct KendraRanking: AWSService {
     /// Gets a list of tags associated with a specified resource.  A rescore execution plan is an example of a resource that  can have tags associated with it.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -345,7 +345,7 @@ public struct KendraRanking: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -356,7 +356,7 @@ public struct KendraRanking: AWSService {
     /// Rescores or re-ranks search results from a search service  such as OpenSearch (self managed). You use the semantic search  capabilities of Amazon Kendra Intelligent Ranking to  improve the search service's results.
     @Sendable
     @inlinable
-    public func rescore(_ input: RescoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RescoreResult {
+    public func rescore(_ input: RescoreRequest, logger: Logger = .current) async throws -> RescoreResult {
         try await self.client.execute(
             operation: "Rescore", 
             path: "/rescore-execution-plans/{RescoreExecutionPlanId}/rescore", 
@@ -378,7 +378,7 @@ public struct KendraRanking: AWSService {
         documents: [Document],
         rescoreExecutionPlanId: String,
         searchQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RescoreResult {
         let input = RescoreRequest(
             documents: documents, 
@@ -391,7 +391,7 @@ public struct KendraRanking: AWSService {
     /// Adds a specified tag to a specified rescore execution  plan. A rescore execution plan is an Amazon Kendra  Intelligent Ranking resource used for provisioning the  Rescore API. If the tag already exists,  the existing value is replaced with the new value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -411,7 +411,7 @@ public struct KendraRanking: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -423,7 +423,7 @@ public struct KendraRanking: AWSService {
     /// Removes a tag from a rescore execution plan. A rescore  execution plan is an Amazon Kendra Intelligent  Ranking resource used for provisioning the  Rescore operation.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -443,7 +443,7 @@ public struct KendraRanking: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -455,7 +455,7 @@ public struct KendraRanking: AWSService {
     /// Updates a rescore execution plan. A rescore execution plan  is an Amazon Kendra Intelligent Ranking resource used for  provisioning the Rescore API. You can update the  number of capacity units you require for Amazon Kendra  Intelligent Ranking to rescore or re-rank a search service's  results.
     @Sendable
     @inlinable
-    public func updateRescoreExecutionPlan(_ input: UpdateRescoreExecutionPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRescoreExecutionPlan(_ input: UpdateRescoreExecutionPlanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRescoreExecutionPlan", 
             path: "/rescore-execution-plans/{Id}", 
@@ -479,7 +479,7 @@ public struct KendraRanking: AWSService {
         description: String? = nil,
         id: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRescoreExecutionPlanRequest(
             capacityUnits: capacityUnits, 
@@ -512,7 +512,7 @@ extension KendraRanking {
     @inlinable
     public func listRescoreExecutionPlansPaginator(
         _ input: ListRescoreExecutionPlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRescoreExecutionPlansRequest, ListRescoreExecutionPlansResponse> {
         return .init(
             input: input,
@@ -530,7 +530,7 @@ extension KendraRanking {
     @inlinable
     public func listRescoreExecutionPlansPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRescoreExecutionPlansRequest, ListRescoreExecutionPlansResponse> {
         let input = ListRescoreExecutionPlansRequest(
             maxResults: maxResults

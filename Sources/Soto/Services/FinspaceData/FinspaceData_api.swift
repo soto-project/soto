@@ -119,7 +119,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func associateUserToPermissionGroup(_ input: AssociateUserToPermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateUserToPermissionGroupResponse {
+    public func associateUserToPermissionGroup(_ input: AssociateUserToPermissionGroupRequest, logger: Logger = .current) async throws -> AssociateUserToPermissionGroupResponse {
         try await self.client.execute(
             operation: "AssociateUserToPermissionGroup", 
             path: "/permission-group/{permissionGroupId}/users/{userId}", 
@@ -142,7 +142,7 @@ public struct FinspaceData: AWSService {
         clientToken: String? = AssociateUserToPermissionGroupRequest.idempotencyToken(),
         permissionGroupId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateUserToPermissionGroupResponse {
         let input = AssociateUserToPermissionGroupRequest(
             clientToken: clientToken, 
@@ -156,7 +156,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func createChangeset(_ input: CreateChangesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChangesetResponse {
+    public func createChangeset(_ input: CreateChangesetRequest, logger: Logger = .current) async throws -> CreateChangesetResponse {
         try await self.client.execute(
             operation: "CreateChangeset", 
             path: "/datasets/{datasetId}/changesetsv2", 
@@ -183,7 +183,7 @@ public struct FinspaceData: AWSService {
         datasetId: String,
         formatParams: [String: String],
         sourceParams: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChangesetResponse {
         let input = CreateChangesetRequest(
             changeType: changeType, 
@@ -199,7 +199,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func createDataView(_ input: CreateDataViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataViewResponse {
+    public func createDataView(_ input: CreateDataViewRequest, logger: Logger = .current) async throws -> CreateDataViewResponse {
         try await self.client.execute(
             operation: "CreateDataView", 
             path: "/datasets/{datasetId}/dataviewsv2", 
@@ -230,7 +230,7 @@ public struct FinspaceData: AWSService {
         destinationTypeParams: DataViewDestinationTypeParams,
         partitionColumns: [String]? = nil,
         sortColumns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataViewResponse {
         let input = CreateDataViewRequest(
             asOfTimestamp: asOfTimestamp, 
@@ -248,7 +248,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/datasetsv2", 
@@ -281,7 +281,7 @@ public struct FinspaceData: AWSService {
         ownerInfo: DatasetOwnerInfo? = nil,
         permissionGroupParams: PermissionGroupParams,
         schemaDefinition: SchemaUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             alias: alias, 
@@ -300,7 +300,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func createPermissionGroup(_ input: CreatePermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePermissionGroupResponse {
+    public func createPermissionGroup(_ input: CreatePermissionGroupRequest, logger: Logger = .current) async throws -> CreatePermissionGroupResponse {
         try await self.client.execute(
             operation: "CreatePermissionGroup", 
             path: "/permission-group", 
@@ -325,7 +325,7 @@ public struct FinspaceData: AWSService {
         clientToken: String? = CreatePermissionGroupRequest.idempotencyToken(),
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePermissionGroupResponse {
         let input = CreatePermissionGroupRequest(
             applicationPermissions: applicationPermissions, 
@@ -340,7 +340,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/user", 
@@ -371,7 +371,7 @@ public struct FinspaceData: AWSService {
         firstName: String? = nil,
         lastName: String? = nil,
         type: UserType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             apiAccess: apiAccess, 
@@ -389,7 +389,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetResponse {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws -> DeleteDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/datasetsv2/{datasetId}", 
@@ -410,7 +410,7 @@ public struct FinspaceData: AWSService {
     public func deleteDataset(
         clientToken: String? = DeleteDatasetRequest.idempotencyToken(),
         datasetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetResponse {
         let input = DeleteDatasetRequest(
             clientToken: clientToken, 
@@ -423,7 +423,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func deletePermissionGroup(_ input: DeletePermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePermissionGroupResponse {
+    public func deletePermissionGroup(_ input: DeletePermissionGroupRequest, logger: Logger = .current) async throws -> DeletePermissionGroupResponse {
         try await self.client.execute(
             operation: "DeletePermissionGroup", 
             path: "/permission-group/{permissionGroupId}", 
@@ -444,7 +444,7 @@ public struct FinspaceData: AWSService {
     public func deletePermissionGroup(
         clientToken: String? = DeletePermissionGroupRequest.idempotencyToken(),
         permissionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePermissionGroupResponse {
         let input = DeletePermissionGroupRequest(
             clientToken: clientToken, 
@@ -457,7 +457,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func disableUser(_ input: DisableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableUserResponse {
+    public func disableUser(_ input: DisableUserRequest, logger: Logger = .current) async throws -> DisableUserResponse {
         try await self.client.execute(
             operation: "DisableUser", 
             path: "/user/{userId}/disable", 
@@ -478,7 +478,7 @@ public struct FinspaceData: AWSService {
     public func disableUser(
         clientToken: String? = DisableUserRequest.idempotencyToken(),
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableUserResponse {
         let input = DisableUserRequest(
             clientToken: clientToken, 
@@ -491,7 +491,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func disassociateUserFromPermissionGroup(_ input: DisassociateUserFromPermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateUserFromPermissionGroupResponse {
+    public func disassociateUserFromPermissionGroup(_ input: DisassociateUserFromPermissionGroupRequest, logger: Logger = .current) async throws -> DisassociateUserFromPermissionGroupResponse {
         try await self.client.execute(
             operation: "DisassociateUserFromPermissionGroup", 
             path: "/permission-group/{permissionGroupId}/users/{userId}", 
@@ -514,7 +514,7 @@ public struct FinspaceData: AWSService {
         clientToken: String? = DisassociateUserFromPermissionGroupRequest.idempotencyToken(),
         permissionGroupId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateUserFromPermissionGroupResponse {
         let input = DisassociateUserFromPermissionGroupRequest(
             clientToken: clientToken, 
@@ -528,7 +528,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func enableUser(_ input: EnableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableUserResponse {
+    public func enableUser(_ input: EnableUserRequest, logger: Logger = .current) async throws -> EnableUserResponse {
         try await self.client.execute(
             operation: "EnableUser", 
             path: "/user/{userId}/enable", 
@@ -549,7 +549,7 @@ public struct FinspaceData: AWSService {
     public func enableUser(
         clientToken: String? = EnableUserRequest.idempotencyToken(),
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableUserResponse {
         let input = EnableUserRequest(
             clientToken: clientToken, 
@@ -562,7 +562,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getChangeset(_ input: GetChangesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChangesetResponse {
+    public func getChangeset(_ input: GetChangesetRequest, logger: Logger = .current) async throws -> GetChangesetResponse {
         try await self.client.execute(
             operation: "GetChangeset", 
             path: "/datasets/{datasetId}/changesetsv2/{changesetId}", 
@@ -583,7 +583,7 @@ public struct FinspaceData: AWSService {
     public func getChangeset(
         changesetId: String,
         datasetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChangesetResponse {
         let input = GetChangesetRequest(
             changesetId: changesetId, 
@@ -596,7 +596,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getDataView(_ input: GetDataViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataViewResponse {
+    public func getDataView(_ input: GetDataViewRequest, logger: Logger = .current) async throws -> GetDataViewResponse {
         try await self.client.execute(
             operation: "GetDataView", 
             path: "/datasets/{datasetId}/dataviewsv2/{dataViewId}", 
@@ -617,7 +617,7 @@ public struct FinspaceData: AWSService {
     public func getDataView(
         datasetId: String,
         dataViewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataViewResponse {
         let input = GetDataViewRequest(
             datasetId: datasetId, 
@@ -630,7 +630,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getDataset(_ input: GetDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatasetResponse {
+    public func getDataset(_ input: GetDatasetRequest, logger: Logger = .current) async throws -> GetDatasetResponse {
         try await self.client.execute(
             operation: "GetDataset", 
             path: "/datasetsv2/{datasetId}", 
@@ -649,7 +649,7 @@ public struct FinspaceData: AWSService {
     @inlinable
     public func getDataset(
         datasetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatasetResponse {
         let input = GetDatasetRequest(
             datasetId: datasetId
@@ -661,7 +661,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getExternalDataViewAccessDetails(_ input: GetExternalDataViewAccessDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExternalDataViewAccessDetailsResponse {
+    public func getExternalDataViewAccessDetails(_ input: GetExternalDataViewAccessDetailsRequest, logger: Logger = .current) async throws -> GetExternalDataViewAccessDetailsResponse {
         try await self.client.execute(
             operation: "GetExternalDataViewAccessDetails", 
             path: "/datasets/{datasetId}/dataviewsv2/{dataViewId}/external-access-details", 
@@ -682,7 +682,7 @@ public struct FinspaceData: AWSService {
     public func getExternalDataViewAccessDetails(
         datasetId: String,
         dataViewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExternalDataViewAccessDetailsResponse {
         let input = GetExternalDataViewAccessDetailsRequest(
             datasetId: datasetId, 
@@ -695,7 +695,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getPermissionGroup(_ input: GetPermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPermissionGroupResponse {
+    public func getPermissionGroup(_ input: GetPermissionGroupRequest, logger: Logger = .current) async throws -> GetPermissionGroupResponse {
         try await self.client.execute(
             operation: "GetPermissionGroup", 
             path: "/permission-group/{permissionGroupId}", 
@@ -714,7 +714,7 @@ public struct FinspaceData: AWSService {
     @inlinable
     public func getPermissionGroup(
         permissionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPermissionGroupResponse {
         let input = GetPermissionGroupRequest(
             permissionGroupId: permissionGroupId
@@ -726,7 +726,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getProgrammaticAccessCredentials(_ input: GetProgrammaticAccessCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProgrammaticAccessCredentialsResponse {
+    public func getProgrammaticAccessCredentials(_ input: GetProgrammaticAccessCredentialsRequest, logger: Logger = .current) async throws -> GetProgrammaticAccessCredentialsResponse {
         try await self.client.execute(
             operation: "GetProgrammaticAccessCredentials", 
             path: "/credentials/programmatic", 
@@ -747,7 +747,7 @@ public struct FinspaceData: AWSService {
     public func getProgrammaticAccessCredentials(
         durationInMinutes: Int64? = nil,
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProgrammaticAccessCredentialsResponse {
         let input = GetProgrammaticAccessCredentialsRequest(
             durationInMinutes: durationInMinutes, 
@@ -760,7 +760,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getUser(_ input: GetUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserResponse {
+    public func getUser(_ input: GetUserRequest, logger: Logger = .current) async throws -> GetUserResponse {
         try await self.client.execute(
             operation: "GetUser", 
             path: "/user/{userId}", 
@@ -779,7 +779,7 @@ public struct FinspaceData: AWSService {
     @inlinable
     public func getUser(
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserResponse {
         let input = GetUserRequest(
             userId: userId
@@ -791,7 +791,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func getWorkingLocation(_ input: GetWorkingLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkingLocationResponse {
+    public func getWorkingLocation(_ input: GetWorkingLocationRequest, logger: Logger = .current) async throws -> GetWorkingLocationResponse {
         try await self.client.execute(
             operation: "GetWorkingLocation", 
             path: "/workingLocationV1", 
@@ -810,7 +810,7 @@ public struct FinspaceData: AWSService {
     @inlinable
     public func getWorkingLocation(
         locationType: LocationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkingLocationResponse {
         let input = GetWorkingLocationRequest(
             locationType: locationType
@@ -822,7 +822,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listChangesets(_ input: ListChangesetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChangesetsResponse {
+    public func listChangesets(_ input: ListChangesetsRequest, logger: Logger = .current) async throws -> ListChangesetsResponse {
         try await self.client.execute(
             operation: "ListChangesets", 
             path: "/datasets/{datasetId}/changesetsv2", 
@@ -845,7 +845,7 @@ public struct FinspaceData: AWSService {
         datasetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChangesetsResponse {
         let input = ListChangesetsRequest(
             datasetId: datasetId, 
@@ -859,7 +859,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listDataViews(_ input: ListDataViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataViewsResponse {
+    public func listDataViews(_ input: ListDataViewsRequest, logger: Logger = .current) async throws -> ListDataViewsResponse {
         try await self.client.execute(
             operation: "ListDataViews", 
             path: "/datasets/{datasetId}/dataviewsv2", 
@@ -882,7 +882,7 @@ public struct FinspaceData: AWSService {
         datasetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataViewsResponse {
         let input = ListDataViewsRequest(
             datasetId: datasetId, 
@@ -896,7 +896,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/datasetsv2", 
@@ -917,7 +917,7 @@ public struct FinspaceData: AWSService {
     public func listDatasets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             maxResults: maxResults, 
@@ -930,7 +930,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listPermissionGroups(_ input: ListPermissionGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionGroupsResponse {
+    public func listPermissionGroups(_ input: ListPermissionGroupsRequest, logger: Logger = .current) async throws -> ListPermissionGroupsResponse {
         try await self.client.execute(
             operation: "ListPermissionGroups", 
             path: "/permission-group", 
@@ -951,7 +951,7 @@ public struct FinspaceData: AWSService {
     public func listPermissionGroups(
         maxResults: Int,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionGroupsResponse {
         let input = ListPermissionGroupsRequest(
             maxResults: maxResults, 
@@ -964,7 +964,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listPermissionGroupsByUser(_ input: ListPermissionGroupsByUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionGroupsByUserResponse {
+    public func listPermissionGroupsByUser(_ input: ListPermissionGroupsByUserRequest, logger: Logger = .current) async throws -> ListPermissionGroupsByUserResponse {
         try await self.client.execute(
             operation: "ListPermissionGroupsByUser", 
             path: "/user/{userId}/permission-groups", 
@@ -987,7 +987,7 @@ public struct FinspaceData: AWSService {
         maxResults: Int,
         nextToken: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionGroupsByUserResponse {
         let input = ListPermissionGroupsByUserRequest(
             maxResults: maxResults, 
@@ -1001,7 +1001,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/user", 
@@ -1022,7 +1022,7 @@ public struct FinspaceData: AWSService {
     public func listUsers(
         maxResults: Int,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             maxResults: maxResults, 
@@ -1035,7 +1035,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func listUsersByPermissionGroup(_ input: ListUsersByPermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersByPermissionGroupResponse {
+    public func listUsersByPermissionGroup(_ input: ListUsersByPermissionGroupRequest, logger: Logger = .current) async throws -> ListUsersByPermissionGroupResponse {
         try await self.client.execute(
             operation: "ListUsersByPermissionGroup", 
             path: "/permission-group/{permissionGroupId}/users", 
@@ -1058,7 +1058,7 @@ public struct FinspaceData: AWSService {
         maxResults: Int,
         nextToken: String? = nil,
         permissionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersByPermissionGroupResponse {
         let input = ListUsersByPermissionGroupRequest(
             maxResults: maxResults, 
@@ -1072,7 +1072,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func resetUserPassword(_ input: ResetUserPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetUserPasswordResponse {
+    public func resetUserPassword(_ input: ResetUserPasswordRequest, logger: Logger = .current) async throws -> ResetUserPasswordResponse {
         try await self.client.execute(
             operation: "ResetUserPassword", 
             path: "/user/{userId}/password", 
@@ -1093,7 +1093,7 @@ public struct FinspaceData: AWSService {
     public func resetUserPassword(
         clientToken: String? = ResetUserPasswordRequest.idempotencyToken(),
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetUserPasswordResponse {
         let input = ResetUserPasswordRequest(
             clientToken: clientToken, 
@@ -1106,7 +1106,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func updateChangeset(_ input: UpdateChangesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChangesetResponse {
+    public func updateChangeset(_ input: UpdateChangesetRequest, logger: Logger = .current) async throws -> UpdateChangesetResponse {
         try await self.client.execute(
             operation: "UpdateChangeset", 
             path: "/datasets/{datasetId}/changesetsv2/{changesetId}", 
@@ -1133,7 +1133,7 @@ public struct FinspaceData: AWSService {
         datasetId: String,
         formatParams: [String: String],
         sourceParams: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChangesetResponse {
         let input = UpdateChangesetRequest(
             changesetId: changesetId, 
@@ -1149,7 +1149,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetResponse {
+    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = .current) async throws -> UpdateDatasetResponse {
         try await self.client.execute(
             operation: "UpdateDataset", 
             path: "/datasetsv2/{datasetId}", 
@@ -1180,7 +1180,7 @@ public struct FinspaceData: AWSService {
         datasetTitle: String,
         kind: DatasetKind,
         schemaDefinition: SchemaUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetResponse {
         let input = UpdateDatasetRequest(
             alias: alias, 
@@ -1198,7 +1198,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func updatePermissionGroup(_ input: UpdatePermissionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePermissionGroupResponse {
+    public func updatePermissionGroup(_ input: UpdatePermissionGroupRequest, logger: Logger = .current) async throws -> UpdatePermissionGroupResponse {
         try await self.client.execute(
             operation: "UpdatePermissionGroup", 
             path: "/permission-group/{permissionGroupId}", 
@@ -1225,7 +1225,7 @@ public struct FinspaceData: AWSService {
         description: String? = nil,
         name: String? = nil,
         permissionGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePermissionGroupResponse {
         let input = UpdatePermissionGroupRequest(
             applicationPermissions: applicationPermissions, 
@@ -1241,7 +1241,7 @@ public struct FinspaceData: AWSService {
     @available(*, deprecated, message: "This method will be discontinued.")
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/user/{userId}", 
@@ -1272,7 +1272,7 @@ public struct FinspaceData: AWSService {
         lastName: String? = nil,
         type: UserType? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             apiAccess: apiAccess, 
@@ -1309,7 +1309,7 @@ extension FinspaceData {
     @inlinable
     public func listChangesetsPaginator(
         _ input: ListChangesetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChangesetsRequest, ListChangesetsResponse> {
         return .init(
             input: input,
@@ -1330,7 +1330,7 @@ extension FinspaceData {
     public func listChangesetsPaginator(
         datasetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChangesetsRequest, ListChangesetsResponse> {
         let input = ListChangesetsRequest(
             datasetId: datasetId, 
@@ -1348,7 +1348,7 @@ extension FinspaceData {
     @inlinable
     public func listDataViewsPaginator(
         _ input: ListDataViewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataViewsRequest, ListDataViewsResponse> {
         return .init(
             input: input,
@@ -1369,7 +1369,7 @@ extension FinspaceData {
     public func listDataViewsPaginator(
         datasetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataViewsRequest, ListDataViewsResponse> {
         let input = ListDataViewsRequest(
             datasetId: datasetId, 
@@ -1387,7 +1387,7 @@ extension FinspaceData {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -1406,7 +1406,7 @@ extension FinspaceData {
     @inlinable
     public func listDatasetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             maxResults: maxResults
@@ -1423,7 +1423,7 @@ extension FinspaceData {
     @inlinable
     public func listPermissionGroupsPaginator(
         _ input: ListPermissionGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionGroupsRequest, ListPermissionGroupsResponse> {
         return .init(
             input: input,
@@ -1442,7 +1442,7 @@ extension FinspaceData {
     @inlinable
     public func listPermissionGroupsPaginator(
         maxResults: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionGroupsRequest, ListPermissionGroupsResponse> {
         let input = ListPermissionGroupsRequest(
             maxResults: maxResults
@@ -1459,7 +1459,7 @@ extension FinspaceData {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -1478,7 +1478,7 @@ extension FinspaceData {
     @inlinable
     public func listUsersPaginator(
         maxResults: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             maxResults: maxResults

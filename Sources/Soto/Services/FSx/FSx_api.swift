@@ -133,7 +133,7 @@ public struct FSx: AWSService {
     /// Use this action to associate one or more Domain Name Server (DNS) aliases with an existing Amazon FSx for Windows File Server file system.  A file system can have a maximum of 50 DNS aliases associated with it at any one time. If you try to  associate a DNS alias that is already associated with the file system, FSx takes no action on that alias in the request.  For more information, see Working with DNS Aliases and  Walkthrough 5: Using DNS aliases to access your file system, including additional steps you must take to be able to access your file system using a DNS alias. The system response shows the DNS aliases that  Amazon FSx is attempting to associate with the file system.  Use the  API  operation to monitor the status of the aliases Amazon FSx is  associating with the file system.
     @Sendable
     @inlinable
-    public func associateFileSystemAliases(_ input: AssociateFileSystemAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFileSystemAliasesResponse {
+    public func associateFileSystemAliases(_ input: AssociateFileSystemAliasesRequest, logger: Logger = .current) async throws -> AssociateFileSystemAliasesResponse {
         try await self.client.execute(
             operation: "AssociateFileSystemAliases", 
             path: "/", 
@@ -155,7 +155,7 @@ public struct FSx: AWSService {
         aliases: [String]? = nil,
         clientRequestToken: String? = AssociateFileSystemAliasesRequest.idempotencyToken(),
         fileSystemId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFileSystemAliasesResponse {
         let input = AssociateFileSystemAliasesRequest(
             aliases: aliases, 
@@ -168,7 +168,7 @@ public struct FSx: AWSService {
     /// Cancels an existing Amazon FSx for Lustre data repository task if that task is in either the  PENDING or EXECUTING state. When you cancel an export task, Amazon FSx does the following.   Any files that FSx has already exported are not reverted.   FSx continues to export any files that are in-flight when the cancel operation is received.   FSx does not export any files that have not yet been exported.   For a release task, Amazon FSx will stop releasing files upon cancellation. Any files that have already been released will remain in the released state.
     @Sendable
     @inlinable
-    public func cancelDataRepositoryTask(_ input: CancelDataRepositoryTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDataRepositoryTaskResponse {
+    public func cancelDataRepositoryTask(_ input: CancelDataRepositoryTaskRequest, logger: Logger = .current) async throws -> CancelDataRepositoryTaskResponse {
         try await self.client.execute(
             operation: "CancelDataRepositoryTask", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct FSx: AWSService {
     @inlinable
     public func cancelDataRepositoryTask(
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDataRepositoryTaskResponse {
         let input = CancelDataRepositoryTaskRequest(
             taskId: taskId
@@ -197,7 +197,7 @@ public struct FSx: AWSService {
     /// Copies an existing backup within the same Amazon Web Services account to another Amazon Web Services Region (cross-Region copy) or within the same Amazon Web Services Region (in-Region copy). You can have up to five backup copy requests in progress to a single destination Region per account. You can use cross-Region backup copies for cross-Region disaster recovery. You can periodically take backups and copy them to another Region so that in the event of a disaster in the primary Region, you can restore from backup and recover availability quickly in the other Region. You can make cross-Region copies only within your Amazon Web Services partition. A partition is a grouping of Regions. Amazon Web Services currently has three partitions: aws (Standard Regions), aws-cn (China Regions), and aws-us-gov (Amazon Web Services GovCloud [US] Regions). You can also use backup copies to clone your file dataset to another Region or within the same Region. You can use the SourceRegion parameter to specify the Amazon Web Services Region from which the backup will be copied. For example, if you make the call from the us-west-1 Region and want to copy a backup from the us-east-2 Region, you specify us-east-2 in the SourceRegion parameter to make a cross-Region copy. If you don't specify a Region, the backup copy is created in the same Region where the request is sent from (in-Region copy). For more information about creating backup copies, see  Copying backups in the Amazon FSx for Windows User Guide, Copying backups in the Amazon FSx for Lustre User Guide, and Copying backups in the Amazon FSx for OpenZFS User Guide.
     @Sendable
     @inlinable
-    public func copyBackup(_ input: CopyBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyBackupResponse {
+    public func copyBackup(_ input: CopyBackupRequest, logger: Logger = .current) async throws -> CopyBackupResponse {
         try await self.client.execute(
             operation: "CopyBackup", 
             path: "/", 
@@ -225,7 +225,7 @@ public struct FSx: AWSService {
         sourceBackupId: String? = nil,
         sourceRegion: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyBackupResponse {
         let input = CopyBackupRequest(
             clientRequestToken: clientRequestToken, 
@@ -241,7 +241,7 @@ public struct FSx: AWSService {
     /// Updates an existing volume by using a snapshot from another Amazon FSx for OpenZFS file system. For more information, see on-demand data replication in the Amazon FSx for OpenZFS User Guide.
     @Sendable
     @inlinable
-    public func copySnapshotAndUpdateVolume(_ input: CopySnapshotAndUpdateVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopySnapshotAndUpdateVolumeResponse {
+    public func copySnapshotAndUpdateVolume(_ input: CopySnapshotAndUpdateVolumeRequest, logger: Logger = .current) async throws -> CopySnapshotAndUpdateVolumeResponse {
         try await self.client.execute(
             operation: "CopySnapshotAndUpdateVolume", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct FSx: AWSService {
         options: [UpdateOpenZFSVolumeOption]? = nil,
         sourceSnapshotARN: String? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopySnapshotAndUpdateVolumeResponse {
         let input = CopySnapshotAndUpdateVolumeRequest(
             clientRequestToken: clientRequestToken, 
@@ -282,7 +282,7 @@ public struct FSx: AWSService {
     /// Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the  volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see Accessing your data using Amazon S3 access points. in the Amazon FSx for OpenZFS User Guide.  The requester requires the following permissions to perform these actions:    fsx:CreateAndAttachS3AccessPoint     s3:CreateAccessPoint     s3:GetAccessPoint     s3:PutAccessPointPolicy     s3:DeleteAccessPoint    The following actions are related to CreateAndAttachS3AccessPoint:    DescribeS3AccessPointAttachments     DetachAndDeleteS3AccessPoint
     @Sendable
     @inlinable
-    public func createAndAttachS3AccessPoint(_ input: CreateAndAttachS3AccessPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAndAttachS3AccessPointResponse {
+    public func createAndAttachS3AccessPoint(_ input: CreateAndAttachS3AccessPointRequest, logger: Logger = .current) async throws -> CreateAndAttachS3AccessPointResponse {
         try await self.client.execute(
             operation: "CreateAndAttachS3AccessPoint", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct FSx: AWSService {
         openZFSConfiguration: CreateAndAttachS3AccessPointOpenZFSConfiguration? = nil,
         s3AccessPoint: CreateAndAttachS3AccessPointS3Configuration? = nil,
         type: S3AccessPointAttachmentType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAndAttachS3AccessPointResponse {
         let input = CreateAndAttachS3AccessPointRequest(
             clientRequestToken: clientRequestToken, 
@@ -326,7 +326,7 @@ public struct FSx: AWSService {
     /// Creates a backup of an existing Amazon FSx for Windows File Server file system, Amazon FSx for Lustre file system, Amazon FSx for NetApp ONTAP volume, or Amazon FSx for OpenZFS file system. We recommend creating regular backups so that you can restore a file system or volume from a backup if an issue arises with the original file system or volume. For Amazon FSx for Lustre file systems, you can create a backup only for file systems that have the following configuration:   A Persistent deployment type   Are not linked to a data repository   For more information about backups, see the following:   For Amazon FSx for Lustre, see Working with FSx for Lustre backups.   For Amazon FSx for Windows, see Working with FSx for Windows backups.   For Amazon FSx for NetApp ONTAP, see Working with FSx for NetApp ONTAP backups.   For Amazon FSx for OpenZFS, see Working with FSx for OpenZFS backups.   If a backup with the specified client request token exists and the parameters match, this operation returns the description of the existing backup. If a backup with the specified client request token exists and the parameters don't match, this operation returns IncompatibleParameterError. If a backup with the specified client request token doesn't exist, CreateBackup does the following:    Creates a new Amazon FSx backup with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the backup.   By using the idempotent operation, you can retry a CreateBackup operation without the risk of creating an extra backup. This approach can be useful when an initial call fails in a way that makes it unclear whether a backup was created. If you use the same client request token and the initial call created a backup, the operation returns a successful result because all the parameters are the same. The CreateBackup operation returns while the backup's lifecycle state is still CREATING. You can check the backup creation status by calling the DescribeBackups operation, which returns the backup state along with other information.
     @Sendable
     @inlinable
-    public func createBackup(_ input: CreateBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackupResponse {
+    public func createBackup(_ input: CreateBackupRequest, logger: Logger = .current) async throws -> CreateBackupResponse {
         try await self.client.execute(
             operation: "CreateBackup", 
             path: "/", 
@@ -350,7 +350,7 @@ public struct FSx: AWSService {
         fileSystemId: String? = nil,
         tags: [Tag]? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackupResponse {
         let input = CreateBackupRequest(
             clientRequestToken: clientRequestToken, 
@@ -364,7 +364,7 @@ public struct FSx: AWSService {
     /// Creates an Amazon FSx for Lustre data repository association (DRA). A data repository association is a link between a directory on the file system and an Amazon S3 bucket or prefix. You can have a maximum of 8 data repository associations on a file system. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding scratch_1 deployment type. Each data repository association must have a unique Amazon FSx file system directory and a unique S3 bucket or prefix associated with it. You can configure a data repository association for automatic import only, for automatic export only, or for both. To learn more about linking a data repository to your file system, see  Linking your file system to an S3 bucket.   CreateDataRepositoryAssociation isn't supported on Amazon File Cache resources. To create a DRA on Amazon File Cache, use the CreateFileCache operation.
     @Sendable
     @inlinable
-    public func createDataRepositoryAssociation(_ input: CreateDataRepositoryAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataRepositoryAssociationResponse {
+    public func createDataRepositoryAssociation(_ input: CreateDataRepositoryAssociationRequest, logger: Logger = .current) async throws -> CreateDataRepositoryAssociationResponse {
         try await self.client.execute(
             operation: "CreateDataRepositoryAssociation", 
             path: "/", 
@@ -396,7 +396,7 @@ public struct FSx: AWSService {
         importedFileChunkSize: Int? = nil,
         s3: S3DataRepositoryConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataRepositoryAssociationResponse {
         let input = CreateDataRepositoryAssociationRequest(
             batchImportMetaDataOnCreate: batchImportMetaDataOnCreate, 
@@ -414,7 +414,7 @@ public struct FSx: AWSService {
     /// Creates an Amazon FSx for Lustre data repository task. A CreateDataRepositoryTask operation will fail if a data repository is not linked to the FSx file system. You use import and export data repository tasks to perform bulk operations between your FSx for Lustre file system and its linked data repositories. An example of a data repository task is exporting any data and metadata changes, including POSIX metadata, to files, directories, and symbolic links (symlinks) from your FSx file system to a linked data repository. You use release data repository tasks to release data from your file system for files that are exported to S3. The metadata of released files remains on the file system so users or applications can still access released files by reading the files again, which will restore data from Amazon S3 to the FSx for Lustre file system. To learn more about data repository tasks, see  Data Repository Tasks.  To learn more about linking a data repository to your file system, see  Linking your file system to an S3 bucket.
     @Sendable
     @inlinable
-    public func createDataRepositoryTask(_ input: CreateDataRepositoryTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataRepositoryTaskResponse {
+    public func createDataRepositoryTask(_ input: CreateDataRepositoryTaskRequest, logger: Logger = .current) async throws -> CreateDataRepositoryTaskResponse {
         try await self.client.execute(
             operation: "CreateDataRepositoryTask", 
             path: "/", 
@@ -446,7 +446,7 @@ public struct FSx: AWSService {
         report: CompletionReport? = nil,
         tags: [Tag]? = nil,
         type: DataRepositoryTaskType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataRepositoryTaskResponse {
         let input = CreateDataRepositoryTaskRequest(
             capacityToRelease: capacityToRelease, 
@@ -464,7 +464,7 @@ public struct FSx: AWSService {
     /// Creates a new Amazon File Cache resource. You can use this operation with a client request token in the request that Amazon File Cache uses to ensure idempotent creation.  If a cache with the specified client request token exists and the parameters match, CreateFileCache returns the description of the existing cache. If a cache with the specified client request token exists and the parameters don't match, this call returns IncompatibleParameterError. If a file cache with the specified client request token doesn't exist, CreateFileCache does the following:    Creates a new, empty Amazon File Cache resource with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the cache in JSON format.    The CreateFileCache call returns while the cache's lifecycle state is still CREATING. You can check the cache creation status by calling the DescribeFileCaches operation, which returns the cache state along with other information.
     @Sendable
     @inlinable
-    public func createFileCache(_ input: CreateFileCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFileCacheResponse {
+    public func createFileCache(_ input: CreateFileCacheRequest, logger: Logger = .current) async throws -> CreateFileCacheResponse {
         try await self.client.execute(
             operation: "CreateFileCache", 
             path: "/", 
@@ -502,7 +502,7 @@ public struct FSx: AWSService {
         storageCapacity: Int? = nil,
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFileCacheResponse {
         let input = CreateFileCacheRequest(
             clientRequestToken: clientRequestToken, 
@@ -523,7 +523,7 @@ public struct FSx: AWSService {
     /// Creates a new, empty Amazon FSx file system. You can create the following supported  Amazon FSx file systems using the CreateFileSystem API operation:   Amazon FSx for Lustre   Amazon FSx for NetApp ONTAP   Amazon FSx for OpenZFS   Amazon FSx for Windows File Server   This operation requires a client request token in the request that Amazon FSx uses to ensure idempotent creation. This means that calling the operation multiple times with the same client request token has no effect. By using the idempotent operation, you can retry a CreateFileSystem operation without the risk of creating an extra file system. This approach can be useful when an initial call fails in a way that makes it unclear whether a file system was created. Examples are if a transport level timeout occurred, or your connection was reset. If you use the same client request token and the initial call created a file system, the client receives success as long as the parameters are the same. If a file system with the specified client request token exists and the parameters match, CreateFileSystem returns the description of the existing file system. If a file system with the specified client request token exists and the parameters don't match, this call returns IncompatibleParameterError. If a file system with the specified client request token doesn't exist, CreateFileSystem does the following:   Creates a new, empty Amazon FSx file system with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the file system in JSON format.    The CreateFileSystem call returns while the file system's lifecycle state is still CREATING. You can check the file-system creation status by calling the DescribeFileSystems operation, which returns the file system state along with other information.
     @Sendable
     @inlinable
-    public func createFileSystem(_ input: CreateFileSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFileSystemResponse {
+    public func createFileSystem(_ input: CreateFileSystemRequest, logger: Logger = .current) async throws -> CreateFileSystemResponse {
         try await self.client.execute(
             operation: "CreateFileSystem", 
             path: "/", 
@@ -567,7 +567,7 @@ public struct FSx: AWSService {
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
         windowsConfiguration: CreateFileSystemWindowsConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFileSystemResponse {
         let input = CreateFileSystemRequest(
             clientRequestToken: clientRequestToken, 
@@ -591,7 +591,7 @@ public struct FSx: AWSService {
     /// Creates a new Amazon FSx for Lustre, Amazon FSx for Windows File Server, or Amazon FSx for OpenZFS file system from an existing Amazon FSx backup. If a file system with the specified client request token exists and the parameters match, this operation returns the description of the file system. If a file system with the specified client request token exists but the parameters don't match, this call returns IncompatibleParameterError. If a file system with the specified client request token doesn't exist, this operation does the following:   Creates a new Amazon FSx file system from backup with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the file system.   Parameters like the Active Directory, default share name, automatic backup, and backup settings default to the parameters of the file system that was backed up, unless overridden. You can explicitly supply other settings. By using the idempotent operation, you can retry a CreateFileSystemFromBackup call without the risk of creating an extra file system. This approach can be useful when an initial call fails in a way that makes it unclear whether a file system was created. Examples are if a transport level timeout occurred, or your connection was reset. If you use the same client request token and the initial call created a file system, the client receives a success message as long as the parameters are the same.  The CreateFileSystemFromBackup call returns while the file system's lifecycle state is still CREATING. You can check the file-system creation status by calling the  DescribeFileSystems operation, which returns the file system state along with other information.
     @Sendable
     @inlinable
-    public func createFileSystemFromBackup(_ input: CreateFileSystemFromBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFileSystemFromBackupResponse {
+    public func createFileSystemFromBackup(_ input: CreateFileSystemFromBackupRequest, logger: Logger = .current) async throws -> CreateFileSystemFromBackupResponse {
         try await self.client.execute(
             operation: "CreateFileSystemFromBackup", 
             path: "/", 
@@ -633,7 +633,7 @@ public struct FSx: AWSService {
         subnetIds: [String]? = nil,
         tags: [Tag]? = nil,
         windowsConfiguration: CreateFileSystemWindowsConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFileSystemFromBackupResponse {
         let input = CreateFileSystemFromBackupRequest(
             backupId: backupId, 
@@ -656,7 +656,7 @@ public struct FSx: AWSService {
     /// Creates a snapshot of an existing Amazon FSx for OpenZFS volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version. If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns IncompatibleParameterError. If a snapshot with the specified client request token doesn't exist, CreateSnapshot does the following:   Creates a new OpenZFS snapshot with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the snapshot.   By using the idempotent operation, you can retry a CreateSnapshot operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same. The CreateSnapshot operation returns while the snapshot's lifecycle state is still CREATING. You can check the snapshot creation status by calling the DescribeSnapshots operation, which returns the snapshot state along with other information.
     @Sendable
     @inlinable
-    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotResponse {
+    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = .current) async throws -> CreateSnapshotResponse {
         try await self.client.execute(
             operation: "CreateSnapshot", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct FSx: AWSService {
         name: String? = nil,
         tags: [Tag]? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotResponse {
         let input = CreateSnapshotRequest(
             clientRequestToken: clientRequestToken, 
@@ -694,7 +694,7 @@ public struct FSx: AWSService {
     /// Creates a storage virtual machine (SVM) for an Amazon FSx for ONTAP file system.
     @Sendable
     @inlinable
-    public func createStorageVirtualMachine(_ input: CreateStorageVirtualMachineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStorageVirtualMachineResponse {
+    public func createStorageVirtualMachine(_ input: CreateStorageVirtualMachineRequest, logger: Logger = .current) async throws -> CreateStorageVirtualMachineResponse {
         try await self.client.execute(
             operation: "CreateStorageVirtualMachine", 
             path: "/", 
@@ -724,7 +724,7 @@ public struct FSx: AWSService {
         rootVolumeSecurityStyle: StorageVirtualMachineRootVolumeSecurityStyle? = nil,
         svmAdminPassword: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStorageVirtualMachineResponse {
         let input = CreateStorageVirtualMachineRequest(
             activeDirectoryConfiguration: activeDirectoryConfiguration, 
@@ -741,7 +741,7 @@ public struct FSx: AWSService {
     /// Creates an FSx for ONTAP or Amazon FSx for OpenZFS storage volume.
     @Sendable
     @inlinable
-    public func createVolume(_ input: CreateVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVolumeResponse {
+    public func createVolume(_ input: CreateVolumeRequest, logger: Logger = .current) async throws -> CreateVolumeResponse {
         try await self.client.execute(
             operation: "CreateVolume", 
             path: "/", 
@@ -769,7 +769,7 @@ public struct FSx: AWSService {
         openZFSConfiguration: CreateOpenZFSVolumeConfiguration? = nil,
         tags: [Tag]? = nil,
         volumeType: VolumeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVolumeResponse {
         let input = CreateVolumeRequest(
             clientRequestToken: clientRequestToken, 
@@ -785,7 +785,7 @@ public struct FSx: AWSService {
     /// Creates a new Amazon FSx for NetApp ONTAP volume from an existing Amazon FSx volume backup.
     @Sendable
     @inlinable
-    public func createVolumeFromBackup(_ input: CreateVolumeFromBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVolumeFromBackupResponse {
+    public func createVolumeFromBackup(_ input: CreateVolumeFromBackupRequest, logger: Logger = .current) async throws -> CreateVolumeFromBackupResponse {
         try await self.client.execute(
             operation: "CreateVolumeFromBackup", 
             path: "/", 
@@ -811,7 +811,7 @@ public struct FSx: AWSService {
         name: String? = nil,
         ontapConfiguration: CreateOntapVolumeConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVolumeFromBackupResponse {
         let input = CreateVolumeFromBackupRequest(
             backupId: backupId, 
@@ -826,7 +826,7 @@ public struct FSx: AWSService {
     /// Deletes an Amazon FSx backup. After deletion, the backup no longer exists, and its data is gone. The DeleteBackup call returns instantly. The backup won't show up in later DescribeBackups calls.  The data in a deleted backup is also deleted and can't be recovered by any means.
     @Sendable
     @inlinable
-    public func deleteBackup(_ input: DeleteBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackupResponse {
+    public func deleteBackup(_ input: DeleteBackupRequest, logger: Logger = .current) async throws -> DeleteBackupResponse {
         try await self.client.execute(
             operation: "DeleteBackup", 
             path: "/", 
@@ -846,7 +846,7 @@ public struct FSx: AWSService {
     public func deleteBackup(
         backupId: String? = nil,
         clientRequestToken: String? = DeleteBackupRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackupResponse {
         let input = DeleteBackupRequest(
             backupId: backupId, 
@@ -858,7 +858,7 @@ public struct FSx: AWSService {
     /// Deletes a data repository association on an Amazon FSx for Lustre file system. Deleting the data repository association unlinks the file system from the Amazon S3 bucket. When deleting a data repository association, you have the option of deleting the data in the file system that corresponds to the data repository association. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding scratch_1 deployment type.
     @Sendable
     @inlinable
-    public func deleteDataRepositoryAssociation(_ input: DeleteDataRepositoryAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataRepositoryAssociationResponse {
+    public func deleteDataRepositoryAssociation(_ input: DeleteDataRepositoryAssociationRequest, logger: Logger = .current) async throws -> DeleteDataRepositoryAssociationResponse {
         try await self.client.execute(
             operation: "DeleteDataRepositoryAssociation", 
             path: "/", 
@@ -880,7 +880,7 @@ public struct FSx: AWSService {
         associationId: String? = nil,
         clientRequestToken: String? = DeleteDataRepositoryAssociationRequest.idempotencyToken(),
         deleteDataInFileSystem: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataRepositoryAssociationResponse {
         let input = DeleteDataRepositoryAssociationRequest(
             associationId: associationId, 
@@ -893,7 +893,7 @@ public struct FSx: AWSService {
     /// Deletes an Amazon File Cache resource. After deletion, the cache no longer exists, and its data is gone. The DeleteFileCache operation returns while the cache has the DELETING status. You can check the cache deletion status by calling the DescribeFileCaches operation, which returns a list of caches in your account. If you pass the cache ID for a deleted cache, the DescribeFileCaches operation returns a FileCacheNotFound error.  The data in a deleted cache is also deleted and can't be recovered by any means.
     @Sendable
     @inlinable
-    public func deleteFileCache(_ input: DeleteFileCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFileCacheResponse {
+    public func deleteFileCache(_ input: DeleteFileCacheRequest, logger: Logger = .current) async throws -> DeleteFileCacheResponse {
         try await self.client.execute(
             operation: "DeleteFileCache", 
             path: "/", 
@@ -913,7 +913,7 @@ public struct FSx: AWSService {
     public func deleteFileCache(
         clientRequestToken: String? = DeleteFileCacheRequest.idempotencyToken(),
         fileCacheId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFileCacheResponse {
         let input = DeleteFileCacheRequest(
             clientRequestToken: clientRequestToken, 
@@ -925,7 +925,7 @@ public struct FSx: AWSService {
     /// Deletes a file system. After deletion, the file system no longer exists, and its data is gone. Any existing automatic backups and snapshots are also deleted. To delete an Amazon FSx for NetApp ONTAP file system, first delete all the volumes and storage virtual machines (SVMs) on the file system. Then provide a FileSystemId value to the DeleteFileSystem operation. Before deleting an Amazon FSx for OpenZFS file system, make sure that there aren't  any Amazon S3 access points attached to any volume. For more information on how to list S3  access points that are attached to volumes, see  Listing S3 access point attachments.  For more information on how to delete S3 access points, see  Deleting an S3 access point attachment. By default, when you delete an Amazon FSx for Windows File Server file system, a final backup is created upon deletion. This final backup isn't subject to the file system's retention policy, and must be manually deleted. To delete an Amazon FSx for Lustre file system, first  unmount it from every connected Amazon EC2 instance, then provide a FileSystemId value to the DeleteFileSystem operation. By default, Amazon FSx will not take a final backup when the DeleteFileSystem operation is invoked. On file systems not linked to an Amazon S3 bucket, set SkipFinalBackup to false to take a final backup of the file system you are deleting. Backups cannot be enabled on S3-linked file systems. To ensure all of your data is written back to S3 before deleting your file system, you can either monitor for the AgeOfOldestQueuedMessage metric to be zero (if using automatic export) or you can run an export data repository task. If you have automatic export enabled and want to use an export data repository task, you have to disable automatic export before executing the export data repository task. The DeleteFileSystem operation returns while the file system has the DELETING status. You can check the file system deletion status by calling the DescribeFileSystems operation, which returns a list of file systems in your account. If you pass the file system ID for a deleted file system, the DescribeFileSystems operation returns a FileSystemNotFound error.  If a data repository task is in a PENDING or EXECUTING state, deleting an Amazon FSx for Lustre file system will fail with an HTTP status code 400 (Bad Request).   The data in a deleted file system is also deleted and can't be recovered by any means.
     @Sendable
     @inlinable
-    public func deleteFileSystem(_ input: DeleteFileSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFileSystemResponse {
+    public func deleteFileSystem(_ input: DeleteFileSystemRequest, logger: Logger = .current) async throws -> DeleteFileSystemResponse {
         try await self.client.execute(
             operation: "DeleteFileSystem", 
             path: "/", 
@@ -951,7 +951,7 @@ public struct FSx: AWSService {
         lustreConfiguration: DeleteFileSystemLustreConfiguration? = nil,
         openZFSConfiguration: DeleteFileSystemOpenZFSConfiguration? = nil,
         windowsConfiguration: DeleteFileSystemWindowsConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFileSystemResponse {
         let input = DeleteFileSystemRequest(
             clientRequestToken: clientRequestToken, 
@@ -966,7 +966,7 @@ public struct FSx: AWSService {
     /// Deletes an Amazon FSx for OpenZFS snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup.  The DeleteSnapshot operation returns instantly. The snapshot appears with the lifecycle status of DELETING until the deletion is complete.
     @Sendable
     @inlinable
-    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotResponse {
+    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = .current) async throws -> DeleteSnapshotResponse {
         try await self.client.execute(
             operation: "DeleteSnapshot", 
             path: "/", 
@@ -986,7 +986,7 @@ public struct FSx: AWSService {
     public func deleteSnapshot(
         clientRequestToken: String? = DeleteSnapshotRequest.idempotencyToken(),
         snapshotId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotResponse {
         let input = DeleteSnapshotRequest(
             clientRequestToken: clientRequestToken, 
@@ -998,7 +998,7 @@ public struct FSx: AWSService {
     /// Deletes an existing Amazon FSx for ONTAP storage virtual machine (SVM). Prior  to deleting an SVM, you must delete all non-root volumes in the SVM, otherwise the operation will fail.
     @Sendable
     @inlinable
-    public func deleteStorageVirtualMachine(_ input: DeleteStorageVirtualMachineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStorageVirtualMachineResponse {
+    public func deleteStorageVirtualMachine(_ input: DeleteStorageVirtualMachineRequest, logger: Logger = .current) async throws -> DeleteStorageVirtualMachineResponse {
         try await self.client.execute(
             operation: "DeleteStorageVirtualMachine", 
             path: "/", 
@@ -1018,7 +1018,7 @@ public struct FSx: AWSService {
     public func deleteStorageVirtualMachine(
         clientRequestToken: String? = DeleteStorageVirtualMachineRequest.idempotencyToken(),
         storageVirtualMachineId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStorageVirtualMachineResponse {
         let input = DeleteStorageVirtualMachineRequest(
             clientRequestToken: clientRequestToken, 
@@ -1030,7 +1030,7 @@ public struct FSx: AWSService {
     /// Deletes an Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volume.
     @Sendable
     @inlinable
-    public func deleteVolume(_ input: DeleteVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVolumeResponse {
+    public func deleteVolume(_ input: DeleteVolumeRequest, logger: Logger = .current) async throws -> DeleteVolumeResponse {
         try await self.client.execute(
             operation: "DeleteVolume", 
             path: "/", 
@@ -1054,7 +1054,7 @@ public struct FSx: AWSService {
         ontapConfiguration: DeleteVolumeOntapConfiguration? = nil,
         openZFSConfiguration: DeleteVolumeOpenZFSConfiguration? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVolumeResponse {
         let input = DeleteVolumeRequest(
             clientRequestToken: clientRequestToken, 
@@ -1068,7 +1068,7 @@ public struct FSx: AWSService {
     /// Returns the description of a specific Amazon FSx backup, if a BackupIds value is provided for that backup. Otherwise, it returns all backups owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all backups, you can optionally specify the MaxResults parameter to limit the number of backups in a response. If more backups remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of the NextToken value from the last response. This operation is used in an iterative process to retrieve a list of your backups. DescribeBackups is called first without a NextToken value. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken value. When using this operation, keep the following in mind:   The operation might return fewer than the MaxResults value of backup descriptions while still including a NextToken value.   The order of the backups returned in the response of one DescribeBackups call and the order of the backups returned across the responses of a multi-call iteration is unspecified.
     @Sendable
     @inlinable
-    public func describeBackups(_ input: DescribeBackupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBackupsResponse {
+    public func describeBackups(_ input: DescribeBackupsRequest, logger: Logger = .current) async throws -> DescribeBackupsResponse {
         try await self.client.execute(
             operation: "DescribeBackups", 
             path: "/", 
@@ -1092,7 +1092,7 @@ public struct FSx: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBackupsResponse {
         let input = DescribeBackupsRequest(
             backupIds: backupIds, 
@@ -1106,7 +1106,7 @@ public struct FSx: AWSService {
     /// Returns the description of specific Amazon FSx for Lustre or Amazon File Cache data repository associations, if one or more AssociationIds values are provided in the request, or if filters are used in the request. Data repository associations are supported on Amazon File Cache resources and all FSx for Lustre 2.12 and 2,15 file systems, excluding scratch_1 deployment type. You can use filters to narrow the response to include just data repository associations for specific file systems (use the file-system-id filter with the ID of the file system) or caches (use the file-cache-id filter with the ID of the cache), or data repository associations for a specific repository type (use the data-repository-type filter with a value of S3 or NFS). If you don't use filters, the response returns all data repository associations owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all data repository associations, you can paginate the response by using the optional MaxResults parameter to limit the number of data repository associations returned in a response. If more data repository associations remain, a NextToken value is returned in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
     @Sendable
     @inlinable
-    public func describeDataRepositoryAssociations(_ input: DescribeDataRepositoryAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataRepositoryAssociationsResponse {
+    public func describeDataRepositoryAssociations(_ input: DescribeDataRepositoryAssociationsRequest, logger: Logger = .current) async throws -> DescribeDataRepositoryAssociationsResponse {
         try await self.client.execute(
             operation: "DescribeDataRepositoryAssociations", 
             path: "/", 
@@ -1130,7 +1130,7 @@ public struct FSx: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataRepositoryAssociationsResponse {
         let input = DescribeDataRepositoryAssociationsRequest(
             associationIds: associationIds, 
@@ -1144,7 +1144,7 @@ public struct FSx: AWSService {
     /// Returns the description of specific Amazon FSx for Lustre or Amazon File Cache data repository tasks, if one or more TaskIds values are provided in the request, or if filters are used in the request.  You can use filters to narrow the response to include just tasks for specific file systems or caches,  or tasks in a specific lifecycle state. Otherwise, it returns all data repository tasks owned  by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all tasks, you can paginate the response by using  the optional MaxResults parameter to limit the number of tasks returned in a response. If more tasks remain, a NextToken value is returned in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
     @Sendable
     @inlinable
-    public func describeDataRepositoryTasks(_ input: DescribeDataRepositoryTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataRepositoryTasksResponse {
+    public func describeDataRepositoryTasks(_ input: DescribeDataRepositoryTasksRequest, logger: Logger = .current) async throws -> DescribeDataRepositoryTasksResponse {
         try await self.client.execute(
             operation: "DescribeDataRepositoryTasks", 
             path: "/", 
@@ -1168,7 +1168,7 @@ public struct FSx: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         taskIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataRepositoryTasksResponse {
         let input = DescribeDataRepositoryTasksRequest(
             filters: filters, 
@@ -1182,7 +1182,7 @@ public struct FSx: AWSService {
     /// Returns the description of a specific Amazon File Cache resource, if a FileCacheIds value is provided for that cache. Otherwise, it returns descriptions of all caches owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all cache descriptions, you can optionally specify the MaxResults parameter to limit the number of descriptions in a response. If more cache descriptions remain, the operation returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response. This operation is used in an iterative process to retrieve a list of your cache descriptions. DescribeFileCaches is called first without a NextTokenvalue. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken. When using this operation, keep the following in mind:   The implementation might return fewer than MaxResults cache descriptions while still including a NextToken value.   The order of caches returned in the response of one DescribeFileCaches call and the order of caches returned across the responses of a multicall iteration is unspecified.
     @Sendable
     @inlinable
-    public func describeFileCaches(_ input: DescribeFileCachesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFileCachesResponse {
+    public func describeFileCaches(_ input: DescribeFileCachesRequest, logger: Logger = .current) async throws -> DescribeFileCachesResponse {
         try await self.client.execute(
             operation: "DescribeFileCaches", 
             path: "/", 
@@ -1204,7 +1204,7 @@ public struct FSx: AWSService {
         fileCacheIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFileCachesResponse {
         let input = DescribeFileCachesRequest(
             fileCacheIds: fileCacheIds, 
@@ -1217,7 +1217,7 @@ public struct FSx: AWSService {
     /// Returns the DNS aliases that are associated with the specified Amazon FSx for Windows File Server file system. A history of  all DNS aliases that have been associated with and disassociated from the file system is available in the list of AdministrativeAction  provided in the DescribeFileSystems operation response.
     @Sendable
     @inlinable
-    public func describeFileSystemAliases(_ input: DescribeFileSystemAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFileSystemAliasesResponse {
+    public func describeFileSystemAliases(_ input: DescribeFileSystemAliasesRequest, logger: Logger = .current) async throws -> DescribeFileSystemAliasesResponse {
         try await self.client.execute(
             operation: "DescribeFileSystemAliases", 
             path: "/", 
@@ -1241,7 +1241,7 @@ public struct FSx: AWSService {
         fileSystemId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFileSystemAliasesResponse {
         let input = DescribeFileSystemAliasesRequest(
             clientRequestToken: clientRequestToken, 
@@ -1255,7 +1255,7 @@ public struct FSx: AWSService {
     /// Returns the description of specific Amazon FSx file systems, if a FileSystemIds value is provided for that file system. Otherwise, it returns descriptions of all file systems owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all file system descriptions, you can optionally specify the MaxResults parameter to limit the number of descriptions in a response. If more file system descriptions remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response. This operation is used in an iterative process to retrieve a list of your file system descriptions. DescribeFileSystems is called first without a NextTokenvalue. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken. When using this operation, keep the following in mind:   The implementation might return fewer than MaxResults file system descriptions while still including a NextToken value.   The order of file systems returned in the response of one DescribeFileSystems call and the order of file systems returned across the responses of a multicall iteration is unspecified.
     @Sendable
     @inlinable
-    public func describeFileSystems(_ input: DescribeFileSystemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFileSystemsResponse {
+    public func describeFileSystems(_ input: DescribeFileSystemsRequest, logger: Logger = .current) async throws -> DescribeFileSystemsResponse {
         try await self.client.execute(
             operation: "DescribeFileSystems", 
             path: "/", 
@@ -1277,7 +1277,7 @@ public struct FSx: AWSService {
         fileSystemIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFileSystemsResponse {
         let input = DescribeFileSystemsRequest(
             fileSystemIds: fileSystemIds, 
@@ -1290,7 +1290,7 @@ public struct FSx: AWSService {
     /// Describes one or more S3 access points attached to Amazon FSx volumes. The requester requires the following permission to perform this action:    fsx:DescribeS3AccessPointAttachments
     @Sendable
     @inlinable
-    public func describeS3AccessPointAttachments(_ input: DescribeS3AccessPointAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeS3AccessPointAttachmentsResponse {
+    public func describeS3AccessPointAttachments(_ input: DescribeS3AccessPointAttachmentsRequest, logger: Logger = .current) async throws -> DescribeS3AccessPointAttachmentsResponse {
         try await self.client.execute(
             operation: "DescribeS3AccessPointAttachments", 
             path: "/", 
@@ -1314,7 +1314,7 @@ public struct FSx: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeS3AccessPointAttachmentsResponse {
         let input = DescribeS3AccessPointAttachmentsRequest(
             filters: filters, 
@@ -1328,7 +1328,7 @@ public struct FSx: AWSService {
     /// Indicates whether participant accounts in your organization can create Amazon FSx for NetApp ONTAP Multi-AZ file systems in subnets that are shared by a virtual private cloud (VPC) owner. For more information, see Creating FSx for ONTAP file systems in shared subnets.
     @Sendable
     @inlinable
-    public func describeSharedVpcConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSharedVpcConfigurationResponse {
+    public func describeSharedVpcConfiguration(logger: Logger = .current) async throws -> DescribeSharedVpcConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeSharedVpcConfiguration", 
             path: "/", 
@@ -1341,7 +1341,7 @@ public struct FSx: AWSService {
     /// Returns the description of specific Amazon FSx for OpenZFS snapshots, if a SnapshotIds value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshots, you can optionally specify the MaxResults parameter to limit the number of snapshots in a response. If more backups remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.  Use this operation in an iterative process to retrieve a list of your snapshots. DescribeSnapshots is called first without a NextToken value. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken value. When using this operation, keep the following in mind:   The operation might return fewer than the MaxResults value of snapshot descriptions while still including a NextToken value.   The order of snapshots returned in the response of one DescribeSnapshots call and the order of backups returned across the responses of a multi-call iteration is unspecified.
     @Sendable
     @inlinable
-    public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotsResponse {
+    public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = .current) async throws -> DescribeSnapshotsResponse {
         try await self.client.execute(
             operation: "DescribeSnapshots", 
             path: "/", 
@@ -1367,7 +1367,7 @@ public struct FSx: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         snapshotIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSnapshotsResponse {
         let input = DescribeSnapshotsRequest(
             filters: filters, 
@@ -1382,7 +1382,7 @@ public struct FSx: AWSService {
     /// Describes one or more Amazon FSx for NetApp ONTAP storage virtual machines (SVMs).
     @Sendable
     @inlinable
-    public func describeStorageVirtualMachines(_ input: DescribeStorageVirtualMachinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStorageVirtualMachinesResponse {
+    public func describeStorageVirtualMachines(_ input: DescribeStorageVirtualMachinesRequest, logger: Logger = .current) async throws -> DescribeStorageVirtualMachinesResponse {
         try await self.client.execute(
             operation: "DescribeStorageVirtualMachines", 
             path: "/", 
@@ -1406,7 +1406,7 @@ public struct FSx: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         storageVirtualMachineIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStorageVirtualMachinesResponse {
         let input = DescribeStorageVirtualMachinesRequest(
             filters: filters, 
@@ -1420,7 +1420,7 @@ public struct FSx: AWSService {
     /// Describes one or more Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volumes.
     @Sendable
     @inlinable
-    public func describeVolumes(_ input: DescribeVolumesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVolumesResponse {
+    public func describeVolumes(_ input: DescribeVolumesRequest, logger: Logger = .current) async throws -> DescribeVolumesResponse {
         try await self.client.execute(
             operation: "DescribeVolumes", 
             path: "/", 
@@ -1444,7 +1444,7 @@ public struct FSx: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         volumeIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVolumesResponse {
         let input = DescribeVolumesRequest(
             filters: filters, 
@@ -1458,7 +1458,7 @@ public struct FSx: AWSService {
     /// Detaches an S3 access point from an Amazon FSx volume and deletes the S3 access point. The requester requires the following permission to perform this action:    fsx:DetachAndDeleteS3AccessPoint     s3:DeleteAccessPoint
     @Sendable
     @inlinable
-    public func detachAndDeleteS3AccessPoint(_ input: DetachAndDeleteS3AccessPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachAndDeleteS3AccessPointResponse {
+    public func detachAndDeleteS3AccessPoint(_ input: DetachAndDeleteS3AccessPointRequest, logger: Logger = .current) async throws -> DetachAndDeleteS3AccessPointResponse {
         try await self.client.execute(
             operation: "DetachAndDeleteS3AccessPoint", 
             path: "/", 
@@ -1478,7 +1478,7 @@ public struct FSx: AWSService {
     public func detachAndDeleteS3AccessPoint(
         clientRequestToken: String? = DetachAndDeleteS3AccessPointRequest.idempotencyToken(),
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachAndDeleteS3AccessPointResponse {
         let input = DetachAndDeleteS3AccessPointRequest(
             clientRequestToken: clientRequestToken, 
@@ -1490,7 +1490,7 @@ public struct FSx: AWSService {
     /// Use this action to disassociate, or remove, one or more Domain Name Service (DNS) aliases  from an Amazon FSx for Windows File Server file system. If you attempt to disassociate a DNS alias that is not  associated with the file system, Amazon FSx responds with an HTTP status code 400 (Bad Request). For more information, see  Working with DNS Aliases. The system generated response showing the DNS aliases that  Amazon FSx is attempting to disassociate from the file system.  Use the  API  operation to monitor the status of the aliases Amazon FSx is  disassociating with the file system.
     @Sendable
     @inlinable
-    public func disassociateFileSystemAliases(_ input: DisassociateFileSystemAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFileSystemAliasesResponse {
+    public func disassociateFileSystemAliases(_ input: DisassociateFileSystemAliasesRequest, logger: Logger = .current) async throws -> DisassociateFileSystemAliasesResponse {
         try await self.client.execute(
             operation: "DisassociateFileSystemAliases", 
             path: "/", 
@@ -1512,7 +1512,7 @@ public struct FSx: AWSService {
         aliases: [String]? = nil,
         clientRequestToken: String? = DisassociateFileSystemAliasesRequest.idempotencyToken(),
         fileSystemId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFileSystemAliasesResponse {
         let input = DisassociateFileSystemAliasesRequest(
             aliases: aliases, 
@@ -1525,7 +1525,7 @@ public struct FSx: AWSService {
     /// Lists tags for Amazon FSx resources. When retrieving all tags, you can optionally specify the MaxResults parameter to limit the number of tags in a response. If more tags remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response. This action is used in an iterative process to retrieve a list of your tags. ListTagsForResource is called first without a NextTokenvalue. Then the action continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken. When using this action, keep the following in mind:   The implementation might return fewer than MaxResults file system descriptions while still including a NextToken value.   The order of tags returned in the response of one ListTagsForResource call and the order of tags returned across the responses of a multi-call iteration is unspecified.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1547,7 +1547,7 @@ public struct FSx: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -1560,7 +1560,7 @@ public struct FSx: AWSService {
     /// Releases the file system lock from an Amazon FSx for OpenZFS file system.
     @Sendable
     @inlinable
-    public func releaseFileSystemNfsV3Locks(_ input: ReleaseFileSystemNfsV3LocksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReleaseFileSystemNfsV3LocksResponse {
+    public func releaseFileSystemNfsV3Locks(_ input: ReleaseFileSystemNfsV3LocksRequest, logger: Logger = .current) async throws -> ReleaseFileSystemNfsV3LocksResponse {
         try await self.client.execute(
             operation: "ReleaseFileSystemNfsV3Locks", 
             path: "/", 
@@ -1580,7 +1580,7 @@ public struct FSx: AWSService {
     public func releaseFileSystemNfsV3Locks(
         clientRequestToken: String? = ReleaseFileSystemNfsV3LocksRequest.idempotencyToken(),
         fileSystemId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReleaseFileSystemNfsV3LocksResponse {
         let input = ReleaseFileSystemNfsV3LocksRequest(
             clientRequestToken: clientRequestToken, 
@@ -1592,7 +1592,7 @@ public struct FSx: AWSService {
     /// Returns an Amazon FSx for OpenZFS volume to the state saved by the specified snapshot.
     @Sendable
     @inlinable
-    public func restoreVolumeFromSnapshot(_ input: RestoreVolumeFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreVolumeFromSnapshotResponse {
+    public func restoreVolumeFromSnapshot(_ input: RestoreVolumeFromSnapshotRequest, logger: Logger = .current) async throws -> RestoreVolumeFromSnapshotResponse {
         try await self.client.execute(
             operation: "RestoreVolumeFromSnapshot", 
             path: "/", 
@@ -1616,7 +1616,7 @@ public struct FSx: AWSService {
         options: [RestoreOpenZFSVolumeOption]? = nil,
         snapshotId: String? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreVolumeFromSnapshotResponse {
         let input = RestoreVolumeFromSnapshotRequest(
             clientRequestToken: clientRequestToken, 
@@ -1630,7 +1630,7 @@ public struct FSx: AWSService {
     /// After performing steps to repair the Active Directory configuration of an FSx for Windows File Server file system, use this action to  initiate the process of Amazon FSx attempting to reconnect to the file system.
     @Sendable
     @inlinable
-    public func startMisconfiguredStateRecovery(_ input: StartMisconfiguredStateRecoveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMisconfiguredStateRecoveryResponse {
+    public func startMisconfiguredStateRecovery(_ input: StartMisconfiguredStateRecoveryRequest, logger: Logger = .current) async throws -> StartMisconfiguredStateRecoveryResponse {
         try await self.client.execute(
             operation: "StartMisconfiguredStateRecovery", 
             path: "/", 
@@ -1650,7 +1650,7 @@ public struct FSx: AWSService {
     public func startMisconfiguredStateRecovery(
         clientRequestToken: String? = StartMisconfiguredStateRecoveryRequest.idempotencyToken(),
         fileSystemId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMisconfiguredStateRecoveryResponse {
         let input = StartMisconfiguredStateRecoveryRequest(
             clientRequestToken: clientRequestToken, 
@@ -1662,7 +1662,7 @@ public struct FSx: AWSService {
     /// Tags an Amazon FSx resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1682,7 +1682,7 @@ public struct FSx: AWSService {
     public func tagResource(
         resourceARN: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1694,7 +1694,7 @@ public struct FSx: AWSService {
     /// This action removes a tag from an Amazon FSx resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1714,7 +1714,7 @@ public struct FSx: AWSService {
     public func untagResource(
         resourceARN: String? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1726,7 +1726,7 @@ public struct FSx: AWSService {
     /// Updates the configuration of an existing data repository association on an Amazon FSx for Lustre file system. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding scratch_1 deployment type.
     @Sendable
     @inlinable
-    public func updateDataRepositoryAssociation(_ input: UpdateDataRepositoryAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataRepositoryAssociationResponse {
+    public func updateDataRepositoryAssociation(_ input: UpdateDataRepositoryAssociationRequest, logger: Logger = .current) async throws -> UpdateDataRepositoryAssociationResponse {
         try await self.client.execute(
             operation: "UpdateDataRepositoryAssociation", 
             path: "/", 
@@ -1750,7 +1750,7 @@ public struct FSx: AWSService {
         clientRequestToken: String? = UpdateDataRepositoryAssociationRequest.idempotencyToken(),
         importedFileChunkSize: Int? = nil,
         s3: S3DataRepositoryConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataRepositoryAssociationResponse {
         let input = UpdateDataRepositoryAssociationRequest(
             associationId: associationId, 
@@ -1764,7 +1764,7 @@ public struct FSx: AWSService {
     /// Updates the configuration of an existing Amazon File Cache resource. You can update multiple properties in a single request.
     @Sendable
     @inlinable
-    public func updateFileCache(_ input: UpdateFileCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFileCacheResponse {
+    public func updateFileCache(_ input: UpdateFileCacheRequest, logger: Logger = .current) async throws -> UpdateFileCacheResponse {
         try await self.client.execute(
             operation: "UpdateFileCache", 
             path: "/", 
@@ -1786,7 +1786,7 @@ public struct FSx: AWSService {
         clientRequestToken: String? = UpdateFileCacheRequest.idempotencyToken(),
         fileCacheId: String? = nil,
         lustreConfiguration: UpdateFileCacheLustreConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFileCacheResponse {
         let input = UpdateFileCacheRequest(
             clientRequestToken: clientRequestToken, 
@@ -1799,7 +1799,7 @@ public struct FSx: AWSService {
     /// Use this operation to update the configuration of an existing Amazon FSx file system. You can update multiple properties in a single request. For FSx for Windows File Server file systems, you can update the following properties:    AuditLogConfiguration     AutomaticBackupRetentionDays     DailyAutomaticBackupStartTime     DiskIopsConfiguration     SelfManagedActiveDirectoryConfiguration     StorageCapacity     StorageType     ThroughputCapacity     WeeklyMaintenanceStartTime    For FSx for Lustre file systems, you can update the following properties:    AutoImportPolicy     AutomaticBackupRetentionDays     DailyAutomaticBackupStartTime     DataCompressionType     FileSystemTypeVersion     LogConfiguration     LustreReadCacheConfiguration     LustreRootSquashConfiguration     MetadataConfiguration     PerUnitStorageThroughput     StorageCapacity     ThroughputCapacity     WeeklyMaintenanceStartTime    For FSx for ONTAP file systems, you can update the following properties:    AddRouteTableIds     AutomaticBackupRetentionDays     DailyAutomaticBackupStartTime     DiskIopsConfiguration     EndpointIpv6AddressRange     FsxAdminPassword     HAPairs     RemoveRouteTableIds     StorageCapacity     ThroughputCapacity     ThroughputCapacityPerHAPair     WeeklyMaintenanceStartTime    For FSx for OpenZFS file systems, you can update the following properties:    AddRouteTableIds     AutomaticBackupRetentionDays     CopyTagsToBackups     CopyTagsToVolumes     DailyAutomaticBackupStartTime     DiskIopsConfiguration     EndpointIpv6AddressRange     ReadCacheConfiguration     RemoveRouteTableIds     StorageCapacity     ThroughputCapacity     WeeklyMaintenanceStartTime
     @Sendable
     @inlinable
-    public func updateFileSystem(_ input: UpdateFileSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFileSystemResponse {
+    public func updateFileSystem(_ input: UpdateFileSystemRequest, logger: Logger = .current) async throws -> UpdateFileSystemResponse {
         try await self.client.execute(
             operation: "UpdateFileSystem", 
             path: "/", 
@@ -1835,7 +1835,7 @@ public struct FSx: AWSService {
         storageCapacity: Int? = nil,
         storageType: StorageType? = nil,
         windowsConfiguration: UpdateFileSystemWindowsConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFileSystemResponse {
         let input = UpdateFileSystemRequest(
             clientRequestToken: clientRequestToken, 
@@ -1855,7 +1855,7 @@ public struct FSx: AWSService {
     /// Configures whether participant accounts in your organization can create Amazon FSx for NetApp ONTAP Multi-AZ file systems in subnets that are shared by a virtual private cloud (VPC) owner. For more information, see the Amazon FSx for NetApp ONTAP User Guide.  We strongly recommend that participant-created Multi-AZ file systems in the shared VPC are deleted before you disable this feature. Once the feature is disabled, these file systems will enter a MISCONFIGURED state and behave like Single-AZ file systems. For more information, see Important considerations before disabling shared VPC support for Multi-AZ file systems.
     @Sendable
     @inlinable
-    public func updateSharedVpcConfiguration(_ input: UpdateSharedVpcConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSharedVpcConfigurationResponse {
+    public func updateSharedVpcConfiguration(_ input: UpdateSharedVpcConfigurationRequest, logger: Logger = .current) async throws -> UpdateSharedVpcConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateSharedVpcConfiguration", 
             path: "/", 
@@ -1875,7 +1875,7 @@ public struct FSx: AWSService {
     public func updateSharedVpcConfiguration(
         clientRequestToken: String? = UpdateSharedVpcConfigurationRequest.idempotencyToken(),
         enableFsxRouteTableUpdatesFromParticipantAccounts: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSharedVpcConfigurationResponse {
         let input = UpdateSharedVpcConfigurationRequest(
             clientRequestToken: clientRequestToken, 
@@ -1887,7 +1887,7 @@ public struct FSx: AWSService {
     /// Updates the name of an Amazon FSx for OpenZFS snapshot.
     @Sendable
     @inlinable
-    public func updateSnapshot(_ input: UpdateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapshotResponse {
+    public func updateSnapshot(_ input: UpdateSnapshotRequest, logger: Logger = .current) async throws -> UpdateSnapshotResponse {
         try await self.client.execute(
             operation: "UpdateSnapshot", 
             path: "/", 
@@ -1909,7 +1909,7 @@ public struct FSx: AWSService {
         clientRequestToken: String? = UpdateSnapshotRequest.idempotencyToken(),
         name: String? = nil,
         snapshotId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSnapshotResponse {
         let input = UpdateSnapshotRequest(
             clientRequestToken: clientRequestToken, 
@@ -1922,7 +1922,7 @@ public struct FSx: AWSService {
     /// Updates an FSx for ONTAP storage virtual machine (SVM).
     @Sendable
     @inlinable
-    public func updateStorageVirtualMachine(_ input: UpdateStorageVirtualMachineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStorageVirtualMachineResponse {
+    public func updateStorageVirtualMachine(_ input: UpdateStorageVirtualMachineRequest, logger: Logger = .current) async throws -> UpdateStorageVirtualMachineResponse {
         try await self.client.execute(
             operation: "UpdateStorageVirtualMachine", 
             path: "/", 
@@ -1946,7 +1946,7 @@ public struct FSx: AWSService {
         clientRequestToken: String? = UpdateStorageVirtualMachineRequest.idempotencyToken(),
         storageVirtualMachineId: String? = nil,
         svmAdminPassword: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStorageVirtualMachineResponse {
         let input = UpdateStorageVirtualMachineRequest(
             activeDirectoryConfiguration: activeDirectoryConfiguration, 
@@ -1960,7 +1960,7 @@ public struct FSx: AWSService {
     /// Updates the configuration of an Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volume.
     @Sendable
     @inlinable
-    public func updateVolume(_ input: UpdateVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVolumeResponse {
+    public func updateVolume(_ input: UpdateVolumeRequest, logger: Logger = .current) async throws -> UpdateVolumeResponse {
         try await self.client.execute(
             operation: "UpdateVolume", 
             path: "/", 
@@ -1986,7 +1986,7 @@ public struct FSx: AWSService {
         ontapConfiguration: UpdateOntapVolumeConfiguration? = nil,
         openZFSConfiguration: UpdateOpenZFSVolumeConfiguration? = nil,
         volumeId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVolumeResponse {
         let input = UpdateVolumeRequest(
             clientRequestToken: clientRequestToken, 
@@ -2020,7 +2020,7 @@ extension FSx {
     @inlinable
     public func describeBackupsPaginator(
         _ input: DescribeBackupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBackupsRequest, DescribeBackupsResponse> {
         return .init(
             input: input,
@@ -2042,7 +2042,7 @@ extension FSx {
         backupIds: [String]? = nil,
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBackupsRequest, DescribeBackupsResponse> {
         let input = DescribeBackupsRequest(
             backupIds: backupIds, 
@@ -2060,7 +2060,7 @@ extension FSx {
     @inlinable
     public func describeDataRepositoryAssociationsPaginator(
         _ input: DescribeDataRepositoryAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataRepositoryAssociationsRequest, DescribeDataRepositoryAssociationsResponse> {
         return .init(
             input: input,
@@ -2082,7 +2082,7 @@ extension FSx {
         associationIds: [String]? = nil,
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataRepositoryAssociationsRequest, DescribeDataRepositoryAssociationsResponse> {
         let input = DescribeDataRepositoryAssociationsRequest(
             associationIds: associationIds, 
@@ -2100,7 +2100,7 @@ extension FSx {
     @inlinable
     public func describeDataRepositoryTasksPaginator(
         _ input: DescribeDataRepositoryTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataRepositoryTasksRequest, DescribeDataRepositoryTasksResponse> {
         return .init(
             input: input,
@@ -2122,7 +2122,7 @@ extension FSx {
         filters: [DataRepositoryTaskFilter]? = nil,
         maxResults: Int? = nil,
         taskIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataRepositoryTasksRequest, DescribeDataRepositoryTasksResponse> {
         let input = DescribeDataRepositoryTasksRequest(
             filters: filters, 
@@ -2140,7 +2140,7 @@ extension FSx {
     @inlinable
     public func describeFileCachesPaginator(
         _ input: DescribeFileCachesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFileCachesRequest, DescribeFileCachesResponse> {
         return .init(
             input: input,
@@ -2160,7 +2160,7 @@ extension FSx {
     public func describeFileCachesPaginator(
         fileCacheIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFileCachesRequest, DescribeFileCachesResponse> {
         let input = DescribeFileCachesRequest(
             fileCacheIds: fileCacheIds, 
@@ -2177,7 +2177,7 @@ extension FSx {
     @inlinable
     public func describeFileSystemAliasesPaginator(
         _ input: DescribeFileSystemAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFileSystemAliasesRequest, DescribeFileSystemAliasesResponse> {
         return .init(
             input: input,
@@ -2199,7 +2199,7 @@ extension FSx {
         clientRequestToken: String? = DescribeFileSystemAliasesRequest.idempotencyToken(),
         fileSystemId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFileSystemAliasesRequest, DescribeFileSystemAliasesResponse> {
         let input = DescribeFileSystemAliasesRequest(
             clientRequestToken: clientRequestToken, 
@@ -2217,7 +2217,7 @@ extension FSx {
     @inlinable
     public func describeFileSystemsPaginator(
         _ input: DescribeFileSystemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFileSystemsRequest, DescribeFileSystemsResponse> {
         return .init(
             input: input,
@@ -2237,7 +2237,7 @@ extension FSx {
     public func describeFileSystemsPaginator(
         fileSystemIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFileSystemsRequest, DescribeFileSystemsResponse> {
         let input = DescribeFileSystemsRequest(
             fileSystemIds: fileSystemIds, 
@@ -2254,7 +2254,7 @@ extension FSx {
     @inlinable
     public func describeS3AccessPointAttachmentsPaginator(
         _ input: DescribeS3AccessPointAttachmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeS3AccessPointAttachmentsRequest, DescribeS3AccessPointAttachmentsResponse> {
         return .init(
             input: input,
@@ -2276,7 +2276,7 @@ extension FSx {
         filters: [S3AccessPointAttachmentsFilter]? = nil,
         maxResults: Int? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeS3AccessPointAttachmentsRequest, DescribeS3AccessPointAttachmentsResponse> {
         let input = DescribeS3AccessPointAttachmentsRequest(
             filters: filters, 
@@ -2294,7 +2294,7 @@ extension FSx {
     @inlinable
     public func describeSnapshotsPaginator(
         _ input: DescribeSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsRequest, DescribeSnapshotsResponse> {
         return .init(
             input: input,
@@ -2318,7 +2318,7 @@ extension FSx {
         includeShared: Bool? = nil,
         maxResults: Int? = nil,
         snapshotIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsRequest, DescribeSnapshotsResponse> {
         let input = DescribeSnapshotsRequest(
             filters: filters, 
@@ -2337,7 +2337,7 @@ extension FSx {
     @inlinable
     public func describeStorageVirtualMachinesPaginator(
         _ input: DescribeStorageVirtualMachinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeStorageVirtualMachinesRequest, DescribeStorageVirtualMachinesResponse> {
         return .init(
             input: input,
@@ -2359,7 +2359,7 @@ extension FSx {
         filters: [StorageVirtualMachineFilter]? = nil,
         maxResults: Int? = nil,
         storageVirtualMachineIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeStorageVirtualMachinesRequest, DescribeStorageVirtualMachinesResponse> {
         let input = DescribeStorageVirtualMachinesRequest(
             filters: filters, 
@@ -2377,7 +2377,7 @@ extension FSx {
     @inlinable
     public func describeVolumesPaginator(
         _ input: DescribeVolumesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeVolumesRequest, DescribeVolumesResponse> {
         return .init(
             input: input,
@@ -2399,7 +2399,7 @@ extension FSx {
         filters: [VolumeFilter]? = nil,
         maxResults: Int? = nil,
         volumeIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeVolumesRequest, DescribeVolumesResponse> {
         let input = DescribeVolumesRequest(
             filters: filters, 
@@ -2417,7 +2417,7 @@ extension FSx {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -2437,7 +2437,7 @@ extension FSx {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 

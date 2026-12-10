@@ -128,7 +128,7 @@ public struct MediaLive: AWSService {
     /// Accept an incoming input device transfer. The ownership of the device will transfer to your AWS account.
     @Sendable
     @inlinable
-    public func acceptInputDeviceTransfer(_ input: AcceptInputDeviceTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptInputDeviceTransferResponse {
+    public func acceptInputDeviceTransfer(_ input: AcceptInputDeviceTransferRequest, logger: Logger = .current) async throws -> AcceptInputDeviceTransferResponse {
         try await self.client.execute(
             operation: "AcceptInputDeviceTransfer", 
             path: "/prod/inputDevices/{InputDeviceId}/accept", 
@@ -146,7 +146,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func acceptInputDeviceTransfer(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptInputDeviceTransferResponse {
         let input = AcceptInputDeviceTransferRequest(
             inputDeviceId: inputDeviceId
@@ -157,7 +157,7 @@ public struct MediaLive: AWSService {
     /// Starts delete of resources.
     @Sendable
     @inlinable
-    public func batchDelete(_ input: BatchDeleteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteResponse {
+    public func batchDelete(_ input: BatchDeleteRequest, logger: Logger = .current) async throws -> BatchDeleteResponse {
         try await self.client.execute(
             operation: "BatchDelete", 
             path: "/prod/batch/delete", 
@@ -181,7 +181,7 @@ public struct MediaLive: AWSService {
         inputIds: [String]? = nil,
         inputSecurityGroupIds: [String]? = nil,
         multiplexIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteResponse {
         let input = BatchDeleteRequest(
             channelIds: channelIds, 
@@ -195,7 +195,7 @@ public struct MediaLive: AWSService {
     /// Starts existing resources
     @Sendable
     @inlinable
-    public func batchStart(_ input: BatchStartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchStartResponse {
+    public func batchStart(_ input: BatchStartRequest, logger: Logger = .current) async throws -> BatchStartResponse {
         try await self.client.execute(
             operation: "BatchStart", 
             path: "/prod/batch/start", 
@@ -215,7 +215,7 @@ public struct MediaLive: AWSService {
     public func batchStart(
         channelIds: [String]? = nil,
         multiplexIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchStartResponse {
         let input = BatchStartRequest(
             channelIds: channelIds, 
@@ -227,7 +227,7 @@ public struct MediaLive: AWSService {
     /// Stops running resources
     @Sendable
     @inlinable
-    public func batchStop(_ input: BatchStopRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchStopResponse {
+    public func batchStop(_ input: BatchStopRequest, logger: Logger = .current) async throws -> BatchStopResponse {
         try await self.client.execute(
             operation: "BatchStop", 
             path: "/prod/batch/stop", 
@@ -247,7 +247,7 @@ public struct MediaLive: AWSService {
     public func batchStop(
         channelIds: [String]? = nil,
         multiplexIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchStopResponse {
         let input = BatchStopRequest(
             channelIds: channelIds, 
@@ -259,7 +259,7 @@ public struct MediaLive: AWSService {
     /// Update a channel schedule
     @Sendable
     @inlinable
-    public func batchUpdateSchedule(_ input: BatchUpdateScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateScheduleResponse {
+    public func batchUpdateSchedule(_ input: BatchUpdateScheduleRequest, logger: Logger = .current) async throws -> BatchUpdateScheduleResponse {
         try await self.client.execute(
             operation: "BatchUpdateSchedule", 
             path: "/prod/channels/{ChannelId}/schedule", 
@@ -281,7 +281,7 @@ public struct MediaLive: AWSService {
         channelId: String,
         creates: BatchScheduleActionCreateRequest? = nil,
         deletes: BatchScheduleActionDeleteRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateScheduleResponse {
         let input = BatchUpdateScheduleRequest(
             channelId: channelId, 
@@ -294,7 +294,7 @@ public struct MediaLive: AWSService {
     /// Cancel an input device transfer that you have requested.
     @Sendable
     @inlinable
-    public func cancelInputDeviceTransfer(_ input: CancelInputDeviceTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelInputDeviceTransferResponse {
+    public func cancelInputDeviceTransfer(_ input: CancelInputDeviceTransferRequest, logger: Logger = .current) async throws -> CancelInputDeviceTransferResponse {
         try await self.client.execute(
             operation: "CancelInputDeviceTransfer", 
             path: "/prod/inputDevices/{InputDeviceId}/cancel", 
@@ -312,7 +312,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func cancelInputDeviceTransfer(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelInputDeviceTransferResponse {
         let input = CancelInputDeviceTransferRequest(
             inputDeviceId: inputDeviceId
@@ -323,7 +323,7 @@ public struct MediaLive: AWSService {
     /// Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will own the device.
     @Sendable
     @inlinable
-    public func claimDevice(_ input: ClaimDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClaimDeviceResponse {
+    public func claimDevice(_ input: ClaimDeviceRequest, logger: Logger = .current) async throws -> ClaimDeviceResponse {
         try await self.client.execute(
             operation: "ClaimDevice", 
             path: "/prod/claimDevice", 
@@ -341,7 +341,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func claimDevice(
         id: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClaimDeviceResponse {
         let input = ClaimDeviceRequest(
             id: id
@@ -352,7 +352,7 @@ public struct MediaLive: AWSService {
     /// Creates a new channel
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/prod/channels", 
@@ -406,7 +406,7 @@ public struct MediaLive: AWSService {
         roleArn: String? = nil,
         tags: [String: String]? = nil,
         vpc: VpcOutputSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             anywhereSettings: anywhereSettings, 
@@ -435,7 +435,7 @@ public struct MediaLive: AWSService {
     /// Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association means that all the Channels in the group are able to run on any of the Nodes associated with the group.
     @Sendable
     @inlinable
-    public func createChannelPlacementGroup(_ input: CreateChannelPlacementGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelPlacementGroupResponse {
+    public func createChannelPlacementGroup(_ input: CreateChannelPlacementGroupRequest, logger: Logger = .current) async throws -> CreateChannelPlacementGroupResponse {
         try await self.client.execute(
             operation: "CreateChannelPlacementGroup", 
             path: "/prod/clusters/{ClusterId}/channelplacementgroups", 
@@ -461,7 +461,7 @@ public struct MediaLive: AWSService {
         nodes: [String]? = nil,
         requestId: String? = CreateChannelPlacementGroupRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelPlacementGroupResponse {
         let input = CreateChannelPlacementGroupRequest(
             clusterId: clusterId, 
@@ -476,7 +476,7 @@ public struct MediaLive: AWSService {
     /// Creates a cloudwatch alarm template to dynamically generate cloudwatch metric alarms on targeted resource types.
     @Sendable
     @inlinable
-    public func createCloudWatchAlarmTemplate(_ input: CreateCloudWatchAlarmTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudWatchAlarmTemplateResponse {
+    public func createCloudWatchAlarmTemplate(_ input: CreateCloudWatchAlarmTemplateRequest, logger: Logger = .current) async throws -> CreateCloudWatchAlarmTemplateResponse {
         try await self.client.execute(
             operation: "CreateCloudWatchAlarmTemplate", 
             path: "/prod/cloudwatch-alarm-templates", 
@@ -520,7 +520,7 @@ public struct MediaLive: AWSService {
         targetResourceType: CloudWatchAlarmTemplateTargetResourceType? = nil,
         threshold: Double? = nil,
         treatMissingData: CloudWatchAlarmTemplateTreatMissingData? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudWatchAlarmTemplateResponse {
         let input = CreateCloudWatchAlarmTemplateRequest(
             comparisonOperator: comparisonOperator, 
@@ -544,7 +544,7 @@ public struct MediaLive: AWSService {
     /// Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically creating alarms.
     @Sendable
     @inlinable
-    public func createCloudWatchAlarmTemplateGroup(_ input: CreateCloudWatchAlarmTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudWatchAlarmTemplateGroupResponse {
+    public func createCloudWatchAlarmTemplateGroup(_ input: CreateCloudWatchAlarmTemplateGroupRequest, logger: Logger = .current) async throws -> CreateCloudWatchAlarmTemplateGroupResponse {
         try await self.client.execute(
             operation: "CreateCloudWatchAlarmTemplateGroup", 
             path: "/prod/cloudwatch-alarm-template-groups", 
@@ -568,7 +568,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         requestId: String? = CreateCloudWatchAlarmTemplateGroupRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudWatchAlarmTemplateGroupResponse {
         let input = CreateCloudWatchAlarmTemplateGroupRequest(
             description: description, 
@@ -582,7 +582,7 @@ public struct MediaLive: AWSService {
     /// Create a new Cluster.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/prod/clusters", 
@@ -610,7 +610,7 @@ public struct MediaLive: AWSService {
         networkSettings: ClusterNetworkSettingsCreateRequest? = nil,
         requestId: String? = CreateClusterRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             clusterType: clusterType, 
@@ -626,7 +626,7 @@ public struct MediaLive: AWSService {
     /// Creates an eventbridge rule template to monitor events and send notifications to your targeted resources.
     @Sendable
     @inlinable
-    public func createEventBridgeRuleTemplate(_ input: CreateEventBridgeRuleTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventBridgeRuleTemplateResponse {
+    public func createEventBridgeRuleTemplate(_ input: CreateEventBridgeRuleTemplateRequest, logger: Logger = .current) async throws -> CreateEventBridgeRuleTemplateResponse {
         try await self.client.execute(
             operation: "CreateEventBridgeRuleTemplate", 
             path: "/prod/eventbridge-rule-templates", 
@@ -656,7 +656,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         requestId: String? = CreateEventBridgeRuleTemplateRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventBridgeRuleTemplateResponse {
         let input = CreateEventBridgeRuleTemplateRequest(
             description: description, 
@@ -673,7 +673,7 @@ public struct MediaLive: AWSService {
     /// Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically creating notification rules.
     @Sendable
     @inlinable
-    public func createEventBridgeRuleTemplateGroup(_ input: CreateEventBridgeRuleTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventBridgeRuleTemplateGroupResponse {
+    public func createEventBridgeRuleTemplateGroup(_ input: CreateEventBridgeRuleTemplateGroupRequest, logger: Logger = .current) async throws -> CreateEventBridgeRuleTemplateGroupResponse {
         try await self.client.execute(
             operation: "CreateEventBridgeRuleTemplateGroup", 
             path: "/prod/eventbridge-rule-template-groups", 
@@ -697,7 +697,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         requestId: String? = CreateEventBridgeRuleTemplateGroupRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventBridgeRuleTemplateGroupResponse {
         let input = CreateEventBridgeRuleTemplateGroupRequest(
             description: description, 
@@ -711,7 +711,7 @@ public struct MediaLive: AWSService {
     /// Create an input
     @Sendable
     @inlinable
-    public func createInput(_ input: CreateInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInputResponse {
+    public func createInput(_ input: CreateInputRequest, logger: Logger = .current) async throws -> CreateInputResponse {
         try await self.client.execute(
             operation: "CreateInput", 
             path: "/prod/inputs", 
@@ -761,7 +761,7 @@ public struct MediaLive: AWSService {
         tags: [String: String]? = nil,
         type: InputType? = nil,
         vpc: InputVpcRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInputResponse {
         let input = CreateInputRequest(
             destinations: destinations, 
@@ -788,7 +788,7 @@ public struct MediaLive: AWSService {
     /// Creates a Input Security Group
     @Sendable
     @inlinable
-    public func createInputSecurityGroup(_ input: CreateInputSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInputSecurityGroupResponse {
+    public func createInputSecurityGroup(_ input: CreateInputSecurityGroupRequest, logger: Logger = .current) async throws -> CreateInputSecurityGroupResponse {
         try await self.client.execute(
             operation: "CreateInputSecurityGroup", 
             path: "/prod/inputSecurityGroups", 
@@ -808,7 +808,7 @@ public struct MediaLive: AWSService {
     public func createInputSecurityGroup(
         tags: [String: String]? = nil,
         whitelistRules: [InputWhitelistRuleCidr]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInputSecurityGroupResponse {
         let input = CreateInputSecurityGroupRequest(
             tags: tags, 
@@ -820,7 +820,7 @@ public struct MediaLive: AWSService {
     /// Create a new multiplex.
     @Sendable
     @inlinable
-    public func createMultiplex(_ input: CreateMultiplexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMultiplexResponse {
+    public func createMultiplex(_ input: CreateMultiplexRequest, logger: Logger = .current) async throws -> CreateMultiplexResponse {
         try await self.client.execute(
             operation: "CreateMultiplex", 
             path: "/prod/multiplexes", 
@@ -846,7 +846,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         requestId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMultiplexResponse {
         let input = CreateMultiplexRequest(
             availabilityZones: availabilityZones, 
@@ -861,7 +861,7 @@ public struct MediaLive: AWSService {
     /// Create a new program in the multiplex.
     @Sendable
     @inlinable
-    public func createMultiplexProgram(_ input: CreateMultiplexProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMultiplexProgramResponse {
+    public func createMultiplexProgram(_ input: CreateMultiplexProgramRequest, logger: Logger = .current) async throws -> CreateMultiplexProgramResponse {
         try await self.client.execute(
             operation: "CreateMultiplexProgram", 
             path: "/prod/multiplexes/{MultiplexId}/programs", 
@@ -885,7 +885,7 @@ public struct MediaLive: AWSService {
         multiplexProgramSettings: MultiplexProgramSettings? = nil,
         programName: String? = nil,
         requestId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMultiplexProgramResponse {
         let input = CreateMultiplexProgramRequest(
             multiplexId: multiplexId, 
@@ -899,7 +899,7 @@ public struct MediaLive: AWSService {
     /// Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere with required information about the network in your organization that you are using for video encoding using MediaLive.
     @Sendable
     @inlinable
-    public func createNetwork(_ input: CreateNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkResponse {
+    public func createNetwork(_ input: CreateNetworkRequest, logger: Logger = .current) async throws -> CreateNetworkResponse {
         try await self.client.execute(
             operation: "CreateNetwork", 
             path: "/prod/networks", 
@@ -925,7 +925,7 @@ public struct MediaLive: AWSService {
         requestId: String? = CreateNetworkRequest.idempotencyToken(),
         routes: [RouteCreateRequest]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkResponse {
         let input = CreateNetworkRequest(
             ipPools: ipPools, 
@@ -940,7 +940,7 @@ public struct MediaLive: AWSService {
     /// Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a Node to another Cluster.
     @Sendable
     @inlinable
-    public func createNode(_ input: CreateNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNodeResponse {
+    public func createNode(_ input: CreateNodeRequest, logger: Logger = .current) async throws -> CreateNodeResponse {
         try await self.client.execute(
             operation: "CreateNode", 
             path: "/prod/clusters/{ClusterId}/nodes", 
@@ -968,7 +968,7 @@ public struct MediaLive: AWSService {
         requestId: String? = CreateNodeRequest.idempotencyToken(),
         role: NodeRole? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNodeResponse {
         let input = CreateNodeRequest(
             clusterId: clusterId, 
@@ -984,7 +984,7 @@ public struct MediaLive: AWSService {
     /// Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit, and activates the node hardware for use with MediaLive Anywhere.
     @Sendable
     @inlinable
-    public func createNodeRegistrationScript(_ input: CreateNodeRegistrationScriptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNodeRegistrationScriptResponse {
+    public func createNodeRegistrationScript(_ input: CreateNodeRegistrationScriptRequest, logger: Logger = .current) async throws -> CreateNodeRegistrationScriptResponse {
         try await self.client.execute(
             operation: "CreateNodeRegistrationScript", 
             path: "/prod/clusters/{ClusterId}/nodeRegistrationScript", 
@@ -1012,7 +1012,7 @@ public struct MediaLive: AWSService {
         nodeInterfaceMappings: [NodeInterfaceMapping]? = nil,
         requestId: String? = CreateNodeRegistrationScriptRequest.idempotencyToken(),
         role: NodeRole? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNodeRegistrationScriptResponse {
         let input = CreateNodeRegistrationScriptRequest(
             clusterId: clusterId, 
@@ -1028,7 +1028,7 @@ public struct MediaLive: AWSService {
     /// Create a partner input
     @Sendable
     @inlinable
-    public func createPartnerInput(_ input: CreatePartnerInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartnerInputResponse {
+    public func createPartnerInput(_ input: CreatePartnerInputRequest, logger: Logger = .current) async throws -> CreatePartnerInputResponse {
         try await self.client.execute(
             operation: "CreatePartnerInput", 
             path: "/prod/inputs/{InputId}/partners", 
@@ -1050,7 +1050,7 @@ public struct MediaLive: AWSService {
         inputId: String,
         requestId: String? = CreatePartnerInputRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartnerInputResponse {
         let input = CreatePartnerInputRequest(
             inputId: inputId, 
@@ -1063,7 +1063,7 @@ public struct MediaLive: AWSService {
     /// Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the physical SDI card and port that the physical SDI source uses.
     @Sendable
     @inlinable
-    public func createSdiSource(_ input: CreateSdiSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSdiSourceResponse {
+    public func createSdiSource(_ input: CreateSdiSourceRequest, logger: Logger = .current) async throws -> CreateSdiSourceResponse {
         try await self.client.execute(
             operation: "CreateSdiSource", 
             path: "/prod/sdiSources", 
@@ -1089,7 +1089,7 @@ public struct MediaLive: AWSService {
         requestId: String? = CreateSdiSourceRequest.idempotencyToken(),
         tags: [String: String]? = nil,
         type: SdiSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSdiSourceResponse {
         let input = CreateSdiSourceRequest(
             mode: mode, 
@@ -1104,7 +1104,7 @@ public struct MediaLive: AWSService {
     /// Initiates the creation of a new signal map. Will discover a new mediaResourceMap based on the provided discoveryEntryPointArn.
     @Sendable
     @inlinable
-    public func createSignalMap(_ input: CreateSignalMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSignalMapResponse {
+    public func createSignalMap(_ input: CreateSignalMapRequest, logger: Logger = .current) async throws -> CreateSignalMapResponse {
         try await self.client.execute(
             operation: "CreateSignalMap", 
             path: "/prod/signal-maps", 
@@ -1134,7 +1134,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         requestId: String? = CreateSignalMapRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSignalMapResponse {
         let input = CreateSignalMapRequest(
             cloudWatchAlarmTemplateGroupIdentifiers: cloudWatchAlarmTemplateGroupIdentifiers, 
@@ -1151,7 +1151,7 @@ public struct MediaLive: AWSService {
     /// Create tags for a resource
     @Sendable
     @inlinable
-    public func createTags(_ input: CreateTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createTags(_ input: CreateTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateTags", 
             path: "/prod/tags/{ResourceArn}", 
@@ -1171,7 +1171,7 @@ public struct MediaLive: AWSService {
     public func createTags(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateTagsRequest(
             resourceArn: resourceArn, 
@@ -1183,7 +1183,7 @@ public struct MediaLive: AWSService {
     /// Starts deletion of channel. The associated outputs are also deleted.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelResponse {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws -> DeleteChannelResponse {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/prod/channels/{ChannelId}", 
@@ -1201,7 +1201,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteChannel(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelResponse {
         let input = DeleteChannelRequest(
             channelId: channelId
@@ -1212,7 +1212,7 @@ public struct MediaLive: AWSService {
     /// Delete the specified ChannelPlacementGroup that exists in the specified Cluster.
     @Sendable
     @inlinable
-    public func deleteChannelPlacementGroup(_ input: DeleteChannelPlacementGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelPlacementGroupResponse {
+    public func deleteChannelPlacementGroup(_ input: DeleteChannelPlacementGroupRequest, logger: Logger = .current) async throws -> DeleteChannelPlacementGroupResponse {
         try await self.client.execute(
             operation: "DeleteChannelPlacementGroup", 
             path: "/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}", 
@@ -1232,7 +1232,7 @@ public struct MediaLive: AWSService {
     public func deleteChannelPlacementGroup(
         channelPlacementGroupId: String,
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelPlacementGroupResponse {
         let input = DeleteChannelPlacementGroupRequest(
             channelPlacementGroupId: channelPlacementGroupId, 
@@ -1244,7 +1244,7 @@ public struct MediaLive: AWSService {
     /// Deletes a cloudwatch alarm template.
     @Sendable
     @inlinable
-    public func deleteCloudWatchAlarmTemplate(_ input: DeleteCloudWatchAlarmTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCloudWatchAlarmTemplate(_ input: DeleteCloudWatchAlarmTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCloudWatchAlarmTemplate", 
             path: "/prod/cloudwatch-alarm-templates/{Identifier}", 
@@ -1262,7 +1262,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteCloudWatchAlarmTemplate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCloudWatchAlarmTemplateRequest(
             identifier: identifier
@@ -1273,7 +1273,7 @@ public struct MediaLive: AWSService {
     /// Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
     @Sendable
     @inlinable
-    public func deleteCloudWatchAlarmTemplateGroup(_ input: DeleteCloudWatchAlarmTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCloudWatchAlarmTemplateGroup(_ input: DeleteCloudWatchAlarmTemplateGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCloudWatchAlarmTemplateGroup", 
             path: "/prod/cloudwatch-alarm-template-groups/{Identifier}", 
@@ -1291,7 +1291,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteCloudWatchAlarmTemplateGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCloudWatchAlarmTemplateGroupRequest(
             identifier: identifier
@@ -1302,7 +1302,7 @@ public struct MediaLive: AWSService {
     /// Delete a Cluster. The Cluster must be idle.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/prod/clusters/{ClusterId}", 
@@ -1320,7 +1320,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteCluster(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterId: clusterId
@@ -1331,7 +1331,7 @@ public struct MediaLive: AWSService {
     /// Deletes an eventbridge rule template.
     @Sendable
     @inlinable
-    public func deleteEventBridgeRuleTemplate(_ input: DeleteEventBridgeRuleTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEventBridgeRuleTemplate(_ input: DeleteEventBridgeRuleTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEventBridgeRuleTemplate", 
             path: "/prod/eventbridge-rule-templates/{Identifier}", 
@@ -1349,7 +1349,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteEventBridgeRuleTemplate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEventBridgeRuleTemplateRequest(
             identifier: identifier
@@ -1360,7 +1360,7 @@ public struct MediaLive: AWSService {
     /// Deletes an eventbridge rule template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
     @Sendable
     @inlinable
-    public func deleteEventBridgeRuleTemplateGroup(_ input: DeleteEventBridgeRuleTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEventBridgeRuleTemplateGroup(_ input: DeleteEventBridgeRuleTemplateGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEventBridgeRuleTemplateGroup", 
             path: "/prod/eventbridge-rule-template-groups/{Identifier}", 
@@ -1378,7 +1378,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteEventBridgeRuleTemplateGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEventBridgeRuleTemplateGroupRequest(
             identifier: identifier
@@ -1389,7 +1389,7 @@ public struct MediaLive: AWSService {
     /// Deletes the input end point
     @Sendable
     @inlinable
-    public func deleteInput(_ input: DeleteInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInputResponse {
+    public func deleteInput(_ input: DeleteInputRequest, logger: Logger = .current) async throws -> DeleteInputResponse {
         try await self.client.execute(
             operation: "DeleteInput", 
             path: "/prod/inputs/{InputId}", 
@@ -1407,7 +1407,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteInput(
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInputResponse {
         let input = DeleteInputRequest(
             inputId: inputId
@@ -1418,7 +1418,7 @@ public struct MediaLive: AWSService {
     /// Deletes an Input Security Group
     @Sendable
     @inlinable
-    public func deleteInputSecurityGroup(_ input: DeleteInputSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInputSecurityGroupResponse {
+    public func deleteInputSecurityGroup(_ input: DeleteInputSecurityGroupRequest, logger: Logger = .current) async throws -> DeleteInputSecurityGroupResponse {
         try await self.client.execute(
             operation: "DeleteInputSecurityGroup", 
             path: "/prod/inputSecurityGroups/{InputSecurityGroupId}", 
@@ -1436,7 +1436,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteInputSecurityGroup(
         inputSecurityGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInputSecurityGroupResponse {
         let input = DeleteInputSecurityGroupRequest(
             inputSecurityGroupId: inputSecurityGroupId
@@ -1447,7 +1447,7 @@ public struct MediaLive: AWSService {
     /// Delete a multiplex. The multiplex must be idle.
     @Sendable
     @inlinable
-    public func deleteMultiplex(_ input: DeleteMultiplexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMultiplexResponse {
+    public func deleteMultiplex(_ input: DeleteMultiplexRequest, logger: Logger = .current) async throws -> DeleteMultiplexResponse {
         try await self.client.execute(
             operation: "DeleteMultiplex", 
             path: "/prod/multiplexes/{MultiplexId}", 
@@ -1465,7 +1465,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteMultiplex(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMultiplexResponse {
         let input = DeleteMultiplexRequest(
             multiplexId: multiplexId
@@ -1476,7 +1476,7 @@ public struct MediaLive: AWSService {
     /// Delete a program from a multiplex.
     @Sendable
     @inlinable
-    public func deleteMultiplexProgram(_ input: DeleteMultiplexProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMultiplexProgramResponse {
+    public func deleteMultiplexProgram(_ input: DeleteMultiplexProgramRequest, logger: Logger = .current) async throws -> DeleteMultiplexProgramResponse {
         try await self.client.execute(
             operation: "DeleteMultiplexProgram", 
             path: "/prod/multiplexes/{MultiplexId}/programs/{ProgramName}", 
@@ -1496,7 +1496,7 @@ public struct MediaLive: AWSService {
     public func deleteMultiplexProgram(
         multiplexId: String,
         programName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMultiplexProgramResponse {
         let input = DeleteMultiplexProgramRequest(
             multiplexId: multiplexId, 
@@ -1508,7 +1508,7 @@ public struct MediaLive: AWSService {
     /// Delete a Network. The Network must have no resources associated with it.
     @Sendable
     @inlinable
-    public func deleteNetwork(_ input: DeleteNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkResponse {
+    public func deleteNetwork(_ input: DeleteNetworkRequest, logger: Logger = .current) async throws -> DeleteNetworkResponse {
         try await self.client.execute(
             operation: "DeleteNetwork", 
             path: "/prod/networks/{NetworkId}", 
@@ -1526,7 +1526,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteNetwork(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkResponse {
         let input = DeleteNetworkRequest(
             networkId: networkId
@@ -1537,7 +1537,7 @@ public struct MediaLive: AWSService {
     /// Delete a Node. The Node must be IDLE.
     @Sendable
     @inlinable
-    public func deleteNode(_ input: DeleteNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNodeResponse {
+    public func deleteNode(_ input: DeleteNodeRequest, logger: Logger = .current) async throws -> DeleteNodeResponse {
         try await self.client.execute(
             operation: "DeleteNode", 
             path: "/prod/clusters/{ClusterId}/nodes/{NodeId}", 
@@ -1557,7 +1557,7 @@ public struct MediaLive: AWSService {
     public func deleteNode(
         clusterId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNodeResponse {
         let input = DeleteNodeRequest(
             clusterId: clusterId, 
@@ -1569,7 +1569,7 @@ public struct MediaLive: AWSService {
     /// Delete an expired reservation.
     @Sendable
     @inlinable
-    public func deleteReservation(_ input: DeleteReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReservationResponse {
+    public func deleteReservation(_ input: DeleteReservationRequest, logger: Logger = .current) async throws -> DeleteReservationResponse {
         try await self.client.execute(
             operation: "DeleteReservation", 
             path: "/prod/reservations/{ReservationId}", 
@@ -1587,7 +1587,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteReservation(
         reservationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReservationResponse {
         let input = DeleteReservationRequest(
             reservationId: reservationId
@@ -1598,7 +1598,7 @@ public struct MediaLive: AWSService {
     /// Delete all schedule actions on a channel.
     @Sendable
     @inlinable
-    public func deleteSchedule(_ input: DeleteScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduleResponse {
+    public func deleteSchedule(_ input: DeleteScheduleRequest, logger: Logger = .current) async throws -> DeleteScheduleResponse {
         try await self.client.execute(
             operation: "DeleteSchedule", 
             path: "/prod/channels/{ChannelId}/schedule", 
@@ -1616,7 +1616,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteSchedule(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduleResponse {
         let input = DeleteScheduleRequest(
             channelId: channelId
@@ -1627,7 +1627,7 @@ public struct MediaLive: AWSService {
     /// Delete an SdiSource. The SdiSource must not be part of any SidSourceMapping and must not be attached to any input.
     @Sendable
     @inlinable
-    public func deleteSdiSource(_ input: DeleteSdiSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSdiSourceResponse {
+    public func deleteSdiSource(_ input: DeleteSdiSourceRequest, logger: Logger = .current) async throws -> DeleteSdiSourceResponse {
         try await self.client.execute(
             operation: "DeleteSdiSource", 
             path: "/prod/sdiSources/{SdiSourceId}", 
@@ -1645,7 +1645,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteSdiSource(
         sdiSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSdiSourceResponse {
         let input = DeleteSdiSourceRequest(
             sdiSourceId: sdiSourceId
@@ -1656,7 +1656,7 @@ public struct MediaLive: AWSService {
     /// Deletes the specified signal map.
     @Sendable
     @inlinable
-    public func deleteSignalMap(_ input: DeleteSignalMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSignalMap(_ input: DeleteSignalMapRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSignalMap", 
             path: "/prod/signal-maps/{Identifier}", 
@@ -1674,7 +1674,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func deleteSignalMap(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSignalMapRequest(
             identifier: identifier
@@ -1685,7 +1685,7 @@ public struct MediaLive: AWSService {
     /// Removes tags for a resource
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/prod/tags/{ResourceArn}", 
@@ -1705,7 +1705,7 @@ public struct MediaLive: AWSService {
     public func deleteTags(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTagsRequest(
             resourceArn: resourceArn, 
@@ -1717,7 +1717,7 @@ public struct MediaLive: AWSService {
     /// Describe account configuration
     @Sendable
     @inlinable
-    public func describeAccountConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountConfigurationResponse {
+    public func describeAccountConfiguration(logger: Logger = .current) async throws -> DescribeAccountConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeAccountConfiguration", 
             path: "/prod/accountConfiguration", 
@@ -1730,7 +1730,7 @@ public struct MediaLive: AWSService {
     /// Gets details about a channel
     @Sendable
     @inlinable
-    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelResponse {
+    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = .current) async throws -> DescribeChannelResponse {
         try await self.client.execute(
             operation: "DescribeChannel", 
             path: "/prod/channels/{ChannelId}", 
@@ -1748,7 +1748,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeChannel(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelResponse {
         let input = DescribeChannelRequest(
             channelId: channelId
@@ -1759,7 +1759,7 @@ public struct MediaLive: AWSService {
     /// Get details about a ChannelPlacementGroup.
     @Sendable
     @inlinable
-    public func describeChannelPlacementGroup(_ input: DescribeChannelPlacementGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelPlacementGroupResponse {
+    public func describeChannelPlacementGroup(_ input: DescribeChannelPlacementGroupRequest, logger: Logger = .current) async throws -> DescribeChannelPlacementGroupResponse {
         try await self.client.execute(
             operation: "DescribeChannelPlacementGroup", 
             path: "/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}", 
@@ -1779,7 +1779,7 @@ public struct MediaLive: AWSService {
     public func describeChannelPlacementGroup(
         channelPlacementGroupId: String,
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelPlacementGroupResponse {
         let input = DescribeChannelPlacementGroupRequest(
             channelPlacementGroupId: channelPlacementGroupId, 
@@ -1791,7 +1791,7 @@ public struct MediaLive: AWSService {
     /// Get details about a Cluster.
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterResponse {
+    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = .current) async throws -> DescribeClusterResponse {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/prod/clusters/{ClusterId}", 
@@ -1809,7 +1809,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeCluster(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterResponse {
         let input = DescribeClusterRequest(
             clusterId: clusterId
@@ -1820,7 +1820,7 @@ public struct MediaLive: AWSService {
     /// Produces details about an input
     @Sendable
     @inlinable
-    public func describeInput(_ input: DescribeInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInputResponse {
+    public func describeInput(_ input: DescribeInputRequest, logger: Logger = .current) async throws -> DescribeInputResponse {
         try await self.client.execute(
             operation: "DescribeInput", 
             path: "/prod/inputs/{InputId}", 
@@ -1838,7 +1838,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeInput(
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInputResponse {
         let input = DescribeInputRequest(
             inputId: inputId
@@ -1849,7 +1849,7 @@ public struct MediaLive: AWSService {
     /// Gets the details for the input device
     @Sendable
     @inlinable
-    public func describeInputDevice(_ input: DescribeInputDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInputDeviceResponse {
+    public func describeInputDevice(_ input: DescribeInputDeviceRequest, logger: Logger = .current) async throws -> DescribeInputDeviceResponse {
         try await self.client.execute(
             operation: "DescribeInputDevice", 
             path: "/prod/inputDevices/{InputDeviceId}", 
@@ -1867,7 +1867,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeInputDevice(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInputDeviceResponse {
         let input = DescribeInputDeviceRequest(
             inputDeviceId: inputDeviceId
@@ -1878,7 +1878,7 @@ public struct MediaLive: AWSService {
     /// Get the latest thumbnail data for the input device.
     @Sendable
     @inlinable
-    public func describeInputDeviceThumbnail(_ input: DescribeInputDeviceThumbnailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInputDeviceThumbnailResponse {
+    public func describeInputDeviceThumbnail(_ input: DescribeInputDeviceThumbnailRequest, logger: Logger = .current) async throws -> DescribeInputDeviceThumbnailResponse {
         try await self.client.execute(
             operation: "DescribeInputDeviceThumbnail", 
             path: "/prod/inputDevices/{InputDeviceId}/thumbnailData", 
@@ -1898,7 +1898,7 @@ public struct MediaLive: AWSService {
     public func describeInputDeviceThumbnail(
         accept: AcceptHeader? = nil,
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInputDeviceThumbnailResponse {
         let input = DescribeInputDeviceThumbnailRequest(
             accept: accept, 
@@ -1910,7 +1910,7 @@ public struct MediaLive: AWSService {
     /// Produces a summary of an Input Security Group
     @Sendable
     @inlinable
-    public func describeInputSecurityGroup(_ input: DescribeInputSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInputSecurityGroupResponse {
+    public func describeInputSecurityGroup(_ input: DescribeInputSecurityGroupRequest, logger: Logger = .current) async throws -> DescribeInputSecurityGroupResponse {
         try await self.client.execute(
             operation: "DescribeInputSecurityGroup", 
             path: "/prod/inputSecurityGroups/{InputSecurityGroupId}", 
@@ -1928,7 +1928,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeInputSecurityGroup(
         inputSecurityGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInputSecurityGroupResponse {
         let input = DescribeInputSecurityGroupRequest(
             inputSecurityGroupId: inputSecurityGroupId
@@ -1939,7 +1939,7 @@ public struct MediaLive: AWSService {
     /// Gets details about a multiplex.
     @Sendable
     @inlinable
-    public func describeMultiplex(_ input: DescribeMultiplexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMultiplexResponse {
+    public func describeMultiplex(_ input: DescribeMultiplexRequest, logger: Logger = .current) async throws -> DescribeMultiplexResponse {
         try await self.client.execute(
             operation: "DescribeMultiplex", 
             path: "/prod/multiplexes/{MultiplexId}", 
@@ -1957,7 +1957,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeMultiplex(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMultiplexResponse {
         let input = DescribeMultiplexRequest(
             multiplexId: multiplexId
@@ -1968,7 +1968,7 @@ public struct MediaLive: AWSService {
     /// Get the details for a program in a multiplex.
     @Sendable
     @inlinable
-    public func describeMultiplexProgram(_ input: DescribeMultiplexProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMultiplexProgramResponse {
+    public func describeMultiplexProgram(_ input: DescribeMultiplexProgramRequest, logger: Logger = .current) async throws -> DescribeMultiplexProgramResponse {
         try await self.client.execute(
             operation: "DescribeMultiplexProgram", 
             path: "/prod/multiplexes/{MultiplexId}/programs/{ProgramName}", 
@@ -1988,7 +1988,7 @@ public struct MediaLive: AWSService {
     public func describeMultiplexProgram(
         multiplexId: String,
         programName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMultiplexProgramResponse {
         let input = DescribeMultiplexProgramRequest(
             multiplexId: multiplexId, 
@@ -2000,7 +2000,7 @@ public struct MediaLive: AWSService {
     /// Get details about a Network.
     @Sendable
     @inlinable
-    public func describeNetwork(_ input: DescribeNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNetworkResponse {
+    public func describeNetwork(_ input: DescribeNetworkRequest, logger: Logger = .current) async throws -> DescribeNetworkResponse {
         try await self.client.execute(
             operation: "DescribeNetwork", 
             path: "/prod/networks/{NetworkId}", 
@@ -2018,7 +2018,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeNetwork(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNetworkResponse {
         let input = DescribeNetworkRequest(
             networkId: networkId
@@ -2029,7 +2029,7 @@ public struct MediaLive: AWSService {
     /// Get details about a Node in the specified Cluster.
     @Sendable
     @inlinable
-    public func describeNode(_ input: DescribeNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNodeResponse {
+    public func describeNode(_ input: DescribeNodeRequest, logger: Logger = .current) async throws -> DescribeNodeResponse {
         try await self.client.execute(
             operation: "DescribeNode", 
             path: "/prod/clusters/{ClusterId}/nodes/{NodeId}", 
@@ -2049,7 +2049,7 @@ public struct MediaLive: AWSService {
     public func describeNode(
         clusterId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNodeResponse {
         let input = DescribeNodeRequest(
             clusterId: clusterId, 
@@ -2061,7 +2061,7 @@ public struct MediaLive: AWSService {
     /// Get details for an offering.
     @Sendable
     @inlinable
-    public func describeOffering(_ input: DescribeOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOfferingResponse {
+    public func describeOffering(_ input: DescribeOfferingRequest, logger: Logger = .current) async throws -> DescribeOfferingResponse {
         try await self.client.execute(
             operation: "DescribeOffering", 
             path: "/prod/offerings/{OfferingId}", 
@@ -2079,7 +2079,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeOffering(
         offeringId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOfferingResponse {
         let input = DescribeOfferingRequest(
             offeringId: offeringId
@@ -2090,7 +2090,7 @@ public struct MediaLive: AWSService {
     /// Get details for a reservation.
     @Sendable
     @inlinable
-    public func describeReservation(_ input: DescribeReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservationResponse {
+    public func describeReservation(_ input: DescribeReservationRequest, logger: Logger = .current) async throws -> DescribeReservationResponse {
         try await self.client.execute(
             operation: "DescribeReservation", 
             path: "/prod/reservations/{ReservationId}", 
@@ -2108,7 +2108,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeReservation(
         reservationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservationResponse {
         let input = DescribeReservationRequest(
             reservationId: reservationId
@@ -2119,7 +2119,7 @@ public struct MediaLive: AWSService {
     /// Get a channel schedule
     @Sendable
     @inlinable
-    public func describeSchedule(_ input: DescribeScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScheduleResponse {
+    public func describeSchedule(_ input: DescribeScheduleRequest, logger: Logger = .current) async throws -> DescribeScheduleResponse {
         try await self.client.execute(
             operation: "DescribeSchedule", 
             path: "/prod/channels/{ChannelId}/schedule", 
@@ -2141,7 +2141,7 @@ public struct MediaLive: AWSService {
         channelId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScheduleResponse {
         let input = DescribeScheduleRequest(
             channelId: channelId, 
@@ -2154,7 +2154,7 @@ public struct MediaLive: AWSService {
     /// Gets details about a SdiSource.
     @Sendable
     @inlinable
-    public func describeSdiSource(_ input: DescribeSdiSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSdiSourceResponse {
+    public func describeSdiSource(_ input: DescribeSdiSourceRequest, logger: Logger = .current) async throws -> DescribeSdiSourceResponse {
         try await self.client.execute(
             operation: "DescribeSdiSource", 
             path: "/prod/sdiSources/{SdiSourceId}", 
@@ -2172,7 +2172,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func describeSdiSource(
         sdiSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSdiSourceResponse {
         let input = DescribeSdiSourceRequest(
             sdiSourceId: sdiSourceId
@@ -2183,7 +2183,7 @@ public struct MediaLive: AWSService {
     /// Describe the latest thumbnails data.
     @Sendable
     @inlinable
-    public func describeThumbnails(_ input: DescribeThumbnailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThumbnailsResponse {
+    public func describeThumbnails(_ input: DescribeThumbnailsRequest, logger: Logger = .current) async throws -> DescribeThumbnailsResponse {
         try await self.client.execute(
             operation: "DescribeThumbnails", 
             path: "/prod/channels/{ChannelId}/thumbnails", 
@@ -2205,7 +2205,7 @@ public struct MediaLive: AWSService {
         channelId: String,
         pipelineId: String? = nil,
         thumbnailType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThumbnailsResponse {
         let input = DescribeThumbnailsRequest(
             channelId: channelId, 
@@ -2218,7 +2218,7 @@ public struct MediaLive: AWSService {
     /// Retrieves the specified cloudwatch alarm template.
     @Sendable
     @inlinable
-    public func getCloudWatchAlarmTemplate(_ input: GetCloudWatchAlarmTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudWatchAlarmTemplateResponse {
+    public func getCloudWatchAlarmTemplate(_ input: GetCloudWatchAlarmTemplateRequest, logger: Logger = .current) async throws -> GetCloudWatchAlarmTemplateResponse {
         try await self.client.execute(
             operation: "GetCloudWatchAlarmTemplate", 
             path: "/prod/cloudwatch-alarm-templates/{Identifier}", 
@@ -2236,7 +2236,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func getCloudWatchAlarmTemplate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudWatchAlarmTemplateResponse {
         let input = GetCloudWatchAlarmTemplateRequest(
             identifier: identifier
@@ -2247,7 +2247,7 @@ public struct MediaLive: AWSService {
     /// Retrieves the specified cloudwatch alarm template group.
     @Sendable
     @inlinable
-    public func getCloudWatchAlarmTemplateGroup(_ input: GetCloudWatchAlarmTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudWatchAlarmTemplateGroupResponse {
+    public func getCloudWatchAlarmTemplateGroup(_ input: GetCloudWatchAlarmTemplateGroupRequest, logger: Logger = .current) async throws -> GetCloudWatchAlarmTemplateGroupResponse {
         try await self.client.execute(
             operation: "GetCloudWatchAlarmTemplateGroup", 
             path: "/prod/cloudwatch-alarm-template-groups/{Identifier}", 
@@ -2265,7 +2265,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func getCloudWatchAlarmTemplateGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudWatchAlarmTemplateGroupResponse {
         let input = GetCloudWatchAlarmTemplateGroupRequest(
             identifier: identifier
@@ -2276,7 +2276,7 @@ public struct MediaLive: AWSService {
     /// Retrieves the specified eventbridge rule template.
     @Sendable
     @inlinable
-    public func getEventBridgeRuleTemplate(_ input: GetEventBridgeRuleTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventBridgeRuleTemplateResponse {
+    public func getEventBridgeRuleTemplate(_ input: GetEventBridgeRuleTemplateRequest, logger: Logger = .current) async throws -> GetEventBridgeRuleTemplateResponse {
         try await self.client.execute(
             operation: "GetEventBridgeRuleTemplate", 
             path: "/prod/eventbridge-rule-templates/{Identifier}", 
@@ -2294,7 +2294,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func getEventBridgeRuleTemplate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventBridgeRuleTemplateResponse {
         let input = GetEventBridgeRuleTemplateRequest(
             identifier: identifier
@@ -2305,7 +2305,7 @@ public struct MediaLive: AWSService {
     /// Retrieves the specified eventbridge rule template group.
     @Sendable
     @inlinable
-    public func getEventBridgeRuleTemplateGroup(_ input: GetEventBridgeRuleTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventBridgeRuleTemplateGroupResponse {
+    public func getEventBridgeRuleTemplateGroup(_ input: GetEventBridgeRuleTemplateGroupRequest, logger: Logger = .current) async throws -> GetEventBridgeRuleTemplateGroupResponse {
         try await self.client.execute(
             operation: "GetEventBridgeRuleTemplateGroup", 
             path: "/prod/eventbridge-rule-template-groups/{Identifier}", 
@@ -2323,7 +2323,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func getEventBridgeRuleTemplateGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventBridgeRuleTemplateGroupResponse {
         let input = GetEventBridgeRuleTemplateGroupRequest(
             identifier: identifier
@@ -2334,7 +2334,7 @@ public struct MediaLive: AWSService {
     /// Retrieves the specified signal map.
     @Sendable
     @inlinable
-    public func getSignalMap(_ input: GetSignalMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSignalMapResponse {
+    public func getSignalMap(_ input: GetSignalMapRequest, logger: Logger = .current) async throws -> GetSignalMapResponse {
         try await self.client.execute(
             operation: "GetSignalMap", 
             path: "/prod/signal-maps/{Identifier}", 
@@ -2352,7 +2352,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func getSignalMap(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSignalMapResponse {
         let input = GetSignalMapRequest(
             identifier: identifier
@@ -2363,7 +2363,7 @@ public struct MediaLive: AWSService {
     /// List the alerts for a channel with optional filtering based on alert state.
     @Sendable
     @inlinable
-    public func listAlerts(_ input: ListAlertsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAlertsResponse {
+    public func listAlerts(_ input: ListAlertsRequest, logger: Logger = .current) async throws -> ListAlertsResponse {
         try await self.client.execute(
             operation: "ListAlerts", 
             path: "/prod/channels/{ChannelId}/alerts", 
@@ -2387,7 +2387,7 @@ public struct MediaLive: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stateFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAlertsResponse {
         let input = ListAlertsRequest(
             channelId: channelId, 
@@ -2401,7 +2401,7 @@ public struct MediaLive: AWSService {
     /// Retrieve the list of ChannelPlacementGroups in the specified Cluster.
     @Sendable
     @inlinable
-    public func listChannelPlacementGroups(_ input: ListChannelPlacementGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelPlacementGroupsResponse {
+    public func listChannelPlacementGroups(_ input: ListChannelPlacementGroupsRequest, logger: Logger = .current) async throws -> ListChannelPlacementGroupsResponse {
         try await self.client.execute(
             operation: "ListChannelPlacementGroups", 
             path: "/prod/clusters/{ClusterId}/channelplacementgroups", 
@@ -2423,7 +2423,7 @@ public struct MediaLive: AWSService {
         clusterId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelPlacementGroupsResponse {
         let input = ListChannelPlacementGroupsRequest(
             clusterId: clusterId, 
@@ -2436,7 +2436,7 @@ public struct MediaLive: AWSService {
     /// Produces list of channels that have been created
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/prod/channels", 
@@ -2456,7 +2456,7 @@ public struct MediaLive: AWSService {
     public func listChannels(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             maxResults: maxResults, 
@@ -2468,7 +2468,7 @@ public struct MediaLive: AWSService {
     /// Lists cloudwatch alarm template groups.
     @Sendable
     @inlinable
-    public func listCloudWatchAlarmTemplateGroups(_ input: ListCloudWatchAlarmTemplateGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudWatchAlarmTemplateGroupsResponse {
+    public func listCloudWatchAlarmTemplateGroups(_ input: ListCloudWatchAlarmTemplateGroupsRequest, logger: Logger = .current) async throws -> ListCloudWatchAlarmTemplateGroupsResponse {
         try await self.client.execute(
             operation: "ListCloudWatchAlarmTemplateGroups", 
             path: "/prod/cloudwatch-alarm-template-groups", 
@@ -2492,7 +2492,7 @@ public struct MediaLive: AWSService {
         nextToken: String? = nil,
         scope: String? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudWatchAlarmTemplateGroupsResponse {
         let input = ListCloudWatchAlarmTemplateGroupsRequest(
             maxResults: maxResults, 
@@ -2506,7 +2506,7 @@ public struct MediaLive: AWSService {
     /// Lists cloudwatch alarm templates.
     @Sendable
     @inlinable
-    public func listCloudWatchAlarmTemplates(_ input: ListCloudWatchAlarmTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudWatchAlarmTemplatesResponse {
+    public func listCloudWatchAlarmTemplates(_ input: ListCloudWatchAlarmTemplatesRequest, logger: Logger = .current) async throws -> ListCloudWatchAlarmTemplatesResponse {
         try await self.client.execute(
             operation: "ListCloudWatchAlarmTemplates", 
             path: "/prod/cloudwatch-alarm-templates", 
@@ -2532,7 +2532,7 @@ public struct MediaLive: AWSService {
         nextToken: String? = nil,
         scope: String? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudWatchAlarmTemplatesResponse {
         let input = ListCloudWatchAlarmTemplatesRequest(
             groupIdentifier: groupIdentifier, 
@@ -2547,7 +2547,7 @@ public struct MediaLive: AWSService {
     /// List the alerts for a cluster with optional filtering based on alert state.
     @Sendable
     @inlinable
-    public func listClusterAlerts(_ input: ListClusterAlertsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterAlertsResponse {
+    public func listClusterAlerts(_ input: ListClusterAlertsRequest, logger: Logger = .current) async throws -> ListClusterAlertsResponse {
         try await self.client.execute(
             operation: "ListClusterAlerts", 
             path: "/prod/clusters/{ClusterId}/alerts", 
@@ -2571,7 +2571,7 @@ public struct MediaLive: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stateFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterAlertsResponse {
         let input = ListClusterAlertsRequest(
             clusterId: clusterId, 
@@ -2585,7 +2585,7 @@ public struct MediaLive: AWSService {
     /// Retrieve the list of Clusters.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResponse {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResponse {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/prod/clusters", 
@@ -2605,7 +2605,7 @@ public struct MediaLive: AWSService {
     public func listClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResponse {
         let input = ListClustersRequest(
             maxResults: maxResults, 
@@ -2617,7 +2617,7 @@ public struct MediaLive: AWSService {
     /// Lists eventbridge rule template groups.
     @Sendable
     @inlinable
-    public func listEventBridgeRuleTemplateGroups(_ input: ListEventBridgeRuleTemplateGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventBridgeRuleTemplateGroupsResponse {
+    public func listEventBridgeRuleTemplateGroups(_ input: ListEventBridgeRuleTemplateGroupsRequest, logger: Logger = .current) async throws -> ListEventBridgeRuleTemplateGroupsResponse {
         try await self.client.execute(
             operation: "ListEventBridgeRuleTemplateGroups", 
             path: "/prod/eventbridge-rule-template-groups", 
@@ -2639,7 +2639,7 @@ public struct MediaLive: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventBridgeRuleTemplateGroupsResponse {
         let input = ListEventBridgeRuleTemplateGroupsRequest(
             maxResults: maxResults, 
@@ -2652,7 +2652,7 @@ public struct MediaLive: AWSService {
     /// Lists eventbridge rule templates.
     @Sendable
     @inlinable
-    public func listEventBridgeRuleTemplates(_ input: ListEventBridgeRuleTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventBridgeRuleTemplatesResponse {
+    public func listEventBridgeRuleTemplates(_ input: ListEventBridgeRuleTemplatesRequest, logger: Logger = .current) async throws -> ListEventBridgeRuleTemplatesResponse {
         try await self.client.execute(
             operation: "ListEventBridgeRuleTemplates", 
             path: "/prod/eventbridge-rule-templates", 
@@ -2676,7 +2676,7 @@ public struct MediaLive: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventBridgeRuleTemplatesResponse {
         let input = ListEventBridgeRuleTemplatesRequest(
             groupIdentifier: groupIdentifier, 
@@ -2690,7 +2690,7 @@ public struct MediaLive: AWSService {
     /// List input devices that are currently being transferred. List input devices that you are transferring from your AWS account or input devices that another AWS account is transferring to you.
     @Sendable
     @inlinable
-    public func listInputDeviceTransfers(_ input: ListInputDeviceTransfersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInputDeviceTransfersResponse {
+    public func listInputDeviceTransfers(_ input: ListInputDeviceTransfersRequest, logger: Logger = .current) async throws -> ListInputDeviceTransfersResponse {
         try await self.client.execute(
             operation: "ListInputDeviceTransfers", 
             path: "/prod/inputDeviceTransfers", 
@@ -2712,7 +2712,7 @@ public struct MediaLive: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         transferType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInputDeviceTransfersResponse {
         let input = ListInputDeviceTransfersRequest(
             maxResults: maxResults, 
@@ -2725,7 +2725,7 @@ public struct MediaLive: AWSService {
     /// List input devices
     @Sendable
     @inlinable
-    public func listInputDevices(_ input: ListInputDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInputDevicesResponse {
+    public func listInputDevices(_ input: ListInputDevicesRequest, logger: Logger = .current) async throws -> ListInputDevicesResponse {
         try await self.client.execute(
             operation: "ListInputDevices", 
             path: "/prod/inputDevices", 
@@ -2745,7 +2745,7 @@ public struct MediaLive: AWSService {
     public func listInputDevices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInputDevicesResponse {
         let input = ListInputDevicesRequest(
             maxResults: maxResults, 
@@ -2757,7 +2757,7 @@ public struct MediaLive: AWSService {
     /// Produces a list of Input Security Groups for an account
     @Sendable
     @inlinable
-    public func listInputSecurityGroups(_ input: ListInputSecurityGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInputSecurityGroupsResponse {
+    public func listInputSecurityGroups(_ input: ListInputSecurityGroupsRequest, logger: Logger = .current) async throws -> ListInputSecurityGroupsResponse {
         try await self.client.execute(
             operation: "ListInputSecurityGroups", 
             path: "/prod/inputSecurityGroups", 
@@ -2777,7 +2777,7 @@ public struct MediaLive: AWSService {
     public func listInputSecurityGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInputSecurityGroupsResponse {
         let input = ListInputSecurityGroupsRequest(
             maxResults: maxResults, 
@@ -2789,7 +2789,7 @@ public struct MediaLive: AWSService {
     /// Produces list of inputs that have been created
     @Sendable
     @inlinable
-    public func listInputs(_ input: ListInputsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInputsResponse {
+    public func listInputs(_ input: ListInputsRequest, logger: Logger = .current) async throws -> ListInputsResponse {
         try await self.client.execute(
             operation: "ListInputs", 
             path: "/prod/inputs", 
@@ -2809,7 +2809,7 @@ public struct MediaLive: AWSService {
     public func listInputs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInputsResponse {
         let input = ListInputsRequest(
             maxResults: maxResults, 
@@ -2821,7 +2821,7 @@ public struct MediaLive: AWSService {
     /// List the alerts for a multiplex with optional filtering based on alert state.
     @Sendable
     @inlinable
-    public func listMultiplexAlerts(_ input: ListMultiplexAlertsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultiplexAlertsResponse {
+    public func listMultiplexAlerts(_ input: ListMultiplexAlertsRequest, logger: Logger = .current) async throws -> ListMultiplexAlertsResponse {
         try await self.client.execute(
             operation: "ListMultiplexAlerts", 
             path: "/prod/multiplexes/{MultiplexId}/alerts", 
@@ -2845,7 +2845,7 @@ public struct MediaLive: AWSService {
         multiplexId: String,
         nextToken: String? = nil,
         stateFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultiplexAlertsResponse {
         let input = ListMultiplexAlertsRequest(
             maxResults: maxResults, 
@@ -2859,7 +2859,7 @@ public struct MediaLive: AWSService {
     /// List the programs that currently exist for a specific multiplex.
     @Sendable
     @inlinable
-    public func listMultiplexPrograms(_ input: ListMultiplexProgramsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultiplexProgramsResponse {
+    public func listMultiplexPrograms(_ input: ListMultiplexProgramsRequest, logger: Logger = .current) async throws -> ListMultiplexProgramsResponse {
         try await self.client.execute(
             operation: "ListMultiplexPrograms", 
             path: "/prod/multiplexes/{MultiplexId}/programs", 
@@ -2881,7 +2881,7 @@ public struct MediaLive: AWSService {
         maxResults: Int? = nil,
         multiplexId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultiplexProgramsResponse {
         let input = ListMultiplexProgramsRequest(
             maxResults: maxResults, 
@@ -2894,7 +2894,7 @@ public struct MediaLive: AWSService {
     /// Retrieve a list of the existing multiplexes.
     @Sendable
     @inlinable
-    public func listMultiplexes(_ input: ListMultiplexesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultiplexesResponse {
+    public func listMultiplexes(_ input: ListMultiplexesRequest, logger: Logger = .current) async throws -> ListMultiplexesResponse {
         try await self.client.execute(
             operation: "ListMultiplexes", 
             path: "/prod/multiplexes", 
@@ -2914,7 +2914,7 @@ public struct MediaLive: AWSService {
     public func listMultiplexes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultiplexesResponse {
         let input = ListMultiplexesRequest(
             maxResults: maxResults, 
@@ -2926,7 +2926,7 @@ public struct MediaLive: AWSService {
     /// Retrieve the list of Networks.
     @Sendable
     @inlinable
-    public func listNetworks(_ input: ListNetworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworksResponse {
+    public func listNetworks(_ input: ListNetworksRequest, logger: Logger = .current) async throws -> ListNetworksResponse {
         try await self.client.execute(
             operation: "ListNetworks", 
             path: "/prod/networks", 
@@ -2946,7 +2946,7 @@ public struct MediaLive: AWSService {
     public func listNetworks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworksResponse {
         let input = ListNetworksRequest(
             maxResults: maxResults, 
@@ -2958,7 +2958,7 @@ public struct MediaLive: AWSService {
     /// Retrieve the list of Nodes.
     @Sendable
     @inlinable
-    public func listNodes(_ input: ListNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNodesResponse {
+    public func listNodes(_ input: ListNodesRequest, logger: Logger = .current) async throws -> ListNodesResponse {
         try await self.client.execute(
             operation: "ListNodes", 
             path: "/prod/clusters/{ClusterId}/nodes", 
@@ -2980,7 +2980,7 @@ public struct MediaLive: AWSService {
         clusterId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNodesResponse {
         let input = ListNodesRequest(
             clusterId: clusterId, 
@@ -2993,7 +2993,7 @@ public struct MediaLive: AWSService {
     /// List offerings available for purchase.
     @Sendable
     @inlinable
-    public func listOfferings(_ input: ListOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOfferingsResponse {
+    public func listOfferings(_ input: ListOfferingsRequest, logger: Logger = .current) async throws -> ListOfferingsResponse {
         try await self.client.execute(
             operation: "ListOfferings", 
             path: "/prod/offerings", 
@@ -3033,7 +3033,7 @@ public struct MediaLive: AWSService {
         resourceType: String? = nil,
         specialFeature: String? = nil,
         videoQuality: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOfferingsResponse {
         let input = ListOfferingsRequest(
             channelClass: channelClass, 
@@ -3055,7 +3055,7 @@ public struct MediaLive: AWSService {
     /// List purchased reservations.
     @Sendable
     @inlinable
-    public func listReservations(_ input: ListReservationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReservationsResponse {
+    public func listReservations(_ input: ListReservationsRequest, logger: Logger = .current) async throws -> ListReservationsResponse {
         try await self.client.execute(
             operation: "ListReservations", 
             path: "/prod/reservations", 
@@ -3091,7 +3091,7 @@ public struct MediaLive: AWSService {
         resourceType: String? = nil,
         specialFeature: String? = nil,
         videoQuality: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReservationsResponse {
         let input = ListReservationsRequest(
             channelClass: channelClass, 
@@ -3111,7 +3111,7 @@ public struct MediaLive: AWSService {
     /// List all the SdiSources in the AWS account.
     @Sendable
     @inlinable
-    public func listSdiSources(_ input: ListSdiSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSdiSourcesResponse {
+    public func listSdiSources(_ input: ListSdiSourcesRequest, logger: Logger = .current) async throws -> ListSdiSourcesResponse {
         try await self.client.execute(
             operation: "ListSdiSources", 
             path: "/prod/sdiSources", 
@@ -3131,7 +3131,7 @@ public struct MediaLive: AWSService {
     public func listSdiSources(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSdiSourcesResponse {
         let input = ListSdiSourcesRequest(
             maxResults: maxResults, 
@@ -3143,7 +3143,7 @@ public struct MediaLive: AWSService {
     /// Lists signal maps.
     @Sendable
     @inlinable
-    public func listSignalMaps(_ input: ListSignalMapsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSignalMapsResponse {
+    public func listSignalMaps(_ input: ListSignalMapsRequest, logger: Logger = .current) async throws -> ListSignalMapsResponse {
         try await self.client.execute(
             operation: "ListSignalMaps", 
             path: "/prod/signal-maps", 
@@ -3167,7 +3167,7 @@ public struct MediaLive: AWSService {
         eventBridgeRuleTemplateGroupIdentifier: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSignalMapsResponse {
         let input = ListSignalMapsRequest(
             cloudWatchAlarmTemplateGroupIdentifier: cloudWatchAlarmTemplateGroupIdentifier, 
@@ -3181,7 +3181,7 @@ public struct MediaLive: AWSService {
     /// Produces list of tags that have been created for a resource
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/prod/tags/{ResourceArn}", 
@@ -3199,7 +3199,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3210,7 +3210,7 @@ public struct MediaLive: AWSService {
     /// Retrieves an array of all the encoder engine versions that are available in this AWS account.
     @Sendable
     @inlinable
-    public func listVersions(logger: Logger = AWSClient.loggingDisabled) async throws -> ListVersionsResponse {
+    public func listVersions(logger: Logger = .current) async throws -> ListVersionsResponse {
         try await self.client.execute(
             operation: "ListVersions", 
             path: "/prod/versions", 
@@ -3223,7 +3223,7 @@ public struct MediaLive: AWSService {
     /// Purchase an offering and create a reservation.
     @Sendable
     @inlinable
-    public func purchaseOffering(_ input: PurchaseOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseOfferingResponse {
+    public func purchaseOffering(_ input: PurchaseOfferingRequest, logger: Logger = .current) async throws -> PurchaseOfferingResponse {
         try await self.client.execute(
             operation: "PurchaseOffering", 
             path: "/prod/offerings/{OfferingId}/purchase", 
@@ -3253,7 +3253,7 @@ public struct MediaLive: AWSService {
         requestId: String? = PurchaseOfferingRequest.idempotencyToken(),
         start: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseOfferingResponse {
         let input = PurchaseOfferingRequest(
             count: count, 
@@ -3270,7 +3270,7 @@ public struct MediaLive: AWSService {
     /// Send a reboot command to the specified input device. The device will begin rebooting within a few seconds of sending the command. When the reboot is complete, the device’s connection status will change to connected.
     @Sendable
     @inlinable
-    public func rebootInputDevice(_ input: RebootInputDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootInputDeviceResponse {
+    public func rebootInputDevice(_ input: RebootInputDeviceRequest, logger: Logger = .current) async throws -> RebootInputDeviceResponse {
         try await self.client.execute(
             operation: "RebootInputDevice", 
             path: "/prod/inputDevices/{InputDeviceId}/reboot", 
@@ -3290,7 +3290,7 @@ public struct MediaLive: AWSService {
     public func rebootInputDevice(
         force: RebootInputDeviceForce? = nil,
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootInputDeviceResponse {
         let input = RebootInputDeviceRequest(
             force: force, 
@@ -3302,7 +3302,7 @@ public struct MediaLive: AWSService {
     /// Reject the transfer of the specified input device to your AWS account.
     @Sendable
     @inlinable
-    public func rejectInputDeviceTransfer(_ input: RejectInputDeviceTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectInputDeviceTransferResponse {
+    public func rejectInputDeviceTransfer(_ input: RejectInputDeviceTransferRequest, logger: Logger = .current) async throws -> RejectInputDeviceTransferResponse {
         try await self.client.execute(
             operation: "RejectInputDeviceTransfer", 
             path: "/prod/inputDevices/{InputDeviceId}/reject", 
@@ -3320,7 +3320,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func rejectInputDeviceTransfer(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectInputDeviceTransferResponse {
         let input = RejectInputDeviceTransferRequest(
             inputDeviceId: inputDeviceId
@@ -3331,7 +3331,7 @@ public struct MediaLive: AWSService {
     /// Restart pipelines in one channel that is currently running.
     @Sendable
     @inlinable
-    public func restartChannelPipelines(_ input: RestartChannelPipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestartChannelPipelinesResponse {
+    public func restartChannelPipelines(_ input: RestartChannelPipelinesRequest, logger: Logger = .current) async throws -> RestartChannelPipelinesResponse {
         try await self.client.execute(
             operation: "RestartChannelPipelines", 
             path: "/prod/channels/{ChannelId}/restartChannelPipelines", 
@@ -3351,7 +3351,7 @@ public struct MediaLive: AWSService {
     public func restartChannelPipelines(
         channelId: String,
         pipelineIds: [ChannelPipelineIdToRestart]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestartChannelPipelinesResponse {
         let input = RestartChannelPipelinesRequest(
             channelId: channelId, 
@@ -3363,7 +3363,7 @@ public struct MediaLive: AWSService {
     /// Starts an existing channel
     @Sendable
     @inlinable
-    public func startChannel(_ input: StartChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartChannelResponse {
+    public func startChannel(_ input: StartChannelRequest, logger: Logger = .current) async throws -> StartChannelResponse {
         try await self.client.execute(
             operation: "StartChannel", 
             path: "/prod/channels/{ChannelId}/start", 
@@ -3381,7 +3381,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func startChannel(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartChannelResponse {
         let input = StartChannelRequest(
             channelId: channelId
@@ -3392,7 +3392,7 @@ public struct MediaLive: AWSService {
     /// Initiates a deployment to delete the monitor of the specified signal map.
     @Sendable
     @inlinable
-    public func startDeleteMonitorDeployment(_ input: StartDeleteMonitorDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDeleteMonitorDeploymentResponse {
+    public func startDeleteMonitorDeployment(_ input: StartDeleteMonitorDeploymentRequest, logger: Logger = .current) async throws -> StartDeleteMonitorDeploymentResponse {
         try await self.client.execute(
             operation: "StartDeleteMonitorDeployment", 
             path: "/prod/signal-maps/{Identifier}/monitor-deployment", 
@@ -3410,7 +3410,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func startDeleteMonitorDeployment(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDeleteMonitorDeploymentResponse {
         let input = StartDeleteMonitorDeploymentRequest(
             identifier: identifier
@@ -3421,7 +3421,7 @@ public struct MediaLive: AWSService {
     /// Start an input device that is attached to a MediaConnect flow. (There is no need to start a device that is attached to a MediaLive input; MediaLive starts the device when the channel starts.)
     @Sendable
     @inlinable
-    public func startInputDevice(_ input: StartInputDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInputDeviceResponse {
+    public func startInputDevice(_ input: StartInputDeviceRequest, logger: Logger = .current) async throws -> StartInputDeviceResponse {
         try await self.client.execute(
             operation: "StartInputDevice", 
             path: "/prod/inputDevices/{InputDeviceId}/start", 
@@ -3439,7 +3439,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func startInputDevice(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInputDeviceResponse {
         let input = StartInputDeviceRequest(
             inputDeviceId: inputDeviceId
@@ -3450,7 +3450,7 @@ public struct MediaLive: AWSService {
     /// Start a maintenance window for the specified input device. Starting a maintenance window will give the device up to two hours to install software. If the device was streaming prior to the maintenance, it will resume streaming when the software is fully installed. Devices automatically install updates while they are powered on and their MediaLive channels are stopped. A maintenance window allows you to update a device without having to stop MediaLive channels that use the device. The device must remain powered on and connected to the internet for the duration of the maintenance.
     @Sendable
     @inlinable
-    public func startInputDeviceMaintenanceWindow(_ input: StartInputDeviceMaintenanceWindowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInputDeviceMaintenanceWindowResponse {
+    public func startInputDeviceMaintenanceWindow(_ input: StartInputDeviceMaintenanceWindowRequest, logger: Logger = .current) async throws -> StartInputDeviceMaintenanceWindowResponse {
         try await self.client.execute(
             operation: "StartInputDeviceMaintenanceWindow", 
             path: "/prod/inputDevices/{InputDeviceId}/startInputDeviceMaintenanceWindow", 
@@ -3468,7 +3468,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func startInputDeviceMaintenanceWindow(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInputDeviceMaintenanceWindowResponse {
         let input = StartInputDeviceMaintenanceWindowRequest(
             inputDeviceId: inputDeviceId
@@ -3479,7 +3479,7 @@ public struct MediaLive: AWSService {
     /// Initiates a deployment to deploy the latest monitor of the specified signal map.
     @Sendable
     @inlinable
-    public func startMonitorDeployment(_ input: StartMonitorDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMonitorDeploymentResponse {
+    public func startMonitorDeployment(_ input: StartMonitorDeploymentRequest, logger: Logger = .current) async throws -> StartMonitorDeploymentResponse {
         try await self.client.execute(
             operation: "StartMonitorDeployment", 
             path: "/prod/signal-maps/{Identifier}/monitor-deployment", 
@@ -3499,7 +3499,7 @@ public struct MediaLive: AWSService {
     public func startMonitorDeployment(
         dryRun: Bool? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMonitorDeploymentResponse {
         let input = StartMonitorDeploymentRequest(
             dryRun: dryRun, 
@@ -3511,7 +3511,7 @@ public struct MediaLive: AWSService {
     /// Start (run) the multiplex. Starting the multiplex does not start the channels. You must explicitly start each channel.
     @Sendable
     @inlinable
-    public func startMultiplex(_ input: StartMultiplexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMultiplexResponse {
+    public func startMultiplex(_ input: StartMultiplexRequest, logger: Logger = .current) async throws -> StartMultiplexResponse {
         try await self.client.execute(
             operation: "StartMultiplex", 
             path: "/prod/multiplexes/{MultiplexId}/start", 
@@ -3529,7 +3529,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func startMultiplex(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMultiplexResponse {
         let input = StartMultiplexRequest(
             multiplexId: multiplexId
@@ -3540,7 +3540,7 @@ public struct MediaLive: AWSService {
     /// Initiates an update for the specified signal map. Will discover a new signal map if a changed discoveryEntryPointArn is provided.
     @Sendable
     @inlinable
-    public func startUpdateSignalMap(_ input: StartUpdateSignalMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartUpdateSignalMapResponse {
+    public func startUpdateSignalMap(_ input: StartUpdateSignalMapRequest, logger: Logger = .current) async throws -> StartUpdateSignalMapResponse {
         try await self.client.execute(
             operation: "StartUpdateSignalMap", 
             path: "/prod/signal-maps/{Identifier}", 
@@ -3570,7 +3570,7 @@ public struct MediaLive: AWSService {
         forceRediscovery: Bool? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartUpdateSignalMapResponse {
         let input = StartUpdateSignalMapRequest(
             cloudWatchAlarmTemplateGroupIdentifiers: cloudWatchAlarmTemplateGroupIdentifiers, 
@@ -3587,7 +3587,7 @@ public struct MediaLive: AWSService {
     /// Stops a running channel
     @Sendable
     @inlinable
-    public func stopChannel(_ input: StopChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopChannelResponse {
+    public func stopChannel(_ input: StopChannelRequest, logger: Logger = .current) async throws -> StopChannelResponse {
         try await self.client.execute(
             operation: "StopChannel", 
             path: "/prod/channels/{ChannelId}/stop", 
@@ -3605,7 +3605,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func stopChannel(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopChannelResponse {
         let input = StopChannelRequest(
             channelId: channelId
@@ -3616,7 +3616,7 @@ public struct MediaLive: AWSService {
     /// Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.)
     @Sendable
     @inlinable
-    public func stopInputDevice(_ input: StopInputDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopInputDeviceResponse {
+    public func stopInputDevice(_ input: StopInputDeviceRequest, logger: Logger = .current) async throws -> StopInputDeviceResponse {
         try await self.client.execute(
             operation: "StopInputDevice", 
             path: "/prod/inputDevices/{InputDeviceId}/stop", 
@@ -3634,7 +3634,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func stopInputDevice(
         inputDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopInputDeviceResponse {
         let input = StopInputDeviceRequest(
             inputDeviceId: inputDeviceId
@@ -3645,7 +3645,7 @@ public struct MediaLive: AWSService {
     /// Stops a running multiplex. If the multiplex isn't running, this action has no effect.
     @Sendable
     @inlinable
-    public func stopMultiplex(_ input: StopMultiplexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopMultiplexResponse {
+    public func stopMultiplex(_ input: StopMultiplexRequest, logger: Logger = .current) async throws -> StopMultiplexResponse {
         try await self.client.execute(
             operation: "StopMultiplex", 
             path: "/prod/multiplexes/{MultiplexId}/stop", 
@@ -3663,7 +3663,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func stopMultiplex(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopMultiplexResponse {
         let input = StopMultiplexRequest(
             multiplexId: multiplexId
@@ -3674,7 +3674,7 @@ public struct MediaLive: AWSService {
     /// Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the transfer.
     @Sendable
     @inlinable
-    public func transferInputDevice(_ input: TransferInputDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TransferInputDeviceResponse {
+    public func transferInputDevice(_ input: TransferInputDeviceRequest, logger: Logger = .current) async throws -> TransferInputDeviceResponse {
         try await self.client.execute(
             operation: "TransferInputDevice", 
             path: "/prod/inputDevices/{InputDeviceId}/transfer", 
@@ -3698,7 +3698,7 @@ public struct MediaLive: AWSService {
         targetCustomerId: String? = nil,
         targetRegion: String? = nil,
         transferMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TransferInputDeviceResponse {
         let input = TransferInputDeviceRequest(
             inputDeviceId: inputDeviceId, 
@@ -3712,7 +3712,7 @@ public struct MediaLive: AWSService {
     /// Update account configuration
     @Sendable
     @inlinable
-    public func updateAccountConfiguration(_ input: UpdateAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountConfigurationResponse {
+    public func updateAccountConfiguration(_ input: UpdateAccountConfigurationRequest, logger: Logger = .current) async throws -> UpdateAccountConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAccountConfiguration", 
             path: "/prod/accountConfiguration", 
@@ -3730,7 +3730,7 @@ public struct MediaLive: AWSService {
     @inlinable
     public func updateAccountConfiguration(
         accountConfiguration: AccountConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountConfigurationResponse {
         let input = UpdateAccountConfigurationRequest(
             accountConfiguration: accountConfiguration
@@ -3741,7 +3741,7 @@ public struct MediaLive: AWSService {
     /// Updates a channel.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/prod/channels/{ChannelId}", 
@@ -3791,7 +3791,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         roleArn: String? = nil,
         specialRouterSettings: SpecialRouterSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             anywhereSettings: anywhereSettings, 
@@ -3818,7 +3818,7 @@ public struct MediaLive: AWSService {
     /// Changes the class of the channel.
     @Sendable
     @inlinable
-    public func updateChannelClass(_ input: UpdateChannelClassRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelClassResponse {
+    public func updateChannelClass(_ input: UpdateChannelClassRequest, logger: Logger = .current) async throws -> UpdateChannelClassResponse {
         try await self.client.execute(
             operation: "UpdateChannelClass", 
             path: "/prod/channels/{ChannelId}/channelClass", 
@@ -3840,7 +3840,7 @@ public struct MediaLive: AWSService {
         channelClass: ChannelClass? = nil,
         channelId: String,
         destinations: [OutputDestination]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelClassResponse {
         let input = UpdateChannelClassRequest(
             channelClass: channelClass, 
@@ -3853,7 +3853,7 @@ public struct MediaLive: AWSService {
     /// Change the settings for a ChannelPlacementGroup.
     @Sendable
     @inlinable
-    public func updateChannelPlacementGroup(_ input: UpdateChannelPlacementGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelPlacementGroupResponse {
+    public func updateChannelPlacementGroup(_ input: UpdateChannelPlacementGroupRequest, logger: Logger = .current) async throws -> UpdateChannelPlacementGroupResponse {
         try await self.client.execute(
             operation: "UpdateChannelPlacementGroup", 
             path: "/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}", 
@@ -3877,7 +3877,7 @@ public struct MediaLive: AWSService {
         clusterId: String,
         name: String? = nil,
         nodes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelPlacementGroupResponse {
         let input = UpdateChannelPlacementGroupRequest(
             channelPlacementGroupId: channelPlacementGroupId, 
@@ -3891,7 +3891,7 @@ public struct MediaLive: AWSService {
     /// Updates the specified cloudwatch alarm template.
     @Sendable
     @inlinable
-    public func updateCloudWatchAlarmTemplate(_ input: UpdateCloudWatchAlarmTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCloudWatchAlarmTemplateResponse {
+    public func updateCloudWatchAlarmTemplate(_ input: UpdateCloudWatchAlarmTemplateRequest, logger: Logger = .current) async throws -> UpdateCloudWatchAlarmTemplateResponse {
         try await self.client.execute(
             operation: "UpdateCloudWatchAlarmTemplate", 
             path: "/prod/cloudwatch-alarm-templates/{Identifier}", 
@@ -3933,7 +3933,7 @@ public struct MediaLive: AWSService {
         targetResourceType: CloudWatchAlarmTemplateTargetResourceType? = nil,
         threshold: Double? = nil,
         treatMissingData: CloudWatchAlarmTemplateTreatMissingData? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCloudWatchAlarmTemplateResponse {
         let input = UpdateCloudWatchAlarmTemplateRequest(
             comparisonOperator: comparisonOperator, 
@@ -3956,7 +3956,7 @@ public struct MediaLive: AWSService {
     /// Updates the specified cloudwatch alarm template group.
     @Sendable
     @inlinable
-    public func updateCloudWatchAlarmTemplateGroup(_ input: UpdateCloudWatchAlarmTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCloudWatchAlarmTemplateGroupResponse {
+    public func updateCloudWatchAlarmTemplateGroup(_ input: UpdateCloudWatchAlarmTemplateGroupRequest, logger: Logger = .current) async throws -> UpdateCloudWatchAlarmTemplateGroupResponse {
         try await self.client.execute(
             operation: "UpdateCloudWatchAlarmTemplateGroup", 
             path: "/prod/cloudwatch-alarm-template-groups/{Identifier}", 
@@ -3976,7 +3976,7 @@ public struct MediaLive: AWSService {
     public func updateCloudWatchAlarmTemplateGroup(
         description: String? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCloudWatchAlarmTemplateGroupResponse {
         let input = UpdateCloudWatchAlarmTemplateGroupRequest(
             description: description, 
@@ -3988,7 +3988,7 @@ public struct MediaLive: AWSService {
     /// Change the settings for a Cluster.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResponse {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResponse {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/prod/clusters/{ClusterId}", 
@@ -4010,7 +4010,7 @@ public struct MediaLive: AWSService {
         clusterId: String,
         name: String? = nil,
         networkSettings: ClusterNetworkSettingsUpdateRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResponse {
         let input = UpdateClusterRequest(
             clusterId: clusterId, 
@@ -4023,7 +4023,7 @@ public struct MediaLive: AWSService {
     /// Updates the specified eventbridge rule template.
     @Sendable
     @inlinable
-    public func updateEventBridgeRuleTemplate(_ input: UpdateEventBridgeRuleTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventBridgeRuleTemplateResponse {
+    public func updateEventBridgeRuleTemplate(_ input: UpdateEventBridgeRuleTemplateRequest, logger: Logger = .current) async throws -> UpdateEventBridgeRuleTemplateResponse {
         try await self.client.execute(
             operation: "UpdateEventBridgeRuleTemplate", 
             path: "/prod/eventbridge-rule-templates/{Identifier}", 
@@ -4051,7 +4051,7 @@ public struct MediaLive: AWSService {
         groupIdentifier: String? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventBridgeRuleTemplateResponse {
         let input = UpdateEventBridgeRuleTemplateRequest(
             description: description, 
@@ -4067,7 +4067,7 @@ public struct MediaLive: AWSService {
     /// Updates the specified eventbridge rule template group.
     @Sendable
     @inlinable
-    public func updateEventBridgeRuleTemplateGroup(_ input: UpdateEventBridgeRuleTemplateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventBridgeRuleTemplateGroupResponse {
+    public func updateEventBridgeRuleTemplateGroup(_ input: UpdateEventBridgeRuleTemplateGroupRequest, logger: Logger = .current) async throws -> UpdateEventBridgeRuleTemplateGroupResponse {
         try await self.client.execute(
             operation: "UpdateEventBridgeRuleTemplateGroup", 
             path: "/prod/eventbridge-rule-template-groups/{Identifier}", 
@@ -4087,7 +4087,7 @@ public struct MediaLive: AWSService {
     public func updateEventBridgeRuleTemplateGroup(
         description: String? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventBridgeRuleTemplateGroupResponse {
         let input = UpdateEventBridgeRuleTemplateGroupRequest(
             description: description, 
@@ -4099,7 +4099,7 @@ public struct MediaLive: AWSService {
     /// Updates an input.
     @Sendable
     @inlinable
-    public func updateInput(_ input: UpdateInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInputResponse {
+    public func updateInput(_ input: UpdateInputRequest, logger: Logger = .current) async throws -> UpdateInputResponse {
         try await self.client.execute(
             operation: "UpdateInput", 
             path: "/prod/inputs/{InputId}", 
@@ -4141,7 +4141,7 @@ public struct MediaLive: AWSService {
         sources: [InputSourceRequest]? = nil,
         specialRouterSettings: SpecialRouterSettings? = nil,
         srtSettings: SrtSettingsRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInputResponse {
         let input = UpdateInputRequest(
             destinations: destinations, 
@@ -4164,7 +4164,7 @@ public struct MediaLive: AWSService {
     /// Updates the parameters for the input device.
     @Sendable
     @inlinable
-    public func updateInputDevice(_ input: UpdateInputDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInputDeviceResponse {
+    public func updateInputDevice(_ input: UpdateInputDeviceRequest, logger: Logger = .current) async throws -> UpdateInputDeviceResponse {
         try await self.client.execute(
             operation: "UpdateInputDevice", 
             path: "/prod/inputDevices/{InputDeviceId}", 
@@ -4190,7 +4190,7 @@ public struct MediaLive: AWSService {
         inputDeviceId: String,
         name: String? = nil,
         uhdDeviceSettings: InputDeviceConfigurableSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInputDeviceResponse {
         let input = UpdateInputDeviceRequest(
             availabilityZone: availabilityZone, 
@@ -4205,7 +4205,7 @@ public struct MediaLive: AWSService {
     /// Update an Input Security Group's Whilelists.
     @Sendable
     @inlinable
-    public func updateInputSecurityGroup(_ input: UpdateInputSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInputSecurityGroupResponse {
+    public func updateInputSecurityGroup(_ input: UpdateInputSecurityGroupRequest, logger: Logger = .current) async throws -> UpdateInputSecurityGroupResponse {
         try await self.client.execute(
             operation: "UpdateInputSecurityGroup", 
             path: "/prod/inputSecurityGroups/{InputSecurityGroupId}", 
@@ -4225,7 +4225,7 @@ public struct MediaLive: AWSService {
     public func updateInputSecurityGroup(
         inputSecurityGroupId: String,
         whitelistRules: [InputWhitelistRuleCidr]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInputSecurityGroupResponse {
         let input = UpdateInputSecurityGroupRequest(
             inputSecurityGroupId: inputSecurityGroupId, 
@@ -4237,7 +4237,7 @@ public struct MediaLive: AWSService {
     /// Updates a multiplex.
     @Sendable
     @inlinable
-    public func updateMultiplex(_ input: UpdateMultiplexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMultiplexResponse {
+    public func updateMultiplex(_ input: UpdateMultiplexRequest, logger: Logger = .current) async throws -> UpdateMultiplexResponse {
         try await self.client.execute(
             operation: "UpdateMultiplex", 
             path: "/prod/multiplexes/{MultiplexId}", 
@@ -4261,7 +4261,7 @@ public struct MediaLive: AWSService {
         multiplexSettings: MultiplexSettings? = nil,
         name: String? = nil,
         packetIdentifiersMapping: [String: MultiplexProgramPacketIdentifiersMap]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMultiplexResponse {
         let input = UpdateMultiplexRequest(
             multiplexId: multiplexId, 
@@ -4275,7 +4275,7 @@ public struct MediaLive: AWSService {
     /// Update a program in a multiplex.
     @Sendable
     @inlinable
-    public func updateMultiplexProgram(_ input: UpdateMultiplexProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMultiplexProgramResponse {
+    public func updateMultiplexProgram(_ input: UpdateMultiplexProgramRequest, logger: Logger = .current) async throws -> UpdateMultiplexProgramResponse {
         try await self.client.execute(
             operation: "UpdateMultiplexProgram", 
             path: "/prod/multiplexes/{MultiplexId}/programs/{ProgramName}", 
@@ -4297,7 +4297,7 @@ public struct MediaLive: AWSService {
         multiplexId: String,
         multiplexProgramSettings: MultiplexProgramSettings? = nil,
         programName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMultiplexProgramResponse {
         let input = UpdateMultiplexProgramRequest(
             multiplexId: multiplexId, 
@@ -4310,7 +4310,7 @@ public struct MediaLive: AWSService {
     /// Change the settings for a Network.
     @Sendable
     @inlinable
-    public func updateNetwork(_ input: UpdateNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkResponse {
+    public func updateNetwork(_ input: UpdateNetworkRequest, logger: Logger = .current) async throws -> UpdateNetworkResponse {
         try await self.client.execute(
             operation: "UpdateNetwork", 
             path: "/prod/networks/{NetworkId}", 
@@ -4334,7 +4334,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         networkId: String,
         routes: [RouteUpdateRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkResponse {
         let input = UpdateNetworkRequest(
             ipPools: ipPools, 
@@ -4348,7 +4348,7 @@ public struct MediaLive: AWSService {
     /// Change the settings for a Node.
     @Sendable
     @inlinable
-    public func updateNode(_ input: UpdateNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNodeResponse {
+    public func updateNode(_ input: UpdateNodeRequest, logger: Logger = .current) async throws -> UpdateNodeResponse {
         try await self.client.execute(
             operation: "UpdateNode", 
             path: "/prod/clusters/{ClusterId}/nodes/{NodeId}", 
@@ -4374,7 +4374,7 @@ public struct MediaLive: AWSService {
         nodeId: String,
         role: NodeRole? = nil,
         sdiSourceMappings: [SdiSourceMappingUpdateRequest]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNodeResponse {
         let input = UpdateNodeRequest(
             clusterId: clusterId, 
@@ -4389,7 +4389,7 @@ public struct MediaLive: AWSService {
     /// Update the state of a node.
     @Sendable
     @inlinable
-    public func updateNodeState(_ input: UpdateNodeStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNodeStateResponse {
+    public func updateNodeState(_ input: UpdateNodeStateRequest, logger: Logger = .current) async throws -> UpdateNodeStateResponse {
         try await self.client.execute(
             operation: "UpdateNodeState", 
             path: "/prod/clusters/{ClusterId}/nodes/{NodeId}/state", 
@@ -4411,7 +4411,7 @@ public struct MediaLive: AWSService {
         clusterId: String,
         nodeId: String,
         state: UpdateNodeStateShape? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNodeStateResponse {
         let input = UpdateNodeStateRequest(
             clusterId: clusterId, 
@@ -4424,7 +4424,7 @@ public struct MediaLive: AWSService {
     /// Update reservation.
     @Sendable
     @inlinable
-    public func updateReservation(_ input: UpdateReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReservationResponse {
+    public func updateReservation(_ input: UpdateReservationRequest, logger: Logger = .current) async throws -> UpdateReservationResponse {
         try await self.client.execute(
             operation: "UpdateReservation", 
             path: "/prod/reservations/{ReservationId}", 
@@ -4446,7 +4446,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         renewalSettings: RenewalSettings? = nil,
         reservationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReservationResponse {
         let input = UpdateReservationRequest(
             name: name, 
@@ -4459,7 +4459,7 @@ public struct MediaLive: AWSService {
     /// Change some of the settings in an SdiSource.
     @Sendable
     @inlinable
-    public func updateSdiSource(_ input: UpdateSdiSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSdiSourceResponse {
+    public func updateSdiSource(_ input: UpdateSdiSourceRequest, logger: Logger = .current) async throws -> UpdateSdiSourceResponse {
         try await self.client.execute(
             operation: "UpdateSdiSource", 
             path: "/prod/sdiSources/{SdiSourceId}", 
@@ -4483,7 +4483,7 @@ public struct MediaLive: AWSService {
         name: String? = nil,
         sdiSourceId: String,
         type: SdiSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSdiSourceResponse {
         let input = UpdateSdiSourceRequest(
             mode: mode, 
@@ -4516,7 +4516,7 @@ extension MediaLive {
     @inlinable
     public func describeSchedulePaginator(
         _ input: DescribeScheduleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeScheduleRequest, DescribeScheduleResponse> {
         return .init(
             input: input,
@@ -4536,7 +4536,7 @@ extension MediaLive {
     public func describeSchedulePaginator(
         channelId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeScheduleRequest, DescribeScheduleResponse> {
         let input = DescribeScheduleRequest(
             channelId: channelId, 
@@ -4553,7 +4553,7 @@ extension MediaLive {
     @inlinable
     public func listAlertsPaginator(
         _ input: ListAlertsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAlertsRequest, ListAlertsResponse> {
         return .init(
             input: input,
@@ -4575,7 +4575,7 @@ extension MediaLive {
         channelId: String,
         maxResults: Int? = nil,
         stateFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAlertsRequest, ListAlertsResponse> {
         let input = ListAlertsRequest(
             channelId: channelId, 
@@ -4593,7 +4593,7 @@ extension MediaLive {
     @inlinable
     public func listChannelPlacementGroupsPaginator(
         _ input: ListChannelPlacementGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelPlacementGroupsRequest, ListChannelPlacementGroupsResponse> {
         return .init(
             input: input,
@@ -4613,7 +4613,7 @@ extension MediaLive {
     public func listChannelPlacementGroupsPaginator(
         clusterId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelPlacementGroupsRequest, ListChannelPlacementGroupsResponse> {
         let input = ListChannelPlacementGroupsRequest(
             clusterId: clusterId, 
@@ -4630,7 +4630,7 @@ extension MediaLive {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -4648,7 +4648,7 @@ extension MediaLive {
     @inlinable
     public func listChannelsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             maxResults: maxResults
@@ -4664,7 +4664,7 @@ extension MediaLive {
     @inlinable
     public func listCloudWatchAlarmTemplateGroupsPaginator(
         _ input: ListCloudWatchAlarmTemplateGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudWatchAlarmTemplateGroupsRequest, ListCloudWatchAlarmTemplateGroupsResponse> {
         return .init(
             input: input,
@@ -4686,7 +4686,7 @@ extension MediaLive {
         maxResults: Int? = nil,
         scope: String? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudWatchAlarmTemplateGroupsRequest, ListCloudWatchAlarmTemplateGroupsResponse> {
         let input = ListCloudWatchAlarmTemplateGroupsRequest(
             maxResults: maxResults, 
@@ -4704,7 +4704,7 @@ extension MediaLive {
     @inlinable
     public func listCloudWatchAlarmTemplatesPaginator(
         _ input: ListCloudWatchAlarmTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudWatchAlarmTemplatesRequest, ListCloudWatchAlarmTemplatesResponse> {
         return .init(
             input: input,
@@ -4728,7 +4728,7 @@ extension MediaLive {
         maxResults: Int? = nil,
         scope: String? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudWatchAlarmTemplatesRequest, ListCloudWatchAlarmTemplatesResponse> {
         let input = ListCloudWatchAlarmTemplatesRequest(
             groupIdentifier: groupIdentifier, 
@@ -4747,7 +4747,7 @@ extension MediaLive {
     @inlinable
     public func listClusterAlertsPaginator(
         _ input: ListClusterAlertsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterAlertsRequest, ListClusterAlertsResponse> {
         return .init(
             input: input,
@@ -4769,7 +4769,7 @@ extension MediaLive {
         clusterId: String,
         maxResults: Int? = nil,
         stateFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterAlertsRequest, ListClusterAlertsResponse> {
         let input = ListClusterAlertsRequest(
             clusterId: clusterId, 
@@ -4787,7 +4787,7 @@ extension MediaLive {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         return .init(
             input: input,
@@ -4805,7 +4805,7 @@ extension MediaLive {
     @inlinable
     public func listClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         let input = ListClustersRequest(
             maxResults: maxResults
@@ -4821,7 +4821,7 @@ extension MediaLive {
     @inlinable
     public func listEventBridgeRuleTemplateGroupsPaginator(
         _ input: ListEventBridgeRuleTemplateGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventBridgeRuleTemplateGroupsRequest, ListEventBridgeRuleTemplateGroupsResponse> {
         return .init(
             input: input,
@@ -4841,7 +4841,7 @@ extension MediaLive {
     public func listEventBridgeRuleTemplateGroupsPaginator(
         maxResults: Int? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventBridgeRuleTemplateGroupsRequest, ListEventBridgeRuleTemplateGroupsResponse> {
         let input = ListEventBridgeRuleTemplateGroupsRequest(
             maxResults: maxResults, 
@@ -4858,7 +4858,7 @@ extension MediaLive {
     @inlinable
     public func listEventBridgeRuleTemplatesPaginator(
         _ input: ListEventBridgeRuleTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventBridgeRuleTemplatesRequest, ListEventBridgeRuleTemplatesResponse> {
         return .init(
             input: input,
@@ -4880,7 +4880,7 @@ extension MediaLive {
         groupIdentifier: String? = nil,
         maxResults: Int? = nil,
         signalMapIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventBridgeRuleTemplatesRequest, ListEventBridgeRuleTemplatesResponse> {
         let input = ListEventBridgeRuleTemplatesRequest(
             groupIdentifier: groupIdentifier, 
@@ -4898,7 +4898,7 @@ extension MediaLive {
     @inlinable
     public func listInputDeviceTransfersPaginator(
         _ input: ListInputDeviceTransfersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInputDeviceTransfersRequest, ListInputDeviceTransfersResponse> {
         return .init(
             input: input,
@@ -4918,7 +4918,7 @@ extension MediaLive {
     public func listInputDeviceTransfersPaginator(
         maxResults: Int? = nil,
         transferType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInputDeviceTransfersRequest, ListInputDeviceTransfersResponse> {
         let input = ListInputDeviceTransfersRequest(
             maxResults: maxResults, 
@@ -4935,7 +4935,7 @@ extension MediaLive {
     @inlinable
     public func listInputDevicesPaginator(
         _ input: ListInputDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInputDevicesRequest, ListInputDevicesResponse> {
         return .init(
             input: input,
@@ -4953,7 +4953,7 @@ extension MediaLive {
     @inlinable
     public func listInputDevicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInputDevicesRequest, ListInputDevicesResponse> {
         let input = ListInputDevicesRequest(
             maxResults: maxResults
@@ -4969,7 +4969,7 @@ extension MediaLive {
     @inlinable
     public func listInputSecurityGroupsPaginator(
         _ input: ListInputSecurityGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInputSecurityGroupsRequest, ListInputSecurityGroupsResponse> {
         return .init(
             input: input,
@@ -4987,7 +4987,7 @@ extension MediaLive {
     @inlinable
     public func listInputSecurityGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInputSecurityGroupsRequest, ListInputSecurityGroupsResponse> {
         let input = ListInputSecurityGroupsRequest(
             maxResults: maxResults
@@ -5003,7 +5003,7 @@ extension MediaLive {
     @inlinable
     public func listInputsPaginator(
         _ input: ListInputsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInputsRequest, ListInputsResponse> {
         return .init(
             input: input,
@@ -5021,7 +5021,7 @@ extension MediaLive {
     @inlinable
     public func listInputsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInputsRequest, ListInputsResponse> {
         let input = ListInputsRequest(
             maxResults: maxResults
@@ -5037,7 +5037,7 @@ extension MediaLive {
     @inlinable
     public func listMultiplexAlertsPaginator(
         _ input: ListMultiplexAlertsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMultiplexAlertsRequest, ListMultiplexAlertsResponse> {
         return .init(
             input: input,
@@ -5059,7 +5059,7 @@ extension MediaLive {
         maxResults: Int? = nil,
         multiplexId: String,
         stateFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMultiplexAlertsRequest, ListMultiplexAlertsResponse> {
         let input = ListMultiplexAlertsRequest(
             maxResults: maxResults, 
@@ -5077,7 +5077,7 @@ extension MediaLive {
     @inlinable
     public func listMultiplexProgramsPaginator(
         _ input: ListMultiplexProgramsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMultiplexProgramsRequest, ListMultiplexProgramsResponse> {
         return .init(
             input: input,
@@ -5097,7 +5097,7 @@ extension MediaLive {
     public func listMultiplexProgramsPaginator(
         maxResults: Int? = nil,
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMultiplexProgramsRequest, ListMultiplexProgramsResponse> {
         let input = ListMultiplexProgramsRequest(
             maxResults: maxResults, 
@@ -5114,7 +5114,7 @@ extension MediaLive {
     @inlinable
     public func listMultiplexesPaginator(
         _ input: ListMultiplexesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMultiplexesRequest, ListMultiplexesResponse> {
         return .init(
             input: input,
@@ -5132,7 +5132,7 @@ extension MediaLive {
     @inlinable
     public func listMultiplexesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMultiplexesRequest, ListMultiplexesResponse> {
         let input = ListMultiplexesRequest(
             maxResults: maxResults
@@ -5148,7 +5148,7 @@ extension MediaLive {
     @inlinable
     public func listNetworksPaginator(
         _ input: ListNetworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworksRequest, ListNetworksResponse> {
         return .init(
             input: input,
@@ -5166,7 +5166,7 @@ extension MediaLive {
     @inlinable
     public func listNetworksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworksRequest, ListNetworksResponse> {
         let input = ListNetworksRequest(
             maxResults: maxResults
@@ -5182,7 +5182,7 @@ extension MediaLive {
     @inlinable
     public func listNodesPaginator(
         _ input: ListNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNodesRequest, ListNodesResponse> {
         return .init(
             input: input,
@@ -5202,7 +5202,7 @@ extension MediaLive {
     public func listNodesPaginator(
         clusterId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNodesRequest, ListNodesResponse> {
         let input = ListNodesRequest(
             clusterId: clusterId, 
@@ -5219,7 +5219,7 @@ extension MediaLive {
     @inlinable
     public func listOfferingsPaginator(
         _ input: ListOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOfferingsRequest, ListOfferingsResponse> {
         return .init(
             input: input,
@@ -5257,7 +5257,7 @@ extension MediaLive {
         resourceType: String? = nil,
         specialFeature: String? = nil,
         videoQuality: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOfferingsRequest, ListOfferingsResponse> {
         let input = ListOfferingsRequest(
             channelClass: channelClass, 
@@ -5283,7 +5283,7 @@ extension MediaLive {
     @inlinable
     public func listReservationsPaginator(
         _ input: ListReservationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReservationsRequest, ListReservationsResponse> {
         return .init(
             input: input,
@@ -5317,7 +5317,7 @@ extension MediaLive {
         resourceType: String? = nil,
         specialFeature: String? = nil,
         videoQuality: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReservationsRequest, ListReservationsResponse> {
         let input = ListReservationsRequest(
             channelClass: channelClass, 
@@ -5341,7 +5341,7 @@ extension MediaLive {
     @inlinable
     public func listSdiSourcesPaginator(
         _ input: ListSdiSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSdiSourcesRequest, ListSdiSourcesResponse> {
         return .init(
             input: input,
@@ -5359,7 +5359,7 @@ extension MediaLive {
     @inlinable
     public func listSdiSourcesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSdiSourcesRequest, ListSdiSourcesResponse> {
         let input = ListSdiSourcesRequest(
             maxResults: maxResults
@@ -5375,7 +5375,7 @@ extension MediaLive {
     @inlinable
     public func listSignalMapsPaginator(
         _ input: ListSignalMapsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSignalMapsRequest, ListSignalMapsResponse> {
         return .init(
             input: input,
@@ -5397,7 +5397,7 @@ extension MediaLive {
         cloudWatchAlarmTemplateGroupIdentifier: String? = nil,
         eventBridgeRuleTemplateGroupIdentifier: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSignalMapsRequest, ListSignalMapsResponse> {
         let input = ListSignalMapsRequest(
             cloudWatchAlarmTemplateGroupIdentifier: cloudWatchAlarmTemplateGroupIdentifier, 
@@ -5690,7 +5690,7 @@ extension MediaLive {
     public func waitUntilChannelCreated(
         _ input: DescribeChannelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelRequest, _>(
             acceptors: [
@@ -5712,7 +5712,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilChannelCreated(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelRequest(
             channelId: channelId
@@ -5729,7 +5729,7 @@ extension MediaLive {
     public func waitUntilChannelDeleted(
         _ input: DescribeChannelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelRequest, _>(
             acceptors: [
@@ -5750,7 +5750,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilChannelDeleted(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelRequest(
             channelId: channelId
@@ -5767,7 +5767,7 @@ extension MediaLive {
     public func waitUntilChannelPlacementGroupAssigned(
         _ input: DescribeChannelPlacementGroupRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelPlacementGroupRequest, _>(
             acceptors: [
@@ -5790,7 +5790,7 @@ extension MediaLive {
     public func waitUntilChannelPlacementGroupAssigned(
         channelPlacementGroupId: String,
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelPlacementGroupRequest(
             channelPlacementGroupId: channelPlacementGroupId, 
@@ -5808,7 +5808,7 @@ extension MediaLive {
     public func waitUntilChannelPlacementGroupDeleted(
         _ input: DescribeChannelPlacementGroupRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelPlacementGroupRequest, _>(
             acceptors: [
@@ -5831,7 +5831,7 @@ extension MediaLive {
     public func waitUntilChannelPlacementGroupDeleted(
         channelPlacementGroupId: String,
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelPlacementGroupRequest(
             channelPlacementGroupId: channelPlacementGroupId, 
@@ -5849,7 +5849,7 @@ extension MediaLive {
     public func waitUntilChannelPlacementGroupUnassigned(
         _ input: DescribeChannelPlacementGroupRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelPlacementGroupRequest, _>(
             acceptors: [
@@ -5872,7 +5872,7 @@ extension MediaLive {
     public func waitUntilChannelPlacementGroupUnassigned(
         channelPlacementGroupId: String,
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelPlacementGroupRequest(
             channelPlacementGroupId: channelPlacementGroupId, 
@@ -5890,7 +5890,7 @@ extension MediaLive {
     public func waitUntilChannelRunning(
         _ input: DescribeChannelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelRequest, _>(
             acceptors: [
@@ -5911,7 +5911,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilChannelRunning(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelRequest(
             channelId: channelId
@@ -5928,7 +5928,7 @@ extension MediaLive {
     public func waitUntilChannelStopped(
         _ input: DescribeChannelRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeChannelRequest, _>(
             acceptors: [
@@ -5952,7 +5952,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilChannelStopped(
         channelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeChannelRequest(
             channelId: channelId
@@ -5969,7 +5969,7 @@ extension MediaLive {
     public func waitUntilClusterCreated(
         _ input: DescribeClusterRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterRequest, _>(
             acceptors: [
@@ -5991,7 +5991,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilClusterCreated(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterRequest(
             clusterId: clusterId
@@ -6008,7 +6008,7 @@ extension MediaLive {
     public func waitUntilClusterDeleted(
         _ input: DescribeClusterRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeClusterRequest, _>(
             acceptors: [
@@ -6029,7 +6029,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilClusterDeleted(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeClusterRequest(
             clusterId: clusterId
@@ -6046,7 +6046,7 @@ extension MediaLive {
     public func waitUntilInputAttached(
         _ input: DescribeInputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeInputRequest, _>(
             acceptors: [
@@ -6067,7 +6067,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilInputAttached(
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeInputRequest(
             inputId: inputId
@@ -6084,7 +6084,7 @@ extension MediaLive {
     public func waitUntilInputDeleted(
         _ input: DescribeInputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeInputRequest, _>(
             acceptors: [
@@ -6105,7 +6105,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilInputDeleted(
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeInputRequest(
             inputId: inputId
@@ -6122,7 +6122,7 @@ extension MediaLive {
     public func waitUntilInputDetached(
         _ input: DescribeInputRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeInputRequest, _>(
             acceptors: [
@@ -6144,7 +6144,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilInputDetached(
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeInputRequest(
             inputId: inputId
@@ -6161,7 +6161,7 @@ extension MediaLive {
     public func waitUntilMultiplexCreated(
         _ input: DescribeMultiplexRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMultiplexRequest, _>(
             acceptors: [
@@ -6183,7 +6183,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilMultiplexCreated(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMultiplexRequest(
             multiplexId: multiplexId
@@ -6200,7 +6200,7 @@ extension MediaLive {
     public func waitUntilMultiplexDeleted(
         _ input: DescribeMultiplexRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMultiplexRequest, _>(
             acceptors: [
@@ -6221,7 +6221,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilMultiplexDeleted(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMultiplexRequest(
             multiplexId: multiplexId
@@ -6238,7 +6238,7 @@ extension MediaLive {
     public func waitUntilMultiplexRunning(
         _ input: DescribeMultiplexRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMultiplexRequest, _>(
             acceptors: [
@@ -6259,7 +6259,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilMultiplexRunning(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMultiplexRequest(
             multiplexId: multiplexId
@@ -6276,7 +6276,7 @@ extension MediaLive {
     public func waitUntilMultiplexStopped(
         _ input: DescribeMultiplexRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMultiplexRequest, _>(
             acceptors: [
@@ -6297,7 +6297,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilMultiplexStopped(
         multiplexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMultiplexRequest(
             multiplexId: multiplexId
@@ -6314,7 +6314,7 @@ extension MediaLive {
     public func waitUntilNodeDeregistered(
         _ input: DescribeNodeRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNodeRequest, _>(
             acceptors: [
@@ -6338,7 +6338,7 @@ extension MediaLive {
     public func waitUntilNodeDeregistered(
         clusterId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNodeRequest(
             clusterId: clusterId, 
@@ -6356,7 +6356,7 @@ extension MediaLive {
     public func waitUntilNodeRegistered(
         _ input: DescribeNodeRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeNodeRequest, _>(
             acceptors: [
@@ -6381,7 +6381,7 @@ extension MediaLive {
     public func waitUntilNodeRegistered(
         clusterId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeNodeRequest(
             clusterId: clusterId, 
@@ -6399,7 +6399,7 @@ extension MediaLive {
     public func waitUntilSignalMapCreated(
         _ input: GetSignalMapRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSignalMapRequest, _>(
             acceptors: [
@@ -6420,7 +6420,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilSignalMapCreated(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSignalMapRequest(
             identifier: identifier
@@ -6437,7 +6437,7 @@ extension MediaLive {
     public func waitUntilSignalMapMonitorDeleted(
         _ input: GetSignalMapRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSignalMapRequest, _>(
             acceptors: [
@@ -6458,7 +6458,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilSignalMapMonitorDeleted(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSignalMapRequest(
             identifier: identifier
@@ -6475,7 +6475,7 @@ extension MediaLive {
     public func waitUntilSignalMapMonitorDeployed(
         _ input: GetSignalMapRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSignalMapRequest, _>(
             acceptors: [
@@ -6499,7 +6499,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilSignalMapMonitorDeployed(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSignalMapRequest(
             identifier: identifier
@@ -6516,7 +6516,7 @@ extension MediaLive {
     public func waitUntilSignalMapUpdated(
         _ input: GetSignalMapRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSignalMapRequest, _>(
             acceptors: [
@@ -6538,7 +6538,7 @@ extension MediaLive {
     @inlinable
     public func waitUntilSignalMapUpdated(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSignalMapRequest(
             identifier: identifier

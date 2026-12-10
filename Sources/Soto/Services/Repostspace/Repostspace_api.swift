@@ -118,7 +118,7 @@ public struct Repostspace: AWSService {
     /// Add role to multiple users or groups in a private re:Post channel.
     @Sendable
     @inlinable
-    public func batchAddChannelRoleToAccessors(_ input: BatchAddChannelRoleToAccessorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAddChannelRoleToAccessorsOutput {
+    public func batchAddChannelRoleToAccessors(_ input: BatchAddChannelRoleToAccessorsInput, logger: Logger = .current) async throws -> BatchAddChannelRoleToAccessorsOutput {
         try await self.client.execute(
             operation: "BatchAddChannelRoleToAccessors", 
             path: "/spaces/{spaceId}/channels/{channelId}/roles", 
@@ -142,7 +142,7 @@ public struct Repostspace: AWSService {
         channelId: String,
         channelRole: ChannelRole,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAddChannelRoleToAccessorsOutput {
         let input = BatchAddChannelRoleToAccessorsInput(
             accessorIds: accessorIds, 
@@ -156,7 +156,7 @@ public struct Repostspace: AWSService {
     /// Add a role to multiple users or groups in a private re:Post.
     @Sendable
     @inlinable
-    public func batchAddRole(_ input: BatchAddRoleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAddRoleOutput {
+    public func batchAddRole(_ input: BatchAddRoleInput, logger: Logger = .current) async throws -> BatchAddRoleOutput {
         try await self.client.execute(
             operation: "BatchAddRole", 
             path: "/spaces/{spaceId}/roles", 
@@ -178,7 +178,7 @@ public struct Repostspace: AWSService {
         accessorIds: [String],
         role: Role,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAddRoleOutput {
         let input = BatchAddRoleInput(
             accessorIds: accessorIds, 
@@ -191,7 +191,7 @@ public struct Repostspace: AWSService {
     /// Remove a role from multiple users or groups in a private re:Post channel.
     @Sendable
     @inlinable
-    public func batchRemoveChannelRoleFromAccessors(_ input: BatchRemoveChannelRoleFromAccessorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchRemoveChannelRoleFromAccessorsOutput {
+    public func batchRemoveChannelRoleFromAccessors(_ input: BatchRemoveChannelRoleFromAccessorsInput, logger: Logger = .current) async throws -> BatchRemoveChannelRoleFromAccessorsOutput {
         try await self.client.execute(
             operation: "BatchRemoveChannelRoleFromAccessors", 
             path: "/spaces/{spaceId}/channels/{channelId}/roles", 
@@ -215,7 +215,7 @@ public struct Repostspace: AWSService {
         channelId: String,
         channelRole: ChannelRole,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchRemoveChannelRoleFromAccessorsOutput {
         let input = BatchRemoveChannelRoleFromAccessorsInput(
             accessorIds: accessorIds, 
@@ -229,7 +229,7 @@ public struct Repostspace: AWSService {
     /// Remove a role from multiple users or groups in a private re:Post.
     @Sendable
     @inlinable
-    public func batchRemoveRole(_ input: BatchRemoveRoleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchRemoveRoleOutput {
+    public func batchRemoveRole(_ input: BatchRemoveRoleInput, logger: Logger = .current) async throws -> BatchRemoveRoleOutput {
         try await self.client.execute(
             operation: "BatchRemoveRole", 
             path: "/spaces/{spaceId}/roles", 
@@ -251,7 +251,7 @@ public struct Repostspace: AWSService {
         accessorIds: [String],
         role: Role,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchRemoveRoleOutput {
         let input = BatchRemoveRoleInput(
             accessorIds: accessorIds, 
@@ -264,7 +264,7 @@ public struct Repostspace: AWSService {
     /// Creates a channel in an AWS re:Post Private private re:Post.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelOutput {
+    public func createChannel(_ input: CreateChannelInput, logger: Logger = .current) async throws -> CreateChannelOutput {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/spaces/{spaceId}/channels", 
@@ -286,7 +286,7 @@ public struct Repostspace: AWSService {
         channelDescription: String? = nil,
         channelName: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelOutput {
         let input = CreateChannelInput(
             channelDescription: channelDescription, 
@@ -299,7 +299,7 @@ public struct Repostspace: AWSService {
     /// Creates an AWS re:Post Private private re:Post.
     @Sendable
     @inlinable
-    public func createSpace(_ input: CreateSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSpaceOutput {
+    public func createSpace(_ input: CreateSpaceInput, logger: Logger = .current) async throws -> CreateSpaceOutput {
         try await self.client.execute(
             operation: "CreateSpace", 
             path: "/spaces", 
@@ -331,7 +331,7 @@ public struct Repostspace: AWSService {
         tags: [String: String]? = nil,
         tier: TierLevel,
         userKMSKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSpaceOutput {
         let input = CreateSpaceInput(
             description: description, 
@@ -349,7 +349,7 @@ public struct Repostspace: AWSService {
     /// Deletes an AWS re:Post Private private re:Post.
     @Sendable
     @inlinable
-    public func deleteSpace(_ input: DeleteSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSpace(_ input: DeleteSpaceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSpace", 
             path: "/spaces/{spaceId}", 
@@ -367,7 +367,7 @@ public struct Repostspace: AWSService {
     @inlinable
     public func deleteSpace(
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSpaceInput(
             spaceId: spaceId
@@ -378,7 +378,7 @@ public struct Repostspace: AWSService {
     /// Removes the user or group from the list of administrators of the private re:Post.
     @Sendable
     @inlinable
-    public func deregisterAdmin(_ input: DeregisterAdminInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deregisterAdmin(_ input: DeregisterAdminInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeregisterAdmin", 
             path: "/spaces/{spaceId}/admins/{adminId}", 
@@ -398,7 +398,7 @@ public struct Repostspace: AWSService {
     public func deregisterAdmin(
         adminId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeregisterAdminInput(
             adminId: adminId, 
@@ -410,7 +410,7 @@ public struct Repostspace: AWSService {
     /// Displays information about a channel in a private re:Post.
     @Sendable
     @inlinable
-    public func getChannel(_ input: GetChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelOutput {
+    public func getChannel(_ input: GetChannelInput, logger: Logger = .current) async throws -> GetChannelOutput {
         try await self.client.execute(
             operation: "GetChannel", 
             path: "/spaces/{spaceId}/channels/{channelId}", 
@@ -430,7 +430,7 @@ public struct Repostspace: AWSService {
     public func getChannel(
         channelId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelOutput {
         let input = GetChannelInput(
             channelId: channelId, 
@@ -442,7 +442,7 @@ public struct Repostspace: AWSService {
     /// Displays information about the AWS re:Post Private private re:Post.
     @Sendable
     @inlinable
-    public func getSpace(_ input: GetSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpaceOutput {
+    public func getSpace(_ input: GetSpaceInput, logger: Logger = .current) async throws -> GetSpaceOutput {
         try await self.client.execute(
             operation: "GetSpace", 
             path: "/spaces/{spaceId}", 
@@ -460,7 +460,7 @@ public struct Repostspace: AWSService {
     @inlinable
     public func getSpace(
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpaceOutput {
         let input = GetSpaceInput(
             spaceId: spaceId
@@ -471,7 +471,7 @@ public struct Repostspace: AWSService {
     /// Returns the list of channel within a private re:Post with some information about each channel.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsOutput {
+    public func listChannels(_ input: ListChannelsInput, logger: Logger = .current) async throws -> ListChannelsOutput {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/spaces/{spaceId}/channels", 
@@ -493,7 +493,7 @@ public struct Repostspace: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsOutput {
         let input = ListChannelsInput(
             maxResults: maxResults, 
@@ -506,7 +506,7 @@ public struct Repostspace: AWSService {
     /// Returns a list of AWS re:Post Private private re:Posts in the account with some information about each private re:Post.
     @Sendable
     @inlinable
-    public func listSpaces(_ input: ListSpacesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpacesOutput {
+    public func listSpaces(_ input: ListSpacesInput, logger: Logger = .current) async throws -> ListSpacesOutput {
         try await self.client.execute(
             operation: "ListSpaces", 
             path: "/spaces", 
@@ -526,7 +526,7 @@ public struct Repostspace: AWSService {
     public func listSpaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpacesOutput {
         let input = ListSpacesInput(
             maxResults: maxResults, 
@@ -538,7 +538,7 @@ public struct Repostspace: AWSService {
     /// Returns the tags that are associated with the AWS re:Post Private resource specified by the resourceArn. The only resource that can be tagged is a private re:Post.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -556,7 +556,7 @@ public struct Repostspace: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -567,7 +567,7 @@ public struct Repostspace: AWSService {
     /// Adds a user or group to the list of administrators of the private re:Post.
     @Sendable
     @inlinable
-    public func registerAdmin(_ input: RegisterAdminInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerAdmin(_ input: RegisterAdminInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterAdmin", 
             path: "/spaces/{spaceId}/admins/{adminId}", 
@@ -587,7 +587,7 @@ public struct Repostspace: AWSService {
     public func registerAdmin(
         adminId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterAdminInput(
             adminId: adminId, 
@@ -599,7 +599,7 @@ public struct Repostspace: AWSService {
     /// Sends an invitation email to selected users and groups.
     @Sendable
     @inlinable
-    public func sendInvites(_ input: SendInvitesInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func sendInvites(_ input: SendInvitesInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SendInvites", 
             path: "/spaces/{spaceId}/invite", 
@@ -623,7 +623,7 @@ public struct Repostspace: AWSService {
         body: String,
         spaceId: String,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SendInvitesInput(
             accessorIds: accessorIds, 
@@ -637,7 +637,7 @@ public struct Repostspace: AWSService {
     /// Associates tags with an AWS re:Post Private resource. Currently, the only resource that can be tagged is the private re:Post. If you specify a new tag key for the resource, the tag is appended to the list of tags that are associated with the resource. If you specify a tag key that’s already associated with the resource, the new tag value that you specify replaces the previous value for that tag.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -657,7 +657,7 @@ public struct Repostspace: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -669,7 +669,7 @@ public struct Repostspace: AWSService {
     /// Removes the association of the tag with the AWS re:Post Private resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -689,7 +689,7 @@ public struct Repostspace: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -701,7 +701,7 @@ public struct Repostspace: AWSService {
     /// Modifies an existing channel.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelOutput {
+    public func updateChannel(_ input: UpdateChannelInput, logger: Logger = .current) async throws -> UpdateChannelOutput {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/spaces/{spaceId}/channels/{channelId}", 
@@ -725,7 +725,7 @@ public struct Repostspace: AWSService {
         channelId: String,
         channelName: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelOutput {
         let input = UpdateChannelInput(
             channelDescription: channelDescription, 
@@ -739,7 +739,7 @@ public struct Repostspace: AWSService {
     /// Modifies an existing AWS re:Post Private private re:Post.
     @Sendable
     @inlinable
-    public func updateSpace(_ input: UpdateSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateSpace(_ input: UpdateSpaceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateSpace", 
             path: "/spaces/{spaceId}", 
@@ -765,7 +765,7 @@ public struct Repostspace: AWSService {
         spaceId: String,
         supportedEmailDomains: SupportedEmailDomainsParameters? = nil,
         tier: TierLevel? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateSpaceInput(
             description: description, 
@@ -799,7 +799,7 @@ extension Repostspace {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsInput, ListChannelsOutput> {
         return .init(
             input: input,
@@ -819,7 +819,7 @@ extension Repostspace {
     public func listChannelsPaginator(
         maxResults: Int? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsInput, ListChannelsOutput> {
         let input = ListChannelsInput(
             maxResults: maxResults, 
@@ -836,7 +836,7 @@ extension Repostspace {
     @inlinable
     public func listSpacesPaginator(
         _ input: ListSpacesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpacesInput, ListSpacesOutput> {
         return .init(
             input: input,
@@ -854,7 +854,7 @@ extension Repostspace {
     @inlinable
     public func listSpacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpacesInput, ListSpacesOutput> {
         let input = ListSpacesInput(
             maxResults: maxResults
@@ -897,7 +897,7 @@ extension Repostspace {
     public func waitUntilChannelCreated(
         _ input: GetChannelInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetChannelInput, _>(
             acceptors: [
@@ -919,7 +919,7 @@ extension Repostspace {
     public func waitUntilChannelCreated(
         channelId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetChannelInput(
             channelId: channelId, 
@@ -937,7 +937,7 @@ extension Repostspace {
     public func waitUntilChannelDeleted(
         _ input: GetChannelInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetChannelInput, _>(
             acceptors: [
@@ -960,7 +960,7 @@ extension Repostspace {
     public func waitUntilChannelDeleted(
         channelId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetChannelInput(
             channelId: channelId, 
@@ -978,7 +978,7 @@ extension Repostspace {
     public func waitUntilSpaceCreated(
         _ input: GetSpaceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSpaceInput, _>(
             acceptors: [
@@ -1000,7 +1000,7 @@ extension Repostspace {
     @inlinable
     public func waitUntilSpaceCreated(
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSpaceInput(
             spaceId: spaceId
@@ -1017,7 +1017,7 @@ extension Repostspace {
     public func waitUntilSpaceDeleted(
         _ input: GetSpaceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetSpaceInput, _>(
             acceptors: [
@@ -1040,7 +1040,7 @@ extension Repostspace {
     @inlinable
     public func waitUntilSpaceDeleted(
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetSpaceInput(
             spaceId: spaceId

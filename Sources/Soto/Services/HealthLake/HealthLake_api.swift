@@ -119,7 +119,7 @@ public struct HealthLake: AWSService {
     /// Creates a data transformation profile in DRAFT state. Specify a built-in starter profile, an existing profile version, raw profile content, or a sample data file as the source.
     @Sendable
     @inlinable
-    public func createDataTransformationProfile(_ input: CreateDataTransformationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataTransformationProfileResponse {
+    public func createDataTransformationProfile(_ input: CreateDataTransformationProfileRequest, logger: Logger = .current) async throws -> CreateDataTransformationProfileResponse {
         try await self.client.execute(
             operation: "CreateDataTransformationProfile", 
             path: "/data-transformation-profile", 
@@ -150,7 +150,7 @@ public struct HealthLake: AWSService {
         source: CreateDataTransformationProfileSource,
         sourceFormat: SourceFormat,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataTransformationProfileResponse {
         let input = CreateDataTransformationProfileRequest(
             clientToken: clientToken, 
@@ -167,7 +167,7 @@ public struct HealthLake: AWSService {
     /// Create a FHIR-enabled data store.
     @Sendable
     @inlinable
-    public func createFHIRDatastore(_ input: CreateFHIRDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFHIRDatastoreResponse {
+    public func createFHIRDatastore(_ input: CreateFHIRDatastoreRequest, logger: Logger = .current) async throws -> CreateFHIRDatastoreResponse {
         try await self.client.execute(
             operation: "CreateFHIRDatastore", 
             path: "/", 
@@ -205,7 +205,7 @@ public struct HealthLake: AWSService {
         profileConfiguration: ProfileConfiguration? = nil,
         sseConfiguration: SseConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFHIRDatastoreResponse {
         let input = CreateFHIRDatastoreRequest(
             analyticsConfiguration: analyticsConfiguration, 
@@ -226,7 +226,7 @@ public struct HealthLake: AWSService {
     /// Deletes a data transformation profile and all its versions, including the DRAFT and all published versions.
     @Sendable
     @inlinable
-    public func deleteDataTransformationProfile(_ input: DeleteDataTransformationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataTransformationProfileResponse {
+    public func deleteDataTransformationProfile(_ input: DeleteDataTransformationProfileRequest, logger: Logger = .current) async throws -> DeleteDataTransformationProfileResponse {
         try await self.client.execute(
             operation: "DeleteDataTransformationProfile", 
             path: "/data-transformation-profile/{ProfileId}", 
@@ -245,7 +245,7 @@ public struct HealthLake: AWSService {
     @inlinable
     public func deleteDataTransformationProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataTransformationProfileResponse {
         let input = DeleteDataTransformationProfileRequest(
             profileId: profileId
@@ -256,7 +256,7 @@ public struct HealthLake: AWSService {
     /// Delete a FHIR-enabled data store.
     @Sendable
     @inlinable
-    public func deleteFHIRDatastore(_ input: DeleteFHIRDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFHIRDatastoreResponse {
+    public func deleteFHIRDatastore(_ input: DeleteFHIRDatastoreRequest, logger: Logger = .current) async throws -> DeleteFHIRDatastoreResponse {
         try await self.client.execute(
             operation: "DeleteFHIRDatastore", 
             path: "/", 
@@ -274,7 +274,7 @@ public struct HealthLake: AWSService {
     @inlinable
     public func deleteFHIRDatastore(
         datastoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFHIRDatastoreResponse {
         let input = DeleteFHIRDatastoreRequest(
             datastoreId: datastoreId
@@ -285,7 +285,7 @@ public struct HealthLake: AWSService {
     /// Describes a data transformation job, including its current status, configuration, and progress information.
     @Sendable
     @inlinable
-    public func describeDataTransformationJob(_ input: DescribeDataTransformationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataTransformationJobResponse {
+    public func describeDataTransformationJob(_ input: DescribeDataTransformationJobRequest, logger: Logger = .current) async throws -> DescribeDataTransformationJobResponse {
         try await self.client.execute(
             operation: "DescribeDataTransformationJob", 
             path: "/data-transformation-job/{JobId}", 
@@ -304,7 +304,7 @@ public struct HealthLake: AWSService {
     @inlinable
     public func describeDataTransformationJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataTransformationJobResponse {
         let input = DescribeDataTransformationJobRequest(
             jobId: jobId
@@ -315,7 +315,7 @@ public struct HealthLake: AWSService {
     /// Get properties for a FHIR-enabled data store.
     @Sendable
     @inlinable
-    public func describeFHIRDatastore(_ input: DescribeFHIRDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFHIRDatastoreResponse {
+    public func describeFHIRDatastore(_ input: DescribeFHIRDatastoreRequest, logger: Logger = .current) async throws -> DescribeFHIRDatastoreResponse {
         try await self.client.execute(
             operation: "DescribeFHIRDatastore", 
             path: "/", 
@@ -333,7 +333,7 @@ public struct HealthLake: AWSService {
     @inlinable
     public func describeFHIRDatastore(
         datastoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFHIRDatastoreResponse {
         let input = DescribeFHIRDatastoreRequest(
             datastoreId: datastoreId
@@ -344,7 +344,7 @@ public struct HealthLake: AWSService {
     /// Get FHIR export job properties.
     @Sendable
     @inlinable
-    public func describeFHIRExportJob(_ input: DescribeFHIRExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFHIRExportJobResponse {
+    public func describeFHIRExportJob(_ input: DescribeFHIRExportJobRequest, logger: Logger = .current) async throws -> DescribeFHIRExportJobResponse {
         try await self.client.execute(
             operation: "DescribeFHIRExportJob", 
             path: "/", 
@@ -364,7 +364,7 @@ public struct HealthLake: AWSService {
     public func describeFHIRExportJob(
         datastoreId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFHIRExportJobResponse {
         let input = DescribeFHIRExportJobRequest(
             datastoreId: datastoreId, 
@@ -376,7 +376,7 @@ public struct HealthLake: AWSService {
     /// Get the import job properties to learn more about the job or job progress.
     @Sendable
     @inlinable
-    public func describeFHIRImportJob(_ input: DescribeFHIRImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFHIRImportJobResponse {
+    public func describeFHIRImportJob(_ input: DescribeFHIRImportJobRequest, logger: Logger = .current) async throws -> DescribeFHIRImportJobResponse {
         try await self.client.execute(
             operation: "DescribeFHIRImportJob", 
             path: "/", 
@@ -396,7 +396,7 @@ public struct HealthLake: AWSService {
     public func describeFHIRImportJob(
         datastoreId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFHIRImportJobResponse {
         let input = DescribeFHIRImportJobRequest(
             datastoreId: datastoreId, 
@@ -408,7 +408,7 @@ public struct HealthLake: AWSService {
     /// Retrieves a data transformation profile's metadata and profile content at a specific version. Specify version 0 to retrieve the DRAFT, a version number between 1 and 99 to retrieve a specific published version, or omit the version to retrieve the latest published version.
     @Sendable
     @inlinable
-    public func getDataTransformationProfile(_ input: GetDataTransformationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataTransformationProfileResponse {
+    public func getDataTransformationProfile(_ input: GetDataTransformationProfileRequest, logger: Logger = .current) async throws -> GetDataTransformationProfileResponse {
         try await self.client.execute(
             operation: "GetDataTransformationProfile", 
             path: "/data-transformation-profile/{ProfileId}", 
@@ -429,7 +429,7 @@ public struct HealthLake: AWSService {
     public func getDataTransformationProfile(
         profileId: String,
         profileVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataTransformationProfileResponse {
         let input = GetDataTransformationProfileRequest(
             profileId: profileId, 
@@ -441,7 +441,7 @@ public struct HealthLake: AWSService {
     /// Lists data transformation jobs for your Amazon Web Services account. Results can be filtered by status, job name, and submit time window. Results are paginated. Use the NextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listDataTransformationJobs(_ input: ListDataTransformationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTransformationJobsResponse {
+    public func listDataTransformationJobs(_ input: ListDataTransformationJobsRequest, logger: Logger = .current) async throws -> ListDataTransformationJobsResponse {
         try await self.client.execute(
             operation: "ListDataTransformationJobs", 
             path: "/data-transformation-jobs", 
@@ -470,7 +470,7 @@ public struct HealthLake: AWSService {
         nextToken: String? = nil,
         submittedAfter: Date? = nil,
         submittedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTransformationJobsResponse {
         let input = ListDataTransformationJobsRequest(
             jobName: jobName, 
@@ -486,7 +486,7 @@ public struct HealthLake: AWSService {
     /// Lists all versions of a specific data transformation profile (DRAFT and published), in reverse chronological order (newest first). Use GetDataTransformationProfile to retrieve profile content. Results are paginated. Use the NextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listDataTransformationProfileVersions(_ input: ListDataTransformationProfileVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTransformationProfileVersionsResponse {
+    public func listDataTransformationProfileVersions(_ input: ListDataTransformationProfileVersionsRequest, logger: Logger = .current) async throws -> ListDataTransformationProfileVersionsResponse {
         try await self.client.execute(
             operation: "ListDataTransformationProfileVersions", 
             path: "/data-transformation-profile/{ProfileId}/versions", 
@@ -509,7 +509,7 @@ public struct HealthLake: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTransformationProfileVersionsResponse {
         let input = ListDataTransformationProfileVersionsRequest(
             maxResults: maxResults, 
@@ -522,7 +522,7 @@ public struct HealthLake: AWSService {
     /// Lists all data transformation profiles in your account, returning the latest version summary for each. Use GetDataTransformationProfile to retrieve profile content. Results are paginated. Use the NextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listDataTransformationProfiles(_ input: ListDataTransformationProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataTransformationProfilesResponse {
+    public func listDataTransformationProfiles(_ input: ListDataTransformationProfilesRequest, logger: Logger = .current) async throws -> ListDataTransformationProfilesResponse {
         try await self.client.execute(
             operation: "ListDataTransformationProfiles", 
             path: "/data-transformation-profile", 
@@ -545,7 +545,7 @@ public struct HealthLake: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceFormat: SourceFormat,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataTransformationProfilesResponse {
         let input = ListDataTransformationProfilesRequest(
             maxResults: maxResults, 
@@ -558,7 +558,7 @@ public struct HealthLake: AWSService {
     /// List all FHIR-enabled data stores in a user’s account, regardless of data store status.
     @Sendable
     @inlinable
-    public func listFHIRDatastores(_ input: ListFHIRDatastoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFHIRDatastoresResponse {
+    public func listFHIRDatastores(_ input: ListFHIRDatastoresRequest, logger: Logger = .current) async throws -> ListFHIRDatastoresResponse {
         try await self.client.execute(
             operation: "ListFHIRDatastores", 
             path: "/", 
@@ -580,7 +580,7 @@ public struct HealthLake: AWSService {
         filter: DatastoreFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFHIRDatastoresResponse {
         let input = ListFHIRDatastoresRequest(
             filter: filter, 
@@ -593,7 +593,7 @@ public struct HealthLake: AWSService {
     /// Lists all FHIR export jobs associated with an account and their statuses.
     @Sendable
     @inlinable
-    public func listFHIRExportJobs(_ input: ListFHIRExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFHIRExportJobsResponse {
+    public func listFHIRExportJobs(_ input: ListFHIRExportJobsRequest, logger: Logger = .current) async throws -> ListFHIRExportJobsResponse {
         try await self.client.execute(
             operation: "ListFHIRExportJobs", 
             path: "/", 
@@ -623,7 +623,7 @@ public struct HealthLake: AWSService {
         nextToken: String? = nil,
         submittedAfter: Date? = nil,
         submittedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFHIRExportJobsResponse {
         let input = ListFHIRExportJobsRequest(
             datastoreId: datastoreId, 
@@ -640,7 +640,7 @@ public struct HealthLake: AWSService {
     /// List all FHIR import jobs associated with an account and their statuses.
     @Sendable
     @inlinable
-    public func listFHIRImportJobs(_ input: ListFHIRImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFHIRImportJobsResponse {
+    public func listFHIRImportJobs(_ input: ListFHIRImportJobsRequest, logger: Logger = .current) async throws -> ListFHIRImportJobsResponse {
         try await self.client.execute(
             operation: "ListFHIRImportJobs", 
             path: "/", 
@@ -670,7 +670,7 @@ public struct HealthLake: AWSService {
         nextToken: String? = nil,
         submittedAfter: Date? = nil,
         submittedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFHIRImportJobsResponse {
         let input = ListFHIRImportJobsRequest(
             datastoreId: datastoreId, 
@@ -687,7 +687,7 @@ public struct HealthLake: AWSService {
     /// Returns a list of all existing tags associated with a data store.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -705,7 +705,7 @@ public struct HealthLake: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -716,7 +716,7 @@ public struct HealthLake: AWSService {
     /// Promotes the current DRAFT version of a data transformation profile to a new immutable published version. Also supports rollback by publishing from a previously published version.
     @Sendable
     @inlinable
-    public func publishDataTransformationProfile(_ input: PublishDataTransformationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishDataTransformationProfileResponse {
+    public func publishDataTransformationProfile(_ input: PublishDataTransformationProfileRequest, logger: Logger = .current) async throws -> PublishDataTransformationProfileResponse {
         try await self.client.execute(
             operation: "PublishDataTransformationProfile", 
             path: "/data-transformation-profile/{ProfileId}/publish", 
@@ -741,7 +741,7 @@ public struct HealthLake: AWSService {
         fromExistingVersion: Int? = nil,
         profileId: String,
         sourceFormat: SourceFormat,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishDataTransformationProfileResponse {
         let input = PublishDataTransformationProfileRequest(
             changeDescription: changeDescription, 
@@ -755,7 +755,7 @@ public struct HealthLake: AWSService {
     /// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
     @Sendable
     @inlinable
-    public func restoreFHIRDatastore(_ input: RestoreFHIRDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreFHIRDatastoreResponse {
+    public func restoreFHIRDatastore(_ input: RestoreFHIRDatastoreRequest, logger: Logger = .current) async throws -> RestoreFHIRDatastoreResponse {
         try await self.client.execute(
             operation: "RestoreFHIRDatastore", 
             path: "/", 
@@ -791,7 +791,7 @@ public struct HealthLake: AWSService {
         sourceDatastoreId: String,
         sseConfiguration: SseConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreFHIRDatastoreResponse {
         let input = RestoreFHIRDatastoreRequest(
             analyticsConfiguration: analyticsConfiguration, 
@@ -811,7 +811,7 @@ public struct HealthLake: AWSService {
     /// Starts an asynchronous data transformation job that converts source files from Amazon Simple Storage Service (Amazon S3) and writes the output to Amazon S3 or HealthLake.
     @Sendable
     @inlinable
-    public func startDataTransformationJob(_ input: StartDataTransformationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataTransformationJobResponse {
+    public func startDataTransformationJob(_ input: StartDataTransformationJobRequest, logger: Logger = .current) async throws -> StartDataTransformationJobResponse {
         try await self.client.execute(
             operation: "StartDataTransformationJob", 
             path: "/data-transformation-job", 
@@ -844,7 +844,7 @@ public struct HealthLake: AWSService {
         outputDataConfig: TransformationOutputDataConfig,
         profileId: String,
         provenanceEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataTransformationJobResponse {
         let input = StartDataTransformationJobRequest(
             clientToken: clientToken, 
@@ -862,7 +862,7 @@ public struct HealthLake: AWSService {
     /// Start a FHIR export job.
     @Sendable
     @inlinable
-    public func startFHIRExportJob(_ input: StartFHIRExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFHIRExportJobResponse {
+    public func startFHIRExportJob(_ input: StartFHIRExportJobRequest, logger: Logger = .current) async throws -> StartFHIRExportJobResponse {
         try await self.client.execute(
             operation: "StartFHIRExportJob", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct HealthLake: AWSService {
         datastoreId: String,
         jobName: String? = nil,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFHIRExportJobResponse {
         let input = StartFHIRExportJobRequest(
             clientToken: clientToken, 
@@ -903,7 +903,7 @@ public struct HealthLake: AWSService {
     /// Start importing bulk FHIR data into an ACTIVE data store. The import job imports FHIR data found in the InputDataConfig object and stores processing results in the JobOutputDataConfig object.
     @Sendable
     @inlinable
-    public func startFHIRImportJob(_ input: StartFHIRImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFHIRImportJobResponse {
+    public func startFHIRImportJob(_ input: StartFHIRImportJobRequest, logger: Logger = .current) async throws -> StartFHIRImportJobResponse {
         try await self.client.execute(
             operation: "StartFHIRImportJob", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct HealthLake: AWSService {
         profileId: String? = nil,
         provenanceEnabled: Bool? = nil,
         validationLevel: ValidationLevel? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFHIRImportJobResponse {
         let input = StartFHIRImportJobRequest(
             clientToken: clientToken, 
@@ -962,7 +962,7 @@ public struct HealthLake: AWSService {
     /// Add a user-specifed key and value tag to a data store.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -982,7 +982,7 @@ public struct HealthLake: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -994,7 +994,7 @@ public struct HealthLake: AWSService {
     /// Remove a user-specifed key and value tag from a data store.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1014,7 +1014,7 @@ public struct HealthLake: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1026,7 +1026,7 @@ public struct HealthLake: AWSService {
     /// Updates the DRAFT version (version 0) of a data transformation profile with new profile content. The update replaces all existing DRAFT content.
     @Sendable
     @inlinable
-    public func updateDataTransformationProfile(_ input: UpdateDataTransformationProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataTransformationProfileResponse {
+    public func updateDataTransformationProfile(_ input: UpdateDataTransformationProfileRequest, logger: Logger = .current) async throws -> UpdateDataTransformationProfileResponse {
         try await self.client.execute(
             operation: "UpdateDataTransformationProfile", 
             path: "/data-transformation-profile/{ProfileId}", 
@@ -1049,7 +1049,7 @@ public struct HealthLake: AWSService {
         changeDescription: String? = nil,
         profileId: String,
         profileMapping: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataTransformationProfileResponse {
         let input = UpdateDataTransformationProfileRequest(
             changeDescription: changeDescription, 
@@ -1062,7 +1062,7 @@ public struct HealthLake: AWSService {
     /// Update the properties of a FHIR-enabled data store.
     @Sendable
     @inlinable
-    public func updateFHIRDatastore(_ input: UpdateFHIRDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFHIRDatastoreResponse {
+    public func updateFHIRDatastore(_ input: UpdateFHIRDatastoreRequest, logger: Logger = .current) async throws -> UpdateFHIRDatastoreResponse {
         try await self.client.execute(
             operation: "UpdateFHIRDatastore", 
             path: "/", 
@@ -1092,7 +1092,7 @@ public struct HealthLake: AWSService {
         identityProviderConfiguration: IdentityProviderConfiguration? = nil,
         nlpConfiguration: NlpConfiguration? = nil,
         profileConfiguration: ProfileConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFHIRDatastoreResponse {
         let input = UpdateFHIRDatastoreRequest(
             analyticsConfiguration: analyticsConfiguration, 
@@ -1109,7 +1109,7 @@ public struct HealthLake: AWSService {
     /// Updates a data transformation profile using chat-based interaction with an agent. Supports multi-turn conversations for iteratively customizing profiles.
     @Sendable
     @inlinable
-    public func updateProfileWithAgent(_ input: UpdateProfileWithAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileWithAgentResponse {
+    public func updateProfileWithAgent(_ input: UpdateProfileWithAgentRequest, logger: Logger = .current) async throws -> UpdateProfileWithAgentResponse {
         try await self.client.execute(
             operation: "UpdateProfileWithAgent", 
             path: "/update-profile-with-agent", 
@@ -1134,7 +1134,7 @@ public struct HealthLake: AWSService {
         inputMessage: AgentInputMessage,
         profileId: String,
         sourceFormat: SourceFormat,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileWithAgentResponse {
         let input = UpdateProfileWithAgentRequest(
             conversationId: conversationId, 
@@ -1167,7 +1167,7 @@ extension HealthLake {
     @inlinable
     public func listDataTransformationJobsPaginator(
         _ input: ListDataTransformationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTransformationJobsRequest, ListDataTransformationJobsResponse> {
         return .init(
             input: input,
@@ -1193,7 +1193,7 @@ extension HealthLake {
         maxResults: Int? = nil,
         submittedAfter: Date? = nil,
         submittedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTransformationJobsRequest, ListDataTransformationJobsResponse> {
         let input = ListDataTransformationJobsRequest(
             jobName: jobName, 
@@ -1213,7 +1213,7 @@ extension HealthLake {
     @inlinable
     public func listDataTransformationProfileVersionsPaginator(
         _ input: ListDataTransformationProfileVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTransformationProfileVersionsRequest, ListDataTransformationProfileVersionsResponse> {
         return .init(
             input: input,
@@ -1233,7 +1233,7 @@ extension HealthLake {
     public func listDataTransformationProfileVersionsPaginator(
         maxResults: Int? = nil,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTransformationProfileVersionsRequest, ListDataTransformationProfileVersionsResponse> {
         let input = ListDataTransformationProfileVersionsRequest(
             maxResults: maxResults, 
@@ -1250,7 +1250,7 @@ extension HealthLake {
     @inlinable
     public func listDataTransformationProfilesPaginator(
         _ input: ListDataTransformationProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataTransformationProfilesRequest, ListDataTransformationProfilesResponse> {
         return .init(
             input: input,
@@ -1270,7 +1270,7 @@ extension HealthLake {
     public func listDataTransformationProfilesPaginator(
         maxResults: Int? = nil,
         sourceFormat: SourceFormat,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataTransformationProfilesRequest, ListDataTransformationProfilesResponse> {
         let input = ListDataTransformationProfilesRequest(
             maxResults: maxResults, 
@@ -1287,7 +1287,7 @@ extension HealthLake {
     @inlinable
     public func listFHIRDatastoresPaginator(
         _ input: ListFHIRDatastoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFHIRDatastoresRequest, ListFHIRDatastoresResponse> {
         return .init(
             input: input,
@@ -1307,7 +1307,7 @@ extension HealthLake {
     public func listFHIRDatastoresPaginator(
         filter: DatastoreFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFHIRDatastoresRequest, ListFHIRDatastoresResponse> {
         let input = ListFHIRDatastoresRequest(
             filter: filter, 
@@ -1324,7 +1324,7 @@ extension HealthLake {
     @inlinable
     public func listFHIRExportJobsPaginator(
         _ input: ListFHIRExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFHIRExportJobsRequest, ListFHIRExportJobsResponse> {
         return .init(
             input: input,
@@ -1352,7 +1352,7 @@ extension HealthLake {
         maxResults: Int? = nil,
         submittedAfter: Date? = nil,
         submittedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFHIRExportJobsRequest, ListFHIRExportJobsResponse> {
         let input = ListFHIRExportJobsRequest(
             datastoreId: datastoreId, 
@@ -1373,7 +1373,7 @@ extension HealthLake {
     @inlinable
     public func listFHIRImportJobsPaginator(
         _ input: ListFHIRImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFHIRImportJobsRequest, ListFHIRImportJobsResponse> {
         return .init(
             input: input,
@@ -1401,7 +1401,7 @@ extension HealthLake {
         maxResults: Int? = nil,
         submittedAfter: Date? = nil,
         submittedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFHIRImportJobsRequest, ListFHIRImportJobsResponse> {
         let input = ListFHIRImportJobsRequest(
             datastoreId: datastoreId, 
@@ -1505,7 +1505,7 @@ extension HealthLake {
     public func waitUntilDataTransformationJobCompleted(
         _ input: DescribeDataTransformationJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeDataTransformationJobRequest, _>(
             acceptors: [
@@ -1527,7 +1527,7 @@ extension HealthLake {
     @inlinable
     public func waitUntilDataTransformationJobCompleted(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeDataTransformationJobRequest(
             jobId: jobId
@@ -1544,7 +1544,7 @@ extension HealthLake {
     public func waitUntilFHIRDatastoreActive(
         _ input: DescribeFHIRDatastoreRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFHIRDatastoreRequest, _>(
             acceptors: [
@@ -1565,7 +1565,7 @@ extension HealthLake {
     @inlinable
     public func waitUntilFHIRDatastoreActive(
         datastoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFHIRDatastoreRequest(
             datastoreId: datastoreId
@@ -1582,7 +1582,7 @@ extension HealthLake {
     public func waitUntilFHIRDatastoreDeleted(
         _ input: DescribeFHIRDatastoreRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFHIRDatastoreRequest, _>(
             acceptors: [
@@ -1601,7 +1601,7 @@ extension HealthLake {
     @inlinable
     public func waitUntilFHIRDatastoreDeleted(
         datastoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFHIRDatastoreRequest(
             datastoreId: datastoreId
@@ -1618,7 +1618,7 @@ extension HealthLake {
     public func waitUntilFHIRExportJobCompleted(
         _ input: DescribeFHIRExportJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFHIRExportJobRequest, _>(
             acceptors: [
@@ -1643,7 +1643,7 @@ extension HealthLake {
     public func waitUntilFHIRExportJobCompleted(
         datastoreId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFHIRExportJobRequest(
             datastoreId: datastoreId, 
@@ -1661,7 +1661,7 @@ extension HealthLake {
     public func waitUntilFHIRImportJobCompleted(
         _ input: DescribeFHIRImportJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeFHIRImportJobRequest, _>(
             acceptors: [
@@ -1684,7 +1684,7 @@ extension HealthLake {
     public func waitUntilFHIRImportJobCompleted(
         datastoreId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeFHIRImportJobRequest(
             datastoreId: datastoreId, 

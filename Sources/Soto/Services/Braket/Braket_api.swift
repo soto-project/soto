@@ -128,7 +128,7 @@ public struct Braket: AWSService {
     /// Cancels an Amazon Braket hybrid job.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobResponse {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws -> CancelJobResponse {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/job/{jobArn}/cancel", 
@@ -146,7 +146,7 @@ public struct Braket: AWSService {
     @inlinable
     public func cancelJob(
         jobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobResponse {
         let input = CancelJobRequest(
             jobArn: jobArn
@@ -157,7 +157,7 @@ public struct Braket: AWSService {
     /// Cancels the specified task.
     @Sendable
     @inlinable
-    public func cancelQuantumTask(_ input: CancelQuantumTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelQuantumTaskResponse {
+    public func cancelQuantumTask(_ input: CancelQuantumTaskRequest, logger: Logger = .current) async throws -> CancelQuantumTaskResponse {
         try await self.client.execute(
             operation: "CancelQuantumTask", 
             path: "/quantum-task/{quantumTaskArn}/cancel", 
@@ -177,7 +177,7 @@ public struct Braket: AWSService {
     public func cancelQuantumTask(
         clientToken: String = CancelQuantumTaskRequest.idempotencyToken(),
         quantumTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelQuantumTaskResponse {
         let input = CancelQuantumTaskRequest(
             clientToken: clientToken, 
@@ -189,7 +189,7 @@ public struct Braket: AWSService {
     /// Creates an Amazon Braket hybrid job.
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/job", 
@@ -231,7 +231,7 @@ public struct Braket: AWSService {
         roleArn: String,
         stoppingCondition: JobStoppingCondition? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             algorithmSpecification: algorithmSpecification, 
@@ -254,7 +254,7 @@ public struct Braket: AWSService {
     /// Creates a quantum task.
     @Sendable
     @inlinable
-    public func createQuantumTask(_ input: CreateQuantumTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuantumTaskResponse {
+    public func createQuantumTask(_ input: CreateQuantumTaskRequest, logger: Logger = .current) async throws -> CreateQuantumTaskResponse {
         try await self.client.execute(
             operation: "CreateQuantumTask", 
             path: "/quantum-task", 
@@ -292,7 +292,7 @@ public struct Braket: AWSService {
         outputS3KeyPrefix: String,
         shots: Int64,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuantumTaskResponse {
         let input = CreateQuantumTaskRequest(
             action: action, 
@@ -313,7 +313,7 @@ public struct Braket: AWSService {
     /// Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits.
     @Sendable
     @inlinable
-    public func createSpendingLimit(_ input: CreateSpendingLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSpendingLimitResponse {
+    public func createSpendingLimit(_ input: CreateSpendingLimitRequest, logger: Logger = .current) async throws -> CreateSpendingLimitResponse {
         try await self.client.execute(
             operation: "CreateSpendingLimit", 
             path: "/spending-limit", 
@@ -339,7 +339,7 @@ public struct Braket: AWSService {
         spendingLimit: String,
         tags: [String: String]? = nil,
         timePeriod: TimePeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSpendingLimitResponse {
         let input = CreateSpendingLimitRequest(
             clientToken: clientToken, 
@@ -354,7 +354,7 @@ public struct Braket: AWSService {
     /// Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.
     @Sendable
     @inlinable
-    public func deleteSpendingLimit(_ input: DeleteSpendingLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSpendingLimitResponse {
+    public func deleteSpendingLimit(_ input: DeleteSpendingLimitRequest, logger: Logger = .current) async throws -> DeleteSpendingLimitResponse {
         try await self.client.execute(
             operation: "DeleteSpendingLimit", 
             path: "/spending-limit/{spendingLimitArn}/delete", 
@@ -372,7 +372,7 @@ public struct Braket: AWSService {
     @inlinable
     public func deleteSpendingLimit(
         spendingLimitArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSpendingLimitResponse {
         let input = DeleteSpendingLimitRequest(
             spendingLimitArn: spendingLimitArn
@@ -383,7 +383,7 @@ public struct Braket: AWSService {
     /// Retrieves the devices available in Amazon Braket.  For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.
     @Sendable
     @inlinable
-    public func getDevice(_ input: GetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceResponse {
+    public func getDevice(_ input: GetDeviceRequest, logger: Logger = .current) async throws -> GetDeviceResponse {
         try await self.client.execute(
             operation: "GetDevice", 
             path: "/device/{deviceArn}", 
@@ -401,7 +401,7 @@ public struct Braket: AWSService {
     @inlinable
     public func getDevice(
         deviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceResponse {
         let input = GetDeviceRequest(
             deviceArn: deviceArn
@@ -412,7 +412,7 @@ public struct Braket: AWSService {
     /// Retrieves the specified Amazon Braket hybrid job.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResponse {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResponse {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/job/{jobArn}", 
@@ -432,7 +432,7 @@ public struct Braket: AWSService {
     public func getJob(
         additionalAttributeNames: [HybridJobAdditionalAttributeName]? = nil,
         jobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResponse {
         let input = GetJobRequest(
             additionalAttributeNames: additionalAttributeNames, 
@@ -444,7 +444,7 @@ public struct Braket: AWSService {
     /// Retrieves the specified quantum task.
     @Sendable
     @inlinable
-    public func getQuantumTask(_ input: GetQuantumTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuantumTaskResponse {
+    public func getQuantumTask(_ input: GetQuantumTaskRequest, logger: Logger = .current) async throws -> GetQuantumTaskResponse {
         try await self.client.execute(
             operation: "GetQuantumTask", 
             path: "/quantum-task/{quantumTaskArn}", 
@@ -464,7 +464,7 @@ public struct Braket: AWSService {
     public func getQuantumTask(
         additionalAttributeNames: [QuantumTaskAdditionalAttributeName]? = nil,
         quantumTaskArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQuantumTaskResponse {
         let input = GetQuantumTaskRequest(
             additionalAttributeNames: additionalAttributeNames, 
@@ -476,7 +476,7 @@ public struct Braket: AWSService {
     /// Shows the tags associated with this resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -494,7 +494,7 @@ public struct Braket: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -505,7 +505,7 @@ public struct Braket: AWSService {
     /// Searches for devices using the specified filters.
     @Sendable
     @inlinable
-    public func searchDevices(_ input: SearchDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDevicesResponse {
+    public func searchDevices(_ input: SearchDevicesRequest, logger: Logger = .current) async throws -> SearchDevicesResponse {
         try await self.client.execute(
             operation: "SearchDevices", 
             path: "/devices", 
@@ -527,7 +527,7 @@ public struct Braket: AWSService {
         filters: [SearchDevicesFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDevicesResponse {
         let input = SearchDevicesRequest(
             filters: filters, 
@@ -540,7 +540,7 @@ public struct Braket: AWSService {
     /// Searches for Amazon Braket hybrid jobs that match the specified filter values.
     @Sendable
     @inlinable
-    public func searchJobs(_ input: SearchJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchJobsResponse {
+    public func searchJobs(_ input: SearchJobsRequest, logger: Logger = .current) async throws -> SearchJobsResponse {
         try await self.client.execute(
             operation: "SearchJobs", 
             path: "/jobs", 
@@ -562,7 +562,7 @@ public struct Braket: AWSService {
         filters: [SearchJobsFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchJobsResponse {
         let input = SearchJobsRequest(
             filters: filters, 
@@ -575,7 +575,7 @@ public struct Braket: AWSService {
     /// Searches for tasks that match the specified filter values.
     @Sendable
     @inlinable
-    public func searchQuantumTasks(_ input: SearchQuantumTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchQuantumTasksResponse {
+    public func searchQuantumTasks(_ input: SearchQuantumTasksRequest, logger: Logger = .current) async throws -> SearchQuantumTasksResponse {
         try await self.client.execute(
             operation: "SearchQuantumTasks", 
             path: "/quantum-tasks", 
@@ -597,7 +597,7 @@ public struct Braket: AWSService {
         filters: [SearchQuantumTasksFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchQuantumTasksResponse {
         let input = SearchQuantumTasksRequest(
             filters: filters, 
@@ -610,7 +610,7 @@ public struct Braket: AWSService {
     /// Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func searchSpendingLimits(_ input: SearchSpendingLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSpendingLimitsResponse {
+    public func searchSpendingLimits(_ input: SearchSpendingLimitsRequest, logger: Logger = .current) async throws -> SearchSpendingLimitsResponse {
         try await self.client.execute(
             operation: "SearchSpendingLimits", 
             path: "/spending-limits", 
@@ -632,7 +632,7 @@ public struct Braket: AWSService {
         filters: [SearchSpendingLimitsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSpendingLimitsResponse {
         let input = SearchSpendingLimitsRequest(
             filters: filters, 
@@ -645,7 +645,7 @@ public struct Braket: AWSService {
     /// Add a tag to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -665,7 +665,7 @@ public struct Braket: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -677,7 +677,7 @@ public struct Braket: AWSService {
     /// Remove tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -697,7 +697,7 @@ public struct Braket: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -709,7 +709,7 @@ public struct Braket: AWSService {
     /// Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately.
     @Sendable
     @inlinable
-    public func updateSpendingLimit(_ input: UpdateSpendingLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpendingLimitResponse {
+    public func updateSpendingLimit(_ input: UpdateSpendingLimitRequest, logger: Logger = .current) async throws -> UpdateSpendingLimitResponse {
         try await self.client.execute(
             operation: "UpdateSpendingLimit", 
             path: "/spending-limit/{spendingLimitArn}/update", 
@@ -733,7 +733,7 @@ public struct Braket: AWSService {
         spendingLimit: String? = nil,
         spendingLimitArn: String,
         timePeriod: TimePeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpendingLimitResponse {
         let input = UpdateSpendingLimitRequest(
             clientToken: clientToken, 
@@ -766,7 +766,7 @@ extension Braket {
     @inlinable
     public func searchDevicesPaginator(
         _ input: SearchDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchDevicesRequest, SearchDevicesResponse> {
         return .init(
             input: input,
@@ -786,7 +786,7 @@ extension Braket {
     public func searchDevicesPaginator(
         filters: [SearchDevicesFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchDevicesRequest, SearchDevicesResponse> {
         let input = SearchDevicesRequest(
             filters: filters, 
@@ -803,7 +803,7 @@ extension Braket {
     @inlinable
     public func searchJobsPaginator(
         _ input: SearchJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchJobsRequest, SearchJobsResponse> {
         return .init(
             input: input,
@@ -823,7 +823,7 @@ extension Braket {
     public func searchJobsPaginator(
         filters: [SearchJobsFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchJobsRequest, SearchJobsResponse> {
         let input = SearchJobsRequest(
             filters: filters, 
@@ -840,7 +840,7 @@ extension Braket {
     @inlinable
     public func searchQuantumTasksPaginator(
         _ input: SearchQuantumTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchQuantumTasksRequest, SearchQuantumTasksResponse> {
         return .init(
             input: input,
@@ -860,7 +860,7 @@ extension Braket {
     public func searchQuantumTasksPaginator(
         filters: [SearchQuantumTasksFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchQuantumTasksRequest, SearchQuantumTasksResponse> {
         let input = SearchQuantumTasksRequest(
             filters: filters, 
@@ -877,7 +877,7 @@ extension Braket {
     @inlinable
     public func searchSpendingLimitsPaginator(
         _ input: SearchSpendingLimitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSpendingLimitsRequest, SearchSpendingLimitsResponse> {
         return .init(
             input: input,
@@ -897,7 +897,7 @@ extension Braket {
     public func searchSpendingLimitsPaginator(
         filters: [SearchSpendingLimitsFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSpendingLimitsRequest, SearchSpendingLimitsResponse> {
         let input = SearchSpendingLimitsRequest(
             filters: filters, 

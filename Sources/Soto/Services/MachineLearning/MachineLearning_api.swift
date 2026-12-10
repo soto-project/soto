@@ -123,7 +123,7 @@ public struct MachineLearning: AWSService {
     /// 			AddTags updates the tag's value.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsOutput {
+    public func addTags(_ input: AddTagsInput, logger: Logger = .current) async throws -> AddTagsOutput {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/", 
@@ -147,7 +147,7 @@ public struct MachineLearning: AWSService {
         resourceId: String,
         resourceType: TaggableResourceType,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsOutput {
         let input = AddTagsInput(
             resourceId: resourceId, 
@@ -160,7 +160,7 @@ public struct MachineLearning: AWSService {
     /// Generates predictions for a group of observations. The observations to process exist in one or more data files referenced  by a DataSource. This operation creates a new BatchPrediction, and uses an MLModel and the data  files referenced by the DataSource as information sources.     CreateBatchPrediction is an asynchronous operation. In response to CreateBatchPrediction,  Amazon Machine Learning (Amazon ML) immediately returns and sets the BatchPrediction status to PENDING.  After the BatchPrediction completes, Amazon ML sets the status to COMPLETED.   You can poll for status updates by using the GetBatchPrediction operation and checking the Status parameter of the result. After the COMPLETED status appears,  the results are available in the location specified by the OutputUri parameter.
     @Sendable
     @inlinable
-    public func createBatchPrediction(_ input: CreateBatchPredictionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBatchPredictionOutput {
+    public func createBatchPrediction(_ input: CreateBatchPredictionInput, logger: Logger = .current) async throws -> CreateBatchPredictionOutput {
         try await self.client.execute(
             operation: "CreateBatchPrediction", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct MachineLearning: AWSService {
         batchPredictionName: String? = nil,
         mlModelId: String,
         outputUri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBatchPredictionOutput {
         let input = CreateBatchPredictionInput(
             batchPredictionDataSourceId: batchPredictionDataSourceId, 
@@ -201,7 +201,7 @@ public struct MachineLearning: AWSService {
     /// Creates a DataSource object from an  Amazon Relational Database Service (Amazon RDS). A DataSource references data that can be used to perform CreateMLModel, CreateEvaluation, or CreateBatchPrediction operations.   CreateDataSourceFromRDS is an asynchronous operation. In response to CreateDataSourceFromRDS,  Amazon Machine Learning (Amazon ML) immediately returns and sets the DataSource status to PENDING.  After the DataSource is created and ready for use, Amazon ML sets the Status parameter to COMPLETED.  DataSource in the COMPLETED or PENDING state can be used only to perform >CreateMLModel>, CreateEvaluation, or CreateBatchPrediction operations.   If Amazon ML cannot accept the input source, it sets the Status parameter to FAILED and includes an error message in the Message attribute of the GetDataSource operation response.
     @Sendable
     @inlinable
-    public func createDataSourceFromRDS(_ input: CreateDataSourceFromRDSInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceFromRDSOutput {
+    public func createDataSourceFromRDS(_ input: CreateDataSourceFromRDSInput, logger: Logger = .current) async throws -> CreateDataSourceFromRDSOutput {
         try await self.client.execute(
             operation: "CreateDataSourceFromRDS", 
             path: "/", 
@@ -227,7 +227,7 @@ public struct MachineLearning: AWSService {
         dataSourceName: String? = nil,
         rdsData: RDSDataSpec,
         roleARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceFromRDSOutput {
         let input = CreateDataSourceFromRDSInput(
             computeStatistics: computeStatistics, 
@@ -248,7 +248,7 @@ public struct MachineLearning: AWSService {
     ///  After the DataSource has been created, it's ready for use in evaluations and batch predictions. If you plan to use the DataSource to train an MLModel, the DataSource also requires a recipe. A recipe describes how each input variable will be used in training an MLModel. Will the variable be included or excluded from training? Will the variable be manipulated; for example, will it be combined with another variable or will it be split apart into word combinations? The recipe provides answers to these questions. You can't change an existing datasource, but you can copy and modify the settings from an existing Amazon Redshift datasource to create a new datasource. To do so, call GetDataSource for an existing datasource and copy the values to a CreateDataSource call. Change the settings that you want to change and make sure that all required fields have the appropriate values.
     @Sendable
     @inlinable
-    public func createDataSourceFromRedshift(_ input: CreateDataSourceFromRedshiftInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceFromRedshiftOutput {
+    public func createDataSourceFromRedshift(_ input: CreateDataSourceFromRedshiftInput, logger: Logger = .current) async throws -> CreateDataSourceFromRedshiftOutput {
         try await self.client.execute(
             operation: "CreateDataSourceFromRedshift", 
             path: "/", 
@@ -280,7 +280,7 @@ public struct MachineLearning: AWSService {
         dataSourceName: String? = nil,
         dataSpec: RedshiftDataSpec,
         roleARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceFromRedshiftOutput {
         let input = CreateDataSourceFromRedshiftInput(
             computeStatistics: computeStatistics, 
@@ -296,7 +296,7 @@ public struct MachineLearning: AWSService {
     ///  The observation data used in a DataSource should be ready to use; that is, it should have a consistent structure, and missing data values should be kept to a minimum. The observation data must reside in one or more .csv files in an Amazon Simple Storage Service (Amazon S3) location, along with a schema that describes the data items by name and type. The same schema must be used for all of the data files referenced by the DataSource.  After the DataSource has been created, it's ready to use in evaluations and batch predictions. If you plan to use the DataSource to train an MLModel, the DataSource also needs a recipe. A recipe describes how each input variable will be used in training an MLModel. Will the variable be included or excluded from training? Will the variable be manipulated; for example, will it be combined with another variable or will it be split apart into word combinations? The recipe provides answers to these questions.
     @Sendable
     @inlinable
-    public func createDataSourceFromS3(_ input: CreateDataSourceFromS3Input, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceFromS3Output {
+    public func createDataSourceFromS3(_ input: CreateDataSourceFromS3Input, logger: Logger = .current) async throws -> CreateDataSourceFromS3Output {
         try await self.client.execute(
             operation: "CreateDataSourceFromS3", 
             path: "/", 
@@ -321,7 +321,7 @@ public struct MachineLearning: AWSService {
         dataSourceId: String,
         dataSourceName: String? = nil,
         dataSpec: S3DataSpec,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceFromS3Output {
         let input = CreateDataSourceFromS3Input(
             computeStatistics: computeStatistics, 
@@ -336,7 +336,7 @@ public struct MachineLearning: AWSService {
     ///    CreateEvaluation is an asynchronous operation. In response to CreateEvaluation, Amazon Machine Learning (Amazon ML) immediately  returns and sets the evaluation status to PENDING. After the Evaluation is created and ready for use,  Amazon ML sets the status to COMPLETED.   You can use the GetEvaluation operation to check progress of the evaluation during the creation operation.
     @Sendable
     @inlinable
-    public func createEvaluation(_ input: CreateEvaluationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEvaluationOutput {
+    public func createEvaluation(_ input: CreateEvaluationInput, logger: Logger = .current) async throws -> CreateEvaluationOutput {
         try await self.client.execute(
             operation: "CreateEvaluation", 
             path: "/", 
@@ -361,7 +361,7 @@ public struct MachineLearning: AWSService {
         evaluationId: String,
         evaluationName: String? = nil,
         mlModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEvaluationOutput {
         let input = CreateEvaluationInput(
             evaluationDataSourceId: evaluationDataSourceId, 
@@ -376,7 +376,7 @@ public struct MachineLearning: AWSService {
     ///   CreateMLModel requires a DataSource with computed statistics, which can be created by setting ComputeStatistics to true in CreateDataSourceFromRDS, CreateDataSourceFromS3, or CreateDataSourceFromRedshift operations.
     @Sendable
     @inlinable
-    public func createMLModel(_ input: CreateMLModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMLModelOutput {
+    public func createMLModel(_ input: CreateMLModelInput, logger: Logger = .current) async throws -> CreateMLModelOutput {
         try await self.client.execute(
             operation: "CreateMLModel", 
             path: "/", 
@@ -407,7 +407,7 @@ public struct MachineLearning: AWSService {
         recipe: String? = nil,
         recipeUri: String? = nil,
         trainingDataSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMLModelOutput {
         let input = CreateMLModelInput(
             mlModelId: mlModelId, 
@@ -424,7 +424,7 @@ public struct MachineLearning: AWSService {
     /// Creates a real-time endpoint for the MLModel. The endpoint contains the URI of the MLModel; that is, the location to send real-time prediction requests for the specified MLModel.
     @Sendable
     @inlinable
-    public func createRealtimeEndpoint(_ input: CreateRealtimeEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRealtimeEndpointOutput {
+    public func createRealtimeEndpoint(_ input: CreateRealtimeEndpointInput, logger: Logger = .current) async throws -> CreateRealtimeEndpointOutput {
         try await self.client.execute(
             operation: "CreateRealtimeEndpoint", 
             path: "/", 
@@ -442,7 +442,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func createRealtimeEndpoint(
         mlModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRealtimeEndpointOutput {
         let input = CreateRealtimeEndpointInput(
             mlModelId: mlModelId
@@ -453,7 +453,7 @@ public struct MachineLearning: AWSService {
     /// Assigns the DELETED status to a BatchPrediction, rendering it unusable. After using the DeleteBatchPrediction operation, you can use the GetBatchPrediction  operation to verify that the status of the BatchPrediction changed to DELETED.   Caution: The result of the DeleteBatchPrediction operation is irreversible.
     @Sendable
     @inlinable
-    public func deleteBatchPrediction(_ input: DeleteBatchPredictionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBatchPredictionOutput {
+    public func deleteBatchPrediction(_ input: DeleteBatchPredictionInput, logger: Logger = .current) async throws -> DeleteBatchPredictionOutput {
         try await self.client.execute(
             operation: "DeleteBatchPrediction", 
             path: "/", 
@@ -471,7 +471,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func deleteBatchPrediction(
         batchPredictionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBatchPredictionOutput {
         let input = DeleteBatchPredictionInput(
             batchPredictionId: batchPredictionId
@@ -482,7 +482,7 @@ public struct MachineLearning: AWSService {
     /// Assigns the DELETED status to a DataSource, rendering it unusable. After using the DeleteDataSource operation, you can use the GetDataSource operation to verify that the status of the DataSource changed to DELETED.  Caution: The results of the DeleteDataSource operation are irreversible.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceOutput {
+    public func deleteDataSource(_ input: DeleteDataSourceInput, logger: Logger = .current) async throws -> DeleteDataSourceOutput {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/", 
@@ -500,7 +500,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func deleteDataSource(
         dataSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceOutput {
         let input = DeleteDataSourceInput(
             dataSourceId: dataSourceId
@@ -512,7 +512,7 @@ public struct MachineLearning: AWSService {
     ///  After invoking the DeleteEvaluation operation, you can use the GetEvaluation operation to verify that the status of the Evaluation changed to DELETED.  Caution: The results of the DeleteEvaluation operation are irreversible.
     @Sendable
     @inlinable
-    public func deleteEvaluation(_ input: DeleteEvaluationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEvaluationOutput {
+    public func deleteEvaluation(_ input: DeleteEvaluationInput, logger: Logger = .current) async throws -> DeleteEvaluationOutput {
         try await self.client.execute(
             operation: "DeleteEvaluation", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func deleteEvaluation(
         evaluationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEvaluationOutput {
         let input = DeleteEvaluationInput(
             evaluationId: evaluationId
@@ -542,7 +542,7 @@ public struct MachineLearning: AWSService {
     /// Assigns the DELETED status to an MLModel, rendering it unusable. After using the DeleteMLModel operation, you can use the GetMLModel operation to verify that the status of the MLModel changed to DELETED.   Caution: The result of the DeleteMLModel operation is irreversible.
     @Sendable
     @inlinable
-    public func deleteMLModel(_ input: DeleteMLModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMLModelOutput {
+    public func deleteMLModel(_ input: DeleteMLModelInput, logger: Logger = .current) async throws -> DeleteMLModelOutput {
         try await self.client.execute(
             operation: "DeleteMLModel", 
             path: "/", 
@@ -560,7 +560,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func deleteMLModel(
         mlModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMLModelOutput {
         let input = DeleteMLModelInput(
             mlModelId: mlModelId
@@ -571,7 +571,7 @@ public struct MachineLearning: AWSService {
     /// Deletes a real time endpoint of an MLModel.
     @Sendable
     @inlinable
-    public func deleteRealtimeEndpoint(_ input: DeleteRealtimeEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRealtimeEndpointOutput {
+    public func deleteRealtimeEndpoint(_ input: DeleteRealtimeEndpointInput, logger: Logger = .current) async throws -> DeleteRealtimeEndpointOutput {
         try await self.client.execute(
             operation: "DeleteRealtimeEndpoint", 
             path: "/", 
@@ -589,7 +589,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func deleteRealtimeEndpoint(
         mlModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRealtimeEndpointOutput {
         let input = DeleteRealtimeEndpointInput(
             mlModelId: mlModelId
@@ -601,7 +601,7 @@ public struct MachineLearning: AWSService {
     /// 		       If you specify a tag that doesn't exist, Amazon ML ignores it.
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTagsOutput {
+    public func deleteTags(_ input: DeleteTagsInput, logger: Logger = .current) async throws -> DeleteTagsOutput {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/", 
@@ -624,7 +624,7 @@ public struct MachineLearning: AWSService {
         resourceId: String,
         resourceType: TaggableResourceType,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTagsOutput {
         let input = DeleteTagsInput(
             resourceId: resourceId, 
@@ -637,7 +637,7 @@ public struct MachineLearning: AWSService {
     /// Returns a list of BatchPrediction operations that match the search criteria in the request.
     @Sendable
     @inlinable
-    public func describeBatchPredictions(_ input: DescribeBatchPredictionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBatchPredictionsOutput {
+    public func describeBatchPredictions(_ input: DescribeBatchPredictionsInput, logger: Logger = .current) async throws -> DescribeBatchPredictionsOutput {
         try await self.client.execute(
             operation: "DescribeBatchPredictions", 
             path: "/", 
@@ -675,7 +675,7 @@ public struct MachineLearning: AWSService {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBatchPredictionsOutput {
         let input = DescribeBatchPredictionsInput(
             eq: eq, 
@@ -696,7 +696,7 @@ public struct MachineLearning: AWSService {
     /// Returns a list of DataSource that match the search criteria in the request.
     @Sendable
     @inlinable
-    public func describeDataSources(_ input: DescribeDataSourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSourcesOutput {
+    public func describeDataSources(_ input: DescribeDataSourcesInput, logger: Logger = .current) async throws -> DescribeDataSourcesOutput {
         try await self.client.execute(
             operation: "DescribeDataSources", 
             path: "/", 
@@ -734,7 +734,7 @@ public struct MachineLearning: AWSService {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSourcesOutput {
         let input = DescribeDataSourcesInput(
             eq: eq, 
@@ -755,7 +755,7 @@ public struct MachineLearning: AWSService {
     /// Returns a list of DescribeEvaluations that match the search criteria in the request.
     @Sendable
     @inlinable
-    public func describeEvaluations(_ input: DescribeEvaluationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEvaluationsOutput {
+    public func describeEvaluations(_ input: DescribeEvaluationsInput, logger: Logger = .current) async throws -> DescribeEvaluationsOutput {
         try await self.client.execute(
             operation: "DescribeEvaluations", 
             path: "/", 
@@ -793,7 +793,7 @@ public struct MachineLearning: AWSService {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEvaluationsOutput {
         let input = DescribeEvaluationsInput(
             eq: eq, 
@@ -814,7 +814,7 @@ public struct MachineLearning: AWSService {
     /// Returns a list of MLModel that match the search criteria in the request.
     @Sendable
     @inlinable
-    public func describeMLModels(_ input: DescribeMLModelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMLModelsOutput {
+    public func describeMLModels(_ input: DescribeMLModelsInput, logger: Logger = .current) async throws -> DescribeMLModelsOutput {
         try await self.client.execute(
             operation: "DescribeMLModels", 
             path: "/", 
@@ -852,7 +852,7 @@ public struct MachineLearning: AWSService {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMLModelsOutput {
         let input = DescribeMLModelsInput(
             eq: eq, 
@@ -873,7 +873,7 @@ public struct MachineLearning: AWSService {
     /// Describes one or more of the tags for your Amazon ML object.
     @Sendable
     @inlinable
-    public func describeTags(_ input: DescribeTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsOutput {
+    public func describeTags(_ input: DescribeTagsInput, logger: Logger = .current) async throws -> DescribeTagsOutput {
         try await self.client.execute(
             operation: "DescribeTags", 
             path: "/", 
@@ -893,7 +893,7 @@ public struct MachineLearning: AWSService {
     public func describeTags(
         resourceId: String,
         resourceType: TaggableResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTagsOutput {
         let input = DescribeTagsInput(
             resourceId: resourceId, 
@@ -905,7 +905,7 @@ public struct MachineLearning: AWSService {
     /// Returns a BatchPrediction that includes detailed metadata, status, and data file information for a Batch Prediction request.
     @Sendable
     @inlinable
-    public func getBatchPrediction(_ input: GetBatchPredictionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBatchPredictionOutput {
+    public func getBatchPrediction(_ input: GetBatchPredictionInput, logger: Logger = .current) async throws -> GetBatchPredictionOutput {
         try await self.client.execute(
             operation: "GetBatchPrediction", 
             path: "/", 
@@ -923,7 +923,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func getBatchPrediction(
         batchPredictionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBatchPredictionOutput {
         let input = GetBatchPredictionInput(
             batchPredictionId: batchPredictionId
@@ -934,7 +934,7 @@ public struct MachineLearning: AWSService {
     /// Returns a DataSource that includes metadata and data file information, as well as the current status of the DataSource.  GetDataSource provides results in normal or verbose format. The verbose format  adds the schema description and the list of files pointed to by the DataSource to the normal format.
     @Sendable
     @inlinable
-    public func getDataSource(_ input: GetDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceOutput {
+    public func getDataSource(_ input: GetDataSourceInput, logger: Logger = .current) async throws -> GetDataSourceOutput {
         try await self.client.execute(
             operation: "GetDataSource", 
             path: "/", 
@@ -954,7 +954,7 @@ public struct MachineLearning: AWSService {
     public func getDataSource(
         dataSourceId: String,
         verbose: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceOutput {
         let input = GetDataSourceInput(
             dataSourceId: dataSourceId, 
@@ -966,7 +966,7 @@ public struct MachineLearning: AWSService {
     /// Returns an Evaluation that includes metadata as well as the current status of the Evaluation.
     @Sendable
     @inlinable
-    public func getEvaluation(_ input: GetEvaluationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvaluationOutput {
+    public func getEvaluation(_ input: GetEvaluationInput, logger: Logger = .current) async throws -> GetEvaluationOutput {
         try await self.client.execute(
             operation: "GetEvaluation", 
             path: "/", 
@@ -984,7 +984,7 @@ public struct MachineLearning: AWSService {
     @inlinable
     public func getEvaluation(
         evaluationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvaluationOutput {
         let input = GetEvaluationInput(
             evaluationId: evaluationId
@@ -995,7 +995,7 @@ public struct MachineLearning: AWSService {
     /// Returns an MLModel that includes detailed metadata, data source information, and the current status of the MLModel.  GetMLModel provides results in normal or verbose format.
     @Sendable
     @inlinable
-    public func getMLModel(_ input: GetMLModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLModelOutput {
+    public func getMLModel(_ input: GetMLModelInput, logger: Logger = .current) async throws -> GetMLModelOutput {
         try await self.client.execute(
             operation: "GetMLModel", 
             path: "/", 
@@ -1015,7 +1015,7 @@ public struct MachineLearning: AWSService {
     public func getMLModel(
         mlModelId: String,
         verbose: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLModelOutput {
         let input = GetMLModelInput(
             mlModelId: mlModelId, 
@@ -1027,7 +1027,7 @@ public struct MachineLearning: AWSService {
     /// Generates a prediction for the observation using the specified ML Model.  Note: Not all response parameters will be populated. Whether a response parameter is populated depends on the type of model requested.
     @Sendable
     @inlinable
-    public func predict(_ input: PredictInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PredictOutput {
+    public func predict(_ input: PredictInput, logger: Logger = .current) async throws -> PredictOutput {
         try await self.client.execute(
             operation: "Predict", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct MachineLearning: AWSService {
         mlModelId: String,
         predictEndpoint: String,
         record: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PredictOutput {
         let input = PredictInput(
             mlModelId: mlModelId, 
@@ -1062,7 +1062,7 @@ public struct MachineLearning: AWSService {
     /// Updates the BatchPredictionName of a BatchPrediction. You can use the GetBatchPrediction operation to view the contents of the updated data element.
     @Sendable
     @inlinable
-    public func updateBatchPrediction(_ input: UpdateBatchPredictionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBatchPredictionOutput {
+    public func updateBatchPrediction(_ input: UpdateBatchPredictionInput, logger: Logger = .current) async throws -> UpdateBatchPredictionOutput {
         try await self.client.execute(
             operation: "UpdateBatchPrediction", 
             path: "/", 
@@ -1082,7 +1082,7 @@ public struct MachineLearning: AWSService {
     public func updateBatchPrediction(
         batchPredictionId: String,
         batchPredictionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBatchPredictionOutput {
         let input = UpdateBatchPredictionInput(
             batchPredictionId: batchPredictionId, 
@@ -1094,7 +1094,7 @@ public struct MachineLearning: AWSService {
     /// Updates the DataSourceName of a DataSource. You can use the GetDataSource operation to view the contents of the updated data element.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceOutput {
+    public func updateDataSource(_ input: UpdateDataSourceInput, logger: Logger = .current) async throws -> UpdateDataSourceOutput {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/", 
@@ -1114,7 +1114,7 @@ public struct MachineLearning: AWSService {
     public func updateDataSource(
         dataSourceId: String,
         dataSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceOutput {
         let input = UpdateDataSourceInput(
             dataSourceId: dataSourceId, 
@@ -1126,7 +1126,7 @@ public struct MachineLearning: AWSService {
     /// Updates the EvaluationName of an Evaluation. You can use the GetEvaluation operation to view the contents of the updated data element.
     @Sendable
     @inlinable
-    public func updateEvaluation(_ input: UpdateEvaluationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEvaluationOutput {
+    public func updateEvaluation(_ input: UpdateEvaluationInput, logger: Logger = .current) async throws -> UpdateEvaluationOutput {
         try await self.client.execute(
             operation: "UpdateEvaluation", 
             path: "/", 
@@ -1146,7 +1146,7 @@ public struct MachineLearning: AWSService {
     public func updateEvaluation(
         evaluationId: String,
         evaluationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEvaluationOutput {
         let input = UpdateEvaluationInput(
             evaluationId: evaluationId, 
@@ -1158,7 +1158,7 @@ public struct MachineLearning: AWSService {
     /// Updates the MLModelName and the ScoreThreshold of an MLModel. You can use the GetMLModel operation to view the contents of the updated data element.
     @Sendable
     @inlinable
-    public func updateMLModel(_ input: UpdateMLModelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMLModelOutput {
+    public func updateMLModel(_ input: UpdateMLModelInput, logger: Logger = .current) async throws -> UpdateMLModelOutput {
         try await self.client.execute(
             operation: "UpdateMLModel", 
             path: "/", 
@@ -1180,7 +1180,7 @@ public struct MachineLearning: AWSService {
         mlModelId: String,
         mlModelName: String? = nil,
         scoreThreshold: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMLModelOutput {
         let input = UpdateMLModelInput(
             mlModelId: mlModelId, 
@@ -1212,7 +1212,7 @@ extension MachineLearning {
     @inlinable
     public func describeBatchPredictionsPaginator(
         _ input: DescribeBatchPredictionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBatchPredictionsInput, DescribeBatchPredictionsOutput> {
         return .init(
             input: input,
@@ -1248,7 +1248,7 @@ extension MachineLearning {
         ne: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBatchPredictionsInput, DescribeBatchPredictionsOutput> {
         let input = DescribeBatchPredictionsInput(
             eq: eq, 
@@ -1273,7 +1273,7 @@ extension MachineLearning {
     @inlinable
     public func describeDataSourcesPaginator(
         _ input: DescribeDataSourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDataSourcesInput, DescribeDataSourcesOutput> {
         return .init(
             input: input,
@@ -1309,7 +1309,7 @@ extension MachineLearning {
         ne: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDataSourcesInput, DescribeDataSourcesOutput> {
         let input = DescribeDataSourcesInput(
             eq: eq, 
@@ -1334,7 +1334,7 @@ extension MachineLearning {
     @inlinable
     public func describeEvaluationsPaginator(
         _ input: DescribeEvaluationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEvaluationsInput, DescribeEvaluationsOutput> {
         return .init(
             input: input,
@@ -1370,7 +1370,7 @@ extension MachineLearning {
         ne: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEvaluationsInput, DescribeEvaluationsOutput> {
         let input = DescribeEvaluationsInput(
             eq: eq, 
@@ -1395,7 +1395,7 @@ extension MachineLearning {
     @inlinable
     public func describeMLModelsPaginator(
         _ input: DescribeMLModelsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMLModelsInput, DescribeMLModelsOutput> {
         return .init(
             input: input,
@@ -1431,7 +1431,7 @@ extension MachineLearning {
         ne: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMLModelsInput, DescribeMLModelsOutput> {
         let input = DescribeMLModelsInput(
             eq: eq, 
@@ -1538,7 +1538,7 @@ extension MachineLearning {
     public func waitUntilBatchPredictionAvailable(
         _ input: DescribeBatchPredictionsInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeBatchPredictionsInput, _>(
             acceptors: [
@@ -1578,7 +1578,7 @@ extension MachineLearning {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeBatchPredictionsInput(
             eq: eq, 
@@ -1605,7 +1605,7 @@ extension MachineLearning {
     public func waitUntilDataSourceAvailable(
         _ input: DescribeDataSourcesInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeDataSourcesInput, _>(
             acceptors: [
@@ -1645,7 +1645,7 @@ extension MachineLearning {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeDataSourcesInput(
             eq: eq, 
@@ -1672,7 +1672,7 @@ extension MachineLearning {
     public func waitUntilEvaluationAvailable(
         _ input: DescribeEvaluationsInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEvaluationsInput, _>(
             acceptors: [
@@ -1712,7 +1712,7 @@ extension MachineLearning {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEvaluationsInput(
             eq: eq, 
@@ -1739,7 +1739,7 @@ extension MachineLearning {
     public func waitUntilMLModelAvailable(
         _ input: DescribeMLModelsInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeMLModelsInput, _>(
             acceptors: [
@@ -1779,7 +1779,7 @@ extension MachineLearning {
         nextToken: String? = nil,
         prefix: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeMLModelsInput(
             eq: eq, 

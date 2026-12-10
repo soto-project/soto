@@ -119,7 +119,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Creates a new account association via the destination id.
     @Sendable
     @inlinable
-    public func createAccountAssociation(_ input: CreateAccountAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountAssociationResponse {
+    public func createAccountAssociation(_ input: CreateAccountAssociationRequest, logger: Logger = .current) async throws -> CreateAccountAssociationResponse {
         try await self.client.execute(
             operation: "CreateAccountAssociation", 
             path: "/account-associations", 
@@ -147,7 +147,7 @@ public struct IoTManagedIntegrations: AWSService {
         generalAuthorization: GeneralAuthorizationName? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountAssociationResponse {
         let input = CreateAccountAssociationRequest(
             clientToken: clientToken, 
@@ -163,7 +163,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Creates a C2C (cloud-to-cloud) connector.
     @Sendable
     @inlinable
-    public func createCloudConnector(_ input: CreateCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudConnectorResponse {
+    public func createCloudConnector(_ input: CreateCloudConnectorRequest, logger: Logger = .current) async throws -> CreateCloudConnectorResponse {
         try await self.client.execute(
             operation: "CreateCloudConnector", 
             path: "/cloud-connectors", 
@@ -189,7 +189,7 @@ public struct IoTManagedIntegrations: AWSService {
         endpointConfig: EndpointConfig,
         endpointType: EndpointType? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudConnectorResponse {
         let input = CreateCloudConnectorRequest(
             clientToken: clientToken, 
@@ -204,7 +204,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Create a connector destination for connecting a cloud-to-cloud (C2C) connector to the customer's Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createConnectorDestination(_ input: CreateConnectorDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorDestinationResponse {
+    public func createConnectorDestination(_ input: CreateConnectorDestinationRequest, logger: Logger = .current) async throws -> CreateConnectorDestinationResponse {
         try await self.client.execute(
             operation: "CreateConnectorDestination", 
             path: "/connector-destinations", 
@@ -234,7 +234,7 @@ public struct IoTManagedIntegrations: AWSService {
         description: String? = nil,
         name: String? = nil,
         secretsManager: SecretsManager? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorDestinationResponse {
         let input = CreateConnectorDestinationRequest(
             authConfig: authConfig, 
@@ -251,7 +251,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Create a credential locker.  This operation will not trigger the creation of all the manufacturing resources.
     @Sendable
     @inlinable
-    public func createCredentialLocker(_ input: CreateCredentialLockerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCredentialLockerResponse {
+    public func createCredentialLocker(_ input: CreateCredentialLockerRequest, logger: Logger = .current) async throws -> CreateCredentialLockerResponse {
         try await self.client.execute(
             operation: "CreateCredentialLocker", 
             path: "/credential-lockers", 
@@ -273,7 +273,7 @@ public struct IoTManagedIntegrations: AWSService {
         clientToken: String? = CreateCredentialLockerRequest.idempotencyToken(),
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCredentialLockerResponse {
         let input = CreateCredentialLockerRequest(
             clientToken: clientToken, 
@@ -286,7 +286,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Create a notification destination such as Kinesis Data Streams that receive events and notifications from Managed integrations. Managed integrations uses the destination to determine where to deliver notifications.
     @Sendable
     @inlinable
-    public func createDestination(_ input: CreateDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDestinationResponse {
+    public func createDestination(_ input: CreateDestinationRequest, logger: Logger = .current) async throws -> CreateDestinationResponse {
         try await self.client.execute(
             operation: "CreateDestination", 
             path: "/destinations", 
@@ -314,7 +314,7 @@ public struct IoTManagedIntegrations: AWSService {
         description: String? = nil,
         name: String,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDestinationResponse {
         let input = CreateDestinationRequest(
             clientToken: clientToken, 
@@ -330,7 +330,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Set the event log configuration for the account, resource type, or specific resource.
     @Sendable
     @inlinable
-    public func createEventLogConfiguration(_ input: CreateEventLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventLogConfigurationResponse {
+    public func createEventLogConfiguration(_ input: CreateEventLogConfigurationRequest, logger: Logger = .current) async throws -> CreateEventLogConfigurationResponse {
         try await self.client.execute(
             operation: "CreateEventLogConfiguration", 
             path: "/event-log-configurations", 
@@ -354,7 +354,7 @@ public struct IoTManagedIntegrations: AWSService {
         eventLogLevel: LogLevel,
         resourceId: String? = nil,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventLogConfigurationResponse {
         let input = CreateEventLogConfigurationRequest(
             clientToken: clientToken, 
@@ -368,7 +368,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Creates a managed thing. A managed thing contains the device identifier, protocol supported, and capabilities of the device in a data model format defined by Managed integrations.
     @Sendable
     @inlinable
-    public func createManagedThing(_ input: CreateManagedThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateManagedThingResponse {
+    public func createManagedThing(_ input: CreateManagedThingRequest, logger: Logger = .current) async throws -> CreateManagedThingResponse {
         try await self.client.execute(
             operation: "CreateManagedThing", 
             path: "/managed-things", 
@@ -416,7 +416,7 @@ public struct IoTManagedIntegrations: AWSService {
         serialNumber: String? = nil,
         tags: [String: String]? = nil,
         wiFiSimpleSetupConfiguration: WiFiSimpleSetupConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateManagedThingResponse {
         let input = CreateManagedThingRequest(
             authenticationMaterial: authenticationMaterial, 
@@ -442,7 +442,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Creates a notification configuration. A configuration is a connection between an event type and a destination that you have already created.
     @Sendable
     @inlinable
-    public func createNotificationConfiguration(_ input: CreateNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotificationConfigurationResponse {
+    public func createNotificationConfiguration(_ input: CreateNotificationConfigurationRequest, logger: Logger = .current) async throws -> CreateNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "CreateNotificationConfiguration", 
             path: "/notification-configurations", 
@@ -464,7 +464,7 @@ public struct IoTManagedIntegrations: AWSService {
         clientToken: String? = CreateNotificationConfigurationRequest.idempotencyToken(),
         destinationName: String,
         eventType: EventType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotificationConfigurationResponse {
         let input = CreateNotificationConfigurationRequest(
             clientToken: clientToken, 
@@ -477,7 +477,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Create an over-the-air (OTA) task to target a device.
     @Sendable
     @inlinable
-    public func createOtaTask(_ input: CreateOtaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOtaTaskResponse {
+    public func createOtaTask(_ input: CreateOtaTaskRequest, logger: Logger = .current) async throws -> CreateOtaTaskResponse {
         try await self.client.execute(
             operation: "CreateOtaTask", 
             path: "/ota-tasks", 
@@ -517,7 +517,7 @@ public struct IoTManagedIntegrations: AWSService {
         tags: [String: String]? = nil,
         target: [String]? = nil,
         taskConfigurationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOtaTaskResponse {
         let input = CreateOtaTaskRequest(
             clientToken: clientToken, 
@@ -539,7 +539,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Create a configuraiton for the over-the-air (OTA) task.
     @Sendable
     @inlinable
-    public func createOtaTaskConfiguration(_ input: CreateOtaTaskConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOtaTaskConfigurationResponse {
+    public func createOtaTaskConfiguration(_ input: CreateOtaTaskConfigurationRequest, logger: Logger = .current) async throws -> CreateOtaTaskConfigurationResponse {
         try await self.client.execute(
             operation: "CreateOtaTaskConfiguration", 
             path: "/ota-task-configurations", 
@@ -563,7 +563,7 @@ public struct IoTManagedIntegrations: AWSService {
         description: String? = nil,
         name: String? = nil,
         pushConfig: PushConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOtaTaskConfigurationResponse {
         let input = CreateOtaTaskConfigurationRequest(
             clientToken: clientToken, 
@@ -577,7 +577,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Create a provisioning profile for executing device provisioning flows. The provisioning profile is a document that defines the set of resources and policies applied to a device during the provisioning process.
     @Sendable
     @inlinable
-    public func createProvisioningProfile(_ input: CreateProvisioningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisioningProfileResponse {
+    public func createProvisioningProfile(_ input: CreateProvisioningProfileRequest, logger: Logger = .current) async throws -> CreateProvisioningProfileResponse {
         try await self.client.execute(
             operation: "CreateProvisioningProfile", 
             path: "/provisioning-profiles", 
@@ -605,7 +605,7 @@ public struct IoTManagedIntegrations: AWSService {
         name: String? = nil,
         provisioningType: ProvisioningType,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisioningProfileResponse {
         let input = CreateProvisioningProfileRequest(
             caCertificate: caCertificate, 
@@ -621,7 +621,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Remove a third-party account association for an end user.  You must first call the DeregisterAccountAssociation to remove the connection between the managed thing and the third-party account before calling the DeleteAccountAssociation API.
     @Sendable
     @inlinable
-    public func deleteAccountAssociation(_ input: DeleteAccountAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAccountAssociation(_ input: DeleteAccountAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAccountAssociation", 
             path: "/account-associations/{AccountAssociationId}", 
@@ -639,7 +639,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteAccountAssociation(
         accountAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAccountAssociationRequest(
             accountAssociationId: accountAssociationId
@@ -650,7 +650,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete a cloud connector.
     @Sendable
     @inlinable
-    public func deleteCloudConnector(_ input: DeleteCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCloudConnector(_ input: DeleteCloudConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCloudConnector", 
             path: "/cloud-connectors/{Identifier}", 
@@ -668,7 +668,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteCloudConnector(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCloudConnectorRequest(
             identifier: identifier
@@ -679,7 +679,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete a connector destination linked to a cloud-to-cloud (C2C) connector.  Deletion can't be done if the account association has used this connector destination.
     @Sendable
     @inlinable
-    public func deleteConnectorDestination(_ input: DeleteConnectorDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnectorDestination(_ input: DeleteConnectorDestinationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnectorDestination", 
             path: "/connector-destinations/{Identifier}", 
@@ -697,7 +697,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteConnectorDestination(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectorDestinationRequest(
             identifier: identifier
@@ -708,7 +708,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete a credential locker.   This operation can't be undone and any existing device won't be able to use IoT managed integrations.
     @Sendable
     @inlinable
-    public func deleteCredentialLocker(_ input: DeleteCredentialLockerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCredentialLocker(_ input: DeleteCredentialLockerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCredentialLocker", 
             path: "/credential-lockers/{Identifier}", 
@@ -726,7 +726,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteCredentialLocker(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCredentialLockerRequest(
             identifier: identifier
@@ -737,7 +737,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Deletes a notification destination specified by name.
     @Sendable
     @inlinable
-    public func deleteDestination(_ input: DeleteDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDestination(_ input: DeleteDestinationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDestination", 
             path: "/destinations/{Name}", 
@@ -755,7 +755,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteDestination(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDestinationRequest(
             name: name
@@ -766,7 +766,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete an event log configuration.
     @Sendable
     @inlinable
-    public func deleteEventLogConfiguration(_ input: DeleteEventLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEventLogConfiguration(_ input: DeleteEventLogConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEventLogConfiguration", 
             path: "/event-log-configurations/{Id}", 
@@ -784,7 +784,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteEventLogConfiguration(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEventLogConfigurationRequest(
             id: id
@@ -795,7 +795,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete a managed thing. For direct-connected and hub-connected devices connecting with Managed integrations via a controller, all of the devices connected to it will have their status changed to PENDING. It is not possible to remove a cloud-to-cloud device.
     @Sendable
     @inlinable
-    public func deleteManagedThing(_ input: DeleteManagedThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteManagedThing(_ input: DeleteManagedThingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteManagedThing", 
             path: "/managed-things/{Identifier}", 
@@ -815,7 +815,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func deleteManagedThing(
         force: Bool? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteManagedThingRequest(
             force: force, 
@@ -827,7 +827,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Deletes a notification configuration.
     @Sendable
     @inlinable
-    public func deleteNotificationConfiguration(_ input: DeleteNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteNotificationConfiguration(_ input: DeleteNotificationConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteNotificationConfiguration", 
             path: "/notification-configurations/{EventType}", 
@@ -845,7 +845,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteNotificationConfiguration(
         eventType: EventType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteNotificationConfigurationRequest(
             eventType: eventType
@@ -856,7 +856,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete the over-the-air (OTA) task.
     @Sendable
     @inlinable
-    public func deleteOtaTask(_ input: DeleteOtaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOtaTask(_ input: DeleteOtaTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOtaTask", 
             path: "/ota-tasks/{Identifier}", 
@@ -874,7 +874,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteOtaTask(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOtaTaskRequest(
             identifier: identifier
@@ -885,7 +885,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete the over-the-air (OTA) task configuration.
     @Sendable
     @inlinable
-    public func deleteOtaTaskConfiguration(_ input: DeleteOtaTaskConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteOtaTaskConfiguration(_ input: DeleteOtaTaskConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteOtaTaskConfiguration", 
             path: "/ota-task-configurations/{Identifier}", 
@@ -903,7 +903,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteOtaTaskConfiguration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteOtaTaskConfigurationRequest(
             identifier: identifier
@@ -914,7 +914,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Delete a provisioning profile.
     @Sendable
     @inlinable
-    public func deleteProvisioningProfile(_ input: DeleteProvisioningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProvisioningProfile(_ input: DeleteProvisioningProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProvisioningProfile", 
             path: "/provisioning-profiles/{Identifier}", 
@@ -932,7 +932,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func deleteProvisioningProfile(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProvisioningProfileRequest(
             identifier: identifier
@@ -943,7 +943,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Deregister an account association from a managed thing.
     @Sendable
     @inlinable
-    public func deregisterAccountAssociation(_ input: DeregisterAccountAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deregisterAccountAssociation(_ input: DeregisterAccountAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeregisterAccountAssociation", 
             path: "/managed-thing-associations/deregister", 
@@ -963,7 +963,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func deregisterAccountAssociation(
         accountAssociationId: String,
         managedThingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeregisterAccountAssociationRequest(
             accountAssociationId: accountAssociationId, 
@@ -975,7 +975,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get an account association for an Amazon Web Services account linked to a customer-managed destination.
     @Sendable
     @inlinable
-    public func getAccountAssociation(_ input: GetAccountAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountAssociationResponse {
+    public func getAccountAssociation(_ input: GetAccountAssociationRequest, logger: Logger = .current) async throws -> GetAccountAssociationResponse {
         try await self.client.execute(
             operation: "GetAccountAssociation", 
             path: "/account-associations/{AccountAssociationId}", 
@@ -993,7 +993,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getAccountAssociation(
         accountAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountAssociationResponse {
         let input = GetAccountAssociationRequest(
             accountAssociationId: accountAssociationId
@@ -1004,7 +1004,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get configuration details for a cloud connector.
     @Sendable
     @inlinable
-    public func getCloudConnector(_ input: GetCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudConnectorResponse {
+    public func getCloudConnector(_ input: GetCloudConnectorRequest, logger: Logger = .current) async throws -> GetCloudConnectorResponse {
         try await self.client.execute(
             operation: "GetCloudConnector", 
             path: "/cloud-connectors/{Identifier}", 
@@ -1022,7 +1022,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getCloudConnector(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudConnectorResponse {
         let input = GetCloudConnectorRequest(
             identifier: identifier
@@ -1033,7 +1033,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get connector destination details linked to a cloud-to-cloud (C2C) connector.
     @Sendable
     @inlinable
-    public func getConnectorDestination(_ input: GetConnectorDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorDestinationResponse {
+    public func getConnectorDestination(_ input: GetConnectorDestinationRequest, logger: Logger = .current) async throws -> GetConnectorDestinationResponse {
         try await self.client.execute(
             operation: "GetConnectorDestination", 
             path: "/connector-destinations/{Identifier}", 
@@ -1051,7 +1051,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getConnectorDestination(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectorDestinationResponse {
         let input = GetConnectorDestinationRequest(
             identifier: identifier
@@ -1062,7 +1062,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get information on an existing credential locker
     @Sendable
     @inlinable
-    public func getCredentialLocker(_ input: GetCredentialLockerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCredentialLockerResponse {
+    public func getCredentialLocker(_ input: GetCredentialLockerRequest, logger: Logger = .current) async throws -> GetCredentialLockerResponse {
         try await self.client.execute(
             operation: "GetCredentialLocker", 
             path: "/credential-lockers/{Identifier}", 
@@ -1080,7 +1080,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getCredentialLocker(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCredentialLockerResponse {
         let input = GetCredentialLockerRequest(
             identifier: identifier
@@ -1091,7 +1091,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Returns the IoT managed integrations custom endpoint.
     @Sendable
     @inlinable
-    public func getCustomEndpoint(logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomEndpointResponse {
+    public func getCustomEndpoint(logger: Logger = .current) async throws -> GetCustomEndpointResponse {
         try await self.client.execute(
             operation: "GetCustomEndpoint", 
             path: "/custom-endpoint", 
@@ -1104,7 +1104,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Retrieves information about the default encryption configuration for the Amazon Web Services account in the default or specified region. For more information, see Key management in the AWS IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func getDefaultEncryptionConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDefaultEncryptionConfigurationResponse {
+    public func getDefaultEncryptionConfiguration(logger: Logger = .current) async throws -> GetDefaultEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "GetDefaultEncryptionConfiguration", 
             path: "/configuration/account/encryption", 
@@ -1117,7 +1117,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Gets a destination by name.
     @Sendable
     @inlinable
-    public func getDestination(_ input: GetDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDestinationResponse {
+    public func getDestination(_ input: GetDestinationRequest, logger: Logger = .current) async throws -> GetDestinationResponse {
         try await self.client.execute(
             operation: "GetDestination", 
             path: "/destinations/{Name}", 
@@ -1135,7 +1135,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getDestination(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDestinationResponse {
         let input = GetDestinationRequest(
             name: name
@@ -1146,7 +1146,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Get the current state of a device discovery.
     @Sendable
     @inlinable
-    public func getDeviceDiscovery(_ input: GetDeviceDiscoveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceDiscoveryResponse {
+    public func getDeviceDiscovery(_ input: GetDeviceDiscoveryRequest, logger: Logger = .current) async throws -> GetDeviceDiscoveryResponse {
         try await self.client.execute(
             operation: "GetDeviceDiscovery", 
             path: "/device-discoveries/{Identifier}", 
@@ -1164,7 +1164,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getDeviceDiscovery(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceDiscoveryResponse {
         let input = GetDeviceDiscoveryRequest(
             identifier: identifier
@@ -1175,7 +1175,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get an event log configuration.
     @Sendable
     @inlinable
-    public func getEventLogConfiguration(_ input: GetEventLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventLogConfigurationResponse {
+    public func getEventLogConfiguration(_ input: GetEventLogConfigurationRequest, logger: Logger = .current) async throws -> GetEventLogConfigurationResponse {
         try await self.client.execute(
             operation: "GetEventLogConfiguration", 
             path: "/event-log-configurations/{Id}", 
@@ -1193,7 +1193,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getEventLogConfiguration(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventLogConfigurationResponse {
         let input = GetEventLogConfigurationRequest(
             id: id
@@ -1204,7 +1204,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get a hub configuration.
     @Sendable
     @inlinable
-    public func getHubConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetHubConfigurationResponse {
+    public func getHubConfiguration(logger: Logger = .current) async throws -> GetHubConfigurationResponse {
         try await self.client.execute(
             operation: "GetHubConfiguration", 
             path: "/hub-configuration", 
@@ -1217,7 +1217,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Get details of a managed thing including its attributes and capabilities.
     @Sendable
     @inlinable
-    public func getManagedThing(_ input: GetManagedThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedThingResponse {
+    public func getManagedThing(_ input: GetManagedThingRequest, logger: Logger = .current) async throws -> GetManagedThingResponse {
         try await self.client.execute(
             operation: "GetManagedThing", 
             path: "/managed-things/{Identifier}", 
@@ -1235,7 +1235,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getManagedThing(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedThingResponse {
         let input = GetManagedThingRequest(
             identifier: identifier
@@ -1246,7 +1246,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get the capabilities for a managed thing using the device ID.
     @Sendable
     @inlinable
-    public func getManagedThingCapabilities(_ input: GetManagedThingCapabilitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedThingCapabilitiesResponse {
+    public func getManagedThingCapabilities(_ input: GetManagedThingCapabilitiesRequest, logger: Logger = .current) async throws -> GetManagedThingCapabilitiesResponse {
         try await self.client.execute(
             operation: "GetManagedThingCapabilities", 
             path: "/managed-things-capabilities/{Identifier}", 
@@ -1264,7 +1264,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getManagedThingCapabilities(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedThingCapabilitiesResponse {
         let input = GetManagedThingCapabilitiesRequest(
             identifier: identifier
@@ -1275,7 +1275,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Retrieves the certificate PEM for a managed IoT thing.
     @Sendable
     @inlinable
-    public func getManagedThingCertificate(_ input: GetManagedThingCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedThingCertificateResponse {
+    public func getManagedThingCertificate(_ input: GetManagedThingCertificateRequest, logger: Logger = .current) async throws -> GetManagedThingCertificateResponse {
         try await self.client.execute(
             operation: "GetManagedThingCertificate", 
             path: "/managed-things-certificate/{Identifier}", 
@@ -1293,7 +1293,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getManagedThingCertificate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedThingCertificateResponse {
         let input = GetManagedThingCertificateRequest(
             identifier: identifier
@@ -1304,7 +1304,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get the connectivity status of a managed thing.
     @Sendable
     @inlinable
-    public func getManagedThingConnectivityData(_ input: GetManagedThingConnectivityDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedThingConnectivityDataResponse {
+    public func getManagedThingConnectivityData(_ input: GetManagedThingConnectivityDataRequest, logger: Logger = .current) async throws -> GetManagedThingConnectivityDataResponse {
         try await self.client.execute(
             operation: "GetManagedThingConnectivityData", 
             path: "/managed-things-connectivity-data/{Identifier}", 
@@ -1322,7 +1322,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getManagedThingConnectivityData(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedThingConnectivityDataResponse {
         let input = GetManagedThingConnectivityDataRequest(
             identifier: identifier
@@ -1333,7 +1333,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get the metadata information for a managed thing.  The managedThing metadata parameter is used for associating attributes with a managedThing that can be used for grouping over-the-air (OTA) tasks. Name value pairs in metadata can be used in the OtaTargetQueryString parameter for the CreateOtaTask API operation.
     @Sendable
     @inlinable
-    public func getManagedThingMetaData(_ input: GetManagedThingMetaDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedThingMetaDataResponse {
+    public func getManagedThingMetaData(_ input: GetManagedThingMetaDataRequest, logger: Logger = .current) async throws -> GetManagedThingMetaDataResponse {
         try await self.client.execute(
             operation: "GetManagedThingMetaData", 
             path: "/managed-things-metadata/{Identifier}", 
@@ -1351,7 +1351,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getManagedThingMetaData(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedThingMetaDataResponse {
         let input = GetManagedThingMetaDataRequest(
             identifier: identifier
@@ -1362,7 +1362,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Returns the managed thing state for the given device Id.
     @Sendable
     @inlinable
-    public func getManagedThingState(_ input: GetManagedThingStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedThingStateResponse {
+    public func getManagedThingState(_ input: GetManagedThingStateRequest, logger: Logger = .current) async throws -> GetManagedThingStateResponse {
         try await self.client.execute(
             operation: "GetManagedThingState", 
             path: "/managed-thing-states/{ManagedThingId}", 
@@ -1380,7 +1380,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getManagedThingState(
         managedThingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedThingStateResponse {
         let input = GetManagedThingStateRequest(
             managedThingId: managedThingId
@@ -1391,7 +1391,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Get a notification configuration for a specified event type.
     @Sendable
     @inlinable
-    public func getNotificationConfiguration(_ input: GetNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotificationConfigurationResponse {
+    public func getNotificationConfiguration(_ input: GetNotificationConfigurationRequest, logger: Logger = .current) async throws -> GetNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "GetNotificationConfiguration", 
             path: "/notification-configurations/{EventType}", 
@@ -1409,7 +1409,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getNotificationConfiguration(
         eventType: EventType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotificationConfigurationResponse {
         let input = GetNotificationConfigurationRequest(
             eventType: eventType
@@ -1420,7 +1420,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get details of the over-the-air (OTA) task by its task id.
     @Sendable
     @inlinable
-    public func getOtaTask(_ input: GetOtaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOtaTaskResponse {
+    public func getOtaTask(_ input: GetOtaTaskRequest, logger: Logger = .current) async throws -> GetOtaTaskResponse {
         try await self.client.execute(
             operation: "GetOtaTask", 
             path: "/ota-tasks/{Identifier}", 
@@ -1438,7 +1438,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getOtaTask(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOtaTaskResponse {
         let input = GetOtaTaskRequest(
             identifier: identifier
@@ -1449,7 +1449,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get a configuraiton for the over-the-air (OTA) task.
     @Sendable
     @inlinable
-    public func getOtaTaskConfiguration(_ input: GetOtaTaskConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOtaTaskConfigurationResponse {
+    public func getOtaTaskConfiguration(_ input: GetOtaTaskConfigurationRequest, logger: Logger = .current) async throws -> GetOtaTaskConfigurationResponse {
         try await self.client.execute(
             operation: "GetOtaTaskConfiguration", 
             path: "/ota-task-configurations/{Identifier}", 
@@ -1467,7 +1467,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getOtaTaskConfiguration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOtaTaskConfigurationResponse {
         let input = GetOtaTaskConfigurationRequest(
             identifier: identifier
@@ -1478,7 +1478,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get details of a provisioning profile.
     @Sendable
     @inlinable
-    public func getProvisioningProfile(_ input: GetProvisioningProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProvisioningProfileResponse {
+    public func getProvisioningProfile(_ input: GetProvisioningProfileRequest, logger: Logger = .current) async throws -> GetProvisioningProfileResponse {
         try await self.client.execute(
             operation: "GetProvisioningProfile", 
             path: "/provisioning-profiles/{Identifier}", 
@@ -1496,7 +1496,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getProvisioningProfile(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProvisioningProfileResponse {
         let input = GetProvisioningProfileRequest(
             identifier: identifier
@@ -1507,7 +1507,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Get the runtime log configuration for a specific managed thing.
     @Sendable
     @inlinable
-    public func getRuntimeLogConfiguration(_ input: GetRuntimeLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuntimeLogConfigurationResponse {
+    public func getRuntimeLogConfiguration(_ input: GetRuntimeLogConfigurationRequest, logger: Logger = .current) async throws -> GetRuntimeLogConfigurationResponse {
         try await self.client.execute(
             operation: "GetRuntimeLogConfiguration", 
             path: "/runtime-log-configurations/{ManagedThingId}", 
@@ -1525,7 +1525,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func getRuntimeLogConfiguration(
         managedThingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuntimeLogConfigurationResponse {
         let input = GetRuntimeLogConfigurationRequest(
             managedThingId: managedThingId
@@ -1536,7 +1536,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Gets a schema version with the provided information.
     @Sendable
     @inlinable
-    public func getSchemaVersion(_ input: GetSchemaVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaVersionResponse {
+    public func getSchemaVersion(_ input: GetSchemaVersionRequest, logger: Logger = .current) async throws -> GetSchemaVersionResponse {
         try await self.client.execute(
             operation: "GetSchemaVersion", 
             path: "/schema-versions/{Type}/{SchemaVersionedId}", 
@@ -1558,7 +1558,7 @@ public struct IoTManagedIntegrations: AWSService {
         format: SchemaVersionFormat? = nil,
         schemaVersionedId: String,
         type: SchemaVersionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaVersionResponse {
         let input = GetSchemaVersionRequest(
             format: format, 
@@ -1571,7 +1571,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists all account associations, with optional filtering by connector destination ID.
     @Sendable
     @inlinable
-    public func listAccountAssociations(_ input: ListAccountAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountAssociationsResponse {
+    public func listAccountAssociations(_ input: ListAccountAssociationsRequest, logger: Logger = .current) async throws -> ListAccountAssociationsResponse {
         try await self.client.execute(
             operation: "ListAccountAssociations", 
             path: "/account-associations", 
@@ -1593,7 +1593,7 @@ public struct IoTManagedIntegrations: AWSService {
         connectorDestinationId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountAssociationsResponse {
         let input = ListAccountAssociationsRequest(
             connectorDestinationId: connectorDestinationId, 
@@ -1606,7 +1606,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Returns a list of connectors filtered by its Lambda Amazon Resource Name (ARN) and type.
     @Sendable
     @inlinable
-    public func listCloudConnectors(_ input: ListCloudConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCloudConnectorsResponse {
+    public func listCloudConnectors(_ input: ListCloudConnectorsRequest, logger: Logger = .current) async throws -> ListCloudConnectorsResponse {
         try await self.client.execute(
             operation: "ListCloudConnectors", 
             path: "/cloud-connectors", 
@@ -1630,7 +1630,7 @@ public struct IoTManagedIntegrations: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: CloudConnectorType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCloudConnectorsResponse {
         let input = ListCloudConnectorsRequest(
             lambdaArn: lambdaArn, 
@@ -1644,7 +1644,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists all connector destinations, with optional filtering by cloud connector ID.
     @Sendable
     @inlinable
-    public func listConnectorDestinations(_ input: ListConnectorDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorDestinationsResponse {
+    public func listConnectorDestinations(_ input: ListConnectorDestinationsRequest, logger: Logger = .current) async throws -> ListConnectorDestinationsResponse {
         try await self.client.execute(
             operation: "ListConnectorDestinations", 
             path: "/connector-destinations", 
@@ -1666,7 +1666,7 @@ public struct IoTManagedIntegrations: AWSService {
         cloudConnectorId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorDestinationsResponse {
         let input = ListConnectorDestinationsRequest(
             cloudConnectorId: cloudConnectorId, 
@@ -1679,7 +1679,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List information on an existing credential locker.
     @Sendable
     @inlinable
-    public func listCredentialLockers(_ input: ListCredentialLockersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCredentialLockersResponse {
+    public func listCredentialLockers(_ input: ListCredentialLockersRequest, logger: Logger = .current) async throws -> ListCredentialLockersResponse {
         try await self.client.execute(
             operation: "ListCredentialLockers", 
             path: "/credential-lockers", 
@@ -1699,7 +1699,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listCredentialLockers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCredentialLockersResponse {
         let input = ListCredentialLockersRequest(
             maxResults: maxResults, 
@@ -1711,7 +1711,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  List all notification destinations.
     @Sendable
     @inlinable
-    public func listDestinations(_ input: ListDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDestinationsResponse {
+    public func listDestinations(_ input: ListDestinationsRequest, logger: Logger = .current) async throws -> ListDestinationsResponse {
         try await self.client.execute(
             operation: "ListDestinations", 
             path: "/destinations", 
@@ -1731,7 +1731,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listDestinations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDestinationsResponse {
         let input = ListDestinationsRequest(
             maxResults: maxResults, 
@@ -1743,7 +1743,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists all device discovery tasks, with optional filtering by type and status.
     @Sendable
     @inlinable
-    public func listDeviceDiscoveries(_ input: ListDeviceDiscoveriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeviceDiscoveriesResponse {
+    public func listDeviceDiscoveries(_ input: ListDeviceDiscoveriesRequest, logger: Logger = .current) async throws -> ListDeviceDiscoveriesResponse {
         try await self.client.execute(
             operation: "ListDeviceDiscoveries", 
             path: "/device-discoveries", 
@@ -1767,7 +1767,7 @@ public struct IoTManagedIntegrations: AWSService {
         nextToken: String? = nil,
         statusFilter: DeviceDiscoveryStatus? = nil,
         typeFilter: DiscoveryType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeviceDiscoveriesResponse {
         let input = ListDeviceDiscoveriesRequest(
             maxResults: maxResults, 
@@ -1781,7 +1781,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists all devices discovered during a specific device discovery task.
     @Sendable
     @inlinable
-    public func listDiscoveredDevices(_ input: ListDiscoveredDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoveredDevicesResponse {
+    public func listDiscoveredDevices(_ input: ListDiscoveredDevicesRequest, logger: Logger = .current) async throws -> ListDiscoveredDevicesResponse {
         try await self.client.execute(
             operation: "ListDiscoveredDevices", 
             path: "/device-discoveries/{Identifier}/devices", 
@@ -1803,7 +1803,7 @@ public struct IoTManagedIntegrations: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoveredDevicesResponse {
         let input = ListDiscoveredDevicesRequest(
             identifier: identifier, 
@@ -1816,7 +1816,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List all event log configurations for an account.
     @Sendable
     @inlinable
-    public func listEventLogConfigurations(_ input: ListEventLogConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventLogConfigurationsResponse {
+    public func listEventLogConfigurations(_ input: ListEventLogConfigurationsRequest, logger: Logger = .current) async throws -> ListEventLogConfigurationsResponse {
         try await self.client.execute(
             operation: "ListEventLogConfigurations", 
             path: "/event-log-configurations", 
@@ -1836,7 +1836,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listEventLogConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventLogConfigurationsResponse {
         let input = ListEventLogConfigurationsRequest(
             maxResults: maxResults, 
@@ -1848,7 +1848,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists all account associations for a specific managed thing.
     @Sendable
     @inlinable
-    public func listManagedThingAccountAssociations(_ input: ListManagedThingAccountAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedThingAccountAssociationsResponse {
+    public func listManagedThingAccountAssociations(_ input: ListManagedThingAccountAssociationsRequest, logger: Logger = .current) async throws -> ListManagedThingAccountAssociationsResponse {
         try await self.client.execute(
             operation: "ListManagedThingAccountAssociations", 
             path: "/managed-thing-associations", 
@@ -1872,7 +1872,7 @@ public struct IoTManagedIntegrations: AWSService {
         managedThingId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedThingAccountAssociationsResponse {
         let input = ListManagedThingAccountAssociationsRequest(
             accountAssociationId: accountAssociationId, 
@@ -1886,7 +1886,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List schemas associated with a managed thing.
     @Sendable
     @inlinable
-    public func listManagedThingSchemas(_ input: ListManagedThingSchemasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedThingSchemasResponse {
+    public func listManagedThingSchemas(_ input: ListManagedThingSchemasRequest, logger: Logger = .current) async throws -> ListManagedThingSchemasResponse {
         try await self.client.execute(
             operation: "ListManagedThingSchemas", 
             path: "/managed-thing-schemas/{Identifier}", 
@@ -1912,7 +1912,7 @@ public struct IoTManagedIntegrations: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedThingSchemasResponse {
         let input = ListManagedThingSchemasRequest(
             capabilityIdFilter: capabilityIdFilter, 
@@ -1927,7 +1927,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Listing all managed things with provision for filters.
     @Sendable
     @inlinable
-    public func listManagedThings(_ input: ListManagedThingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedThingsResponse {
+    public func listManagedThings(_ input: ListManagedThingsRequest, logger: Logger = .current) async throws -> ListManagedThingsResponse {
         try await self.client.execute(
             operation: "ListManagedThings", 
             path: "/managed-things", 
@@ -1963,7 +1963,7 @@ public struct IoTManagedIntegrations: AWSService {
         provisioningStatusFilter: ProvisioningStatus? = nil,
         roleFilter: Role? = nil,
         serialNumberFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedThingsResponse {
         let input = ListManagedThingsRequest(
             connectorDestinationIdFilter: connectorDestinationIdFilter, 
@@ -1983,7 +1983,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  List all notification configurations.
     @Sendable
     @inlinable
-    public func listNotificationConfigurations(_ input: ListNotificationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationConfigurationsResponse {
+    public func listNotificationConfigurations(_ input: ListNotificationConfigurationsRequest, logger: Logger = .current) async throws -> ListNotificationConfigurationsResponse {
         try await self.client.execute(
             operation: "ListNotificationConfigurations", 
             path: "/notification-configurations", 
@@ -2003,7 +2003,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listNotificationConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationConfigurationsResponse {
         let input = ListNotificationConfigurationsRequest(
             maxResults: maxResults, 
@@ -2015,7 +2015,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List all of the over-the-air (OTA) task configurations.
     @Sendable
     @inlinable
-    public func listOtaTaskConfigurations(_ input: ListOtaTaskConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOtaTaskConfigurationsResponse {
+    public func listOtaTaskConfigurations(_ input: ListOtaTaskConfigurationsRequest, logger: Logger = .current) async throws -> ListOtaTaskConfigurationsResponse {
         try await self.client.execute(
             operation: "ListOtaTaskConfigurations", 
             path: "/ota-task-configurations", 
@@ -2035,7 +2035,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listOtaTaskConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOtaTaskConfigurationsResponse {
         let input = ListOtaTaskConfigurationsRequest(
             maxResults: maxResults, 
@@ -2047,7 +2047,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List all of the over-the-air (OTA) task executions.
     @Sendable
     @inlinable
-    public func listOtaTaskExecutions(_ input: ListOtaTaskExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOtaTaskExecutionsResponse {
+    public func listOtaTaskExecutions(_ input: ListOtaTaskExecutionsRequest, logger: Logger = .current) async throws -> ListOtaTaskExecutionsResponse {
         try await self.client.execute(
             operation: "ListOtaTaskExecutions", 
             path: "/ota-tasks/{Identifier}/devices", 
@@ -2069,7 +2069,7 @@ public struct IoTManagedIntegrations: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOtaTaskExecutionsResponse {
         let input = ListOtaTaskExecutionsRequest(
             identifier: identifier, 
@@ -2082,7 +2082,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List all of the over-the-air (OTA) tasks.
     @Sendable
     @inlinable
-    public func listOtaTasks(_ input: ListOtaTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOtaTasksResponse {
+    public func listOtaTasks(_ input: ListOtaTasksRequest, logger: Logger = .current) async throws -> ListOtaTasksResponse {
         try await self.client.execute(
             operation: "ListOtaTasks", 
             path: "/ota-tasks", 
@@ -2102,7 +2102,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listOtaTasks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOtaTasksResponse {
         let input = ListOtaTasksRequest(
             maxResults: maxResults, 
@@ -2114,7 +2114,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// List the provisioning profiles within the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listProvisioningProfiles(_ input: ListProvisioningProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisioningProfilesResponse {
+    public func listProvisioningProfiles(_ input: ListProvisioningProfilesRequest, logger: Logger = .current) async throws -> ListProvisioningProfilesResponse {
         try await self.client.execute(
             operation: "ListProvisioningProfiles", 
             path: "/provisioning-profiles", 
@@ -2134,7 +2134,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func listProvisioningProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisioningProfilesResponse {
         let input = ListProvisioningProfilesRequest(
             maxResults: maxResults, 
@@ -2146,7 +2146,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists schema versions with the provided information.
     @Sendable
     @inlinable
-    public func listSchemaVersions(_ input: ListSchemaVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemaVersionsResponse {
+    public func listSchemaVersions(_ input: ListSchemaVersionsRequest, logger: Logger = .current) async throws -> ListSchemaVersionsResponse {
         try await self.client.execute(
             operation: "ListSchemaVersions", 
             path: "/schema-versions/{Type}", 
@@ -2176,7 +2176,7 @@ public struct IoTManagedIntegrations: AWSService {
         semanticVersion: String? = nil,
         type: SchemaVersionType,
         visibility: SchemaVersionVisibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemaVersionsResponse {
         let input = ListSchemaVersionsRequest(
             maxResults: maxResults, 
@@ -2193,7 +2193,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Lists the tags for a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -2211,7 +2211,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2222,7 +2222,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Sets the default encryption configuration for the Amazon Web Services account. For more information, see Key management in the AWS IoT SiteWise User Guide.
     @Sendable
     @inlinable
-    public func putDefaultEncryptionConfiguration(_ input: PutDefaultEncryptionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDefaultEncryptionConfigurationResponse {
+    public func putDefaultEncryptionConfiguration(_ input: PutDefaultEncryptionConfigurationRequest, logger: Logger = .current) async throws -> PutDefaultEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "PutDefaultEncryptionConfiguration", 
             path: "/configuration/account/encryption", 
@@ -2242,7 +2242,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func putDefaultEncryptionConfiguration(
         encryptionType: EncryptionType,
         kmsKeyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDefaultEncryptionConfigurationResponse {
         let input = PutDefaultEncryptionConfigurationRequest(
             encryptionType: encryptionType, 
@@ -2254,7 +2254,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Update a hub configuration.
     @Sendable
     @inlinable
-    public func putHubConfiguration(_ input: PutHubConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutHubConfigurationResponse {
+    public func putHubConfiguration(_ input: PutHubConfigurationRequest, logger: Logger = .current) async throws -> PutHubConfigurationResponse {
         try await self.client.execute(
             operation: "PutHubConfiguration", 
             path: "/hub-configuration", 
@@ -2272,7 +2272,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func putHubConfiguration(
         hubTokenTimerExpirySettingInSeconds: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutHubConfigurationResponse {
         let input = PutHubConfigurationRequest(
             hubTokenTimerExpirySettingInSeconds: hubTokenTimerExpirySettingInSeconds
@@ -2283,7 +2283,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Set the runtime log configuration for a specific managed thing.
     @Sendable
     @inlinable
-    public func putRuntimeLogConfiguration(_ input: PutRuntimeLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putRuntimeLogConfiguration(_ input: PutRuntimeLogConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutRuntimeLogConfiguration", 
             path: "/runtime-log-configurations/{ManagedThingId}", 
@@ -2303,7 +2303,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func putRuntimeLogConfiguration(
         managedThingId: String,
         runtimeLogConfigurations: RuntimeLogConfigurations,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutRuntimeLogConfigurationRequest(
             managedThingId: managedThingId, 
@@ -2315,7 +2315,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Registers an account association with a managed thing, establishing a connection between a device and a third-party account.
     @Sendable
     @inlinable
-    public func registerAccountAssociation(_ input: RegisterAccountAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterAccountAssociationResponse {
+    public func registerAccountAssociation(_ input: RegisterAccountAssociationRequest, logger: Logger = .current) async throws -> RegisterAccountAssociationResponse {
         try await self.client.execute(
             operation: "RegisterAccountAssociation", 
             path: "/managed-thing-associations/register", 
@@ -2337,7 +2337,7 @@ public struct IoTManagedIntegrations: AWSService {
         accountAssociationId: String,
         deviceDiscoveryId: String,
         managedThingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterAccountAssociationResponse {
         let input = RegisterAccountAssociationRequest(
             accountAssociationId: accountAssociationId, 
@@ -2350,7 +2350,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Customers can request IoT managed integrations to manage the server trust for them or bring their own external server trusts for the custom domain. Returns an IoT managed integrations endpoint.
     @Sendable
     @inlinable
-    public func registerCustomEndpoint(logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterCustomEndpointResponse {
+    public func registerCustomEndpoint(logger: Logger = .current) async throws -> RegisterCustomEndpointResponse {
         try await self.client.execute(
             operation: "RegisterCustomEndpoint", 
             path: "/custom-endpoint", 
@@ -2363,7 +2363,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Reset a runtime log configuration for a specific managed thing.
     @Sendable
     @inlinable
-    public func resetRuntimeLogConfiguration(_ input: ResetRuntimeLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func resetRuntimeLogConfiguration(_ input: ResetRuntimeLogConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ResetRuntimeLogConfiguration", 
             path: "/runtime-log-configurations/{ManagedThingId}", 
@@ -2381,7 +2381,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func resetRuntimeLogConfiguration(
         managedThingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ResetRuntimeLogConfigurationRequest(
             managedThingId: managedThingId
@@ -2392,7 +2392,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Relays third-party device events for a connector such as a new device or a device state change event.
     @Sendable
     @inlinable
-    public func sendConnectorEvent(_ input: SendConnectorEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendConnectorEventResponse {
+    public func sendConnectorEvent(_ input: SendConnectorEventRequest, logger: Logger = .current) async throws -> SendConnectorEventResponse {
         try await self.client.execute(
             operation: "SendConnectorEvent", 
             path: "/connector-event/{ConnectorId}", 
@@ -2430,7 +2430,7 @@ public struct IoTManagedIntegrations: AWSService {
         statusCode: Int? = nil,
         traceId: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendConnectorEventResponse {
         let input = SendConnectorEventRequest(
             connectorDeviceId: connectorDeviceId, 
@@ -2451,7 +2451,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Send the command to the device represented by the managed thing.
     @Sendable
     @inlinable
-    public func sendManagedThingCommand(_ input: SendManagedThingCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendManagedThingCommandResponse {
+    public func sendManagedThingCommand(_ input: SendManagedThingCommandRequest, logger: Logger = .current) async throws -> SendManagedThingCommandResponse {
         try await self.client.execute(
             operation: "SendManagedThingCommand", 
             path: "/managed-things-command/{ManagedThingId}", 
@@ -2473,7 +2473,7 @@ public struct IoTManagedIntegrations: AWSService {
         accountAssociationId: String? = nil,
         endpoints: [CommandEndpoint],
         managedThingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendManagedThingCommandResponse {
         let input = SendManagedThingCommandRequest(
             accountAssociationId: accountAssociationId, 
@@ -2486,7 +2486,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Initiates a refresh of an existing account association to update its authorization and connection status.
     @Sendable
     @inlinable
-    public func startAccountAssociationRefresh(_ input: StartAccountAssociationRefreshRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAccountAssociationRefreshResponse {
+    public func startAccountAssociationRefresh(_ input: StartAccountAssociationRefreshRequest, logger: Logger = .current) async throws -> StartAccountAssociationRefreshResponse {
         try await self.client.execute(
             operation: "StartAccountAssociationRefresh", 
             path: "/account-associations/{AccountAssociationId}/refresh", 
@@ -2504,7 +2504,7 @@ public struct IoTManagedIntegrations: AWSService {
     @inlinable
     public func startAccountAssociationRefresh(
         accountAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAccountAssociationRefreshResponse {
         let input = StartAccountAssociationRefreshRequest(
             accountAssociationId: accountAssociationId
@@ -2515,7 +2515,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  This API is used to start device discovery for hub-connected and third-party-connected devices. The authentication material (install code) is delivered as a message to the controller instructing it to start the discovery.
     @Sendable
     @inlinable
-    public func startDeviceDiscovery(_ input: StartDeviceDiscoveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDeviceDiscoveryResponse {
+    public func startDeviceDiscovery(_ input: StartDeviceDiscoveryRequest, logger: Logger = .current) async throws -> StartDeviceDiscoveryResponse {
         try await self.client.execute(
             operation: "StartDeviceDiscovery", 
             path: "/device-discoveries", 
@@ -2551,7 +2551,7 @@ public struct IoTManagedIntegrations: AWSService {
         discoveryType: DiscoveryType,
         endDeviceIdentifier: String? = nil,
         protocol: ProtocolType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDeviceDiscoveryResponse {
         let input = StartDeviceDiscoveryRequest(
             accountAssociationId: accountAssociationId, 
@@ -2571,7 +2571,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Adds tags to a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2591,7 +2591,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2603,7 +2603,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Removes tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -2623,7 +2623,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2635,7 +2635,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Updates the properties of an existing account association.
     @Sendable
     @inlinable
-    public func updateAccountAssociation(_ input: UpdateAccountAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAccountAssociation(_ input: UpdateAccountAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAccountAssociation", 
             path: "/account-associations/{AccountAssociationId}", 
@@ -2657,7 +2657,7 @@ public struct IoTManagedIntegrations: AWSService {
         accountAssociationId: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAccountAssociationRequest(
             accountAssociationId: accountAssociationId, 
@@ -2670,7 +2670,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Update an existing cloud connector.
     @Sendable
     @inlinable
-    public func updateCloudConnector(_ input: UpdateCloudConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCloudConnector(_ input: UpdateCloudConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCloudConnector", 
             path: "/cloud-connectors/{Identifier}", 
@@ -2692,7 +2692,7 @@ public struct IoTManagedIntegrations: AWSService {
         description: String? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCloudConnectorRequest(
             description: description, 
@@ -2705,7 +2705,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Updates the properties of an existing connector destination.
     @Sendable
     @inlinable
-    public func updateConnectorDestination(_ input: UpdateConnectorDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateConnectorDestination(_ input: UpdateConnectorDestinationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateConnectorDestination", 
             path: "/connector-destinations/{Identifier}", 
@@ -2733,7 +2733,7 @@ public struct IoTManagedIntegrations: AWSService {
         identifier: String,
         name: String? = nil,
         secretsManager: SecretsManager? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateConnectorDestinationRequest(
             authConfig: authConfig, 
@@ -2749,7 +2749,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Update a destination specified by name.
     @Sendable
     @inlinable
-    public func updateDestination(_ input: UpdateDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDestination(_ input: UpdateDestinationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDestination", 
             path: "/destinations/{Name}", 
@@ -2775,7 +2775,7 @@ public struct IoTManagedIntegrations: AWSService {
         description: String? = nil,
         name: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDestinationRequest(
             deliveryDestinationArn: deliveryDestinationArn, 
@@ -2790,7 +2790,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Update an event log configuration by log configuration ID.
     @Sendable
     @inlinable
-    public func updateEventLogConfiguration(_ input: UpdateEventLogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateEventLogConfiguration(_ input: UpdateEventLogConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateEventLogConfiguration", 
             path: "/event-log-configurations/{Id}", 
@@ -2810,7 +2810,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func updateEventLogConfiguration(
         eventLogLevel: LogLevel,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateEventLogConfigurationRequest(
             eventLogLevel: eventLogLevel, 
@@ -2822,7 +2822,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Update the attributes and capabilities associated with a managed thing.
     @Sendable
     @inlinable
-    public func updateManagedThing(_ input: UpdateManagedThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateManagedThing(_ input: UpdateManagedThingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateManagedThing", 
             path: "/managed-things/{Identifier}", 
@@ -2864,7 +2864,7 @@ public struct IoTManagedIntegrations: AWSService {
         owner: String? = nil,
         serialNumber: String? = nil,
         wiFiSimpleSetupConfiguration: WiFiSimpleSetupConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateManagedThingRequest(
             brand: brand, 
@@ -2887,7 +2887,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///  Update a notification configuration.
     @Sendable
     @inlinable
-    public func updateNotificationConfiguration(_ input: UpdateNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateNotificationConfiguration(_ input: UpdateNotificationConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateNotificationConfiguration", 
             path: "/notification-configurations/{EventType}", 
@@ -2907,7 +2907,7 @@ public struct IoTManagedIntegrations: AWSService {
     public func updateNotificationConfiguration(
         destinationName: String,
         eventType: EventType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateNotificationConfigurationRequest(
             destinationName: destinationName, 
@@ -2919,7 +2919,7 @@ public struct IoTManagedIntegrations: AWSService {
     /// Update an over-the-air (OTA) task.
     @Sendable
     @inlinable
-    public func updateOtaTask(_ input: UpdateOtaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateOtaTask(_ input: UpdateOtaTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateOtaTask", 
             path: "/ota-tasks/{Identifier}", 
@@ -2941,7 +2941,7 @@ public struct IoTManagedIntegrations: AWSService {
         description: String? = nil,
         identifier: String,
         taskConfigurationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateOtaTaskRequest(
             description: description, 
@@ -2973,7 +2973,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listAccountAssociationsPaginator(
         _ input: ListAccountAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountAssociationsRequest, ListAccountAssociationsResponse> {
         return .init(
             input: input,
@@ -2993,7 +2993,7 @@ extension IoTManagedIntegrations {
     public func listAccountAssociationsPaginator(
         connectorDestinationId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountAssociationsRequest, ListAccountAssociationsResponse> {
         let input = ListAccountAssociationsRequest(
             connectorDestinationId: connectorDestinationId, 
@@ -3010,7 +3010,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listCloudConnectorsPaginator(
         _ input: ListCloudConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCloudConnectorsRequest, ListCloudConnectorsResponse> {
         return .init(
             input: input,
@@ -3032,7 +3032,7 @@ extension IoTManagedIntegrations {
         lambdaArn: String? = nil,
         maxResults: Int? = nil,
         type: CloudConnectorType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCloudConnectorsRequest, ListCloudConnectorsResponse> {
         let input = ListCloudConnectorsRequest(
             lambdaArn: lambdaArn, 
@@ -3050,7 +3050,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listConnectorDestinationsPaginator(
         _ input: ListConnectorDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorDestinationsRequest, ListConnectorDestinationsResponse> {
         return .init(
             input: input,
@@ -3070,7 +3070,7 @@ extension IoTManagedIntegrations {
     public func listConnectorDestinationsPaginator(
         cloudConnectorId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorDestinationsRequest, ListConnectorDestinationsResponse> {
         let input = ListConnectorDestinationsRequest(
             cloudConnectorId: cloudConnectorId, 
@@ -3087,7 +3087,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listCredentialLockersPaginator(
         _ input: ListCredentialLockersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCredentialLockersRequest, ListCredentialLockersResponse> {
         return .init(
             input: input,
@@ -3105,7 +3105,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listCredentialLockersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCredentialLockersRequest, ListCredentialLockersResponse> {
         let input = ListCredentialLockersRequest(
             maxResults: maxResults
@@ -3121,7 +3121,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listDestinationsPaginator(
         _ input: ListDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDestinationsRequest, ListDestinationsResponse> {
         return .init(
             input: input,
@@ -3139,7 +3139,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listDestinationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDestinationsRequest, ListDestinationsResponse> {
         let input = ListDestinationsRequest(
             maxResults: maxResults
@@ -3155,7 +3155,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listDeviceDiscoveriesPaginator(
         _ input: ListDeviceDiscoveriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeviceDiscoveriesRequest, ListDeviceDiscoveriesResponse> {
         return .init(
             input: input,
@@ -3177,7 +3177,7 @@ extension IoTManagedIntegrations {
         maxResults: Int? = nil,
         statusFilter: DeviceDiscoveryStatus? = nil,
         typeFilter: DiscoveryType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeviceDiscoveriesRequest, ListDeviceDiscoveriesResponse> {
         let input = ListDeviceDiscoveriesRequest(
             maxResults: maxResults, 
@@ -3195,7 +3195,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listDiscoveredDevicesPaginator(
         _ input: ListDiscoveredDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDiscoveredDevicesRequest, ListDiscoveredDevicesResponse> {
         return .init(
             input: input,
@@ -3215,7 +3215,7 @@ extension IoTManagedIntegrations {
     public func listDiscoveredDevicesPaginator(
         identifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDiscoveredDevicesRequest, ListDiscoveredDevicesResponse> {
         let input = ListDiscoveredDevicesRequest(
             identifier: identifier, 
@@ -3232,7 +3232,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listEventLogConfigurationsPaginator(
         _ input: ListEventLogConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventLogConfigurationsRequest, ListEventLogConfigurationsResponse> {
         return .init(
             input: input,
@@ -3250,7 +3250,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listEventLogConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventLogConfigurationsRequest, ListEventLogConfigurationsResponse> {
         let input = ListEventLogConfigurationsRequest(
             maxResults: maxResults
@@ -3266,7 +3266,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listManagedThingAccountAssociationsPaginator(
         _ input: ListManagedThingAccountAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedThingAccountAssociationsRequest, ListManagedThingAccountAssociationsResponse> {
         return .init(
             input: input,
@@ -3288,7 +3288,7 @@ extension IoTManagedIntegrations {
         accountAssociationId: String? = nil,
         managedThingId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedThingAccountAssociationsRequest, ListManagedThingAccountAssociationsResponse> {
         let input = ListManagedThingAccountAssociationsRequest(
             accountAssociationId: accountAssociationId, 
@@ -3306,7 +3306,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listManagedThingSchemasPaginator(
         _ input: ListManagedThingSchemasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedThingSchemasRequest, ListManagedThingSchemasResponse> {
         return .init(
             input: input,
@@ -3330,7 +3330,7 @@ extension IoTManagedIntegrations {
         endpointIdFilter: String? = nil,
         identifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedThingSchemasRequest, ListManagedThingSchemasResponse> {
         let input = ListManagedThingSchemasRequest(
             capabilityIdFilter: capabilityIdFilter, 
@@ -3349,7 +3349,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listManagedThingsPaginator(
         _ input: ListManagedThingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedThingsRequest, ListManagedThingsResponse> {
         return .init(
             input: input,
@@ -3383,7 +3383,7 @@ extension IoTManagedIntegrations {
         provisioningStatusFilter: ProvisioningStatus? = nil,
         roleFilter: Role? = nil,
         serialNumberFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedThingsRequest, ListManagedThingsResponse> {
         let input = ListManagedThingsRequest(
             connectorDestinationIdFilter: connectorDestinationIdFilter, 
@@ -3407,7 +3407,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listNotificationConfigurationsPaginator(
         _ input: ListNotificationConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationConfigurationsRequest, ListNotificationConfigurationsResponse> {
         return .init(
             input: input,
@@ -3425,7 +3425,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listNotificationConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationConfigurationsRequest, ListNotificationConfigurationsResponse> {
         let input = ListNotificationConfigurationsRequest(
             maxResults: maxResults
@@ -3441,7 +3441,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listOtaTaskConfigurationsPaginator(
         _ input: ListOtaTaskConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOtaTaskConfigurationsRequest, ListOtaTaskConfigurationsResponse> {
         return .init(
             input: input,
@@ -3459,7 +3459,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listOtaTaskConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOtaTaskConfigurationsRequest, ListOtaTaskConfigurationsResponse> {
         let input = ListOtaTaskConfigurationsRequest(
             maxResults: maxResults
@@ -3475,7 +3475,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listOtaTaskExecutionsPaginator(
         _ input: ListOtaTaskExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOtaTaskExecutionsRequest, ListOtaTaskExecutionsResponse> {
         return .init(
             input: input,
@@ -3495,7 +3495,7 @@ extension IoTManagedIntegrations {
     public func listOtaTaskExecutionsPaginator(
         identifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOtaTaskExecutionsRequest, ListOtaTaskExecutionsResponse> {
         let input = ListOtaTaskExecutionsRequest(
             identifier: identifier, 
@@ -3512,7 +3512,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listOtaTasksPaginator(
         _ input: ListOtaTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOtaTasksRequest, ListOtaTasksResponse> {
         return .init(
             input: input,
@@ -3530,7 +3530,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listOtaTasksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOtaTasksRequest, ListOtaTasksResponse> {
         let input = ListOtaTasksRequest(
             maxResults: maxResults
@@ -3546,7 +3546,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listProvisioningProfilesPaginator(
         _ input: ListProvisioningProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProvisioningProfilesRequest, ListProvisioningProfilesResponse> {
         return .init(
             input: input,
@@ -3564,7 +3564,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listProvisioningProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProvisioningProfilesRequest, ListProvisioningProfilesResponse> {
         let input = ListProvisioningProfilesRequest(
             maxResults: maxResults
@@ -3580,7 +3580,7 @@ extension IoTManagedIntegrations {
     @inlinable
     public func listSchemaVersionsPaginator(
         _ input: ListSchemaVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemaVersionsRequest, ListSchemaVersionsResponse> {
         return .init(
             input: input,
@@ -3608,7 +3608,7 @@ extension IoTManagedIntegrations {
         semanticVersion: String? = nil,
         type: SchemaVersionType,
         visibility: SchemaVersionVisibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemaVersionsRequest, ListSchemaVersionsResponse> {
         let input = ListSchemaVersionsRequest(
             maxResults: maxResults, 

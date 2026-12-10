@@ -118,7 +118,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Use to associate an Amazon Web Services CodeCommit repository or a repository managed by Amazon Web Services CodeStar Connections with Amazon CodeGuru Reviewer. When you associate a repository, CodeGuru Reviewer reviews source code changes in the repository's pull requests and provides automatic recommendations. You can view recommendations using the CodeGuru Reviewer console. For more information, see Recommendations in Amazon CodeGuru Reviewer in the Amazon CodeGuru Reviewer User Guide.  If you associate a CodeCommit or S3 repository, it must be in the same Amazon Web Services Region and Amazon Web Services account where its CodeGuru Reviewer code reviews are configured. Bitbucket and GitHub Enterprise Server repositories are managed by Amazon Web Services CodeStar Connections to connect to CodeGuru Reviewer. For more information, see Associate a repository in the Amazon CodeGuru Reviewer User Guide.   You cannot use the CodeGuru Reviewer SDK or the Amazon Web Services CLI to associate a GitHub repository with Amazon CodeGuru Reviewer. To associate a GitHub repository, use the console. For more information, see Getting started with CodeGuru Reviewer in the CodeGuru Reviewer User Guide.
     @Sendable
     @inlinable
-    public func associateRepository(_ input: AssociateRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateRepositoryResponse {
+    public func associateRepository(_ input: AssociateRepositoryRequest, logger: Logger = .current) async throws -> AssociateRepositoryResponse {
         try await self.client.execute(
             operation: "AssociateRepository", 
             path: "/associations", 
@@ -142,7 +142,7 @@ public struct CodeGuruReviewer: AWSService {
         kmsKeyDetails: KMSKeyDetails? = nil,
         repository: Repository,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateRepositoryResponse {
         let input = AssociateRepositoryRequest(
             clientRequestToken: clientRequestToken, 
@@ -156,7 +156,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Use to create a code review with a CodeReviewType of RepositoryAnalysis. This type of code review analyzes all code under a specified branch in an associated repository. PullRequest code reviews are automatically triggered by a pull request.
     @Sendable
     @inlinable
-    public func createCodeReview(_ input: CreateCodeReviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeReviewResponse {
+    public func createCodeReview(_ input: CreateCodeReviewRequest, logger: Logger = .current) async throws -> CreateCodeReviewResponse {
         try await self.client.execute(
             operation: "CreateCodeReview", 
             path: "/codereviews", 
@@ -180,7 +180,7 @@ public struct CodeGuruReviewer: AWSService {
         name: String,
         repositoryAssociationArn: String,
         type: CodeReviewType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeReviewResponse {
         let input = CreateCodeReviewRequest(
             clientRequestToken: clientRequestToken, 
@@ -194,7 +194,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Returns the metadata associated with the code review along with its status.
     @Sendable
     @inlinable
-    public func describeCodeReview(_ input: DescribeCodeReviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCodeReviewResponse {
+    public func describeCodeReview(_ input: DescribeCodeReviewRequest, logger: Logger = .current) async throws -> DescribeCodeReviewResponse {
         try await self.client.execute(
             operation: "DescribeCodeReview", 
             path: "/codereviews/{CodeReviewArn}", 
@@ -212,7 +212,7 @@ public struct CodeGuruReviewer: AWSService {
     @inlinable
     public func describeCodeReview(
         codeReviewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCodeReviewResponse {
         let input = DescribeCodeReviewRequest(
             codeReviewArn: codeReviewArn
@@ -223,7 +223,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Describes the customer feedback for a CodeGuru Reviewer recommendation.
     @Sendable
     @inlinable
-    public func describeRecommendationFeedback(_ input: DescribeRecommendationFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecommendationFeedbackResponse {
+    public func describeRecommendationFeedback(_ input: DescribeRecommendationFeedbackRequest, logger: Logger = .current) async throws -> DescribeRecommendationFeedbackResponse {
         try await self.client.execute(
             operation: "DescribeRecommendationFeedback", 
             path: "/feedback/{CodeReviewArn}", 
@@ -245,7 +245,7 @@ public struct CodeGuruReviewer: AWSService {
         codeReviewArn: String,
         recommendationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecommendationFeedbackResponse {
         let input = DescribeRecommendationFeedbackRequest(
             codeReviewArn: codeReviewArn, 
@@ -258,7 +258,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Returns a RepositoryAssociation object that contains information about the requested repository association.
     @Sendable
     @inlinable
-    public func describeRepositoryAssociation(_ input: DescribeRepositoryAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRepositoryAssociationResponse {
+    public func describeRepositoryAssociation(_ input: DescribeRepositoryAssociationRequest, logger: Logger = .current) async throws -> DescribeRepositoryAssociationResponse {
         try await self.client.execute(
             operation: "DescribeRepositoryAssociation", 
             path: "/associations/{AssociationArn}", 
@@ -276,7 +276,7 @@ public struct CodeGuruReviewer: AWSService {
     @inlinable
     public func describeRepositoryAssociation(
         associationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRepositoryAssociationResponse {
         let input = DescribeRepositoryAssociationRequest(
             associationArn: associationArn
@@ -287,7 +287,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Removes the association between Amazon CodeGuru Reviewer and a repository.
     @Sendable
     @inlinable
-    public func disassociateRepository(_ input: DisassociateRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateRepositoryResponse {
+    public func disassociateRepository(_ input: DisassociateRepositoryRequest, logger: Logger = .current) async throws -> DisassociateRepositoryResponse {
         try await self.client.execute(
             operation: "DisassociateRepository", 
             path: "/associations/{AssociationArn}", 
@@ -305,7 +305,7 @@ public struct CodeGuruReviewer: AWSService {
     @inlinable
     public func disassociateRepository(
         associationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateRepositoryResponse {
         let input = DisassociateRepositoryRequest(
             associationArn: associationArn
@@ -316,7 +316,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Lists all the code reviews that the customer has created in the past 90 days.
     @Sendable
     @inlinable
-    public func listCodeReviews(_ input: ListCodeReviewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeReviewsResponse {
+    public func listCodeReviews(_ input: ListCodeReviewsRequest, logger: Logger = .current) async throws -> ListCodeReviewsResponse {
         try await self.client.execute(
             operation: "ListCodeReviews", 
             path: "/codereviews", 
@@ -344,7 +344,7 @@ public struct CodeGuruReviewer: AWSService {
         repositoryNames: [String]? = nil,
         states: [JobState]? = nil,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeReviewsResponse {
         let input = ListCodeReviewsRequest(
             maxResults: maxResults, 
@@ -360,7 +360,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Returns a list of RecommendationFeedbackSummary objects that contain customer recommendation feedback for all CodeGuru Reviewer users.
     @Sendable
     @inlinable
-    public func listRecommendationFeedback(_ input: ListRecommendationFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationFeedbackResponse {
+    public func listRecommendationFeedback(_ input: ListRecommendationFeedbackRequest, logger: Logger = .current) async throws -> ListRecommendationFeedbackResponse {
         try await self.client.execute(
             operation: "ListRecommendationFeedback", 
             path: "/feedback/{CodeReviewArn}/RecommendationFeedback", 
@@ -386,7 +386,7 @@ public struct CodeGuruReviewer: AWSService {
         nextToken: String? = nil,
         recommendationIds: [String]? = nil,
         userIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationFeedbackResponse {
         let input = ListRecommendationFeedbackRequest(
             codeReviewArn: codeReviewArn, 
@@ -401,7 +401,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Returns the list of all recommendations for a completed code review.
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResponse {
+    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = .current) async throws -> ListRecommendationsResponse {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/codereviews/{CodeReviewArn}/Recommendations", 
@@ -423,7 +423,7 @@ public struct CodeGuruReviewer: AWSService {
         codeReviewArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResponse {
         let input = ListRecommendationsRequest(
             codeReviewArn: codeReviewArn, 
@@ -436,7 +436,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Returns a list of RepositoryAssociationSummary objects that contain summary information about a repository association. You can filter the returned list by ProviderType, Name, State, and Owner.
     @Sendable
     @inlinable
-    public func listRepositoryAssociations(_ input: ListRepositoryAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoryAssociationsResponse {
+    public func listRepositoryAssociations(_ input: ListRepositoryAssociationsRequest, logger: Logger = .current) async throws -> ListRepositoryAssociationsResponse {
         try await self.client.execute(
             operation: "ListRepositoryAssociations", 
             path: "/associations", 
@@ -464,7 +464,7 @@ public struct CodeGuruReviewer: AWSService {
         owners: [String]? = nil,
         providerTypes: [ProviderType]? = nil,
         states: [RepositoryAssociationState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoryAssociationsResponse {
         let input = ListRepositoryAssociationsRequest(
             maxResults: maxResults, 
@@ -480,7 +480,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Returns the list of tags associated with an associated repository resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -498,7 +498,7 @@ public struct CodeGuruReviewer: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -509,7 +509,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Stores customer feedback for a CodeGuru Reviewer recommendation. When this API is called again with different reactions the previous feedback is overwritten.
     @Sendable
     @inlinable
-    public func putRecommendationFeedback(_ input: PutRecommendationFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRecommendationFeedbackResponse {
+    public func putRecommendationFeedback(_ input: PutRecommendationFeedbackRequest, logger: Logger = .current) async throws -> PutRecommendationFeedbackResponse {
         try await self.client.execute(
             operation: "PutRecommendationFeedback", 
             path: "/feedback", 
@@ -531,7 +531,7 @@ public struct CodeGuruReviewer: AWSService {
         codeReviewArn: String,
         reactions: [Reaction],
         recommendationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRecommendationFeedbackResponse {
         let input = PutRecommendationFeedbackRequest(
             codeReviewArn: codeReviewArn, 
@@ -544,7 +544,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Adds one or more tags to an associated repository.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -564,7 +564,7 @@ public struct CodeGuruReviewer: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -576,7 +576,7 @@ public struct CodeGuruReviewer: AWSService {
     /// Removes a tag from an associated repository.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -596,7 +596,7 @@ public struct CodeGuruReviewer: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -627,7 +627,7 @@ extension CodeGuruReviewer {
     @inlinable
     public func listCodeReviewsPaginator(
         _ input: ListCodeReviewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodeReviewsRequest, ListCodeReviewsResponse> {
         return .init(
             input: input,
@@ -653,7 +653,7 @@ extension CodeGuruReviewer {
         repositoryNames: [String]? = nil,
         states: [JobState]? = nil,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodeReviewsRequest, ListCodeReviewsResponse> {
         let input = ListCodeReviewsRequest(
             maxResults: maxResults, 
@@ -673,7 +673,7 @@ extension CodeGuruReviewer {
     @inlinable
     public func listRecommendationFeedbackPaginator(
         _ input: ListRecommendationFeedbackRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationFeedbackRequest, ListRecommendationFeedbackResponse> {
         return .init(
             input: input,
@@ -697,7 +697,7 @@ extension CodeGuruReviewer {
         maxResults: Int? = nil,
         recommendationIds: [String]? = nil,
         userIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationFeedbackRequest, ListRecommendationFeedbackResponse> {
         let input = ListRecommendationFeedbackRequest(
             codeReviewArn: codeReviewArn, 
@@ -716,7 +716,7 @@ extension CodeGuruReviewer {
     @inlinable
     public func listRecommendationsPaginator(
         _ input: ListRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         return .init(
             input: input,
@@ -736,7 +736,7 @@ extension CodeGuruReviewer {
     public func listRecommendationsPaginator(
         codeReviewArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         let input = ListRecommendationsRequest(
             codeReviewArn: codeReviewArn, 
@@ -753,7 +753,7 @@ extension CodeGuruReviewer {
     @inlinable
     public func listRepositoryAssociationsPaginator(
         _ input: ListRepositoryAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoryAssociationsRequest, ListRepositoryAssociationsResponse> {
         return .init(
             input: input,
@@ -779,7 +779,7 @@ extension CodeGuruReviewer {
         owners: [String]? = nil,
         providerTypes: [ProviderType]? = nil,
         states: [RepositoryAssociationState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoryAssociationsRequest, ListRepositoryAssociationsResponse> {
         let input = ListRepositoryAssociationsRequest(
             maxResults: maxResults, 
@@ -857,7 +857,7 @@ extension CodeGuruReviewer {
     public func waitUntilCodeReviewCompleted(
         _ input: DescribeCodeReviewRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeCodeReviewRequest, _>(
             acceptors: [
@@ -878,7 +878,7 @@ extension CodeGuruReviewer {
     @inlinable
     public func waitUntilCodeReviewCompleted(
         codeReviewArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeCodeReviewRequest(
             codeReviewArn: codeReviewArn
@@ -895,7 +895,7 @@ extension CodeGuruReviewer {
     public func waitUntilRepositoryAssociationSucceeded(
         _ input: DescribeRepositoryAssociationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeRepositoryAssociationRequest, _>(
             acceptors: [
@@ -916,7 +916,7 @@ extension CodeGuruReviewer {
     @inlinable
     public func waitUntilRepositoryAssociationSucceeded(
         associationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeRepositoryAssociationRequest(
             associationArn: associationArn

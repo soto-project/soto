@@ -118,7 +118,7 @@ public struct AmplifyBackend: AWSService {
     /// This operation clones an existing backend.
     @Sendable
     @inlinable
-    public func cloneBackend(_ input: CloneBackendRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CloneBackendResponse {
+    public func cloneBackend(_ input: CloneBackendRequest, logger: Logger = .current) async throws -> CloneBackendResponse {
         try await self.client.execute(
             operation: "CloneBackend", 
             path: "/backend/{AppId}/environments/{BackendEnvironmentName}/clone", 
@@ -140,7 +140,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         targetEnvironmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CloneBackendResponse {
         let input = CloneBackendRequest(
             appId: appId, 
@@ -153,7 +153,7 @@ public struct AmplifyBackend: AWSService {
     /// This operation creates a backend for an Amplify app. Backends are automatically created at the time of app creation.
     @Sendable
     @inlinable
-    public func createBackend(_ input: CreateBackendRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackendResponse {
+    public func createBackend(_ input: CreateBackendRequest, logger: Logger = .current) async throws -> CreateBackendResponse {
         try await self.client.execute(
             operation: "CreateBackend", 
             path: "/backend", 
@@ -179,7 +179,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String? = nil,
         resourceConfig: ResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackendResponse {
         let input = CreateBackendRequest(
             appId: appId, 
@@ -194,7 +194,7 @@ public struct AmplifyBackend: AWSService {
     /// Creates a new backend API resource.
     @Sendable
     @inlinable
-    public func createBackendAPI(_ input: CreateBackendAPIRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackendAPIResponse {
+    public func createBackendAPI(_ input: CreateBackendAPIRequest, logger: Logger = .current) async throws -> CreateBackendAPIResponse {
         try await self.client.execute(
             operation: "CreateBackendAPI", 
             path: "/backend/{AppId}/api", 
@@ -218,7 +218,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String? = nil,
         resourceConfig: BackendAPIResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackendAPIResponse {
         let input = CreateBackendAPIRequest(
             appId: appId, 
@@ -232,7 +232,7 @@ public struct AmplifyBackend: AWSService {
     /// Creates a new backend authentication resource.
     @Sendable
     @inlinable
-    public func createBackendAuth(_ input: CreateBackendAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackendAuthResponse {
+    public func createBackendAuth(_ input: CreateBackendAuthRequest, logger: Logger = .current) async throws -> CreateBackendAuthResponse {
         try await self.client.execute(
             operation: "CreateBackendAuth", 
             path: "/backend/{AppId}/auth", 
@@ -256,7 +256,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String? = nil,
         resourceConfig: CreateBackendAuthResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackendAuthResponse {
         let input = CreateBackendAuthRequest(
             appId: appId, 
@@ -270,7 +270,7 @@ public struct AmplifyBackend: AWSService {
     /// Creates a config object for a backend.
     @Sendable
     @inlinable
-    public func createBackendConfig(_ input: CreateBackendConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackendConfigResponse {
+    public func createBackendConfig(_ input: CreateBackendConfigRequest, logger: Logger = .current) async throws -> CreateBackendConfigResponse {
         try await self.client.execute(
             operation: "CreateBackendConfig", 
             path: "/backend/{AppId}/config", 
@@ -290,7 +290,7 @@ public struct AmplifyBackend: AWSService {
     public func createBackendConfig(
         appId: String,
         backendManagerAppId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackendConfigResponse {
         let input = CreateBackendConfigRequest(
             appId: appId, 
@@ -302,7 +302,7 @@ public struct AmplifyBackend: AWSService {
     /// Creates a backend storage resource.
     @Sendable
     @inlinable
-    public func createBackendStorage(_ input: CreateBackendStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBackendStorageResponse {
+    public func createBackendStorage(_ input: CreateBackendStorageRequest, logger: Logger = .current) async throws -> CreateBackendStorageResponse {
         try await self.client.execute(
             operation: "CreateBackendStorage", 
             path: "/backend/{AppId}/storage", 
@@ -326,7 +326,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String? = nil,
         resourceConfig: CreateBackendStorageResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBackendStorageResponse {
         let input = CreateBackendStorageRequest(
             appId: appId, 
@@ -340,7 +340,7 @@ public struct AmplifyBackend: AWSService {
     /// Generates a one-time challenge code to authenticate a user into your Amplify Admin UI.
     @Sendable
     @inlinable
-    public func createToken(_ input: CreateTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTokenResponse {
+    public func createToken(_ input: CreateTokenRequest, logger: Logger = .current) async throws -> CreateTokenResponse {
         try await self.client.execute(
             operation: "CreateToken", 
             path: "/backend/{AppId}/challenge", 
@@ -358,7 +358,7 @@ public struct AmplifyBackend: AWSService {
     @inlinable
     public func createToken(
         appId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTokenResponse {
         let input = CreateTokenRequest(
             appId: appId
@@ -369,7 +369,7 @@ public struct AmplifyBackend: AWSService {
     /// Removes an existing environment from your Amplify project.
     @Sendable
     @inlinable
-    public func deleteBackend(_ input: DeleteBackendRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackendResponse {
+    public func deleteBackend(_ input: DeleteBackendRequest, logger: Logger = .current) async throws -> DeleteBackendResponse {
         try await self.client.execute(
             operation: "DeleteBackend", 
             path: "/backend/{AppId}/environments/{BackendEnvironmentName}/remove", 
@@ -389,7 +389,7 @@ public struct AmplifyBackend: AWSService {
     public func deleteBackend(
         appId: String,
         backendEnvironmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackendResponse {
         let input = DeleteBackendRequest(
             appId: appId, 
@@ -401,7 +401,7 @@ public struct AmplifyBackend: AWSService {
     /// Deletes an existing backend API resource.
     @Sendable
     @inlinable
-    public func deleteBackendAPI(_ input: DeleteBackendAPIRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackendAPIResponse {
+    public func deleteBackendAPI(_ input: DeleteBackendAPIRequest, logger: Logger = .current) async throws -> DeleteBackendAPIResponse {
         try await self.client.execute(
             operation: "DeleteBackendAPI", 
             path: "/backend/{AppId}/api/{BackendEnvironmentName}/remove", 
@@ -425,7 +425,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         resourceConfig: BackendAPIResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackendAPIResponse {
         let input = DeleteBackendAPIRequest(
             appId: appId, 
@@ -439,7 +439,7 @@ public struct AmplifyBackend: AWSService {
     /// Deletes an existing backend authentication resource.
     @Sendable
     @inlinable
-    public func deleteBackendAuth(_ input: DeleteBackendAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackendAuthResponse {
+    public func deleteBackendAuth(_ input: DeleteBackendAuthRequest, logger: Logger = .current) async throws -> DeleteBackendAuthResponse {
         try await self.client.execute(
             operation: "DeleteBackendAuth", 
             path: "/backend/{AppId}/auth/{BackendEnvironmentName}/remove", 
@@ -461,7 +461,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackendAuthResponse {
         let input = DeleteBackendAuthRequest(
             appId: appId, 
@@ -474,7 +474,7 @@ public struct AmplifyBackend: AWSService {
     /// Removes the specified backend storage resource.
     @Sendable
     @inlinable
-    public func deleteBackendStorage(_ input: DeleteBackendStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackendStorageResponse {
+    public func deleteBackendStorage(_ input: DeleteBackendStorageRequest, logger: Logger = .current) async throws -> DeleteBackendStorageResponse {
         try await self.client.execute(
             operation: "DeleteBackendStorage", 
             path: "/backend/{AppId}/storage/{BackendEnvironmentName}/remove", 
@@ -498,7 +498,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         resourceName: String? = nil,
         serviceName: ServiceName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackendStorageResponse {
         let input = DeleteBackendStorageRequest(
             appId: appId, 
@@ -512,7 +512,7 @@ public struct AmplifyBackend: AWSService {
     /// Deletes the challenge token based on the given appId and sessionId.
     @Sendable
     @inlinable
-    public func deleteToken(_ input: DeleteTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTokenResponse {
+    public func deleteToken(_ input: DeleteTokenRequest, logger: Logger = .current) async throws -> DeleteTokenResponse {
         try await self.client.execute(
             operation: "DeleteToken", 
             path: "/backend/{AppId}/challenge/{SessionId}/remove", 
@@ -532,7 +532,7 @@ public struct AmplifyBackend: AWSService {
     public func deleteToken(
         appId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTokenResponse {
         let input = DeleteTokenRequest(
             appId: appId, 
@@ -544,7 +544,7 @@ public struct AmplifyBackend: AWSService {
     /// Generates a model schema for an existing backend API resource.
     @Sendable
     @inlinable
-    public func generateBackendAPIModels(_ input: GenerateBackendAPIModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateBackendAPIModelsResponse {
+    public func generateBackendAPIModels(_ input: GenerateBackendAPIModelsRequest, logger: Logger = .current) async throws -> GenerateBackendAPIModelsResponse {
         try await self.client.execute(
             operation: "GenerateBackendAPIModels", 
             path: "/backend/{AppId}/api/{BackendEnvironmentName}/generateModels", 
@@ -566,7 +566,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateBackendAPIModelsResponse {
         let input = GenerateBackendAPIModelsRequest(
             appId: appId, 
@@ -579,7 +579,7 @@ public struct AmplifyBackend: AWSService {
     /// Provides project-level details for your Amplify UI project.
     @Sendable
     @inlinable
-    public func getBackend(_ input: GetBackendRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendResponse {
+    public func getBackend(_ input: GetBackendRequest, logger: Logger = .current) async throws -> GetBackendResponse {
         try await self.client.execute(
             operation: "GetBackend", 
             path: "/backend/{AppId}/details", 
@@ -599,7 +599,7 @@ public struct AmplifyBackend: AWSService {
     public func getBackend(
         appId: String,
         backendEnvironmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendResponse {
         let input = GetBackendRequest(
             appId: appId, 
@@ -611,7 +611,7 @@ public struct AmplifyBackend: AWSService {
     /// Gets the details for a backend API.
     @Sendable
     @inlinable
-    public func getBackendAPI(_ input: GetBackendAPIRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendAPIResponse {
+    public func getBackendAPI(_ input: GetBackendAPIRequest, logger: Logger = .current) async throws -> GetBackendAPIResponse {
         try await self.client.execute(
             operation: "GetBackendAPI", 
             path: "/backend/{AppId}/api/{BackendEnvironmentName}/details", 
@@ -635,7 +635,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         resourceConfig: BackendAPIResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendAPIResponse {
         let input = GetBackendAPIRequest(
             appId: appId, 
@@ -649,7 +649,7 @@ public struct AmplifyBackend: AWSService {
     /// Gets a model introspection schema for an existing backend API resource.
     @Sendable
     @inlinable
-    public func getBackendAPIModels(_ input: GetBackendAPIModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendAPIModelsResponse {
+    public func getBackendAPIModels(_ input: GetBackendAPIModelsRequest, logger: Logger = .current) async throws -> GetBackendAPIModelsResponse {
         try await self.client.execute(
             operation: "GetBackendAPIModels", 
             path: "/backend/{AppId}/api/{BackendEnvironmentName}/getModels", 
@@ -671,7 +671,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendAPIModelsResponse {
         let input = GetBackendAPIModelsRequest(
             appId: appId, 
@@ -684,7 +684,7 @@ public struct AmplifyBackend: AWSService {
     /// Gets a backend auth details.
     @Sendable
     @inlinable
-    public func getBackendAuth(_ input: GetBackendAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendAuthResponse {
+    public func getBackendAuth(_ input: GetBackendAuthRequest, logger: Logger = .current) async throws -> GetBackendAuthResponse {
         try await self.client.execute(
             operation: "GetBackendAuth", 
             path: "/backend/{AppId}/auth/{BackendEnvironmentName}/details", 
@@ -706,7 +706,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendAuthResponse {
         let input = GetBackendAuthRequest(
             appId: appId, 
@@ -719,7 +719,7 @@ public struct AmplifyBackend: AWSService {
     /// Returns information about a specific job.
     @Sendable
     @inlinable
-    public func getBackendJob(_ input: GetBackendJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendJobResponse {
+    public func getBackendJob(_ input: GetBackendJobRequest, logger: Logger = .current) async throws -> GetBackendJobResponse {
         try await self.client.execute(
             operation: "GetBackendJob", 
             path: "/backend/{AppId}/job/{BackendEnvironmentName}/{JobId}", 
@@ -741,7 +741,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendJobResponse {
         let input = GetBackendJobRequest(
             appId: appId, 
@@ -754,7 +754,7 @@ public struct AmplifyBackend: AWSService {
     /// Gets details for a backend storage resource.
     @Sendable
     @inlinable
-    public func getBackendStorage(_ input: GetBackendStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBackendStorageResponse {
+    public func getBackendStorage(_ input: GetBackendStorageRequest, logger: Logger = .current) async throws -> GetBackendStorageResponse {
         try await self.client.execute(
             operation: "GetBackendStorage", 
             path: "/backend/{AppId}/storage/{BackendEnvironmentName}/details", 
@@ -776,7 +776,7 @@ public struct AmplifyBackend: AWSService {
         appId: String,
         backendEnvironmentName: String,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBackendStorageResponse {
         let input = GetBackendStorageRequest(
             appId: appId, 
@@ -789,7 +789,7 @@ public struct AmplifyBackend: AWSService {
     /// Gets the challenge token based on the given appId and sessionId.
     @Sendable
     @inlinable
-    public func getToken(_ input: GetTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTokenResponse {
+    public func getToken(_ input: GetTokenRequest, logger: Logger = .current) async throws -> GetTokenResponse {
         try await self.client.execute(
             operation: "GetToken", 
             path: "/backend/{AppId}/challenge/{SessionId}", 
@@ -809,7 +809,7 @@ public struct AmplifyBackend: AWSService {
     public func getToken(
         appId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTokenResponse {
         let input = GetTokenRequest(
             appId: appId, 
@@ -821,7 +821,7 @@ public struct AmplifyBackend: AWSService {
     /// Imports an existing backend authentication resource.
     @Sendable
     @inlinable
-    public func importBackendAuth(_ input: ImportBackendAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportBackendAuthResponse {
+    public func importBackendAuth(_ input: ImportBackendAuthRequest, logger: Logger = .current) async throws -> ImportBackendAuthResponse {
         try await self.client.execute(
             operation: "ImportBackendAuth", 
             path: "/backend/{AppId}/auth/{BackendEnvironmentName}/import", 
@@ -849,7 +849,7 @@ public struct AmplifyBackend: AWSService {
         nativeClientId: String? = nil,
         userPoolId: String? = nil,
         webClientId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportBackendAuthResponse {
         let input = ImportBackendAuthRequest(
             appId: appId, 
@@ -865,7 +865,7 @@ public struct AmplifyBackend: AWSService {
     /// Imports an existing backend storage resource.
     @Sendable
     @inlinable
-    public func importBackendStorage(_ input: ImportBackendStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportBackendStorageResponse {
+    public func importBackendStorage(_ input: ImportBackendStorageRequest, logger: Logger = .current) async throws -> ImportBackendStorageResponse {
         try await self.client.execute(
             operation: "ImportBackendStorage", 
             path: "/backend/{AppId}/storage/{BackendEnvironmentName}/import", 
@@ -889,7 +889,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         bucketName: String? = nil,
         serviceName: ServiceName? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportBackendStorageResponse {
         let input = ImportBackendStorageRequest(
             appId: appId, 
@@ -903,7 +903,7 @@ public struct AmplifyBackend: AWSService {
     /// Lists the jobs for the backend of an Amplify app.
     @Sendable
     @inlinable
-    public func listBackendJobs(_ input: ListBackendJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBackendJobsResponse {
+    public func listBackendJobs(_ input: ListBackendJobsRequest, logger: Logger = .current) async throws -> ListBackendJobsResponse {
         try await self.client.execute(
             operation: "ListBackendJobs", 
             path: "/backend/{AppId}/job/{BackendEnvironmentName}", 
@@ -933,7 +933,7 @@ public struct AmplifyBackend: AWSService {
         nextToken: String? = nil,
         operation: String? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBackendJobsResponse {
         let input = ListBackendJobsRequest(
             appId: appId, 
@@ -950,7 +950,7 @@ public struct AmplifyBackend: AWSService {
     /// The list of S3 buckets in your account.
     @Sendable
     @inlinable
-    public func listS3Buckets(_ input: ListS3BucketsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListS3BucketsResponse {
+    public func listS3Buckets(_ input: ListS3BucketsRequest, logger: Logger = .current) async throws -> ListS3BucketsResponse {
         try await self.client.execute(
             operation: "ListS3Buckets", 
             path: "/s3Buckets", 
@@ -968,7 +968,7 @@ public struct AmplifyBackend: AWSService {
     @inlinable
     public func listS3Buckets(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListS3BucketsResponse {
         let input = ListS3BucketsRequest(
             nextToken: nextToken
@@ -979,7 +979,7 @@ public struct AmplifyBackend: AWSService {
     /// Removes all backend environments from your Amplify project.
     @Sendable
     @inlinable
-    public func removeAllBackends(_ input: RemoveAllBackendsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveAllBackendsResponse {
+    public func removeAllBackends(_ input: RemoveAllBackendsRequest, logger: Logger = .current) async throws -> RemoveAllBackendsResponse {
         try await self.client.execute(
             operation: "RemoveAllBackends", 
             path: "/backend/{AppId}/remove", 
@@ -999,7 +999,7 @@ public struct AmplifyBackend: AWSService {
     public func removeAllBackends(
         appId: String,
         cleanAmplifyApp: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveAllBackendsResponse {
         let input = RemoveAllBackendsRequest(
             appId: appId, 
@@ -1011,7 +1011,7 @@ public struct AmplifyBackend: AWSService {
     /// Removes the AWS resources required to access the Amplify Admin UI.
     @Sendable
     @inlinable
-    public func removeBackendConfig(_ input: RemoveBackendConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveBackendConfigResponse {
+    public func removeBackendConfig(_ input: RemoveBackendConfigRequest, logger: Logger = .current) async throws -> RemoveBackendConfigResponse {
         try await self.client.execute(
             operation: "RemoveBackendConfig", 
             path: "/backend/{AppId}/config/remove", 
@@ -1029,7 +1029,7 @@ public struct AmplifyBackend: AWSService {
     @inlinable
     public func removeBackendConfig(
         appId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveBackendConfigResponse {
         let input = RemoveBackendConfigRequest(
             appId: appId
@@ -1040,7 +1040,7 @@ public struct AmplifyBackend: AWSService {
     /// Updates an existing backend API resource.
     @Sendable
     @inlinable
-    public func updateBackendAPI(_ input: UpdateBackendAPIRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBackendAPIResponse {
+    public func updateBackendAPI(_ input: UpdateBackendAPIRequest, logger: Logger = .current) async throws -> UpdateBackendAPIResponse {
         try await self.client.execute(
             operation: "UpdateBackendAPI", 
             path: "/backend/{AppId}/api/{BackendEnvironmentName}", 
@@ -1064,7 +1064,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         resourceConfig: BackendAPIResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBackendAPIResponse {
         let input = UpdateBackendAPIRequest(
             appId: appId, 
@@ -1078,7 +1078,7 @@ public struct AmplifyBackend: AWSService {
     /// Updates an existing backend authentication resource.
     @Sendable
     @inlinable
-    public func updateBackendAuth(_ input: UpdateBackendAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBackendAuthResponse {
+    public func updateBackendAuth(_ input: UpdateBackendAuthRequest, logger: Logger = .current) async throws -> UpdateBackendAuthResponse {
         try await self.client.execute(
             operation: "UpdateBackendAuth", 
             path: "/backend/{AppId}/auth/{BackendEnvironmentName}", 
@@ -1102,7 +1102,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         resourceConfig: UpdateBackendAuthResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBackendAuthResponse {
         let input = UpdateBackendAuthRequest(
             appId: appId, 
@@ -1116,7 +1116,7 @@ public struct AmplifyBackend: AWSService {
     /// Updates the AWS resources required to access the Amplify Admin UI.
     @Sendable
     @inlinable
-    public func updateBackendConfig(_ input: UpdateBackendConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBackendConfigResponse {
+    public func updateBackendConfig(_ input: UpdateBackendConfigRequest, logger: Logger = .current) async throws -> UpdateBackendConfigResponse {
         try await self.client.execute(
             operation: "UpdateBackendConfig", 
             path: "/backend/{AppId}/config/update", 
@@ -1136,7 +1136,7 @@ public struct AmplifyBackend: AWSService {
     public func updateBackendConfig(
         appId: String,
         loginAuthConfig: LoginAuthConfigReqObj? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBackendConfigResponse {
         let input = UpdateBackendConfigRequest(
             appId: appId, 
@@ -1148,7 +1148,7 @@ public struct AmplifyBackend: AWSService {
     /// Updates a specific job.
     @Sendable
     @inlinable
-    public func updateBackendJob(_ input: UpdateBackendJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBackendJobResponse {
+    public func updateBackendJob(_ input: UpdateBackendJobRequest, logger: Logger = .current) async throws -> UpdateBackendJobResponse {
         try await self.client.execute(
             operation: "UpdateBackendJob", 
             path: "/backend/{AppId}/job/{BackendEnvironmentName}/{JobId}", 
@@ -1174,7 +1174,7 @@ public struct AmplifyBackend: AWSService {
         jobId: String,
         operation: String? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBackendJobResponse {
         let input = UpdateBackendJobRequest(
             appId: appId, 
@@ -1189,7 +1189,7 @@ public struct AmplifyBackend: AWSService {
     /// Updates an existing backend storage resource.
     @Sendable
     @inlinable
-    public func updateBackendStorage(_ input: UpdateBackendStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBackendStorageResponse {
+    public func updateBackendStorage(_ input: UpdateBackendStorageRequest, logger: Logger = .current) async throws -> UpdateBackendStorageResponse {
         try await self.client.execute(
             operation: "UpdateBackendStorage", 
             path: "/backend/{AppId}/storage/{BackendEnvironmentName}", 
@@ -1213,7 +1213,7 @@ public struct AmplifyBackend: AWSService {
         backendEnvironmentName: String,
         resourceConfig: UpdateBackendStorageResourceConfig? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBackendStorageResponse {
         let input = UpdateBackendStorageRequest(
             appId: appId, 

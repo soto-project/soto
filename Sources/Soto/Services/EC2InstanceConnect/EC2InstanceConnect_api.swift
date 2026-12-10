@@ -119,7 +119,7 @@ public struct EC2InstanceConnect: AWSService {
     /// Pushes an SSH public key to the specified EC2 instance for use by the specified user. The key remains for 60 seconds. For more information, see Connect to your Linux instance using EC2 Instance Connect in the Amazon EC2 User Guide.
     @Sendable
     @inlinable
-    public func sendSSHPublicKey(_ input: SendSSHPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendSSHPublicKeyResponse {
+    public func sendSSHPublicKey(_ input: SendSSHPublicKeyRequest, logger: Logger = .current) async throws -> SendSSHPublicKeyResponse {
         try await self.client.execute(
             operation: "SendSSHPublicKey", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct EC2InstanceConnect: AWSService {
         instanceId: String,
         instanceOSUser: String,
         sshPublicKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendSSHPublicKeyResponse {
         let input = SendSSHPublicKeyRequest(
             availabilityZone: availabilityZone, 
@@ -157,7 +157,7 @@ public struct EC2InstanceConnect: AWSService {
     /// Pushes an SSH public key to the specified EC2 instance. The key remains for 60 seconds, which gives you 60 seconds to establish a serial console connection to the instance using SSH. For more information, see EC2 Serial Console in the Amazon EC2 User Guide.
     @Sendable
     @inlinable
-    public func sendSerialConsoleSSHPublicKey(_ input: SendSerialConsoleSSHPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendSerialConsoleSSHPublicKeyResponse {
+    public func sendSerialConsoleSSHPublicKey(_ input: SendSerialConsoleSSHPublicKeyRequest, logger: Logger = .current) async throws -> SendSerialConsoleSSHPublicKeyResponse {
         try await self.client.execute(
             operation: "SendSerialConsoleSSHPublicKey", 
             path: "/", 
@@ -179,7 +179,7 @@ public struct EC2InstanceConnect: AWSService {
         instanceId: String,
         serialPort: Int? = nil,
         sshPublicKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendSerialConsoleSSHPublicKeyResponse {
         let input = SendSerialConsoleSSHPublicKeyRequest(
             instanceId: instanceId, 

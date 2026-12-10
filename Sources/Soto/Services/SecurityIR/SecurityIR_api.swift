@@ -119,7 +119,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_BatchGetMemberAccountDetails.html
     @Sendable
     @inlinable
-    public func batchGetMemberAccountDetails(_ input: BatchGetMemberAccountDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetMemberAccountDetailsResponse {
+    public func batchGetMemberAccountDetails(_ input: BatchGetMemberAccountDetailsRequest, logger: Logger = .current) async throws -> BatchGetMemberAccountDetailsResponse {
         try await self.client.execute(
             operation: "BatchGetMemberAccountDetails", 
             path: "/v1/membership/{membershipId}/batch-member-details", 
@@ -140,7 +140,7 @@ public struct SecurityIR: AWSService {
     public func batchGetMemberAccountDetails(
         accountIds: [String],
         membershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetMemberAccountDetailsResponse {
         let input = BatchGetMemberAccountDetailsRequest(
             accountIds: accountIds, 
@@ -153,7 +153,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CancelMembership.html
     @Sendable
     @inlinable
-    public func cancelMembership(_ input: CancelMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMembershipResponse {
+    public func cancelMembership(_ input: CancelMembershipRequest, logger: Logger = .current) async throws -> CancelMembershipResponse {
         try await self.client.execute(
             operation: "CancelMembership", 
             path: "/v1/membership/{membershipId}", 
@@ -172,7 +172,7 @@ public struct SecurityIR: AWSService {
     @inlinable
     public func cancelMembership(
         membershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMembershipResponse {
         let input = CancelMembershipRequest(
             membershipId: membershipId
@@ -184,7 +184,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CloseCase.html
     @Sendable
     @inlinable
-    public func closeCase(_ input: CloseCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CloseCaseResponse {
+    public func closeCase(_ input: CloseCaseRequest, logger: Logger = .current) async throws -> CloseCaseResponse {
         try await self.client.execute(
             operation: "CloseCase", 
             path: "/v1/cases/{caseId}/close-case", 
@@ -203,7 +203,7 @@ public struct SecurityIR: AWSService {
     @inlinable
     public func closeCase(
         caseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CloseCaseResponse {
         let input = CloseCaseRequest(
             caseId: caseId
@@ -215,7 +215,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CreateCase.html
     @Sendable
     @inlinable
-    public func createCase(_ input: CreateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseResponse {
+    public func createCase(_ input: CreateCaseRequest, logger: Logger = .current) async throws -> CreateCaseResponse {
         try await self.client.execute(
             operation: "CreateCase", 
             path: "/v1/create-case", 
@@ -256,7 +256,7 @@ public struct SecurityIR: AWSService {
         threatActorIpAddresses: [ThreatActorIp]? = nil,
         title: String,
         watchers: [Watcher],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCaseResponse {
         let input = CreateCaseRequest(
             clientToken: clientToken, 
@@ -279,7 +279,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CreateCaseComment.html
     @Sendable
     @inlinable
-    public func createCaseComment(_ input: CreateCaseCommentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseCommentResponse {
+    public func createCaseComment(_ input: CreateCaseCommentRequest, logger: Logger = .current) async throws -> CreateCaseCommentResponse {
         try await self.client.execute(
             operation: "CreateCaseComment", 
             path: "/v1/cases/{caseId}/create-comment", 
@@ -302,7 +302,7 @@ public struct SecurityIR: AWSService {
         body: String,
         caseId: String,
         clientToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCaseCommentResponse {
         let input = CreateCaseCommentRequest(
             body: body, 
@@ -316,7 +316,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CreateMembership.html
     @Sendable
     @inlinable
-    public func createMembership(_ input: CreateMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMembershipResponse {
+    public func createMembership(_ input: CreateMembershipRequest, logger: Logger = .current) async throws -> CreateMembershipResponse {
         try await self.client.execute(
             operation: "CreateMembership", 
             path: "/v1/membership", 
@@ -345,7 +345,7 @@ public struct SecurityIR: AWSService {
         membershipName: String,
         optInFeatures: [OptInFeature]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMembershipResponse {
         let input = CreateMembershipRequest(
             clientToken: clientToken, 
@@ -362,7 +362,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetCase.html
     @Sendable
     @inlinable
-    public func getCase(_ input: GetCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseResponse {
+    public func getCase(_ input: GetCaseRequest, logger: Logger = .current) async throws -> GetCaseResponse {
         try await self.client.execute(
             operation: "GetCase", 
             path: "/v1/cases/{caseId}/get-case", 
@@ -381,7 +381,7 @@ public struct SecurityIR: AWSService {
     @inlinable
     public func getCase(
         caseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaseResponse {
         let input = GetCaseRequest(
             caseId: caseId
@@ -393,7 +393,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetCaseAttachmentDownloadUrl.html
     @Sendable
     @inlinable
-    public func getCaseAttachmentDownloadUrl(_ input: GetCaseAttachmentDownloadUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseAttachmentDownloadUrlResponse {
+    public func getCaseAttachmentDownloadUrl(_ input: GetCaseAttachmentDownloadUrlRequest, logger: Logger = .current) async throws -> GetCaseAttachmentDownloadUrlResponse {
         try await self.client.execute(
             operation: "GetCaseAttachmentDownloadUrl", 
             path: "/v1/cases/{caseId}/get-presigned-url/{attachmentId}", 
@@ -414,7 +414,7 @@ public struct SecurityIR: AWSService {
     public func getCaseAttachmentDownloadUrl(
         attachmentId: String,
         caseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaseAttachmentDownloadUrlResponse {
         let input = GetCaseAttachmentDownloadUrlRequest(
             attachmentId: attachmentId, 
@@ -427,7 +427,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetCaseAttachmentUploadUrl.html
     @Sendable
     @inlinable
-    public func getCaseAttachmentUploadUrl(_ input: GetCaseAttachmentUploadUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseAttachmentUploadUrlResponse {
+    public func getCaseAttachmentUploadUrl(_ input: GetCaseAttachmentUploadUrlRequest, logger: Logger = .current) async throws -> GetCaseAttachmentUploadUrlResponse {
         try await self.client.execute(
             operation: "GetCaseAttachmentUploadUrl", 
             path: "/v1/cases/{caseId}/get-presigned-url", 
@@ -452,7 +452,7 @@ public struct SecurityIR: AWSService {
         clientToken: String? = nil,
         contentLength: Int64,
         fileName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaseAttachmentUploadUrlResponse {
         let input = GetCaseAttachmentUploadUrlRequest(
             caseId: caseId, 
@@ -467,7 +467,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetMembership.html
     @Sendable
     @inlinable
-    public func getMembership(_ input: GetMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMembershipResponse {
+    public func getMembership(_ input: GetMembershipRequest, logger: Logger = .current) async throws -> GetMembershipResponse {
         try await self.client.execute(
             operation: "GetMembership", 
             path: "/v1/membership/{membershipId}", 
@@ -486,7 +486,7 @@ public struct SecurityIR: AWSService {
     @inlinable
     public func getMembership(
         membershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMembershipResponse {
         let input = GetMembershipRequest(
             membershipId: membershipId
@@ -498,7 +498,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListCaseEdits.html
     @Sendable
     @inlinable
-    public func listCaseEdits(_ input: ListCaseEditsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCaseEditsResponse {
+    public func listCaseEdits(_ input: ListCaseEditsRequest, logger: Logger = .current) async throws -> ListCaseEditsResponse {
         try await self.client.execute(
             operation: "ListCaseEdits", 
             path: "/v1/cases/{caseId}/list-case-edits", 
@@ -521,7 +521,7 @@ public struct SecurityIR: AWSService {
         caseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCaseEditsResponse {
         let input = ListCaseEditsRequest(
             caseId: caseId, 
@@ -535,7 +535,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListCases.html
     @Sendable
     @inlinable
-    public func listCases(_ input: ListCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCasesResponse {
+    public func listCases(_ input: ListCasesRequest, logger: Logger = .current) async throws -> ListCasesResponse {
         try await self.client.execute(
             operation: "ListCases", 
             path: "/v1/list-cases", 
@@ -556,7 +556,7 @@ public struct SecurityIR: AWSService {
     public func listCases(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCasesResponse {
         let input = ListCasesRequest(
             maxResults: maxResults, 
@@ -569,7 +569,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListComments.html
     @Sendable
     @inlinable
-    public func listComments(_ input: ListCommentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommentsResponse {
+    public func listComments(_ input: ListCommentsRequest, logger: Logger = .current) async throws -> ListCommentsResponse {
         try await self.client.execute(
             operation: "ListComments", 
             path: "/v1/cases/{caseId}/list-comments", 
@@ -592,7 +592,7 @@ public struct SecurityIR: AWSService {
         caseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommentsResponse {
         let input = ListCommentsRequest(
             caseId: caseId, 
@@ -606,7 +606,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html
     @Sendable
     @inlinable
-    public func listInvestigations(_ input: ListInvestigationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvestigationsResponse {
+    public func listInvestigations(_ input: ListInvestigationsRequest, logger: Logger = .current) async throws -> ListInvestigationsResponse {
         try await self.client.execute(
             operation: "ListInvestigations", 
             path: "/v1/cases/{caseId}/list-investigations", 
@@ -629,7 +629,7 @@ public struct SecurityIR: AWSService {
         caseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvestigationsResponse {
         let input = ListInvestigationsRequest(
             caseId: caseId, 
@@ -643,7 +643,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListMemberships.html
     @Sendable
     @inlinable
-    public func listMemberships(_ input: ListMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembershipsResponse {
+    public func listMemberships(_ input: ListMembershipsRequest, logger: Logger = .current) async throws -> ListMembershipsResponse {
         try await self.client.execute(
             operation: "ListMemberships", 
             path: "/v1/memberships", 
@@ -664,7 +664,7 @@ public struct SecurityIR: AWSService {
     public func listMemberships(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembershipsResponse {
         let input = ListMembershipsRequest(
             maxResults: maxResults, 
@@ -677,7 +677,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListTagsForResource.html
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -696,7 +696,7 @@ public struct SecurityIR: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -708,7 +708,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html
     @Sendable
     @inlinable
-    public func sendFeedback(_ input: SendFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendFeedbackResponse {
+    public func sendFeedback(_ input: SendFeedbackRequest, logger: Logger = .current) async throws -> SendFeedbackResponse {
         try await self.client.execute(
             operation: "SendFeedback", 
             path: "/v1/cases/{caseId}/feedback/{resultId}/send-feedback", 
@@ -733,7 +733,7 @@ public struct SecurityIR: AWSService {
         comment: String? = nil,
         resultId: String,
         usefulness: UsefulnessRating,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendFeedbackResponse {
         let input = SendFeedbackRequest(
             caseId: caseId, 
@@ -748,7 +748,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_TagResource.html
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -769,7 +769,7 @@ public struct SecurityIR: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -782,7 +782,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UntagResource.html
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -803,7 +803,7 @@ public struct SecurityIR: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -816,7 +816,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateCase.html
     @Sendable
     @inlinable
-    public func updateCase(_ input: UpdateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseResponse {
+    public func updateCase(_ input: UpdateCaseRequest, logger: Logger = .current) async throws -> UpdateCaseResponse {
         try await self.client.execute(
             operation: "UpdateCase", 
             path: "/v1/cases/{caseId}/update-case", 
@@ -867,7 +867,7 @@ public struct SecurityIR: AWSService {
         title: String? = nil,
         watchersToAdd: [Watcher]? = nil,
         watchersToDelete: [Watcher]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCaseResponse {
         let input = UpdateCaseRequest(
             actualIncidentStartDate: actualIncidentStartDate, 
@@ -895,7 +895,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateCaseComment.html
     @Sendable
     @inlinable
-    public func updateCaseComment(_ input: UpdateCaseCommentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseCommentResponse {
+    public func updateCaseComment(_ input: UpdateCaseCommentRequest, logger: Logger = .current) async throws -> UpdateCaseCommentResponse {
         try await self.client.execute(
             operation: "UpdateCaseComment", 
             path: "/v1/cases/{caseId}/update-case-comment/{commentId}", 
@@ -918,7 +918,7 @@ public struct SecurityIR: AWSService {
         body: String,
         caseId: String,
         commentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCaseCommentResponse {
         let input = UpdateCaseCommentRequest(
             body: body, 
@@ -932,7 +932,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateCaseStatus.html
     @Sendable
     @inlinable
-    public func updateCaseStatus(_ input: UpdateCaseStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseStatusResponse {
+    public func updateCaseStatus(_ input: UpdateCaseStatusRequest, logger: Logger = .current) async throws -> UpdateCaseStatusResponse {
         try await self.client.execute(
             operation: "UpdateCaseStatus", 
             path: "/v1/cases/{caseId}/update-case-status", 
@@ -953,7 +953,7 @@ public struct SecurityIR: AWSService {
     public func updateCaseStatus(
         caseId: String,
         caseStatus: SelfManagedCaseStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCaseStatusResponse {
         let input = UpdateCaseStatusRequest(
             caseId: caseId, 
@@ -966,7 +966,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateMembership.html
     @Sendable
     @inlinable
-    public func updateMembership(_ input: UpdateMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMembershipResponse {
+    public func updateMembership(_ input: UpdateMembershipRequest, logger: Logger = .current) async throws -> UpdateMembershipResponse {
         try await self.client.execute(
             operation: "UpdateMembership", 
             path: "/v1/membership/{membershipId}/update-membership", 
@@ -995,7 +995,7 @@ public struct SecurityIR: AWSService {
         membershipName: String? = nil,
         optInFeatures: [OptInFeature]? = nil,
         undoMembershipCancellation: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMembershipResponse {
         let input = UpdateMembershipRequest(
             incidentResponseTeam: incidentResponseTeam, 
@@ -1012,7 +1012,7 @@ public struct SecurityIR: AWSService {
     /// API Reference: https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateResolverType.html
     @Sendable
     @inlinable
-    public func updateResolverType(_ input: UpdateResolverTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResolverTypeResponse {
+    public func updateResolverType(_ input: UpdateResolverTypeRequest, logger: Logger = .current) async throws -> UpdateResolverTypeResponse {
         try await self.client.execute(
             operation: "UpdateResolverType", 
             path: "/v1/cases/{caseId}/update-resolver-type", 
@@ -1033,7 +1033,7 @@ public struct SecurityIR: AWSService {
     public func updateResolverType(
         caseId: String,
         resolverType: ResolverType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResolverTypeResponse {
         let input = UpdateResolverTypeRequest(
             caseId: caseId, 
@@ -1064,7 +1064,7 @@ extension SecurityIR {
     @inlinable
     public func listCaseEditsPaginator(
         _ input: ListCaseEditsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCaseEditsRequest, ListCaseEditsResponse> {
         return .init(
             input: input,
@@ -1084,7 +1084,7 @@ extension SecurityIR {
     public func listCaseEditsPaginator(
         caseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCaseEditsRequest, ListCaseEditsResponse> {
         let input = ListCaseEditsRequest(
             caseId: caseId, 
@@ -1101,7 +1101,7 @@ extension SecurityIR {
     @inlinable
     public func listCasesPaginator(
         _ input: ListCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCasesRequest, ListCasesResponse> {
         return .init(
             input: input,
@@ -1119,7 +1119,7 @@ extension SecurityIR {
     @inlinable
     public func listCasesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCasesRequest, ListCasesResponse> {
         let input = ListCasesRequest(
             maxResults: maxResults
@@ -1135,7 +1135,7 @@ extension SecurityIR {
     @inlinable
     public func listCommentsPaginator(
         _ input: ListCommentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommentsRequest, ListCommentsResponse> {
         return .init(
             input: input,
@@ -1155,7 +1155,7 @@ extension SecurityIR {
     public func listCommentsPaginator(
         caseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommentsRequest, ListCommentsResponse> {
         let input = ListCommentsRequest(
             caseId: caseId, 
@@ -1172,7 +1172,7 @@ extension SecurityIR {
     @inlinable
     public func listInvestigationsPaginator(
         _ input: ListInvestigationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvestigationsRequest, ListInvestigationsResponse> {
         return .init(
             input: input,
@@ -1192,7 +1192,7 @@ extension SecurityIR {
     public func listInvestigationsPaginator(
         caseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvestigationsRequest, ListInvestigationsResponse> {
         let input = ListInvestigationsRequest(
             caseId: caseId, 
@@ -1209,7 +1209,7 @@ extension SecurityIR {
     @inlinable
     public func listMembershipsPaginator(
         _ input: ListMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembershipsRequest, ListMembershipsResponse> {
         return .init(
             input: input,
@@ -1227,7 +1227,7 @@ extension SecurityIR {
     @inlinable
     public func listMembershipsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembershipsRequest, ListMembershipsResponse> {
         let input = ListMembershipsRequest(
             maxResults: maxResults

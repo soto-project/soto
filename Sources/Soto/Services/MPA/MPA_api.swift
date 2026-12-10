@@ -118,7 +118,7 @@ public struct MPA: AWSService {
     /// Cancels an approval session. For more information, see Session in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func cancelSession(_ input: CancelSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSessionResponse {
+    public func cancelSession(_ input: CancelSessionRequest, logger: Logger = .current) async throws -> CancelSessionResponse {
         try await self.client.execute(
             operation: "CancelSession", 
             path: "/sessions/{SessionArn}", 
@@ -136,7 +136,7 @@ public struct MPA: AWSService {
     @inlinable
     public func cancelSession(
         sessionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSessionResponse {
         let input = CancelSessionRequest(
             sessionArn: sessionArn
@@ -147,7 +147,7 @@ public struct MPA: AWSService {
     /// Creates a new approval team. For more information, see Approval team in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func createApprovalTeam(_ input: CreateApprovalTeamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApprovalTeamResponse {
+    public func createApprovalTeam(_ input: CreateApprovalTeamRequest, logger: Logger = .current) async throws -> CreateApprovalTeamResponse {
         try await self.client.execute(
             operation: "CreateApprovalTeam", 
             path: "/approval-teams", 
@@ -177,7 +177,7 @@ public struct MPA: AWSService {
         name: String,
         policies: [PolicyReference],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApprovalTeamResponse {
         let input = CreateApprovalTeamRequest(
             approvalStrategy: approvalStrategy, 
@@ -194,7 +194,7 @@ public struct MPA: AWSService {
     /// Creates a new identity source. For more information, see Identity Source in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func createIdentitySource(_ input: CreateIdentitySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdentitySourceResponse {
+    public func createIdentitySource(_ input: CreateIdentitySourceRequest, logger: Logger = .current) async throws -> CreateIdentitySourceResponse {
         try await self.client.execute(
             operation: "CreateIdentitySource", 
             path: "/identity-sources", 
@@ -216,7 +216,7 @@ public struct MPA: AWSService {
         clientToken: String? = CreateIdentitySourceRequest.idempotencyToken(),
         identitySourceParameters: IdentitySourceParameters,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdentitySourceResponse {
         let input = CreateIdentitySourceRequest(
             clientToken: clientToken, 
@@ -229,7 +229,7 @@ public struct MPA: AWSService {
     /// Deletes an identity source. For more information, see Identity Source in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func deleteIdentitySource(_ input: DeleteIdentitySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIdentitySource(_ input: DeleteIdentitySourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIdentitySource", 
             path: "/identity-sources/{IdentitySourceArn}", 
@@ -247,7 +247,7 @@ public struct MPA: AWSService {
     @inlinable
     public func deleteIdentitySource(
         identitySourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIdentitySourceRequest(
             identitySourceArn: identitySourceArn
@@ -258,7 +258,7 @@ public struct MPA: AWSService {
     /// Deletes an inactive approval team. For more information, see Team health in the Multi-party approval User Guide. You can also use this operation to delete a team draft. For more information, see Interacting with drafts in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func deleteInactiveApprovalTeamVersion(_ input: DeleteInactiveApprovalTeamVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInactiveApprovalTeamVersionResponse {
+    public func deleteInactiveApprovalTeamVersion(_ input: DeleteInactiveApprovalTeamVersionRequest, logger: Logger = .current) async throws -> DeleteInactiveApprovalTeamVersionResponse {
         try await self.client.execute(
             operation: "DeleteInactiveApprovalTeamVersion", 
             path: "/approval-teams/{Arn}/{VersionId}", 
@@ -278,7 +278,7 @@ public struct MPA: AWSService {
     public func deleteInactiveApprovalTeamVersion(
         arn: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInactiveApprovalTeamVersionResponse {
         let input = DeleteInactiveApprovalTeamVersionRequest(
             arn: arn, 
@@ -290,7 +290,7 @@ public struct MPA: AWSService {
     /// Returns details for an approval team.
     @Sendable
     @inlinable
-    public func getApprovalTeam(_ input: GetApprovalTeamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApprovalTeamResponse {
+    public func getApprovalTeam(_ input: GetApprovalTeamRequest, logger: Logger = .current) async throws -> GetApprovalTeamResponse {
         try await self.client.execute(
             operation: "GetApprovalTeam", 
             path: "/approval-teams/{Arn}", 
@@ -308,7 +308,7 @@ public struct MPA: AWSService {
     @inlinable
     public func getApprovalTeam(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApprovalTeamResponse {
         let input = GetApprovalTeamRequest(
             arn: arn
@@ -319,7 +319,7 @@ public struct MPA: AWSService {
     /// Returns details for an identity source. For more information, see Identity Source in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func getIdentitySource(_ input: GetIdentitySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentitySourceResponse {
+    public func getIdentitySource(_ input: GetIdentitySourceRequest, logger: Logger = .current) async throws -> GetIdentitySourceResponse {
         try await self.client.execute(
             operation: "GetIdentitySource", 
             path: "/identity-sources/{IdentitySourceArn}", 
@@ -337,7 +337,7 @@ public struct MPA: AWSService {
     @inlinable
     public func getIdentitySource(
         identitySourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentitySourceResponse {
         let input = GetIdentitySourceRequest(
             identitySourceArn: identitySourceArn
@@ -348,7 +348,7 @@ public struct MPA: AWSService {
     /// Returns details for the version of a policy. Policies define the permissions for team resources.
     @Sendable
     @inlinable
-    public func getPolicyVersion(_ input: GetPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyVersionResponse {
+    public func getPolicyVersion(_ input: GetPolicyVersionRequest, logger: Logger = .current) async throws -> GetPolicyVersionResponse {
         try await self.client.execute(
             operation: "GetPolicyVersion", 
             path: "/policy-versions/{PolicyVersionArn}", 
@@ -366,7 +366,7 @@ public struct MPA: AWSService {
     @inlinable
     public func getPolicyVersion(
         policyVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyVersionResponse {
         let input = GetPolicyVersionRequest(
             policyVersionArn: policyVersionArn
@@ -377,7 +377,7 @@ public struct MPA: AWSService {
     /// Returns details about a policy for a resource.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/GetResourcePolicy", 
@@ -399,7 +399,7 @@ public struct MPA: AWSService {
         policyName: String,
         policyType: PolicyType,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             policyName: policyName, 
@@ -412,7 +412,7 @@ public struct MPA: AWSService {
     /// Returns details for an approval session. For more information, see Session in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/sessions/{SessionArn}", 
@@ -430,7 +430,7 @@ public struct MPA: AWSService {
     @inlinable
     public func getSession(
         sessionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             sessionArn: sessionArn
@@ -441,7 +441,7 @@ public struct MPA: AWSService {
     /// Returns a list of approval teams.
     @Sendable
     @inlinable
-    public func listApprovalTeams(_ input: ListApprovalTeamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApprovalTeamsResponse {
+    public func listApprovalTeams(_ input: ListApprovalTeamsRequest, logger: Logger = .current) async throws -> ListApprovalTeamsResponse {
         try await self.client.execute(
             operation: "ListApprovalTeams", 
             path: "/approval-teams/?List", 
@@ -461,7 +461,7 @@ public struct MPA: AWSService {
     public func listApprovalTeams(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApprovalTeamsResponse {
         let input = ListApprovalTeamsRequest(
             maxResults: maxResults, 
@@ -473,7 +473,7 @@ public struct MPA: AWSService {
     /// Returns a list of identity sources. For more information, see Identity Source in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func listIdentitySources(_ input: ListIdentitySourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentitySourcesResponse {
+    public func listIdentitySources(_ input: ListIdentitySourcesRequest, logger: Logger = .current) async throws -> ListIdentitySourcesResponse {
         try await self.client.execute(
             operation: "ListIdentitySources", 
             path: "/identity-sources/?List", 
@@ -493,7 +493,7 @@ public struct MPA: AWSService {
     public func listIdentitySources(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentitySourcesResponse {
         let input = ListIdentitySourcesRequest(
             maxResults: maxResults, 
@@ -505,7 +505,7 @@ public struct MPA: AWSService {
     /// Returns a list of policies. Policies define the permissions for team resources.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesResponse {
+    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = .current) async throws -> ListPoliciesResponse {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/policies/?List", 
@@ -525,7 +525,7 @@ public struct MPA: AWSService {
     public func listPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesResponse {
         let input = ListPoliciesRequest(
             maxResults: maxResults, 
@@ -537,7 +537,7 @@ public struct MPA: AWSService {
     /// Returns a list of the versions for policies. Policies define the permissions for team resources.
     @Sendable
     @inlinable
-    public func listPolicyVersions(_ input: ListPolicyVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyVersionsResponse {
+    public func listPolicyVersions(_ input: ListPolicyVersionsRequest, logger: Logger = .current) async throws -> ListPolicyVersionsResponse {
         try await self.client.execute(
             operation: "ListPolicyVersions", 
             path: "/policies/{PolicyArn}/?List", 
@@ -559,7 +559,7 @@ public struct MPA: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyVersionsResponse {
         let input = ListPolicyVersionsRequest(
             maxResults: maxResults, 
@@ -572,7 +572,7 @@ public struct MPA: AWSService {
     /// Returns a list of policies for a resource.
     @Sendable
     @inlinable
-    public func listResourcePolicies(_ input: ListResourcePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcePoliciesResponse {
+    public func listResourcePolicies(_ input: ListResourcePoliciesRequest, logger: Logger = .current) async throws -> ListResourcePoliciesResponse {
         try await self.client.execute(
             operation: "ListResourcePolicies", 
             path: "/resource-policies/{ResourceArn}/?List", 
@@ -594,7 +594,7 @@ public struct MPA: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcePoliciesResponse {
         let input = ListResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -607,7 +607,7 @@ public struct MPA: AWSService {
     /// Returns a list of approval sessions. For more information, see Session in the Multi-party approval User Guide.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/approval-teams/{ApprovalTeamArn}/sessions/?List", 
@@ -631,7 +631,7 @@ public struct MPA: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             approvalTeamArn: approvalTeamArn, 
@@ -645,7 +645,7 @@ public struct MPA: AWSService {
     /// Returns a list of the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -663,7 +663,7 @@ public struct MPA: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -674,7 +674,7 @@ public struct MPA: AWSService {
     /// Starts the deletion process for an active approval team.   Deletions require team approval  Requests to delete an active team must be approved by the team.
     @Sendable
     @inlinable
-    public func startActiveApprovalTeamDeletion(_ input: StartActiveApprovalTeamDeletionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartActiveApprovalTeamDeletionResponse {
+    public func startActiveApprovalTeamDeletion(_ input: StartActiveApprovalTeamDeletionRequest, logger: Logger = .current) async throws -> StartActiveApprovalTeamDeletionResponse {
         try await self.client.execute(
             operation: "StartActiveApprovalTeamDeletion", 
             path: "/approval-teams/{Arn}?Delete", 
@@ -694,7 +694,7 @@ public struct MPA: AWSService {
     public func startActiveApprovalTeamDeletion(
         arn: String,
         pendingWindowDays: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartActiveApprovalTeamDeletionResponse {
         let input = StartActiveApprovalTeamDeletionRequest(
             arn: arn, 
@@ -706,7 +706,7 @@ public struct MPA: AWSService {
     /// Starts a baseline session for specified approvers on an ACTIVE approval team.
     @Sendable
     @inlinable
-    public func startApprovalTeamBaseline(_ input: StartApprovalTeamBaselineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApprovalTeamBaselineResponse {
+    public func startApprovalTeamBaseline(_ input: StartApprovalTeamBaselineRequest, logger: Logger = .current) async throws -> StartApprovalTeamBaselineResponse {
         try await self.client.execute(
             operation: "StartApprovalTeamBaseline", 
             path: "/approval-teams/{Arn}/baseline", 
@@ -726,7 +726,7 @@ public struct MPA: AWSService {
     public func startApprovalTeamBaseline(
         approverIds: [String]? = nil,
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApprovalTeamBaselineResponse {
         let input = StartApprovalTeamBaselineRequest(
             approverIds: approverIds, 
@@ -738,7 +738,7 @@ public struct MPA: AWSService {
     /// Creates or updates a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -758,7 +758,7 @@ public struct MPA: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -770,7 +770,7 @@ public struct MPA: AWSService {
     /// Removes a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -790,7 +790,7 @@ public struct MPA: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -802,7 +802,7 @@ public struct MPA: AWSService {
     /// Updates an approval team. You can request to update the team description, approval threshold, and approvers in the team.   Updates require team approval  Updates to an active team must be approved by the team.
     @Sendable
     @inlinable
-    public func updateApprovalTeam(_ input: UpdateApprovalTeamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApprovalTeamResponse {
+    public func updateApprovalTeam(_ input: UpdateApprovalTeamRequest, logger: Logger = .current) async throws -> UpdateApprovalTeamResponse {
         try await self.client.execute(
             operation: "UpdateApprovalTeam", 
             path: "/approval-teams/{Arn}", 
@@ -828,7 +828,7 @@ public struct MPA: AWSService {
         arn: String,
         description: String? = nil,
         updateActions: [UpdateAction]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApprovalTeamResponse {
         let input = UpdateApprovalTeamRequest(
             approvalStrategy: approvalStrategy, 
@@ -862,7 +862,7 @@ extension MPA {
     @inlinable
     public func listApprovalTeamsPaginator(
         _ input: ListApprovalTeamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApprovalTeamsRequest, ListApprovalTeamsResponse> {
         return .init(
             input: input,
@@ -880,7 +880,7 @@ extension MPA {
     @inlinable
     public func listApprovalTeamsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApprovalTeamsRequest, ListApprovalTeamsResponse> {
         let input = ListApprovalTeamsRequest(
             maxResults: maxResults
@@ -896,7 +896,7 @@ extension MPA {
     @inlinable
     public func listIdentitySourcesPaginator(
         _ input: ListIdentitySourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentitySourcesRequest, ListIdentitySourcesResponse> {
         return .init(
             input: input,
@@ -914,7 +914,7 @@ extension MPA {
     @inlinable
     public func listIdentitySourcesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentitySourcesRequest, ListIdentitySourcesResponse> {
         let input = ListIdentitySourcesRequest(
             maxResults: maxResults
@@ -930,7 +930,7 @@ extension MPA {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         return .init(
             input: input,
@@ -948,7 +948,7 @@ extension MPA {
     @inlinable
     public func listPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         let input = ListPoliciesRequest(
             maxResults: maxResults
@@ -964,7 +964,7 @@ extension MPA {
     @inlinable
     public func listPolicyVersionsPaginator(
         _ input: ListPolicyVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyVersionsRequest, ListPolicyVersionsResponse> {
         return .init(
             input: input,
@@ -984,7 +984,7 @@ extension MPA {
     public func listPolicyVersionsPaginator(
         maxResults: Int? = nil,
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyVersionsRequest, ListPolicyVersionsResponse> {
         let input = ListPolicyVersionsRequest(
             maxResults: maxResults, 
@@ -1001,7 +1001,7 @@ extension MPA {
     @inlinable
     public func listResourcePoliciesPaginator(
         _ input: ListResourcePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcePoliciesRequest, ListResourcePoliciesResponse> {
         return .init(
             input: input,
@@ -1021,7 +1021,7 @@ extension MPA {
     public func listResourcePoliciesPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcePoliciesRequest, ListResourcePoliciesResponse> {
         let input = ListResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -1038,7 +1038,7 @@ extension MPA {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -1060,7 +1060,7 @@ extension MPA {
         approvalTeamArn: String,
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             approvalTeamArn: approvalTeamArn, 

@@ -118,7 +118,7 @@ public struct DevOpsAgent: AWSService {
     /// Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success.
     @Sendable
     @inlinable
-    public func associateService(_ input: AssociateServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateServiceOutput {
+    public func associateService(_ input: AssociateServiceInput, logger: Logger = .current) async throws -> AssociateServiceOutput {
         try await self.client.execute(
             operation: "AssociateService", 
             path: "/v1/agentspaces/{agentSpaceId}/associations", 
@@ -143,7 +143,7 @@ public struct DevOpsAgent: AWSService {
         capabilities: [CapabilityType: CapabilityConfiguration]? = nil,
         configuration: ServiceConfiguration,
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateServiceOutput {
         let input = AssociateServiceInput(
             agentSpaceId: agentSpaceId, 
@@ -157,7 +157,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.
     @Sendable
     @inlinable
-    public func createAgentSpace(_ input: CreateAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentSpaceOutput {
+    public func createAgentSpace(_ input: CreateAgentSpaceInput, logger: Logger = .current) async throws -> CreateAgentSpaceOutput {
         try await self.client.execute(
             operation: "CreateAgentSpace", 
             path: "/v1/agentspaces", 
@@ -188,7 +188,7 @@ public struct DevOpsAgent: AWSService {
         name: String,
         preferences: [AgentSpacePreferenceKey: Bool]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentSpaceOutput {
         let input = CreateAgentSpaceInput(
             clientToken: clientToken, 
@@ -205,7 +205,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a new asset in the specified agent space
     @Sendable
     @inlinable
-    public func createAsset(_ input: CreateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetResponse {
+    public func createAsset(_ input: CreateAssetRequest, logger: Logger = .current) async throws -> CreateAssetResponse {
         try await self.client.execute(
             operation: "CreateAsset", 
             path: "/asset/agent-space/{agentSpaceId}/assets", 
@@ -232,7 +232,7 @@ public struct DevOpsAgent: AWSService {
         clientToken: String? = CreateAssetRequest.idempotencyToken(),
         content: AssetContent,
         metadata: AWSDocument? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetResponse {
         let input = CreateAssetRequest(
             agentSpaceId: agentSpaceId, 
@@ -247,7 +247,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a file in an asset
     @Sendable
     @inlinable
-    public func createAssetFile(_ input: CreateAssetFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetFileResponse {
+    public func createAssetFile(_ input: CreateAssetFileRequest, logger: Logger = .current) async throws -> CreateAssetFileResponse {
         try await self.client.execute(
             operation: "CreateAssetFile", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}", 
@@ -276,7 +276,7 @@ public struct DevOpsAgent: AWSService {
         content: AssetFileBody,
         metadata: AWSDocument? = nil,
         path: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetFileResponse {
         let input = CreateAssetFileRequest(
             agentSpaceId: agentSpaceId, 
@@ -292,7 +292,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a new backlog task in the specified agent space
     @Sendable
     @inlinable
-    public func createBacklogTask(_ input: CreateBacklogTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBacklogTaskResponse {
+    public func createBacklogTask(_ input: CreateBacklogTaskRequest, logger: Logger = .current) async throws -> CreateBacklogTaskResponse {
         try await self.client.execute(
             operation: "CreateBacklogTask", 
             path: "/backlog/agent-space/{agentSpaceId}/tasks", 
@@ -323,7 +323,7 @@ public struct DevOpsAgent: AWSService {
         reference: ReferenceInput? = nil,
         taskType: TaskType,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBacklogTaskResponse {
         let input = CreateBacklogTaskRequest(
             agentSpaceId: agentSpaceId, 
@@ -340,7 +340,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a new chat execution in the specified agent space
     @Sendable
     @inlinable
-    public func createChat(_ input: CreateChatRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChatResponse {
+    public func createChat(_ input: CreateChatRequest, logger: Logger = .current) async throws -> CreateChatResponse {
         try await self.client.execute(
             operation: "CreateChat", 
             path: "/agents/agent-space/{agentSpaceId}/chat/create", 
@@ -361,7 +361,7 @@ public struct DevOpsAgent: AWSService {
     public func createChat(
         agentSpaceId: String,
         userType: UserType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChatResponse {
         let input = CreateChatRequest(
             agentSpaceId: agentSpaceId, 
@@ -373,7 +373,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a Private Connection to a target resource.
     @Sendable
     @inlinable
-    public func createPrivateConnection(_ input: CreatePrivateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrivateConnectionOutput {
+    public func createPrivateConnection(_ input: CreatePrivateConnectionInput, logger: Logger = .current) async throws -> CreatePrivateConnectionOutput {
         try await self.client.execute(
             operation: "CreatePrivateConnection", 
             path: "/v1/private-connections", 
@@ -396,7 +396,7 @@ public struct DevOpsAgent: AWSService {
         mode: PrivateConnectionMode,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrivateConnectionOutput {
         let input = CreatePrivateConnectionInput(
             mode: mode, 
@@ -409,7 +409,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a new Trigger in the specified agent space
     @Sendable
     @inlinable
-    public func createTrigger(_ input: CreateTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTriggerResponse {
+    public func createTrigger(_ input: CreateTriggerRequest, logger: Logger = .current) async throws -> CreateTriggerResponse {
         try await self.client.execute(
             operation: "CreateTrigger", 
             path: "/trigger/agent-space/{agentSpaceId}/triggers", 
@@ -438,7 +438,7 @@ public struct DevOpsAgent: AWSService {
         condition: TriggerCondition,
         status: String? = nil,
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTriggerResponse {
         let input = CreateTriggerRequest(
             action: action, 
@@ -454,7 +454,7 @@ public struct DevOpsAgent: AWSService {
     /// Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.
     @Sendable
     @inlinable
-    public func deleteAgentSpace(_ input: DeleteAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentSpaceOutput {
+    public func deleteAgentSpace(_ input: DeleteAgentSpaceInput, logger: Logger = .current) async throws -> DeleteAgentSpaceOutput {
         try await self.client.execute(
             operation: "DeleteAgentSpace", 
             path: "/v1/agentspaces/{agentSpaceId}", 
@@ -473,7 +473,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func deleteAgentSpace(
         agentSpaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentSpaceOutput {
         let input = DeleteAgentSpaceInput(
             agentSpaceId: agentSpaceId
@@ -484,7 +484,7 @@ public struct DevOpsAgent: AWSService {
     /// Deletes an asset and all its files from the specified agent space
     @Sendable
     @inlinable
-    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetResponse {
+    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = .current) async throws -> DeleteAssetResponse {
         try await self.client.execute(
             operation: "DeleteAsset", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}", 
@@ -505,7 +505,7 @@ public struct DevOpsAgent: AWSService {
     public func deleteAsset(
         agentSpaceId: String,
         assetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetResponse {
         let input = DeleteAssetRequest(
             agentSpaceId: agentSpaceId, 
@@ -517,7 +517,7 @@ public struct DevOpsAgent: AWSService {
     /// Deletes a file from an asset
     @Sendable
     @inlinable
-    public func deleteAssetFile(_ input: DeleteAssetFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetFileResponse {
+    public func deleteAssetFile(_ input: DeleteAssetFileRequest, logger: Logger = .current) async throws -> DeleteAssetFileResponse {
         try await self.client.execute(
             operation: "DeleteAssetFile", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}", 
@@ -540,7 +540,7 @@ public struct DevOpsAgent: AWSService {
         agentSpaceId: String,
         assetId: String,
         path: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetFileResponse {
         let input = DeleteAssetFileRequest(
             agentSpaceId: agentSpaceId, 
@@ -553,7 +553,7 @@ public struct DevOpsAgent: AWSService {
     /// Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.
     @Sendable
     @inlinable
-    public func deletePrivateConnection(_ input: DeletePrivateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePrivateConnectionOutput {
+    public func deletePrivateConnection(_ input: DeletePrivateConnectionInput, logger: Logger = .current) async throws -> DeletePrivateConnectionOutput {
         try await self.client.execute(
             operation: "DeletePrivateConnection", 
             path: "/v1/private-connections/{name}", 
@@ -572,7 +572,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func deletePrivateConnection(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePrivateConnectionOutput {
         let input = DeletePrivateConnectionInput(
             name: name
@@ -583,7 +583,7 @@ public struct DevOpsAgent: AWSService {
     /// Deletes a Trigger from the specified agent space
     @Sendable
     @inlinable
-    public func deleteTrigger(_ input: DeleteTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTriggerResponse {
+    public func deleteTrigger(_ input: DeleteTriggerRequest, logger: Logger = .current) async throws -> DeleteTriggerResponse {
         try await self.client.execute(
             operation: "DeleteTrigger", 
             path: "/trigger/agent-space/{agentSpaceId}/triggers/{triggerId}", 
@@ -604,7 +604,7 @@ public struct DevOpsAgent: AWSService {
     public func deleteTrigger(
         agentSpaceId: String,
         triggerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTriggerResponse {
         let input = DeleteTriggerRequest(
             agentSpaceId: agentSpaceId, 
@@ -616,7 +616,7 @@ public struct DevOpsAgent: AWSService {
     /// Deregister a service
     @Sendable
     @inlinable
-    public func deregisterService(_ input: DeregisterServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterServiceOutput {
+    public func deregisterService(_ input: DeregisterServiceInput, logger: Logger = .current) async throws -> DeregisterServiceOutput {
         try await self.client.execute(
             operation: "DeregisterService", 
             path: "/v1/services/{serviceId}", 
@@ -635,7 +635,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func deregisterService(
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterServiceOutput {
         let input = DeregisterServiceInput(
             serviceId: serviceId
@@ -646,7 +646,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves details of an existing Private Connection.
     @Sendable
     @inlinable
-    public func describePrivateConnection(_ input: DescribePrivateConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePrivateConnectionOutput {
+    public func describePrivateConnection(_ input: DescribePrivateConnectionInput, logger: Logger = .current) async throws -> DescribePrivateConnectionOutput {
         try await self.client.execute(
             operation: "DescribePrivateConnection", 
             path: "/v1/private-connections/{name}", 
@@ -665,7 +665,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func describePrivateConnection(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePrivateConnectionOutput {
         let input = DescribePrivateConnectionInput(
             name: name
@@ -676,7 +676,7 @@ public struct DevOpsAgent: AWSService {
     /// Disable the Operator App for the specified AgentSpace
     @Sendable
     @inlinable
-    public func disableOperatorApp(_ input: DisableOperatorAppInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableOperatorApp(_ input: DisableOperatorAppInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableOperatorApp", 
             path: "/v1/agentspaces/{agentSpaceId}/operator", 
@@ -697,7 +697,7 @@ public struct DevOpsAgent: AWSService {
     public func disableOperatorApp(
         agentSpaceId: String,
         authFlow: AuthFlow? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableOperatorAppInput(
             agentSpaceId: agentSpaceId, 
@@ -709,7 +709,7 @@ public struct DevOpsAgent: AWSService {
     /// Deletes a specific service association from an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.
     @Sendable
     @inlinable
-    public func disassociateService(_ input: DisassociateServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateServiceOutput {
+    public func disassociateService(_ input: DisassociateServiceInput, logger: Logger = .current) async throws -> DisassociateServiceOutput {
         try await self.client.execute(
             operation: "DisassociateService", 
             path: "/v1/agentspaces/{agentSpaceId}/associations/{associationId}", 
@@ -730,7 +730,7 @@ public struct DevOpsAgent: AWSService {
     public func disassociateService(
         agentSpaceId: String,
         associationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateServiceOutput {
         let input = DisassociateServiceInput(
             agentSpaceId: agentSpaceId, 
@@ -742,7 +742,7 @@ public struct DevOpsAgent: AWSService {
     /// Enable the Operator App to access the given AgentSpace
     @Sendable
     @inlinable
-    public func enableOperatorApp(_ input: EnableOperatorAppInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableOperatorAppOutput {
+    public func enableOperatorApp(_ input: EnableOperatorAppInput, logger: Logger = .current) async throws -> EnableOperatorAppOutput {
         try await self.client.execute(
             operation: "EnableOperatorApp", 
             path: "/v1/agentspaces/{agentSpaceId}/operator", 
@@ -775,7 +775,7 @@ public struct DevOpsAgent: AWSService {
         issuerUrl: String? = nil,
         operatorAppRoleArn: String,
         provider: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableOperatorAppOutput {
         let input = EnableOperatorAppInput(
             agentSpaceId: agentSpaceId, 
@@ -793,7 +793,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves monthly account usage metrics and limits for the AWS account.
     @Sendable
     @inlinable
-    public func getAccountUsage(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountUsageOutput {
+    public func getAccountUsage(logger: Logger = .current) async throws -> GetAccountUsageOutput {
         try await self.client.execute(
             operation: "GetAccountUsage", 
             path: "/usage/account", 
@@ -807,7 +807,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves detailed information about a specific AgentSpace.
     @Sendable
     @inlinable
-    public func getAgentSpace(_ input: GetAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentSpaceOutput {
+    public func getAgentSpace(_ input: GetAgentSpaceInput, logger: Logger = .current) async throws -> GetAgentSpaceOutput {
         try await self.client.execute(
             operation: "GetAgentSpace", 
             path: "/v1/agentspaces/{agentSpaceId}", 
@@ -826,7 +826,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func getAgentSpace(
         agentSpaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentSpaceOutput {
         let input = GetAgentSpaceInput(
             agentSpaceId: agentSpaceId
@@ -837,7 +837,7 @@ public struct DevOpsAgent: AWSService {
     /// Gets an asset from the specified agent space
     @Sendable
     @inlinable
-    public func getAsset(_ input: GetAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetResponse {
+    public func getAsset(_ input: GetAssetRequest, logger: Logger = .current) async throws -> GetAssetResponse {
         try await self.client.execute(
             operation: "GetAsset", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}", 
@@ -860,7 +860,7 @@ public struct DevOpsAgent: AWSService {
         agentSpaceId: String,
         assetId: String,
         assetVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetResponse {
         let input = GetAssetRequest(
             agentSpaceId: agentSpaceId, 
@@ -873,7 +873,7 @@ public struct DevOpsAgent: AWSService {
     /// Gets an asset's content as a zip bundle
     @Sendable
     @inlinable
-    public func getAssetContent(_ input: GetAssetContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetContentResponse {
+    public func getAssetContent(_ input: GetAssetContentRequest, logger: Logger = .current) async throws -> GetAssetContentResponse {
         try await self.client.execute(
             operation: "GetAssetContent", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/content", 
@@ -896,7 +896,7 @@ public struct DevOpsAgent: AWSService {
         agentSpaceId: String,
         assetId: String,
         assetVersion: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetContentResponse {
         let input = GetAssetContentRequest(
             agentSpaceId: agentSpaceId, 
@@ -909,7 +909,7 @@ public struct DevOpsAgent: AWSService {
     /// Gets a file from an asset
     @Sendable
     @inlinable
-    public func getAssetFile(_ input: GetAssetFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetFileResponse {
+    public func getAssetFile(_ input: GetAssetFileRequest, logger: Logger = .current) async throws -> GetAssetFileResponse {
         try await self.client.execute(
             operation: "GetAssetFile", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}", 
@@ -934,7 +934,7 @@ public struct DevOpsAgent: AWSService {
         assetId: String,
         assetVersion: Int? = nil,
         path: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetFileResponse {
         let input = GetAssetFileRequest(
             agentSpaceId: agentSpaceId, 
@@ -948,7 +948,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves given associations configured for a specific AgentSpace.
     @Sendable
     @inlinable
-    public func getAssociation(_ input: GetAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssociationOutput {
+    public func getAssociation(_ input: GetAssociationInput, logger: Logger = .current) async throws -> GetAssociationOutput {
         try await self.client.execute(
             operation: "GetAssociation", 
             path: "/v1/agentspaces/{agentSpaceId}/associations/{associationId}", 
@@ -969,7 +969,7 @@ public struct DevOpsAgent: AWSService {
     public func getAssociation(
         agentSpaceId: String,
         associationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssociationOutput {
         let input = GetAssociationInput(
             agentSpaceId: agentSpaceId, 
@@ -981,7 +981,7 @@ public struct DevOpsAgent: AWSService {
     /// Gets a backlog task for the specified agent space and task id
     @Sendable
     @inlinable
-    public func getBacklogTask(_ input: GetBacklogTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBacklogTaskResponse {
+    public func getBacklogTask(_ input: GetBacklogTaskRequest, logger: Logger = .current) async throws -> GetBacklogTaskResponse {
         try await self.client.execute(
             operation: "GetBacklogTask", 
             path: "/backlog/agent-space/{agentSpaceId}/tasks/{taskId}", 
@@ -1002,7 +1002,7 @@ public struct DevOpsAgent: AWSService {
     public func getBacklogTask(
         agentSpaceId: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBacklogTaskResponse {
         let input = GetBacklogTaskRequest(
             agentSpaceId: agentSpaceId, 
@@ -1014,7 +1014,7 @@ public struct DevOpsAgent: AWSService {
     /// Get the full auth configuration of operator including any enabled auth flow
     @Sendable
     @inlinable
-    public func getOperatorApp(_ input: GetOperatorAppInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperatorAppOutput {
+    public func getOperatorApp(_ input: GetOperatorAppInput, logger: Logger = .current) async throws -> GetOperatorAppOutput {
         try await self.client.execute(
             operation: "GetOperatorApp", 
             path: "/v2/agentspaces/{agentSpaceId}/operator", 
@@ -1033,7 +1033,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func getOperatorApp(
         agentSpaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperatorAppOutput {
         let input = GetOperatorAppInput(
             agentSpaceId: agentSpaceId
@@ -1044,7 +1044,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves a specific recommendation by its ID
     @Sendable
     @inlinable
-    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationResponse {
+    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = .current) async throws -> GetRecommendationResponse {
         try await self.client.execute(
             operation: "GetRecommendation", 
             path: "/backlog/agent-space/{agentSpaceId}/recommendations/{recommendationId}", 
@@ -1067,7 +1067,7 @@ public struct DevOpsAgent: AWSService {
         agentSpaceId: String,
         recommendationId: String,
         recommendationVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationResponse {
         let input = GetRecommendationRequest(
             agentSpaceId: agentSpaceId, 
@@ -1080,7 +1080,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves given service by it's unique identifier
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceOutput {
+    public func getService(_ input: GetServiceInput, logger: Logger = .current) async throws -> GetServiceOutput {
         try await self.client.execute(
             operation: "GetService", 
             path: "/v1/services/{serviceId}", 
@@ -1099,7 +1099,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func getService(
         serviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceOutput {
         let input = GetServiceInput(
             serviceId: serviceId
@@ -1110,7 +1110,7 @@ public struct DevOpsAgent: AWSService {
     /// Gets a Trigger from the specified agent space
     @Sendable
     @inlinable
-    public func getTrigger(_ input: GetTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTriggerResponse {
+    public func getTrigger(_ input: GetTriggerRequest, logger: Logger = .current) async throws -> GetTriggerResponse {
         try await self.client.execute(
             operation: "GetTrigger", 
             path: "/trigger/agent-space/{agentSpaceId}/triggers/{triggerId}", 
@@ -1131,7 +1131,7 @@ public struct DevOpsAgent: AWSService {
     public func getTrigger(
         agentSpaceId: String,
         triggerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTriggerResponse {
         let input = GetTriggerRequest(
             agentSpaceId: agentSpaceId, 
@@ -1143,7 +1143,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists all AgentSpaces with optional pagination.
     @Sendable
     @inlinable
-    public func listAgentSpaces(_ input: ListAgentSpacesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentSpacesOutput {
+    public func listAgentSpaces(_ input: ListAgentSpacesInput, logger: Logger = .current) async throws -> ListAgentSpacesOutput {
         try await self.client.execute(
             operation: "ListAgentSpaces", 
             path: "/v1/agentspaces/list", 
@@ -1164,7 +1164,7 @@ public struct DevOpsAgent: AWSService {
     public func listAgentSpaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentSpacesOutput {
         let input = ListAgentSpacesInput(
             maxResults: maxResults, 
@@ -1176,7 +1176,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists files in an asset
     @Sendable
     @inlinable
-    public func listAssetFiles(_ input: ListAssetFilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetFilesResponse {
+    public func listAssetFiles(_ input: ListAssetFilesRequest, logger: Logger = .current) async throws -> ListAssetFilesResponse {
         try await self.client.execute(
             operation: "ListAssetFiles", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/files", 
@@ -1203,7 +1203,7 @@ public struct DevOpsAgent: AWSService {
         assetVersion: Int? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetFilesResponse {
         let input = ListAssetFilesRequest(
             agentSpaceId: agentSpaceId, 
@@ -1218,7 +1218,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists the supported asset types
     @Sendable
     @inlinable
-    public func listAssetTypes(_ input: ListAssetTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetTypesResponse {
+    public func listAssetTypes(_ input: ListAssetTypesRequest, logger: Logger = .current) async throws -> ListAssetTypesResponse {
         try await self.client.execute(
             operation: "ListAssetTypes", 
             path: "/asset/types", 
@@ -1239,7 +1239,7 @@ public struct DevOpsAgent: AWSService {
     public func listAssetTypes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetTypesResponse {
         let input = ListAssetTypesRequest(
             maxResults: maxResults, 
@@ -1251,7 +1251,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists versions of an asset in the specified agent space
     @Sendable
     @inlinable
-    public func listAssetVersions(_ input: ListAssetVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetVersionsResponse {
+    public func listAssetVersions(_ input: ListAssetVersionsRequest, logger: Logger = .current) async throws -> ListAssetVersionsResponse {
         try await self.client.execute(
             operation: "ListAssetVersions", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/versions", 
@@ -1276,7 +1276,7 @@ public struct DevOpsAgent: AWSService {
         assetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetVersionsResponse {
         let input = ListAssetVersionsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1290,7 +1290,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists assets in the specified agent space
     @Sendable
     @inlinable
-    public func listAssets(_ input: ListAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetsResponse {
+    public func listAssets(_ input: ListAssetsRequest, logger: Logger = .current) async throws -> ListAssetsResponse {
         try await self.client.execute(
             operation: "ListAssets", 
             path: "/asset/agent-space/{agentSpaceId}/assets", 
@@ -1319,7 +1319,7 @@ public struct DevOpsAgent: AWSService {
         nextToken: String? = nil,
         updatedAfter: Date? = nil,
         updatedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetsResponse {
         let input = ListAssetsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1335,7 +1335,7 @@ public struct DevOpsAgent: AWSService {
     /// List all associations for given AgentSpace
     @Sendable
     @inlinable
-    public func listAssociations(_ input: ListAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociationsOutput {
+    public func listAssociations(_ input: ListAssociationsInput, logger: Logger = .current) async throws -> ListAssociationsOutput {
         try await self.client.execute(
             operation: "ListAssociations", 
             path: "/v1/agentspaces/{agentSpaceId}/associations/list", 
@@ -1360,7 +1360,7 @@ public struct DevOpsAgent: AWSService {
         filterServiceTypes: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociationsOutput {
         let input = ListAssociationsInput(
             agentSpaceId: agentSpaceId, 
@@ -1374,7 +1374,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists backlog tasks in the specified agent space with optional filtering and sorting
     @Sendable
     @inlinable
-    public func listBacklogTasks(_ input: ListBacklogTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBacklogTasksResponse {
+    public func listBacklogTasks(_ input: ListBacklogTasksRequest, logger: Logger = .current) async throws -> ListBacklogTasksResponse {
         try await self.client.execute(
             operation: "ListBacklogTasks", 
             path: "/backlog/agent-space/{agentSpaceId}/tasks/list", 
@@ -1403,7 +1403,7 @@ public struct DevOpsAgent: AWSService {
         nextToken: String? = nil,
         order: TaskSortOrder? = nil,
         sortField: TaskSortField? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBacklogTasksResponse {
         let input = ListBacklogTasksRequest(
             agentSpaceId: agentSpaceId, 
@@ -1419,7 +1419,7 @@ public struct DevOpsAgent: AWSService {
     /// Retrieves a paginated list of the user's recent chat executions
     @Sendable
     @inlinable
-    public func listChats(_ input: ListChatsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChatsResponse {
+    public func listChats(_ input: ListChatsRequest, logger: Logger = .current) async throws -> ListChatsResponse {
         try await self.client.execute(
             operation: "ListChats", 
             path: "/agents/agent-space/{agentSpaceId}/chat/list", 
@@ -1442,7 +1442,7 @@ public struct DevOpsAgent: AWSService {
         agentSpaceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChatsResponse {
         let input = ListChatsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1455,7 +1455,7 @@ public struct DevOpsAgent: AWSService {
     /// List executions
     @Sendable
     @inlinable
-    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExecutionsResponse {
+    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = .current) async throws -> ListExecutionsResponse {
         try await self.client.execute(
             operation: "ListExecutions", 
             path: "/journal/agent-space/{agentSpaceId}/executions", 
@@ -1480,7 +1480,7 @@ public struct DevOpsAgent: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExecutionsResponse {
         let input = ListExecutionsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1494,7 +1494,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists goals in the specified agent space with optional filtering
     @Sendable
     @inlinable
-    public func listGoals(_ input: ListGoalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGoalsResponse {
+    public func listGoals(_ input: ListGoalsRequest, logger: Logger = .current) async throws -> ListGoalsResponse {
         try await self.client.execute(
             operation: "ListGoals", 
             path: "/backlog/agent-space/{agentSpaceId}/goals/list", 
@@ -1521,7 +1521,7 @@ public struct DevOpsAgent: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         status: GoalStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGoalsResponse {
         let input = ListGoalsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1536,7 +1536,7 @@ public struct DevOpsAgent: AWSService {
     /// List journal records for a specific execution
     @Sendable
     @inlinable
-    public func listJournalRecords(_ input: ListJournalRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJournalRecordsResponse {
+    public func listJournalRecords(_ input: ListJournalRecordsRequest, logger: Logger = .current) async throws -> ListJournalRecordsResponse {
         try await self.client.execute(
             operation: "ListJournalRecords", 
             path: "/journal/agent-space/{agentSpaceId}/journalRecords", 
@@ -1565,7 +1565,7 @@ public struct DevOpsAgent: AWSService {
         nextToken: String? = nil,
         order: OrderType? = nil,
         recordType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJournalRecordsResponse {
         let input = ListJournalRecordsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1581,7 +1581,7 @@ public struct DevOpsAgent: AWSService {
     /// List pending messages for a specific execution.
     @Sendable
     @inlinable
-    public func listPendingMessages(_ input: ListPendingMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPendingMessagesResponse {
+    public func listPendingMessages(_ input: ListPendingMessagesRequest, logger: Logger = .current) async throws -> ListPendingMessagesResponse {
         try await self.client.execute(
             operation: "ListPendingMessages", 
             path: "/agents/agent-space/{agentSpaceId}/pendingMessages", 
@@ -1602,7 +1602,7 @@ public struct DevOpsAgent: AWSService {
     public func listPendingMessages(
         agentSpaceId: String,
         executionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPendingMessagesResponse {
         let input = ListPendingMessagesRequest(
             agentSpaceId: agentSpaceId, 
@@ -1614,7 +1614,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists all Private Connections in the caller's account.
     @Sendable
     @inlinable
-    public func listPrivateConnections(logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrivateConnectionsOutput {
+    public func listPrivateConnections(logger: Logger = .current) async throws -> ListPrivateConnectionsOutput {
         try await self.client.execute(
             operation: "ListPrivateConnections", 
             path: "/v1/private-connections", 
@@ -1628,7 +1628,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists recommendations for the specified agent space
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResponse {
+    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = .current) async throws -> ListRecommendationsResponse {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/backlog/agent-space/{agentSpaceId}/recommendations/list", 
@@ -1659,7 +1659,7 @@ public struct DevOpsAgent: AWSService {
         priority: RecommendationPriority? = nil,
         status: RecommendationStatus? = nil,
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResponse {
         let input = ListRecommendationsRequest(
             agentSpaceId: agentSpaceId, 
@@ -1676,7 +1676,7 @@ public struct DevOpsAgent: AWSService {
     /// List a list of registered service on the account level.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesOutput {
+    public func listServices(_ input: ListServicesInput, logger: Logger = .current) async throws -> ListServicesOutput {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/v1/services/list", 
@@ -1699,7 +1699,7 @@ public struct DevOpsAgent: AWSService {
         filterServiceType: Service? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesOutput {
         let input = ListServicesInput(
             filterServiceType: filterServiceType, 
@@ -1712,7 +1712,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists tags for the specified AWS DevOps Agent resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1731,7 +1731,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1742,7 +1742,7 @@ public struct DevOpsAgent: AWSService {
     /// Lists Triggers in the specified agent space
     @Sendable
     @inlinable
-    public func listTriggers(_ input: ListTriggersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTriggersResponse {
+    public func listTriggers(_ input: ListTriggersRequest, logger: Logger = .current) async throws -> ListTriggersResponse {
         try await self.client.execute(
             operation: "ListTriggers", 
             path: "/trigger/agent-space/{agentSpaceId}/triggers", 
@@ -1767,7 +1767,7 @@ public struct DevOpsAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTriggersResponse {
         let input = ListTriggersRequest(
             agentSpaceId: agentSpaceId, 
@@ -1781,7 +1781,7 @@ public struct DevOpsAgent: AWSService {
     /// List all webhooks for given Association
     @Sendable
     @inlinable
-    public func listWebhooks(_ input: ListWebhooksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebhooksOutput {
+    public func listWebhooks(_ input: ListWebhooksInput, logger: Logger = .current) async throws -> ListWebhooksOutput {
         try await self.client.execute(
             operation: "ListWebhooks", 
             path: "/v1/agentspaces/{agentSpaceId}/associations/{associationId}/webhooks/list", 
@@ -1802,7 +1802,7 @@ public struct DevOpsAgent: AWSService {
     public func listWebhooks(
         agentSpaceId: String,
         associationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebhooksOutput {
         let input = ListWebhooksInput(
             agentSpaceId: agentSpaceId, 
@@ -1814,7 +1814,7 @@ public struct DevOpsAgent: AWSService {
     /// This operation registers the specified service
     @Sendable
     @inlinable
-    public func registerService(_ input: RegisterServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterServiceOutput {
+    public func registerService(_ input: RegisterServiceInput, logger: Logger = .current) async throws -> RegisterServiceOutput {
         try await self.client.execute(
             operation: "RegisterService", 
             path: "/v1/register/{service}", 
@@ -1847,7 +1847,7 @@ public struct DevOpsAgent: AWSService {
         serviceDetails: ServiceDetails,
         tags: [String: String]? = nil,
         targetUrlPrivateConnectionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterServiceOutput {
         let input = RegisterServiceInput(
             exchangeUrlPrivateConnectionName: exchangeUrlPrivateConnectionName, 
@@ -1865,7 +1865,7 @@ public struct DevOpsAgent: AWSService {
     /// Sends a chat message and streams the response for the specified agent space execution
     @Sendable
     @inlinable
-    public func sendMessage(_ input: SendMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMessageResponse {
+    public func sendMessage(_ input: SendMessageRequest, logger: Logger = .current) async throws -> SendMessageResponse {
         try await self.client.execute(
             operation: "SendMessage", 
             path: "/agents/agent-space/{agentSpaceId}/chat/sendMessage", 
@@ -1894,7 +1894,7 @@ public struct DevOpsAgent: AWSService {
         context: SendMessageContext? = nil,
         executionId: String,
         modelTier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMessageResponse {
         let input = SendMessageRequest(
             agentSpaceId: agentSpaceId, 
@@ -1910,7 +1910,7 @@ public struct DevOpsAgent: AWSService {
     /// Adds or overwrites tags for the specified AWS DevOps Agent resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1931,7 +1931,7 @@ public struct DevOpsAgent: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1943,7 +1943,7 @@ public struct DevOpsAgent: AWSService {
     /// Removes tags from the specified AWS DevOps Agent resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1964,7 +1964,7 @@ public struct DevOpsAgent: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1976,7 +1976,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates the information of an existing AgentSpace.
     @Sendable
     @inlinable
-    public func updateAgentSpace(_ input: UpdateAgentSpaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentSpaceOutput {
+    public func updateAgentSpace(_ input: UpdateAgentSpaceInput, logger: Logger = .current) async throws -> UpdateAgentSpaceOutput {
         try await self.client.execute(
             operation: "UpdateAgentSpace", 
             path: "/v1/agentspaces/{agentSpaceId}", 
@@ -2003,7 +2003,7 @@ public struct DevOpsAgent: AWSService {
         locale: String? = nil,
         name: String? = nil,
         preferences: [AgentSpacePreferenceKey: Bool]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentSpaceOutput {
         let input = UpdateAgentSpaceInput(
             agentSpaceId: agentSpaceId, 
@@ -2018,7 +2018,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates an approval request with the terminal decision (APPROVED or REJECTED). A single operation handles both verbs via the action enum.
     @Sendable
     @inlinable
-    public func updateApprovalAction(_ input: UpdateApprovalActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApprovalActionResponse {
+    public func updateApprovalAction(_ input: UpdateApprovalActionRequest, logger: Logger = .current) async throws -> UpdateApprovalActionResponse {
         try await self.client.execute(
             operation: "UpdateApprovalAction", 
             path: "/agents/agent-space/{agentSpaceId}/approvals/{approvalId}/update-action", 
@@ -2049,7 +2049,7 @@ public struct DevOpsAgent: AWSService {
         reason: String? = nil,
         singleUse: Bool? = nil,
         ttlSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApprovalActionResponse {
         let input = UpdateApprovalActionRequest(
             action: action, 
@@ -2066,7 +2066,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates an asset in the specified agent space
     @Sendable
     @inlinable
-    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetResponse {
+    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = .current) async throws -> UpdateAssetResponse {
         try await self.client.execute(
             operation: "UpdateAsset", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}", 
@@ -2093,7 +2093,7 @@ public struct DevOpsAgent: AWSService {
         clientToken: String? = UpdateAssetRequest.idempotencyToken(),
         content: AssetContent? = nil,
         metadata: AWSDocument? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetResponse {
         let input = UpdateAssetRequest(
             agentSpaceId: agentSpaceId, 
@@ -2108,7 +2108,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates a file in an asset
     @Sendable
     @inlinable
-    public func updateAssetFile(_ input: UpdateAssetFileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetFileResponse {
+    public func updateAssetFile(_ input: UpdateAssetFileRequest, logger: Logger = .current) async throws -> UpdateAssetFileResponse {
         try await self.client.execute(
             operation: "UpdateAssetFile", 
             path: "/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}", 
@@ -2137,7 +2137,7 @@ public struct DevOpsAgent: AWSService {
         content: AssetFileBody? = nil,
         metadata: AWSDocument? = nil,
         path: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetFileResponse {
         let input = UpdateAssetFileRequest(
             agentSpaceId: agentSpaceId, 
@@ -2153,7 +2153,7 @@ public struct DevOpsAgent: AWSService {
     /// Partially updates the configuration of an existing service association for an AgentSpace. Present fields are fully replaced; absent fields are left unchanged. Returns 200 OK on success.
     @Sendable
     @inlinable
-    public func updateAssociation(_ input: UpdateAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssociationOutput {
+    public func updateAssociation(_ input: UpdateAssociationInput, logger: Logger = .current) async throws -> UpdateAssociationOutput {
         try await self.client.execute(
             operation: "UpdateAssociation", 
             path: "/v1/agentspaces/{agentSpaceId}/associations/{associationId}", 
@@ -2178,7 +2178,7 @@ public struct DevOpsAgent: AWSService {
         associationId: String,
         capabilities: [CapabilityType: CapabilityConfiguration]? = nil,
         configuration: ServiceConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssociationOutput {
         let input = UpdateAssociationInput(
             agentSpaceId: agentSpaceId, 
@@ -2192,7 +2192,7 @@ public struct DevOpsAgent: AWSService {
     /// Update an existing backlog task.
     @Sendable
     @inlinable
-    public func updateBacklogTask(_ input: UpdateBacklogTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBacklogTaskResponse {
+    public func updateBacklogTask(_ input: UpdateBacklogTaskRequest, logger: Logger = .current) async throws -> UpdateBacklogTaskResponse {
         try await self.client.execute(
             operation: "UpdateBacklogTask", 
             path: "/backlog/agent-space/{agentSpaceId}/tasks/{taskId}", 
@@ -2217,7 +2217,7 @@ public struct DevOpsAgent: AWSService {
         clientToken: String? = UpdateBacklogTaskRequest.idempotencyToken(),
         taskId: String,
         taskStatus: TaskStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBacklogTaskResponse {
         let input = UpdateBacklogTaskRequest(
             agentSpaceId: agentSpaceId, 
@@ -2231,7 +2231,7 @@ public struct DevOpsAgent: AWSService {
     /// Update an existing goal
     @Sendable
     @inlinable
-    public func updateGoal(_ input: UpdateGoalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGoalResponse {
+    public func updateGoal(_ input: UpdateGoalRequest, logger: Logger = .current) async throws -> UpdateGoalResponse {
         try await self.client.execute(
             operation: "UpdateGoal", 
             path: "/backlog/agent-space/{agentSpaceId}/goals/{goalId}", 
@@ -2256,7 +2256,7 @@ public struct DevOpsAgent: AWSService {
         clientToken: String? = UpdateGoalRequest.idempotencyToken(),
         evaluationSchedule: GoalScheduleInput? = nil,
         goalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGoalResponse {
         let input = UpdateGoalRequest(
             agentSpaceId: agentSpaceId, 
@@ -2270,7 +2270,7 @@ public struct DevOpsAgent: AWSService {
     /// Update the external Identity Provider configuration for the Operator App
     @Sendable
     @inlinable
-    public func updateOperatorAppIdpConfig(_ input: UpdateOperatorAppIdpConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOperatorAppIdpConfigOutput {
+    public func updateOperatorAppIdpConfig(_ input: UpdateOperatorAppIdpConfigInput, logger: Logger = .current) async throws -> UpdateOperatorAppIdpConfigOutput {
         try await self.client.execute(
             operation: "UpdateOperatorAppIdpConfig", 
             path: "/v1/agentspaces/{agentSpaceId}/operator/idp", 
@@ -2291,7 +2291,7 @@ public struct DevOpsAgent: AWSService {
     public func updateOperatorAppIdpConfig(
         agentSpaceId: String,
         idpClientSecret: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOperatorAppIdpConfigOutput {
         let input = UpdateOperatorAppIdpConfigInput(
             agentSpaceId: agentSpaceId, 
@@ -2303,7 +2303,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates the certificate associated with a Private Connection.
     @Sendable
     @inlinable
-    public func updatePrivateConnectionCertificate(_ input: UpdatePrivateConnectionCertificateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePrivateConnectionCertificateOutput {
+    public func updatePrivateConnectionCertificate(_ input: UpdatePrivateConnectionCertificateInput, logger: Logger = .current) async throws -> UpdatePrivateConnectionCertificateOutput {
         try await self.client.execute(
             operation: "UpdatePrivateConnectionCertificate", 
             path: "/v1/private-connections/{name}/certificate", 
@@ -2324,7 +2324,7 @@ public struct DevOpsAgent: AWSService {
     public func updatePrivateConnectionCertificate(
         certificate: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePrivateConnectionCertificateOutput {
         let input = UpdatePrivateConnectionCertificateInput(
             certificate: certificate, 
@@ -2336,7 +2336,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates an existing recommendation with new content, status, or metadata
     @Sendable
     @inlinable
-    public func updateRecommendation(_ input: UpdateRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecommendationResponse {
+    public func updateRecommendation(_ input: UpdateRecommendationRequest, logger: Logger = .current) async throws -> UpdateRecommendationResponse {
         try await self.client.execute(
             operation: "UpdateRecommendation", 
             path: "/backlog/agent-space/{agentSpaceId}/recommendations/{recommendationId}", 
@@ -2363,7 +2363,7 @@ public struct DevOpsAgent: AWSService {
         clientToken: String? = UpdateRecommendationRequest.idempotencyToken(),
         recommendationId: String,
         status: RecommendationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecommendationResponse {
         let input = UpdateRecommendationRequest(
             additionalContext: additionalContext, 
@@ -2378,7 +2378,7 @@ public struct DevOpsAgent: AWSService {
     /// Updates the status of an existing Trigger
     @Sendable
     @inlinable
-    public func updateTrigger(_ input: UpdateTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTriggerResponse {
+    public func updateTrigger(_ input: UpdateTriggerRequest, logger: Logger = .current) async throws -> UpdateTriggerResponse {
         try await self.client.execute(
             operation: "UpdateTrigger", 
             path: "/trigger/agent-space/{agentSpaceId}/triggers/{triggerId}", 
@@ -2403,7 +2403,7 @@ public struct DevOpsAgent: AWSService {
         clientToken: String? = UpdateTriggerRequest.idempotencyToken(),
         status: String? = nil,
         triggerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTriggerResponse {
         let input = UpdateTriggerRequest(
             agentSpaceId: agentSpaceId, 
@@ -2417,7 +2417,7 @@ public struct DevOpsAgent: AWSService {
     /// Validates an aws association and set status and returns a 204 No Content response on success.
     @Sendable
     @inlinable
-    public func validateAwsAssociations(_ input: ValidateAwsAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateAwsAssociationsOutput {
+    public func validateAwsAssociations(_ input: ValidateAwsAssociationsInput, logger: Logger = .current) async throws -> ValidateAwsAssociationsOutput {
         try await self.client.execute(
             operation: "ValidateAwsAssociations", 
             path: "/v1/agentspaces/{agentSpaceId}/associations/validate", 
@@ -2436,7 +2436,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func validateAwsAssociations(
         agentSpaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateAwsAssociationsOutput {
         let input = ValidateAwsAssociationsInput(
             agentSpaceId: agentSpaceId
@@ -2466,7 +2466,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAgentSpacesPaginator(
         _ input: ListAgentSpacesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentSpacesInput, ListAgentSpacesOutput> {
         return .init(
             input: input,
@@ -2484,7 +2484,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAgentSpacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentSpacesInput, ListAgentSpacesOutput> {
         let input = ListAgentSpacesInput(
             maxResults: maxResults
@@ -2500,7 +2500,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAssetFilesPaginator(
         _ input: ListAssetFilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetFilesRequest, ListAssetFilesResponse> {
         return .init(
             input: input,
@@ -2524,7 +2524,7 @@ extension DevOpsAgent {
         assetId: String,
         assetVersion: Int? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetFilesRequest, ListAssetFilesResponse> {
         let input = ListAssetFilesRequest(
             agentSpaceId: agentSpaceId, 
@@ -2543,7 +2543,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAssetTypesPaginator(
         _ input: ListAssetTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetTypesRequest, ListAssetTypesResponse> {
         return .init(
             input: input,
@@ -2561,7 +2561,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAssetTypesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetTypesRequest, ListAssetTypesResponse> {
         let input = ListAssetTypesRequest(
             maxResults: maxResults
@@ -2577,7 +2577,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAssetVersionsPaginator(
         _ input: ListAssetVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetVersionsRequest, ListAssetVersionsResponse> {
         return .init(
             input: input,
@@ -2599,7 +2599,7 @@ extension DevOpsAgent {
         agentSpaceId: String,
         assetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetVersionsRequest, ListAssetVersionsResponse> {
         let input = ListAssetVersionsRequest(
             agentSpaceId: agentSpaceId, 
@@ -2617,7 +2617,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAssetsPaginator(
         _ input: ListAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetsRequest, ListAssetsResponse> {
         return .init(
             input: input,
@@ -2643,7 +2643,7 @@ extension DevOpsAgent {
         maxResults: Int? = nil,
         updatedAfter: Date? = nil,
         updatedBefore: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetsRequest, ListAssetsResponse> {
         let input = ListAssetsRequest(
             agentSpaceId: agentSpaceId, 
@@ -2663,7 +2663,7 @@ extension DevOpsAgent {
     @inlinable
     public func listAssociationsPaginator(
         _ input: ListAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociationsInput, ListAssociationsOutput> {
         return .init(
             input: input,
@@ -2685,7 +2685,7 @@ extension DevOpsAgent {
         agentSpaceId: String,
         filterServiceTypes: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociationsInput, ListAssociationsOutput> {
         let input = ListAssociationsInput(
             agentSpaceId: agentSpaceId, 
@@ -2703,7 +2703,7 @@ extension DevOpsAgent {
     @inlinable
     public func listBacklogTasksPaginator(
         _ input: ListBacklogTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBacklogTasksRequest, ListBacklogTasksResponse> {
         return .init(
             input: input,
@@ -2729,7 +2729,7 @@ extension DevOpsAgent {
         limit: Int? = nil,
         order: TaskSortOrder? = nil,
         sortField: TaskSortField? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBacklogTasksRequest, ListBacklogTasksResponse> {
         let input = ListBacklogTasksRequest(
             agentSpaceId: agentSpaceId, 
@@ -2749,7 +2749,7 @@ extension DevOpsAgent {
     @inlinable
     public func listExecutionsPaginator(
         _ input: ListExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         return .init(
             input: input,
@@ -2771,7 +2771,7 @@ extension DevOpsAgent {
         agentSpaceId: String,
         limit: Int? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         let input = ListExecutionsRequest(
             agentSpaceId: agentSpaceId, 
@@ -2789,7 +2789,7 @@ extension DevOpsAgent {
     @inlinable
     public func listGoalsPaginator(
         _ input: ListGoalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGoalsRequest, ListGoalsResponse> {
         return .init(
             input: input,
@@ -2813,7 +2813,7 @@ extension DevOpsAgent {
         goalType: GoalType? = nil,
         limit: Int? = nil,
         status: GoalStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGoalsRequest, ListGoalsResponse> {
         let input = ListGoalsRequest(
             agentSpaceId: agentSpaceId, 
@@ -2832,7 +2832,7 @@ extension DevOpsAgent {
     @inlinable
     public func listJournalRecordsPaginator(
         _ input: ListJournalRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJournalRecordsRequest, ListJournalRecordsResponse> {
         return .init(
             input: input,
@@ -2858,7 +2858,7 @@ extension DevOpsAgent {
         limit: Int? = nil,
         order: OrderType? = nil,
         recordType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJournalRecordsRequest, ListJournalRecordsResponse> {
         let input = ListJournalRecordsRequest(
             agentSpaceId: agentSpaceId, 
@@ -2878,7 +2878,7 @@ extension DevOpsAgent {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         return .init(
             input: input,
@@ -2898,7 +2898,7 @@ extension DevOpsAgent {
     public func listServicesPaginator(
         filterServiceType: Service? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         let input = ListServicesInput(
             filterServiceType: filterServiceType, 
@@ -2915,7 +2915,7 @@ extension DevOpsAgent {
     @inlinable
     public func listTriggersPaginator(
         _ input: ListTriggersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTriggersRequest, ListTriggersResponse> {
         return .init(
             input: input,
@@ -2937,7 +2937,7 @@ extension DevOpsAgent {
         agentSpaceId: String,
         maxResults: Int? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTriggersRequest, ListTriggersResponse> {
         let input = ListTriggersRequest(
             agentSpaceId: agentSpaceId, 

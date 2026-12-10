@@ -118,7 +118,7 @@ public struct LaunchWizard: AWSService {
     /// Creates a deployment for the given workload. Deployments created by this operation are not available in the Launch Wizard console to use the Clone deployment action on.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentOutput {
+    public func createDeployment(_ input: CreateDeploymentInput, logger: Logger = .current) async throws -> CreateDeploymentOutput {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/createDeployment", 
@@ -146,7 +146,7 @@ public struct LaunchWizard: AWSService {
         specifications: [String: String],
         tags: [String: String]? = nil,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentOutput {
         let input = CreateDeploymentInput(
             deploymentPatternName: deploymentPatternName, 
@@ -162,7 +162,7 @@ public struct LaunchWizard: AWSService {
     /// Deletes a deployment.
     @Sendable
     @inlinable
-    public func deleteDeployment(_ input: DeleteDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDeploymentOutput {
+    public func deleteDeployment(_ input: DeleteDeploymentInput, logger: Logger = .current) async throws -> DeleteDeploymentOutput {
         try await self.client.execute(
             operation: "DeleteDeployment", 
             path: "/deleteDeployment", 
@@ -180,7 +180,7 @@ public struct LaunchWizard: AWSService {
     @inlinable
     public func deleteDeployment(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDeploymentOutput {
         let input = DeleteDeploymentInput(
             deploymentId: deploymentId
@@ -191,7 +191,7 @@ public struct LaunchWizard: AWSService {
     /// Returns information about the deployment.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentOutput {
+    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = .current) async throws -> GetDeploymentOutput {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/getDeployment", 
@@ -209,7 +209,7 @@ public struct LaunchWizard: AWSService {
     @inlinable
     public func getDeployment(
         deploymentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentOutput {
         let input = GetDeploymentInput(
             deploymentId: deploymentId
@@ -220,7 +220,7 @@ public struct LaunchWizard: AWSService {
     /// Returns information about a deployment pattern version.
     @Sendable
     @inlinable
-    public func getDeploymentPatternVersion(_ input: GetDeploymentPatternVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentPatternVersionOutput {
+    public func getDeploymentPatternVersion(_ input: GetDeploymentPatternVersionInput, logger: Logger = .current) async throws -> GetDeploymentPatternVersionOutput {
         try await self.client.execute(
             operation: "GetDeploymentPatternVersion", 
             path: "/getDeploymentPatternVersion", 
@@ -242,7 +242,7 @@ public struct LaunchWizard: AWSService {
         deploymentPatternName: String,
         deploymentPatternVersionName: String,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentPatternVersionOutput {
         let input = GetDeploymentPatternVersionInput(
             deploymentPatternName: deploymentPatternName, 
@@ -255,7 +255,7 @@ public struct LaunchWizard: AWSService {
     /// Returns information about a workload.
     @Sendable
     @inlinable
-    public func getWorkload(_ input: GetWorkloadInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadOutput {
+    public func getWorkload(_ input: GetWorkloadInput, logger: Logger = .current) async throws -> GetWorkloadOutput {
         try await self.client.execute(
             operation: "GetWorkload", 
             path: "/getWorkload", 
@@ -273,7 +273,7 @@ public struct LaunchWizard: AWSService {
     @inlinable
     public func getWorkload(
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkloadOutput {
         let input = GetWorkloadInput(
             workloadName: workloadName
@@ -284,7 +284,7 @@ public struct LaunchWizard: AWSService {
     /// Returns details for a given workload and deployment pattern, including the available specifications. You can use the ListWorkloads operation to discover the available workload names and the ListWorkloadDeploymentPatterns operation to discover the available deployment pattern names of a given workload.
     @Sendable
     @inlinable
-    public func getWorkloadDeploymentPattern(_ input: GetWorkloadDeploymentPatternInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadDeploymentPatternOutput {
+    public func getWorkloadDeploymentPattern(_ input: GetWorkloadDeploymentPatternInput, logger: Logger = .current) async throws -> GetWorkloadDeploymentPatternOutput {
         try await self.client.execute(
             operation: "GetWorkloadDeploymentPattern", 
             path: "/getWorkloadDeploymentPattern", 
@@ -304,7 +304,7 @@ public struct LaunchWizard: AWSService {
     public func getWorkloadDeploymentPattern(
         deploymentPatternName: String,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkloadDeploymentPatternOutput {
         let input = GetWorkloadDeploymentPatternInput(
             deploymentPatternName: deploymentPatternName, 
@@ -316,7 +316,7 @@ public struct LaunchWizard: AWSService {
     /// Lists the events of a deployment.
     @Sendable
     @inlinable
-    public func listDeploymentEvents(_ input: ListDeploymentEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentEventsOutput {
+    public func listDeploymentEvents(_ input: ListDeploymentEventsInput, logger: Logger = .current) async throws -> ListDeploymentEventsOutput {
         try await self.client.execute(
             operation: "ListDeploymentEvents", 
             path: "/listDeploymentEvents", 
@@ -338,7 +338,7 @@ public struct LaunchWizard: AWSService {
         deploymentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentEventsOutput {
         let input = ListDeploymentEventsInput(
             deploymentId: deploymentId, 
@@ -351,7 +351,7 @@ public struct LaunchWizard: AWSService {
     /// Lists the deployment pattern versions.
     @Sendable
     @inlinable
-    public func listDeploymentPatternVersions(_ input: ListDeploymentPatternVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentPatternVersionsOutput {
+    public func listDeploymentPatternVersions(_ input: ListDeploymentPatternVersionsInput, logger: Logger = .current) async throws -> ListDeploymentPatternVersionsOutput {
         try await self.client.execute(
             operation: "ListDeploymentPatternVersions", 
             path: "/listDeploymentPatternVersions", 
@@ -377,7 +377,7 @@ public struct LaunchWizard: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentPatternVersionsOutput {
         let input = ListDeploymentPatternVersionsInput(
             deploymentPatternName: deploymentPatternName, 
@@ -392,7 +392,7 @@ public struct LaunchWizard: AWSService {
     /// Lists the deployments that have been created.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsOutput {
+    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = .current) async throws -> ListDeploymentsOutput {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/listDeployments", 
@@ -414,7 +414,7 @@ public struct LaunchWizard: AWSService {
         filters: [DeploymentFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentsOutput {
         let input = ListDeploymentsInput(
             filters: filters, 
@@ -427,7 +427,7 @@ public struct LaunchWizard: AWSService {
     /// Lists the tags associated with a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -445,7 +445,7 @@ public struct LaunchWizard: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -456,7 +456,7 @@ public struct LaunchWizard: AWSService {
     /// Lists the workload deployment patterns for a given workload name. You can use the ListWorkloads operation to discover the available workload names.
     @Sendable
     @inlinable
-    public func listWorkloadDeploymentPatterns(_ input: ListWorkloadDeploymentPatternsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadDeploymentPatternsOutput {
+    public func listWorkloadDeploymentPatterns(_ input: ListWorkloadDeploymentPatternsInput, logger: Logger = .current) async throws -> ListWorkloadDeploymentPatternsOutput {
         try await self.client.execute(
             operation: "ListWorkloadDeploymentPatterns", 
             path: "/listWorkloadDeploymentPatterns", 
@@ -478,7 +478,7 @@ public struct LaunchWizard: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadDeploymentPatternsOutput {
         let input = ListWorkloadDeploymentPatternsInput(
             maxResults: maxResults, 
@@ -491,7 +491,7 @@ public struct LaunchWizard: AWSService {
     /// Lists the available workload names. You can use the ListWorkloadDeploymentPatterns operation to discover the available deployment patterns for a given workload.
     @Sendable
     @inlinable
-    public func listWorkloads(_ input: ListWorkloadsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadsOutput {
+    public func listWorkloads(_ input: ListWorkloadsInput, logger: Logger = .current) async throws -> ListWorkloadsOutput {
         try await self.client.execute(
             operation: "ListWorkloads", 
             path: "/listWorkloads", 
@@ -511,7 +511,7 @@ public struct LaunchWizard: AWSService {
     public func listWorkloads(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadsOutput {
         let input = ListWorkloadsInput(
             maxResults: maxResults, 
@@ -523,7 +523,7 @@ public struct LaunchWizard: AWSService {
     /// Adds the specified tags to the given resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -543,7 +543,7 @@ public struct LaunchWizard: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -555,7 +555,7 @@ public struct LaunchWizard: AWSService {
     /// Removes the specified tags from the given resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -575,7 +575,7 @@ public struct LaunchWizard: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -587,7 +587,7 @@ public struct LaunchWizard: AWSService {
     /// Updates a deployment.
     @Sendable
     @inlinable
-    public func updateDeployment(_ input: UpdateDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeploymentOutput {
+    public func updateDeployment(_ input: UpdateDeploymentInput, logger: Logger = .current) async throws -> UpdateDeploymentOutput {
         try await self.client.execute(
             operation: "UpdateDeployment", 
             path: "/updateDeployment", 
@@ -615,7 +615,7 @@ public struct LaunchWizard: AWSService {
         force: Bool? = nil,
         specifications: [String: String],
         workloadVersionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeploymentOutput {
         let input = UpdateDeploymentInput(
             deploymentId: deploymentId, 
@@ -650,7 +650,7 @@ extension LaunchWizard {
     @inlinable
     public func listDeploymentEventsPaginator(
         _ input: ListDeploymentEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentEventsInput, ListDeploymentEventsOutput> {
         return .init(
             input: input,
@@ -670,7 +670,7 @@ extension LaunchWizard {
     public func listDeploymentEventsPaginator(
         deploymentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentEventsInput, ListDeploymentEventsOutput> {
         let input = ListDeploymentEventsInput(
             deploymentId: deploymentId, 
@@ -687,7 +687,7 @@ extension LaunchWizard {
     @inlinable
     public func listDeploymentPatternVersionsPaginator(
         _ input: ListDeploymentPatternVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentPatternVersionsInput, ListDeploymentPatternVersionsOutput> {
         return .init(
             input: input,
@@ -711,7 +711,7 @@ extension LaunchWizard {
         filters: [DeploymentPatternVersionFilter]? = nil,
         maxResults: Int? = nil,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentPatternVersionsInput, ListDeploymentPatternVersionsOutput> {
         let input = ListDeploymentPatternVersionsInput(
             deploymentPatternName: deploymentPatternName, 
@@ -730,7 +730,7 @@ extension LaunchWizard {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         return .init(
             input: input,
@@ -750,7 +750,7 @@ extension LaunchWizard {
     public func listDeploymentsPaginator(
         filters: [DeploymentFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         let input = ListDeploymentsInput(
             filters: filters, 
@@ -767,7 +767,7 @@ extension LaunchWizard {
     @inlinable
     public func listWorkloadDeploymentPatternsPaginator(
         _ input: ListWorkloadDeploymentPatternsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadDeploymentPatternsInput, ListWorkloadDeploymentPatternsOutput> {
         return .init(
             input: input,
@@ -787,7 +787,7 @@ extension LaunchWizard {
     public func listWorkloadDeploymentPatternsPaginator(
         maxResults: Int? = nil,
         workloadName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadDeploymentPatternsInput, ListWorkloadDeploymentPatternsOutput> {
         let input = ListWorkloadDeploymentPatternsInput(
             maxResults: maxResults, 
@@ -804,7 +804,7 @@ extension LaunchWizard {
     @inlinable
     public func listWorkloadsPaginator(
         _ input: ListWorkloadsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadsInput, ListWorkloadsOutput> {
         return .init(
             input: input,
@@ -822,7 +822,7 @@ extension LaunchWizard {
     @inlinable
     public func listWorkloadsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadsInput, ListWorkloadsOutput> {
         let input = ListWorkloadsInput(
             maxResults: maxResults
