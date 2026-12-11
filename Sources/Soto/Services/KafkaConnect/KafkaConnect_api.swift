@@ -27,7 +27,6 @@ import Foundation
 #endif
 
 /// Service object for interacting with AWS KafkaConnect service.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KafkaConnect: AWSService {
     // MARK: Member variables
 
@@ -47,6 +46,7 @@ public struct KafkaConnect: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -94,6 +94,7 @@ public struct KafkaConnect: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -778,7 +779,6 @@ public struct KafkaConnect: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KafkaConnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -790,7 +790,7 @@ extension KafkaConnect {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension KafkaConnect {
     /// Return PaginatorSequence for operation ``listConnectorOperations(_:logger:)``.
     ///
@@ -941,7 +941,6 @@ extension KafkaConnect {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KafkaConnect.ListConnectorOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KafkaConnect.ListConnectorOperationsRequest {
@@ -953,7 +952,6 @@ extension KafkaConnect.ListConnectorOperationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KafkaConnect.ListConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KafkaConnect.ListConnectorsRequest {
@@ -965,7 +963,6 @@ extension KafkaConnect.ListConnectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KafkaConnect.ListCustomPluginsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KafkaConnect.ListCustomPluginsRequest {
@@ -977,7 +974,6 @@ extension KafkaConnect.ListCustomPluginsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KafkaConnect.ListWorkerConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> KafkaConnect.ListWorkerConfigurationsRequest {

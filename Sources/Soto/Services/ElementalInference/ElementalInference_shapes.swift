@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElementalInference {
     // MARK: Enums
 
@@ -1718,7 +1717,6 @@ extension ElementalInference {
 // MARK: - Errors
 
 /// Error enum for ElementalInference
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElementalInferenceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

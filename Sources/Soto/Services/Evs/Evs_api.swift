@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Evs service.
 ///
 /// Amazon Elastic VMware Service (Amazon EVS) is a service that you can use to deploy a VMware Cloud Foundation (VCF) software environment directly on EC2 bare metal instances within an Amazon Virtual Private Cloud (VPC). Workloads running on Amazon EVS are fully compatible with workloads running on any standard VMware vSphere environment. This means that you can migrate any VMware-based workload to Amazon EVS without workload modification.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Evs: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Evs: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Evs: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -959,7 +960,6 @@ public struct Evs: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Evs {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -971,7 +971,7 @@ extension Evs {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Evs {
     /// Return PaginatorSequence for operation ``listEnvironmentConnectors(_:logger:)``.
     ///
@@ -1165,7 +1165,6 @@ extension Evs {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Evs.ListEnvironmentConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Evs.ListEnvironmentConnectorsRequest {
@@ -1177,7 +1176,6 @@ extension Evs.ListEnvironmentConnectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Evs.ListEnvironmentHostsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Evs.ListEnvironmentHostsRequest {
@@ -1189,7 +1187,6 @@ extension Evs.ListEnvironmentHostsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Evs.ListEnvironmentVlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Evs.ListEnvironmentVlansRequest {
@@ -1201,7 +1198,6 @@ extension Evs.ListEnvironmentVlansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Evs.ListEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Evs.ListEnvironmentsRequest {
@@ -1213,7 +1209,6 @@ extension Evs.ListEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Evs.ListVmEntitlementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Evs.ListVmEntitlementsRequest {

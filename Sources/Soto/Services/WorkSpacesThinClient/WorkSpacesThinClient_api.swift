@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS WorkSpacesThinClient service.
 ///
 /// Amazon WorkSpaces Thin Client is an affordable device built to work with Amazon Web Services End User Computing (EUC) virtual desktops to provide users with a complete cloud desktop solution. WorkSpaces Thin Client is a compact device designed to connect up to two monitors and USB devices like a keyboard, mouse, headset, and webcam. To maximize endpoint security, WorkSpaces Thin Client devices do not allow local data storage or installation of unapproved applications. The WorkSpaces Thin Client device ships preloaded with device management software. You can use these APIs to complete WorkSpaces Thin Client tasks, such as creating environments or viewing devices. For more information about WorkSpaces Thin Client, including the required permissions to use the service, see the Amazon WorkSpaces Thin Client Administrator Guide. For more information about using the Command Line Interface (CLI) to manage your WorkSpaces Thin Client resources, see the WorkSpaces Thin Client section of the CLI Reference.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkSpacesThinClient: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct WorkSpacesThinClient: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct WorkSpacesThinClient: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -690,7 +691,6 @@ public struct WorkSpacesThinClient: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesThinClient {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -702,7 +702,7 @@ extension WorkSpacesThinClient {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension WorkSpacesThinClient {
     /// Return PaginatorSequence for operation ``listDevices(_:logger:)``.
     ///
@@ -807,7 +807,6 @@ extension WorkSpacesThinClient {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesThinClient.ListDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesThinClient.ListDevicesRequest {
@@ -818,7 +817,6 @@ extension WorkSpacesThinClient.ListDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesThinClient.ListEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesThinClient.ListEnvironmentsRequest {
@@ -829,7 +827,6 @@ extension WorkSpacesThinClient.ListEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesThinClient.ListSoftwareSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesThinClient.ListSoftwareSetsRequest {

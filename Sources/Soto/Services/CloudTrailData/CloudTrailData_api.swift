@@ -34,7 +34,6 @@ import Foundation
 /// this data without maintaining multiple log aggregators and reporting tools. After you run
 /// PutAuditEvents to ingest your application activity into CloudTrail, you can use CloudTrail Lake to search, query, and analyze the data that is logged
 /// from your applications.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudTrailData: AWSService {
     // MARK: Member variables
 
@@ -54,6 +53,7 @@ public struct CloudTrailData: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -94,6 +94,7 @@ public struct CloudTrailData: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -157,7 +158,6 @@ public struct CloudTrailData: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrailData {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

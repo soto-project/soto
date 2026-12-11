@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Schemas service.
 ///
 /// Amazon EventBridge Schema Registry
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Schemas: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Schemas: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Schemas: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1179,7 +1180,6 @@ public struct Schemas: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Schemas {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1191,7 +1191,7 @@ extension Schemas {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Schemas {
     /// Return PaginatorSequence for operation ``listDiscoverers(_:logger:)``.
     ///
@@ -1394,7 +1394,6 @@ extension Schemas {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Schemas.ListDiscoverersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Schemas.ListDiscoverersRequest {
@@ -1407,7 +1406,6 @@ extension Schemas.ListDiscoverersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Schemas.ListRegistriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Schemas.ListRegistriesRequest {
@@ -1420,7 +1418,6 @@ extension Schemas.ListRegistriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Schemas.ListSchemaVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Schemas.ListSchemaVersionsRequest {
@@ -1433,7 +1430,6 @@ extension Schemas.ListSchemaVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Schemas.ListSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Schemas.ListSchemasRequest {
@@ -1446,7 +1442,6 @@ extension Schemas.ListSchemasRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Schemas.SearchSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Schemas.SearchSchemasRequest {
@@ -1461,7 +1456,7 @@ extension Schemas.SearchSchemasRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Schemas {
     /// Waiter for operation ``describeCodeBinding(_:logger:)``.
     ///

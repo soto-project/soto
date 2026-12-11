@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ACM service.
 ///
 /// Certificate Manager You can use Certificate Manager (ACM) to manage SSL/TLS certificates for your Amazon Web Services-based websites and applications. For more information about using ACM, see the Certificate Manager User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ACM: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ACM: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -106,6 +106,7 @@ public struct ACM: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1462,7 +1463,6 @@ public struct ACM: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1474,7 +1474,7 @@ extension ACM {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ACM {
     /// Return PaginatorSequence for operation ``listAcmeAccounts(_:logger:)``.
     ///
@@ -1751,7 +1751,6 @@ extension ACM {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.ListAcmeAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.ListAcmeAccountsRequest {
@@ -1763,7 +1762,6 @@ extension ACM.ListAcmeAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.ListAcmeDomainValidationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.ListAcmeDomainValidationsRequest {
@@ -1775,7 +1773,6 @@ extension ACM.ListAcmeDomainValidationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.ListAcmeEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.ListAcmeEndpointsRequest {
@@ -1786,7 +1783,6 @@ extension ACM.ListAcmeEndpointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.ListAcmeExternalAccountBindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.ListAcmeExternalAccountBindingsRequest {
@@ -1798,7 +1794,6 @@ extension ACM.ListAcmeExternalAccountBindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.ListCertificateDomainValidationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.ListCertificateDomainValidationsRequest {
@@ -1810,7 +1805,6 @@ extension ACM.ListCertificateDomainValidationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.ListCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.ListCertificatesRequest {
@@ -1826,7 +1820,6 @@ extension ACM.ListCertificatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ACM.SearchCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ACM.SearchCertificatesRequest {
@@ -1842,7 +1835,7 @@ extension ACM.SearchCertificatesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ACM {
     /// Waiter for operation ``describeAcmeDomainValidation(_:logger:)``.
     ///

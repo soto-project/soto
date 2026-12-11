@@ -56,7 +56,6 @@ import Foundation
 /// 			changes in health or configuration to ensure that internet traffic from clients is always
 /// 			directed to healthy endpoints. For more information about understanding and using Global Accelerator, see the
 /// 			Global Accelerator Developer Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GlobalAccelerator: AWSService {
     // MARK: Member variables
 
@@ -76,6 +75,7 @@ public struct GlobalAccelerator: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -120,6 +120,7 @@ public struct GlobalAccelerator: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2293,7 +2294,6 @@ public struct GlobalAccelerator: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2305,7 +2305,7 @@ extension GlobalAccelerator {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension GlobalAccelerator {
     /// Return PaginatorSequence for operation ``listAccelerators(_:logger:)``.
     ///
@@ -2712,7 +2712,6 @@ extension GlobalAccelerator {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListAcceleratorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListAcceleratorsRequest {
@@ -2723,7 +2722,6 @@ extension GlobalAccelerator.ListAcceleratorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListByoipCidrsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListByoipCidrsRequest {
@@ -2734,7 +2732,6 @@ extension GlobalAccelerator.ListByoipCidrsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCrossAccountAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCrossAccountAttachmentsRequest {
@@ -2745,7 +2742,6 @@ extension GlobalAccelerator.ListCrossAccountAttachmentsRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCrossAccountResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCrossAccountResourcesRequest {
@@ -2758,7 +2754,6 @@ extension GlobalAccelerator.ListCrossAccountResourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCustomRoutingAcceleratorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCustomRoutingAcceleratorsRequest {
@@ -2769,7 +2764,6 @@ extension GlobalAccelerator.ListCustomRoutingAcceleratorsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCustomRoutingEndpointGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCustomRoutingEndpointGroupsRequest {
@@ -2781,7 +2775,6 @@ extension GlobalAccelerator.ListCustomRoutingEndpointGroupsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCustomRoutingListenersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCustomRoutingListenersRequest {
@@ -2793,7 +2786,6 @@ extension GlobalAccelerator.ListCustomRoutingListenersRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCustomRoutingPortMappingsByDestinationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCustomRoutingPortMappingsByDestinationRequest {
@@ -2806,7 +2798,6 @@ extension GlobalAccelerator.ListCustomRoutingPortMappingsByDestinationRequest: A
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListCustomRoutingPortMappingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListCustomRoutingPortMappingsRequest {
@@ -2819,7 +2810,6 @@ extension GlobalAccelerator.ListCustomRoutingPortMappingsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListEndpointGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListEndpointGroupsRequest {
@@ -2831,7 +2821,6 @@ extension GlobalAccelerator.ListEndpointGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GlobalAccelerator.ListListenersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GlobalAccelerator.ListListenersRequest {

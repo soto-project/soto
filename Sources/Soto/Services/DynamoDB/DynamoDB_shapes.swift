@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB {
     // MARK: Enums
 
@@ -7533,7 +7532,6 @@ extension DynamoDB {
 // MARK: - Errors
 
 /// Error enum for DynamoDB
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DynamoDBErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {
@@ -7710,7 +7708,6 @@ public struct DynamoDBErrorType: AWSErrorType, Decodable {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DynamoDB.AttributeValue: Equatable {
     public static func == (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {

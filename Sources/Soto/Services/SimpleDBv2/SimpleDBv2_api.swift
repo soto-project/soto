@@ -30,7 +30,6 @@ import Foundation
 ///
 /// Amazon SimpleDB is a web service providing the core database functions of data indexing and querying in the cloud. By offloading the time and effort associated with building and operating a web-scale database, SimpleDB provides developers the freedom to focus on application development.
 ///  A traditional, clustered relational database requires a sizable upfront capital outlay, is complex to design, and often requires extensive and repetitive database administration. Amazon SimpleDB is dramatically simpler, requiring no schema, automatically indexing your data and providing a simple API for storage and access. This approach eliminates the administrative burden of data modeling, index maintenance, and performance tuning. Developers gain access to this functionality within Amazon's proven computing environment, are able to scale instantly, and pay only for what they use.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SimpleDBv2: AWSService {
     // MARK: Member variables
 
@@ -50,6 +49,7 @@ public struct SimpleDBv2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -96,6 +96,7 @@ public struct SimpleDBv2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -235,7 +236,6 @@ public struct SimpleDBv2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SimpleDBv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -247,7 +247,7 @@ extension SimpleDBv2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SimpleDBv2 {
     /// Return PaginatorSequence for operation ``listExports(_:logger:)``.
     ///
@@ -287,7 +287,6 @@ extension SimpleDBv2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SimpleDBv2.ListExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SimpleDBv2.ListExportsRequest {
@@ -301,7 +300,7 @@ extension SimpleDBv2.ListExportsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SimpleDBv2 {
     /// Waiter for operation ``getExport(_:logger:)``.
     ///

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SnowDeviceManagement service.
 ///
 /// Amazon Web Services Snow Device Management documentation.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SnowDeviceManagement: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SnowDeviceManagement: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct SnowDeviceManagement: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -548,7 +549,6 @@ public struct SnowDeviceManagement: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SnowDeviceManagement {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -560,7 +560,7 @@ extension SnowDeviceManagement {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SnowDeviceManagement {
     /// Return PaginatorSequence for operation ``listDeviceResources(_:logger:)``.
     ///
@@ -717,7 +717,6 @@ extension SnowDeviceManagement {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SnowDeviceManagement.ListDeviceResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SnowDeviceManagement.ListDeviceResourcesInput {
@@ -730,7 +729,6 @@ extension SnowDeviceManagement.ListDeviceResourcesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SnowDeviceManagement.ListDevicesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SnowDeviceManagement.ListDevicesInput {
@@ -742,7 +740,6 @@ extension SnowDeviceManagement.ListDevicesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SnowDeviceManagement.ListExecutionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SnowDeviceManagement.ListExecutionsInput {
@@ -755,7 +752,6 @@ extension SnowDeviceManagement.ListExecutionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SnowDeviceManagement.ListTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SnowDeviceManagement.ListTasksInput {

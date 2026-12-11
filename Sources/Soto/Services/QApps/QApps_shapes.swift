@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QApps {
     // MARK: Enums
 
@@ -3418,7 +3417,6 @@ extension QApps {
 // MARK: - Errors
 
 /// Error enum for QApps
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QAppsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

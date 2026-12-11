@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect {
     // MARK: Enums
 
@@ -9789,7 +9788,6 @@ extension MediaConnect {
 // MARK: - Errors
 
 /// Error enum for MediaConnect
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

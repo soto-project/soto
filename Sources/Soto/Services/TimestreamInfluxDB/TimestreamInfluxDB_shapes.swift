@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TimestreamInfluxDB {
     // MARK: Enums
 
@@ -3779,7 +3778,6 @@ extension TimestreamInfluxDB {
 // MARK: - Errors
 
 /// Error enum for TimestreamInfluxDB
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TimestreamInfluxDBErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

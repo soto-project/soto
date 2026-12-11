@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS AppSync service.
 ///
 /// AppSync provides API actions for creating and interacting with data sources using GraphQL from your application.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppSync: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct AppSync: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -124,6 +124,7 @@ public struct AppSync: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2926,7 +2927,6 @@ public struct AppSync: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2938,7 +2938,7 @@ extension AppSync {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AppSync {
     /// Return PaginatorSequence for operation ``listApiKeys(_:logger:)``.
     ///
@@ -3397,7 +3397,6 @@ extension AppSync {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListApiKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListApiKeysRequest {
@@ -3409,7 +3408,6 @@ extension AppSync.ListApiKeysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListApisRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListApisRequest {
@@ -3420,7 +3418,6 @@ extension AppSync.ListApisRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListChannelNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListChannelNamespacesRequest {
@@ -3432,7 +3429,6 @@ extension AppSync.ListChannelNamespacesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListDataSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListDataSourcesRequest {
@@ -3444,7 +3440,6 @@ extension AppSync.ListDataSourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListDomainNamesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListDomainNamesRequest {
@@ -3455,7 +3450,6 @@ extension AppSync.ListDomainNamesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListFunctionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListFunctionsRequest {
@@ -3467,7 +3461,6 @@ extension AppSync.ListFunctionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListGraphqlApisRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListGraphqlApisRequest {
@@ -3480,7 +3473,6 @@ extension AppSync.ListGraphqlApisRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListResolversByFunctionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListResolversByFunctionRequest {
@@ -3493,7 +3485,6 @@ extension AppSync.ListResolversByFunctionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListResolversRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListResolversRequest {
@@ -3506,7 +3497,6 @@ extension AppSync.ListResolversRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListSourceApiAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListSourceApiAssociationsRequest {
@@ -3518,7 +3508,6 @@ extension AppSync.ListSourceApiAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListTypesByAssociationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListTypesByAssociationRequest {
@@ -3532,7 +3521,6 @@ extension AppSync.ListTypesByAssociationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppSync.ListTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppSync.ListTypesRequest {

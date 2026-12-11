@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Odb service.
 ///
 /// Oracle Database@Amazon Web Services is an offering that enables you to access Oracle Exadata infrastructure managed by Oracle Cloud Infrastructure (OCI) inside Amazon Web Services data centers. You can migrate your Oracle Exadata workloads, establish low-latency connectivity with applications running on Amazon Web Services, and integrate with Amazon Web Services services. For example, you can run application servers in a Virtual Private Cloud (VPC) and access an Oracle Exadata system running in Oracle Database@Amazon Web Services. You can get started with Oracle Database@Amazon Web Services by using the familiar Amazon Web Services Management Console, APIs, or CLI. This interface reference for Oracle Database@Amazon Web Services contains documentation for a programming or command line interface that you can use to manage Oracle Database@Amazon Web Services. Oracle Database@Amazon Web Services is asynchronous, which means that some interfaces might require techniques such as polling or callback functions to determine when a command has been applied. The reference structure is as follows.  Oracle Database@Amazon Web Services API Reference    For the alphabetical list of API actions, see API Actions.   For the alphabetical list of data types, see Data Types.   For a list of common query parameters, see Common Parameters.   For descriptions of the error codes, see Common Errors.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Odb: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Odb: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Odb: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3310,7 +3311,6 @@ public struct Odb: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3322,7 +3322,7 @@ extension Odb {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Odb {
     /// Return PaginatorSequence for operation ``listAutonomousDatabaseBackups(_:logger:)``.
     ///
@@ -4117,7 +4117,6 @@ extension Odb {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousDatabaseBackupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousDatabaseBackupsInput {
@@ -4131,7 +4130,6 @@ extension Odb.ListAutonomousDatabaseBackupsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousDatabaseCharacterSetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousDatabaseCharacterSetsInput {
@@ -4143,7 +4141,6 @@ extension Odb.ListAutonomousDatabaseCharacterSetsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousDatabaseClonesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousDatabaseClonesInput {
@@ -4155,7 +4152,6 @@ extension Odb.ListAutonomousDatabaseClonesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousDatabasePeersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousDatabasePeersInput {
@@ -4167,7 +4163,6 @@ extension Odb.ListAutonomousDatabasePeersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousDatabaseVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousDatabaseVersionsInput {
@@ -4179,7 +4174,6 @@ extension Odb.ListAutonomousDatabaseVersionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousDatabasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousDatabasesInput {
@@ -4190,7 +4184,6 @@ extension Odb.ListAutonomousDatabasesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListAutonomousVirtualMachinesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListAutonomousVirtualMachinesInput {
@@ -4202,7 +4195,6 @@ extension Odb.ListAutonomousVirtualMachinesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListCloudAutonomousVmClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListCloudAutonomousVmClustersInput {
@@ -4214,7 +4206,6 @@ extension Odb.ListCloudAutonomousVmClustersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListCloudExadataInfrastructuresInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListCloudExadataInfrastructuresInput {
@@ -4225,7 +4216,6 @@ extension Odb.ListCloudExadataInfrastructuresInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListCloudVmClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListCloudVmClustersInput {
@@ -4237,7 +4227,6 @@ extension Odb.ListCloudVmClustersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListDbNodesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListDbNodesInput {
@@ -4250,7 +4239,6 @@ extension Odb.ListDbNodesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListDbServersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListDbServersInput {
@@ -4262,7 +4250,6 @@ extension Odb.ListDbServersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListDbSystemShapesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListDbSystemShapesInput {
@@ -4276,7 +4263,6 @@ extension Odb.ListDbSystemShapesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListExadbVmClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListExadbVmClustersInput {
@@ -4288,7 +4274,6 @@ extension Odb.ListExadbVmClustersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListExascaleDbStorageVaultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListExascaleDbStorageVaultsInput {
@@ -4299,7 +4284,6 @@ extension Odb.ListExascaleDbStorageVaultsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListFlexComponentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListFlexComponentsInput {
@@ -4311,7 +4295,6 @@ extension Odb.ListFlexComponentsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListGiMinorVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListGiMinorVersionsInput {
@@ -4326,7 +4309,6 @@ extension Odb.ListGiMinorVersionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListGiVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListGiVersionsInput {
@@ -4338,7 +4320,6 @@ extension Odb.ListGiVersionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListOdbNetworksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListOdbNetworksInput {
@@ -4349,7 +4330,6 @@ extension Odb.ListOdbNetworksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListOdbPeeringConnectionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListOdbPeeringConnectionsInput {
@@ -4361,7 +4341,6 @@ extension Odb.ListOdbPeeringConnectionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Odb.ListSystemVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Odb.ListSystemVersionsInput {

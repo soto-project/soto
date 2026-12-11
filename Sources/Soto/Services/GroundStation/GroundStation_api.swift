@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS GroundStation service.
 ///
 /// Welcome to the AWS Ground Station API Reference. AWS Ground Station is a fully managed service that enables you to control satellite communications, downlink and process satellite data, and scale your satellite operations efficiently and cost-effectively without having to build or manage your own ground station infrastructure.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GroundStation: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct GroundStation: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -116,6 +116,7 @@ public struct GroundStation: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1571,7 +1572,6 @@ public struct GroundStation: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1583,7 +1583,7 @@ extension GroundStation {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension GroundStation {
     /// Return PaginatorSequence for operation ``listAntennas(_:logger:)``.
     ///
@@ -1983,7 +1983,6 @@ extension GroundStation {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListAntennasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListAntennasRequest {
@@ -1995,7 +1994,6 @@ extension GroundStation.ListAntennasRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListConfigsRequest {
@@ -2006,7 +2004,6 @@ extension GroundStation.ListConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListContactVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListContactVersionsRequest {
@@ -2018,7 +2015,6 @@ extension GroundStation.ListContactVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListContactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListContactsRequest {
@@ -2036,7 +2032,6 @@ extension GroundStation.ListContactsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListDataflowEndpointGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListDataflowEndpointGroupsRequest {
@@ -2047,7 +2042,6 @@ extension GroundStation.ListDataflowEndpointGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListEphemeridesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListEphemeridesRequest {
@@ -2063,7 +2057,6 @@ extension GroundStation.ListEphemeridesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListGroundStationReservationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListGroundStationReservationsRequest {
@@ -2078,7 +2071,6 @@ extension GroundStation.ListGroundStationReservationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListGroundStationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListGroundStationsRequest {
@@ -2090,7 +2082,6 @@ extension GroundStation.ListGroundStationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListMissionProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListMissionProfilesRequest {
@@ -2101,7 +2092,6 @@ extension GroundStation.ListMissionProfilesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GroundStation.ListSatellitesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GroundStation.ListSatellitesRequest {
@@ -2114,7 +2104,7 @@ extension GroundStation.ListSatellitesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension GroundStation {
     /// Waiter for operation ``describeContact(_:logger:)``.
     ///

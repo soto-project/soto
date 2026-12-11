@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Route53RecoveryReadiness service.
 ///
 /// Recovery readiness
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53RecoveryReadiness: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Route53RecoveryReadiness: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Route53RecoveryReadiness: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1147,7 +1148,6 @@ public struct Route53RecoveryReadiness: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1159,7 +1159,7 @@ extension Route53RecoveryReadiness {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Route53RecoveryReadiness {
     /// Return PaginatorSequence for operation ``getCellReadinessSummary(_:logger:)``.
     ///
@@ -1520,7 +1520,6 @@ extension Route53RecoveryReadiness {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.GetCellReadinessSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.GetCellReadinessSummaryRequest {
@@ -1532,7 +1531,6 @@ extension Route53RecoveryReadiness.GetCellReadinessSummaryRequest: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.GetReadinessCheckResourceStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.GetReadinessCheckResourceStatusRequest {
@@ -1545,7 +1543,6 @@ extension Route53RecoveryReadiness.GetReadinessCheckResourceStatusRequest: AWSPa
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.GetReadinessCheckStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.GetReadinessCheckStatusRequest {
@@ -1557,7 +1554,6 @@ extension Route53RecoveryReadiness.GetReadinessCheckStatusRequest: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.GetRecoveryGroupReadinessSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.GetRecoveryGroupReadinessSummaryRequest {
@@ -1569,7 +1565,6 @@ extension Route53RecoveryReadiness.GetRecoveryGroupReadinessSummaryRequest: AWSP
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.ListCellsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.ListCellsRequest {
@@ -1580,7 +1575,6 @@ extension Route53RecoveryReadiness.ListCellsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.ListCrossAccountAuthorizationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.ListCrossAccountAuthorizationsRequest {
@@ -1591,7 +1585,6 @@ extension Route53RecoveryReadiness.ListCrossAccountAuthorizationsRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.ListReadinessChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.ListReadinessChecksRequest {
@@ -1602,7 +1595,6 @@ extension Route53RecoveryReadiness.ListReadinessChecksRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.ListRecoveryGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.ListRecoveryGroupsRequest {
@@ -1613,7 +1605,6 @@ extension Route53RecoveryReadiness.ListRecoveryGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.ListResourceSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.ListResourceSetsRequest {
@@ -1624,7 +1615,6 @@ extension Route53RecoveryReadiness.ListResourceSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53RecoveryReadiness.ListRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53RecoveryReadiness.ListRulesRequest {

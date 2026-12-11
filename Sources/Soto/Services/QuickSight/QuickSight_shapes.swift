@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QuickSight {
     // MARK: Enums
 
@@ -62267,7 +62266,6 @@ extension QuickSight {
 // MARK: - Errors
 
 /// Error enum for QuickSight
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QuickSightErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

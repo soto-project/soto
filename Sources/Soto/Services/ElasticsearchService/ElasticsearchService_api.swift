@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ElasticsearchService service.
 ///
 /// Amazon Elasticsearch Configuration Service Use the Amazon Elasticsearch Configuration API to create, configure, and manage Elasticsearch domains. For sample code that uses the Configuration API, see the Amazon Elasticsearch Service Developer Guide. The guide also contains sample code for sending signed HTTP requests to the Elasticsearch APIs. The endpoint for configuration service requests is region-specific: es.region.amazonaws.com. For example, es.us-east-1.amazonaws.com. For a current list of supported regions and endpoints, see Regions and Endpoints.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticsearchService: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ElasticsearchService: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -138,6 +138,7 @@ public struct ElasticsearchService: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1894,7 +1895,6 @@ public struct ElasticsearchService: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1906,7 +1906,7 @@ extension ElasticsearchService {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElasticsearchService {
     /// Return PaginatorSequence for operation ``describeDomainAutoTunes(_:logger:)``.
     ///
@@ -2353,7 +2353,6 @@ extension ElasticsearchService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.DescribeDomainAutoTunesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.DescribeDomainAutoTunesRequest {
@@ -2365,7 +2364,6 @@ extension ElasticsearchService.DescribeDomainAutoTunesRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.DescribeInboundCrossClusterSearchConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.DescribeInboundCrossClusterSearchConnectionsRequest {
@@ -2377,7 +2375,6 @@ extension ElasticsearchService.DescribeInboundCrossClusterSearchConnectionsReque
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.DescribeOutboundCrossClusterSearchConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.DescribeOutboundCrossClusterSearchConnectionsRequest {
@@ -2389,7 +2386,6 @@ extension ElasticsearchService.DescribeOutboundCrossClusterSearchConnectionsRequ
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.DescribePackagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.DescribePackagesRequest {
@@ -2401,7 +2397,6 @@ extension ElasticsearchService.DescribePackagesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.DescribeReservedElasticsearchInstanceOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.DescribeReservedElasticsearchInstanceOfferingsRequest {
@@ -2413,7 +2408,6 @@ extension ElasticsearchService.DescribeReservedElasticsearchInstanceOfferingsReq
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.DescribeReservedElasticsearchInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.DescribeReservedElasticsearchInstancesRequest {
@@ -2425,7 +2419,6 @@ extension ElasticsearchService.DescribeReservedElasticsearchInstancesRequest: AW
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.GetPackageVersionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.GetPackageVersionHistoryRequest {
@@ -2437,7 +2430,6 @@ extension ElasticsearchService.GetPackageVersionHistoryRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.GetUpgradeHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.GetUpgradeHistoryRequest {
@@ -2449,7 +2441,6 @@ extension ElasticsearchService.GetUpgradeHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.ListDomainsForPackageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.ListDomainsForPackageRequest {
@@ -2461,7 +2452,6 @@ extension ElasticsearchService.ListDomainsForPackageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.ListElasticsearchInstanceTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.ListElasticsearchInstanceTypesRequest {
@@ -2474,7 +2464,6 @@ extension ElasticsearchService.ListElasticsearchInstanceTypesRequest: AWSPaginat
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.ListElasticsearchVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.ListElasticsearchVersionsRequest {
@@ -2485,7 +2474,6 @@ extension ElasticsearchService.ListElasticsearchVersionsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService.ListPackagesForDomainRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticsearchService.ListPackagesForDomainRequest {

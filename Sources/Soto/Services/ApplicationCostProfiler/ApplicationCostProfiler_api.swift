@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ApplicationCostProfiler service.
 ///
 /// This reference provides descriptions of the AWS Application Cost Profiler API. The AWS Application Cost Profiler API provides programmatic access to view, create, update, and delete application cost report definitions, as well as to import your usage data into the Application Cost Profiler service. For more information about using this service, see the AWS Application Cost Profiler User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApplicationCostProfiler: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ApplicationCostProfiler: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct ApplicationCostProfiler: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -318,7 +319,6 @@ public struct ApplicationCostProfiler: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationCostProfiler {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -330,7 +330,7 @@ extension ApplicationCostProfiler {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ApplicationCostProfiler {
     /// Return PaginatorSequence for operation ``listReportDefinitions(_:logger:)``.
     ///
@@ -367,7 +367,6 @@ extension ApplicationCostProfiler {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationCostProfiler.ListReportDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ApplicationCostProfiler.ListReportDefinitionsRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SageMakerFeatureStoreRuntime service.
 ///
 /// Contains all data plane API operations and data types for the Amazon SageMaker Feature Store. Use this API to put, delete, and retrieve (get) features from a feature store. Use the following operations to configure your OnlineStore and OfflineStore features, and to create and manage feature groups:    CreateFeatureGroup     DeleteFeatureGroup     DescribeFeatureGroup     ListFeatureGroups
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerFeatureStoreRuntime: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -378,7 +379,6 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerFeatureStoreRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -390,7 +390,7 @@ extension SageMakerFeatureStoreRuntime {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SageMakerFeatureStoreRuntime {
     /// Return PaginatorSequence for operation ``listRecords(_:logger:)``.
     ///
@@ -433,7 +433,6 @@ extension SageMakerFeatureStoreRuntime {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerFeatureStoreRuntime.ListRecordsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMakerFeatureStoreRuntime.ListRecordsRequest {

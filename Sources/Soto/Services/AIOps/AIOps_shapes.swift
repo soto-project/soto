@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AIOps {
     // MARK: Enums
 
@@ -672,7 +671,6 @@ extension AIOps {
 // MARK: - Errors
 
 /// Error enum for AIOps
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AIOpsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

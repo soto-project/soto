@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Braket service.
 ///
 /// The Amazon Braket API Reference provides information about the operations and structures supported by Amazon Braket. To learn about the permissions required to call an Amazon Braket API action, see Actions, resources, and condition keys for Amazon Braket. Amazon Braket Python SDK and the AWS Command Line Interface can be used to make discovery and creation of API calls easier. For more information about Amazon Braket features, see What is Amazon Braket? and important terms and concepts in the Amazon Braket Developer Guide.  In this guide:           CommonParameters     CommonErrors     Available languages for AWS SDK:     .NET     C++     Go API reference     Java     JavaScript     PHP     Python (Boto)     Ruby     Code examples from the Amazon Braket Tutorials GitHub repository:     Amazon Braket Examples
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Braket: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Braket: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -99,6 +99,7 @@ public struct Braket: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -746,7 +747,6 @@ public struct Braket: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Braket {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -758,7 +758,7 @@ extension Braket {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Braket {
     /// Return PaginatorSequence for operation ``searchDevices(_:logger:)``.
     ///
@@ -909,7 +909,6 @@ extension Braket {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Braket.SearchDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Braket.SearchDevicesRequest {
@@ -921,7 +920,6 @@ extension Braket.SearchDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Braket.SearchJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Braket.SearchJobsRequest {
@@ -933,7 +931,6 @@ extension Braket.SearchJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Braket.SearchQuantumTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Braket.SearchQuantumTasksRequest {
@@ -945,7 +942,6 @@ extension Braket.SearchQuantumTasksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Braket.SearchSpendingLimitsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Braket.SearchSpendingLimitsRequest {

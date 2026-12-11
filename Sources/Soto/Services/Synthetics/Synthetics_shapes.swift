@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Synthetics {
     // MARK: Enums
 
@@ -2387,7 +2386,6 @@ extension Synthetics {
 // MARK: - Errors
 
 /// Error enum for Synthetics
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SyntheticsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

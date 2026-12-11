@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS AppRunner service.
 ///
 /// App Runner App Runner is an application service that provides a fast, simple, and cost-effective way to go directly from an existing container image or source code to a running service in the Amazon Web Services Cloud in seconds. You don't need to learn new technologies, decide which compute service to use, or understand how to provision and configure Amazon Web Services resources. App Runner connects directly to your container registry or source code repository. It provides an automatic delivery pipeline with fully managed operations, high performance, scalability, and security. For more information about App Runner, see the App Runner Developer Guide. For release information, see the App Runner Release Notes.  To install the Software Development Kits (SDKs), Integrated Development Environment (IDE) Toolkits, and command line tools that you can use to access the API, see Tools for Amazon Web Services.  Endpoints  For a list of Region-specific endpoints that App Runner supports, see App Runner endpoints and quotas in the Amazon Web Services General Reference.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppRunner: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct AppRunner: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct AppRunner: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1359,7 +1360,6 @@ public struct AppRunner: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1371,7 +1371,7 @@ extension AppRunner {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AppRunner {
     /// Return PaginatorSequence for operation ``describeCustomDomains(_:logger:)``.
     ///
@@ -1707,7 +1707,6 @@ extension AppRunner {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.DescribeCustomDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.DescribeCustomDomainsRequest {
@@ -1719,7 +1718,6 @@ extension AppRunner.DescribeCustomDomainsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListAutoScalingConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListAutoScalingConfigurationsRequest {
@@ -1732,7 +1730,6 @@ extension AppRunner.ListAutoScalingConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListConnectionsRequest {
@@ -1744,7 +1741,6 @@ extension AppRunner.ListConnectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListObservabilityConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListObservabilityConfigurationsRequest {
@@ -1757,7 +1753,6 @@ extension AppRunner.ListObservabilityConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListOperationsRequest {
@@ -1769,7 +1764,6 @@ extension AppRunner.ListOperationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListServicesForAutoScalingConfigurationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListServicesForAutoScalingConfigurationRequest {
@@ -1781,7 +1775,6 @@ extension AppRunner.ListServicesForAutoScalingConfigurationRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListServicesRequest {
@@ -1792,7 +1785,6 @@ extension AppRunner.ListServicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListVpcConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListVpcConnectorsRequest {
@@ -1803,7 +1795,6 @@ extension AppRunner.ListVpcConnectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppRunner.ListVpcIngressConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AppRunner.ListVpcIngressConnectionsRequest {

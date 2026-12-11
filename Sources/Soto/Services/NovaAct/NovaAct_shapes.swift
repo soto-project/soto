@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NovaAct {
     // MARK: Enums
 
@@ -1582,7 +1581,6 @@ extension NovaAct {
 // MARK: - Errors
 
 /// Error enum for NovaAct
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NovaActErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

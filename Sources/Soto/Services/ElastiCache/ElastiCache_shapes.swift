@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache {
     // MARK: Enums
 
@@ -6789,7 +6788,6 @@ extension ElastiCache {
 // MARK: - Errors
 
 /// Error enum for ElastiCache
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElastiCacheErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Chime service.
 ///
 ///   Most of these APIs are no longer supported and will not be updated. We recommend using the latest versions in the  Amazon Chime SDK API reference, in the Amazon Chime SDK. Using the latest versions requires migrating to dedicated namespaces. For more information, refer to   Migrating from the Amazon Chime namespace in the  Amazon Chime SDK Developer Guide.  The Amazon Chime application programming interface (API) is designed so administrators can perform key tasks, such as creating and managing Amazon Chime accounts, users, and Voice Connectors. This guide provides detailed information about the Amazon Chime API, including operations, types, inputs and outputs, and error codes. You can use an AWS SDK, the AWS Command Line Interface (AWS CLI), or the REST API to make API calls for Amazon Chime. We recommend using an AWS SDK or the  AWS CLI. The page for each API action contains a See Also section that includes links to information about using the action with a language-specific  AWS SDK or the AWS CLI.  Using an AWS SDK   You don't need to write code to calculate a signature for request authentication. The SDK clients authenticate your requests by using access keys that you provide. For more information about AWS SDKs, see the  AWS Developer Center.   Using the AWS CLI  Use your access keys with the AWS CLI to make API calls. For information about setting up the AWS CLI, see  Installing the AWS Command Line Interface in the AWS Command Line Interface User Guide. For a list of available Amazon Chime commands, see the  Amazon Chime commands in the  AWS CLI Command Reference.   Using REST APIs  If you use REST to make API calls, you must authenticate your request by providing a signature. Amazon Chime supports Signature Version 4. For more information, see  Signature Version 4 Signing Process in the Amazon Web Services General Reference. When making REST API calls, use the service name chime and REST endpoint https://service.chime.aws.amazon.com.   Administrative permissions are controlled using AWS Identity and Access Management (IAM). For more information, see  Identity and Access Management for Amazon Chime in the Amazon Chime Administration Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Chime: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Chime: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -96,6 +96,7 @@ public struct Chime: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2219,7 +2220,6 @@ public struct Chime: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2231,7 +2231,7 @@ extension Chime {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Chime {
     /// Return PaginatorSequence for operation ``listAccounts(_:logger:)``.
     ///
@@ -2566,7 +2566,6 @@ extension Chime {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListAccountsRequest {
@@ -2579,7 +2578,6 @@ extension Chime.ListAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListBotsRequest {
@@ -2591,7 +2589,6 @@ extension Chime.ListBotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListPhoneNumberOrdersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListPhoneNumberOrdersRequest {
@@ -2602,7 +2599,6 @@ extension Chime.ListPhoneNumberOrdersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListPhoneNumbersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListPhoneNumbersRequest {
@@ -2617,7 +2613,6 @@ extension Chime.ListPhoneNumbersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListRoomMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListRoomMembershipsRequest {
@@ -2630,7 +2625,6 @@ extension Chime.ListRoomMembershipsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListRoomsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListRoomsRequest {
@@ -2643,7 +2637,6 @@ extension Chime.ListRoomsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.ListUsersRequest {
@@ -2657,7 +2650,6 @@ extension Chime.ListUsersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chime.SearchAvailablePhoneNumbersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Chime.SearchAvailablePhoneNumbersRequest {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EventBridge {
     // MARK: Enums
 
@@ -5352,7 +5351,6 @@ extension EventBridge {
 // MARK: - Errors
 
 /// Error enum for EventBridge
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EventBridgeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

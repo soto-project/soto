@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CustomerProfiles service.
 ///
 /// Connect Customer Customer Profiles    Customer Profiles actions     Customer Profiles data types    Connect Customer Customer Profiles is a unified customer profile for your contact center that has pre-built connectors powered by AppFlow that make it easy to combine customer information from third party applications, such as Salesforce (CRM), ServiceNow (ITSM), and your enterprise resource planning (ERP), with contact history from your Connect Customer contact center.  For more information about the Connect Customer Customer Profiles feature, see Use Customer Profiles in the Connect Customer Administrator's Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CustomerProfiles: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CustomerProfiles: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct CustomerProfiles: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -4514,7 +4515,6 @@ public struct CustomerProfiles: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4526,7 +4526,7 @@ extension CustomerProfiles {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CustomerProfiles {
     /// Return PaginatorSequence for operation ``getSimilarProfiles(_:logger:)``.
     ///
@@ -5059,7 +5059,6 @@ extension CustomerProfiles {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.GetSimilarProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.GetSimilarProfilesRequest {
@@ -5074,7 +5073,6 @@ extension CustomerProfiles.GetSimilarProfilesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListDomainLayoutsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListDomainLayoutsRequest {
@@ -5086,7 +5084,6 @@ extension CustomerProfiles.ListDomainLayoutsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListDomainObjectTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListDomainObjectTypesRequest {
@@ -5098,7 +5095,6 @@ extension CustomerProfiles.ListDomainObjectTypesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListEventStreamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListEventStreamsRequest {
@@ -5110,7 +5106,6 @@ extension CustomerProfiles.ListEventStreamsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListEventTriggersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListEventTriggersRequest {
@@ -5122,7 +5117,6 @@ extension CustomerProfiles.ListEventTriggersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListObjectTypeAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListObjectTypeAttributesRequest {
@@ -5135,7 +5129,6 @@ extension CustomerProfiles.ListObjectTypeAttributesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListRecommenderFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListRecommenderFiltersRequest {
@@ -5147,7 +5140,6 @@ extension CustomerProfiles.ListRecommenderFiltersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListRecommenderRecipesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListRecommenderRecipesRequest {
@@ -5158,7 +5150,6 @@ extension CustomerProfiles.ListRecommenderRecipesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListRecommenderSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListRecommenderSchemasRequest {
@@ -5170,7 +5161,6 @@ extension CustomerProfiles.ListRecommenderSchemasRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListRecommendersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListRecommendersRequest {
@@ -5182,7 +5172,6 @@ extension CustomerProfiles.ListRecommendersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListRuleBasedMatchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListRuleBasedMatchesRequest {
@@ -5194,7 +5183,6 @@ extension CustomerProfiles.ListRuleBasedMatchesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListSegmentDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListSegmentDefinitionsRequest {
@@ -5206,7 +5194,6 @@ extension CustomerProfiles.ListSegmentDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListSegmentSubscriptionEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListSegmentSubscriptionEventsRequest {
@@ -5219,7 +5206,6 @@ extension CustomerProfiles.ListSegmentSubscriptionEventsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles.ListUploadJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListUploadJobsRequest {

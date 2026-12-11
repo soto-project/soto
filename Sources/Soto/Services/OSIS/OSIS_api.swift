@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS OSIS service.
 ///
 /// Use the Amazon OpenSearch Ingestion API to create and manage ingestion pipelines. OpenSearch Ingestion is a  fully managed data collector that delivers real-time log and trace data to OpenSearch Service domains. For more information, see Getting data into your cluster using OpenSearch Ingestion.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OSIS: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct OSIS: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct OSIS: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -815,7 +816,6 @@ public struct OSIS: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OSIS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -827,7 +827,7 @@ extension OSIS {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension OSIS {
     /// Return PaginatorSequence for operation ``listPipelineEndpointConnections(_:logger:)``.
     ///
@@ -932,7 +932,6 @@ extension OSIS {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OSIS.ListPipelineEndpointConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OSIS.ListPipelineEndpointConnectionsRequest {
@@ -943,7 +942,6 @@ extension OSIS.ListPipelineEndpointConnectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OSIS.ListPipelineEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OSIS.ListPipelineEndpointsRequest {
@@ -954,7 +952,6 @@ extension OSIS.ListPipelineEndpointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OSIS.ListPipelinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OSIS.ListPipelinesRequest {

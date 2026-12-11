@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Amp {
     // MARK: Enums
 
@@ -3832,7 +3831,6 @@ extension Amp {
 // MARK: - Errors
 
 /// Error enum for Amp
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AmpErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

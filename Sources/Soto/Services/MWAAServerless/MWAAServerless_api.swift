@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MWAAServerless service.
 ///
 /// Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration platform for running Apache Airflow workflows in a serverless environment. You can use Amazon Managed Workflows for Apache Airflow Serverless to create, manage, and run data processing workflows without managing the underlying infrastructure, Airflow clusters, metadata databases, or scheduling overhead. The service provides secure multi-tenant run environments with automatic scaling, comprehensive logging, and integration with multiple Amazon Web Services services for orchestrating complex analytics workloads.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MWAAServerless: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MWAAServerless: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct MWAAServerless: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -670,7 +671,6 @@ public struct MWAAServerless: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAAServerless {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -682,7 +682,7 @@ extension MWAAServerless {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MWAAServerless {
     /// Return PaginatorSequence for operation ``listTaskInstances(_:logger:)``.
     ///
@@ -836,7 +836,6 @@ extension MWAAServerless {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAAServerless.ListTaskInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MWAAServerless.ListTaskInstancesRequest {
@@ -849,7 +848,6 @@ extension MWAAServerless.ListTaskInstancesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAAServerless.ListWorkflowRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MWAAServerless.ListWorkflowRunsRequest {
@@ -862,7 +860,6 @@ extension MWAAServerless.ListWorkflowRunsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAAServerless.ListWorkflowVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MWAAServerless.ListWorkflowVersionsRequest {
@@ -874,7 +871,6 @@ extension MWAAServerless.ListWorkflowVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MWAAServerless.ListWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MWAAServerless.ListWorkflowsRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SageMakerRuntimeHTTP2 service.
 ///
 ///  The Amazon SageMaker AI runtime HTTP/2 API.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerRuntimeHTTP2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -134,6 +134,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -163,6 +164,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     // MARK: API Calls
 
     /// Invokes a model endpoint with bidirectional streaming capabilities. This operation establishes a persistent connection that allows you to send multiple requests and receive streaming responses from the model in real-time. Bidirectional streaming is useful for interactive applications such as chatbots, real-time translation, or any scenario where you need to maintain a conversation-like interaction with the model. The connection remains open, allowing you to send additional input and receive responses without establishing a new connection for each request. For an overview of Amazon SageMaker AI, see How It Works. Amazon SageMaker AI strips all POST headers except those supported by the API. Amazon SageMaker AI might add additional headers. You should not rely on the behavior of headers outside those enumerated in the request syntax.  Calls to InvokeEndpointWithBidirectionalStream are authenticated by using Amazon Web Services Signature Version 4. For information, see Authenticating Requests (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference. The bidirectional stream maintains the connection until either the client closes it or the model indicates completion. Each request and response in the stream is sent as an event with optional headers for data type and completion state.  Endpoints are scoped to an individual account, and are not public. The URL does not contain the account ID, but Amazon SageMaker AI determines the account ID from the authentication token that is supplied by the caller.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeEndpointWithBidirectionalStream(_ input: InvokeEndpointWithBidirectionalStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeEndpointWithBidirectionalStreamOutput {
@@ -184,6 +186,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     ///   - modelQueryString: Model query string.
     ///   - targetVariant: Target variant for the request.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeEndpointWithBidirectionalStream(
         body: AWSEventStream<RequestStreamEvent>,
@@ -204,7 +207,6 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerRuntimeHTTP2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

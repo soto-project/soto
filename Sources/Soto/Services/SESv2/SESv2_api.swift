@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SESv2 service.
 ///
 /// Amazon SES API v2  Amazon SES is an Amazon Web Services service that you can use to send email messages to your customers. If you're new to Amazon SES API v2, you might find it helpful to review the Amazon Simple Email Service Developer Guide. The Amazon SES Developer Guide provides information and code samples that demonstrate how to use Amazon SES API v2 features programmatically.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SESv2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SESv2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct SESv2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3991,7 +3992,6 @@ public struct SESv2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4003,7 +4003,7 @@ extension SESv2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SESv2 {
     /// Return PaginatorSequence for operation ``getDedicatedIps(_:logger:)``.
     ///
@@ -4743,7 +4743,6 @@ extension SESv2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.GetDedicatedIpsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.GetDedicatedIpsRequest {
@@ -4755,7 +4754,6 @@ extension SESv2.GetDedicatedIpsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListConfigurationSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListConfigurationSetsRequest {
@@ -4766,7 +4764,6 @@ extension SESv2.ListConfigurationSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListContactListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListContactListsRequest {
@@ -4777,7 +4774,6 @@ extension SESv2.ListContactListsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListContactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListContactsRequest {
@@ -4790,7 +4786,6 @@ extension SESv2.ListContactsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListCustomVerificationEmailTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListCustomVerificationEmailTemplatesRequest {
@@ -4801,7 +4796,6 @@ extension SESv2.ListCustomVerificationEmailTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListDedicatedIpPoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListDedicatedIpPoolsRequest {
@@ -4812,7 +4806,6 @@ extension SESv2.ListDedicatedIpPoolsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListDeliverabilityTestReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListDeliverabilityTestReportsRequest {
@@ -4823,7 +4816,6 @@ extension SESv2.ListDeliverabilityTestReportsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListDomainDeliverabilityCampaignsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListDomainDeliverabilityCampaignsRequest {
@@ -4837,7 +4829,6 @@ extension SESv2.ListDomainDeliverabilityCampaignsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListEmailIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListEmailIdentitiesRequest {
@@ -4848,7 +4839,6 @@ extension SESv2.ListEmailIdentitiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListEmailIdentityCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListEmailIdentityCertificatesRequest {
@@ -4860,7 +4850,6 @@ extension SESv2.ListEmailIdentityCertificatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListEmailTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListEmailTemplatesRequest {
@@ -4871,7 +4860,6 @@ extension SESv2.ListEmailTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListExportJobsRequest {
@@ -4884,7 +4872,6 @@ extension SESv2.ListExportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListImportJobsRequest {
@@ -4896,7 +4883,6 @@ extension SESv2.ListImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListMultiRegionEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListMultiRegionEndpointsRequest {
@@ -4907,7 +4893,6 @@ extension SESv2.ListMultiRegionEndpointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListRecommendationsRequest {
@@ -4919,7 +4904,6 @@ extension SESv2.ListRecommendationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListReputationEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListReputationEntitiesRequest {
@@ -4931,7 +4915,6 @@ extension SESv2.ListReputationEntitiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListResourceTenantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListResourceTenantsRequest {
@@ -4943,7 +4926,6 @@ extension SESv2.ListResourceTenantsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListSuppressedDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListSuppressedDestinationsRequest {
@@ -4958,7 +4940,6 @@ extension SESv2.ListSuppressedDestinationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListTenantResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListTenantResourcesRequest {
@@ -4971,7 +4952,6 @@ extension SESv2.ListTenantResourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SESv2.ListTenantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListTenantsRequest {

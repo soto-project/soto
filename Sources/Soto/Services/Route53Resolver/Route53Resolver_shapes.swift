@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Resolver {
     // MARK: Enums
 
@@ -5569,7 +5568,6 @@ extension Route53Resolver {
 // MARK: - Errors
 
 /// Error enum for Route53Resolver
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53ResolverErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

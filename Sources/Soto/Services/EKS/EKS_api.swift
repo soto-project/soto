@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS EKS service.
 ///
 /// Amazon Elastic Kubernetes Service (Amazon EKS) is a managed service that makes it easy for you to run Kubernetes on Amazon Web Services without needing to setup or maintain your own Kubernetes control plane. Kubernetes is an open-source system for automating the deployment, scaling, and management of containerized applications. Amazon EKS runs up-to-date versions of the open-source Kubernetes software, so you can use all the existing plugins and tooling from the Kubernetes community. Applications running on Amazon EKS are fully compatible with applications running on any standard Kubernetes environment, whether running in on-premises data centers or public clouds. This means that you can easily migrate any standard Kubernetes application to Amazon EKS without any code modification required.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EKS: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct EKS: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -130,6 +130,7 @@ public struct EKS: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2881,7 +2882,6 @@ public struct EKS: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2893,7 +2893,7 @@ extension EKS {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension EKS {
     /// Return PaginatorSequence for operation ``describeAddonVersions(_:logger:)``.
     ///
@@ -3533,7 +3533,6 @@ extension EKS {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.DescribeAddonVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.DescribeAddonVersionsRequest {
@@ -3549,7 +3548,6 @@ extension EKS.DescribeAddonVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.DescribeClusterVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.DescribeClusterVersionsRequest {
@@ -3565,7 +3563,6 @@ extension EKS.DescribeClusterVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListAccessEntriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListAccessEntriesRequest {
@@ -3578,7 +3575,6 @@ extension EKS.ListAccessEntriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListAccessPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListAccessPoliciesRequest {
@@ -3589,7 +3585,6 @@ extension EKS.ListAccessPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListAddonsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListAddonsRequest {
@@ -3601,7 +3596,6 @@ extension EKS.ListAddonsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListAssociatedAccessPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListAssociatedAccessPoliciesRequest {
@@ -3614,7 +3608,6 @@ extension EKS.ListAssociatedAccessPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListCapabilitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListCapabilitiesRequest {
@@ -3626,7 +3619,6 @@ extension EKS.ListCapabilitiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListCertificateAuthoritiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListCertificateAuthoritiesRequest {
@@ -3638,7 +3630,6 @@ extension EKS.ListCertificateAuthoritiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListClustersRequest {
@@ -3650,7 +3641,6 @@ extension EKS.ListClustersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListEksAnywhereSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListEksAnywhereSubscriptionsRequest {
@@ -3662,7 +3652,6 @@ extension EKS.ListEksAnywhereSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListFargateProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListFargateProfilesRequest {
@@ -3674,7 +3663,6 @@ extension EKS.ListFargateProfilesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListIdentityProviderConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListIdentityProviderConfigsRequest {
@@ -3686,7 +3674,6 @@ extension EKS.ListIdentityProviderConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListInsightsRequest {
@@ -3699,7 +3686,6 @@ extension EKS.ListInsightsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListNodegroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListNodegroupsRequest {
@@ -3711,7 +3697,6 @@ extension EKS.ListNodegroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListPodIdentityAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListPodIdentityAssociationsRequest {
@@ -3725,7 +3710,6 @@ extension EKS.ListPodIdentityAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EKS.ListUpdatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EKS.ListUpdatesRequest {
@@ -3742,7 +3726,7 @@ extension EKS.ListUpdatesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension EKS {
     /// Waiter for operation ``describeAddon(_:logger:)``.
     ///

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ServerlessApplicationRepository service.
 ///
 /// The AWS Serverless Application Repository makes it easy for developers and enterprises to quickly find and deploy serverless applications in the AWS Cloud. For more information about serverless applications, see Serverless Computing and Applications on the AWS website.The AWS Serverless Application Repository is deeply integrated with the AWS Lambda console, so that developers of  all levels can get started with serverless computing without needing to learn anything new. You can use category  keywords to browse for applications such as web and mobile backends, data processing applications, or chatbots.  You can also search for applications by name, publisher, or event source. To use an application, you simply choose it,  configure any required fields, and deploy it with a few clicks. You can also easily publish applications, sharing them publicly with the community at large, or privately within your team or across your organization. To publish a serverless application (or app), you can use the AWS Management Console, AWS Command Line Interface (AWS CLI), or AWS SDKs to upload the code. Along with the code, you upload a simple manifest file, also known as the AWS Serverless Application Model (AWS SAM) template. For more information about AWS SAM, see AWS Serverless Application Model (AWS SAM) on the AWS Labs GitHub repository.The AWS Serverless Application Repository Developer Guide contains more information about the two developer experiences available:  Consuming Applications – Browse for applications and view information about them, including source code and readme files. Also install, configure, and deploy applications of your choosing.  Publishing Applications – Configure and upload applications to make them available to other developers, and publish new versions of applications.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ServerlessApplicationRepository: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ServerlessApplicationRepository: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct ServerlessApplicationRepository: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -679,7 +680,6 @@ public struct ServerlessApplicationRepository: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServerlessApplicationRepository {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -691,7 +691,7 @@ extension ServerlessApplicationRepository {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ServerlessApplicationRepository {
     /// Return PaginatorSequence for operation ``listApplicationDependencies(_:logger:)``.
     ///
@@ -805,7 +805,6 @@ extension ServerlessApplicationRepository {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServerlessApplicationRepository.ListApplicationDependenciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServerlessApplicationRepository.ListApplicationDependenciesRequest {
@@ -818,7 +817,6 @@ extension ServerlessApplicationRepository.ListApplicationDependenciesRequest: AW
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServerlessApplicationRepository.ListApplicationVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServerlessApplicationRepository.ListApplicationVersionsRequest {
@@ -830,7 +828,6 @@ extension ServerlessApplicationRepository.ListApplicationVersionsRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServerlessApplicationRepository.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServerlessApplicationRepository.ListApplicationsRequest {

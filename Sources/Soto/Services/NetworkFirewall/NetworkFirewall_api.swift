@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS NetworkFirewall service.
 ///
 /// This is the API Reference for Network Firewall. This guide is for developers who need detailed information about the Network Firewall API actions, data types, and errors.  The REST API requires you to handle connection details, such as calculating signatures, handling request retries, and error handling. For general information about using the Amazon Web Services REST APIs, see Amazon Web Services APIs.  To view the complete list of Amazon Web Services Regions where Network Firewall is available, see Service endpoints and quotas in the Amazon Web Services General Reference.  To access Network Firewall using the IPv4 REST API endpoint: https://network-firewall..amazonaws.com   To access Network Firewall using the Dualstack (IPv4 and IPv6) REST API endpoint: https://network-firewall..aws.api   Alternatively, you can use one of the Amazon Web Services SDKs to access an API that's tailored to the programming language or platform that you're using. For more information, see Amazon Web Services SDKs. For descriptions of Network Firewall features, including and step-by-step instructions on how to use them through the Network Firewall console, see the Network Firewall Developer Guide. Network Firewall is a stateful, managed, network firewall and intrusion detection and prevention service for Amazon Virtual Private Cloud (Amazon VPC). With Network Firewall, you can filter traffic at the perimeter of your VPC. This includes filtering traffic going to and coming from an internet gateway, NAT gateway, or over VPN or Direct Connect. Network Firewall uses rules that are compatible with Suricata, a free, open source network analysis and threat detection engine. Network Firewall supports Suricata version 7.0.8. For information about Suricata, see the Suricata website and the  Suricata User Guide.  You can use Network Firewall to monitor and protect your VPC traffic in a number of ways. The following are just a few examples:    Allow domains or IP addresses for known Amazon Web Services service endpoints, such as Amazon S3, and block all other forms of traffic.   Use custom lists of known bad domains to limit the types of domain names that your applications can access.   Perform deep packet inspection on traffic entering or leaving your VPC.   Use stateful protocol detection to filter protocols like HTTPS, regardless of the port used.   To enable Network Firewall for your VPCs, you perform steps in both Amazon VPC and in Network Firewall. For information about using Amazon VPC, see Amazon VPC User Guide. To start using Network Firewall, do the following:    (Optional) If you don't already have a VPC that you want to protect, create it in Amazon VPC.    In Amazon VPC, in each Availability Zone where you want to have a firewall endpoint, create a subnet for the sole use of Network Firewall.    In Network Firewall, define the firewall behavior as follows:    Create stateless and stateful rule groups, to define the components of the network traffic filtering behavior that you want your firewall to have.    Create a firewall policy that uses your rule groups and specifies additional default traffic filtering behavior.      In Network Firewall, create a firewall and specify your new firewall policy and VPC subnets. Network Firewall creates a firewall endpoint in each subnet that you specify, with the behavior that's defined in the firewall policy.   In Amazon VPC, use ingress routing enhancements to route traffic through the new firewall endpoints.   After your firewall is established, you can add firewall endpoints for new Availability Zones by following the prior steps for the Amazon VPC setup and  firewall subnet definitions. You can also add endpoints to Availability Zones that you're using in the firewall, either for the same VPC  or for another VPC, by following the prior steps for the Amazon VPC setup, and defining the new VPC subnets as VPC endpoint associations.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NetworkFirewall: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct NetworkFirewall: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct NetworkFirewall: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3336,7 +3337,6 @@ public struct NetworkFirewall: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3348,7 +3348,7 @@ extension NetworkFirewall {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension NetworkFirewall {
     /// Return PaginatorSequence for operation ``getAnalysisReportResults(_:logger:)``.
     ///
@@ -3893,7 +3893,6 @@ extension NetworkFirewall {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.GetAnalysisReportResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.GetAnalysisReportResultsRequest {
@@ -3907,7 +3906,6 @@ extension NetworkFirewall.GetAnalysisReportResultsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListAnalysisReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListAnalysisReportsRequest {
@@ -3920,7 +3918,6 @@ extension NetworkFirewall.ListAnalysisReportsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListContainerAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListContainerAssociationsRequest {
@@ -3931,7 +3928,6 @@ extension NetworkFirewall.ListContainerAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListFirewallPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListFirewallPoliciesRequest {
@@ -3942,7 +3938,6 @@ extension NetworkFirewall.ListFirewallPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListFirewallsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListFirewallsRequest {
@@ -3954,7 +3949,6 @@ extension NetworkFirewall.ListFirewallsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListFlowOperationResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListFlowOperationResultsRequest {
@@ -3970,7 +3964,6 @@ extension NetworkFirewall.ListFlowOperationResultsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListFlowOperationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListFlowOperationsRequest {
@@ -3986,7 +3979,6 @@ extension NetworkFirewall.ListFlowOperationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListProxiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListProxiesRequest {
@@ -3997,7 +3989,6 @@ extension NetworkFirewall.ListProxiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListProxyConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListProxyConfigurationsRequest {
@@ -4008,7 +3999,6 @@ extension NetworkFirewall.ListProxyConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListProxyRuleGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListProxyRuleGroupsRequest {
@@ -4019,7 +4009,6 @@ extension NetworkFirewall.ListProxyRuleGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListRuleGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListRuleGroupsRequest {
@@ -4034,7 +4023,6 @@ extension NetworkFirewall.ListRuleGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListTLSInspectionConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListTLSInspectionConfigurationsRequest {
@@ -4045,7 +4033,6 @@ extension NetworkFirewall.ListTLSInspectionConfigurationsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListTagsForResourceRequest {
@@ -4057,7 +4044,6 @@ extension NetworkFirewall.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkFirewall.ListVpcEndpointAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkFirewall.ListVpcEndpointAssociationsRequest {

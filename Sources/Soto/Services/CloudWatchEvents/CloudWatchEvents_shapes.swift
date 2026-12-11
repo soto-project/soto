@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchEvents {
     // MARK: Enums
 
@@ -4411,7 +4410,6 @@ extension CloudWatchEvents {
 // MARK: - Errors
 
 /// Error enum for CloudWatchEvents
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudWatchEventsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

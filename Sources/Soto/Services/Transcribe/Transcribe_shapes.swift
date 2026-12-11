@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Transcribe {
     // MARK: Enums
 
@@ -4719,7 +4718,6 @@ extension Transcribe {
 // MARK: - Errors
 
 /// Error enum for Transcribe
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TranscribeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

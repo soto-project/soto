@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ServiceCatalog service.
 ///
 /// Service Catalog  Service Catalog enables organizations to create and manage catalogs of IT services that are approved for Amazon Web Services. To get the most out of this documentation, you should be familiar with the terminology discussed in Service Catalog Concepts.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ServiceCatalog: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ServiceCatalog: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct ServiceCatalog: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3606,7 +3607,6 @@ public struct ServiceCatalog: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3618,7 +3618,7 @@ extension ServiceCatalog {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ServiceCatalog {
     /// Return PaginatorSequence for operation ``describePortfolioShares(_:logger:)``.
     ///
@@ -4417,7 +4417,6 @@ extension ServiceCatalog {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.DescribePortfolioSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.DescribePortfolioSharesInput {
@@ -4430,7 +4429,6 @@ extension ServiceCatalog.DescribePortfolioSharesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.GetProvisionedProductOutputsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.GetProvisionedProductOutputsInput {
@@ -4445,7 +4443,6 @@ extension ServiceCatalog.GetProvisionedProductOutputsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListAcceptedPortfolioSharesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListAcceptedPortfolioSharesInput {
@@ -4458,7 +4455,6 @@ extension ServiceCatalog.ListAcceptedPortfolioSharesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListBudgetsForResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListBudgetsForResourceInput {
@@ -4471,7 +4467,6 @@ extension ServiceCatalog.ListBudgetsForResourceInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListConstraintsForPortfolioInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListConstraintsForPortfolioInput {
@@ -4485,7 +4480,6 @@ extension ServiceCatalog.ListConstraintsForPortfolioInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListLaunchPathsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListLaunchPathsInput {
@@ -4498,7 +4492,6 @@ extension ServiceCatalog.ListLaunchPathsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListOrganizationPortfolioAccessInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListOrganizationPortfolioAccessInput {
@@ -4512,7 +4505,6 @@ extension ServiceCatalog.ListOrganizationPortfolioAccessInput: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListPortfolioAccessInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListPortfolioAccessInput {
@@ -4526,7 +4518,6 @@ extension ServiceCatalog.ListPortfolioAccessInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListPortfoliosForProductInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListPortfoliosForProductInput {
@@ -4539,7 +4530,6 @@ extension ServiceCatalog.ListPortfoliosForProductInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListPortfoliosInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListPortfoliosInput {
@@ -4551,7 +4541,6 @@ extension ServiceCatalog.ListPortfoliosInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListPrincipalsForPortfolioInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListPrincipalsForPortfolioInput {
@@ -4564,7 +4553,6 @@ extension ServiceCatalog.ListPrincipalsForPortfolioInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListProvisioningArtifactsForServiceActionInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListProvisioningArtifactsForServiceActionInput {
@@ -4577,7 +4565,6 @@ extension ServiceCatalog.ListProvisioningArtifactsForServiceActionInput: AWSPagi
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListResourcesForTagOptionInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListResourcesForTagOptionInput {
@@ -4590,7 +4577,6 @@ extension ServiceCatalog.ListResourcesForTagOptionInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListServiceActionsForProvisioningArtifactInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListServiceActionsForProvisioningArtifactInput {
@@ -4604,7 +4590,6 @@ extension ServiceCatalog.ListServiceActionsForProvisioningArtifactInput: AWSPagi
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListServiceActionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListServiceActionsInput {
@@ -4616,7 +4601,6 @@ extension ServiceCatalog.ListServiceActionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.ListTagOptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.ListTagOptionsInput {
@@ -4628,7 +4612,6 @@ extension ServiceCatalog.ListTagOptionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.SearchProductsAsAdminInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.SearchProductsAsAdminInput {
@@ -4645,7 +4628,6 @@ extension ServiceCatalog.SearchProductsAsAdminInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.SearchProductsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.SearchProductsInput {
@@ -4660,7 +4642,6 @@ extension ServiceCatalog.SearchProductsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalog.SearchProvisionedProductsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalog.SearchProvisionedProductsInput {

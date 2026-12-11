@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS DirectoryService service.
 ///
 /// Directory Service Directory Service is a web service that makes it easy for you to setup and run directories in the Amazon Web Services cloud, or connect your Amazon Web Services resources with an existing self-managed Microsoft Active Directory. This guide provides detailed information about Directory Service operations, data types, parameters, and errors. For information about Directory Services features, see Directory Service and the Directory Service Administration Guide.  Amazon Web Services provides SDKs that consist of libraries and sample code for various programming languages and platforms (Java, Ruby, .Net, iOS, Android, etc.). The SDKs provide a convenient way to create programmatic access to Directory Service and other Amazon Web Services services. For more information about the Amazon Web Services SDKs, including how to download and install them, see Tools for Amazon Web Services.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DirectoryService: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct DirectoryService: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -105,6 +105,7 @@ public struct DirectoryService: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2844,7 +2845,6 @@ public struct DirectoryService: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2856,7 +2856,7 @@ extension DirectoryService {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DirectoryService {
     /// Return PaginatorSequence for operation ``describeClientAuthenticationSettings(_:logger:)``.
     ///
@@ -3435,7 +3435,6 @@ extension DirectoryService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeClientAuthenticationSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeClientAuthenticationSettingsRequest {
@@ -3448,7 +3447,6 @@ extension DirectoryService.DescribeClientAuthenticationSettingsRequest: AWSPagin
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeDirectoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeDirectoriesRequest {
@@ -3460,7 +3458,6 @@ extension DirectoryService.DescribeDirectoriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeDomainControllersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeDomainControllersRequest {
@@ -3473,7 +3470,6 @@ extension DirectoryService.DescribeDomainControllersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeLDAPSSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeLDAPSSettingsRequest {
@@ -3486,7 +3482,6 @@ extension DirectoryService.DescribeLDAPSSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeRegionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeRegionsRequest {
@@ -3498,7 +3493,6 @@ extension DirectoryService.DescribeRegionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeSharedDirectoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeSharedDirectoriesRequest {
@@ -3511,7 +3505,6 @@ extension DirectoryService.DescribeSharedDirectoriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeSnapshotsRequest {
@@ -3524,7 +3517,6 @@ extension DirectoryService.DescribeSnapshotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeTrustsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeTrustsRequest {
@@ -3537,7 +3529,6 @@ extension DirectoryService.DescribeTrustsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.DescribeUpdateDirectoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.DescribeUpdateDirectoryRequest {
@@ -3550,7 +3541,6 @@ extension DirectoryService.DescribeUpdateDirectoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.ListADAssessmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.ListADAssessmentsRequest {
@@ -3562,7 +3552,6 @@ extension DirectoryService.ListADAssessmentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.ListCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.ListCertificatesRequest {
@@ -3574,7 +3563,6 @@ extension DirectoryService.ListCertificatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.ListIpRoutesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.ListIpRoutesRequest {
@@ -3586,7 +3574,6 @@ extension DirectoryService.ListIpRoutesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.ListLogSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.ListLogSubscriptionsRequest {
@@ -3598,7 +3585,6 @@ extension DirectoryService.ListLogSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.ListSchemaExtensionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.ListSchemaExtensionsRequest {
@@ -3610,7 +3596,6 @@ extension DirectoryService.ListSchemaExtensionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryService.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DirectoryService.ListTagsForResourceRequest {
@@ -3624,7 +3609,7 @@ extension DirectoryService.ListTagsForResourceRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DirectoryService {
     /// Waiter for operation ``describeHybridADUpdate(_:logger:)``.
     ///

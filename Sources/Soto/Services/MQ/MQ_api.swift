@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MQ service.
 ///
 /// Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ that makes it easy to set up and operate message brokers in the cloud. A message broker allows software applications and components to communicate using various programming languages, operating systems, and formal messaging protocols.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MQ: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MQ: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct MQ: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1060,7 +1061,6 @@ public struct MQ: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MQ {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1072,7 +1072,7 @@ extension MQ {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MQ {
     /// Return PaginatorSequence for operation ``describeSharedResources(_:logger:)``.
     ///
@@ -1146,7 +1146,6 @@ extension MQ {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MQ.DescribeSharedResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MQ.DescribeSharedResourcesRequest {
@@ -1158,7 +1157,6 @@ extension MQ.DescribeSharedResourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MQ.ListBrokersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MQ.ListBrokersRequest {

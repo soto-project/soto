@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS EFS service.
 ///
 /// Amazon Elastic File System Amazon Elastic File System (Amazon EFS) provides simple, scalable file storage for use with Amazon EC2 Linux and Mac instances in the Amazon Web Services Cloud. With Amazon EFS, storage capacity is elastic, growing and shrinking automatically as you add and remove files, so that your applications have the storage they need, when they need it. For more information, see the Amazon Elastic File System API Reference and the Amazon Elastic File System User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EFS: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct EFS: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -136,6 +136,7 @@ public struct EFS: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1215,7 +1216,6 @@ public struct EFS: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1227,7 +1227,7 @@ extension EFS {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension EFS {
     /// Return PaginatorSequence for operation ``describeAccessPoints(_:logger:)``.
     ///
@@ -1466,7 +1466,6 @@ extension EFS {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS.DescribeAccessPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EFS.DescribeAccessPointsRequest {
@@ -1479,7 +1478,6 @@ extension EFS.DescribeAccessPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS.DescribeFileSystemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EFS.DescribeFileSystemsRequest {
@@ -1492,7 +1490,6 @@ extension EFS.DescribeFileSystemsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS.DescribeMountTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EFS.DescribeMountTargetsRequest {
@@ -1506,7 +1503,6 @@ extension EFS.DescribeMountTargetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS.DescribeReplicationConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EFS.DescribeReplicationConfigurationsRequest {
@@ -1518,7 +1514,6 @@ extension EFS.DescribeReplicationConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS.DescribeTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EFS.DescribeTagsRequest {
@@ -1530,7 +1525,6 @@ extension EFS.DescribeTagsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EFS.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EFS.ListTagsForResourceRequest {

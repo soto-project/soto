@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Neptune service.
 ///
 /// Amazon Neptune Amazon Neptune is a fast, reliable, fully-managed graph database service that makes it easy to build and run applications that work with highly connected datasets. The core of Amazon Neptune is a purpose-built, high-performance graph database engine optimized for storing billions of relationships and querying the graph with milliseconds latency. Amazon Neptune supports popular graph models Property Graph and W3C's RDF, and their respective query languages Apache TinkerPop Gremlin and SPARQL, allowing you to easily build queries that efficiently navigate highly connected datasets. Neptune powers graph use cases such as recommendation engines, fraud detection, knowledge graphs, drug discovery, and network security. This interface reference for Amazon Neptune contains documentation for a programming or command line interface you can use to manage Amazon Neptune. Note that Amazon Neptune is asynchronous, which means that some interfaces might require techniques such as polling or callback functions to determine when a command has been applied. In this reference, the parameter descriptions indicate whether a command is applied immediately, on the next instance reboot, or during the maintenance window. The reference structure is as follows, and we list following some related topics from the user guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Neptune: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Neptune: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -105,6 +105,7 @@ public struct Neptune: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3118,7 +3119,6 @@ public struct Neptune: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3130,7 +3130,7 @@ extension Neptune {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Neptune {
     /// Return PaginatorSequence for operation ``describeDBClusterEndpoints(_:logger:)``.
     ///
@@ -3833,7 +3833,6 @@ extension Neptune {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBClusterEndpointsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBClusterEndpointsMessage {
@@ -3847,7 +3846,6 @@ extension Neptune.DescribeDBClusterEndpointsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBClusterParameterGroupsMessage {
@@ -3860,7 +3858,6 @@ extension Neptune.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBClusterParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBClusterParametersMessage {
@@ -3874,7 +3871,6 @@ extension Neptune.DescribeDBClusterParametersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBClusterSnapshotsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBClusterSnapshotsMessage {
@@ -3891,7 +3887,6 @@ extension Neptune.DescribeDBClusterSnapshotsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBClustersMessage {
@@ -3904,7 +3899,6 @@ extension Neptune.DescribeDBClustersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBEngineVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBEngineVersionsMessage {
@@ -3922,7 +3916,6 @@ extension Neptune.DescribeDBEngineVersionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBInstancesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBInstancesMessage {
@@ -3935,7 +3928,6 @@ extension Neptune.DescribeDBInstancesMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBParameterGroupsMessage {
@@ -3948,7 +3940,6 @@ extension Neptune.DescribeDBParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBParametersMessage {
@@ -3962,7 +3953,6 @@ extension Neptune.DescribeDBParametersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeDBSubnetGroupsMessage {
@@ -3975,7 +3965,6 @@ extension Neptune.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeEngineDefaultParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeEngineDefaultParametersMessage {
@@ -3988,7 +3977,6 @@ extension Neptune.DescribeEngineDefaultParametersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeEventSubscriptionsMessage {
@@ -4001,7 +3989,6 @@ extension Neptune.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeEventsMessage {
@@ -4019,7 +4006,6 @@ extension Neptune.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeGlobalClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeGlobalClustersMessage {
@@ -4031,7 +4017,6 @@ extension Neptune.DescribeGlobalClustersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribeOrderableDBInstanceOptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribeOrderableDBInstanceOptionsMessage {
@@ -4048,7 +4033,6 @@ extension Neptune.DescribeOrderableDBInstanceOptionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Neptune.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Neptune.DescribePendingMaintenanceActionsMessage {
@@ -4063,7 +4047,7 @@ extension Neptune.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Neptune {
     /// Waiter for operation ``describeDBInstances(_:logger:)``.
     ///

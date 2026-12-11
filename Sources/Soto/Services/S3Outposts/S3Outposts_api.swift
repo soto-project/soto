@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS S3Outposts service.
 ///
 /// Amazon S3 on Outposts provides access to S3 on Outposts operations.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3Outposts: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct S3Outposts: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -139,6 +139,7 @@ public struct S3Outposts: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -339,7 +340,6 @@ public struct S3Outposts: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Outposts {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -351,7 +351,7 @@ extension S3Outposts {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension S3Outposts {
     /// Return PaginatorSequence for operation ``listEndpoints(_:logger:)``.
     ///
@@ -459,7 +459,6 @@ extension S3Outposts {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Outposts.ListEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Outposts.ListEndpointsRequest {
@@ -470,7 +469,6 @@ extension S3Outposts.ListEndpointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Outposts.ListOutpostsWithS3Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Outposts.ListOutpostsWithS3Request {
@@ -481,7 +479,6 @@ extension S3Outposts.ListOutpostsWithS3Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Outposts.ListSharedEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Outposts.ListSharedEndpointsRequest {

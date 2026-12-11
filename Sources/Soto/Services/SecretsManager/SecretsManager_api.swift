@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SecretsManager service.
 ///
 /// Amazon Web Services Secrets Manager Amazon Web Services Secrets Manager provides a service to enable you to store, manage, and retrieve, secrets. This guide provides descriptions of the Secrets Manager API. For more information about using this service, see the Amazon Web Services Secrets Manager User Guide.  API Version  This version of the Secrets Manager API Reference documents the Secrets Manager API version 2017-10-17. For a list of endpoints, see Amazon Web Services Secrets Manager  endpoints.  Support and Feedback for Amazon Web Services Secrets Manager  We welcome your feedback. Send your comments to awssecretsmanager-feedback@amazon.com, or post your feedback and questions in the Amazon Web Services Secrets Manager Discussion Forum. For more information about the Amazon Web Services Discussion Forums, see Forums Help.  Logging API Requests  Amazon Web Services Secrets Manager supports Amazon Web Services CloudTrail, a service that records Amazon Web Services API calls for your Amazon Web Services account and delivers log files to an Amazon S3 bucket. By using information that's collected by Amazon Web Services CloudTrail, you can determine the requests successfully made to Secrets Manager, who made the request, when it was made, and so on. For more about Amazon Web Services Secrets Manager and support for Amazon Web Services CloudTrail, see Logging Amazon Web Services Secrets Manager Events with Amazon Web Services CloudTrail in the Amazon Web Services Secrets Manager User Guide. To learn more about CloudTrail, including enabling it and find your log files, see the Amazon Web Services CloudTrail User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SecretsManager: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SecretsManager: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -153,6 +153,7 @@ public struct SecretsManager: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1026,7 +1027,6 @@ public struct SecretsManager: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecretsManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1038,7 +1038,7 @@ extension SecretsManager {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SecretsManager {
     /// Return PaginatorSequence for operation ``batchGetSecretValue(_:logger:)``.
     ///
@@ -1167,7 +1167,6 @@ extension SecretsManager {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecretsManager.BatchGetSecretValueRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecretsManager.BatchGetSecretValueRequest {
@@ -1180,7 +1179,6 @@ extension SecretsManager.BatchGetSecretValueRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecretsManager.ListSecretVersionIdsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecretsManager.ListSecretVersionIdsRequest {
@@ -1193,7 +1191,6 @@ extension SecretsManager.ListSecretVersionIdsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecretsManager.ListSecretsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecretsManager.ListSecretsRequest {

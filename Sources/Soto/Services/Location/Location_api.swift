@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Location service.
 ///
 /// "Suite of geospatial services including Maps, Places, Routes, Tracking, and Geofencing"
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Location: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Location: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -95,6 +95,7 @@ public struct Location: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2481,7 +2482,6 @@ public struct Location: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2493,7 +2493,7 @@ extension Location {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Location {
     /// Return PaginatorSequence for operation ``forecastGeofenceEvents(_:logger:)``.
     ///
@@ -2949,7 +2949,6 @@ extension Location {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ForecastGeofenceEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ForecastGeofenceEventsRequest {
@@ -2965,7 +2964,6 @@ extension Location.ForecastGeofenceEventsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.GetDevicePositionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.GetDevicePositionHistoryRequest {
@@ -2980,7 +2978,6 @@ extension Location.GetDevicePositionHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListDevicePositionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListDevicePositionsRequest {
@@ -2993,7 +2990,6 @@ extension Location.ListDevicePositionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListGeofenceCollectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListGeofenceCollectionsRequest {
@@ -3004,7 +3000,6 @@ extension Location.ListGeofenceCollectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListGeofencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListGeofencesRequest {
@@ -3016,7 +3011,6 @@ extension Location.ListGeofencesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListJobsRequest {
@@ -3028,7 +3022,6 @@ extension Location.ListJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListKeysRequest {
@@ -3040,7 +3033,6 @@ extension Location.ListKeysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListMapsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListMapsRequest {
@@ -3051,7 +3043,6 @@ extension Location.ListMapsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListPlaceIndexesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListPlaceIndexesRequest {
@@ -3062,7 +3053,6 @@ extension Location.ListPlaceIndexesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListRouteCalculatorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListRouteCalculatorsRequest {
@@ -3073,7 +3063,6 @@ extension Location.ListRouteCalculatorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListTrackerConsumersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListTrackerConsumersRequest {
@@ -3085,7 +3074,6 @@ extension Location.ListTrackerConsumersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Location.ListTrackersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Location.ListTrackersRequest {
@@ -3098,7 +3086,7 @@ extension Location.ListTrackersRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Location {
     /// Waiter for operation ``getJob(_:logger:)``.
     ///

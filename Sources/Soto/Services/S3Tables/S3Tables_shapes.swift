@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Tables {
     // MARK: Enums
 
@@ -3241,7 +3240,6 @@ extension S3Tables {
 // MARK: - Errors
 
 /// Error enum for S3Tables
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3TablesErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

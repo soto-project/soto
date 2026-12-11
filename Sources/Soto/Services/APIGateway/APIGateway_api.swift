@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS APIGateway service.
 ///
 /// Amazon API Gateway Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. API Gateway allows developers to securely connect mobile and web applications to APIs that run on Lambda, Amazon EC2, or other publicly addressable web services that are hosted outside of AWS.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct APIGateway: AWSService {
     // MARK: Member variables
 
@@ -48,6 +47,7 @@ public struct APIGateway: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -102,6 +102,7 @@ public struct APIGateway: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -158,6 +159,7 @@ public struct APIGateway: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -4723,7 +4725,6 @@ public struct APIGateway: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4735,7 +4736,7 @@ extension APIGateway {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension APIGateway {
     /// Return PaginatorSequence for operation ``getApiKeys(_:logger:)``.
     ///
@@ -5197,7 +5198,6 @@ extension APIGateway {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetApiKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetApiKeysRequest {
@@ -5211,7 +5211,6 @@ extension APIGateway.GetApiKeysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetBasePathMappingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetBasePathMappingsRequest {
@@ -5224,7 +5223,6 @@ extension APIGateway.GetBasePathMappingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetClientCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetClientCertificatesRequest {
@@ -5235,7 +5233,6 @@ extension APIGateway.GetClientCertificatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetDeploymentsRequest {
@@ -5247,7 +5244,6 @@ extension APIGateway.GetDeploymentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetDomainNamesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetDomainNamesRequest {
@@ -5259,7 +5255,6 @@ extension APIGateway.GetDomainNamesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetModelsRequest {
@@ -5271,7 +5266,6 @@ extension APIGateway.GetModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetResourcesRequest {
@@ -5284,7 +5278,6 @@ extension APIGateway.GetResourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetRestApisRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetRestApisRequest {
@@ -5295,7 +5288,6 @@ extension APIGateway.GetRestApisRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetUsagePlanKeysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetUsagePlanKeysRequest {
@@ -5308,7 +5300,6 @@ extension APIGateway.GetUsagePlanKeysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetUsagePlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetUsagePlansRequest {
@@ -5320,7 +5311,6 @@ extension APIGateway.GetUsagePlansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetUsageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetUsageRequest {
@@ -5335,7 +5325,6 @@ extension APIGateway.GetUsageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension APIGateway.GetVpcLinksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> APIGateway.GetVpcLinksRequest {

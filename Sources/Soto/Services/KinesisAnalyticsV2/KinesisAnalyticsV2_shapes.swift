@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisAnalyticsV2 {
     // MARK: Enums
 
@@ -5053,7 +5052,6 @@ extension KinesisAnalyticsV2 {
 // MARK: - Errors
 
 /// Error enum for KinesisAnalyticsV2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KinesisAnalyticsV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

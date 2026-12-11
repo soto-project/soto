@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS VerifiedPermissions service.
 ///
 /// Amazon Verified Permissions is a permissions management service from Amazon Web Services. You can use Verified Permissions to manage permissions for your application, and authorize user access based on those permissions. Using Verified Permissions, application developers can grant access based on information about the users, resources, and requested actions. You can also evaluate additional information like group membership, attributes of the resources, and session context, such as time of request and IP addresses. Verified Permissions manages these permissions by letting you create and store authorization policies for your applications, such as consumer-facing web sites and enterprise business systems. Verified Permissions uses Cedar as the policy language to express your permission requirements. Cedar supports both role-based access control (RBAC) and attribute-based access control (ABAC) authorization models. For more information about configuring, administering, and using Amazon Verified Permissions in your applications, see the Amazon Verified Permissions User Guide. For more information about the Cedar policy language, see the Cedar Policy Language Guide.  When you write Cedar policies that reference principals, resources and actions, you can define the unique identifiers used for each of those elements. We strongly recommend that you follow these best practices:    Use values like universally unique identifiers (UUIDs) for all principal and resource identifiers.  For example, if user jane leaves the company, and you later let someone else use the name jane, then that new user automatically gets access to everything granted by policies that still reference User::"jane". Cedar can’t distinguish between the new user and the old. This applies to both principal and resource identifiers. Always use identifiers that are guaranteed unique and never reused to ensure that you don’t unintentionally grant access because of the presence of an old identifier in a policy. Where you use a UUID for an entity, we recommend that you follow it with the // comment specifier and the ‘friendly’ name of your entity. This helps to make your policies easier to understand. For example: principal == User::"a1b2c3d4-e5f6-a1b2-c3d4-EXAMPLE11111", // alice    Do not include personally identifying, confidential, or sensitive information as part of the unique identifier for your principals or resources. These identifiers are included in log entries shared in CloudTrail trails.    Several operations return structures that appear similar, but have different purposes. As new functionality is added to the product, the structure used in a parameter of one operation might need to change in a way that wouldn't make sense for the same parameter in a different operation. To help you understand the purpose of each, the following naming convention is used for the structures:   Parameter type structures that end in Detail are used in Get operations.   Parameter type structures that end in Item are used in List operations.   Parameter type structures that use neither suffix are used in the mutating (create and update) operations.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct VerifiedPermissions: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct VerifiedPermissions: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -102,6 +102,7 @@ public struct VerifiedPermissions: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1321,7 +1322,6 @@ public struct VerifiedPermissions: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VerifiedPermissions {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1333,7 +1333,7 @@ extension VerifiedPermissions {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension VerifiedPermissions {
     /// Return PaginatorSequence for operation ``listIdentitySources(_:logger:)``.
     ///
@@ -1524,7 +1524,6 @@ extension VerifiedPermissions {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VerifiedPermissions.ListIdentitySourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VerifiedPermissions.ListIdentitySourcesInput {
@@ -1537,7 +1536,6 @@ extension VerifiedPermissions.ListIdentitySourcesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VerifiedPermissions.ListPoliciesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VerifiedPermissions.ListPoliciesInput {
@@ -1550,7 +1548,6 @@ extension VerifiedPermissions.ListPoliciesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VerifiedPermissions.ListPolicyStoreAliasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VerifiedPermissions.ListPolicyStoreAliasesInput {
@@ -1562,7 +1559,6 @@ extension VerifiedPermissions.ListPolicyStoreAliasesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VerifiedPermissions.ListPolicyStoresInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VerifiedPermissions.ListPolicyStoresInput {
@@ -1573,7 +1569,6 @@ extension VerifiedPermissions.ListPolicyStoresInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension VerifiedPermissions.ListPolicyTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> VerifiedPermissions.ListPolicyTemplatesInput {

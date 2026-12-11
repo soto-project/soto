@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS BedrockAgentCore service.
 ///
 /// Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane actions process and handle data or workloads within Amazon Web Services services.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockAgentCore: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct BedrockAgentCore: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct BedrockAgentCore: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1482,6 +1483,7 @@ public struct BedrockAgentCore: AWSService {
     }
 
     /// Executes a command in a runtime session container and streams the output back to the caller. This operation allows you to run shell commands within the agent runtime environment and receive real-time streaming responses including standard output and standard error. To invoke a command, you must specify the agent runtime ARN and a runtime session ID. The command execution supports streaming responses, allowing you to receive output as it becomes available through contentStart, contentDelta, and contentStop events. To use this operation, you must have the bedrock-agentcore:InvokeAgentRuntimeCommand permission.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeAgentRuntimeCommand(_ input: InvokeAgentRuntimeCommandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeAgentRuntimeCommandResponse {
@@ -1509,6 +1511,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - traceParent: The parent trace information for distributed tracing.
     ///   - traceState: The trace state information for distributed tracing.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeAgentRuntimeCommand(
         accept: String? = nil,
@@ -1576,6 +1579,7 @@ public struct BedrockAgentCore: AWSService {
     }
 
     /// Executes code within an active code interpreter session in Amazon Bedrock AgentCore. This operation processes the provided code, runs it in a secure environment, and returns the execution results including output, errors, and generated visualizations. To execute code, you must specify the code interpreter identifier, session ID, and the code to run in the arguments parameter. The operation returns a stream containing the execution results, which can include text output, error messages, and data visualizations. This operation is subject to request rate limiting based on your account's service quotas. The following operations are related to InvokeCodeInterpreter:    StartCodeInterpreterSession     GetCodeInterpreterSession
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeCodeInterpreter(_ input: InvokeCodeInterpreterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeCodeInterpreterResponse {
@@ -1598,6 +1602,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - traceId: The trace identifier for request tracking.
     ///   - traceParent: The parent trace information for distributed tracing.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeCodeInterpreter(
         arguments: ToolArguments? = nil,
@@ -1620,6 +1625,7 @@ public struct BedrockAgentCore: AWSService {
     }
 
     /// Operation to invoke a Harness.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeHarness(_ input: InvokeHarnessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeHarnessResponse {
@@ -1654,6 +1660,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - traceParent: W3C trace context parent header containing version, trace ID, parent span ID, and trace flags.
     ///   - traceState: W3C trace context state header for vendor-specific trace information.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeHarness(
         actorId: String? = nil,
@@ -2837,7 +2844,6 @@ public struct BedrockAgentCore: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2849,7 +2855,7 @@ extension BedrockAgentCore {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension BedrockAgentCore {
     /// Return PaginatorSequence for operation ``listABTests(_:logger:)``.
     ///
@@ -3310,7 +3316,6 @@ extension BedrockAgentCore {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListABTestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListABTestsRequest {
@@ -3321,7 +3326,6 @@ extension BedrockAgentCore.ListABTestsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListActorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListActorsInput {
@@ -3333,7 +3337,6 @@ extension BedrockAgentCore.ListActorsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListBatchEvaluationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListBatchEvaluationsRequest {
@@ -3344,7 +3347,6 @@ extension BedrockAgentCore.ListBatchEvaluationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListEventsInput {
@@ -3360,7 +3362,6 @@ extension BedrockAgentCore.ListEventsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListMemoryExtractionJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListMemoryExtractionJobsInput {
@@ -3373,7 +3374,6 @@ extension BedrockAgentCore.ListMemoryExtractionJobsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListMemoryRecordsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListMemoryRecordsInput {
@@ -3389,7 +3389,6 @@ extension BedrockAgentCore.ListMemoryRecordsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListPaymentInstrumentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListPaymentInstrumentsRequest {
@@ -3404,7 +3403,6 @@ extension BedrockAgentCore.ListPaymentInstrumentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListPaymentSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListPaymentSessionsRequest {
@@ -3418,7 +3416,6 @@ extension BedrockAgentCore.ListPaymentSessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListRecommendationsRequest {
@@ -3430,7 +3427,6 @@ extension BedrockAgentCore.ListRecommendationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.ListSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListSessionsInput {
@@ -3444,7 +3440,6 @@ extension BedrockAgentCore.ListSessionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentCore.RetrieveMemoryRecordsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.RetrieveMemoryRecordsInput {

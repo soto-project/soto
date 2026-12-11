@@ -30,7 +30,6 @@ import Foundation
 ///
 /// Amazon SES Mail Manager API The Amazon SES Mail Manager API contains operations and data types that comprise the Mail Manager feature of Amazon Simple Email Service (SES). Mail Manager is a set of Amazon SES email gateway features designed to help you strengthen your organization's email infrastructure, simplify email workflow management, and streamline email compliance control. To learn more, see the Mail Manager chapter in the Amazon SES Developer Guide.
 /// API Reference: https://w.amazon.com/bin/view/AWS/Border
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MailManager: AWSService {
     // MARK: Member variables
 
@@ -50,6 +49,7 @@ public struct MailManager: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -90,6 +90,7 @@ public struct MailManager: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2115,7 +2116,6 @@ public struct MailManager: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2127,7 +2127,7 @@ extension MailManager {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MailManager {
     /// Return PaginatorSequence for operation ``listAddonInstances(_:logger:)``.
     ///
@@ -2553,7 +2553,6 @@ extension MailManager {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListAddonInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListAddonInstancesRequest {
@@ -2564,7 +2563,6 @@ extension MailManager.ListAddonInstancesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListAddonSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListAddonSubscriptionsRequest {
@@ -2575,7 +2573,6 @@ extension MailManager.ListAddonSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListAddressListImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListAddressListImportJobsRequest {
@@ -2587,7 +2584,6 @@ extension MailManager.ListAddressListImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListAddressListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListAddressListsRequest {
@@ -2598,7 +2594,6 @@ extension MailManager.ListAddressListsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListArchiveExportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListArchiveExportsRequest {
@@ -2610,7 +2605,6 @@ extension MailManager.ListArchiveExportsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListArchiveSearchesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListArchiveSearchesRequest {
@@ -2622,7 +2616,6 @@ extension MailManager.ListArchiveSearchesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListArchivesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListArchivesRequest {
@@ -2633,7 +2626,6 @@ extension MailManager.ListArchivesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListIngressPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListIngressPointsRequest {
@@ -2644,7 +2636,6 @@ extension MailManager.ListIngressPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListMembersOfAddressListRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListMembersOfAddressListRequest {
@@ -2657,7 +2648,6 @@ extension MailManager.ListMembersOfAddressListRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListRelaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListRelaysRequest {
@@ -2668,7 +2658,6 @@ extension MailManager.ListRelaysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListRuleSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListRuleSetsRequest {
@@ -2679,7 +2668,6 @@ extension MailManager.ListRuleSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MailManager.ListTrafficPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListTrafficPoliciesRequest {

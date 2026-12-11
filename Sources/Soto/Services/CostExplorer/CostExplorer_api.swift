@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CostExplorer service.
 ///
 /// You can use the Cost Explorer API to programmatically query your cost and usage data. You can query for aggregated data such as total monthly costs or total daily usage. You can also query for granular data. This might include the number of daily write operations for Amazon DynamoDB database tables in your production environment.  Service Endpoint The Cost Explorer API provides the following endpoint:    https://ce.us-east-1.amazonaws.com    For information about the costs that are associated with the Cost Explorer API, see Amazon Web Services Cost Management Pricing.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CostExplorer: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CostExplorer: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -104,6 +104,7 @@ public struct CostExplorer: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1951,7 +1952,6 @@ public struct CostExplorer: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1963,7 +1963,7 @@ extension CostExplorer {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CostExplorer {
     /// Return PaginatorSequence for operation ``getAnomalies(_:logger:)``.
     ///
@@ -2626,7 +2626,6 @@ extension CostExplorer {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetAnomaliesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetAnomaliesRequest {
@@ -2641,7 +2640,6 @@ extension CostExplorer.GetAnomaliesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetAnomalyMonitorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetAnomalyMonitorsRequest {
@@ -2653,7 +2651,6 @@ extension CostExplorer.GetAnomalyMonitorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetAnomalySubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetAnomalySubscriptionsRequest {
@@ -2666,7 +2663,6 @@ extension CostExplorer.GetAnomalySubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetCostAndUsageComparisonsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetCostAndUsageComparisonsRequest {
@@ -2683,7 +2679,6 @@ extension CostExplorer.GetCostAndUsageComparisonsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetCostComparisonDriversRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetCostComparisonDriversRequest {
@@ -2700,7 +2695,6 @@ extension CostExplorer.GetCostComparisonDriversRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetReservationPurchaseRecommendationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetReservationPurchaseRecommendationRequest {
@@ -2719,7 +2713,6 @@ extension CostExplorer.GetReservationPurchaseRecommendationRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetRightsizingRecommendationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetRightsizingRecommendationRequest {
@@ -2733,7 +2726,6 @@ extension CostExplorer.GetRightsizingRecommendationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetSavingsPlansCoverageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetSavingsPlansCoverageRequest {
@@ -2750,7 +2742,6 @@ extension CostExplorer.GetSavingsPlansCoverageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.GetSavingsPlansUtilizationDetailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.GetSavingsPlansUtilizationDetailsRequest {
@@ -2765,7 +2756,6 @@ extension CostExplorer.GetSavingsPlansUtilizationDetailsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.ListCommitmentPurchaseAnalysesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.ListCommitmentPurchaseAnalysesRequest {
@@ -2778,7 +2768,6 @@ extension CostExplorer.ListCommitmentPurchaseAnalysesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.ListCostAllocationTagBackfillHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.ListCostAllocationTagBackfillHistoryRequest {
@@ -2789,7 +2778,6 @@ extension CostExplorer.ListCostAllocationTagBackfillHistoryRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.ListCostAllocationTagsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.ListCostAllocationTagsRequest {
@@ -2803,7 +2791,6 @@ extension CostExplorer.ListCostAllocationTagsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.ListCostCategoryDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.ListCostCategoryDefinitionsRequest {
@@ -2816,7 +2803,6 @@ extension CostExplorer.ListCostCategoryDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.ListCostCategoryResourceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.ListCostCategoryResourceAssociationsRequest {
@@ -2828,7 +2814,6 @@ extension CostExplorer.ListCostCategoryResourceAssociationsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostExplorer.ListSavingsPlansPurchaseRecommendationGenerationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostExplorer.ListSavingsPlansPurchaseRecommendationGenerationRequest {

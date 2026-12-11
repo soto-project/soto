@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Finspace service.
 ///
 /// The FinSpace management service provides the APIs for managing FinSpace environments.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Finspace: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Finspace: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Finspace: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2041,7 +2042,6 @@ public struct Finspace: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2053,7 +2053,7 @@ extension Finspace {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Finspace {
     /// Return PaginatorSequence for operation ``listKxChangesets(_:logger:)``.
     ///
@@ -2284,7 +2284,6 @@ extension Finspace {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace.ListKxChangesetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Finspace.ListKxChangesetsRequest {
@@ -2297,7 +2296,6 @@ extension Finspace.ListKxChangesetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace.ListKxClusterNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Finspace.ListKxClusterNodesRequest {
@@ -2310,7 +2308,6 @@ extension Finspace.ListKxClusterNodesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace.ListKxDatabasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Finspace.ListKxDatabasesRequest {
@@ -2322,7 +2319,6 @@ extension Finspace.ListKxDatabasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace.ListKxDataviewsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Finspace.ListKxDataviewsRequest {
@@ -2335,7 +2331,6 @@ extension Finspace.ListKxDataviewsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace.ListKxEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Finspace.ListKxEnvironmentsRequest {
@@ -2346,7 +2341,6 @@ extension Finspace.ListKxEnvironmentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Finspace.ListKxScalingGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Finspace.ListKxScalingGroupsRequest {

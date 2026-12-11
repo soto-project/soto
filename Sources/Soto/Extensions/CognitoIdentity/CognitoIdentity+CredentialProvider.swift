@@ -22,7 +22,6 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(Soto 8.0, *)
 extension CognitoIdentity {
     struct IdentityCredentialProvider: CredentialProvider {
         let client: AWSClient
@@ -30,6 +29,7 @@ extension CognitoIdentity {
         let identityProvider: IdentityProvider
         let identityPoolId: String
 
+        @available(Soto 8.0, *)
         init(
             identityPoolId: String,
             identityProvider: IdentityProviderFactory,
@@ -72,7 +72,6 @@ extension CognitoIdentity {
     }
 }
 
-@available(Soto 8.0, *)
 extension CredentialProviderFactory {
     /// Use CognitoIdentity GetId and GetCredentialsForIdentity to provide credentials
     /// - Parameters:
@@ -80,6 +79,7 @@ extension CredentialProviderFactory {
     ///   - logins: Optional tokens for authenticating login
     ///   - region: Region where we can find the identity pool
     ///   - logger: Logger
+    @available(Soto 8.0, *)
     public static func cognitoIdentity(
         identityPoolId: String,
         logins: [String: String]?,
@@ -126,6 +126,7 @@ extension CredentialProviderFactory {
     ///   - region: Region where we can find the identity pool
     ///   - retryPolicy: Retry policy for AWS service requests performed by credential provider
     ///   - logger: Logger
+    @available(Soto 8.0, *)
     public static func cognitoIdentity(
         identityPoolId: String,
         identityProvider: IdentityProviderFactory,

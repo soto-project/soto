@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MarketplaceAgreement service.
 ///
 /// AWS Marketplace is a curated digital catalog that customers can use to find, buy, deploy, and manage third-party software, data, and services to build solutions and run their businesses. The AWS Marketplace Agreement Service provides an API interface that helps AWS Marketplace sellers and buyers manage their product-related agreements, including listing, searching, creating, and filtering agreements.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MarketplaceAgreement: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MarketplaceAgreement: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -98,6 +98,7 @@ public struct MarketplaceAgreement: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1051,7 +1052,6 @@ public struct MarketplaceAgreement: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1063,7 +1063,7 @@ extension MarketplaceAgreement {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MarketplaceAgreement {
     /// Return PaginatorSequence for operation ``getAgreementEntitlements(_:logger:)``.
     ///
@@ -1431,7 +1431,6 @@ extension MarketplaceAgreement {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.GetAgreementEntitlementsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.GetAgreementEntitlementsInput {
@@ -1443,7 +1442,6 @@ extension MarketplaceAgreement.GetAgreementEntitlementsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.GetAgreementTermsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.GetAgreementTermsInput {
@@ -1455,7 +1453,6 @@ extension MarketplaceAgreement.GetAgreementTermsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.ListAgreementCancellationRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.ListAgreementCancellationRequestsInput {
@@ -1471,7 +1468,6 @@ extension MarketplaceAgreement.ListAgreementCancellationRequestsInput: AWSPagina
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.ListAgreementChargesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.ListAgreementChargesInput {
@@ -1485,7 +1481,6 @@ extension MarketplaceAgreement.ListAgreementChargesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.ListAgreementInvoiceLineItemsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.ListAgreementInvoiceLineItemsInput {
@@ -1503,7 +1498,6 @@ extension MarketplaceAgreement.ListAgreementInvoiceLineItemsInput: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.ListAgreementPaymentRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.ListAgreementPaymentRequestsInput {
@@ -1519,7 +1513,6 @@ extension MarketplaceAgreement.ListAgreementPaymentRequestsInput: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.ListBillingAdjustmentRequestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.ListBillingAdjustmentRequestsInput {
@@ -1536,7 +1529,6 @@ extension MarketplaceAgreement.ListBillingAdjustmentRequestsInput: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceAgreement.SearchAgreementsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.SearchAgreementsInput {

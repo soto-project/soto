@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppStream {
     // MARK: Enums
 
@@ -6674,7 +6673,6 @@ extension AppStream {
 // MARK: - Errors
 
 /// Error enum for AppStream
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppStreamErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

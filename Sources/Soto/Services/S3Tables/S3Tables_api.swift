@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS S3Tables service.
 ///
 /// An Amazon S3 table represents a structured dataset consisting of tabular data in Apache Parquet format and related metadata. This data is stored inside an S3 table as a subresource. All tables in a table bucket are stored in the Apache Iceberg table format. Through integration with the Amazon Web Services Glue Data Catalog you can interact with your tables using Amazon Web Services analytics services, such as Amazon Athena and Amazon Redshift. Amazon S3 manages maintenance of your tables through automatic file compaction and snapshot management. For more information, see Amazon S3 table buckets.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3Tables: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct S3Tables: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct S3Tables: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1757,7 +1758,6 @@ public struct S3Tables: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Tables {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1769,7 +1769,7 @@ extension S3Tables {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension S3Tables {
     /// Return PaginatorSequence for operation ``listNamespaces(_:logger:)``.
     ///
@@ -1895,7 +1895,6 @@ extension S3Tables {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Tables.ListNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Tables.ListNamespacesRequest {
@@ -1908,7 +1907,6 @@ extension S3Tables.ListNamespacesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Tables.ListTableBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Tables.ListTableBucketsRequest {
@@ -1921,7 +1919,6 @@ extension S3Tables.ListTableBucketsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Tables.ListTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Tables.ListTablesRequest {

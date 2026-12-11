@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS WorkDocs service.
 ///
 /// The Amazon WorkDocs API is designed for the following use cases:   File Migration: File migration applications are supported for users who want to migrate their files from an on-premises or off-premises file system or service. Users can insert files into a user directory structure, as well as allow for basic metadata changes, such as modifications to the permissions of files.   Security: Support security applications are supported for users who have additional security needs, such as antivirus or data loss prevention. The API actions, along with CloudTrail, allow these applications to detect when changes occur in Amazon WorkDocs. Then, the application can take the necessary actions and replace the target file. If the target file violates the policy, the application can also choose to email the user.   eDiscovery/Analytics: General administrative applications are supported, such as eDiscovery and analytics. These applications can choose to mimic or record the actions in an Amazon WorkDocs site, along with CloudTrail, to replicate data for eDiscovery, backup, or analytical applications.   All Amazon WorkDocs API actions are Amazon authenticated and certificate-signed. They not only require the use of the Amazon Web Services SDK, but also allow for the exclusive use of IAM users and roles to help facilitate access, trust, and permission policies. By creating a role and allowing an IAM user to access the Amazon WorkDocs site, the IAM user gains full administrative visibility into the entire Amazon WorkDocs site (or as set in the IAM policy). This includes, but is not limited to, the ability to modify file permissions and upload any file to any user. This allows developers to perform the three use cases above, as well as give users the ability to grant access on a selective basis using the IAM model.  The pricing for Amazon WorkDocs APIs varies depending on the API call type for these actions:    READ  (Get*)     WRITE (Activate*, Add*, Create*, Deactivate*, Initiate*, Update*)     LIST (Describe*)     DELETE*, CANCEL    For information about Amazon WorkDocs API pricing, see Amazon WorkDocs Pricing.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkDocs: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct WorkDocs: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -96,6 +96,7 @@ public struct WorkDocs: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1866,7 +1867,6 @@ public struct WorkDocs: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1878,7 +1878,7 @@ extension WorkDocs {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension WorkDocs {
     /// Return PaginatorSequence for operation ``describeActivities(_:logger:)``.
     ///
@@ -2353,7 +2353,6 @@ extension WorkDocs {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeActivitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeActivitiesRequest {
@@ -2372,7 +2371,6 @@ extension WorkDocs.DescribeActivitiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeCommentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeCommentsRequest {
@@ -2386,7 +2384,6 @@ extension WorkDocs.DescribeCommentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeDocumentVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeDocumentVersionsRequest {
@@ -2401,7 +2398,6 @@ extension WorkDocs.DescribeDocumentVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeFolderContentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeFolderContentsRequest {
@@ -2418,7 +2414,6 @@ extension WorkDocs.DescribeFolderContentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeGroupsRequest {
@@ -2432,7 +2427,6 @@ extension WorkDocs.DescribeGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeNotificationSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeNotificationSubscriptionsRequest {
@@ -2444,7 +2438,6 @@ extension WorkDocs.DescribeNotificationSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeResourcePermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeResourcePermissionsRequest {
@@ -2458,7 +2451,6 @@ extension WorkDocs.DescribeResourcePermissionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeRootFoldersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeRootFoldersRequest {
@@ -2470,7 +2462,6 @@ extension WorkDocs.DescribeRootFoldersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.DescribeUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.DescribeUsersRequest {
@@ -2489,7 +2480,6 @@ extension WorkDocs.DescribeUsersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkDocs.SearchResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkDocs.SearchResourcesRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS QBusiness service.
 ///
 /// This is the Amazon Q Business API Reference. Amazon Q Business is a fully managed, generative-AI powered enterprise chat assistant that you can deploy within your organization. Amazon Q Business enhances employee productivity by supporting key tasks such as question-answering, knowledge discovery, writing email messages, summarizing text, drafting document outlines, and brainstorming ideas. Users ask questions of Amazon Q Business and get answers that are presented in a conversational manner. For an introduction to the service, see the  Amazon Q Business User Guide . For an overview of the Amazon Q Business APIs, see Overview of Amazon Q Business API operations. For information about the IAM access control permissions you need to use this API, see IAM roles for Amazon Q Business in the Amazon Q Business User Guide. The following resources provide additional information about using the Amazon Q Business API:     Setting up for Amazon Q Business       Amazon Q Business CLI Reference       Amazon Web Services General Reference
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QBusiness: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct QBusiness: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -170,6 +170,7 @@ public struct QBusiness: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -350,6 +351,7 @@ public struct QBusiness: AWSService {
     }
 
     /// Starts or continues a streaming Amazon Q Business conversation.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func chat(_ input: ChatInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ChatOutput {
@@ -373,6 +375,7 @@ public struct QBusiness: AWSService {
     ///   - userGroups: The group names that a user associated with the chat input belongs to.
     ///   - userId: The identifier of the user attached to the chat input.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func chat(
         applicationId: String,
@@ -3451,7 +3454,6 @@ public struct QBusiness: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3463,7 +3465,7 @@ extension QBusiness {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension QBusiness {
     /// Return PaginatorSequence for operation ``getChatControlsConfiguration(_:logger:)``.
     ///
@@ -4260,7 +4262,6 @@ extension QBusiness {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.GetChatControlsConfigurationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.GetChatControlsConfigurationRequest {
@@ -4272,7 +4273,6 @@ extension QBusiness.GetChatControlsConfigurationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListApplicationsRequest {
@@ -4283,7 +4283,6 @@ extension QBusiness.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListAttachmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListAttachmentsRequest {
@@ -4297,7 +4296,6 @@ extension QBusiness.ListAttachmentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListChatResponseConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListChatResponseConfigurationsRequest {
@@ -4309,7 +4307,6 @@ extension QBusiness.ListChatResponseConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListConversationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListConversationsRequest {
@@ -4322,7 +4319,6 @@ extension QBusiness.ListConversationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListDataAccessorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListDataAccessorsRequest {
@@ -4334,7 +4330,6 @@ extension QBusiness.ListDataAccessorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListDataSourceSyncJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListDataSourceSyncJobsRequest {
@@ -4351,7 +4346,6 @@ extension QBusiness.ListDataSourceSyncJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListDataSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListDataSourcesRequest {
@@ -4364,7 +4358,6 @@ extension QBusiness.ListDataSourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListDocumentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListDocumentsRequest {
@@ -4378,7 +4371,6 @@ extension QBusiness.ListDocumentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListGroupsRequest {
@@ -4393,7 +4385,6 @@ extension QBusiness.ListGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListIndicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListIndicesRequest {
@@ -4405,7 +4396,6 @@ extension QBusiness.ListIndicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListMessagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListMessagesRequest {
@@ -4419,7 +4409,6 @@ extension QBusiness.ListMessagesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListPluginActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListPluginActionsRequest {
@@ -4432,7 +4421,6 @@ extension QBusiness.ListPluginActionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListPluginTypeActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListPluginTypeActionsRequest {
@@ -4444,7 +4432,6 @@ extension QBusiness.ListPluginTypeActionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListPluginTypeMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListPluginTypeMetadataRequest {
@@ -4455,7 +4442,6 @@ extension QBusiness.ListPluginTypeMetadataRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListPluginsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListPluginsRequest {
@@ -4467,7 +4453,6 @@ extension QBusiness.ListPluginsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListRetrieversRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListRetrieversRequest {
@@ -4479,7 +4464,6 @@ extension QBusiness.ListRetrieversRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListSubscriptionsRequest {
@@ -4491,7 +4475,6 @@ extension QBusiness.ListSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.ListWebExperiencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.ListWebExperiencesRequest {
@@ -4503,7 +4486,6 @@ extension QBusiness.ListWebExperiencesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QBusiness.SearchRelevantContentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QBusiness.SearchRelevantContentRequest {

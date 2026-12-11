@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS M2 service.
 ///
 /// Amazon Web Services Mainframe Modernization provides tools and resources to help you plan and implement migration and modernization from mainframes to Amazon Web Services managed runtime environments. It provides tools for analyzing existing mainframe applications, developing or updating mainframe applications using COBOL or PL/I, and implementing an automated pipeline for continuous integration and continuous delivery (CI/CD) of the applications.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct M2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct M2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct M2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1441,7 +1442,6 @@ public struct M2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1453,7 +1453,7 @@ extension M2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension M2 {
     /// Return PaginatorSequence for operation ``listApplicationVersions(_:logger:)``.
     ///
@@ -1856,7 +1856,6 @@ extension M2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListApplicationVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListApplicationVersionsRequest {
@@ -1868,7 +1867,6 @@ extension M2.ListApplicationVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListApplicationsRequest {
@@ -1881,7 +1879,6 @@ extension M2.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListBatchJobDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListBatchJobDefinitionsRequest {
@@ -1894,7 +1891,6 @@ extension M2.ListBatchJobDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListBatchJobExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListBatchJobExecutionsRequest {
@@ -1911,7 +1907,6 @@ extension M2.ListBatchJobExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListDataSetExportHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListDataSetExportHistoryRequest {
@@ -1923,7 +1918,6 @@ extension M2.ListDataSetExportHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListDataSetImportHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListDataSetImportHistoryRequest {
@@ -1935,7 +1929,6 @@ extension M2.ListDataSetImportHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListDataSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListDataSetsRequest {
@@ -1949,7 +1942,6 @@ extension M2.ListDataSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListDeploymentsRequest {
@@ -1961,7 +1953,6 @@ extension M2.ListDeploymentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListEngineVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListEngineVersionsRequest {
@@ -1973,7 +1964,6 @@ extension M2.ListEngineVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension M2.ListEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> M2.ListEnvironmentsRequest {

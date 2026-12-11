@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ElasticLoadBalancingV2 service.
 ///
 /// Elastic Load Balancing A load balancer distributes incoming traffic across targets, such as your EC2 instances. This enables you to increase the availability of your application. The load balancer also monitors the health of its registered targets and ensures that it routes traffic only to healthy targets. You configure your load balancer to accept incoming traffic by specifying one or more listeners, which are configured with a protocol and port number for connections from clients to the load balancer. You configure a target group with a protocol and port number for connections from the load balancer to the targets, and with health check settings to be used when checking the health status of the targets. Elastic Load Balancing supports the following types of load balancers: Application Load Balancers, Network Load Balancers, Gateway Load Balancers, and Classic Load Balancers. This reference covers the following load balancer types:   Application Load Balancer - Operates at the application layer (layer 7) and supports HTTP and HTTPS.   Network Load Balancer - Operates at the transport layer (layer 4) and supports TCP, TLS, UDP, and QUIC.   Gateway Load Balancer - Operates at the network layer (layer 3).   For more information, see the Elastic Load Balancing User Guide. All Elastic Load Balancing operations are idempotent, which means that they complete at most one time. If you repeat an operation, it succeeds.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticLoadBalancingV2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct ElasticLoadBalancingV2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1968,7 +1969,6 @@ public struct ElasticLoadBalancingV2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1980,7 +1980,7 @@ extension ElasticLoadBalancingV2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElasticLoadBalancingV2 {
     /// Return PaginatorSequence for operation ``describeAccountLimits(_:logger:)``.
     ///
@@ -2334,7 +2334,6 @@ extension ElasticLoadBalancingV2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeAccountLimitsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeAccountLimitsInput {
@@ -2345,7 +2344,6 @@ extension ElasticLoadBalancingV2.DescribeAccountLimitsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeListenerCertificatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeListenerCertificatesInput {
@@ -2357,7 +2355,6 @@ extension ElasticLoadBalancingV2.DescribeListenerCertificatesInput: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeListenersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeListenersInput {
@@ -2370,7 +2367,6 @@ extension ElasticLoadBalancingV2.DescribeListenersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeLoadBalancersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeLoadBalancersInput {
@@ -2383,7 +2379,6 @@ extension ElasticLoadBalancingV2.DescribeLoadBalancersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeRulesInput {
@@ -2396,7 +2391,6 @@ extension ElasticLoadBalancingV2.DescribeRulesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeTargetGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeTargetGroupsInput {
@@ -2410,7 +2404,6 @@ extension ElasticLoadBalancingV2.DescribeTargetGroupsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeTrustStoreAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeTrustStoreAssociationsInput {
@@ -2422,7 +2415,6 @@ extension ElasticLoadBalancingV2.DescribeTrustStoreAssociationsInput: AWSPaginat
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeTrustStoreRevocationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeTrustStoreRevocationsInput {
@@ -2435,7 +2427,6 @@ extension ElasticLoadBalancingV2.DescribeTrustStoreRevocationsInput: AWSPaginate
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancingV2.DescribeTrustStoresInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancingV2.DescribeTrustStoresInput {
@@ -2450,7 +2441,7 @@ extension ElasticLoadBalancingV2.DescribeTrustStoresInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElasticLoadBalancingV2 {
     /// Waiter for operation ``describeLoadBalancers(_:logger:)``.
     ///

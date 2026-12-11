@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS DocDB service.
 ///
 /// Amazon DocumentDB is a fast, reliable, and fully managed database service.  Amazon DocumentDB makes it easy to set up, operate, and scale MongoDB-compatible databases in the cloud.  With Amazon DocumentDB, you can run the same application code and use the same drivers and tools that you use with MongoDB.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DocDB: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct DocDB: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -105,6 +105,7 @@ public struct DocDB: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2386,7 +2387,6 @@ public struct DocDB: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2398,7 +2398,7 @@ extension DocDB {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DocDB {
     /// Return PaginatorSequence for operation ``describeCertificates(_:logger:)``.
     ///
@@ -2978,7 +2978,6 @@ extension DocDB {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeCertificatesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeCertificatesMessage {
@@ -2991,7 +2990,6 @@ extension DocDB.DescribeCertificatesMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBClusterParameterGroupsMessage {
@@ -3004,7 +3002,6 @@ extension DocDB.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBClusterParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBClusterParametersMessage {
@@ -3018,7 +3015,6 @@ extension DocDB.DescribeDBClusterParametersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBClusterSnapshotsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBClusterSnapshotsMessage {
@@ -3035,7 +3031,6 @@ extension DocDB.DescribeDBClusterSnapshotsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBClustersMessage {
@@ -3048,7 +3043,6 @@ extension DocDB.DescribeDBClustersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBEngineVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBEngineVersionsMessage {
@@ -3066,7 +3060,6 @@ extension DocDB.DescribeDBEngineVersionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBInstancesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBInstancesMessage {
@@ -3079,7 +3072,6 @@ extension DocDB.DescribeDBInstancesMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeDBSubnetGroupsMessage {
@@ -3092,7 +3084,6 @@ extension DocDB.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeEventSubscriptionsMessage {
@@ -3105,7 +3096,6 @@ extension DocDB.DescribeEventSubscriptionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeEventsMessage {
@@ -3123,7 +3113,6 @@ extension DocDB.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeGlobalClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeGlobalClustersMessage {
@@ -3136,7 +3125,6 @@ extension DocDB.DescribeGlobalClustersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribeOrderableDBInstanceOptionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribeOrderableDBInstanceOptionsMessage {
@@ -3153,7 +3141,6 @@ extension DocDB.DescribeOrderableDBInstanceOptionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDB.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDB.DescribePendingMaintenanceActionsMessage {
@@ -3168,7 +3155,7 @@ extension DocDB.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DocDB {
     /// Waiter for operation ``describeDBInstances(_:logger:)``.
     ///

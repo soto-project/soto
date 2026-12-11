@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudWatchLogs {
     // MARK: Enums
 
@@ -4417,6 +4416,7 @@ extension CloudWatchLogs {
         }
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct GetLogObjectResponse: AWSDecodableShape {
         /// A stream of structured log data returned by the GetLogObject operation. This stream contains log events with their associated metadata and extracted fields.
         public let fieldStream: AWSEventStream<GetLogObjectResponseStream>?
@@ -8475,6 +8475,7 @@ extension CloudWatchLogs {
         }
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartLiveTailResponse: AWSDecodableShape {
         /// An object that includes the stream returned by your request. It can include both log events and exceptions.
         public let responseStream: AWSEventStream<StartLiveTailResponseStream>?
@@ -9533,7 +9534,6 @@ extension CloudWatchLogs {
 // MARK: - Errors
 
 /// Error enum for CloudWatchLogs
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudWatchLogsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

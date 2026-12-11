@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS RUM service.
 ///
 /// With Amazon CloudWatch RUM, you can perform real-user monitoring to collect client-side data about your web application performance from actual user sessions in real time. The data collected includes page load times, client-side errors, and user behavior. When you view this data, you can see it all aggregated together and also see breakdowns by the browsers and devices that your customers use. You can use the collected data to quickly identify and debug client-side performance issues. CloudWatch RUM helps you visualize anomalies in your application performance and find relevant debugging data such as error messages, stack traces, and user sessions. You can also use RUM to understand the range of end-user impact including the number of users, geolocations, and browsers used.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RUM: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct RUM: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct RUM: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -860,7 +861,6 @@ public struct RUM: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RUM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -872,7 +872,7 @@ extension RUM {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension RUM {
     /// Return PaginatorSequence for operation ``batchGetRumMetricDefinitions(_:logger:)``.
     ///
@@ -1032,7 +1032,6 @@ extension RUM {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RUM.BatchGetRumMetricDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RUM.BatchGetRumMetricDefinitionsRequest {
@@ -1046,7 +1045,6 @@ extension RUM.BatchGetRumMetricDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RUM.GetAppMonitorDataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RUM.GetAppMonitorDataRequest {
@@ -1060,7 +1058,6 @@ extension RUM.GetAppMonitorDataRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RUM.ListAppMonitorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RUM.ListAppMonitorsRequest {
@@ -1071,7 +1068,6 @@ extension RUM.ListAppMonitorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RUM.ListRumMetricsDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RUM.ListRumMetricsDestinationsRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SageMaker service.
 ///
 /// Provides APIs for creating and managing SageMaker resources.  Other Resources:    SageMaker Developer Guide     Amazon Augmented AI Runtime API Reference
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMaker: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SageMaker: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -130,6 +130,7 @@ public struct SageMaker: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -16185,7 +16186,6 @@ public struct SageMaker: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -16197,7 +16197,7 @@ extension SageMaker {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SageMaker {
     /// Return PaginatorSequence for operation ``createHubContentPresignedUrls(_:logger:)``.
     ///
@@ -20863,7 +20863,6 @@ extension SageMaker {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.CreateHubContentPresignedUrlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.CreateHubContentPresignedUrlsRequest {
@@ -20879,7 +20878,6 @@ extension SageMaker.CreateHubContentPresignedUrlsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.DescribeTrainingPlanExtensionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.DescribeTrainingPlanExtensionHistoryRequest {
@@ -20891,7 +20889,6 @@ extension SageMaker.DescribeTrainingPlanExtensionHistoryRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAIBenchmarkJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAIBenchmarkJobsRequest {
@@ -20908,7 +20905,6 @@ extension SageMaker.ListAIBenchmarkJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAIRecommendationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAIRecommendationJobsRequest {
@@ -20925,7 +20921,6 @@ extension SageMaker.ListAIRecommendationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAIWorkloadConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAIWorkloadConfigsRequest {
@@ -20941,7 +20936,6 @@ extension SageMaker.ListAIWorkloadConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListActionsRequest {
@@ -20958,7 +20952,6 @@ extension SageMaker.ListActionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAlgorithmsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAlgorithmsInput {
@@ -20974,7 +20967,6 @@ extension SageMaker.ListAlgorithmsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAliasesRequest {
@@ -20988,7 +20980,6 @@ extension SageMaker.ListAliasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAppImageConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAppImageConfigsRequest {
@@ -21006,7 +20997,6 @@ extension SageMaker.ListAppImageConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAppsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAppsRequest {
@@ -21022,7 +21012,6 @@ extension SageMaker.ListAppsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListArtifactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListArtifactsRequest {
@@ -21039,7 +21028,6 @@ extension SageMaker.ListArtifactsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAssociationsRequest {
@@ -21059,7 +21047,6 @@ extension SageMaker.ListAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListAutoMLJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListAutoMLJobsRequest {
@@ -21078,7 +21065,6 @@ extension SageMaker.ListAutoMLJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListCandidatesForAutoMLJobRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListCandidatesForAutoMLJobRequest {
@@ -21094,7 +21080,6 @@ extension SageMaker.ListCandidatesForAutoMLJobRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListClusterEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterEventsRequest {
@@ -21113,7 +21098,6 @@ extension SageMaker.ListClusterEventsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListClusterNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterNodesRequest {
@@ -21131,7 +21115,6 @@ extension SageMaker.ListClusterNodesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListClusterSchedulerConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterSchedulerConfigsRequest {
@@ -21149,7 +21132,6 @@ extension SageMaker.ListClusterSchedulerConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListClustersRequest {
@@ -21166,7 +21148,6 @@ extension SageMaker.ListClustersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListCodeRepositoriesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListCodeRepositoriesInput {
@@ -21184,7 +21165,6 @@ extension SageMaker.ListCodeRepositoriesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListCompilationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListCompilationJobsRequest {
@@ -21203,7 +21183,6 @@ extension SageMaker.ListCompilationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListComputeQuotasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListComputeQuotasRequest {
@@ -21221,7 +21200,6 @@ extension SageMaker.ListComputeQuotasRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListContextsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListContextsRequest {
@@ -21238,7 +21216,6 @@ extension SageMaker.ListContextsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListDataQualityJobDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListDataQualityJobDefinitionsRequest {
@@ -21255,7 +21232,6 @@ extension SageMaker.ListDataQualityJobDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListDeviceFleetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListDeviceFleetsRequest {
@@ -21273,7 +21249,6 @@ extension SageMaker.ListDeviceFleetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListDevicesRequest {
@@ -21287,7 +21262,6 @@ extension SageMaker.ListDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListDomainsRequest {
@@ -21298,7 +21272,6 @@ extension SageMaker.ListDomainsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListEdgeDeploymentPlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListEdgeDeploymentPlansRequest {
@@ -21317,7 +21290,6 @@ extension SageMaker.ListEdgeDeploymentPlansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListEdgePackagingJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListEdgePackagingJobsRequest {
@@ -21337,7 +21309,6 @@ extension SageMaker.ListEdgePackagingJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListEndpointConfigsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListEndpointConfigsInput {
@@ -21353,7 +21324,6 @@ extension SageMaker.ListEndpointConfigsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListEndpointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListEndpointsInput {
@@ -21372,7 +21342,6 @@ extension SageMaker.ListEndpointsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListExperimentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListExperimentsRequest {
@@ -21387,7 +21356,6 @@ extension SageMaker.ListExperimentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListFeatureGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListFeatureGroupsRequest {
@@ -21405,7 +21373,6 @@ extension SageMaker.ListFeatureGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListFlowDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListFlowDefinitionsRequest {
@@ -21419,7 +21386,6 @@ extension SageMaker.ListFlowDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListHumanTaskUisRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListHumanTaskUisRequest {
@@ -21433,7 +21399,6 @@ extension SageMaker.ListHumanTaskUisRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListHyperParameterTuningJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListHyperParameterTuningJobsRequest {
@@ -21452,7 +21417,6 @@ extension SageMaker.ListHyperParameterTuningJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListImageVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListImageVersionsRequest {
@@ -21470,7 +21434,6 @@ extension SageMaker.ListImageVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListImagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListImagesRequest {
@@ -21488,7 +21451,6 @@ extension SageMaker.ListImagesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListInferenceComponentsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceComponentsInput {
@@ -21509,7 +21471,6 @@ extension SageMaker.ListInferenceComponentsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListInferenceExperimentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceExperimentsRequest {
@@ -21529,7 +21490,6 @@ extension SageMaker.ListInferenceExperimentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListInferenceRecommendationsJobStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceRecommendationsJobStepsRequest {
@@ -21543,7 +21503,6 @@ extension SageMaker.ListInferenceRecommendationsJobStepsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListInferenceRecommendationsJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceRecommendationsJobsRequest {
@@ -21564,7 +21523,6 @@ extension SageMaker.ListInferenceRecommendationsJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListJobSchemaVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListJobSchemaVersionsRequest {
@@ -21576,7 +21534,6 @@ extension SageMaker.ListJobSchemaVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListJobsRequest {
@@ -21596,7 +21553,6 @@ extension SageMaker.ListJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListLabelingJobsForWorkteamRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListLabelingJobsForWorkteamRequest {
@@ -21613,7 +21569,6 @@ extension SageMaker.ListLabelingJobsForWorkteamRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListLabelingJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListLabelingJobsRequest {
@@ -21632,7 +21587,6 @@ extension SageMaker.ListLabelingJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListLineageGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListLineageGroupsRequest {
@@ -21647,7 +21601,6 @@ extension SageMaker.ListLineageGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListMlflowAppsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListMlflowAppsRequest {
@@ -21666,7 +21619,6 @@ extension SageMaker.ListMlflowAppsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListMlflowTrackingServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListMlflowTrackingServersRequest {
@@ -21683,7 +21635,6 @@ extension SageMaker.ListMlflowTrackingServersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelBiasJobDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelBiasJobDefinitionsRequest {
@@ -21700,7 +21651,6 @@ extension SageMaker.ListModelBiasJobDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelCardExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelCardExportJobsRequest {
@@ -21719,7 +21669,6 @@ extension SageMaker.ListModelCardExportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelCardVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelCardVersionsRequest {
@@ -21736,7 +21685,6 @@ extension SageMaker.ListModelCardVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelCardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelCardsRequest {
@@ -21753,7 +21701,6 @@ extension SageMaker.ListModelCardsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelExplainabilityJobDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelExplainabilityJobDefinitionsRequest {
@@ -21770,7 +21717,6 @@ extension SageMaker.ListModelExplainabilityJobDefinitionsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelMetadataRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelMetadataRequest {
@@ -21782,7 +21728,6 @@ extension SageMaker.ListModelMetadataRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelPackageGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelPackageGroupsInput {
@@ -21799,7 +21744,6 @@ extension SageMaker.ListModelPackageGroupsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelPackagesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelPackagesInput {
@@ -21818,7 +21762,6 @@ extension SageMaker.ListModelPackagesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelQualityJobDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelQualityJobDefinitionsRequest {
@@ -21835,7 +21778,6 @@ extension SageMaker.ListModelQualityJobDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListModelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListModelsInput {
@@ -21851,7 +21793,6 @@ extension SageMaker.ListModelsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListMonitoringAlertHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListMonitoringAlertHistoryRequest {
@@ -21869,7 +21810,6 @@ extension SageMaker.ListMonitoringAlertHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListMonitoringAlertsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListMonitoringAlertsRequest {
@@ -21881,7 +21821,6 @@ extension SageMaker.ListMonitoringAlertsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListMonitoringExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListMonitoringExecutionsRequest {
@@ -21905,7 +21844,6 @@ extension SageMaker.ListMonitoringExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListMonitoringSchedulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListMonitoringSchedulesRequest {
@@ -21927,7 +21865,6 @@ extension SageMaker.ListMonitoringSchedulesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListNotebookInstanceLifecycleConfigsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListNotebookInstanceLifecycleConfigsInput {
@@ -21945,7 +21882,6 @@ extension SageMaker.ListNotebookInstanceLifecycleConfigsInput: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListNotebookInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListNotebookInstancesInput {
@@ -21967,7 +21903,6 @@ extension SageMaker.ListNotebookInstancesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListOptimizationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListOptimizationJobsRequest {
@@ -21987,7 +21922,6 @@ extension SageMaker.ListOptimizationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListPartnerAppsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListPartnerAppsRequest {
@@ -21998,7 +21932,6 @@ extension SageMaker.ListPartnerAppsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListPipelineExecutionStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListPipelineExecutionStepsRequest {
@@ -22011,7 +21944,6 @@ extension SageMaker.ListPipelineExecutionStepsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListPipelineExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListPipelineExecutionsRequest {
@@ -22027,7 +21959,6 @@ extension SageMaker.ListPipelineExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListPipelineParametersForExecutionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListPipelineParametersForExecutionRequest {
@@ -22039,7 +21970,6 @@ extension SageMaker.ListPipelineParametersForExecutionRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListPipelineVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListPipelineVersionsRequest {
@@ -22054,7 +21984,6 @@ extension SageMaker.ListPipelineVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListPipelinesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListPipelinesRequest {
@@ -22070,7 +21999,6 @@ extension SageMaker.ListPipelinesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListProcessingJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListProcessingJobsRequest {
@@ -22089,7 +22017,6 @@ extension SageMaker.ListProcessingJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListProjectsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListProjectsInput {
@@ -22105,7 +22032,6 @@ extension SageMaker.ListProjectsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListResourceCatalogsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListResourceCatalogsRequest {
@@ -22121,7 +22047,6 @@ extension SageMaker.ListResourceCatalogsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListSpacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListSpacesRequest {
@@ -22136,7 +22061,6 @@ extension SageMaker.ListSpacesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListStageDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListStageDevicesRequest {
@@ -22150,7 +22074,6 @@ extension SageMaker.ListStageDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListStudioLifecycleConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListStudioLifecycleConfigsRequest {
@@ -22169,7 +22092,6 @@ extension SageMaker.ListStudioLifecycleConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListSubscribedWorkteamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListSubscribedWorkteamsRequest {
@@ -22181,7 +22103,6 @@ extension SageMaker.ListSubscribedWorkteamsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTagsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTagsInput {
@@ -22193,7 +22114,6 @@ extension SageMaker.ListTagsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTrainingJobsForHyperParameterTuningJobRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTrainingJobsForHyperParameterTuningJobRequest {
@@ -22208,7 +22128,6 @@ extension SageMaker.ListTrainingJobsForHyperParameterTuningJobRequest: AWSPagina
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTrainingJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTrainingJobsRequest {
@@ -22229,7 +22148,6 @@ extension SageMaker.ListTrainingJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTrainingPlansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTrainingPlansRequest {
@@ -22245,7 +22163,6 @@ extension SageMaker.ListTrainingPlansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTransformJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTransformJobsRequest {
@@ -22264,7 +22181,6 @@ extension SageMaker.ListTransformJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTrialComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTrialComponentsRequest {
@@ -22282,7 +22198,6 @@ extension SageMaker.ListTrialComponentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListTrialsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTrialsRequest {
@@ -22299,7 +22214,6 @@ extension SageMaker.ListTrialsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListUltraServersByReservedCapacityRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListUltraServersByReservedCapacityRequest {
@@ -22311,7 +22225,6 @@ extension SageMaker.ListUltraServersByReservedCapacityRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListUserProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListUserProfilesRequest {
@@ -22326,7 +22239,6 @@ extension SageMaker.ListUserProfilesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListWorkforcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListWorkforcesRequest {
@@ -22340,7 +22252,6 @@ extension SageMaker.ListWorkforcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.ListWorkteamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListWorkteamsRequest {
@@ -22354,7 +22265,6 @@ extension SageMaker.ListWorkteamsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.QueryLineageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.QueryLineageRequest {
@@ -22370,7 +22280,6 @@ extension SageMaker.QueryLineageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMaker.SearchRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.SearchRequest {
@@ -22389,7 +22298,7 @@ extension SageMaker.SearchRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SageMaker {
     /// Waiter for operation ``describeEndpoint(_:logger:)``.
     ///

@@ -18,7 +18,6 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(Soto 8.0, *)
 public class DynamoDBDecoder {
     /// The strategy to use for decoding `Date` values.
     public enum DateDecodingStrategy: Sendable {
@@ -72,7 +71,6 @@ public class DynamoDBDecoder {
 }
 
 /// storage for Dynamo Decoder. Stores a stack of Attribute values
-@available(Soto 8.0, *)
 private struct _DecoderStorage {
     /// the container stack
     private var attributes: [DynamoDB.AttributeValue] = []
@@ -96,7 +94,6 @@ private struct _DecoderStorage {
     }
 }
 
-@available(Soto 8.0, *)
 private class _DynamoDBDecoder: Decoder {
     var codingPath: [CodingKey]
     var options: DynamoDBDecoder.Options
@@ -513,7 +510,6 @@ private class _DynamoDBDecoder: Decoder {
     }
 }
 
-@available(Soto 8.0, *)
 extension _DynamoDBDecoder: SingleValueDecodingContainer {
     func decodeNil() -> Bool {
         guard case .null = self.storage.topAttribute else { return false }
@@ -581,7 +577,6 @@ extension _DynamoDBDecoder: SingleValueDecodingContainer {
     }
 }
 
-@available(Soto 8.0, *)
 extension _DynamoDBDecoder {
     func unboxNil(_ attribute: DynamoDB.AttributeValue) throws -> Bool {
         guard case .null = attribute else {

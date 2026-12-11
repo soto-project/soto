@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SecurityAgent service.
 ///
 /// AWS Security Agent is a frontier agent that proactively secures your applications throughout the development lifecycle. It conducts automated security reviews tailored to your organizational requirements and delivers context-aware penetration testing on demand. By continuously validating security from design to deployment, AWS Security Agent helps prevent vulnerabilities early across all your environments. Key capabilities include design security review for architecture documents, code security review for pull requests in connected repositories, and on-demand penetration testing that discovers, validates, and remediates security vulnerabilities through tailored multi-step attack scenarios. For more information, see the AWS Security Agent User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SecurityAgent: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SecurityAgent: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct SecurityAgent: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3573,7 +3574,6 @@ public struct SecurityAgent: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3585,7 +3585,7 @@ extension SecurityAgent {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SecurityAgent {
     /// Return PaginatorSequence for operation ``listActorMessages(_:logger:)``.
     ///
@@ -4508,7 +4508,6 @@ extension SecurityAgent {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListActorMessagesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListActorMessagesInput {
@@ -4522,7 +4521,6 @@ extension SecurityAgent.ListActorMessagesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListAgentSpacesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListAgentSpacesInput {
@@ -4533,7 +4531,6 @@ extension SecurityAgent.ListAgentSpacesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListApplicationsRequest {
@@ -4544,7 +4541,6 @@ extension SecurityAgent.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListArtifactsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListArtifactsInput {
@@ -4556,7 +4552,6 @@ extension SecurityAgent.ListArtifactsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListCodeReviewJobTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListCodeReviewJobTasksInput {
@@ -4571,7 +4566,6 @@ extension SecurityAgent.ListCodeReviewJobTasksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListCodeReviewJobsForCodeReviewInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListCodeReviewJobsForCodeReviewInput {
@@ -4584,7 +4578,6 @@ extension SecurityAgent.ListCodeReviewJobsForCodeReviewInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListCodeReviewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListCodeReviewsInput {
@@ -4596,7 +4589,6 @@ extension SecurityAgent.ListCodeReviewsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListDiscoveredEndpointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListDiscoveredEndpointsInput {
@@ -4610,7 +4602,6 @@ extension SecurityAgent.ListDiscoveredEndpointsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListFindingsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListFindingsInput {
@@ -4629,7 +4620,6 @@ extension SecurityAgent.ListFindingsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListIntegratedResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListIntegratedResourcesInput {
@@ -4643,7 +4633,6 @@ extension SecurityAgent.ListIntegratedResourcesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListIntegrationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListIntegrationsInput {
@@ -4655,7 +4644,6 @@ extension SecurityAgent.ListIntegrationsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListMembershipsRequest {
@@ -4669,7 +4657,6 @@ extension SecurityAgent.ListMembershipsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListPentestJobTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListPentestJobTasksInput {
@@ -4684,7 +4671,6 @@ extension SecurityAgent.ListPentestJobTasksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListPentestJobsForPentestInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListPentestJobsForPentestInput {
@@ -4698,7 +4684,6 @@ extension SecurityAgent.ListPentestJobsForPentestInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListPentestsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListPentestsInput {
@@ -4710,7 +4695,6 @@ extension SecurityAgent.ListPentestsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListPrivateConnectionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListPrivateConnectionsInput {
@@ -4721,7 +4705,6 @@ extension SecurityAgent.ListPrivateConnectionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListSecurityRequirementPacksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListSecurityRequirementPacksInput {
@@ -4733,7 +4716,6 @@ extension SecurityAgent.ListSecurityRequirementPacksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListSecurityRequirementsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListSecurityRequirementsInput {
@@ -4745,7 +4727,6 @@ extension SecurityAgent.ListSecurityRequirementsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListTargetDomainsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListTargetDomainsInput {
@@ -4756,7 +4737,6 @@ extension SecurityAgent.ListTargetDomainsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListThreatModelJobTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListThreatModelJobTasksInput {
@@ -4769,7 +4749,6 @@ extension SecurityAgent.ListThreatModelJobTasksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListThreatModelJobsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListThreatModelJobsInput {
@@ -4782,7 +4761,6 @@ extension SecurityAgent.ListThreatModelJobsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListThreatModelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListThreatModelsInput {
@@ -4794,7 +4772,6 @@ extension SecurityAgent.ListThreatModelsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityAgent.ListThreatsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityAgent.ListThreatsInput {

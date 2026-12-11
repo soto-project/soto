@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MQ {
     // MARK: Enums
 
@@ -2418,7 +2417,6 @@ extension MQ {
 // MARK: - Errors
 
 /// Error enum for MQ
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MQErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NetworkSecurityManager {
     // MARK: Enums
 
@@ -5046,7 +5045,6 @@ extension NetworkSecurityManager {
 // MARK: - Errors
 
 /// Error enum for NetworkSecurityManager
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NetworkSecurityManagerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

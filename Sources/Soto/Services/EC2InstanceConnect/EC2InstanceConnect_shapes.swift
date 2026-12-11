@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EC2InstanceConnect {
     // MARK: Enums
 
@@ -142,7 +141,6 @@ extension EC2InstanceConnect {
 // MARK: - Errors
 
 /// Error enum for EC2InstanceConnect
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EC2InstanceConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

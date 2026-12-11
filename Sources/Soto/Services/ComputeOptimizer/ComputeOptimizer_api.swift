@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ComputeOptimizer service.
 ///
 /// Compute Optimizer is a service that analyzes the configuration and utilization metrics of your Amazon Web Services compute resources, such as Amazon EC2 instances, Amazon EC2 Auto Scaling groups, Lambda functions, Amazon EBS volumes, and Amazon ECS services on Fargate.  It reports whether your resources are optimal, and generates optimization recommendations to reduce the cost and improve the performance of your workloads. Compute Optimizer also provides recent utilization metric data, in addition to projected utilization metric data for the recommendations, which you can use to evaluate which recommendation provides the best price-performance trade-off. The analysis of your usage patterns can help you decide when to move or resize your running resources, and still meet your performance and capacity requirements. For more information about Compute Optimizer, including the required permissions to use the service, see the Compute Optimizer User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ComputeOptimizer: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ComputeOptimizer: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -126,6 +126,7 @@ public struct ComputeOptimizer: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1293,7 +1294,6 @@ public struct ComputeOptimizer: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1305,7 +1305,7 @@ extension ComputeOptimizer {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ComputeOptimizer {
     /// Return PaginatorSequence for operation ``describeRecommendationExportJobs(_:logger:)``.
     ///
@@ -1505,7 +1505,6 @@ extension ComputeOptimizer {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer.DescribeRecommendationExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizer.DescribeRecommendationExportJobsRequest {
@@ -1518,7 +1517,6 @@ extension ComputeOptimizer.DescribeRecommendationExportJobsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer.GetEnrollmentStatusesForOrganizationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizer.GetEnrollmentStatusesForOrganizationRequest {
@@ -1530,7 +1528,6 @@ extension ComputeOptimizer.GetEnrollmentStatusesForOrganizationRequest: AWSPagin
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer.GetLambdaFunctionRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizer.GetLambdaFunctionRecommendationsRequest {
@@ -1544,7 +1541,6 @@ extension ComputeOptimizer.GetLambdaFunctionRecommendationsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer.GetRecommendationPreferencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizer.GetRecommendationPreferencesRequest {
@@ -1557,7 +1553,6 @@ extension ComputeOptimizer.GetRecommendationPreferencesRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer.GetRecommendationSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ComputeOptimizer.GetRecommendationSummariesRequest {

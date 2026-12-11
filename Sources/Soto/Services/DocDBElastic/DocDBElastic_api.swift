@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS DocDBElastic service.
 ///
 /// Amazon DocumentDB elastic clusters Amazon DocumentDB elastic-clusters support workloads with millions of reads/writes per second and petabytes of storage capacity.  Amazon DocumentDB elastic clusters also simplify how developers interact with Amazon DocumentDB elastic-clusters by eliminating the need to choose, manage or upgrade instances. Amazon DocumentDB elastic-clusters were created to:   provide a solution for customers looking for a database that provides virtually limitless scale with rich query capabilities and MongoDB API compatibility.   give customers higher connection limits, and to reduce downtime from patching.   continue investing in a cloud-native, elastic, and class leading architecture for JSON workloads.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DocDBElastic: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct DocDBElastic: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct DocDBElastic: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -812,7 +813,6 @@ public struct DocDBElastic: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDBElastic {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -824,7 +824,7 @@ extension DocDBElastic {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DocDBElastic {
     /// Return PaginatorSequence for operation ``listClusterSnapshots(_:logger:)``.
     ///
@@ -935,7 +935,6 @@ extension DocDBElastic {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDBElastic.ListClusterSnapshotsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDBElastic.ListClusterSnapshotsInput {
@@ -948,7 +947,6 @@ extension DocDBElastic.ListClusterSnapshotsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDBElastic.ListClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDBElastic.ListClustersInput {
@@ -959,7 +957,6 @@ extension DocDBElastic.ListClustersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDBElastic.ListPendingMaintenanceActionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DocDBElastic.ListPendingMaintenanceActionsInput {

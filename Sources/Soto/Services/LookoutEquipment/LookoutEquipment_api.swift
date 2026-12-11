@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS LookoutEquipment service.
 ///
 /// Amazon Lookout for Equipment is a machine learning service that uses advanced analytics to identify anomalies in machines from sensor data for use in predictive maintenance.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LookoutEquipment: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct LookoutEquipment: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct LookoutEquipment: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1908,7 +1909,6 @@ public struct LookoutEquipment: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1920,7 +1920,7 @@ extension LookoutEquipment {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension LookoutEquipment {
     /// Return PaginatorSequence for operation ``listDataIngestionJobs(_:logger:)``.
     ///
@@ -2396,7 +2396,6 @@ extension LookoutEquipment {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListDataIngestionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListDataIngestionJobsRequest {
@@ -2409,7 +2408,6 @@ extension LookoutEquipment.ListDataIngestionJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListDatasetsRequest {
@@ -2421,7 +2419,6 @@ extension LookoutEquipment.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListInferenceEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListInferenceEventsRequest {
@@ -2435,7 +2432,6 @@ extension LookoutEquipment.ListInferenceEventsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListInferenceExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListInferenceExecutionsRequest {
@@ -2450,7 +2446,6 @@ extension LookoutEquipment.ListInferenceExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListInferenceSchedulersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListInferenceSchedulersRequest {
@@ -2464,7 +2459,6 @@ extension LookoutEquipment.ListInferenceSchedulersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListLabelGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListLabelGroupsRequest {
@@ -2476,7 +2470,6 @@ extension LookoutEquipment.ListLabelGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListLabelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListLabelsRequest {
@@ -2492,7 +2485,6 @@ extension LookoutEquipment.ListLabelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListModelVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListModelVersionsRequest {
@@ -2510,7 +2502,6 @@ extension LookoutEquipment.ListModelVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListModelsRequest {
@@ -2524,7 +2515,6 @@ extension LookoutEquipment.ListModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListRetrainingSchedulersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListRetrainingSchedulersRequest {
@@ -2537,7 +2527,6 @@ extension LookoutEquipment.ListRetrainingSchedulersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LookoutEquipment.ListSensorStatisticsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LookoutEquipment.ListSensorStatisticsRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CognitoIdentity service.
 ///
 /// Amazon Cognito Federated Identities Amazon Cognito Federated Identities is a web service that delivers scoped temporary credentials to mobile devices and other untrusted environments. It uniquely identifies a device and supplies the user with a consistent identity over the lifetime of an application. Using Amazon Cognito Federated Identities, you can enable authentication with one or more third-party identity providers (Facebook, Google, or Login with Amazon) or an Amazon Cognito user pool, and you can also choose to support unauthenticated access from your app. Cognito delivers a unique identifier for each user and acts as an OpenID token provider trusted by Security Token Service (STS) to access temporary, limited-privilege Amazon Web Services credentials. For a description of the authentication flow from the Amazon Cognito Developer Guide see Authentication Flow. For more information see Amazon Cognito Federated Identities.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CognitoIdentity: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CognitoIdentity: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -141,6 +141,7 @@ public struct CognitoIdentity: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -988,7 +989,6 @@ public struct CognitoIdentity: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentity {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1000,7 +1000,7 @@ extension CognitoIdentity {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CognitoIdentity {
     /// Return PaginatorSequence for operation ``listIdentityPools(_:logger:)``.
     ///
@@ -1037,7 +1037,6 @@ extension CognitoIdentity {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CognitoIdentity.ListIdentityPoolsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CognitoIdentity.ListIdentityPoolsInput {

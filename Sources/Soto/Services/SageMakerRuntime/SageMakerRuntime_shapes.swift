@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerRuntime {
     // MARK: Enums
 
@@ -406,6 +405,7 @@ extension SageMakerRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct InvokeEndpointWithResponseStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         public let body: AWSEventStream<ResponseStream>
@@ -483,7 +483,6 @@ extension SageMakerRuntime {
 // MARK: - Errors
 
 /// Error enum for SageMakerRuntime
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

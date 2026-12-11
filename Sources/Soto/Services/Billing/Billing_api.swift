@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Billing service.
 ///
 ///  You can use the Billing API to programatically list the billing views available to you for a given time period. A billing view represents a set of billing data.  The Billing API provides the following endpoint:  https://billing.us-east-1.api.aws
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Billing: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Billing: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct Billing: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -937,7 +938,6 @@ public struct Billing: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -949,7 +949,7 @@ extension Billing {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Billing {
     /// Return PaginatorSequence for operation ``getCreditAllocationHistory(_:logger:)``.
     ///
@@ -1253,7 +1253,6 @@ extension Billing {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.GetCreditAllocationHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.GetCreditAllocationHistoryRequest {
@@ -1268,7 +1267,6 @@ extension Billing.GetCreditAllocationHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.ListBillingViewSegmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.ListBillingViewSegmentsRequest {
@@ -1281,7 +1279,6 @@ extension Billing.ListBillingViewSegmentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.ListBillingViewsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.ListBillingViewsRequest {
@@ -1298,7 +1295,6 @@ extension Billing.ListBillingViewsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.ListBusinessSupportAccountChargesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.ListBusinessSupportAccountChargesRequest {
@@ -1311,7 +1307,6 @@ extension Billing.ListBusinessSupportAccountChargesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.ListBusinessSupportSubscriptionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.ListBusinessSupportSubscriptionHistoryRequest {
@@ -1326,7 +1321,6 @@ extension Billing.ListBusinessSupportSubscriptionHistoryRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.ListEnterpriseSupportLinkedAccountChargesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.ListEnterpriseSupportLinkedAccountChargesRequest {
@@ -1339,7 +1333,6 @@ extension Billing.ListEnterpriseSupportLinkedAccountChargesRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Billing.ListSourceViewsForBillingViewRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Billing.ListSourceViewsForBillingViewRequest {

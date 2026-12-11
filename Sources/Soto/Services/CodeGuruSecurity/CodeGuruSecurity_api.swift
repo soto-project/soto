@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CodeGuruSecurity service.
 ///
 ///  On November 20, 2025, AWS will discontinue support for Amazon CodeGuru Security. After November 20, 2025, you will no longer be able to access the /codeguru/security console, service resources, or documentation. For more information, see https://docs.aws.amazon.com/codeguru/latest/security-ug/end-of-support.html.  This section provides documentation for the Amazon CodeGuru Security API operations. CodeGuru Security is a service that uses program analysis and machine learning to detect security policy violations and vulnerabilities, and recommends ways to address these security risks. By proactively detecting and providing recommendations for addressing security risks, CodeGuru Security improves the overall security of your application code. For more information about CodeGuru Security, see the Amazon CodeGuru Security User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeGuruSecurity: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CodeGuruSecurity: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct CodeGuruSecurity: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -523,7 +524,6 @@ public struct CodeGuruSecurity: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruSecurity {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -535,7 +535,7 @@ extension CodeGuruSecurity {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CodeGuruSecurity {
     /// Return PaginatorSequence for operation ``getFindings(_:logger:)``.
     ///
@@ -652,7 +652,6 @@ extension CodeGuruSecurity {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruSecurity.GetFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruSecurity.GetFindingsRequest {
@@ -665,7 +664,6 @@ extension CodeGuruSecurity.GetFindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruSecurity.ListFindingsMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruSecurity.ListFindingsMetricsRequest {
@@ -678,7 +676,6 @@ extension CodeGuruSecurity.ListFindingsMetricsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruSecurity.ListScansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruSecurity.ListScansRequest {

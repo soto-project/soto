@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTDeviceAdvisor {
     // MARK: Enums
 
@@ -1161,7 +1160,6 @@ extension IoTDeviceAdvisor {
 // MARK: - Errors
 
 /// Error enum for IoTDeviceAdvisor
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTDeviceAdvisorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

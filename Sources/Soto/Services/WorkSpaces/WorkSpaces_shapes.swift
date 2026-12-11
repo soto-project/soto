@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpaces {
     // MARK: Enums
 
@@ -7222,7 +7221,6 @@ extension WorkSpaces {
 // MARK: - Errors
 
 /// Error enum for WorkSpaces
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkSpacesErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

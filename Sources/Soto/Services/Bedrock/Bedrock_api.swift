@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Bedrock service.
 ///
 /// Describes the API operations for creating, managing, fine-turning, and evaluating Amazon Bedrock models.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Bedrock: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Bedrock: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -150,6 +150,7 @@ public struct Bedrock: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -4032,7 +4033,6 @@ public struct Bedrock: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4044,7 +4044,7 @@ extension Bedrock {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Bedrock {
     /// Return PaginatorSequence for operation ``listAdvancedPromptOptimizationJobs(_:logger:)``.
     ///
@@ -4906,7 +4906,6 @@ extension Bedrock {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListAdvancedPromptOptimizationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListAdvancedPromptOptimizationJobsRequest {
@@ -4919,7 +4918,6 @@ extension Bedrock.ListAdvancedPromptOptimizationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListAutomatedReasoningPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListAutomatedReasoningPoliciesRequest {
@@ -4931,7 +4929,6 @@ extension Bedrock.ListAutomatedReasoningPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListAutomatedReasoningPolicyBuildWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListAutomatedReasoningPolicyBuildWorkflowsRequest {
@@ -4943,7 +4940,6 @@ extension Bedrock.ListAutomatedReasoningPolicyBuildWorkflowsRequest: AWSPaginate
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListAutomatedReasoningPolicyTestCasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListAutomatedReasoningPolicyTestCasesRequest {
@@ -4955,7 +4951,6 @@ extension Bedrock.ListAutomatedReasoningPolicyTestCasesRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListAutomatedReasoningPolicyTestResultsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListAutomatedReasoningPolicyTestResultsRequest {
@@ -4968,7 +4963,6 @@ extension Bedrock.ListAutomatedReasoningPolicyTestResultsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListCustomModelDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListCustomModelDeploymentsRequest {
@@ -4986,7 +4980,6 @@ extension Bedrock.ListCustomModelDeploymentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListCustomModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListCustomModelsRequest {
@@ -5006,7 +4999,6 @@ extension Bedrock.ListCustomModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListEnforcedGuardrailsConfigurationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListEnforcedGuardrailsConfigurationRequest {
@@ -5016,7 +5008,6 @@ extension Bedrock.ListEnforcedGuardrailsConfigurationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListEvaluationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListEvaluationJobsRequest {
@@ -5034,7 +5025,6 @@ extension Bedrock.ListEvaluationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListGuardrailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListGuardrailsRequest {
@@ -5046,7 +5036,6 @@ extension Bedrock.ListGuardrailsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListImportedModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListImportedModelsRequest {
@@ -5062,7 +5051,6 @@ extension Bedrock.ListImportedModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListInferenceProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListInferenceProfilesRequest {
@@ -5074,7 +5062,6 @@ extension Bedrock.ListInferenceProfilesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListMarketplaceModelEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListMarketplaceModelEndpointsRequest {
@@ -5086,7 +5073,6 @@ extension Bedrock.ListMarketplaceModelEndpointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListModelCopyJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListModelCopyJobsRequest {
@@ -5105,7 +5091,6 @@ extension Bedrock.ListModelCopyJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListModelCustomizationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListModelCustomizationJobsRequest {
@@ -5122,7 +5107,6 @@ extension Bedrock.ListModelCustomizationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListModelImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListModelImportJobsRequest {
@@ -5139,7 +5123,6 @@ extension Bedrock.ListModelImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListModelInvocationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListModelInvocationJobsRequest {
@@ -5156,7 +5139,6 @@ extension Bedrock.ListModelInvocationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListPromptRoutersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListPromptRoutersRequest {
@@ -5168,7 +5150,6 @@ extension Bedrock.ListPromptRoutersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Bedrock.ListProvisionedModelThroughputsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListProvisionedModelThroughputsRequest {

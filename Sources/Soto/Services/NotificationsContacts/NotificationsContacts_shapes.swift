@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NotificationsContacts {
     // MARK: Enums
 
@@ -534,7 +533,6 @@ extension NotificationsContacts {
 // MARK: - Errors
 
 /// Error enum for NotificationsContacts
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NotificationsContactsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AppIntegrations {
     // MARK: Enums
 
@@ -2125,7 +2124,6 @@ extension AppIntegrations {
 // MARK: - Errors
 
 /// Error enum for AppIntegrations
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AppIntegrationsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

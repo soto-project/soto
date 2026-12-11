@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS TrustedAdvisor service.
 ///
 /// TrustedAdvisor Public API
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct TrustedAdvisor: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct TrustedAdvisor: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -95,6 +95,7 @@ public struct TrustedAdvisor: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -627,7 +628,6 @@ public struct TrustedAdvisor: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -639,7 +639,7 @@ extension TrustedAdvisor {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension TrustedAdvisor {
     /// Return PaginatorSequence for operation ``listChecks(_:logger:)``.
     ///
@@ -994,7 +994,6 @@ extension TrustedAdvisor {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListChecksRequest {
@@ -1009,7 +1008,6 @@ extension TrustedAdvisor.ListChecksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListOrganizationRecommendationAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListOrganizationRecommendationAccountsRequest {
@@ -1022,7 +1020,6 @@ extension TrustedAdvisor.ListOrganizationRecommendationAccountsRequest: AWSPagin
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListOrganizationRecommendationResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListOrganizationRecommendationResourcesRequest {
@@ -1038,7 +1035,6 @@ extension TrustedAdvisor.ListOrganizationRecommendationResourcesRequest: AWSPagi
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListOrganizationRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListOrganizationRecommendationsRequest {
@@ -1057,7 +1053,6 @@ extension TrustedAdvisor.ListOrganizationRecommendationsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListRecommendationResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListRecommendationResourcesRequest {
@@ -1073,7 +1068,6 @@ extension TrustedAdvisor.ListRecommendationResourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListRecommendationsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListRecommendationsForResourceRequest {
@@ -1089,7 +1083,6 @@ extension TrustedAdvisor.ListRecommendationsForResourceRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension TrustedAdvisor.ListRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> TrustedAdvisor.ListRecommendationsRequest {

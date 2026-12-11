@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CostOptimizationHub service.
 ///
 /// You can use the Cost Optimization Hub API to programmatically identify, filter, aggregate, and quantify savings for your cost optimization recommendations across multiple Amazon Web Services Regions and Amazon Web Services accounts in your organization. The Cost Optimization Hub API provides the following endpoint:    https://cost-optimization-hub.us-east-1.amazonaws.com
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CostOptimizationHub: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CostOptimizationHub: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -95,6 +95,7 @@ public struct CostOptimizationHub: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -397,7 +398,6 @@ public struct CostOptimizationHub: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostOptimizationHub {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -409,7 +409,7 @@ extension CostOptimizationHub {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CostOptimizationHub {
     /// Return PaginatorSequence for operation ``listEfficiencyMetrics(_:logger:)``.
     ///
@@ -584,7 +584,6 @@ extension CostOptimizationHub {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostOptimizationHub.ListEfficiencyMetricsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostOptimizationHub.ListEfficiencyMetricsRequest {
@@ -599,7 +598,6 @@ extension CostOptimizationHub.ListEfficiencyMetricsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostOptimizationHub.ListEnrollmentStatusesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostOptimizationHub.ListEnrollmentStatusesRequest {
@@ -612,7 +610,6 @@ extension CostOptimizationHub.ListEnrollmentStatusesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostOptimizationHub.ListRecommendationSummariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostOptimizationHub.ListRecommendationSummariesRequest {
@@ -626,7 +623,6 @@ extension CostOptimizationHub.ListRecommendationSummariesRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostOptimizationHub.ListRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CostOptimizationHub.ListRecommendationsRequest {

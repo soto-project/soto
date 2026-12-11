@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OSIS {
     // MARK: Enums
 
@@ -1637,7 +1636,6 @@ extension OSIS {
 // MARK: - Errors
 
 /// Error enum for OSIS
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OSISErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

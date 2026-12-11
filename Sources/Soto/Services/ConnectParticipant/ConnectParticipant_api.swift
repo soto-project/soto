@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ConnectParticipant service.
 ///
 ///    Participant Service actions     Participant Service data types    Connect Customer is an easy-to-use omnichannel cloud contact center service that enables companies of any size to deliver superior customer service at a lower cost. Connect Customer communications capabilities make it easy for companies to deliver personalized interactions across communication channels, including chat.  Use the Connect Customer Participant Service to manage participants (for example, agents, customers, and managers listening in), and to send messages and events within a chat contact. The APIs in the service enable the following: sending chat messages, attachment sharing, managing a participant's connection state and message events, and retrieving chat transcripts.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectParticipant: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ConnectParticipant: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct ConnectParticipant: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -526,7 +527,6 @@ public struct ConnectParticipant: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectParticipant {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -538,7 +538,7 @@ extension ConnectParticipant {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ConnectParticipant {
     /// Return PaginatorSequence for operation ``getTranscript(_:logger:)``.
     ///
@@ -590,7 +590,6 @@ extension ConnectParticipant {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectParticipant.GetTranscriptRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ConnectParticipant.GetTranscriptRequest {

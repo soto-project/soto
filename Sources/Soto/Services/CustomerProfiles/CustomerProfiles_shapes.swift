@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CustomerProfiles {
     // MARK: Enums
 
@@ -13594,7 +13593,6 @@ extension CustomerProfiles {
 // MARK: - Errors
 
 /// Error enum for CustomerProfiles
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CustomerProfilesErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DAX {
     // MARK: Enums
 
@@ -1357,7 +1356,6 @@ extension DAX {
 // MARK: - Errors
 
 /// Error enum for DAX
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DAXErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

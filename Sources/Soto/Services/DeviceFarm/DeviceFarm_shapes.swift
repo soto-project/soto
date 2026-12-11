@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm {
     // MARK: Enums
 
@@ -5927,7 +5926,6 @@ extension DeviceFarm {
 // MARK: - Errors
 
 /// Error enum for DeviceFarm
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DeviceFarmErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

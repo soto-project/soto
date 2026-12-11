@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2 {
     // MARK: Enums
 
@@ -7079,7 +7078,6 @@ extension Macie2 {
 // MARK: - Errors
 
 /// Error enum for Macie2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Macie2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LakeFormation {
     // MARK: Enums
 
@@ -4473,7 +4472,6 @@ extension LakeFormation {
 // MARK: - Errors
 
 /// Error enum for LakeFormation
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LakeFormationErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KendraRanking {
     // MARK: Enums
 
@@ -606,7 +605,6 @@ extension KendraRanking {
 // MARK: - Errors
 
 /// Error enum for KendraRanking
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KendraRankingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

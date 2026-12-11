@@ -15,7 +15,6 @@
 import Logging
 import SotoCore
 
-@available(Soto 8.0, *)
 extension DynamoDB {
     // MARK: Codable API
 

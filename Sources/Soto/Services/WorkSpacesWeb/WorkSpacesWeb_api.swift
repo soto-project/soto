@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS WorkSpacesWeb service.
 ///
 /// Amazon WorkSpaces Secure Browser is a low cost, fully managed WorkSpace built specifically to facilitate secure, web-based workloads. WorkSpaces Secure Browser makes it easy for customers to safely provide their employees with access to internal websites and SaaS web applications without the administrative burden of appliances or specialized client software. WorkSpaces Secure Browser provides simple policy tools tailored for user interactions, while offloading common tasks like capacity management, scaling, and maintaining browser images.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkSpacesWeb: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct WorkSpacesWeb: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -96,6 +96,7 @@ public struct WorkSpacesWeb: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2710,7 +2711,6 @@ public struct WorkSpacesWeb: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2722,7 +2722,7 @@ extension WorkSpacesWeb {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension WorkSpacesWeb {
     /// Return PaginatorSequence for operation ``listBrowserSettings(_:logger:)``.
     ///
@@ -3154,7 +3154,6 @@ extension WorkSpacesWeb {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListBrowserSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListBrowserSettingsRequest {
@@ -3165,7 +3164,6 @@ extension WorkSpacesWeb.ListBrowserSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListDataProtectionSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListDataProtectionSettingsRequest {
@@ -3176,7 +3174,6 @@ extension WorkSpacesWeb.ListDataProtectionSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListIdentityProvidersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListIdentityProvidersRequest {
@@ -3188,7 +3185,6 @@ extension WorkSpacesWeb.ListIdentityProvidersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListIpAccessSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListIpAccessSettingsRequest {
@@ -3199,7 +3195,6 @@ extension WorkSpacesWeb.ListIpAccessSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListNetworkSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListNetworkSettingsRequest {
@@ -3210,7 +3205,6 @@ extension WorkSpacesWeb.ListNetworkSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListPortalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListPortalsRequest {
@@ -3221,7 +3215,6 @@ extension WorkSpacesWeb.ListPortalsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListSessionLoggersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListSessionLoggersRequest {
@@ -3232,7 +3225,6 @@ extension WorkSpacesWeb.ListSessionLoggersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListSessionsRequest {
@@ -3248,7 +3240,6 @@ extension WorkSpacesWeb.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListTrustStoreCertificatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListTrustStoreCertificatesRequest {
@@ -3260,7 +3251,6 @@ extension WorkSpacesWeb.ListTrustStoreCertificatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListTrustStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListTrustStoresRequest {
@@ -3271,7 +3261,6 @@ extension WorkSpacesWeb.ListTrustStoresRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListUserAccessLoggingSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListUserAccessLoggingSettingsRequest {
@@ -3282,7 +3271,6 @@ extension WorkSpacesWeb.ListUserAccessLoggingSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesWeb.ListUserSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WorkSpacesWeb.ListUserSettingsRequest {

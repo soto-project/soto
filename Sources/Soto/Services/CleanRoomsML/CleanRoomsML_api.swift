@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CleanRoomsML service.
 ///
 /// Welcome to the Amazon Web Services Clean Rooms ML API Reference. Amazon Web Services Clean Rooms ML provides a privacy-enhancing method for two parties to identify similar users in their data without the need to share their data with each other. The first party brings the training data to Clean Rooms so that they can create and configure an audience model (lookalike model) and associate it with a collaboration. The second party then brings their seed data to Clean Rooms and generates an audience (lookalike segment) that resembles the training data. To learn more about Amazon Web Services Clean Rooms ML concepts, procedures, and best practices, see the Clean Rooms User Guide. To learn more about SQL commands, functions, and conditions supported in Clean Rooms, see the Clean Rooms SQL Reference.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CleanRoomsML: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CleanRoomsML: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct CleanRoomsML: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2254,7 +2255,6 @@ public struct CleanRoomsML: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2266,7 +2266,7 @@ extension CleanRoomsML {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CleanRoomsML {
     /// Return PaginatorSequence for operation ``listAudienceExportJobs(_:logger:)``.
     ///
@@ -2876,7 +2876,6 @@ extension CleanRoomsML {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListAudienceExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListAudienceExportJobsRequest {
@@ -2888,7 +2887,6 @@ extension CleanRoomsML.ListAudienceExportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListAudienceGenerationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListAudienceGenerationJobsRequest {
@@ -2901,7 +2899,6 @@ extension CleanRoomsML.ListAudienceGenerationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListAudienceModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListAudienceModelsRequest {
@@ -2912,7 +2909,6 @@ extension CleanRoomsML.ListAudienceModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListCollaborationConfiguredModelAlgorithmAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListCollaborationConfiguredModelAlgorithmAssociationsRequest {
@@ -2924,7 +2920,6 @@ extension CleanRoomsML.ListCollaborationConfiguredModelAlgorithmAssociationsRequ
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListCollaborationMLInputChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListCollaborationMLInputChannelsRequest {
@@ -2936,7 +2931,6 @@ extension CleanRoomsML.ListCollaborationMLInputChannelsRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListCollaborationTrainedModelExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListCollaborationTrainedModelExportJobsRequest {
@@ -2950,7 +2944,6 @@ extension CleanRoomsML.ListCollaborationTrainedModelExportJobsRequest: AWSPagina
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListCollaborationTrainedModelInferenceJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListCollaborationTrainedModelInferenceJobsRequest {
@@ -2964,7 +2957,6 @@ extension CleanRoomsML.ListCollaborationTrainedModelInferenceJobsRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListCollaborationTrainedModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListCollaborationTrainedModelsRequest {
@@ -2976,7 +2968,6 @@ extension CleanRoomsML.ListCollaborationTrainedModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListConfiguredAudienceModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListConfiguredAudienceModelsRequest {
@@ -2987,7 +2978,6 @@ extension CleanRoomsML.ListConfiguredAudienceModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListConfiguredModelAlgorithmAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListConfiguredModelAlgorithmAssociationsRequest {
@@ -2999,7 +2989,6 @@ extension CleanRoomsML.ListConfiguredModelAlgorithmAssociationsRequest: AWSPagin
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListConfiguredModelAlgorithmsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListConfiguredModelAlgorithmsRequest {
@@ -3010,7 +2999,6 @@ extension CleanRoomsML.ListConfiguredModelAlgorithmsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListMLInputChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListMLInputChannelsRequest {
@@ -3022,7 +3010,6 @@ extension CleanRoomsML.ListMLInputChannelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListTrainedModelInferenceJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListTrainedModelInferenceJobsRequest {
@@ -3036,7 +3023,6 @@ extension CleanRoomsML.ListTrainedModelInferenceJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListTrainedModelVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListTrainedModelVersionsRequest {
@@ -3050,7 +3036,6 @@ extension CleanRoomsML.ListTrainedModelVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListTrainedModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListTrainedModelsRequest {
@@ -3062,7 +3047,6 @@ extension CleanRoomsML.ListTrainedModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CleanRoomsML.ListTrainingDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CleanRoomsML.ListTrainingDatasetsRequest {

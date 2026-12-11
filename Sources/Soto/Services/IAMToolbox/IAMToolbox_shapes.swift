@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IAMToolbox {
     // MARK: Enums
 
@@ -224,7 +223,6 @@ extension IAMToolbox {
 // MARK: - Errors
 
 /// Error enum for IAMToolbox
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IAMToolboxErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

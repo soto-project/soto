@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ControlCatalog {
     // MARK: Enums
 
@@ -1007,7 +1006,6 @@ extension ControlCatalog {
 // MARK: - Errors
 
 /// Error enum for ControlCatalog
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ControlCatalogErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkSpacesThinClient {
     // MARK: Enums
 
@@ -1496,7 +1495,6 @@ extension WorkSpacesThinClient {
 // MARK: - Errors
 
 /// Error enum for WorkSpacesThinClient
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkSpacesThinClientErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

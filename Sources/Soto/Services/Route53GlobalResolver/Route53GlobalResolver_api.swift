@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Route53GlobalResolver service.
 ///
 /// Amazon Route 53 Global Resolver is a global, internet-accessible DNS resolver that enables customers to resolve and forward traffic for both public and private domains while ensuring security and authenticity of queries over the internet. Route 53 Global Resolver supports DNS-over-port 53 (Do53), DNS-over-TLS (DoT), and DNS-over-HTTPS (DoH) protocols through global anycast IP addresses.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53GlobalResolver: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Route53GlobalResolver: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Route53GlobalResolver: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1797,7 +1798,6 @@ public struct Route53GlobalResolver: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1809,7 +1809,7 @@ extension Route53GlobalResolver {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Route53GlobalResolver {
     /// Return PaginatorSequence for operation ``listAccessSources(_:logger:)``.
     ///
@@ -2182,7 +2182,6 @@ extension Route53GlobalResolver {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListAccessSourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListAccessSourcesInput {
@@ -2194,7 +2193,6 @@ extension Route53GlobalResolver.ListAccessSourcesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListAccessTokensInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListAccessTokensInput {
@@ -2207,7 +2205,6 @@ extension Route53GlobalResolver.ListAccessTokensInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListDNSViewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListDNSViewsInput {
@@ -2219,7 +2216,6 @@ extension Route53GlobalResolver.ListDNSViewsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListFirewallDomainListsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListFirewallDomainListsInput {
@@ -2231,7 +2227,6 @@ extension Route53GlobalResolver.ListFirewallDomainListsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListFirewallDomainsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListFirewallDomainsInput {
@@ -2243,7 +2238,6 @@ extension Route53GlobalResolver.ListFirewallDomainsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListFirewallRulesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListFirewallRulesInput {
@@ -2256,7 +2250,6 @@ extension Route53GlobalResolver.ListFirewallRulesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListGlobalResolversInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListGlobalResolversInput {
@@ -2267,7 +2260,6 @@ extension Route53GlobalResolver.ListGlobalResolversInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListHostedZoneAssociationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListHostedZoneAssociationsInput {
@@ -2279,7 +2271,6 @@ extension Route53GlobalResolver.ListHostedZoneAssociationsInput: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListManagedFirewallDomainListsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListManagedFirewallDomainListsInput {
@@ -2291,7 +2282,6 @@ extension Route53GlobalResolver.ListManagedFirewallDomainListsInput: AWSPaginate
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53GlobalResolver.ListSharedDNSViewsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListSharedDNSViewsInput {

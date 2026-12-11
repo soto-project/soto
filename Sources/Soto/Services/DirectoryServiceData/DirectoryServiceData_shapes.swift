@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectoryServiceData {
     // MARK: Enums
 
@@ -1696,7 +1695,6 @@ extension DirectoryServiceData {
 // MARK: - Errors
 
 /// Error enum for DirectoryServiceData
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DirectoryServiceDataErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

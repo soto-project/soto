@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Polly {
     // MARK: Enums
 
@@ -775,6 +774,7 @@ extension Polly {
         }
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartSpeechSynthesisStreamInput: AWSEncodableShape {
         /// The input event stream that contains text events and stream control events.
         public let actionStream: AWSEventStream<StartSpeechSynthesisStreamActionStream>?
@@ -824,6 +824,7 @@ extension Polly {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartSpeechSynthesisStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The output event stream that contains synthesized audio events and stream status events.
@@ -1222,7 +1223,6 @@ extension Polly {
 // MARK: - Errors
 
 /// Error enum for Polly
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PollyErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Inspector2 service.
 ///
 /// Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities within your Amazon EC2, Amazon ECR, and Amazon Web Services Lambda environments.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Inspector2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Inspector2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct Inspector2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2795,7 +2796,6 @@ public struct Inspector2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2807,7 +2807,7 @@ extension Inspector2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Inspector2 {
     /// Return PaginatorSequence for operation ``getCisScanResultDetails(_:logger:)``.
     ///
@@ -3530,7 +3530,6 @@ extension Inspector2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.GetCisScanResultDetailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.GetCisScanResultDetailsRequest {
@@ -3547,7 +3546,6 @@ extension Inspector2.GetCisScanResultDetailsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.GetClustersForImageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.GetClustersForImageRequest {
@@ -3559,7 +3557,6 @@ extension Inspector2.GetClustersForImageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListAccountPermissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListAccountPermissionsRequest {
@@ -3571,7 +3568,6 @@ extension Inspector2.ListAccountPermissionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListCisScanConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListCisScanConfigurationsRequest {
@@ -3585,7 +3581,6 @@ extension Inspector2.ListCisScanConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListCisScanResultsAggregatedByChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListCisScanResultsAggregatedByChecksRequest {
@@ -3600,7 +3595,6 @@ extension Inspector2.ListCisScanResultsAggregatedByChecksRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListCisScanResultsAggregatedByTargetResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListCisScanResultsAggregatedByTargetResourceRequest {
@@ -3615,7 +3609,6 @@ extension Inspector2.ListCisScanResultsAggregatedByTargetResourceRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListCisScansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListCisScansRequest {
@@ -3630,7 +3623,6 @@ extension Inspector2.ListCisScansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListConnectorScanConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListConnectorScanConfigurationsRequest {
@@ -3642,7 +3634,6 @@ extension Inspector2.ListConnectorScanConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListConnectorsRequest {
@@ -3654,7 +3645,6 @@ extension Inspector2.ListConnectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListCoverageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListCoverageRequest {
@@ -3666,7 +3656,6 @@ extension Inspector2.ListCoverageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListCoverageStatisticsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListCoverageStatisticsRequest {
@@ -3678,7 +3667,6 @@ extension Inspector2.ListCoverageStatisticsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListDelegatedAdminAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListDelegatedAdminAccountsRequest {
@@ -3689,7 +3677,6 @@ extension Inspector2.ListDelegatedAdminAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListFiltersRequest {
@@ -3702,7 +3689,6 @@ extension Inspector2.ListFiltersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListFindingAggregationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListFindingAggregationsRequest {
@@ -3716,7 +3702,6 @@ extension Inspector2.ListFindingAggregationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListFindingsRequest {
@@ -3729,7 +3714,6 @@ extension Inspector2.ListFindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListMembersRequest {
@@ -3741,7 +3725,6 @@ extension Inspector2.ListMembersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.ListUsageTotalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.ListUsageTotalsRequest {
@@ -3753,7 +3736,6 @@ extension Inspector2.ListUsageTotalsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2.SearchVulnerabilitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector2.SearchVulnerabilitiesRequest {
@@ -3766,7 +3748,7 @@ extension Inspector2.SearchVulnerabilitiesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Inspector2 {
     /// Waiter for operation ``listConnectors(_:logger:)``.
     ///

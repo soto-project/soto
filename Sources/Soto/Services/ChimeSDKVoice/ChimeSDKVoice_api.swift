@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ChimeSDKVoice service.
 ///
 /// The Amazon Chime SDK telephony APIs in this section enable developers to create PSTN calling solutions that use Amazon Chime SDK Voice Connectors, and Amazon Chime SDK SIP media applications. Developers can  also order and manage phone numbers, create and manage Voice Connectors and SIP media applications, and run voice analytics.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChimeSDKVoice: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ChimeSDKVoice: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct ChimeSDKVoice: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3239,7 +3240,6 @@ public struct ChimeSDKVoice: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3251,7 +3251,7 @@ extension ChimeSDKVoice {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ChimeSDKVoice {
     /// Return PaginatorSequence for operation ``listPhoneNumberOrders(_:logger:)``.
     ///
@@ -3638,7 +3638,6 @@ extension ChimeSDKVoice {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListPhoneNumberOrdersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListPhoneNumberOrdersRequest {
@@ -3649,7 +3648,6 @@ extension ChimeSDKVoice.ListPhoneNumberOrdersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListPhoneNumbersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListPhoneNumbersRequest {
@@ -3664,7 +3662,6 @@ extension ChimeSDKVoice.ListPhoneNumbersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListProxySessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListProxySessionsRequest {
@@ -3677,7 +3674,6 @@ extension ChimeSDKVoice.ListProxySessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListSipMediaApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListSipMediaApplicationsRequest {
@@ -3688,7 +3684,6 @@ extension ChimeSDKVoice.ListSipMediaApplicationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListSipRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListSipRulesRequest {
@@ -3700,7 +3695,6 @@ extension ChimeSDKVoice.ListSipRulesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListVoiceConnectorGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListVoiceConnectorGroupsRequest {
@@ -3711,7 +3705,6 @@ extension ChimeSDKVoice.ListVoiceConnectorGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListVoiceConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListVoiceConnectorsRequest {
@@ -3722,7 +3715,6 @@ extension ChimeSDKVoice.ListVoiceConnectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListVoiceProfileDomainsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListVoiceProfileDomainsRequest {
@@ -3733,7 +3725,6 @@ extension ChimeSDKVoice.ListVoiceProfileDomainsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.ListVoiceProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.ListVoiceProfilesRequest {
@@ -3745,7 +3736,6 @@ extension ChimeSDKVoice.ListVoiceProfilesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice.SearchAvailablePhoneNumbersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKVoice.SearchAvailablePhoneNumbersRequest {

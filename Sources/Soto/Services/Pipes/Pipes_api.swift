@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Pipes service.
 ///
 /// Amazon EventBridge Pipes connects event sources to targets. Pipes reduces the need for specialized knowledge and integration code when developing event driven architectures. This helps ensures consistency across your company’s applications. With Pipes, the target can be any available EventBridge target. To set up a pipe, you select the event source, add optional event filtering, define optional enrichment, and select the target for the event data.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Pipes: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Pipes: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Pipes: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -498,7 +499,6 @@ public struct Pipes: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pipes {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -510,7 +510,7 @@ extension Pipes {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Pipes {
     /// Return PaginatorSequence for operation ``listPipes(_:logger:)``.
     ///
@@ -562,7 +562,6 @@ extension Pipes {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pipes.ListPipesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Pipes.ListPipesRequest {

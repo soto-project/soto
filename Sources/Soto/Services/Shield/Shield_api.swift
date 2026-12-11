@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Shield service.
 ///
 /// Shield Advanced This is the Shield Advanced API Reference. This guide is for developers who need detailed information about the Shield Advanced API actions, data types, and errors. For detailed information about WAF and Shield Advanced features and an overview of how to use the WAF and Shield Advanced APIs, see the WAF and Shield Developer Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Shield: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Shield: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct Shield: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1101,7 +1102,6 @@ public struct Shield: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Shield {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1113,7 +1113,7 @@ extension Shield {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Shield {
     /// Return PaginatorSequence for operation ``listAttacks(_:logger:)``.
     ///
@@ -1270,7 +1270,6 @@ extension Shield {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Shield.ListAttacksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Shield.ListAttacksRequest {
@@ -1284,7 +1283,6 @@ extension Shield.ListAttacksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Shield.ListProtectionGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Shield.ListProtectionGroupsRequest {
@@ -1296,7 +1294,6 @@ extension Shield.ListProtectionGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Shield.ListProtectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Shield.ListProtectionsRequest {
@@ -1308,7 +1305,6 @@ extension Shield.ListProtectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Shield.ListResourcesInProtectionGroupRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Shield.ListResourcesInProtectionGroupRequest {

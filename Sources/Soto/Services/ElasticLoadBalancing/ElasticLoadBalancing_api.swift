@@ -30,7 +30,6 @@ import Foundation
 ///
 /// Elastic Load Balancing  A load balancer can distribute incoming traffic across your EC2 instances. This enables you to increase the availability of your application. The load balancer also monitors the health of its registered instances and ensures that it routes traffic only to healthy instances. You configure your load balancer to accept incoming traffic by specifying one or more listeners, which are configured with a protocol and port  number for connections from clients to the load balancer and a protocol and port number for connections from the load balancer to the instances.  Elastic Load Balancing supports three types of load balancers: Application Load Balancers, Network Load Balancers,  and Classic Load Balancers. You can select a load balancer based on your application needs. For more  information, see the Elastic Load Balancing User Guide. This reference covers the 2012-06-01 API, which supports Classic Load Balancers.  The 2015-12-01 API supports Application Load Balancers and Network Load Balancers.  To get started, create a load balancer with one or more listeners using CreateLoadBalancer.  Register your instances with the load balancer using RegisterInstancesWithLoadBalancer.
 ///  All Elastic Load Balancing operations are idempotent, which means  that they complete at most one time. If you repeat an operation, it succeeds with a 200 OK  response code.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticLoadBalancing: AWSService {
     // MARK: Member variables
 
@@ -50,6 +49,7 @@ public struct ElasticLoadBalancing: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct ElasticLoadBalancing: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1097,7 +1098,6 @@ public struct ElasticLoadBalancing: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancing {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1109,7 +1109,7 @@ extension ElasticLoadBalancing {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElasticLoadBalancing {
     /// Return PaginatorSequence for operation ``describeLoadBalancers(_:logger:)``.
     ///
@@ -1149,7 +1149,6 @@ extension ElasticLoadBalancing {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticLoadBalancing.DescribeAccessPointsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElasticLoadBalancing.DescribeAccessPointsInput {
@@ -1163,7 +1162,7 @@ extension ElasticLoadBalancing.DescribeAccessPointsInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElasticLoadBalancing {
     /// Waiter for operation ``describeInstanceHealth(_:logger:)``.
     ///

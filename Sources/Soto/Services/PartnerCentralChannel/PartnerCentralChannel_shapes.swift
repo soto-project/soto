@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralChannel {
     // MARK: Enums
 
@@ -2242,7 +2241,6 @@ extension PartnerCentralChannel {
 // MARK: - Errors
 
 /// Error enum for PartnerCentralChannel
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PartnerCentralChannelErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

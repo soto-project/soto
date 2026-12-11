@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MarketplaceCommerceAnalytics service.
 ///
 /// Provides AWS Marketplace business intelligence data on-demand.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MarketplaceCommerceAnalytics: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -214,7 +215,6 @@ public struct MarketplaceCommerceAnalytics: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceCommerceAnalytics {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

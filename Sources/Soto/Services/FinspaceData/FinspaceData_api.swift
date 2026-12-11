@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS FinspaceData service.
 ///
 ///  The FinSpace APIs let you take actions inside the FinSpace.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FinspaceData: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct FinspaceData: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct FinspaceData: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1288,7 +1289,6 @@ public struct FinspaceData: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1300,7 +1300,7 @@ extension FinspaceData {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension FinspaceData {
     /// Return PaginatorSequence for operation ``listChangesets(_:logger:)``.
     ///
@@ -1489,7 +1489,6 @@ extension FinspaceData {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData.ListChangesetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FinspaceData.ListChangesetsRequest {
@@ -1501,7 +1500,6 @@ extension FinspaceData.ListChangesetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData.ListDataViewsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FinspaceData.ListDataViewsRequest {
@@ -1513,7 +1511,6 @@ extension FinspaceData.ListDataViewsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData.ListDatasetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FinspaceData.ListDatasetsRequest {
@@ -1524,7 +1521,6 @@ extension FinspaceData.ListDatasetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData.ListPermissionGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FinspaceData.ListPermissionGroupsRequest {
@@ -1535,7 +1531,6 @@ extension FinspaceData.ListPermissionGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FinspaceData.ListUsersRequest {

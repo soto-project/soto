@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MediaConnect service.
 ///
 /// Welcome to the Elemental MediaConnect API reference.  MediaConnect is a service that lets you ingest live video content into the cloud and distribute it to destinations all over the world, both inside and outside the Amazon Web Services cloud. This API reference provides descriptions, syntax, and usage examples for each of the actions and data types that are supported by MediaConnect.  Use the following links to get started with the MediaConnect API:    Actions: An alphabetical list of all MediaConnect API operations.    Data types: An alphabetical list of all MediaConnect data types.    Common parameters: Parameters that all operations can use.    Common errors: Client and server errors that all operations can return.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaConnect: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MediaConnect: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct MediaConnect: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3011,7 +3012,6 @@ public struct MediaConnect: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3023,7 +3023,7 @@ extension MediaConnect {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MediaConnect {
     /// Return PaginatorSequence for operation ``listBridges(_:logger:)``.
     ///
@@ -3381,7 +3381,6 @@ extension MediaConnect {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListBridgesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListBridgesRequest {
@@ -3393,7 +3392,6 @@ extension MediaConnect.ListBridgesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListEntitlementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListEntitlementsRequest {
@@ -3404,7 +3402,6 @@ extension MediaConnect.ListEntitlementsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListFlowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListFlowsRequest {
@@ -3415,7 +3412,6 @@ extension MediaConnect.ListFlowsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListGatewayInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListGatewayInstancesRequest {
@@ -3427,7 +3423,6 @@ extension MediaConnect.ListGatewayInstancesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListGatewaysRequest {
@@ -3438,7 +3433,6 @@ extension MediaConnect.ListGatewaysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListOfferingsRequest {
@@ -3449,7 +3443,6 @@ extension MediaConnect.ListOfferingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListReservationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListReservationsRequest {
@@ -3460,7 +3453,6 @@ extension MediaConnect.ListReservationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListRouterInputsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListRouterInputsRequest {
@@ -3472,7 +3464,6 @@ extension MediaConnect.ListRouterInputsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListRouterNetworkInterfacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListRouterNetworkInterfacesRequest {
@@ -3484,7 +3475,6 @@ extension MediaConnect.ListRouterNetworkInterfacesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaConnect.ListRouterOutputsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaConnect.ListRouterOutputsRequest {
@@ -3498,7 +3488,7 @@ extension MediaConnect.ListRouterOutputsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MediaConnect {
     /// Waiter for operation ``describeFlow(_:logger:)``.
     ///

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Firehose service.
 ///
 /// Amazon Data Firehose  Amazon Data Firehose was previously known as Amazon Kinesis Data Firehose.  Amazon Data Firehose is a fully managed service that delivers real-time streaming data to destinations such as Amazon Simple Storage Service (Amazon S3), Amazon OpenSearch Service, Amazon Redshift, Splunk, and various other supported destinations.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Firehose: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Firehose: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -141,6 +141,7 @@ public struct Firehose: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -636,7 +637,6 @@ public struct Firehose: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Firehose {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

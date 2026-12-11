@@ -30,7 +30,6 @@ import Foundation
 ///
 /// Agentic RFT Runtime Service - manages trajectory and transition data
 /// for reinforcement fine-tuning jobs.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SagemakerJobRuntime: AWSService {
     // MARK: Member variables
 
@@ -50,6 +49,7 @@ public struct SagemakerJobRuntime: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -102,6 +102,7 @@ public struct SagemakerJobRuntime: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -293,7 +294,6 @@ public struct SagemakerJobRuntime: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SagemakerJobRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

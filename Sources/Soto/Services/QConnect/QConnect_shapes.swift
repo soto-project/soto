@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect {
     // MARK: Enums
 
@@ -13715,7 +13714,6 @@ extension QConnect {
 // MARK: - Errors
 
 /// Error enum for QConnect
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

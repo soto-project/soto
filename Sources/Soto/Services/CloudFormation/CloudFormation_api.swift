@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CloudFormation service.
 ///
 /// CloudFormation CloudFormation allows you to create and manage Amazon Web Services infrastructure deployments predictably and repeatedly. You can use CloudFormation to leverage Amazon Web Services products, such as Amazon Elastic Compute Cloud, Amazon Elastic Block Store, Amazon Simple Notification Service, Elastic Load Balancing, and Amazon EC2 Auto Scaling to build highly reliable, highly scalable, cost-effective applications without creating or configuring the underlying Amazon Web Services infrastructure. With CloudFormation, you declare all your resources and dependencies in a template file. The template defines a collection of resources as a single unit called a stack. CloudFormation creates and deletes all member resources of the stack together and manages all dependencies between the resources for you. For more information about CloudFormation, see the CloudFormation product page. CloudFormation makes use of other Amazon Web Services products. If you need additional technical information about a specific Amazon Web Services product, you can find the product's technical documentation at docs.aws.amazon.com.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudFormation: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CloudFormation: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -104,6 +104,7 @@ public struct CloudFormation: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3641,7 +3642,6 @@ public struct CloudFormation: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3653,7 +3653,7 @@ extension CloudFormation {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CloudFormation {
     /// Return PaginatorSequence for operation ``describeAccountLimits(_:logger:)``.
     ///
@@ -4598,7 +4598,6 @@ extension CloudFormation {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.DescribeAccountLimitsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.DescribeAccountLimitsInput {
@@ -4608,7 +4607,6 @@ extension CloudFormation.DescribeAccountLimitsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.DescribeChangeSetInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.DescribeChangeSetInput {
@@ -4621,7 +4619,6 @@ extension CloudFormation.DescribeChangeSetInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.DescribeEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.DescribeEventsInput {
@@ -4635,7 +4632,6 @@ extension CloudFormation.DescribeEventsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.DescribeStackEventsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.DescribeStackEventsInput {
@@ -4646,7 +4642,6 @@ extension CloudFormation.DescribeStackEventsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.DescribeStackResourceDriftsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.DescribeStackResourceDriftsInput {
@@ -4659,7 +4654,6 @@ extension CloudFormation.DescribeStackResourceDriftsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.DescribeStacksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.DescribeStacksInput {
@@ -4670,7 +4664,6 @@ extension CloudFormation.DescribeStacksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListChangeSetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListChangeSetsInput {
@@ -4681,7 +4674,6 @@ extension CloudFormation.ListChangeSetsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListExportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListExportsInput {
@@ -4691,7 +4683,6 @@ extension CloudFormation.ListExportsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListGeneratedTemplatesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListGeneratedTemplatesInput {
@@ -4702,7 +4693,6 @@ extension CloudFormation.ListGeneratedTemplatesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListImportsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListImportsInput {
@@ -4713,7 +4703,6 @@ extension CloudFormation.ListImportsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListResourceScanRelatedResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListResourceScanRelatedResourcesInput {
@@ -4726,7 +4715,6 @@ extension CloudFormation.ListResourceScanRelatedResourcesInput: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListResourceScanResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListResourceScanResourcesInput {
@@ -4742,7 +4730,6 @@ extension CloudFormation.ListResourceScanResourcesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListResourceScansInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListResourceScansInput {
@@ -4754,7 +4741,6 @@ extension CloudFormation.ListResourceScansInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackInstancesInput {
@@ -4770,7 +4756,6 @@ extension CloudFormation.ListStackInstancesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackRefactorActionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackRefactorActionsInput {
@@ -4782,7 +4767,6 @@ extension CloudFormation.ListStackRefactorActionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackRefactorsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackRefactorsInput {
@@ -4794,7 +4778,6 @@ extension CloudFormation.ListStackRefactorsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackResourcesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackResourcesInput {
@@ -4805,7 +4788,6 @@ extension CloudFormation.ListStackResourcesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackSetOperationResultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackSetOperationResultsInput {
@@ -4820,7 +4802,6 @@ extension CloudFormation.ListStackSetOperationResultsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackSetOperationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackSetOperationsInput {
@@ -4833,7 +4814,6 @@ extension CloudFormation.ListStackSetOperationsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStackSetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStackSetsInput {
@@ -4846,7 +4826,6 @@ extension CloudFormation.ListStackSetsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListStacksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListStacksInput {
@@ -4857,7 +4836,6 @@ extension CloudFormation.ListStacksInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListTypeRegistrationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListTypeRegistrationsInput {
@@ -4872,7 +4850,6 @@ extension CloudFormation.ListTypeRegistrationsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListTypeVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListTypeVersionsInput {
@@ -4888,7 +4865,6 @@ extension CloudFormation.ListTypeVersionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudFormation.ListTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CloudFormation.ListTypesInput {
@@ -4906,7 +4882,7 @@ extension CloudFormation.ListTypesInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CloudFormation {
     /// Waiter for operation ``describeChangeSet(_:logger:)``.
     ///

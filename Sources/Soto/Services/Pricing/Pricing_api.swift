@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Pricing service.
 ///
 /// The Amazon Web Services Price List API is a centralized and convenient way to programmatically query Amazon Web Services for services, products, and pricing information. The Amazon Web Services Price List uses standardized product attributes such as Location, Storage Class, and Operating System, and provides prices at the SKU level. You can use the Amazon Web Services Price List to do the following:   Build cost control and scenario planning tools   Reconcile billing data   Forecast future spend for budgeting purposes   Provide cost benefit analysis that compare your internal workloads with Amazon Web Services   Use GetServices without a service code to retrieve the service codes for all Amazon Web Services services, then GetServices with a service code to retrieve the attribute names for that service. After you have the service code and attribute names, you can use GetAttributeValues to see what values are available for an attribute. With the service code and an attribute name and value, you can use GetProducts to find specific products that you're interested in, such as an AmazonEC2 instance, with a Provisioned IOPS volumeType. For more information, see Using the Amazon Web Services Price List API in the Billing User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Pricing: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Pricing: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Pricing: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -312,7 +313,6 @@ public struct Pricing: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pricing {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -324,7 +324,7 @@ extension Pricing {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Pricing {
     /// Return PaginatorSequence for operation ``describeServices(_:logger:)``.
     ///
@@ -496,7 +496,6 @@ extension Pricing {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pricing.DescribeServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Pricing.DescribeServicesRequest {
@@ -509,7 +508,6 @@ extension Pricing.DescribeServicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pricing.GetAttributeValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Pricing.GetAttributeValuesRequest {
@@ -522,7 +520,6 @@ extension Pricing.GetAttributeValuesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pricing.GetProductsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Pricing.GetProductsRequest {
@@ -536,7 +533,6 @@ extension Pricing.GetProductsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Pricing.ListPriceListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Pricing.ListPriceListsRequest {

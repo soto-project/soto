@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Inspector service.
 ///
 /// Amazon Inspector Amazon Inspector enables you to analyze the behavior of your AWS resources and to identify potential security issues. For more information, see  Amazon Inspector User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Inspector: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Inspector: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct Inspector: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1324,7 +1325,6 @@ public struct Inspector: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1336,7 +1336,7 @@ extension Inspector {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Inspector {
     /// Return PaginatorSequence for operation ``getExclusionsPreview(_:logger:)``.
     ///
@@ -1724,7 +1724,6 @@ extension Inspector {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.GetExclusionsPreviewRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.GetExclusionsPreviewRequest {
@@ -1738,7 +1737,6 @@ extension Inspector.GetExclusionsPreviewRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListAssessmentRunAgentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListAssessmentRunAgentsRequest {
@@ -1751,7 +1749,6 @@ extension Inspector.ListAssessmentRunAgentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListAssessmentRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListAssessmentRunsRequest {
@@ -1764,7 +1761,6 @@ extension Inspector.ListAssessmentRunsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListAssessmentTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListAssessmentTargetsRequest {
@@ -1776,7 +1772,6 @@ extension Inspector.ListAssessmentTargetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListAssessmentTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListAssessmentTemplatesRequest {
@@ -1789,7 +1784,6 @@ extension Inspector.ListAssessmentTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListEventSubscriptionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListEventSubscriptionsRequest {
@@ -1801,7 +1795,6 @@ extension Inspector.ListEventSubscriptionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListExclusionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListExclusionsRequest {
@@ -1813,7 +1806,6 @@ extension Inspector.ListExclusionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListFindingsRequest {
@@ -1826,7 +1818,6 @@ extension Inspector.ListFindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.ListRulesPackagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.ListRulesPackagesRequest {
@@ -1837,7 +1828,6 @@ extension Inspector.ListRulesPackagesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector.PreviewAgentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Inspector.PreviewAgentsRequest {

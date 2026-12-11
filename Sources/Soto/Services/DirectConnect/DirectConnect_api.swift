@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS DirectConnect service.
 ///
 /// Direct Connect links your internal network to an Direct Connect location over a standard Ethernet fiber-optic cable.  One end of the cable is connected to your router, the other to an Direct Connect router. With this connection in place, you can create virtual interfaces directly to the Amazon Web Services Cloud (for example, to Amazon EC2  and Amazon S3) and to Amazon VPC, bypassing Internet service providers in your network path. A  connection provides access to all Amazon Web Services Regions except the China (Beijing) and (China) Ningxia Regions.  Amazon Web Services resources in the China Regions can only be accessed through locations associated with those Regions.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DirectConnect: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct DirectConnect: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -102,6 +102,7 @@ public struct DirectConnect: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2624,7 +2625,6 @@ public struct DirectConnect: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DirectConnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

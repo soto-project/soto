@@ -41,7 +41,6 @@ import Foundation
 /// 			alongside the images, where they are available for verifying image authenticity and
 /// 			integrity. For more information about Signer, see the AWS Signer Developer
 /// 			Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Signer: AWSService {
     // MARK: Member variables
 
@@ -61,6 +60,7 @@ public struct Signer: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -144,6 +144,7 @@ public struct Signer: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -951,7 +952,6 @@ public struct Signer: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signer {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -963,7 +963,7 @@ extension Signer {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Signer {
     /// Return PaginatorSequence for operation ``listSigningJobs(_:logger:)``.
     ///
@@ -1107,7 +1107,6 @@ extension Signer {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signer.ListSigningJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Signer.ListSigningJobsRequest {
@@ -1125,7 +1124,6 @@ extension Signer.ListSigningJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signer.ListSigningPlatformsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Signer.ListSigningPlatformsRequest {
@@ -1139,7 +1137,6 @@ extension Signer.ListSigningPlatformsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Signer.ListSigningProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Signer.ListSigningProfilesRequest {
@@ -1155,7 +1152,7 @@ extension Signer.ListSigningProfilesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Signer {
     /// Waiter for operation ``describeSigningJob(_:logger:)``.
     ///

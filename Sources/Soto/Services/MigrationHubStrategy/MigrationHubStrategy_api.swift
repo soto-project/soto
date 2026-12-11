@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MigrationHubStrategy service.
 ///
 /// Migration Hub Strategy Recommendations This API reference provides descriptions, syntax, and other details about each of the actions and data types for Migration Hub Strategy Recommendations (Strategy Recommendations). The topic for each action shows the API request parameters and the response. Alternatively, you can use one of the AWS SDKs to access an API that is tailored to the programming language or platform that you're using. For more information, see AWS SDKs.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MigrationHubStrategy: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MigrationHubStrategy: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct MigrationHubStrategy: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -812,7 +813,6 @@ public struct MigrationHubStrategy: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -824,7 +824,7 @@ extension MigrationHubStrategy {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MigrationHubStrategy {
     /// Return PaginatorSequence for operation ``getServerDetails(_:logger:)``.
     ///
@@ -1061,7 +1061,6 @@ extension MigrationHubStrategy {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy.GetServerDetailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubStrategy.GetServerDetailsRequest {
@@ -1073,7 +1072,6 @@ extension MigrationHubStrategy.GetServerDetailsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy.ListAnalyzableServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubStrategy.ListAnalyzableServersRequest {
@@ -1085,7 +1083,6 @@ extension MigrationHubStrategy.ListAnalyzableServersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy.ListApplicationComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubStrategy.ListApplicationComponentsRequest {
@@ -1100,7 +1097,6 @@ extension MigrationHubStrategy.ListApplicationComponentsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy.ListCollectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubStrategy.ListCollectorsRequest {
@@ -1111,7 +1107,6 @@ extension MigrationHubStrategy.ListCollectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy.ListImportFileTaskRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubStrategy.ListImportFileTaskRequest {
@@ -1122,7 +1117,6 @@ extension MigrationHubStrategy.ListImportFileTaskRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubStrategy.ListServersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MigrationHubStrategy.ListServersRequest {

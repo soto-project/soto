@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS GreengrassV2 service.
 ///
 /// IoT Greengrass brings local compute, messaging, data management, sync, and ML inference capabilities to edge devices. This enables devices to collect and analyze data closer to the source of information, react autonomously to local events, and communicate securely with each other on local networks. Local devices can also communicate securely with Amazon Web Services IoT Core and export IoT data to the Amazon Web Services Cloud. IoT Greengrass developers can use Lambda functions and components to create and deploy applications to fleets of edge devices for local operation. IoT Greengrass Version 2 provides a new major version of the IoT Greengrass Core software, new APIs, and a new console. Use this API reference to learn how to use the IoT Greengrass V2 API operations to manage components, manage deployments, and core devices. For more information, see What is IoT Greengrass? in the IoT Greengrass V2 Developer Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GreengrassV2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct GreengrassV2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -104,6 +104,7 @@ public struct GreengrassV2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1058,7 +1059,6 @@ public struct GreengrassV2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1070,7 +1070,7 @@ extension GreengrassV2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension GreengrassV2 {
     /// Return PaginatorSequence for operation ``listClientDevicesAssociatedWithCoreDevice(_:logger:)``.
     ///
@@ -1347,7 +1347,6 @@ extension GreengrassV2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListClientDevicesAssociatedWithCoreDeviceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListClientDevicesAssociatedWithCoreDeviceRequest {
@@ -1359,7 +1358,6 @@ extension GreengrassV2.ListClientDevicesAssociatedWithCoreDeviceRequest: AWSPagi
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListComponentVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListComponentVersionsRequest {
@@ -1371,7 +1369,6 @@ extension GreengrassV2.ListComponentVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListComponentsRequest {
@@ -1383,7 +1380,6 @@ extension GreengrassV2.ListComponentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListCoreDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListCoreDevicesRequest {
@@ -1397,7 +1393,6 @@ extension GreengrassV2.ListCoreDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListDeploymentsRequest {
@@ -1411,7 +1406,6 @@ extension GreengrassV2.ListDeploymentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListEffectiveDeploymentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListEffectiveDeploymentsRequest {
@@ -1423,7 +1417,6 @@ extension GreengrassV2.ListEffectiveDeploymentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GreengrassV2.ListInstalledComponentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GreengrassV2.ListInstalledComponentsRequest {

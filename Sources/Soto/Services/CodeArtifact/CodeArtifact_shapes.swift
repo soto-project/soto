@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeArtifact {
     // MARK: Enums
 
@@ -4488,7 +4487,6 @@ extension CodeArtifact {
 // MARK: - Errors
 
 /// Error enum for CodeArtifact
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeArtifactErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

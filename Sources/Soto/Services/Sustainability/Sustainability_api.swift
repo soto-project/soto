@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Sustainability service.
 ///
 /// The AWS Sustainability service provides programmatic access to estimated environmental impact data for your Amazon Web Services usage. Use the AWS Sustainability service to retrieve, analyze, and track the environmental impact of your cloud infrastructure over time.  With the AWS Sustainability service, you can:   Retrieve estimated carbon emissions and water allocation for your Amazon Web Services usage across different time periods    Group environmental impact data by dimensions such as account, region, and service   Filter environmental impact data to focus on specific accounts, regions, or services   Access multiple carbon emissions calculation methodologies including Location-based Method (LBM) and Market-based Method (MBM)    Aggregate environmental impact data at various time granularities including monthly, quarterly, and yearly periods     The API supports pagination for efficient data retrieval and provides dimension values to help you understand the available grouping and filtering options for your account.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Sustainability: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Sustainability: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -96,6 +96,7 @@ public struct Sustainability: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -297,7 +298,6 @@ public struct Sustainability: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Sustainability {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -309,7 +309,7 @@ extension Sustainability {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Sustainability {
     /// Return PaginatorSequence for operation ``getEstimatedCarbonEmissions(_:logger:)``.
     ///
@@ -493,7 +493,6 @@ extension Sustainability {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Sustainability.GetEstimatedCarbonEmissionsDimensionValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Sustainability.GetEstimatedCarbonEmissionsDimensionValuesRequest {
@@ -506,7 +505,6 @@ extension Sustainability.GetEstimatedCarbonEmissionsDimensionValuesRequest: AWSP
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Sustainability.GetEstimatedCarbonEmissionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Sustainability.GetEstimatedCarbonEmissionsRequest {
@@ -523,7 +521,6 @@ extension Sustainability.GetEstimatedCarbonEmissionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Sustainability.GetEstimatedWaterAllocationDimensionValuesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Sustainability.GetEstimatedWaterAllocationDimensionValuesRequest {
@@ -536,7 +533,6 @@ extension Sustainability.GetEstimatedWaterAllocationDimensionValuesRequest: AWSP
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Sustainability.GetEstimatedWaterAllocationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Sustainability.GetEstimatedWaterAllocationRequest {

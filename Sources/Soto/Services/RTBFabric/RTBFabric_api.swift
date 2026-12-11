@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS RTBFabric service.
 ///
 /// Amazon Web Services RTB Fabric provides secure, low-latency infrastructure for connecting real-time bidding (RTB) applications. Rather than hosting applications directly, RTB Fabric acts as the connecting fabric that enables your applications to communicate efficiently over private networks instead of the public internet. You maintain complete control over your applications, data, and bidding decisions, while RTB Fabric provides the underlying infrastructure for secure, reliable connectivity. You can use these APIs to complete RTB Fabric tasks, such as setting up audit log ingestions or viewing user access. For more information about RTB Fabric, including the required permissions to use the service, see the Amazon Web Services RTB Fabric User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RTBFabric: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct RTBFabric: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct RTBFabric: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1428,7 +1429,6 @@ public struct RTBFabric: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RTBFabric {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1440,7 +1440,7 @@ extension RTBFabric {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension RTBFabric {
     /// Return PaginatorSequence for operation ``listCertificateAssociations(_:logger:)``.
     ///
@@ -1625,7 +1625,6 @@ extension RTBFabric {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RTBFabric.ListCertificateAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RTBFabric.ListCertificateAssociationsRequest {
@@ -1637,7 +1636,6 @@ extension RTBFabric.ListCertificateAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RTBFabric.ListLinkRoutingRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RTBFabric.ListLinkRoutingRulesRequest {
@@ -1650,7 +1648,6 @@ extension RTBFabric.ListLinkRoutingRulesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RTBFabric.ListLinksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RTBFabric.ListLinksRequest {
@@ -1662,7 +1659,6 @@ extension RTBFabric.ListLinksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RTBFabric.ListRequesterGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RTBFabric.ListRequesterGatewaysRequest {
@@ -1673,7 +1669,6 @@ extension RTBFabric.ListRequesterGatewaysRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RTBFabric.ListResponderGatewaysRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RTBFabric.ListResponderGatewaysRequest {
@@ -1686,7 +1681,7 @@ extension RTBFabric.ListResponderGatewaysRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension RTBFabric {
     /// Waiter for operation ``getCertificateAssociation(_:logger:)``.
     ///

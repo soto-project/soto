@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS IoTFleetWise service.
 ///
 /// Amazon Web Services IoT FleetWise is a fully managed service that you can use to collect, model, and transfer vehicle data to the Amazon Web Services cloud at scale. With Amazon Web Services IoT FleetWise, you can standardize all of your vehicle data models, independent of the in-vehicle communication architecture, and define data collection rules to transfer only high-value data to the cloud.  For more information, see What is Amazon Web Services IoT FleetWise? in the Amazon Web Services IoT FleetWise Developer Guide.  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see Amazon Web Services Region and feature availability in the Amazon Web Services IoT FleetWise Developer Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTFleetWise: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct IoTFleetWise: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct IoTFleetWise: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2088,7 +2089,6 @@ public struct IoTFleetWise: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2100,7 +2100,7 @@ extension IoTFleetWise {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension IoTFleetWise {
     /// Return PaginatorSequence for operation ``getVehicleStatus(_:logger:)``.
     ///
@@ -2639,7 +2639,6 @@ extension IoTFleetWise {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.GetVehicleStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.GetVehicleStatusRequest {
@@ -2651,7 +2650,6 @@ extension IoTFleetWise.GetVehicleStatusRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListCampaignsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListCampaignsRequest {
@@ -2664,7 +2662,6 @@ extension IoTFleetWise.ListCampaignsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListDecoderManifestNetworkInterfacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListDecoderManifestNetworkInterfacesRequest {
@@ -2676,7 +2673,6 @@ extension IoTFleetWise.ListDecoderManifestNetworkInterfacesRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListDecoderManifestSignalsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListDecoderManifestSignalsRequest {
@@ -2688,7 +2684,6 @@ extension IoTFleetWise.ListDecoderManifestSignalsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListDecoderManifestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListDecoderManifestsRequest {
@@ -2701,7 +2696,6 @@ extension IoTFleetWise.ListDecoderManifestsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListFleetsForVehicleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListFleetsForVehicleRequest {
@@ -2713,7 +2707,6 @@ extension IoTFleetWise.ListFleetsForVehicleRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListFleetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListFleetsRequest {
@@ -2725,7 +2718,6 @@ extension IoTFleetWise.ListFleetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListModelManifestNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListModelManifestNodesRequest {
@@ -2737,7 +2729,6 @@ extension IoTFleetWise.ListModelManifestNodesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListModelManifestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListModelManifestsRequest {
@@ -2750,7 +2741,6 @@ extension IoTFleetWise.ListModelManifestsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListSignalCatalogNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListSignalCatalogNodesRequest {
@@ -2763,7 +2753,6 @@ extension IoTFleetWise.ListSignalCatalogNodesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListSignalCatalogsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListSignalCatalogsRequest {
@@ -2774,7 +2763,6 @@ extension IoTFleetWise.ListSignalCatalogsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListStateTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListStateTemplatesRequest {
@@ -2786,7 +2774,6 @@ extension IoTFleetWise.ListStateTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListVehiclesInFleetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListVehiclesInFleetRequest {
@@ -2798,7 +2785,6 @@ extension IoTFleetWise.ListVehiclesInFleetRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise.ListVehiclesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTFleetWise.ListVehiclesRequest {

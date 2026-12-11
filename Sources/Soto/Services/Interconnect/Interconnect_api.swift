@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Interconnect service.
 ///
 /// Provides managed connections between your AWS network resources and select partner network resources.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Interconnect: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Interconnect: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct Interconnect: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -573,7 +574,6 @@ public struct Interconnect: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Interconnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -585,7 +585,7 @@ extension Interconnect {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Interconnect {
     /// Return PaginatorSequence for operation ``listAttachPoints(_:logger:)``.
     ///
@@ -711,7 +711,6 @@ extension Interconnect {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Interconnect.ListAttachPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Interconnect.ListAttachPointsRequest {
@@ -723,7 +722,6 @@ extension Interconnect.ListAttachPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Interconnect.ListConnectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Interconnect.ListConnectionsRequest {
@@ -738,7 +736,6 @@ extension Interconnect.ListConnectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Interconnect.ListEnvironmentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Interconnect.ListEnvironmentsRequest {
@@ -753,7 +750,7 @@ extension Interconnect.ListEnvironmentsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Interconnect {
     /// Waiter for operation ``getConnection(_:logger:)``.
     ///

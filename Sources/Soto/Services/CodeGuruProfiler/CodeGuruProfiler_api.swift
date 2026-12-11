@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS CodeGuruProfiler service.
 ///
 ///  This section provides documentation for the Amazon CodeGuru Profiler API operations.   Amazon CodeGuru Profiler collects runtime performance data from your live applications, and provides recommendations that can help you fine-tune your application performance. Using machine learning algorithms, CodeGuru Profiler can help you find your most expensive lines of code and suggest ways you can improve efficiency and remove CPU bottlenecks.   Amazon CodeGuru Profiler provides different visualizations of profiling data to help you identify what code is running on the CPU, see how much time is consumed, and suggest ways to reduce CPU utilization.   Amazon CodeGuru Profiler currently supports applications written in all Java virtual machine (JVM) languages and Python. While CodeGuru Profiler supports both visualizations and recommendations for applications written in Java, it can also generate visualizations and a subset of recommendations for applications written in other JVM languages and Python.   For more information, see What is Amazon CodeGuru Profiler in  the Amazon CodeGuru Profiler User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodeGuruProfiler: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct CodeGuruProfiler: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct CodeGuruProfiler: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -934,7 +935,6 @@ public struct CodeGuruProfiler: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruProfiler {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -946,7 +946,7 @@ extension CodeGuruProfiler {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension CodeGuruProfiler {
     /// Return PaginatorSequence for operation ``getFindingsReportAccountSummary(_:logger:)``.
     ///
@@ -1118,7 +1118,6 @@ extension CodeGuruProfiler {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruProfiler.GetFindingsReportAccountSummaryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruProfiler.GetFindingsReportAccountSummaryRequest {
@@ -1130,7 +1129,6 @@ extension CodeGuruProfiler.GetFindingsReportAccountSummaryRequest: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruProfiler.ListFindingsReportsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruProfiler.ListFindingsReportsRequest {
@@ -1145,7 +1143,6 @@ extension CodeGuruProfiler.ListFindingsReportsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruProfiler.ListProfileTimesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruProfiler.ListProfileTimesRequest {
@@ -1161,7 +1158,6 @@ extension CodeGuruProfiler.ListProfileTimesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodeGuruProfiler.ListProfilingGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CodeGuruProfiler.ListProfilingGroupsRequest {

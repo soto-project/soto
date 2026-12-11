@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS LexModelBuildingService service.
 ///
 /// Amazon Lex Build-Time Actions Amazon Lex is an AWS service for building conversational voice and text interfaces. Use these actions to create, update, and delete conversational bots for new and existing client applications.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct LexModelBuildingService: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct LexModelBuildingService: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -103,6 +103,7 @@ public struct LexModelBuildingService: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1743,7 +1744,6 @@ public struct LexModelBuildingService: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1755,7 +1755,7 @@ extension LexModelBuildingService {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension LexModelBuildingService {
     /// Return PaginatorSequence for operation ``getBotAliases(_:logger:)``.
     ///
@@ -2211,7 +2211,6 @@ extension LexModelBuildingService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetBotAliasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetBotAliasesRequest {
@@ -2224,7 +2223,6 @@ extension LexModelBuildingService.GetBotAliasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetBotChannelAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetBotChannelAssociationsRequest {
@@ -2238,7 +2236,6 @@ extension LexModelBuildingService.GetBotChannelAssociationsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetBotVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetBotVersionsRequest {
@@ -2250,7 +2247,6 @@ extension LexModelBuildingService.GetBotVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetBotsRequest {
@@ -2262,7 +2258,6 @@ extension LexModelBuildingService.GetBotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetBuiltinIntentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetBuiltinIntentsRequest {
@@ -2275,7 +2270,6 @@ extension LexModelBuildingService.GetBuiltinIntentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetBuiltinSlotTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetBuiltinSlotTypesRequest {
@@ -2288,7 +2282,6 @@ extension LexModelBuildingService.GetBuiltinSlotTypesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetIntentVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetIntentVersionsRequest {
@@ -2300,7 +2293,6 @@ extension LexModelBuildingService.GetIntentVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetIntentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetIntentsRequest {
@@ -2312,7 +2304,6 @@ extension LexModelBuildingService.GetIntentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetMigrationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetMigrationsRequest {
@@ -2327,7 +2318,6 @@ extension LexModelBuildingService.GetMigrationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetSlotTypeVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetSlotTypeVersionsRequest {
@@ -2339,7 +2329,6 @@ extension LexModelBuildingService.GetSlotTypeVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension LexModelBuildingService.GetSlotTypesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> LexModelBuildingService.GetSlotTypesRequest {

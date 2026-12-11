@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CloudTrailData {
     // MARK: Enums
 
@@ -160,7 +159,6 @@ extension CloudTrailData {
 // MARK: - Errors
 
 /// Error enum for CloudTrailData
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CloudTrailDataErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

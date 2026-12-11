@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS GeoPlaces service.
 ///
 ///  The Places API enables powerful location search and geocoding capabilities for your applications, offering global coverage with rich, detailed information. Key features include:    Forward and reverse geocoding for addresses and coordinates. See Geocode and ReverseGeocode.   Comprehensive place searches with detailed information. See SearchText, SearchNearby, and GetPlace. Place information you can find include:   Business names and addresses   Contact information   Hours of operation   Points of Interest (POI) categories   Food types for restaurants   Chain affiliation for relevant businesses     Address and place completion as users type, enhancing input efficiency by completing partial queries with valid addresses. See Autocomplete.   Intelligent place and query recommendation based on user's input or context, returning relevant places, points of interest, query terms, or search categories. See Suggest.   Global data coverage with a wide range of POI categories.   Regular data updates to ensure accuracy and relevance.   Bulk address validation for verifying and standardizing large volumes of addresses in a single operation using Amazon Location Service Jobs.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GeoPlaces: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct GeoPlaces: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -104,6 +104,7 @@ public struct GeoPlaces: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -536,7 +537,6 @@ public struct GeoPlaces: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GeoPlaces {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

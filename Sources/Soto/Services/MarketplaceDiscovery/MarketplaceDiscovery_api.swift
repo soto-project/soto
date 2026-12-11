@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MarketplaceDiscovery service.
 ///
 /// The AWS Marketplace Discovery API provides programmatic access to the AWS Marketplace catalog, including searching and browsing listings, retrieving product details and fulfillment options, and accessing public and private offer pricing and terms.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MarketplaceDiscovery: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MarketplaceDiscovery: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct MarketplaceDiscovery: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -448,7 +449,6 @@ public struct MarketplaceDiscovery: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDiscovery {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -460,7 +460,7 @@ extension MarketplaceDiscovery {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MarketplaceDiscovery {
     /// Return PaginatorSequence for operation ``getOfferTerms(_:logger:)``.
     ///
@@ -675,7 +675,6 @@ extension MarketplaceDiscovery {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDiscovery.GetOfferTermsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.GetOfferTermsInput {
@@ -688,7 +687,6 @@ extension MarketplaceDiscovery.GetOfferTermsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDiscovery.ListFulfillmentOptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.ListFulfillmentOptionsInput {
@@ -701,7 +699,6 @@ extension MarketplaceDiscovery.ListFulfillmentOptionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDiscovery.ListPurchaseOptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.ListPurchaseOptionsInput {
@@ -714,7 +711,6 @@ extension MarketplaceDiscovery.ListPurchaseOptionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDiscovery.SearchFacetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.SearchFacetsInput {
@@ -728,7 +724,6 @@ extension MarketplaceDiscovery.SearchFacetsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MarketplaceDiscovery.SearchListingsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.SearchListingsInput {

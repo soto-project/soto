@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS NotificationsContacts service.
 ///
 /// AWS User Notifications Contacts is a service that allows you to create and manage email contacts for AWS User Notifications. The AWS User Notifications Contacts API Reference provides descriptions, API request parameters, and the JSON response for all email contact related API actions.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NotificationsContacts: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct NotificationsContacts: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct NotificationsContacts: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -396,7 +397,6 @@ public struct NotificationsContacts: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NotificationsContacts {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -408,7 +408,7 @@ extension NotificationsContacts {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension NotificationsContacts {
     /// Return PaginatorSequence for operation ``listEmailContacts(_:logger:)``.
     ///
@@ -445,7 +445,6 @@ extension NotificationsContacts {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NotificationsContacts.ListEmailContactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NotificationsContacts.ListEmailContactsRequest {

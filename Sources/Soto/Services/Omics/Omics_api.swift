@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Omics service.
 ///
 /// Amazon Web Services HealthOmics is a service that helps users such as bioinformaticians, researchers, and scientists to store, query, analyze, and generate insights from genomics and other biological data. It simplifies and accelerates the process of storing and analyzing genomic information for Amazon Web Services. For an introduction to the service, see What is Amazon Web Services HealthOmics? in the Amazon Web Services HealthOmics User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Omics: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Omics: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -105,6 +105,7 @@ public struct Omics: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -4198,7 +4199,6 @@ public struct Omics: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4210,7 +4210,7 @@ extension Omics {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Omics {
     /// Return PaginatorSequence for operation ``listAnnotationImportJobs(_:logger:)``.
     ///
@@ -5213,7 +5213,6 @@ extension Omics {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListAnnotationImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListAnnotationImportJobsRequest {
@@ -5226,7 +5225,6 @@ extension Omics.ListAnnotationImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListAnnotationStoreVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListAnnotationStoreVersionsRequest {
@@ -5239,7 +5237,6 @@ extension Omics.ListAnnotationStoreVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListAnnotationStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListAnnotationStoresRequest {
@@ -5252,7 +5249,6 @@ extension Omics.ListAnnotationStoresRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListBatchRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListBatchRequest {
@@ -5266,7 +5262,6 @@ extension Omics.ListBatchRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListConfigurationsRequest {
@@ -5277,7 +5272,6 @@ extension Omics.ListConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListMultipartReadSetUploadsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListMultipartReadSetUploadsRequest {
@@ -5289,7 +5283,6 @@ extension Omics.ListMultipartReadSetUploadsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReadSetActivationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReadSetActivationJobsRequest {
@@ -5302,7 +5295,6 @@ extension Omics.ListReadSetActivationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReadSetExportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReadSetExportJobsRequest {
@@ -5315,7 +5307,6 @@ extension Omics.ListReadSetExportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReadSetImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReadSetImportJobsRequest {
@@ -5328,7 +5319,6 @@ extension Omics.ListReadSetImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReadSetUploadPartsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReadSetUploadPartsRequest {
@@ -5343,7 +5333,6 @@ extension Omics.ListReadSetUploadPartsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReadSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReadSetsRequest {
@@ -5356,7 +5345,6 @@ extension Omics.ListReadSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReferenceImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReferenceImportJobsRequest {
@@ -5369,7 +5357,6 @@ extension Omics.ListReferenceImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReferenceStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReferenceStoresRequest {
@@ -5381,7 +5368,6 @@ extension Omics.ListReferenceStoresRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListReferencesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListReferencesRequest {
@@ -5394,7 +5380,6 @@ extension Omics.ListReferencesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListRunCachesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListRunCachesRequest {
@@ -5405,7 +5390,6 @@ extension Omics.ListRunCachesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListRunGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListRunGroupsRequest {
@@ -5417,7 +5401,6 @@ extension Omics.ListRunGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListRunTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListRunTasksRequest {
@@ -5430,7 +5413,6 @@ extension Omics.ListRunTasksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListRunsInBatchRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListRunsInBatchRequest {
@@ -5445,7 +5427,6 @@ extension Omics.ListRunsInBatchRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListRunsRequest {
@@ -5460,7 +5441,6 @@ extension Omics.ListRunsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListSequenceStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListSequenceStoresRequest {
@@ -5472,7 +5452,6 @@ extension Omics.ListSequenceStoresRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListSharesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListSharesRequest {
@@ -5485,7 +5464,6 @@ extension Omics.ListSharesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListVariantImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListVariantImportJobsRequest {
@@ -5498,7 +5476,6 @@ extension Omics.ListVariantImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListVariantStoresRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListVariantStoresRequest {
@@ -5511,7 +5488,6 @@ extension Omics.ListVariantStoresRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListWorkflowVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListWorkflowVersionsRequest {
@@ -5525,7 +5501,6 @@ extension Omics.ListWorkflowVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Omics.ListWorkflowsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Omics.ListWorkflowsRequest {
@@ -5540,7 +5515,7 @@ extension Omics.ListWorkflowsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Omics {
     /// Waiter for operation ``getAnnotationImportJob(_:logger:)``.
     ///

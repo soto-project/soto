@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS RedshiftData service.
 ///
 /// You can use the Amazon Redshift Data API to run queries on Amazon Redshift tables. You can run SQL statements, which are committed if the statement succeeds.  For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the Amazon Redshift Management Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RedshiftData: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct RedshiftData: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct RedshiftData: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -700,7 +701,6 @@ public struct RedshiftData: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -712,7 +712,7 @@ extension RedshiftData {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension RedshiftData {
     /// Return PaginatorSequence for operation ``describeTable(_:logger:)``.
     ///
@@ -1113,7 +1113,6 @@ extension RedshiftData {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.DescribeTableRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.DescribeTableRequest {
@@ -1132,7 +1131,6 @@ extension RedshiftData.DescribeTableRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.GetStatementResultRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.GetStatementResultRequest {
@@ -1144,7 +1142,6 @@ extension RedshiftData.GetStatementResultRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.GetStatementResultV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.GetStatementResultV2Request {
@@ -1156,7 +1153,6 @@ extension RedshiftData.GetStatementResultV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.ListDatabasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.ListDatabasesRequest {
@@ -1172,7 +1168,6 @@ extension RedshiftData.ListDatabasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.ListSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.ListSchemasRequest {
@@ -1190,7 +1185,6 @@ extension RedshiftData.ListSchemasRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.ListSessionsRequest {
@@ -1207,7 +1201,6 @@ extension RedshiftData.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.ListStatementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.ListStatementsRequest {
@@ -1224,7 +1217,6 @@ extension RedshiftData.ListStatementsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftData.ListTablesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftData.ListTablesRequest {

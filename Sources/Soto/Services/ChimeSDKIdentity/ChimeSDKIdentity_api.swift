@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ChimeSDKIdentity service.
 ///
 /// The Amazon Chime SDK Identity APIs in this section allow software developers to create and manage unique instances of their messaging applications. These APIs provide the overarching framework for creating and sending messages. For more information about the identity APIs, refer to Amazon Chime SDK identity.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChimeSDKIdentity: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ChimeSDKIdentity: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -95,6 +95,7 @@ public struct ChimeSDKIdentity: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1138,7 +1139,6 @@ public struct ChimeSDKIdentity: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKIdentity {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1150,7 +1150,7 @@ extension ChimeSDKIdentity {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ChimeSDKIdentity {
     /// Return PaginatorSequence for operation ``listAppInstanceAdmins(_:logger:)``.
     ///
@@ -1335,7 +1335,6 @@ extension ChimeSDKIdentity {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKIdentity.ListAppInstanceAdminsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKIdentity.ListAppInstanceAdminsRequest {
@@ -1347,7 +1346,6 @@ extension ChimeSDKIdentity.ListAppInstanceAdminsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKIdentity.ListAppInstanceBotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKIdentity.ListAppInstanceBotsRequest {
@@ -1359,7 +1357,6 @@ extension ChimeSDKIdentity.ListAppInstanceBotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKIdentity.ListAppInstanceUserEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKIdentity.ListAppInstanceUserEndpointsRequest {
@@ -1371,7 +1368,6 @@ extension ChimeSDKIdentity.ListAppInstanceUserEndpointsRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKIdentity.ListAppInstanceUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKIdentity.ListAppInstanceUsersRequest {
@@ -1383,7 +1379,6 @@ extension ChimeSDKIdentity.ListAppInstanceUsersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKIdentity.ListAppInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ChimeSDKIdentity.ListAppInstancesRequest {

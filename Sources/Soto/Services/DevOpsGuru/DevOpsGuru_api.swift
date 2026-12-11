@@ -38,7 +38,6 @@ import Foundation
 /// 			is created. You can also enable DevOps Guru to generate an OpsItem in Amazon Web Services Systems Manager for each
 /// 			insight to help you manage and track your work addressing insights.  To learn about the DevOps Guru workflow, see How DevOps Guru works. To
 /// 			learn about DevOps Guru concepts, see Concepts in DevOps Guru.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DevOpsGuru: AWSService {
     // MARK: Member variables
 
@@ -58,6 +57,7 @@ public struct DevOpsGuru: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -108,6 +108,7 @@ public struct DevOpsGuru: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1226,7 +1227,6 @@ public struct DevOpsGuru: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1238,7 +1238,7 @@ extension DevOpsGuru {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DevOpsGuru {
     /// Return PaginatorSequence for operation ``describeOrganizationResourceCollectionHealth(_:logger:)``.
     ///
@@ -1783,7 +1783,6 @@ extension DevOpsGuru {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.DescribeOrganizationResourceCollectionHealthRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.DescribeOrganizationResourceCollectionHealthRequest {
@@ -1797,7 +1796,6 @@ extension DevOpsGuru.DescribeOrganizationResourceCollectionHealthRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.DescribeResourceCollectionHealthRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.DescribeResourceCollectionHealthRequest {
@@ -1808,7 +1806,6 @@ extension DevOpsGuru.DescribeResourceCollectionHealthRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.GetCostEstimationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.GetCostEstimationRequest {
@@ -1818,7 +1815,6 @@ extension DevOpsGuru.GetCostEstimationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.GetResourceCollectionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.GetResourceCollectionRequest {
@@ -1829,7 +1825,6 @@ extension DevOpsGuru.GetResourceCollectionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListAnomaliesForInsightRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListAnomaliesForInsightRequest {
@@ -1844,7 +1839,6 @@ extension DevOpsGuru.ListAnomaliesForInsightRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListAnomalousLogGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListAnomalousLogGroupsRequest {
@@ -1856,7 +1850,6 @@ extension DevOpsGuru.ListAnomalousLogGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListEventsRequest {
@@ -1869,7 +1862,6 @@ extension DevOpsGuru.ListEventsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListInsightsRequest {
@@ -1881,7 +1873,6 @@ extension DevOpsGuru.ListInsightsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListMonitoredResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListMonitoredResourcesRequest {
@@ -1893,7 +1884,6 @@ extension DevOpsGuru.ListMonitoredResourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListNotificationChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListNotificationChannelsRequest {
@@ -1903,7 +1893,6 @@ extension DevOpsGuru.ListNotificationChannelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListOrganizationInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListOrganizationInsightsRequest {
@@ -1917,7 +1906,6 @@ extension DevOpsGuru.ListOrganizationInsightsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.ListRecommendationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.ListRecommendationsRequest {
@@ -1930,7 +1918,6 @@ extension DevOpsGuru.ListRecommendationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.SearchInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.SearchInsightsRequest {
@@ -1944,7 +1931,6 @@ extension DevOpsGuru.SearchInsightsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DevOpsGuru.SearchOrganizationInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsGuru.SearchOrganizationInsightsRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS QConnect service.
 ///
 ///    Amazon Q actions     Amazon Q data types      Powered by Amazon Bedrock: Amazon Web Services implements automated abuse detection. Because Amazon Q in Connect is built on Amazon Bedrock, users can take full advantage of the controls implemented in Amazon Bedrock to enforce safety, security, and the responsible use of artificial intelligence (AI).  Amazon Q in Connect is a generative AI customer service assistant. It is an LLM-enhanced evolution of Connect Customer Wisdom that delivers real-time recommendations to help contact center agents resolve customer issues quickly and accurately. Amazon Q in Connect automatically detects customer intent during calls and chats using conversational analytics and natural language understanding (NLU). It then provides agents with immediate, real-time generative responses and suggested actions, and links to relevant documents and articles. Agents can also query Amazon Q in Connect directly using natural language or keywords to answer customer requests. Use the Amazon Q in Connect APIs to create an assistant and a knowledge base, for example, or manage content by uploading custom files. For more information, see Use Amazon Q in Connect for generative AI powered agent assistance in real-time in the Connect Customer Administrator Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct QConnect: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct QConnect: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct QConnect: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3782,7 +3783,6 @@ public struct QConnect: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3794,7 +3794,7 @@ extension QConnect {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension QConnect {
     /// Return PaginatorSequence for operation ``listAIAgentVersions(_:logger:)``.
     ///
@@ -4716,7 +4716,6 @@ extension QConnect {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAIAgentVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAIAgentVersionsRequest {
@@ -4730,7 +4729,6 @@ extension QConnect.ListAIAgentVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAIAgentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAIAgentsRequest {
@@ -4743,7 +4741,6 @@ extension QConnect.ListAIAgentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAIGuardrailVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAIGuardrailVersionsRequest {
@@ -4756,7 +4753,6 @@ extension QConnect.ListAIGuardrailVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAIGuardrailsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAIGuardrailsRequest {
@@ -4768,7 +4764,6 @@ extension QConnect.ListAIGuardrailsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAIPromptVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAIPromptVersionsRequest {
@@ -4782,7 +4777,6 @@ extension QConnect.ListAIPromptVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAIPromptsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAIPromptsRequest {
@@ -4795,7 +4789,6 @@ extension QConnect.ListAIPromptsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAssistantAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAssistantAssociationsRequest {
@@ -4807,7 +4800,6 @@ extension QConnect.ListAssistantAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListAssistantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListAssistantsRequest {
@@ -4818,7 +4810,6 @@ extension QConnect.ListAssistantsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListContentAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListContentAssociationsRequest {
@@ -4831,7 +4822,6 @@ extension QConnect.ListContentAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListContentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListContentsRequest {
@@ -4843,7 +4833,6 @@ extension QConnect.ListContentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListImportJobsRequest {
@@ -4855,7 +4844,6 @@ extension QConnect.ListImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListKnowledgeBasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListKnowledgeBasesRequest {
@@ -4866,7 +4854,6 @@ extension QConnect.ListKnowledgeBasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListMessageTemplateVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListMessageTemplateVersionsRequest {
@@ -4879,7 +4866,6 @@ extension QConnect.ListMessageTemplateVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListMessageTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListMessageTemplatesRequest {
@@ -4891,7 +4877,6 @@ extension QConnect.ListMessageTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListMessagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListMessagesRequest {
@@ -4905,7 +4890,6 @@ extension QConnect.ListMessagesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListModelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListModelsRequest {
@@ -4919,7 +4903,6 @@ extension QConnect.ListModelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListQuickResponsesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListQuickResponsesRequest {
@@ -4931,7 +4914,6 @@ extension QConnect.ListQuickResponsesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.ListSpansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.ListSpansRequest {
@@ -4944,7 +4926,6 @@ extension QConnect.ListSpansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.QueryAssistantRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.QueryAssistantRequest {
@@ -4961,7 +4942,6 @@ extension QConnect.QueryAssistantRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.SearchContentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.SearchContentRequest {
@@ -4974,7 +4954,6 @@ extension QConnect.SearchContentRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.SearchMessageTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.SearchMessageTemplatesRequest {
@@ -4987,7 +4966,6 @@ extension QConnect.SearchMessageTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.SearchQuickResponsesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.SearchQuickResponsesRequest {
@@ -5001,7 +4979,6 @@ extension QConnect.SearchQuickResponsesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension QConnect.SearchSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QConnect.SearchSessionsRequest {

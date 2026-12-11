@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DatabaseMigrationService {
     // MARK: Enums
 
@@ -10500,7 +10499,6 @@ extension DatabaseMigrationService {
 // MARK: - Errors
 
 /// Error enum for DatabaseMigrationService
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DatabaseMigrationServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

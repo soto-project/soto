@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Chatbot {
     // MARK: Enums
 
@@ -2071,7 +2070,6 @@ extension Chatbot {
 // MARK: - Errors
 
 /// Error enum for Chatbot
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChatbotErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

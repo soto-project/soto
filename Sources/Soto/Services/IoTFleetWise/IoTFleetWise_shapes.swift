@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTFleetWise {
     // MARK: Enums
 
@@ -6568,7 +6567,6 @@ extension IoTFleetWise {
 // MARK: - Errors
 
 /// Error enum for IoTFleetWise
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTFleetWiseErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

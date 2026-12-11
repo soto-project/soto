@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FinspaceData {
     // MARK: Enums
 
@@ -2732,7 +2731,6 @@ extension FinspaceData {
 // MARK: - Errors
 
 /// Error enum for FinspaceData
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FinspaceDataErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

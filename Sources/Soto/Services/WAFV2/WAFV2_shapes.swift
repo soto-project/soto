@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WAFV2 {
     // MARK: Enums
 
@@ -8334,7 +8333,6 @@ extension WAFV2 {
 // MARK: - Errors
 
 /// Error enum for WAFV2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WAFV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

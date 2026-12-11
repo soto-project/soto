@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS BedrockAgentRuntime service.
 ///
 ///  Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see Amazon Bedrock Agents Classic availability change.  Contains APIs related to model invocation and querying of knowledge bases.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockAgentRuntime: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct BedrockAgentRuntime: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -118,6 +119,7 @@ public struct BedrockAgentRuntime: AWSService {
     // MARK: API Calls
 
     /// Retrieves information from one or more knowledge bases using an agentic approach. Agentic retrieval uses a foundation model to intelligently decompose complex queries into sub-queries and iteratively retrieve relevant information from your knowledge bases. This approach improves retrieval accuracy for complex, multi-step questions that a single retrieval pass might not fully address. The operation returns results through a stream that includes retrieval results, trace events for visibility into the process, and a generated response synthesized from the results by default, which can be turned off.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func agenticRetrieveStream(_ input: AgenticRetrieveStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AgenticRetrieveStreamResponse {
@@ -142,6 +144,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///   - retrievers: The list of retrievers to use for agentic retrieval.
     ///   - userContext: Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func agenticRetrieveStream(
         agenticRetrieveConfiguration: AgenticRetrieveConfiguration,
@@ -658,6 +661,7 @@ public struct BedrockAgentRuntime: AWSService {
     }
 
     ///  Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see Amazon Bedrock Agents Classic availability change.    Sends a prompt for the agent to process and respond to. Note the following fields for the request:   To continue the same conversation with an agent, use the same sessionId value in the request.   To activate trace enablement, turn enableTrace to true. Trace enablement helps you follow the agent's reasoning process that led it to the information it processed, the actions it took, and the final result it yielded. For more information, see Trace enablement.   End a conversation by setting endSession to true.   In the sessionState object, you can include attributes for the session or prompt or, if you configured an action group to return control, results from invocation of the action group.   The response contains both chunk and trace attributes. The final response is returned in the bytes field of the chunk object. The InvokeAgent returns one chunk for the entire interaction.   The attribution object contains citations for parts of the response.   If you set enableTrace to true in the request, you can trace the agent's steps and reasoning process that led it to the response.   If the action predicted was configured to return control, the response returns parameters for the action, elicited from the user, in the returnControl field.   Errors are also surfaced in the response.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeAgent(_ input: InvokeAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeAgentResponse {
@@ -686,6 +690,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///   - sourceArn: The ARN of the resource making the request.
     ///   - streamingConfigurations:  Specifies the configurations for streaming.   To use agent streaming, you need permissions to perform the bedrock:InvokeModelWithResponseStream action.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeAgent(
         agentAliasId: String,
@@ -720,6 +725,7 @@ public struct BedrockAgentRuntime: AWSService {
     }
 
     /// Invokes an alias of a flow to run the inputs that you specify and return the output of each node as a stream. If there's an error, the error is returned. For more information, see Test a flow in Amazon Bedrock in the Amazon Bedrock User Guide.  The CLI doesn't support streaming operations in Amazon Bedrock, including InvokeFlow.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeFlow(_ input: InvokeFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeFlowResponse {
@@ -742,6 +748,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///   - inputs: A list of objects, each containing information about an input into the flow.
     ///   - modelPerformanceConfiguration: Model performance settings for the request.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeFlow(
         enableTrace: Bool? = nil,
@@ -764,6 +771,7 @@ public struct BedrockAgentRuntime: AWSService {
     }
 
     ///  Invokes an inline Amazon Bedrock agent using the configurations you provide with the request.    Specify the following fields for security purposes.   (Optional) customerEncryptionKeyArn – The Amazon Resource Name (ARN) of a KMS key to encrypt the creation of the agent.   (Optional) idleSessionTTLinSeconds – Specify the number of seconds for which the agent should maintain session information. After this time expires, the subsequent InvokeInlineAgent request begins a new session.     To override the default prompt behavior for agent orchestration and to use advanced prompts, include a promptOverrideConfiguration object. For more information, see Advanced prompts.   The agent instructions will not be honored if your agent has only one knowledge base, uses default prompts, has no action group, and user input is disabled.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func invokeInlineAgent(_ input: InvokeInlineAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeInlineAgentResponse {
@@ -802,6 +810,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///   - sessionId:  The unique identifier of the session. Use the same value across requests to continue the same conversation.
     ///   - streamingConfigurations:  Specifies the configurations for streaming.   To use agent streaming, you need permissions to perform the bedrock:InvokeModelWithResponseStream action.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func invokeInlineAgent(
         actionGroups: [AgentActionGroup]? = nil,
@@ -1072,6 +1081,7 @@ public struct BedrockAgentRuntime: AWSService {
     }
 
     /// Optimizes a prompt for the task that you specify. For more information, see Optimize a prompt in the Amazon Bedrock User Guide.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func optimizePrompt(_ input: OptimizePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> OptimizePromptResponse {
@@ -1090,6 +1100,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///   - input: Contains the prompt to optimize.
     ///   - targetModelId: The unique identifier of the model that you want to optimize the prompt for.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func optimizePrompt(
         input: InputPrompt,
@@ -1268,6 +1279,7 @@ public struct BedrockAgentRuntime: AWSService {
     }
 
     /// Queries a knowledge base and generates responses based on the retrieved results, with output in streaming format.  This API cannot be used with managed knowledge bases. Use AgenticRetrieveStream or Retrieve with managed knowledge bases.   The CLI doesn't support streaming operations in Amazon Bedrock, including InvokeModelWithResponseStream.  This operation requires permission for the  bedrock:RetrieveAndGenerate action.
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func retrieveAndGenerateStream(_ input: RetrieveAndGenerateStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveAndGenerateStreamResponse {
@@ -1289,6 +1301,7 @@ public struct BedrockAgentRuntime: AWSService {
     ///   - sessionId: The unique identifier of the session. When you first make a RetrieveAndGenerate request, Amazon Bedrock automatically generates this value. You must reuse this value for all subsequent requests in the same conversational session. This value allows Amazon Bedrock to maintain context and knowledge from previous interactions. You can't explicitly set the sessionId yourself.
     ///   - userContext: Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func retrieveAndGenerateStream(
         input: RetrieveAndGenerateInput,
@@ -1481,7 +1494,6 @@ public struct BedrockAgentRuntime: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1493,7 +1505,7 @@ extension BedrockAgentRuntime {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension BedrockAgentRuntime {
     /// Return PaginatorSequence for operation ``getAgentMemory(_:logger:)``.
     ///
@@ -1825,7 +1837,6 @@ extension BedrockAgentRuntime {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.GetAgentMemoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.GetAgentMemoryRequest {
@@ -1840,7 +1851,6 @@ extension BedrockAgentRuntime.GetAgentMemoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListFlowExecutionEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListFlowExecutionEventsRequest {
@@ -1855,7 +1865,6 @@ extension BedrockAgentRuntime.ListFlowExecutionEventsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListFlowExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListFlowExecutionsRequest {
@@ -1868,7 +1877,6 @@ extension BedrockAgentRuntime.ListFlowExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListInvocationStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListInvocationStepsRequest {
@@ -1881,7 +1889,6 @@ extension BedrockAgentRuntime.ListInvocationStepsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListInvocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListInvocationsRequest {
@@ -1893,7 +1900,6 @@ extension BedrockAgentRuntime.ListInvocationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.ListSessionsRequest {
@@ -1904,7 +1910,6 @@ extension BedrockAgentRuntime.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.RerankRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.RerankRequest {
@@ -1917,7 +1922,6 @@ extension BedrockAgentRuntime.RerankRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgentRuntime.RetrieveRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentRuntime.RetrieveRequest {

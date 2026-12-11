@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS IoTManagedIntegrations service.
 ///
 /// Managed integrations is a feature of AWS IoT Device Management that enables developers to quickly build innovative IoT solutions. Customers can use managed integrations to automate device setup workflows and support interoperability across many devices, regardless of device vendor or connectivity protocol. This allows developers to use a single user-interface to control, manage, and operate a range of devices.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTManagedIntegrations: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct IoTManagedIntegrations: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct IoTManagedIntegrations: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2953,7 +2954,6 @@ public struct IoTManagedIntegrations: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2965,7 +2965,7 @@ extension IoTManagedIntegrations {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension IoTManagedIntegrations {
     /// Return PaginatorSequence for operation ``listAccountAssociations(_:logger:)``.
     ///
@@ -3624,7 +3624,6 @@ extension IoTManagedIntegrations {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListAccountAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListAccountAssociationsRequest {
@@ -3636,7 +3635,6 @@ extension IoTManagedIntegrations.ListAccountAssociationsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListCloudConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListCloudConnectorsRequest {
@@ -3649,7 +3647,6 @@ extension IoTManagedIntegrations.ListCloudConnectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListConnectorDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListConnectorDestinationsRequest {
@@ -3661,7 +3658,6 @@ extension IoTManagedIntegrations.ListConnectorDestinationsRequest: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListCredentialLockersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListCredentialLockersRequest {
@@ -3672,7 +3668,6 @@ extension IoTManagedIntegrations.ListCredentialLockersRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListDestinationsRequest {
@@ -3683,7 +3678,6 @@ extension IoTManagedIntegrations.ListDestinationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListDeviceDiscoveriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListDeviceDiscoveriesRequest {
@@ -3696,7 +3690,6 @@ extension IoTManagedIntegrations.ListDeviceDiscoveriesRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListDiscoveredDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListDiscoveredDevicesRequest {
@@ -3708,7 +3701,6 @@ extension IoTManagedIntegrations.ListDiscoveredDevicesRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListEventLogConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListEventLogConfigurationsRequest {
@@ -3719,7 +3711,6 @@ extension IoTManagedIntegrations.ListEventLogConfigurationsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListManagedThingAccountAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListManagedThingAccountAssociationsRequest {
@@ -3732,7 +3723,6 @@ extension IoTManagedIntegrations.ListManagedThingAccountAssociationsRequest: AWS
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListManagedThingSchemasRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListManagedThingSchemasRequest {
@@ -3746,7 +3736,6 @@ extension IoTManagedIntegrations.ListManagedThingSchemasRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListManagedThingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListManagedThingsRequest {
@@ -3765,7 +3754,6 @@ extension IoTManagedIntegrations.ListManagedThingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListNotificationConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListNotificationConfigurationsRequest {
@@ -3776,7 +3764,6 @@ extension IoTManagedIntegrations.ListNotificationConfigurationsRequest: AWSPagin
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListOtaTaskConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListOtaTaskConfigurationsRequest {
@@ -3787,7 +3774,6 @@ extension IoTManagedIntegrations.ListOtaTaskConfigurationsRequest: AWSPaginateTo
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListOtaTaskExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListOtaTaskExecutionsRequest {
@@ -3799,7 +3785,6 @@ extension IoTManagedIntegrations.ListOtaTaskExecutionsRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListOtaTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListOtaTasksRequest {
@@ -3810,7 +3795,6 @@ extension IoTManagedIntegrations.ListOtaTasksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListProvisioningProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListProvisioningProfilesRequest {
@@ -3821,7 +3805,6 @@ extension IoTManagedIntegrations.ListProvisioningProfilesRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTManagedIntegrations.ListSchemaVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTManagedIntegrations.ListSchemaVersionsRequest {

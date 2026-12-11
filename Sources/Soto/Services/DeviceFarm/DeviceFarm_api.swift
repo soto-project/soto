@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS DeviceFarm service.
 ///
 /// Welcome to the AWS Device Farm API documentation, which contains APIs for:   Testing on desktop browsers Device Farm makes it possible for you to test your web applications on desktop browsers using Selenium. The APIs for desktop browser testing contain TestGrid in their names. For more information, see Testing Web Applications on Selenium with Device Farm.   Testing on real mobile devices Device Farm makes it possible for you to test apps on physical phones, tablets, and other devices in the cloud. For more information, see the Device Farm Developer Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DeviceFarm: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct DeviceFarm: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct DeviceFarm: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2726,7 +2727,6 @@ public struct DeviceFarm: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2738,7 +2738,7 @@ extension DeviceFarm {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension DeviceFarm {
     /// Return PaginatorSequence for operation ``getOfferingStatus(_:logger:)``.
     ///
@@ -3383,7 +3383,6 @@ extension DeviceFarm {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.GetOfferingStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.GetOfferingStatusRequest {
@@ -3393,7 +3392,6 @@ extension DeviceFarm.GetOfferingStatusRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListArtifactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListArtifactsRequest {
@@ -3405,7 +3403,6 @@ extension DeviceFarm.ListArtifactsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListDevicePoolsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListDevicePoolsRequest {
@@ -3417,7 +3414,6 @@ extension DeviceFarm.ListDevicePoolsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListDevicesRequest {
@@ -3429,7 +3425,6 @@ extension DeviceFarm.ListDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListJobsRequest {
@@ -3440,7 +3435,6 @@ extension DeviceFarm.ListJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListOfferingTransactionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListOfferingTransactionsRequest {
@@ -3450,7 +3444,6 @@ extension DeviceFarm.ListOfferingTransactionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListOfferingsRequest {
@@ -3460,7 +3453,6 @@ extension DeviceFarm.ListOfferingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListProjectsRequest {
@@ -3471,7 +3463,6 @@ extension DeviceFarm.ListProjectsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListRunsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListRunsRequest {
@@ -3482,7 +3473,6 @@ extension DeviceFarm.ListRunsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListSamplesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListSamplesRequest {
@@ -3493,7 +3483,6 @@ extension DeviceFarm.ListSamplesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListSuitesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListSuitesRequest {
@@ -3504,7 +3493,6 @@ extension DeviceFarm.ListSuitesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListTestGridProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListTestGridProjectsRequest {
@@ -3515,7 +3503,6 @@ extension DeviceFarm.ListTestGridProjectsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListTestGridSessionActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListTestGridSessionActionsRequest {
@@ -3527,7 +3514,6 @@ extension DeviceFarm.ListTestGridSessionActionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListTestGridSessionArtifactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListTestGridSessionArtifactsRequest {
@@ -3540,7 +3526,6 @@ extension DeviceFarm.ListTestGridSessionArtifactsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListTestGridSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListTestGridSessionsRequest {
@@ -3557,7 +3542,6 @@ extension DeviceFarm.ListTestGridSessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListTestsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListTestsRequest {
@@ -3568,7 +3552,6 @@ extension DeviceFarm.ListTestsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListUniqueProblemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListUniqueProblemsRequest {
@@ -3579,7 +3562,6 @@ extension DeviceFarm.ListUniqueProblemsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DeviceFarm.ListUploadsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DeviceFarm.ListUploadsRequest {

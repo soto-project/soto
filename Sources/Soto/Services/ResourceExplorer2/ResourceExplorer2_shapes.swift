@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ResourceExplorer2 {
     // MARK: Enums
 
@@ -1693,7 +1692,6 @@ extension ResourceExplorer2 {
 // MARK: - Errors
 
 /// Error enum for ResourceExplorer2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ResourceExplorer2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ElastiCache service.
 ///
 /// Amazon ElastiCache Amazon ElastiCache is a web service that makes it easier to set up, operate, and scale a distributed cache in the cloud. With ElastiCache, customers get all of the benefits of a high-performance, in-memory cache with less of the administrative burden involved in launching and managing a distributed cache. The service makes setup, scaling, and cluster failure handling much simpler than in a self-managed cache deployment. In addition, through integration with Amazon CloudWatch, customers get enhanced visibility into the key performance statistics associated with their cache and can receive alarms if a part of their cache runs hot.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElastiCache: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ElastiCache: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct ElastiCache: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3264,7 +3265,6 @@ public struct ElastiCache: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3276,7 +3276,7 @@ extension ElastiCache {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElastiCache {
     /// Return PaginatorSequence for operation ``describeCacheClusters(_:logger:)``.
     ///
@@ -4090,7 +4090,6 @@ extension ElastiCache {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeCacheClustersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeCacheClustersMessage {
@@ -4104,7 +4103,6 @@ extension ElastiCache.DescribeCacheClustersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeCacheEngineVersionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeCacheEngineVersionsMessage {
@@ -4119,7 +4117,6 @@ extension ElastiCache.DescribeCacheEngineVersionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeCacheParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeCacheParameterGroupsMessage {
@@ -4131,7 +4128,6 @@ extension ElastiCache.DescribeCacheParameterGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeCacheParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeCacheParametersMessage {
@@ -4144,7 +4140,6 @@ extension ElastiCache.DescribeCacheParametersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeCacheSecurityGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeCacheSecurityGroupsMessage {
@@ -4156,7 +4151,6 @@ extension ElastiCache.DescribeCacheSecurityGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeCacheSubnetGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeCacheSubnetGroupsMessage {
@@ -4168,7 +4162,6 @@ extension ElastiCache.DescribeCacheSubnetGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeEngineDefaultParametersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeEngineDefaultParametersMessage {
@@ -4180,7 +4173,6 @@ extension ElastiCache.DescribeEngineDefaultParametersMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeEventsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeEventsMessage {
@@ -4196,7 +4188,6 @@ extension ElastiCache.DescribeEventsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeGlobalReplicationGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeGlobalReplicationGroupsMessage {
@@ -4209,7 +4200,6 @@ extension ElastiCache.DescribeGlobalReplicationGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeReplicationGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeReplicationGroupsMessage {
@@ -4221,7 +4211,6 @@ extension ElastiCache.DescribeReplicationGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeReservedCacheNodesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeReservedCacheNodesMessage {
@@ -4238,7 +4227,6 @@ extension ElastiCache.DescribeReservedCacheNodesMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeReservedCacheNodesOfferingsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeReservedCacheNodesOfferingsMessage {
@@ -4254,7 +4242,6 @@ extension ElastiCache.DescribeReservedCacheNodesOfferingsMessage: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeServerlessCacheSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeServerlessCacheSnapshotsRequest {
@@ -4268,7 +4255,6 @@ extension ElastiCache.DescribeServerlessCacheSnapshotsRequest: AWSPaginateToken 
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeServerlessCachesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeServerlessCachesRequest {
@@ -4280,7 +4266,6 @@ extension ElastiCache.DescribeServerlessCachesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeServiceUpdatesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeServiceUpdatesMessage {
@@ -4293,7 +4278,6 @@ extension ElastiCache.DescribeServiceUpdatesMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeSnapshotsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeSnapshotsMessage {
@@ -4309,7 +4293,6 @@ extension ElastiCache.DescribeSnapshotsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeUpdateActionsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeUpdateActionsMessage {
@@ -4328,7 +4311,6 @@ extension ElastiCache.DescribeUpdateActionsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeUserGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeUserGroupsMessage {
@@ -4340,7 +4322,6 @@ extension ElastiCache.DescribeUserGroupsMessage: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElastiCache.DescribeUsersMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElastiCache.DescribeUsersMessage {
@@ -4356,7 +4337,7 @@ extension ElastiCache.DescribeUsersMessage: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ElastiCache {
     /// Waiter for operation ``describeCacheClusters(_:logger:)``.
     ///

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MachineLearning {
     // MARK: Enums
 
@@ -2626,7 +2625,6 @@ extension MachineLearning {
 // MARK: - Errors
 
 /// Error enum for MachineLearning
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MachineLearningErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

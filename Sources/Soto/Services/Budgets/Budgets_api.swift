@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Budgets service.
 ///
 /// Use the Amazon Web Services Budgets API to plan your service usage, service costs, and instance reservations. This API reference provides descriptions, syntax, and usage examples for each of the actions and data types for the Amazon Web Services Budgets feature.  Budgets provide you with a way to see the following information:   How close your plan is to your budgeted amount or to the free tier limits   Your usage-to-date, including how much you've used of your Reserved Instances (RIs)   Your current estimated charges from Amazon Web Services, and how much your predicted usage will accrue in charges by the end of the month   How much of your budget has been used   Amazon Web Services updates your budget status several times a day. Budgets track your unblended costs, subscriptions, refunds, and RIs. You can create the following types of budgets:    Cost budgets - Plan how much you want to spend on a service.    Usage budgets - Plan how much you want to use one or more services.    RI utilization budgets - Define a utilization threshold, and receive alerts when your RI usage falls below that threshold. This lets you see if your RIs are unused or under-utilized.    RI coverage budgets - Define a coverage threshold, and receive alerts when the number of your instance hours that are covered by RIs fall below that threshold. This lets you see how much of your instance usage is covered by a reservation.   Service Endpoint The Amazon Web Services Budgets API provides the following endpoint:   https://budgets.amazonaws.com   For information about costs that are associated with the Amazon Web Services Budgets API, see Amazon Web Services Cost Management Pricing.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Budgets: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Budgets: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -110,6 +110,7 @@ public struct Budgets: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1124,7 +1125,6 @@ public struct Budgets: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1136,7 +1136,7 @@ extension Budgets {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Budgets {
     /// Return PaginatorSequence for operation ``describeBudgetActionHistories(_:logger:)``.
     ///
@@ -1465,7 +1465,6 @@ extension Budgets {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeBudgetActionHistoriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetActionHistoriesRequest {
@@ -1480,7 +1479,6 @@ extension Budgets.DescribeBudgetActionHistoriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeBudgetActionsForAccountRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetActionsForAccountRequest {
@@ -1492,7 +1490,6 @@ extension Budgets.DescribeBudgetActionsForAccountRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeBudgetActionsForBudgetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetActionsForBudgetRequest {
@@ -1505,7 +1502,6 @@ extension Budgets.DescribeBudgetActionsForBudgetRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeBudgetNotificationsForAccountRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetNotificationsForAccountRequest {
@@ -1517,7 +1513,6 @@ extension Budgets.DescribeBudgetNotificationsForAccountRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeBudgetPerformanceHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetPerformanceHistoryRequest {
@@ -1531,7 +1526,6 @@ extension Budgets.DescribeBudgetPerformanceHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeBudgetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeBudgetsRequest {
@@ -1544,7 +1538,6 @@ extension Budgets.DescribeBudgetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeNotificationsForBudgetRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeNotificationsForBudgetRequest {
@@ -1557,7 +1550,6 @@ extension Budgets.DescribeNotificationsForBudgetRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Budgets.DescribeSubscribersForNotificationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Budgets.DescribeSubscribersForNotificationRequest {

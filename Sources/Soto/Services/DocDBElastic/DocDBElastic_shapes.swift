@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension DocDBElastic {
     // MARK: Enums
 
@@ -1335,7 +1334,6 @@ extension DocDBElastic {
 // MARK: - Errors
 
 /// Error enum for DocDBElastic
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct DocDBElasticErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

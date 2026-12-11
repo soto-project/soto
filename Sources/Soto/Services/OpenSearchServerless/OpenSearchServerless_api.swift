@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS OpenSearchServerless service.
 ///
 /// Use the Amazon OpenSearch Serverless API to create, configure, and manage OpenSearch Serverless collections and security policies. OpenSearch Serverless is an on-demand, pre-provisioned serverless configuration for Amazon OpenSearch Service. OpenSearch Serverless removes the operational complexities of provisioning, configuring, and tuning your OpenSearch clusters. It enables you to easily search and analyze petabytes of data without having to worry about the underlying infrastructure and data management. To learn more about OpenSearch Serverless, see What is Amazon OpenSearch Serverless?
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct OpenSearchServerless: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct OpenSearchServerless: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct OpenSearchServerless: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1744,7 +1745,6 @@ public struct OpenSearchServerless: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1756,7 +1756,7 @@ extension OpenSearchServerless {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension OpenSearchServerless {
     /// Return PaginatorSequence for operation ``listAccessPolicies(_:logger:)``.
     ///
@@ -2024,7 +2024,6 @@ extension OpenSearchServerless {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListAccessPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListAccessPoliciesRequest {
@@ -2037,7 +2036,6 @@ extension OpenSearchServerless.ListAccessPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListCollectionGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListCollectionGroupsRequest {
@@ -2048,7 +2046,6 @@ extension OpenSearchServerless.ListCollectionGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListCollectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListCollectionsRequest {
@@ -2060,7 +2057,6 @@ extension OpenSearchServerless.ListCollectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListLifecyclePoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListLifecyclePoliciesRequest {
@@ -2073,7 +2069,6 @@ extension OpenSearchServerless.ListLifecyclePoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListSecurityConfigsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListSecurityConfigsRequest {
@@ -2085,7 +2080,6 @@ extension OpenSearchServerless.ListSecurityConfigsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListSecurityPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListSecurityPoliciesRequest {
@@ -2098,7 +2092,6 @@ extension OpenSearchServerless.ListSecurityPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension OpenSearchServerless.ListVpcEndpointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> OpenSearchServerless.ListVpcEndpointsRequest {

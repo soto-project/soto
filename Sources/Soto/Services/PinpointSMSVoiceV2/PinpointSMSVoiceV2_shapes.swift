@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PinpointSMSVoiceV2 {
     // MARK: Enums
 
@@ -11197,7 +11196,6 @@ extension PinpointSMSVoiceV2 {
 // MARK: - Errors
 
 /// Error enum for PinpointSMSVoiceV2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PinpointSMSVoiceV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

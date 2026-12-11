@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ChimeSDKVoice {
     // MARK: Enums
 
@@ -5779,7 +5778,6 @@ extension ChimeSDKVoice {
 // MARK: - Errors
 
 /// Error enum for ChimeSDKVoice
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ChimeSDKVoiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

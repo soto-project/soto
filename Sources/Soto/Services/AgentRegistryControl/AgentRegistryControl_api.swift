@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS AgentRegistryControl service.
 ///
 /// Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, agents, and agent skills. Agent Registry Control is its control-plane API: use it to create and manage registries and the records they contain, configure discovery and authorization, govern record approval and curation workflows, and manage automatic detection of resources. Data-plane search and MCP invocation operations are provided by the companion Agent Registry API.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AgentRegistryControl: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct AgentRegistryControl: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct AgentRegistryControl: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -694,7 +695,6 @@ public struct AgentRegistryControl: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AgentRegistryControl {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -706,7 +706,7 @@ extension AgentRegistryControl {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AgentRegistryControl {
     /// Return PaginatorSequence for operation ``listRegistries(_:logger:)``.
     ///
@@ -786,7 +786,6 @@ extension AgentRegistryControl {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AgentRegistryControl.ListRegistriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AgentRegistryControl.ListRegistriesRequest {
@@ -798,7 +797,6 @@ extension AgentRegistryControl.ListRegistriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AgentRegistryControl.ListRegistryRecordsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> AgentRegistryControl.ListRegistryRecordsRequest {
@@ -813,7 +811,7 @@ extension AgentRegistryControl.ListRegistryRecordsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AgentRegistryControl {
     /// Waiter for operation ``getRegistry(_:logger:)``.
     ///

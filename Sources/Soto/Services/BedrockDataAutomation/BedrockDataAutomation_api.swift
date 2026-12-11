@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS BedrockDataAutomation service.
 ///
 /// Amazon Bedrock Data Automation BuildTime
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockDataAutomation: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct BedrockDataAutomation: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct BedrockDataAutomation: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1123,7 +1124,6 @@ public struct BedrockDataAutomation: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1135,7 +1135,7 @@ extension BedrockDataAutomation {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension BedrockDataAutomation {
     /// Return PaginatorSequence for operation ``listBlueprints(_:logger:)``.
     ///
@@ -1344,7 +1344,6 @@ extension BedrockDataAutomation {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation.ListBlueprintsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockDataAutomation.ListBlueprintsRequest {
@@ -1359,7 +1358,6 @@ extension BedrockDataAutomation.ListBlueprintsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation.ListDataAutomationLibrariesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockDataAutomation.ListDataAutomationLibrariesRequest {
@@ -1371,7 +1369,6 @@ extension BedrockDataAutomation.ListDataAutomationLibrariesRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation.ListDataAutomationLibraryEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockDataAutomation.ListDataAutomationLibraryEntitiesRequest {
@@ -1384,7 +1381,6 @@ extension BedrockDataAutomation.ListDataAutomationLibraryEntitiesRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation.ListDataAutomationLibraryIngestionJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockDataAutomation.ListDataAutomationLibraryIngestionJobsRequest {
@@ -1396,7 +1392,6 @@ extension BedrockDataAutomation.ListDataAutomationLibraryIngestionJobsRequest: A
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockDataAutomation.ListDataAutomationProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockDataAutomation.ListDataAutomationProjectsRequest {

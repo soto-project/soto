@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMRServerless {
     // MARK: Enums
 
@@ -2896,7 +2895,6 @@ extension EMRServerless {
 // MARK: - Errors
 
 /// Error enum for EMRServerless
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EMRServerlessErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

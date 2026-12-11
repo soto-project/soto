@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ECS service.
 ///
 /// Amazon Elastic Container Service Amazon Elastic Container Service (Amazon ECS) is a highly scalable, fast, container management service. It makes it easy to run, stop, and manage Docker containers. You can host your cluster on a serverless infrastructure that's managed by Amazon ECS by launching your services or tasks on Fargate. For more control, you can host your tasks on a cluster of Amazon Elastic Compute Cloud (Amazon EC2) or External (on-premises) instances that you manage. Amazon ECS makes it easy to launch and stop container-based applications with simple API calls. This makes it easy to get the state of your cluster from a centralized service, and gives you access to many familiar Amazon EC2 features. You can use Amazon ECS to schedule the placement of containers across your cluster based on your resource needs, isolation policies, and availability requirements. With Amazon ECS, you don't need to operate your own cluster management and configuration management systems. You also don't need to worry about scaling your management infrastructure.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ECS: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ECS: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -100,6 +100,7 @@ public struct ECS: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3290,7 +3291,6 @@ public struct ECS: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3302,7 +3302,7 @@ extension ECS {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ECS {
     /// Return PaginatorSequence for operation ``listAccountSettings(_:logger:)``.
     ///
@@ -3698,7 +3698,6 @@ extension ECS {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListAccountSettingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListAccountSettingsRequest {
@@ -3713,7 +3712,6 @@ extension ECS.ListAccountSettingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListAttributesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListAttributesRequest {
@@ -3728,7 +3726,6 @@ extension ECS.ListAttributesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListClustersRequest {
@@ -3739,7 +3736,6 @@ extension ECS.ListClustersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListContainerInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListContainerInstancesRequest {
@@ -3753,7 +3749,6 @@ extension ECS.ListContainerInstancesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListServicesByNamespaceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListServicesByNamespaceRequest {
@@ -3765,7 +3760,6 @@ extension ECS.ListServicesByNamespaceRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListServicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListServicesRequest {
@@ -3780,7 +3774,6 @@ extension ECS.ListServicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListTaskDefinitionFamiliesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListTaskDefinitionFamiliesRequest {
@@ -3793,7 +3786,6 @@ extension ECS.ListTaskDefinitionFamiliesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListTaskDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListTaskDefinitionsRequest {
@@ -3807,7 +3799,6 @@ extension ECS.ListTaskDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ECS.ListTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ECS.ListTasksRequest {
@@ -3828,7 +3819,7 @@ extension ECS.ListTasksRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ECS {
     /// Waiter for operation ``describeDaemon(_:logger:)``.
     ///

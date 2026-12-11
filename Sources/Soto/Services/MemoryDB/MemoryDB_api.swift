@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MemoryDB service.
 ///
 /// MemoryDB is a fully managed, Redis OSS-compatible, in-memory database that delivers ultra-fast performance and Multi-AZ durability for modern applications built using microservices architectures.  MemoryDB stores the entire database in-memory, enabling low latency and high throughput data access. It is compatible with Redis OSS, a popular open source data store, enabling you to leverage Redis OSS’ flexible and friendly data structures, APIs, and commands.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MemoryDB: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MemoryDB: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -93,6 +93,7 @@ public struct MemoryDB: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1858,7 +1859,6 @@ public struct MemoryDB: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1870,7 +1870,7 @@ extension MemoryDB {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MemoryDB {
     /// Return PaginatorSequence for operation ``describeACLs(_:logger:)``.
     ///
@@ -2420,7 +2420,6 @@ extension MemoryDB {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeACLsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeACLsRequest {
@@ -2432,7 +2431,6 @@ extension MemoryDB.DescribeACLsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeClustersRequest {
@@ -2445,7 +2443,6 @@ extension MemoryDB.DescribeClustersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeEngineVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeEngineVersionsRequest {
@@ -2460,7 +2457,6 @@ extension MemoryDB.DescribeEngineVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeEventsRequest {
@@ -2476,7 +2472,6 @@ extension MemoryDB.DescribeEventsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeMultiRegionClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeMultiRegionClustersRequest {
@@ -2489,7 +2484,6 @@ extension MemoryDB.DescribeMultiRegionClustersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeParameterGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeParameterGroupsRequest {
@@ -2501,7 +2495,6 @@ extension MemoryDB.DescribeParameterGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeParametersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeParametersRequest {
@@ -2513,7 +2506,6 @@ extension MemoryDB.DescribeParametersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeReservedNodesOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeReservedNodesOfferingsRequest {
@@ -2528,7 +2520,6 @@ extension MemoryDB.DescribeReservedNodesOfferingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeReservedNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeReservedNodesRequest {
@@ -2544,7 +2535,6 @@ extension MemoryDB.DescribeReservedNodesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeServiceUpdatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeServiceUpdatesRequest {
@@ -2558,7 +2548,6 @@ extension MemoryDB.DescribeServiceUpdatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeSnapshotsRequest {
@@ -2573,7 +2562,6 @@ extension MemoryDB.DescribeSnapshotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeSubnetGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeSubnetGroupsRequest {
@@ -2585,7 +2573,6 @@ extension MemoryDB.DescribeSubnetGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MemoryDB.DescribeUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MemoryDB.DescribeUsersRequest {

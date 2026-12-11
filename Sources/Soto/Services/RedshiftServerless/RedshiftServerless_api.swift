@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS RedshiftServerless service.
 ///
 /// This is an interface reference for Amazon Redshift Serverless. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Redshift Serverless.  Amazon Redshift Serverless automatically provisions data warehouse capacity and intelligently scales the underlying resources based on workload demands. Amazon Redshift Serverless adjusts capacity in seconds to deliver consistently high performance and simplified operations for even the most demanding and volatile workloads. Amazon Redshift Serverless lets you focus on using your data to acquire new insights for your business and customers.   To learn more about Amazon Redshift Serverless, see What is Amazon Redshift Serverless?.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RedshiftServerless: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct RedshiftServerless: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct RedshiftServerless: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2537,7 +2538,6 @@ public struct RedshiftServerless: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2549,7 +2549,7 @@ extension RedshiftServerless {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension RedshiftServerless {
     /// Return PaginatorSequence for operation ``listCustomDomainAssociations(_:logger:)``.
     ///
@@ -3094,7 +3094,6 @@ extension RedshiftServerless {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListCustomDomainAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListCustomDomainAssociationsRequest {
@@ -3107,7 +3106,6 @@ extension RedshiftServerless.ListCustomDomainAssociationsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListEndpointAccessRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListEndpointAccessRequest {
@@ -3121,7 +3119,6 @@ extension RedshiftServerless.ListEndpointAccessRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListManagedWorkgroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListManagedWorkgroupsRequest {
@@ -3133,7 +3130,6 @@ extension RedshiftServerless.ListManagedWorkgroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListNamespacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListNamespacesRequest {
@@ -3144,7 +3140,6 @@ extension RedshiftServerless.ListNamespacesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListRecoveryPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListRecoveryPointsRequest {
@@ -3159,7 +3154,6 @@ extension RedshiftServerless.ListRecoveryPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListReservationOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListReservationOfferingsRequest {
@@ -3170,7 +3164,6 @@ extension RedshiftServerless.ListReservationOfferingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListReservationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListReservationsRequest {
@@ -3181,7 +3174,6 @@ extension RedshiftServerless.ListReservationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListScheduledActionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListScheduledActionsRequest {
@@ -3193,7 +3185,6 @@ extension RedshiftServerless.ListScheduledActionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListSnapshotCopyConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListSnapshotCopyConfigurationsRequest {
@@ -3205,7 +3196,6 @@ extension RedshiftServerless.ListSnapshotCopyConfigurationsRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListSnapshotsRequest {
@@ -3221,7 +3211,6 @@ extension RedshiftServerless.ListSnapshotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListTableRestoreStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListTableRestoreStatusRequest {
@@ -3234,7 +3223,6 @@ extension RedshiftServerless.ListTableRestoreStatusRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListTracksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListTracksRequest {
@@ -3245,7 +3233,6 @@ extension RedshiftServerless.ListTracksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListUsageLimitsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListUsageLimitsRequest {
@@ -3258,7 +3245,6 @@ extension RedshiftServerless.ListUsageLimitsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RedshiftServerless.ListWorkgroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RedshiftServerless.ListWorkgroupsRequest {

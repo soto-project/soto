@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MigrationHubRefactorSpaces {
     // MARK: Enums
 
@@ -2659,7 +2658,6 @@ extension MigrationHubRefactorSpaces {
 // MARK: - Errors
 
 /// Error enum for MigrationHubRefactorSpaces
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MigrationHubRefactorSpacesErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

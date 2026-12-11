@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PI {
     // MARK: Enums
 
@@ -1448,7 +1447,6 @@ extension PI {
 // MARK: - Errors
 
 /// Error enum for PI
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PIErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS S3Control service.
 ///
 ///  Amazon Web Services S3 Control provides access to Amazon S3 control plane actions.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3Control: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct S3Control: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -188,6 +188,7 @@ public struct S3Control: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3665,7 +3666,6 @@ public struct S3Control: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3677,7 +3677,7 @@ extension S3Control {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension S3Control {
     /// Return PaginatorSequence for operation ``listAccessGrants(_:logger:)``.
     ///
@@ -4160,7 +4160,6 @@ extension S3Control {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListAccessGrantsInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListAccessGrantsInstancesRequest {
@@ -4172,7 +4171,6 @@ extension S3Control.ListAccessGrantsInstancesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListAccessGrantsLocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListAccessGrantsLocationsRequest {
@@ -4185,7 +4183,6 @@ extension S3Control.ListAccessGrantsLocationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListAccessGrantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListAccessGrantsRequest {
@@ -4202,7 +4199,6 @@ extension S3Control.ListAccessGrantsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListAccessPointsForDirectoryBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListAccessPointsForDirectoryBucketsRequest {
@@ -4215,7 +4211,6 @@ extension S3Control.ListAccessPointsForDirectoryBucketsRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListAccessPointsForObjectLambdaRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListAccessPointsForObjectLambdaRequest {
@@ -4227,7 +4222,6 @@ extension S3Control.ListAccessPointsForObjectLambdaRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListAccessPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListAccessPointsRequest {
@@ -4242,7 +4236,6 @@ extension S3Control.ListAccessPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListCallerAccessGrantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListCallerAccessGrantsRequest {
@@ -4256,7 +4249,6 @@ extension S3Control.ListCallerAccessGrantsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListJobsRequest {
@@ -4269,7 +4261,6 @@ extension S3Control.ListJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListMultiRegionAccessPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListMultiRegionAccessPointsRequest {
@@ -4281,7 +4272,6 @@ extension S3Control.ListMultiRegionAccessPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListRegionalBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListRegionalBucketsRequest {
@@ -4294,7 +4284,6 @@ extension S3Control.ListRegionalBucketsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListStorageLensConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListStorageLensConfigurationsRequest {
@@ -4305,7 +4294,6 @@ extension S3Control.ListStorageLensConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Control.ListStorageLensGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Control.ListStorageLensGroupsRequest {

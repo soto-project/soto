@@ -27,7 +27,6 @@ import Foundation
 #endif
 
 /// Service object for interacting with AWS KinesisVideoMedia service.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KinesisVideoMedia: AWSService {
     // MARK: Member variables
 
@@ -47,6 +46,7 @@ public struct KinesisVideoMedia: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -98,6 +98,7 @@ public struct KinesisVideoMedia: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -163,7 +164,6 @@ public struct KinesisVideoMedia: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideoMedia {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

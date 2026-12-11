@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS IoTThingsGraph service.
 ///
 /// AWS IoT Things Graph AWS IoT Things Graph provides an integrated set of tools that enable developers to connect devices and services that use different standards,  such as units of measure and communication protocols. AWS IoT Things Graph makes it possible to build IoT applications with little to no code by connecting devices and services  and defining how they interact at an abstract level. For more information about how AWS IoT Things Graph works, see the User Guide. The AWS IoT Things Graph service is discontinued.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IoTThingsGraph: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct IoTThingsGraph: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct IoTThingsGraph: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1313,7 +1314,6 @@ public struct IoTThingsGraph: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1325,7 +1325,7 @@ extension IoTThingsGraph {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension IoTThingsGraph {
     /// Return PaginatorSequence for operation ``getFlowTemplateRevisions(_:logger:)``.
     ///
@@ -1736,7 +1736,6 @@ extension IoTThingsGraph {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.GetFlowTemplateRevisionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.GetFlowTemplateRevisionsRequest {
@@ -1748,7 +1747,6 @@ extension IoTThingsGraph.GetFlowTemplateRevisionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.GetSystemTemplateRevisionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.GetSystemTemplateRevisionsRequest {
@@ -1760,7 +1758,6 @@ extension IoTThingsGraph.GetSystemTemplateRevisionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.ListFlowExecutionMessagesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.ListFlowExecutionMessagesRequest {
@@ -1772,7 +1769,6 @@ extension IoTThingsGraph.ListFlowExecutionMessagesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.ListTagsForResourceRequest {
@@ -1784,7 +1780,6 @@ extension IoTThingsGraph.ListTagsForResourceRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.SearchEntitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.SearchEntitiesRequest {
@@ -1798,7 +1793,6 @@ extension IoTThingsGraph.SearchEntitiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.SearchFlowExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.SearchFlowExecutionsRequest {
@@ -1813,7 +1807,6 @@ extension IoTThingsGraph.SearchFlowExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.SearchFlowTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.SearchFlowTemplatesRequest {
@@ -1825,7 +1818,6 @@ extension IoTThingsGraph.SearchFlowTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.SearchSystemInstancesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.SearchSystemInstancesRequest {
@@ -1837,7 +1829,6 @@ extension IoTThingsGraph.SearchSystemInstancesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.SearchSystemTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.SearchSystemTemplatesRequest {
@@ -1849,7 +1840,6 @@ extension IoTThingsGraph.SearchSystemTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IoTThingsGraph.SearchThingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IoTThingsGraph.SearchThingsRequest {

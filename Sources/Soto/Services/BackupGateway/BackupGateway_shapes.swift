@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BackupGateway {
     // MARK: Enums
 
@@ -1535,7 +1534,6 @@ extension BackupGateway {
 // MARK: - Errors
 
 /// Error enum for BackupGateway
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BackupGatewayErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

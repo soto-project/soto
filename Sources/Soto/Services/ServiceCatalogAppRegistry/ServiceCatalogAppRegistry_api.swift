@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS ServiceCatalogAppRegistry service.
 ///
 ///  Amazon Web Services Service Catalog AppRegistry enables organizations to understand the application context of their Amazon Web Services resources. AppRegistry provides a repository of your applications, their resources, and the application metadata that you use within your enterprise.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ServiceCatalogAppRegistry: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct ServiceCatalogAppRegistry: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -909,7 +910,6 @@ public struct ServiceCatalogAppRegistry: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalogAppRegistry {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -921,7 +921,7 @@ extension ServiceCatalogAppRegistry {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ServiceCatalogAppRegistry {
     /// Return PaginatorSequence for operation ``listApplications(_:logger:)``.
     ///
@@ -1103,7 +1103,6 @@ extension ServiceCatalogAppRegistry {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalogAppRegistry.ListApplicationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalogAppRegistry.ListApplicationsRequest {
@@ -1114,7 +1113,6 @@ extension ServiceCatalogAppRegistry.ListApplicationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalogAppRegistry.ListAssociatedAttributeGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalogAppRegistry.ListAssociatedAttributeGroupsRequest {
@@ -1126,7 +1124,6 @@ extension ServiceCatalogAppRegistry.ListAssociatedAttributeGroupsRequest: AWSPag
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalogAppRegistry.ListAssociatedResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalogAppRegistry.ListAssociatedResourcesRequest {
@@ -1138,7 +1135,6 @@ extension ServiceCatalogAppRegistry.ListAssociatedResourcesRequest: AWSPaginateT
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalogAppRegistry.ListAttributeGroupsForApplicationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalogAppRegistry.ListAttributeGroupsForApplicationRequest {
@@ -1150,7 +1146,6 @@ extension ServiceCatalogAppRegistry.ListAttributeGroupsForApplicationRequest: AW
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ServiceCatalogAppRegistry.ListAttributeGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ServiceCatalogAppRegistry.ListAttributeGroupsRequest {

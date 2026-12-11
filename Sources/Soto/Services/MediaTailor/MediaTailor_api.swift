@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MediaTailor service.
 ///
 /// Use the AWS Elemental MediaTailor SDKs and CLI to configure scalable ad insertion and linear channels. With MediaTailor, you can assemble existing content into a linear stream and serve targeted ads to viewers while maintaining broadcast quality in over-the-top (OTT) video applications. For information about using the service, including detailed information about the settings covered in this guide, see the AWS Elemental MediaTailor User Guide. Through the SDKs and the CLI you manage AWS Elemental MediaTailor configurations and channels the same as you do through the console. For example, you specify ad insertion behavior and mapping information for the origin server and the ad decision server (ADS).
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaTailor: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MediaTailor: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -95,6 +95,7 @@ public struct MediaTailor: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1852,7 +1853,6 @@ public struct MediaTailor: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1864,7 +1864,7 @@ extension MediaTailor {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MediaTailor {
     /// Return PaginatorSequence for operation ``getChannelSchedule(_:logger:)``.
     ///
@@ -2200,7 +2200,6 @@ extension MediaTailor {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.GetChannelScheduleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.GetChannelScheduleRequest {
@@ -2214,7 +2213,6 @@ extension MediaTailor.GetChannelScheduleRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListAlertsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListAlertsRequest {
@@ -2226,7 +2224,6 @@ extension MediaTailor.ListAlertsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListChannelsRequest {
@@ -2237,7 +2234,6 @@ extension MediaTailor.ListChannelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListFunctionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListFunctionsRequest {
@@ -2248,7 +2244,6 @@ extension MediaTailor.ListFunctionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListLiveSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListLiveSourcesRequest {
@@ -2260,7 +2255,6 @@ extension MediaTailor.ListLiveSourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListPlaybackConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListPlaybackConfigurationsRequest {
@@ -2271,7 +2265,6 @@ extension MediaTailor.ListPlaybackConfigurationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListPrefetchSchedulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListPrefetchSchedulesRequest {
@@ -2285,7 +2278,6 @@ extension MediaTailor.ListPrefetchSchedulesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListSourceLocationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListSourceLocationsRequest {
@@ -2296,7 +2288,6 @@ extension MediaTailor.ListSourceLocationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaTailor.ListVodSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaTailor.ListVodSourcesRequest {

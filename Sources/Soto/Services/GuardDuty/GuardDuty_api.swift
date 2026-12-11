@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS GuardDuty service.
 ///
 /// Amazon GuardDuty is a continuous security monitoring service that analyzes and processes the following foundational data sources - VPC flow logs, Amazon Web Services CloudTrail management event logs, CloudTrail S3 data event logs, EKS audit logs, DNS logs, Amazon EBS volume data, runtime activity belonging to container workloads, such as Amazon EKS, Amazon ECS (including Amazon Web Services Fargate), and Amazon EC2 instances. It uses threat intelligence feeds, such as lists of malicious IPs and domains, and machine learning to identify unexpected, potentially unauthorized, and malicious activity within your Amazon Web Services environment. This can include issues like escalations of privileges, uses of exposed credentials, or communication with malicious IPs, domains, or presence of malware on your Amazon EC2 instances and container workloads. For example, GuardDuty can detect compromised EC2 instances and container workloads serving malware, or mining bitcoin.  GuardDuty also monitors Amazon Web Services account access behavior for signs of compromise, such as unauthorized infrastructure deployments like EC2 instances deployed in a Region that has never been used, or unusual API calls like a password policy change to reduce password strength.  GuardDuty informs you about the status of your Amazon Web Services environment by producing security findings that you can view in the GuardDuty console or through Amazon EventBridge. For more information, see the  Amazon GuardDuty User Guide .
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct GuardDuty: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct GuardDuty: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -101,6 +101,7 @@ public struct GuardDuty: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3661,7 +3662,6 @@ public struct GuardDuty: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3673,7 +3673,7 @@ extension GuardDuty {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension GuardDuty {
     /// Return PaginatorSequence for operation ``describeMalwareScans(_:logger:)``.
     ///
@@ -4446,7 +4446,6 @@ extension GuardDuty {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.DescribeMalwareScansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.DescribeMalwareScansRequest {
@@ -4460,7 +4459,6 @@ extension GuardDuty.DescribeMalwareScansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.DescribeOrganizationConfigurationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.DescribeOrganizationConfigurationRequest {
@@ -4472,7 +4470,6 @@ extension GuardDuty.DescribeOrganizationConfigurationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.GetUsageStatisticsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.GetUsageStatisticsRequest {
@@ -4487,7 +4484,6 @@ extension GuardDuty.GetUsageStatisticsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListCoverageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListCoverageRequest {
@@ -4501,7 +4497,6 @@ extension GuardDuty.ListCoverageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListCustomDetectionRuleAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListCustomDetectionRuleAssociationsRequest {
@@ -4514,7 +4509,6 @@ extension GuardDuty.ListCustomDetectionRuleAssociationsRequest: AWSPaginateToken
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListCustomDetectionRuleOrgConfigurationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListCustomDetectionRuleOrgConfigurationsRequest {
@@ -4526,7 +4520,6 @@ extension GuardDuty.ListCustomDetectionRuleOrgConfigurationsRequest: AWSPaginate
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListCustomDetectionRulesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListCustomDetectionRulesRequest {
@@ -4538,7 +4531,6 @@ extension GuardDuty.ListCustomDetectionRulesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListDetectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListDetectorsRequest {
@@ -4549,7 +4541,6 @@ extension GuardDuty.ListDetectorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListFiltersRequest {
@@ -4561,7 +4552,6 @@ extension GuardDuty.ListFiltersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListFindingsRequest {
@@ -4575,7 +4565,6 @@ extension GuardDuty.ListFindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListIPSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListIPSetsRequest {
@@ -4587,7 +4576,6 @@ extension GuardDuty.ListIPSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListInvestigationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListInvestigationsRequest {
@@ -4600,7 +4588,6 @@ extension GuardDuty.ListInvestigationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListInvitationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListInvitationsRequest {
@@ -4611,7 +4598,6 @@ extension GuardDuty.ListInvitationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListMalwareScansRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListMalwareScansRequest {
@@ -4624,7 +4610,6 @@ extension GuardDuty.ListMalwareScansRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListMembersRequest {
@@ -4637,7 +4622,6 @@ extension GuardDuty.ListMembersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListOrganizationAdminAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListOrganizationAdminAccountsRequest {
@@ -4648,7 +4632,6 @@ extension GuardDuty.ListOrganizationAdminAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListPublishingDestinationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListPublishingDestinationsRequest {
@@ -4660,7 +4643,6 @@ extension GuardDuty.ListPublishingDestinationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListThreatEntitySetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListThreatEntitySetsRequest {
@@ -4672,7 +4654,6 @@ extension GuardDuty.ListThreatEntitySetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListThreatIntelSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListThreatIntelSetsRequest {
@@ -4684,7 +4665,6 @@ extension GuardDuty.ListThreatIntelSetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension GuardDuty.ListTrustedEntitySetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> GuardDuty.ListTrustedEntitySetsRequest {

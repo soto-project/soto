@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension KinesisVideoMedia {
     // MARK: Enums
 
@@ -138,7 +137,6 @@ extension KinesisVideoMedia {
 // MARK: - Errors
 
 /// Error enum for KinesisVideoMedia
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct KinesisVideoMediaErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

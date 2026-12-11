@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Rekognition service.
 ///
 /// This is the API Reference for Amazon Rekognition Image, Amazon Rekognition Bulk Image Analysis, Amazon Rekognition Custom Labels, Amazon Rekognition Stored Video, Amazon Rekognition Face Liveness, Amazon Rekognition Streaming Video. It provides descriptions of actions, data types, common parameters, and common errors.  Amazon Rekognition Image     AssociateFaces     CompareFaces     CreateCollection     CreateUser     DeleteCollection     DeleteFaces     DeleteUser     DescribeCollection     DetectFaces     DetectLabels     DetectModerationLabels     DetectProtectiveEquipment     DetectText     DisassociateFaces     GetCelebrityInfo     IndexFaces     ListCollections     ListFaces     ListUsers     RecognizeCelebrities     SearchFaces     SearchFacesByImage     SearchUsers     SearchUsersByImage     Amazon Rekognition Bulk Image Analysis     GetMediaAnalysisJob     ListMediaAnalysisJob     StartMediaAnalysisJob     Amazon Rekognition Custom Labels     CopyProjectVersion     CreateDataset     CreateProject     CreateProjectVersion     DeleteDataset     DeleteProject     DeleteProjectPolicy     DeleteProjectVersion     DescribeDataset     DescribeProjects     DescribeProjectVersions     DetectCustomLabels     DistributeDatasetEntries     ListDatasetEntries     ListDatasetLabels     ListProjectPolicies     PutProjectPolicy     StartProjectVersion     StopProjectVersion     UpdateDatasetEntries     Amazon Rekognition Stored Video     GetCelebrityRecognition     GetContentModeration     GetFaceDetection     GetFaceSearch     GetLabelDetection     GetPersonTracking     GetSegmentDetection     GetTextDetection     StartCelebrityRecognition     StartContentModeration     StartFaceDetection     StartFaceSearch     StartLabelDetection     StartPersonTracking     StartSegmentDetection     StartTextDetection     Amazon Rekognition Face Liveness     CreateFaceLivenessSession     GetFaceLivenessSessionResults     StartFaceLivenessSession     Amazon Rekognition Streaming Video     CreateStreamProcessor     DeleteStreamProcessor     DescribeStreamProcessor     ListStreamProcessors     StartStreamProcessor     StopStreamProcessor     UpdateStreamProcessor
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Rekognition: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Rekognition: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -126,6 +126,7 @@ public struct Rekognition: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2925,7 +2926,6 @@ public struct Rekognition: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2937,7 +2937,7 @@ extension Rekognition {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Rekognition {
     /// Return PaginatorSequence for operation ``describeProjectVersions(_:logger:)``.
     ///
@@ -3642,7 +3642,6 @@ extension Rekognition {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.DescribeProjectVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.DescribeProjectVersionsRequest {
@@ -3655,7 +3654,6 @@ extension Rekognition.DescribeProjectVersionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.DescribeProjectsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.DescribeProjectsRequest {
@@ -3668,7 +3666,6 @@ extension Rekognition.DescribeProjectsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetCelebrityRecognitionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetCelebrityRecognitionRequest {
@@ -3681,7 +3678,6 @@ extension Rekognition.GetCelebrityRecognitionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetContentModerationRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetContentModerationRequest {
@@ -3695,7 +3691,6 @@ extension Rekognition.GetContentModerationRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetFaceDetectionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetFaceDetectionRequest {
@@ -3707,7 +3702,6 @@ extension Rekognition.GetFaceDetectionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetFaceSearchRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetFaceSearchRequest {
@@ -3720,7 +3714,6 @@ extension Rekognition.GetFaceSearchRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetLabelDetectionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetLabelDetectionRequest {
@@ -3734,7 +3727,6 @@ extension Rekognition.GetLabelDetectionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetPersonTrackingRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetPersonTrackingRequest {
@@ -3747,7 +3739,6 @@ extension Rekognition.GetPersonTrackingRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetSegmentDetectionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetSegmentDetectionRequest {
@@ -3759,7 +3750,6 @@ extension Rekognition.GetSegmentDetectionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.GetTextDetectionRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.GetTextDetectionRequest {
@@ -3771,7 +3761,6 @@ extension Rekognition.GetTextDetectionRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListCollectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListCollectionsRequest {
@@ -3782,7 +3771,6 @@ extension Rekognition.ListCollectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListDatasetEntriesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListDatasetEntriesRequest {
@@ -3798,7 +3786,6 @@ extension Rekognition.ListDatasetEntriesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListDatasetLabelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListDatasetLabelsRequest {
@@ -3810,7 +3797,6 @@ extension Rekognition.ListDatasetLabelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListFacesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListFacesRequest {
@@ -3824,7 +3810,6 @@ extension Rekognition.ListFacesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListMediaAnalysisJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListMediaAnalysisJobsRequest {
@@ -3835,7 +3820,6 @@ extension Rekognition.ListMediaAnalysisJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListProjectPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListProjectPoliciesRequest {
@@ -3847,7 +3831,6 @@ extension Rekognition.ListProjectPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListStreamProcessorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListStreamProcessorsRequest {
@@ -3858,7 +3841,6 @@ extension Rekognition.ListStreamProcessorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Rekognition.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Rekognition.ListUsersRequest {
@@ -3872,7 +3854,7 @@ extension Rekognition.ListUsersRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Rekognition {
     /// Waiter for operation ``describeProjectVersions(_:logger:)``.
     ///

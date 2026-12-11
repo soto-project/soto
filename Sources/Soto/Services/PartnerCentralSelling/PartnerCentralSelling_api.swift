@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS PartnerCentralSelling service.
 ///
 /// Partner Central This Amazon Web Services (AWS) Partner Central API reference is designed to help AWS Partners integrate Customer Relationship Management (CRM) systems with AWS Partner Central. Partners can automate interactions with AWS Partner Central, which helps to ensure effective engagements in joint business activities. The API provides standard AWS API functionality. Access it by either using API Actions or by using an AWS SDK that's tailored to your programming language or platform. For more information, see Getting Started with AWS and Tools to Build on AWS.  Features offered by AWS Partner Central API     Opportunity management: Manages coselling opportunities through API actions such as CreateOpportunity, UpdateOpportunity, ListOpportunities, GetOpportunity, and AssignOpportunity.    AWS referral management: Manages referrals shared by AWS using actions such as ListEngagementInvitations, GetEngagementInvitation, StartEngagementByAcceptingInvitation, and RejectEngagementInvitation.    Entity association: Associates related entities such as AWS Products, Partner Solutions, and AWS Marketplace Private Offers with opportunities using the actions AssociateOpportunity, and DisassociateOpportunity.    View AWS opportunity details: Retrieves real-time summaries of AWS opportunities using the GetAWSOpportunitySummary action.    List solutions: Provides list APIs for listing partner offers using ListSolutions.    Event subscription: Subscribe to real-time opportunity updates through AWS EventBridge by using actions such as Opportunity Created, Opportunity Updated, Engagement Invitation Accepted, Engagement Invitation Rejected, and Engagement Invitation Created.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PartnerCentralSelling: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct PartnerCentralSelling: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct PartnerCentralSelling: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1960,7 +1961,6 @@ public struct PartnerCentralSelling: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1972,7 +1972,7 @@ extension PartnerCentralSelling {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension PartnerCentralSelling {
     /// Return PaginatorSequence for operation ``listEngagementByAcceptingInvitationTasks(_:logger:)``.
     ///
@@ -2596,7 +2596,6 @@ extension PartnerCentralSelling {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListEngagementByAcceptingInvitationTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementByAcceptingInvitationTasksRequest {
@@ -2613,7 +2612,6 @@ extension PartnerCentralSelling.ListEngagementByAcceptingInvitationTasksRequest:
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListEngagementFromOpportunityTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementFromOpportunityTasksRequest {
@@ -2630,7 +2628,6 @@ extension PartnerCentralSelling.ListEngagementFromOpportunityTasksRequest: AWSPa
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListEngagementInvitationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementInvitationsRequest {
@@ -2648,7 +2645,6 @@ extension PartnerCentralSelling.ListEngagementInvitationsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListEngagementMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementMembersRequest {
@@ -2661,7 +2657,6 @@ extension PartnerCentralSelling.ListEngagementMembersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListEngagementResourceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementResourceAssociationsRequest {
@@ -2677,7 +2672,6 @@ extension PartnerCentralSelling.ListEngagementResourceAssociationsRequest: AWSPa
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListEngagementsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementsRequest {
@@ -2695,7 +2689,6 @@ extension PartnerCentralSelling.ListEngagementsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListOpportunitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListOpportunitiesRequest {
@@ -2715,7 +2708,6 @@ extension PartnerCentralSelling.ListOpportunitiesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListOpportunityFromEngagementTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListOpportunityFromEngagementTasksRequest {
@@ -2733,7 +2725,6 @@ extension PartnerCentralSelling.ListOpportunityFromEngagementTasksRequest: AWSPa
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListProspectingFromEngagementTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListProspectingFromEngagementTasksRequest {
@@ -2750,7 +2741,6 @@ extension PartnerCentralSelling.ListProspectingFromEngagementTasksRequest: AWSPa
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListResourceSnapshotJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListResourceSnapshotJobsRequest {
@@ -2765,7 +2755,6 @@ extension PartnerCentralSelling.ListResourceSnapshotJobsRequest: AWSPaginateToke
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListResourceSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListResourceSnapshotsRequest {
@@ -2782,7 +2771,6 @@ extension PartnerCentralSelling.ListResourceSnapshotsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PartnerCentralSelling.ListSolutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListSolutionsRequest {

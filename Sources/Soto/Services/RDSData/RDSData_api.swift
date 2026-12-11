@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS RDSData service.
 ///
 /// RDS Data API Amazon RDS provides an HTTP endpoint to run SQL statements on an Amazon Aurora DB cluster. To run these statements, you use the RDS Data API (Data API). Data API is available with the following types of Aurora databases:   Aurora PostgreSQL - Serverless and provisioned   Aurora MySQL - Serverless and provisioned   For more information about the Data API, see Using RDS Data API in the Amazon Aurora User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct RDSData: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct RDSData: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -98,6 +98,7 @@ public struct RDSData: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -383,7 +384,6 @@ public struct RDSData: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension RDSData {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

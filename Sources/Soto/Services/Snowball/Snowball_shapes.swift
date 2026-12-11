@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Snowball {
     // MARK: Enums
 
@@ -2565,7 +2564,6 @@ extension Snowball {
 // MARK: - Errors
 
 /// Error enum for Snowball
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SnowballErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

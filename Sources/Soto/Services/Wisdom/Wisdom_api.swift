@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Wisdom service.
 ///
 /// Amazon Connect Wisdom delivers agents the information they need to solve customer issues as they're actively speaking with customers. Agents can search across connected repositories from within their agent desktop to find answers quickly. Use Amazon Connect Wisdom to create an assistant and a knowledge base, for example, or manage content by uploading custom files.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Wisdom: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Wisdom: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct Wisdom: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1636,7 +1637,6 @@ public struct Wisdom: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1648,7 +1648,7 @@ extension Wisdom {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Wisdom {
     /// Return PaginatorSequence for operation ``listAssistantAssociations(_:logger:)``.
     ///
@@ -2032,7 +2032,6 @@ extension Wisdom {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.ListAssistantAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.ListAssistantAssociationsRequest {
@@ -2044,7 +2043,6 @@ extension Wisdom.ListAssistantAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.ListAssistantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.ListAssistantsRequest {
@@ -2055,7 +2053,6 @@ extension Wisdom.ListAssistantsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.ListContentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.ListContentsRequest {
@@ -2067,7 +2064,6 @@ extension Wisdom.ListContentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.ListImportJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.ListImportJobsRequest {
@@ -2079,7 +2075,6 @@ extension Wisdom.ListImportJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.ListKnowledgeBasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.ListKnowledgeBasesRequest {
@@ -2090,7 +2085,6 @@ extension Wisdom.ListKnowledgeBasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.ListQuickResponsesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.ListQuickResponsesRequest {
@@ -2102,7 +2096,6 @@ extension Wisdom.ListQuickResponsesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.QueryAssistantRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.QueryAssistantRequest {
@@ -2115,7 +2108,6 @@ extension Wisdom.QueryAssistantRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.SearchContentRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.SearchContentRequest {
@@ -2128,7 +2120,6 @@ extension Wisdom.SearchContentRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.SearchQuickResponsesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.SearchQuickResponsesRequest {
@@ -2142,7 +2133,6 @@ extension Wisdom.SearchQuickResponsesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Wisdom.SearchSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Wisdom.SearchSessionsRequest {

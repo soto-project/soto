@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS PricingPlanManager service.
 ///
 /// Manages flat-rate pricing subscriptions for supported services. Use this API to create, approve, update, and cancel subscriptions; associate and disassociate resources; and retrieve subscription details. With a flat-rate pricing subscription, you pay a fixed recurring fee for eligible resources instead of usage-based pricing.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct PricingPlanManager: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct PricingPlanManager: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct PricingPlanManager: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -441,7 +442,6 @@ public struct PricingPlanManager: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PricingPlanManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -453,7 +453,7 @@ extension PricingPlanManager {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension PricingPlanManager {
     /// Return PaginatorSequence for operation ``listSubscriptions(_:logger:)``.
     ///
@@ -487,7 +487,6 @@ extension PricingPlanManager {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension PricingPlanManager.ListSubscriptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PricingPlanManager.ListSubscriptionsInput {

@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ElasticsearchService {
     // MARK: Enums
 
@@ -5078,7 +5077,6 @@ extension ElasticsearchService {
 // MARK: - Errors
 
 /// Error enum for ElasticsearchService
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ElasticsearchServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

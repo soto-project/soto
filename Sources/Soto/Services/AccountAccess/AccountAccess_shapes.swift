@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension AccountAccess {
     // MARK: Enums
 
@@ -937,7 +936,6 @@ extension AccountAccess {
 // MARK: - Errors
 
 /// Error enum for AccountAccess
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct AccountAccessErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

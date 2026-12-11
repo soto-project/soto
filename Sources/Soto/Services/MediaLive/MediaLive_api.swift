@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS MediaLive service.
 ///
 /// API for AWS Elemental MediaLive
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaLive: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct MediaLive: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -99,6 +99,7 @@ public struct MediaLive: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -4496,7 +4497,6 @@ public struct MediaLive: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -4508,7 +4508,7 @@ extension MediaLive {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MediaLive {
     /// Return PaginatorSequence for operation ``describeSchedule(_:logger:)``.
     ///
@@ -5410,7 +5410,6 @@ extension MediaLive {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.DescribeScheduleRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.DescribeScheduleRequest {
@@ -5422,7 +5421,6 @@ extension MediaLive.DescribeScheduleRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListAlertsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListAlertsRequest {
@@ -5435,7 +5433,6 @@ extension MediaLive.ListAlertsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListChannelPlacementGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListChannelPlacementGroupsRequest {
@@ -5447,7 +5444,6 @@ extension MediaLive.ListChannelPlacementGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListChannelsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListChannelsRequest {
@@ -5458,7 +5454,6 @@ extension MediaLive.ListChannelsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListCloudWatchAlarmTemplateGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListCloudWatchAlarmTemplateGroupsRequest {
@@ -5471,7 +5466,6 @@ extension MediaLive.ListCloudWatchAlarmTemplateGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListCloudWatchAlarmTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListCloudWatchAlarmTemplatesRequest {
@@ -5485,7 +5479,6 @@ extension MediaLive.ListCloudWatchAlarmTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListClusterAlertsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListClusterAlertsRequest {
@@ -5498,7 +5491,6 @@ extension MediaLive.ListClusterAlertsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListClustersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListClustersRequest {
@@ -5509,7 +5501,6 @@ extension MediaLive.ListClustersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListEventBridgeRuleTemplateGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListEventBridgeRuleTemplateGroupsRequest {
@@ -5521,7 +5512,6 @@ extension MediaLive.ListEventBridgeRuleTemplateGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListEventBridgeRuleTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListEventBridgeRuleTemplatesRequest {
@@ -5534,7 +5524,6 @@ extension MediaLive.ListEventBridgeRuleTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListInputDeviceTransfersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListInputDeviceTransfersRequest {
@@ -5546,7 +5535,6 @@ extension MediaLive.ListInputDeviceTransfersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListInputDevicesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListInputDevicesRequest {
@@ -5557,7 +5545,6 @@ extension MediaLive.ListInputDevicesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListInputSecurityGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListInputSecurityGroupsRequest {
@@ -5568,7 +5555,6 @@ extension MediaLive.ListInputSecurityGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListInputsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListInputsRequest {
@@ -5579,7 +5565,6 @@ extension MediaLive.ListInputsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListMultiplexAlertsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListMultiplexAlertsRequest {
@@ -5592,7 +5577,6 @@ extension MediaLive.ListMultiplexAlertsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListMultiplexProgramsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListMultiplexProgramsRequest {
@@ -5604,7 +5588,6 @@ extension MediaLive.ListMultiplexProgramsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListMultiplexesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListMultiplexesRequest {
@@ -5615,7 +5598,6 @@ extension MediaLive.ListMultiplexesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListNetworksRequest {
@@ -5626,7 +5608,6 @@ extension MediaLive.ListNetworksRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListNodesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListNodesRequest {
@@ -5638,7 +5619,6 @@ extension MediaLive.ListNodesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListOfferingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListOfferingsRequest {
@@ -5659,7 +5639,6 @@ extension MediaLive.ListOfferingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListReservationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListReservationsRequest {
@@ -5678,7 +5657,6 @@ extension MediaLive.ListReservationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListSdiSourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListSdiSourcesRequest {
@@ -5689,7 +5667,6 @@ extension MediaLive.ListSdiSourcesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaLive.ListSignalMapsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MediaLive.ListSignalMapsRequest {
@@ -5704,7 +5681,7 @@ extension MediaLive.ListSignalMapsRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension MediaLive {
     /// Waiter for operation ``describeChannel(_:logger:)``.
     ///

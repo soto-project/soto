@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Forecastquery service.
 ///
 /// Provides APIs for creating and managing Amazon Forecast resources.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Forecastquery: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Forecastquery: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -97,6 +97,7 @@ public struct Forecastquery: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -209,7 +210,6 @@ public struct Forecastquery: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Forecastquery {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.

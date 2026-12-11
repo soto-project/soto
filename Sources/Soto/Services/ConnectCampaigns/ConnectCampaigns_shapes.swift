@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectCampaigns {
     // MARK: Enums
 
@@ -1410,7 +1409,6 @@ extension ConnectCampaigns {
 // MARK: - Errors
 
 /// Error enum for ConnectCampaigns
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectCampaignsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

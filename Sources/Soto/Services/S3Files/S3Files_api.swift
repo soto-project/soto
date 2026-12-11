@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS S3Files service.
 ///
 /// S3 Files makes S3 buckets accessible as high-performance file systems powered by EFS. This service enables file system interface access to S3 data with sub-millisecond latencies through mount targets, supporting AI/ML workloads, media processing, and hybrid storage workflows that require both file system and object storage access to the same data.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct S3Files: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct S3Files: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct S3Files: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -823,7 +824,6 @@ public struct S3Files: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Files {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -835,7 +835,7 @@ extension S3Files {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension S3Files {
     /// Return PaginatorSequence for operation ``listAccessPoints(_:logger:)``.
     ///
@@ -989,7 +989,6 @@ extension S3Files {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Files.ListAccessPointsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Files.ListAccessPointsRequest {
@@ -1001,7 +1000,6 @@ extension S3Files.ListAccessPointsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Files.ListFileSystemsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Files.ListFileSystemsRequest {
@@ -1013,7 +1011,6 @@ extension S3Files.ListFileSystemsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Files.ListMountTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Files.ListMountTargetsRequest {
@@ -1026,7 +1023,6 @@ extension S3Files.ListMountTargetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension S3Files.ListTagsForResourceRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Files.ListTagsForResourceRequest {

@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Macie2 service.
 ///
 /// Amazon Macie
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Macie2: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Macie2: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -128,6 +128,7 @@ public struct Macie2: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2613,7 +2614,6 @@ public struct Macie2: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2625,7 +2625,7 @@ extension Macie2 {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Macie2 {
     /// Return PaginatorSequence for operation ``describeBuckets(_:logger:)``.
     ///
@@ -3245,7 +3245,6 @@ extension Macie2 {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.DescribeBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.DescribeBucketsRequest {
@@ -3258,7 +3257,6 @@ extension Macie2.DescribeBucketsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.GetUsageStatisticsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.GetUsageStatisticsRequest {
@@ -3272,7 +3270,6 @@ extension Macie2.GetUsageStatisticsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListAllowListsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListAllowListsRequest {
@@ -3283,7 +3280,6 @@ extension Macie2.ListAllowListsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListAutomatedDiscoveryAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListAutomatedDiscoveryAccountsRequest {
@@ -3295,7 +3291,6 @@ extension Macie2.ListAutomatedDiscoveryAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListClassificationJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListClassificationJobsRequest {
@@ -3308,7 +3303,6 @@ extension Macie2.ListClassificationJobsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListClassificationScopesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListClassificationScopesRequest {
@@ -3319,7 +3313,6 @@ extension Macie2.ListClassificationScopesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListCustomDataIdentifiersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListCustomDataIdentifiersRequest {
@@ -3330,7 +3323,6 @@ extension Macie2.ListCustomDataIdentifiersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListFindingsFiltersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListFindingsFiltersRequest {
@@ -3341,7 +3333,6 @@ extension Macie2.ListFindingsFiltersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListFindingsRequest {
@@ -3354,7 +3345,6 @@ extension Macie2.ListFindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListInvitationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListInvitationsRequest {
@@ -3365,7 +3355,6 @@ extension Macie2.ListInvitationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListManagedDataIdentifiersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListManagedDataIdentifiersRequest {
@@ -3375,7 +3364,6 @@ extension Macie2.ListManagedDataIdentifiersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListMembersRequest {
@@ -3387,7 +3375,6 @@ extension Macie2.ListMembersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListOrganizationAdminAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListOrganizationAdminAccountsRequest {
@@ -3398,7 +3385,6 @@ extension Macie2.ListOrganizationAdminAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListResourceProfileArtifactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListResourceProfileArtifactsRequest {
@@ -3409,7 +3395,6 @@ extension Macie2.ListResourceProfileArtifactsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListResourceProfileDetectionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListResourceProfileDetectionsRequest {
@@ -3421,7 +3406,6 @@ extension Macie2.ListResourceProfileDetectionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.ListSensitivityInspectionTemplatesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.ListSensitivityInspectionTemplatesRequest {
@@ -3432,7 +3416,6 @@ extension Macie2.ListSensitivityInspectionTemplatesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Macie2.SearchResourcesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Macie2.SearchResourcesRequest {
@@ -3447,7 +3430,7 @@ extension Macie2.SearchResourcesRequest: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Macie2 {
     /// Waiter for operation ``getSensitiveDataOccurrences(_:logger:)``.
     ///

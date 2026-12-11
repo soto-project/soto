@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SageMakerA2IRuntime {
     // MARK: Enums
 
@@ -384,7 +383,6 @@ extension SageMakerA2IRuntime {
 // MARK: - Errors
 
 /// Error enum for SageMakerA2IRuntime
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SageMakerA2IRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

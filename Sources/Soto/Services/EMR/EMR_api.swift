@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS EMR service.
 ///
 /// Amazon EMR is a web service that makes it easier to process large amounts of data efficiently. Amazon EMR uses Hadoop processing combined with several Amazon Web Services services to do tasks such as web indexing, data mining, log file analysis, machine learning, scientific simulation, and data warehouse management.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct EMR: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct EMR: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -112,6 +112,7 @@ public struct EMR: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2494,7 +2495,6 @@ public struct EMR: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2506,7 +2506,7 @@ extension EMR {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension EMR {
     /// Return PaginatorSequence for operation ``listBootstrapActions(_:logger:)``.
     ///
@@ -2996,7 +2996,6 @@ extension EMR {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListBootstrapActionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListBootstrapActionsInput {
@@ -3007,7 +3006,6 @@ extension EMR.ListBootstrapActionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListClustersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListClustersInput {
@@ -3020,7 +3018,6 @@ extension EMR.ListClustersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListInstanceFleetsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListInstanceFleetsInput {
@@ -3031,7 +3028,6 @@ extension EMR.ListInstanceFleetsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListInstanceGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListInstanceGroupsInput {
@@ -3042,7 +3038,6 @@ extension EMR.ListInstanceGroupsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListInstancesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListInstancesInput {
@@ -3058,7 +3053,6 @@ extension EMR.ListInstancesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListNotebookExecutionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListNotebookExecutionsInput {
@@ -3073,7 +3067,6 @@ extension EMR.ListNotebookExecutionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListReleaseLabelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListReleaseLabelsInput {
@@ -3085,7 +3078,6 @@ extension EMR.ListReleaseLabelsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListSecurityConfigurationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListSecurityConfigurationsInput {
@@ -3095,7 +3087,6 @@ extension EMR.ListSecurityConfigurationsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListSessionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListSessionsInput {
@@ -3108,7 +3099,6 @@ extension EMR.ListSessionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListStepsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListStepsInput {
@@ -3121,7 +3111,6 @@ extension EMR.ListStepsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListStudioSessionMappingsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListStudioSessionMappingsInput {
@@ -3133,7 +3122,6 @@ extension EMR.ListStudioSessionMappingsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListStudiosInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListStudiosInput {
@@ -3143,7 +3131,6 @@ extension EMR.ListStudiosInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension EMR.ListSupportedInstanceTypesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EMR.ListSupportedInstanceTypesInput {
@@ -3156,7 +3143,7 @@ extension EMR.ListSupportedInstanceTypesInput: AWSPaginateToken {
 
 // MARK: Waiters
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension EMR {
     /// Waiter for operation ``describeCluster(_:logger:)``.
     ///

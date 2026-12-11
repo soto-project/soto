@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension XRay {
     // MARK: Enums
 
@@ -3576,7 +3575,6 @@ extension XRay {
 // MARK: - Errors
 
 /// Error enum for XRay
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct XRayErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

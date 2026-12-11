@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SecurityIR service.
 ///
 /// This guide documents the action and response elements for use of the service.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SecurityIR: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SecurityIR: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct SecurityIR: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1044,7 +1045,6 @@ public struct SecurityIR: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityIR {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -1056,7 +1056,7 @@ extension SecurityIR {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SecurityIR {
     /// Return PaginatorSequence for operation ``listCaseEdits(_:logger:)``.
     ///
@@ -1238,7 +1238,6 @@ extension SecurityIR {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityIR.ListCaseEditsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityIR.ListCaseEditsRequest {
@@ -1250,7 +1249,6 @@ extension SecurityIR.ListCaseEditsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityIR.ListCasesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityIR.ListCasesRequest {
@@ -1261,7 +1259,6 @@ extension SecurityIR.ListCasesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityIR.ListCommentsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityIR.ListCommentsRequest {
@@ -1273,7 +1270,6 @@ extension SecurityIR.ListCommentsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityIR.ListInvestigationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityIR.ListInvestigationsRequest {
@@ -1285,7 +1281,6 @@ extension SecurityIR.ListInvestigationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityIR.ListMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityIR.ListMembershipsRequest {

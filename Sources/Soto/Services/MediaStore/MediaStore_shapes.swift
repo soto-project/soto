@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension MediaStore {
     // MARK: Enums
 
@@ -884,7 +883,6 @@ extension MediaStore {
 // MARK: - Errors
 
 /// Error enum for MediaStore
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct MediaStoreErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

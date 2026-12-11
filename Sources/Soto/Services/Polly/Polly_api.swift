@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Polly service.
 ///
 /// Amazon Polly is a web service that makes it easy to synthesize speech from text. The Amazon Polly service provides API operations for synthesizing high-quality speech from plain text and Speech Synthesis Markup Language (SSML), along with managing pronunciations lexicons that enable you to get the best results for your application domain.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Polly: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Polly: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -134,6 +134,7 @@ public struct Polly: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -384,6 +385,7 @@ public struct Polly: AWSService {
     }
 
     /// Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.  Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. This operation serves as a bidirectional counterpart to SynthesizeSpeech:    SynthesizeSpeech
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
     public func startSpeechSynthesisStream(_ input: StartSpeechSynthesisStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSpeechSynthesisStreamOutput {
@@ -407,6 +409,7 @@ public struct Polly: AWSService {
     ///   - sampleRate: The audio frequency, specified in Hz.
     ///   - voiceId: The voice to use in synthesis. To get a list of available voice IDs, use the DescribeVoices operation.
     ///   - logger: Logger use during operation
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @inlinable
     public func startSpeechSynthesisStream(
         actionStream: AWSEventStream<StartSpeechSynthesisStreamActionStream>? = nil,
@@ -546,7 +549,6 @@ public struct Polly: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Polly {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -558,7 +560,7 @@ extension Polly {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Polly {
     /// Return PaginatorSequence for operation ``listSpeechSynthesisTasks(_:logger:)``.
     ///
@@ -598,7 +600,6 @@ extension Polly {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Polly.ListSpeechSynthesisTasksInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Polly.ListSpeechSynthesisTasksInput {

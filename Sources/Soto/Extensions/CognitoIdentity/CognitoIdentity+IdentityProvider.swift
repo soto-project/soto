@@ -17,19 +17,16 @@ import NIOCore
 import SotoCore
 
 /// Protocol providing a Cognito Identity id and tokens
-@available(Soto 8.0, *)
 public protocol IdentityProvider: Sendable {
     func getIdentity(logger: Logger) async throws -> CognitoIdentity.IdentityParams
     func shutdown() async throws
 }
 
-@available(Soto 8.0, *)
 extension IdentityProvider {
     public func shutdown() async throws {}
 }
 
 /// A helper struct to defer the creation of an `IdentityProvider` until after the `IdentityCredentialProvider` has been created.
-@available(Soto 8.0, *)
 public struct IdentityProviderFactory: Sendable {
     /// The initialization context for a `IdentityProvider`
     public struct Context: Sendable {
@@ -49,7 +46,6 @@ public struct IdentityProviderFactory: Sendable {
     }
 }
 
-@available(Soto 8.0, *)
 extension CognitoIdentity {
     public struct IdentityParams: Sendable {
         let id: String
@@ -131,7 +127,6 @@ extension CognitoIdentity {
     }
 }
 
-@available(Soto 8.0, *)
 extension IdentityProviderFactory {
     /// Create your owncustom `IdentityProvider` given the IdentityProvider Context
     public static func custom(_ factory: @escaping @Sendable (Context) -> IdentityProvider) -> Self {

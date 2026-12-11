@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension BedrockAgent {
     // MARK: Enums
 
@@ -13231,7 +13230,6 @@ extension BedrockAgent {
 // MARK: - Errors
 
 /// Error enum for BedrockAgent
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct BedrockAgentErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

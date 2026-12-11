@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS FreeTier service.
 ///
 /// You can use the Amazon Web Services Free Tier API to query programmatically your Free Tier usage data. Free Tier tracks your monthly usage data for all free tier offers that are associated with your Amazon Web Services account. You can use the Free Tier API to filter and show only the data that you want. Service endpoint The Free Tier API provides the following endpoint:  For more information, see Using the Amazon Web Services Free Tier in the Billing User Guide.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct FreeTier: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct FreeTier: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,6 +89,7 @@ public struct FreeTier: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -265,7 +266,6 @@ public struct FreeTier: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FreeTier {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -277,7 +277,7 @@ extension FreeTier {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension FreeTier {
     /// Return PaginatorSequence for operation ``getFreeTierUsage(_:logger:)``.
     ///
@@ -357,7 +357,6 @@ extension FreeTier {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FreeTier.GetFreeTierUsageRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FreeTier.GetFreeTierUsageRequest {
@@ -369,7 +368,6 @@ extension FreeTier.GetFreeTierUsageRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension FreeTier.ListAccountActivitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FreeTier.ListAccountActivitiesRequest {

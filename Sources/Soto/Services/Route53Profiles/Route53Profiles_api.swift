@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Route53Profiles service.
 ///
 ///  With Amazon Route 53 Profiles you can share Route 53 configurations with VPCs and AWS accounts
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Route53Profiles: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Route53Profiles: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -135,6 +135,7 @@ public struct Route53Profiles: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -690,7 +691,6 @@ public struct Route53Profiles: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Profiles {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -702,7 +702,7 @@ extension Route53Profiles {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Route53Profiles {
     /// Return PaginatorSequence for operation ``listProfileAssociations(_:logger:)``.
     ///
@@ -819,7 +819,6 @@ extension Route53Profiles {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Profiles.ListProfileAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Profiles.ListProfileAssociationsRequest {
@@ -832,7 +831,6 @@ extension Route53Profiles.ListProfileAssociationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Profiles.ListProfileResourceAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Profiles.ListProfileResourceAssociationsRequest {
@@ -845,7 +843,6 @@ extension Route53Profiles.ListProfileResourceAssociationsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Route53Profiles.ListProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53Profiles.ListProfilesRequest {

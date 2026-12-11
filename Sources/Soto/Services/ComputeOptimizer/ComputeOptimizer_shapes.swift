@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ComputeOptimizer {
     // MARK: Enums
 
@@ -5564,7 +5563,6 @@ extension ComputeOptimizer {
 // MARK: - Errors
 
 /// Error enum for ComputeOptimizer
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ComputeOptimizerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

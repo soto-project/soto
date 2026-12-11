@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CodePipeline {
     // MARK: Enums
 
@@ -5588,7 +5587,6 @@ extension CodePipeline {
 // MARK: - Errors
 
 /// Error enum for CodePipeline
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CodePipelineErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

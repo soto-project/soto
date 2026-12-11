@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Inspector2 {
     // MARK: Enums
 
@@ -13002,7 +13001,6 @@ extension Inspector2 {
 // MARK: - Errors
 
 /// Error enum for Inspector2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Inspector2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

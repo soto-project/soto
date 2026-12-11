@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ConnectHealth {
     // MARK: Enums
 
@@ -1615,6 +1614,7 @@ extension ConnectHealth {
         }
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartMedicalScribeListeningSessionInput: AWSEncodableShape {
         /// The Domain identifier
         public let domainId: String
@@ -1670,6 +1670,7 @@ extension ConnectHealth {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public struct StartMedicalScribeListeningSessionOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The Domain identifier
@@ -1970,7 +1971,6 @@ extension ConnectHealth {
 // MARK: - Errors
 
 /// Error enum for ConnectHealth
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ConnectHealthErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

@@ -22,7 +22,6 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(Soto 8.0, *)
 extension S3ErrorType {
     public enum presignedPost: Error {
         case malformedEndpointURL
@@ -30,7 +29,6 @@ extension S3ErrorType {
     }
 }
 
-@available(Soto 8.0, *)
 extension S3 {
     /// An encodable struct that represents acceptable values for the fields
     /// supplied in a presigned POST request

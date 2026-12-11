@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension NeptuneGraph {
     // MARK: Enums
 
@@ -3343,7 +3342,6 @@ extension NeptuneGraph {
 // MARK: - Errors
 
 /// Error enum for NeptuneGraph
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct NeptuneGraphErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

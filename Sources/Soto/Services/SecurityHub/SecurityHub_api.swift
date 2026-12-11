@@ -32,7 +32,6 @@ import Foundation
 /// API requests for enabling Security Hub CSPM, standards, and controls are executed in the home Region and all linked Regions. For a list of
 /// central configuration operations, see the Central configuration
 /// terms and concepts section of the Security Hub CSPM User Guide. The following throttling limits apply to Security Hub CSPM API operations.    BatchEnableStandards - RateLimit of 1 request per second. BurstLimit of 1 request per second.    GetFindings - RateLimit of 3 requests per second. BurstLimit of 6 requests per second.    BatchImportFindings - RateLimit of 10 requests per second. BurstLimit of 30 requests per second.    BatchUpdateFindings - RateLimit of 10 requests per second. BurstLimit of 30 requests per second.    UpdateStandardsControl - RateLimit of 1 request per second. BurstLimit of 5 requests per second.   All other operations - RateLimit of 10 requests per second. BurstLimit of 30 requests per second.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SecurityHub: AWSService {
     // MARK: Member variables
 
@@ -52,6 +51,7 @@ public struct SecurityHub: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -139,6 +139,7 @@ public struct SecurityHub: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3927,7 +3928,6 @@ public struct SecurityHub: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -3939,7 +3939,7 @@ extension SecurityHub {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SecurityHub {
     /// Return PaginatorSequence for operation ``describeActionTargets(_:logger:)``.
     ///
@@ -4891,7 +4891,6 @@ extension SecurityHub {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.DescribeActionTargetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.DescribeActionTargetsRequest {
@@ -4903,7 +4902,6 @@ extension SecurityHub.DescribeActionTargetsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.DescribeProductsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.DescribeProductsRequest {
@@ -4915,7 +4913,6 @@ extension SecurityHub.DescribeProductsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.DescribeProductsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.DescribeProductsV2Request {
@@ -4926,7 +4923,6 @@ extension SecurityHub.DescribeProductsV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.DescribeStandardsControlsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.DescribeStandardsControlsRequest {
@@ -4938,7 +4934,6 @@ extension SecurityHub.DescribeStandardsControlsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.DescribeStandardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.DescribeStandardsRequest {
@@ -4950,7 +4945,6 @@ extension SecurityHub.DescribeStandardsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetEnabledStandardsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetEnabledStandardsRequest {
@@ -4963,7 +4957,6 @@ extension SecurityHub.GetEnabledStandardsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetFindingHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetFindingHistoryRequest {
@@ -4977,7 +4970,6 @@ extension SecurityHub.GetFindingHistoryRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetFindingsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetFindingsRequest {
@@ -4990,7 +4982,6 @@ extension SecurityHub.GetFindingsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetFindingsTrendsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetFindingsTrendsV2Request {
@@ -5004,7 +4995,6 @@ extension SecurityHub.GetFindingsTrendsV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetFindingsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetFindingsV2Request {
@@ -5018,7 +5008,6 @@ extension SecurityHub.GetFindingsV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetInsightsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetInsightsRequest {
@@ -5030,7 +5019,6 @@ extension SecurityHub.GetInsightsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetRecommendedPolicyV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetRecommendedPolicyV2Request {
@@ -5042,7 +5030,6 @@ extension SecurityHub.GetRecommendedPolicyV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetResourcesTrendsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetResourcesTrendsV2Request {
@@ -5056,7 +5043,6 @@ extension SecurityHub.GetResourcesTrendsV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.GetResourcesV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetResourcesV2Request {
@@ -5070,7 +5056,6 @@ extension SecurityHub.GetResourcesV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListAggregatorsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListAggregatorsV2Request {
@@ -5081,7 +5066,6 @@ extension SecurityHub.ListAggregatorsV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListConfigurationPoliciesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListConfigurationPoliciesRequest {
@@ -5092,7 +5076,6 @@ extension SecurityHub.ListConfigurationPoliciesRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListConfigurationPolicyAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListConfigurationPolicyAssociationsRequest {
@@ -5104,7 +5087,6 @@ extension SecurityHub.ListConfigurationPolicyAssociationsRequest: AWSPaginateTok
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListEnabledProductsForImportRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListEnabledProductsForImportRequest {
@@ -5115,7 +5097,6 @@ extension SecurityHub.ListEnabledProductsForImportRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListFindingAggregatorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListFindingAggregatorsRequest {
@@ -5126,7 +5107,6 @@ extension SecurityHub.ListFindingAggregatorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListFreeTrialStatusesV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListFreeTrialStatusesV2Request {
@@ -5139,7 +5119,6 @@ extension SecurityHub.ListFreeTrialStatusesV2Request: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListInvitationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListInvitationsRequest {
@@ -5150,7 +5129,6 @@ extension SecurityHub.ListInvitationsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListMembersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListMembersRequest {
@@ -5162,7 +5140,6 @@ extension SecurityHub.ListMembersRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListOrganizationAdminAccountsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListOrganizationAdminAccountsRequest {
@@ -5174,7 +5151,6 @@ extension SecurityHub.ListOrganizationAdminAccountsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListSecurityControlDefinitionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListSecurityControlDefinitionsRequest {
@@ -5187,7 +5163,6 @@ extension SecurityHub.ListSecurityControlDefinitionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SecurityHub.ListStandardsControlAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.ListStandardsControlAssociationsRequest {

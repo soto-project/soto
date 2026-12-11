@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS IdentityStore service.
 ///
 /// The Identity Store service used by IAM Identity Center provides a single place to retrieve all of your identities (users and groups). For more information, see the  IAM Identity Center User Guide. This reference guide describes the identity store operations that you can call programmatically and includes detailed information about data types and errors.   IAM Identity Center uses the sso, sso-directory, and identitystore API namespaces. The sso-directory and identitystore namespaces authorize access to data in the Identity Store. Make sure your policies with IAM actions from these two namespaces are consistent to avoid conflicting authorization to the same data.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct IdentityStore: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct IdentityStore: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -96,6 +96,7 @@ public struct IdentityStore: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -826,7 +827,6 @@ public struct IdentityStore: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IdentityStore {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -838,7 +838,7 @@ extension IdentityStore {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension IdentityStore {
     /// Return PaginatorSequence for operation ``listGroupMemberships(_:logger:)``.
     ///
@@ -998,7 +998,6 @@ extension IdentityStore {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IdentityStore.ListGroupMembershipsForMemberRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IdentityStore.ListGroupMembershipsForMemberRequest {
@@ -1011,7 +1010,6 @@ extension IdentityStore.ListGroupMembershipsForMemberRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IdentityStore.ListGroupMembershipsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IdentityStore.ListGroupMembershipsRequest {
@@ -1024,7 +1022,6 @@ extension IdentityStore.ListGroupMembershipsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IdentityStore.ListGroupsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IdentityStore.ListGroupsRequest {
@@ -1036,7 +1033,6 @@ extension IdentityStore.ListGroupsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension IdentityStore.ListUsersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> IdentityStore.ListUsersRequest {

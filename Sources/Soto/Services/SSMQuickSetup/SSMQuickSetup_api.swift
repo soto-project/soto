@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS SSMQuickSetup service.
 ///
 /// Quick Setup helps you quickly configure frequently used services and features with recommended best practices. Quick Setup simplifies setting up services, including Systems Manager, by automating common or recommended tasks.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SSMQuickSetup: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct SSMQuickSetup: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -99,6 +99,7 @@ public struct SSMQuickSetup: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -555,7 +556,6 @@ public struct SSMQuickSetup: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMQuickSetup {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -567,7 +567,7 @@ extension SSMQuickSetup {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension SSMQuickSetup {
     /// Return PaginatorSequence for operation ``listConfigurationManagers(_:logger:)``.
     ///
@@ -650,7 +650,6 @@ extension SSMQuickSetup {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMQuickSetup.ListConfigurationManagersInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMQuickSetup.ListConfigurationManagersInput {
@@ -662,7 +661,6 @@ extension SSMQuickSetup.ListConfigurationManagersInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SSMQuickSetup.ListConfigurationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SSMQuickSetup.ListConfigurationsInput {

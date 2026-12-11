@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApplicationAutoScaling {
     // MARK: Enums
 
@@ -1922,7 +1921,6 @@ extension ApplicationAutoScaling {
 // MARK: - Errors
 
 /// Error enum for ApplicationAutoScaling
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApplicationAutoScalingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

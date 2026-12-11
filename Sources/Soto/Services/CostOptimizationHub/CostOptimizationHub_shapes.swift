@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension CostOptimizationHub {
     // MARK: Enums
 
@@ -2629,7 +2628,6 @@ extension CostOptimizationHub {
 // MARK: - Errors
 
 /// Error enum for CostOptimizationHub
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct CostOptimizationHubErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

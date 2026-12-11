@@ -29,7 +29,6 @@ import Foundation
 /// Service object for interacting with AWS Athena service.
 ///
 /// Amazon Athena is an interactive query service that lets you use standard SQL to analyze data directly in Amazon S3. You can point Athena at your data in Amazon S3 and run ad-hoc queries and get results in seconds. Athena is serverless, so there is no infrastructure to set up or manage. You pay only for the queries you run. Athena scales automatically—executing queries in parallel—so results are fast, even with large datasets and complex queries. For more information, see What is Amazon Athena in the Amazon Athena User Guide. If you connect to Athena using the JDBC driver, use version 1.1.0 of the driver or later with the Amazon Athena API. Earlier version drivers do not support the API. For more information and to download the driver, see Accessing Amazon Athena with JDBC.
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct Athena: AWSService {
     // MARK: Member variables
 
@@ -49,6 +48,7 @@ public struct Athena: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -148,6 +148,7 @@ public struct Athena: AWSService {
 
 
     /// Internal initializer
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -2552,7 +2553,6 @@ public struct Athena: AWSService {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
@@ -2564,7 +2564,7 @@ extension Athena {
 
 // MARK: Paginators
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Athena {
     /// Return PaginatorSequence for operation ``getQueryResults(_:logger:)``.
     ///
@@ -3134,7 +3134,6 @@ extension Athena {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.GetQueryResultsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.GetQueryResultsInput {
@@ -3147,7 +3146,6 @@ extension Athena.GetQueryResultsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListApplicationDPUSizesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListApplicationDPUSizesInput {
@@ -3158,7 +3156,6 @@ extension Athena.ListApplicationDPUSizesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListCalculationExecutionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListCalculationExecutionsRequest {
@@ -3171,7 +3168,6 @@ extension Athena.ListCalculationExecutionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListCapacityReservationsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListCapacityReservationsInput {
@@ -3182,7 +3178,6 @@ extension Athena.ListCapacityReservationsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListDataCatalogsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListDataCatalogsInput {
@@ -3194,7 +3189,6 @@ extension Athena.ListDataCatalogsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListDatabasesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListDatabasesInput {
@@ -3207,7 +3201,6 @@ extension Athena.ListDatabasesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListEngineVersionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListEngineVersionsInput {
@@ -3218,7 +3211,6 @@ extension Athena.ListEngineVersionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListExecutorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListExecutorsRequest {
@@ -3231,7 +3223,6 @@ extension Athena.ListExecutorsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListNamedQueriesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListNamedQueriesInput {
@@ -3243,7 +3234,6 @@ extension Athena.ListNamedQueriesInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListPreparedStatementsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListPreparedStatementsInput {
@@ -3255,7 +3245,6 @@ extension Athena.ListPreparedStatementsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListQueryExecutionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListQueryExecutionsInput {
@@ -3267,7 +3256,6 @@ extension Athena.ListQueryExecutionsInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListSessionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListSessionsRequest {
@@ -3280,7 +3268,6 @@ extension Athena.ListSessionsRequest: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListTableMetadataInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListTableMetadataInput {
@@ -3295,7 +3282,6 @@ extension Athena.ListTableMetadataInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListTagsForResourceInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListTagsForResourceInput {
@@ -3307,7 +3293,6 @@ extension Athena.ListTagsForResourceInput: AWSPaginateToken {
     }
 }
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension Athena.ListWorkGroupsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Athena.ListWorkGroupsInput {

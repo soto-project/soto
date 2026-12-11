@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension ApiGatewayV2 {
     // MARK: Enums
 
@@ -8204,7 +8203,6 @@ extension ApiGatewayV2 {
 // MARK: - Errors
 
 /// Error enum for ApiGatewayV2
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct ApiGatewayV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: Sendable {

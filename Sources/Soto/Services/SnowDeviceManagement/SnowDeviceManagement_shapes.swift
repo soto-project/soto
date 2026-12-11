@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension SnowDeviceManagement {
     // MARK: Enums
 
@@ -1165,7 +1164,6 @@ extension SnowDeviceManagement {
 // MARK: - Errors
 
 /// Error enum for SnowDeviceManagement
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct SnowDeviceManagementErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {

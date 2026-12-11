@@ -24,7 +24,6 @@ import Foundation
 #endif
 @_spi(SotoInternal) import SotoCore
 
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 extension WorkMailMessageFlow {
     // MARK: Enums
 
@@ -163,7 +162,6 @@ extension WorkMailMessageFlow {
 // MARK: - Errors
 
 /// Error enum for WorkMailMessageFlow
-@available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
 public struct WorkMailMessageFlowErrorType: AWSErrorType, Decodable {
     @nonexhaustive
     public enum Code: String, Sendable, Equatable {
