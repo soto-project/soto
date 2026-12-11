@@ -405,6 +405,7 @@ extension SageMakerRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeEndpointWithResponseStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         public let body: AWSEventStream<ResponseStream>

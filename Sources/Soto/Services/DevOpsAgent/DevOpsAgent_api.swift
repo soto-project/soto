@@ -48,6 +48,7 @@ public struct DevOpsAgent: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -88,6 +89,7 @@ public struct DevOpsAgent: AWSService {
 
 
     /// Internal initializer
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1863,6 +1865,7 @@ public struct DevOpsAgent: AWSService {
     }
 
     /// Sends a chat message and streams the response for the specified agent space execution
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func sendMessage(_ input: SendMessageRequest, logger: Logger = .current) async throws -> SendMessageResponse {
@@ -1886,6 +1889,7 @@ public struct DevOpsAgent: AWSService {
     ///   - executionId: The execution identifier for the chat session
     ///   - modelTier: Optional model tier selection. Valid values: smart, balanced, fast. Absent or unrecognized values default to balanced.
     ///   - logger: Logger use during operation
+    @available(Soto 8.0, *)
     @inlinable
     public func sendMessage(
         agentSpaceId: String,

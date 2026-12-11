@@ -11128,6 +11128,7 @@ extension IoTSiteWise {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeAssistantResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         public let body: AWSEventStream<ResponseStream>

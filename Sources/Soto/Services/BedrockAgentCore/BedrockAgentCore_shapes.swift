@@ -7446,6 +7446,7 @@ extension BedrockAgentCore {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeAgentRuntimeCommandResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Additional context information for distributed tracing.
@@ -7749,6 +7750,7 @@ extension BedrockAgentCore {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeCodeInterpreterResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The identifier of the code interpreter session.
@@ -7895,6 +7897,7 @@ extension BedrockAgentCore {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeHarnessResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The streaming output from the harness invocation.

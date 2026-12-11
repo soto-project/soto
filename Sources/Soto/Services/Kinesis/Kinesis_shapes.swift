@@ -3286,6 +3286,7 @@ extension Kinesis {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct SubscribeToShardOutput: AWSDecodableShape {
         /// The event stream that your consumer can use to read records from the shard.
         public let eventStream: AWSEventStream<SubscribeToShardEventStream>

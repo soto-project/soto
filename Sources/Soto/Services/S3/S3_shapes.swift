@@ -11162,6 +11162,7 @@ extension S3 {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct SelectObjectContentOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The array of results.

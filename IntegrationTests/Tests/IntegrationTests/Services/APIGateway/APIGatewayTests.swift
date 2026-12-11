@@ -27,6 +27,7 @@ struct APIGatewayTrait: TestScoping, SuiteTrait, TestTrait {
     let restApiName: String = TestEnvironment.generateResourceName("APIGatewayTests")
 
     func provideScope(for test: Test, testCase: Test.Case?, performing function: @concurrent @Sendable () async throws -> Void) async throws {
+        guard #available(Soto 8.0, *) else { fatalError() }
         let apiGateway = APIGateway(client: AWSClientTrait.client, region: .euwest1)
         try await testAsset {
             let response = try await apiGateway.createRestApi(name: self.restApiName)
@@ -48,6 +49,7 @@ struct APIGatewayTrait: TestScoping, SuiteTrait, TestTrait {
     APIGatewayTrait()
 )
 struct APIGatewayTests {
+    @available(Soto 8.0, *)
     @Test func testGetRestApis() async throws {
         let apiGateway = APIGateway(client: AWSClientTrait.client, region: .euwest1)
         let request = APIGateway.GetRestApisRequest()
@@ -56,6 +58,7 @@ struct APIGatewayTests {
         #expect(restApi.name == APIGatewayTrait.api.name)
     }
 
+    @available(Soto 8.0, *)
     @Test func testGetRestApi() async throws {
         let apiGateway = APIGateway(client: AWSClientTrait.client, region: .euwest1)
         let request = APIGateway.GetRestApiRequest(restApiId: APIGatewayTrait.api.id)
@@ -63,6 +66,7 @@ struct APIGatewayTests {
         #expect(response.name == APIGatewayTrait.api.name)
     }
 
+    @available(Soto 8.0, *)
     @Test func testCreateGetResource() async throws {
         let apiGateway = APIGateway(client: AWSClientTrait.client, region: .euwest1)
         // get parent resource
@@ -83,6 +87,7 @@ struct APIGatewayTests {
         #expect(getResourceResponse.pathPart == "test")
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testPathWithSpecialCharacters() async throws {
         let apiGateway = APIGateway(client: AWSClientTrait.client, region: .euwest1)
@@ -99,6 +104,7 @@ struct APIGatewayTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testError() async throws {
         let apiGateway = APIGateway(client: AWSClientTrait.client, region: .euwest1)
         let error = await #expect(throws: APIGatewayErrorType.self) {

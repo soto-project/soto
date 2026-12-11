@@ -48,6 +48,7 @@ public struct Lambda: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -137,6 +138,7 @@ public struct Lambda: AWSService {
 
 
     /// Internal initializer
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1864,6 +1866,7 @@ public struct Lambda: AWSService {
     }
 
     /// Configure your Lambda functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func invokeWithResponseStream(_ input: InvokeWithResponseStreamRequest, logger: Logger = .current) async throws -> InvokeWithResponseStreamResponse {
@@ -1887,6 +1890,7 @@ public struct Lambda: AWSService {
     ///   - qualifier: The alias name.
     ///   - tenantId: The identifier of the tenant in a multi-tenant Lambda function.
     ///   - logger: Logger use during operation
+    @available(Soto 8.0, *)
     @inlinable
     public func invokeWithResponseStream(
         clientContext: String? = nil,

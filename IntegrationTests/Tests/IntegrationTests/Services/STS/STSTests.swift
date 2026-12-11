@@ -23,11 +23,13 @@ import Testing
 // testing query service
 @Suite(.awsClient())
 struct STSTests {
+    @available(Soto 8.0, *)
     @Test func testGetCallerIdentity() async throws {
         let sts = STS(client: AWSClientTrait.client, region: .useast1)
         _ = try await sts.getCallerIdentity()
     }
 
+    @available(Soto 8.0, *)
     @Test func testSTSCredentialProviderShutdown() async throws {
         let request = STS.AssumeRoleRequest(roleArn: "arn:aws:iam::000000000000:role/Admin", roleSessionName: "test-session")
         let credentialProvider = CredentialProviderFactory.stsAssumeRole(request: request, region: .euwest2)
@@ -35,6 +37,7 @@ struct STSTests {
         try await client.shutdown()
     }
 
+    @available(Soto 8.0, *)
     @Test func testSTSCredentialProviderClosure() async throws {
         let request = STS.AssumeRoleRequest(roleArn: "arn:aws:iam::000000000000:role/Admin", roleSessionName: "test-session")
         let returnedRequest: NIOLockedValueBox<STS.AssumeRoleRequest?> = .init(nil)
@@ -53,6 +56,7 @@ struct STSTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not support federation tokens"))
     func testFederationToken() async throws {
         // create a role with this policy
@@ -101,6 +105,7 @@ struct STSTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testError() async throws {
         let sts = STS(client: AWSClientTrait.client, region: .useast1)

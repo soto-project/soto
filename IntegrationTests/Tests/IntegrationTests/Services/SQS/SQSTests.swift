@@ -51,12 +51,14 @@ struct SQSTests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test func testSendReceiveAndDelete() async throws {
         let sqs = SQS(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
         try await self.testSendReceiveAndDelete(name: name, messageBody: "Testing, testing\n,1,2,1,2", sqs: sqs)
     }
 
+    @available(Soto 8.0, *)
     @Test func testGetQueueAttributes() async throws {
         let sqs = SQS(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
@@ -67,12 +69,14 @@ struct SQSTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test func testPercentEncodedCharacters() async throws {
         let sqs = SQS(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
         try await self.testSendReceiveAndDelete(name: name, messageBody: "!@#$%^&*()-=_+[]{};':\",.<>\\|`~éñà", sqs: sqs)
     }
 
+    @available(Soto 8.0, *)
     @Test func testSendBatch() async throws {
         let sqs = SQS(client: AWSClientTrait.client, region: .useast1)
         // tests decoding of empty xml arrays
@@ -84,6 +88,7 @@ struct SQSTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator returns MissingRequiredParameterException instead of QueueDoesNotExist"))
     func testError() async throws {
         let sqs = SQS(client: AWSClientTrait.client, region: .useast1)

@@ -2533,6 +2533,7 @@ extension QBusiness {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct ChatInput: AWSEncodableShape {
         /// The identifier of the Amazon Q Business application linked to a streaming Amazon Q Business conversation.
         public let applicationId: String
@@ -2596,6 +2597,7 @@ extension QBusiness {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(Soto 8.0, *)
     public struct ChatOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The streaming output for the Chat API.

@@ -6738,6 +6738,7 @@ extension DevOpsAgent {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct SendMessageResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The stream of chat message events

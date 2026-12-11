@@ -20,6 +20,7 @@ import Testing
     .awsClient(),
 )
 struct CloudTrailTests {
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator does not record CloudTrail events")) func testLookupEvents() async throws {
         let cloudTrail = CloudTrail(client: AWSClientTrait.client, region: .euwest1)
         let from = Date(timeIntervalSinceNow: -1 * 24 * 60 * 60)
@@ -30,6 +31,7 @@ struct CloudTrailTests {
         #expect(event.eventTime != nil)
     }
 
+    @available(Soto 8.0, *)
     @Test func testError() async throws {
         let cloudTrail = CloudTrail(client: AWSClientTrait.client, region: .euwest1)
         let error = await #expect(throws: CloudTrailErrorType.self) {

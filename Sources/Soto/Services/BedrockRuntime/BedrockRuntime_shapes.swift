@@ -2518,6 +2518,7 @@ extension BedrockRuntime {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct ConverseStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The output stream that the model generated.
@@ -4315,6 +4316,7 @@ extension BedrockRuntime {
         }
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeModelWithBidirectionalStreamRequest: AWSEncodableShape {
         /// The prompt and inference parameters in the format specified in the BidirectionalInputPayloadPart in the header. You must provide the body in JSON format. To see the format and content of the request and response bodies for different models, refer to Inference parameters. For more information, see Run inference in the Bedrock User Guide.
         public let body: AWSEventStream<InvokeModelWithBidirectionalStreamInput>
@@ -4343,6 +4345,7 @@ extension BedrockRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeModelWithBidirectionalStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Streaming response from the model in the format specified by the BidirectionalOutputPayloadPart header.
@@ -4426,6 +4429,7 @@ extension BedrockRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
+    @available(Soto 8.0, *)
     public struct InvokeModelWithResponseStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Inference response from the model in the format specified by the contentType header. To see the format and content of this field for different models, refer to Inference parameters.
