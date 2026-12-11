@@ -48,7 +48,7 @@ public struct BedrockAgentCore: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,7 +89,7 @@ public struct BedrockAgentCore: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1483,7 +1483,7 @@ public struct BedrockAgentCore: AWSService {
     }
 
     /// Executes a command in a runtime session container and streams the output back to the caller. This operation allows you to run shell commands within the agent runtime environment and receive real-time streaming responses including standard output and standard error. To invoke a command, you must specify the agent runtime ARN and a runtime session ID. The command execution supports streaming responses, allowing you to receive output as it becomes available through contentStart, contentDelta, and contentStop events. To use this operation, you must have the bedrock-agentcore:InvokeAgentRuntimeCommand permission.
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func invokeAgentRuntimeCommand(_ input: InvokeAgentRuntimeCommandRequest, logger: Logger = .current) async throws -> InvokeAgentRuntimeCommandResponse {
@@ -1511,7 +1511,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - traceParent: The parent trace information for distributed tracing.
     ///   - traceState: The trace state information for distributed tracing.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func invokeAgentRuntimeCommand(
         accept: String? = nil,
@@ -1579,7 +1579,7 @@ public struct BedrockAgentCore: AWSService {
     }
 
     /// Executes code within an active code interpreter session in Amazon Bedrock AgentCore. This operation processes the provided code, runs it in a secure environment, and returns the execution results including output, errors, and generated visualizations. To execute code, you must specify the code interpreter identifier, session ID, and the code to run in the arguments parameter. The operation returns a stream containing the execution results, which can include text output, error messages, and data visualizations. This operation is subject to request rate limiting based on your account's service quotas. The following operations are related to InvokeCodeInterpreter:    StartCodeInterpreterSession     GetCodeInterpreterSession
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func invokeCodeInterpreter(_ input: InvokeCodeInterpreterRequest, logger: Logger = .current) async throws -> InvokeCodeInterpreterResponse {
@@ -1602,7 +1602,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - traceId: The trace identifier for request tracking.
     ///   - traceParent: The parent trace information for distributed tracing.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func invokeCodeInterpreter(
         arguments: ToolArguments? = nil,
@@ -1625,7 +1625,7 @@ public struct BedrockAgentCore: AWSService {
     }
 
     /// Operation to invoke a Harness.
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func invokeHarness(_ input: InvokeHarnessRequest, logger: Logger = .current) async throws -> InvokeHarnessResponse {
@@ -1660,7 +1660,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - traceParent: W3C trace context parent header containing version, trace ID, parent span ID, and trace flags.
     ///   - traceState: W3C trace context state header for vendor-specific trace information.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func invokeHarness(
         actorId: String? = nil,

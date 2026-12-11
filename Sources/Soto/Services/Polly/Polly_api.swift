@@ -48,7 +48,7 @@ public struct Polly: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -134,7 +134,7 @@ public struct Polly: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -385,7 +385,7 @@ public struct Polly: AWSService {
     }
 
     /// Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.  Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. This operation serves as a bidirectional counterpart to SynthesizeSpeech:    SynthesizeSpeech
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func startSpeechSynthesisStream(_ input: StartSpeechSynthesisStreamInput, logger: Logger = .current) async throws -> StartSpeechSynthesisStreamOutput {
@@ -409,7 +409,7 @@ public struct Polly: AWSService {
     ///   - sampleRate: The audio frequency, specified in Hz.
     ///   - voiceId: The voice to use in synthesis. To get a list of available voice IDs, use the DescribeVoices operation.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func startSpeechSynthesisStream(
         actionStream: AWSEventStream<StartSpeechSynthesisStreamActionStream>? = nil,

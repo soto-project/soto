@@ -48,7 +48,7 @@ public struct Kinesis: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -104,7 +104,7 @@ public struct Kinesis: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -1451,7 +1451,7 @@ public struct Kinesis: AWSService {
     }
 
     /// This operation establishes an HTTP/2 connection between the consumer you specify in the ConsumerARN parameter and the shard you specify in the ShardId parameter. After the connection is successfully established, Kinesis Data Streams pushes records from the shard to the consumer over this connection. Before you call this operation, call RegisterStreamConsumer to register the consumer with Kinesis Data Streams. When the SubscribeToShard call succeeds, your consumer starts receiving events of type SubscribeToShardEvent over the HTTP/2 connection for up to 5 minutes, after which time you need to call SubscribeToShard again to renew the subscription if you want to continue to receive records. You can make one call to SubscribeToShard per second per registered consumer per shard. For example, if you have a 4000 shard stream and two registered stream consumers, you can make one SubscribeToShard request per second for each combination of shard and registered consumer, allowing you to subscribe both consumers to all 4000 shards in one second.  If you call SubscribeToShard again with the same ConsumerARN and ShardId within 5 seconds of a successful call, you'll get a ResourceInUseException. If you call SubscribeToShard 5 seconds or more after a successful call, the second call takes over the subscription and the previous connection expires or fails with a ResourceInUseException. For an example of how to use this operation, see Enhanced Fan-Out Using the Kinesis Data Streams API.
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func subscribeToShard(_ input: SubscribeToShardInput, logger: Logger = .current) async throws -> SubscribeToShardOutput {
@@ -1473,7 +1473,7 @@ public struct Kinesis: AWSService {
     ///   - startingPosition: The starting position in the data stream from which to start streaming.
     ///   - streamId: Not Implemented. Reserved for future use.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func subscribeToShard(
         consumerARN: String,

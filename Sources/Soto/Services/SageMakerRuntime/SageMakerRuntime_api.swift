@@ -48,7 +48,7 @@ public struct SageMakerRuntime: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -130,7 +130,7 @@ public struct SageMakerRuntime: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -284,7 +284,7 @@ public struct SageMakerRuntime: AWSService {
     }
 
     /// Invokes a model at the specified endpoint to return the inference response as a stream. The inference stream provides the response payload incrementally as a series of parts. Before you can get an inference stream, you must have access to a model that's deployed using Amazon SageMaker AI hosting services, and the container for that model must support inference streaming. For more information that can help you use this API, see the following sections in the Amazon SageMaker AI Developer Guide:   For information about how to add streaming support to a model, see How Containers Serve Requests.   For information about how to process the streaming response, see Invoke real-time endpoints.   Before you can use this operation, your IAM permissions must allow the sagemaker:InvokeEndpoint action. For more information about Amazon SageMaker AI actions for IAM policies, see Actions, resources, and condition keys for Amazon SageMaker AI in the IAM Service Authorization Reference. Amazon SageMaker AI strips all POST headers except those supported by the API. Amazon SageMaker AI might add additional headers. You should not rely on the behavior of headers outside those enumerated in the request syntax.  Calls to InvokeEndpointWithResponseStream are authenticated by using Amazon Web Services Signature Version 4. For information, see Authenticating Requests (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference.
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func invokeEndpointWithResponseStream(_ input: InvokeEndpointWithResponseStreamInput, logger: Logger = .current) async throws -> InvokeEndpointWithResponseStreamOutput {
@@ -312,7 +312,7 @@ public struct SageMakerRuntime: AWSService {
     ///   - targetContainerHostname: If the endpoint hosts multiple containers and is configured to use direct invocation, this parameter specifies the host name of the container to invoke.
     ///   - targetVariant: Specify the production variant to send the inference request to when invoking an endpoint that is running two or more variants. Note that this parameter overrides the default behavior for the endpoint, which is to distribute the invocation traffic based on the variant weights. For information about how to use variant targeting to perform a/b testing, see Test models in production
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func invokeEndpointWithResponseStream(
         accept: String? = nil,

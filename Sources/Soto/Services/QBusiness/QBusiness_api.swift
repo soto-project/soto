@@ -48,7 +48,7 @@ public struct QBusiness: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -170,7 +170,7 @@ public struct QBusiness: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -351,7 +351,7 @@ public struct QBusiness: AWSService {
     }
 
     /// Starts or continues a streaming Amazon Q Business conversation.
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func chat(_ input: ChatInput, logger: Logger = .current) async throws -> ChatOutput {
@@ -375,7 +375,7 @@ public struct QBusiness: AWSService {
     ///   - userGroups: The group names that a user associated with the chat input belongs to.
     ///   - userId: The identifier of the user attached to the chat input.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func chat(
         applicationId: String,

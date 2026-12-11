@@ -3108,5 +3108,31 @@ let package = Package(
             path: "./Sources/Soto/Extensions/STS",
             swiftSettings: swiftSettings
         ),
+
+        .testTarget(
+            name: "IntegrationTests",
+            dependencies: [
+                "SotoACM",
+                "SotoAPIGateway",
+                "SotoApiGatewayV2",
+                "SotoCloudFront",
+                "SotoCloudTrail",
+                "SotoDynamoDB",
+                "SotoEC2",
+                "SotoIAM",
+                "SotoLambda",
+                "SotoRoute53",
+                "SotoS3",
+                "SotoS3Control",
+                "SotoSES",
+                "SotoSNS",
+                "SotoSQS",
+                "SotoSSM",
+                "SotoSTS",
+                "SotoTimestreamWrite",
+            ],
+            path: "IntegrationTests/Tests/IntegrationTests",
+            swiftSettings: swiftSettings
+        ),
     ]
 )

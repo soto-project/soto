@@ -48,7 +48,7 @@ public struct ConnectHealth: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -89,7 +89,7 @@ public struct ConnectHealth: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -507,7 +507,7 @@ public struct ConnectHealth: AWSService {
     }
 
     /// Starts a new Medical Scribe listening session for real-time audio transcription
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func startMedicalScribeListeningSession(_ input: StartMedicalScribeListeningSessionInput, logger: Logger = .current) async throws -> StartMedicalScribeListeningSessionOutput {
@@ -532,7 +532,7 @@ public struct ConnectHealth: AWSService {
     ///   - sessionId: The Session identifier
     ///   - subscriptionId: The Subscription identifier
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func startMedicalScribeListeningSession(
         domainId: String,

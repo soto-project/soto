@@ -1547,7 +1547,7 @@ extension LexRuntimeV2 {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartConversationRequest: AWSEncodableShape {
         /// The alias identifier in use for the bot that processes the request.
         public let botAliasId: String
@@ -1596,7 +1596,7 @@ extension LexRuntimeV2 {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartConversationResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Represents the stream of events from Amazon Lex V2 to your application. The events are encoded as HTTP/2 data frames.

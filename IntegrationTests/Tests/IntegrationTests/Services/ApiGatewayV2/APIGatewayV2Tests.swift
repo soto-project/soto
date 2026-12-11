@@ -21,6 +21,7 @@ import Testing
 )
 struct APIGatewayV2Tests {
     /// tests whether created date is loading correctly
+    @available(Soto 8.0, *)
     @Test
     func testGetApis() async throws {
         let apiGatewayV2 = ApiGatewayV2(client: AWSClientTrait.client, region: .euwest1)

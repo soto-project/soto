@@ -5721,7 +5721,7 @@ extension Lambda {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct InvokeWithResponseStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The stream of response payloads.

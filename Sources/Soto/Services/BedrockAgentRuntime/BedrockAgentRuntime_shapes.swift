@@ -3142,7 +3142,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct AgenticRetrieveStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The output stream containing retrieval results and trace events.
@@ -6649,7 +6649,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct InvokeAgentResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The agent's response to the user prompt.
@@ -6739,7 +6739,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct InvokeFlowResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The unique identifier for the current flow execution.
@@ -6919,7 +6919,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct InvokeInlineAgentResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The inline agent's response to the user prompt.
@@ -8161,7 +8161,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct OptimizePromptResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The prompt after being optimized for the task.
@@ -9418,7 +9418,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct RetrieveAndGenerateStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The session ID.

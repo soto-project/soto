@@ -70,5 +70,16 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
 {{/extensionTargets}}
+
+        .testTarget(
+            name: "IntegrationTests",
+            dependencies: [
+{{#testTargets}}
+                "Soto{{.}}",
+{{/testTargets}}
+            ],
+            path: "IntegrationTests/Tests/IntegrationTests",
+            swiftSettings: swiftSettings
+        ),
     ]
 )

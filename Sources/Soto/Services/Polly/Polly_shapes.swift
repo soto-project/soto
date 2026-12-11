@@ -774,7 +774,7 @@ extension Polly {
         }
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartSpeechSynthesisStreamInput: AWSEncodableShape {
         /// The input event stream that contains text events and stream control events.
         public let actionStream: AWSEventStream<StartSpeechSynthesisStreamActionStream>?
@@ -824,7 +824,7 @@ extension Polly {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartSpeechSynthesisStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The output event stream that contains synthesized audio events and stream status events.

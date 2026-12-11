@@ -48,7 +48,7 @@ public struct IoTSiteWise: AWSService {
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
     ///     - options: Service options
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
@@ -99,7 +99,7 @@ public struct IoTSiteWise: AWSService {
 
 
     /// Internal initializer
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     private init<each Provider: EndpointProvider>(
         client: AWSClient,
         region: SotoCore.Region?,
@@ -3697,7 +3697,7 @@ public struct IoTSiteWise: AWSService {
     }
 
     /// Invokes SiteWise Assistant to start or continue a conversation.
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @Sendable
     @inlinable
     public func invokeAssistant(_ input: InvokeAssistantRequest, logger: Logger = .current) async throws -> InvokeAssistantResponse {
@@ -3718,7 +3718,7 @@ public struct IoTSiteWise: AWSService {
     ///   - enableTrace: Specifies if to turn trace on or not. It is used to track the SiteWise Assistant's  reasoning, and data access process.
     ///   - message: A text message sent to the SiteWise Assistant by the user.
     ///   - logger: Logger use during operation
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     @inlinable
     public func invokeAssistant(
         conversationId: String? = nil,

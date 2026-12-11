@@ -1696,7 +1696,7 @@ extension TranscribeStreaming {
         public init() {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartCallAnalyticsStreamTranscriptionRequest: AWSEncodableShape {
         /// An encoded stream of audio blobs. Audio streams are encoded as either HTTP/2 or WebSocket  data frames. For more information, see Transcribing streaming audio.
         public let audioStream: AWSEventStream<AudioStream>
@@ -1816,7 +1816,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartCallAnalyticsStreamTranscriptionResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Provides detailed information about your real-time Call Analytics session.
@@ -1912,7 +1912,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartMedicalScribeStreamRequest: AWSEncodableShape {
         /// Specify the input stream where you will send events in real time. The first element of the input stream must be a MedicalScribeConfigurationEvent.
         public let inputStream: AWSEventStream<MedicalScribeInputStream>
@@ -1955,7 +1955,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartMedicalScribeStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The Language Code that you specified in your request. Same as provided in the StartMedicalScribeStreamRequest.
@@ -1995,7 +1995,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartMedicalStreamTranscriptionRequest: AWSEncodableShape {
         public let audioStream: AWSEventStream<AudioStream>
         /// Labels all personal health information (PHI) identified in your transcript. Content identification is performed at the segment level; PHI is flagged upon complete transcription of an audio segment. For more information, see Identifying personal health information (PHI) in a transcription.
@@ -2069,7 +2069,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartMedicalStreamTranscriptionResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Shows whether content identification was enabled for your transcription.
@@ -2137,7 +2137,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartStreamTranscriptionRequest: AWSEncodableShape {
         /// An encoded stream of audio blobs. Audio streams are encoded as either HTTP/2 or WebSocket  data frames. For more information, see Transcribing streaming audio.
         public let audioStream: AWSEventStream<AudioStream>
@@ -2284,7 +2284,7 @@ extension TranscribeStreaming {
         private enum CodingKeys: CodingKey {}
     }
 
-    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
+    @available(Soto 8.0, *)
     public struct StartStreamTranscriptionResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Shows whether content identification was enabled for your transcription.

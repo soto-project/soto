@@ -21,6 +21,7 @@ import Testing
 )
 struct SESTests {
     // Tests query protocol requests with no body
+    @available(Soto 8.0, *)
     @Test
     func testGetAccountSendingEnabled() async throws {
         let ses = SES(client: AWSClientTrait.client, region: .useast1)
@@ -28,6 +29,7 @@ struct SESTests {
     }
 
     // test fips region
+    @available(Soto 8.0, *)
     @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The test checks real AWS hostnames"))
     func testFipsRegion() async throws {
         struct TestError: Error {}

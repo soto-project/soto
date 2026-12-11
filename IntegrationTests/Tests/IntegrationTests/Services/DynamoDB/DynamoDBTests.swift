@@ -38,6 +38,7 @@ struct DynamoDBTableTrait: TestScoping, SuiteTrait, TestTrait {
     }
 
     func provideScope(for test: Test, testCase: Test.Case?, performing function: @concurrent @Sendable () async throws -> Void) async throws {
+        guard #available(Soto 8.0, *) else { fatalError() }
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         try await testAsset {
             try await self.createTable(input: input, dynamoDB: dynamoDB)
@@ -90,6 +91,7 @@ struct DynamoDBTests {
 
     // MARK: TESTS
 
+    @available(Soto 8.0, *)
     @Test func testGetObject() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         _ = try await self.putItem(
@@ -103,6 +105,7 @@ struct DynamoDBTests {
         #expect(response.item?["Surname"] == .s("Smith"))
     }
 
+    @available(Soto 8.0, *)
     @Test func testDataItem() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         let data = Data("testdata".utf8)
@@ -112,6 +115,7 @@ struct DynamoDBTests {
         #expect(response.item?["data"] == .b(.data(data)))
     }
 
+    @available(Soto 8.0, *)
     @Test func testNumberSetItem() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         _ = try await self.putItem(
@@ -133,12 +137,14 @@ struct DynamoDBTests {
         }
     }
 
+    @available(Soto 8.0, *)
     @Test
     func testDescribeEndpoints() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         _ = try await dynamoDB.describeEndpoints()
     }
 
+    @available(Soto 8.0, *)
     @Test func testError() async {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         let error = await #expect(throws: DynamoDBErrorType.self) {

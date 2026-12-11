@@ -29,7 +29,8 @@ build_files() {
     SotoCodeGenerator \
         --input-folder .build/aws/models \
         --output-folder Sources/Soto/Services \
-        --endpoints .build/aws/endpoints/endpoints.json
+        --endpoints .build/aws/endpoints/endpoints.json \
+        --config "${HERE}"/codegenerator.config.json
 }
 
 compile_files() {

@@ -29,6 +29,7 @@ struct GeneratePackage {
         let library = try await MustacheLibrary(directory: "./scripts/templates/generate-package")
         let servicesFolder = try Folder(path: "./Sources/Soto/Services")
         let extensionsFolder = try Folder(path: "./Sources/Soto/Extensions")
+        let testFolder = try Folder(path: "./IntegrationTests/Tests/IntegrationTests/Services")
         let currentFolder = try Folder(path: ".")
 
         let extensionSubfolders = extensionsFolder.subfolders
@@ -50,9 +51,24 @@ struct GeneratePackage {
                 Target(name: folder.name, hasExtension: false, dependencies: [#".product(name: "SotoCore", package: "soto-core")"#])
             }
         }
+        // construct list of tests, plus extensions and the ones used in AWSRequestTests.swift
+        var testFolders = Set<String>(testFolder.subfolders.map(\.name))
+        [
+            "ACM",
+            "CloudFront",
+            "EC2",
+            "IAM",
+            "Route53",
+            "S3",
+            "S3Control",
+            "SES",
+            "SNS",
+        ].forEach { testFolders.insert($0) }
+
         let context: [String: Any] = [
             "targets": srcTargets,
             "extensionTargets": extensionTargets,
+            "testTargets": testFolders.map { $0 }.sorted(),
         ]
         if let package = library.render(context, withTemplate: "Package") {
             let packageFile = try currentFolder.createFile(named: "Package.swift")
