@@ -28,7 +28,7 @@ struct S3ExpressCredentialProvider: CredentialProvider {
         credentialProvider: CredentialProviderFactory,
         retryPolicy: any RetryPolicy,
         httpClient: any AWSHTTPClient,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) {
         let client = AWSClient(credentialProvider: credentialProvider, retryPolicy: retryPolicy, httpClient: httpClient, logger: logger)
         self.s3 = S3(client: client, region: region)
